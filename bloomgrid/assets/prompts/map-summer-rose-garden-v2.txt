@@ -1,0 +1,18 @@
+Premium world map illustration for a mobile garden puzzle game: the enchanted land "Summer Rose Garden" seen from a high bird's-eye view with a gentle isometric tilt. This map is the hero artwork of the game world: vivid, deep, dramatic and alive. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, with a rich hand-painted texture (visible soft brush strokes, like a premium storybook painting), not a flat vector look.
+
+Attached references: the FIRST image is the previous version of this exact map: keep its composition, places, colors, light and level of detail, but fix two problems:
+(a) the top-right corner shows sky, clouds and distant hills — remove them completely: the land continues up to the top edge, seen straight from above, with trees, meadow and the windmill hill; no sky and no horizon anywhere;
+(b) the sandy path splits into several branches — paint ONE single continuous winding path that enters at the bottom-left edge, passes through the white rose arch, then visits the lavender field, the hydrangea fountain, the tiger lily pond, the chamomile hill with the windmill and ends at the rose pavilion, with no side branches, no forks and no dead ends.
+The SECOND image is the map of the previous land of the same game ("Spring Meadow"): match its painting style, camera angle and the look of its narrow stone-edged path; do not copy its layout. The THIRD image shows the summer flower tiles of the game (rose, tiger lily, chamomile, lavender, hydrangea): keep these flowers rich and saturated.
+
+Season and light: high summer, bright full afternoon sun from the upper left, clear warm light, crisp cast shadows to the lower right behind every tree, hedge, wall, pergola and cottage. Deep saturated jewel-tone colors: rich emerald and juicy lime greens, deep crimson and coral roses, violet lavender, sky-blue and pink hydrangeas, orange tiger lilies, white-and-gold chamomile, turquoise water with bright sun sparkles. Strong contrast between glowing sunlit areas and deep cool shade. No grey or white haze anywhere.
+
+Six summer garden places along the path, in this order:
+1. bottom-left, close to where the path enters: "Rose Arch Garden" — deep red and coral rose bushes with a white wooden rose arch the path passes through.
+2. lower-center: "Lavender Field" — neat rows of violet lavender with beehives and butterflies.
+3. center: "Hydrangea Fountain" — a round stone fountain surrounded by big blue and pink hydrangeas.
+4. right of center: "Tiger Lily Pond" — a clear pond with orange tiger lilies and a little wooden bridge.
+5. upper-right: "Chamomile Hill" — a sunny hill of white chamomile with a windmill.
+6. top-center: "Rose Pavilion" — an elegant white pavilion wrapped in climbing roses.
+
+The map is seen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures. No text, no letters, no labels, no numbers, no compass, no legend, no map border, no paper edge, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.

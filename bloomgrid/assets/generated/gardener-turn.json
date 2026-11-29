@@ -1,0 +1,23 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Character sprite sheet for a cozy garden game: turning and standing poses of one small friendly gardener character. The first attached image is this character's existing walk-cycle sheet: it is the exact same character, so keep the identical face, proportions, head-to-body ratio, clothes, colors, line work and soft gouache / storybook painting style. The second attached image is the game's world map: keep the same palette, outline softness and warm light, so the character still belongs on that map.\n\nThe character (exactly as in the walk sheet): a cheerful young gardener, wide-brimmed straw hat with a red ribbon tied at the back, short brown hair, rosy cheeks, sage-green shirt with rolled sleeves, cream canvas apron with a pocket, brown trousers rolled at the ankle, small brown boots, holding a small light-blue watering can in one hand. Seen from slightly above, matching the map's gentle top-down tilt. Same size and scale as in the walk sheet.\n\nLayout: exactly 4 frames in one single horizontal row, left to right, evenly spaced with clear empty space between frames, every frame the same size and scale, the character standing on the same baseline in every frame, full body visible, feet included. The frames show the character turning in place from facing right to facing the viewer:\n1. Standing still, three-quarter view facing right (like the walk sheet, but feet together, arms relaxed, watering can hanging down).\n2. Halfway through the turn: body rotated between three-quarter right and straight front, head already almost facing the viewer, one foot stepping to turn.\n3. Standing still, facing the viewer straight on (front view), feet together, symmetric relaxed stance, watering can held down at the side, calm smile.\n4. Facing the viewer straight on, happy: bright smile, the free hand raised in a small friendly wave at shoulder height, watering can still held at the side.\n\nOnly the pose, head and body rotation change between frames; the face, clothes, hat and colors are identical in all frames.\n\nPlain flat pure white background, no ground, no shadow, no scenery, no text, no letters, no numbers, no frame borders, no grid lines, no watermark.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/gardener-turn.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/gardener-walk.png",
+      "sha256": "3c5de7ad0e6e51a2f330a827fc775c384d06b9397ae5d93d2f9fef3dc110c3f5"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/lands/map-spring-meadow.webp",
+      "sha256": "dd4049d6f66e49d3e06fd10aa9fea8bce99f112340d2f6914d7f885c3ba7ee29"
+    }
+  ],
+  "aspect": "16:9",
+  "seconds": 19.843,
+  "cost_usd": 0.142212,
+  "at": "2026-11-27T20:21:24+01:00",
+  "images": [
+    "prototype/assets/generated/gardener-turn.png"
+  ],
+  "text": null
+}

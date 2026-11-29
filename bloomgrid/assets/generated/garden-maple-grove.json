@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single enchanted autumn woodland garden, \"Maple Grove\", seen from a high bird's-eye view with a gentle isometric tilt, a close, detailed view of one garden. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nThe attached image is a detail of this game's art (a meadow garden in spring). Match exactly its painting style, level of detail and the look of the narrow stone-edged sandy footpath and the stones along it. Use it ONLY for the painting style and the path: its fresh spring greens, its light and its layout do NOT apply here; the season, colors and layout of this new picture are described below.\n\nLight and color: late autumn afternoon, warm golden sun from the upper left streaming in rays between the trees, long soft shadows to the lower right, glowing backlit leaves. Deep saturated jewel-tone colors: maples in flame scarlet, crimson, tangerine and gold, a carpet of fallen leaves in copper and amber, rust-red ferns, emerald moss, red and white toadstools, plum heather, clear dark water with golden reflections. Rich and glowing, not pastel, no grey or white haze, no washed-out colors, not dark or murky.\n\nCharacter of this garden: a magical grove of maple trees with a floor of moss and fallen leaves, mushrooms, ferns, mossy boulders and a little stream. Open glades around the path so the path is always visible, never hidden under tree crowns. Clearly different from an orchard, a pumpkin patch or a flower garden.\n\nLayout (very important):\n- A low mossy dry-stone wall with ferns runs along the whole bottom edge of the picture. In it, at the bottom center, is the ENTRANCE: a gap between two mossy stone posts with an open wooden gate.\n- A dense row of golden maple trees runs along the whole top edge. Between them, at the top center, is the EXIT: an open wooden gate between two stone posts.\n- ONE single sandy footpath, edged with small stones, goes from the entrance gate up to the exit gate in a simple wide S-shape: from the entrance it bends up to the left, then crosses the middle of the picture to the right, then bends up to the left again and ends at the exit gate at the top center. It is ONE single continuous line with exactly two ends (the entrance gate and the exit gate): no loops, no circles, no branches, no forks, no dead ends, no second path, no side paths, no path going around any place, no bridges; the path never crosses water and never passes under or through any arch, door, gate or building except the entrance gate and the exit gate. Everything else stands next to it.\n- Five places stand on the moss and grass directly BESIDE the path, each one right at the stone edging of the path, close enough to touch it, but never on the path, never over it and never blocking it; they are spaced evenly along the path, in this order from the entrance:\n  1. lower right, just right of the path near the entrance: a fairy ring of red-and-white toadstools and brown mushrooms on emerald moss;\n  2. lower left, left of the path: a big old tree stump covered in moss, with a little hoard of acorns, hazelnuts and chestnuts in its hollow and plum heather around it;\n  3. middle right, right of the path: a small stream tumbling in tiny waterfalls over mossy boulders, full of floating golden leaves; it flows away from the path to the right and never crosses it;\n  4. middle left, left of the path: an old moss-covered stone lantern glowing warm amber among rust-red ferns and pink cyclamen;\n  5. upper right, right of the path, just before the exit gate: a huge magical maple tree with a blazing crimson and gold crown over a small mirror-still pond, its falling leaves glowing like sparks as they drift onto the water — the most spectacular place.\nBetween the places only moss, fallen leaves, ferns and small plants; nothing else large.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures, no statues, no animals except tiny butterflies and fireflies. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-maple-grove.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/tmp/tasks/BLG-22/work/r73/swiat/ref/ref-meadow-v3-path.png",
+      "sha256": "e5c3c6a5dbbcad0faee97e913688e81e09128af11ad95a69720367a5dc1aeb04"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 29.489,
+  "cost_usd": 0.143326,
+  "at": "2026-11-28T02:19:13+01:00",
+  "images": [
+    "prototype/assets/generated/garden-maple-grove.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-maple-grove.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

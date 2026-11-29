@@ -1,4 +1,13 @@
-# Bloomgrid — paczka prototypu `r7.4`
+# Bloomgrid — paczka prototypu `r8.4`
+
+Rewizja r8.4 „Konewka: brak ruchu z Konewkami” na bazie r8.3 (Q469, Q470 B, Q477): gdy żaden klocek się nie mieści, a gracz ma Konewki, gra mówi „Brak miejsca — użyj Konewki” w tej samej tabliczce co krok końca (`component.no-moves-step`, wariant `with-cans`), wyróżnia przycisk Konewki (wariant `attention`) i oznacza trójkę; gra trwa. Podpis karty kropelek „3 kropelki = Konewka”, Konewki od 0 w każdej grze, katalog trójki bez pustego slotu, roślina Podlewania nad kartą komunikatu na telefonach. 77 stanów (2 nowe: `game.no-fit-with-cans`, `.en`). Bez wywołań generatora. Szczegóły: `changelog.md` (r8.4), `responsive-spec.md` (sekcja r8.4, „Ruch” wiersz 16).
+
+Rewizja r8 „Podróż przez krainy” na bazie r7.4 i zaakceptowanych szkiców (Q418–Q436): jedna spójna gra do przeklikania od ekranu startowego.
+- Ekran startowy z mapą podróży (4 krainy × 4 ogrody × 5 poziomów) zamiast obrazka; mapa, „Kontynuuj”, „Nowa gra” i „Zagraj ponownie” prowadzą przez wejście do poziomu (końcówka sceny ogrodu).
+- Gra klasyczna: tło z mapy bieżącego ogrodu z mgłą nad nieodkrytymi miejscami, „Poziom n · ogród”, kafle krainy; po karcie „Nowy poziom” cała scena przejścia (krok ogrodu, koniec ogrodu, zmiana krainy), potem gra wraca z nowym tłem. Krąg motywów r6–r7.4 usunięty.
+- Konewka w pigułce Podlewania zamiast +480 (karta 9, samouczek, podlewanie pól po jednym), trójka uzupełniana od razu, pauza w grze klasycznej i wyzwaniu dnia.
+- Jeden element = jeden komponent: wspólne okno (`component.panel`), jedna konewka, jedna mgła, jeden ogrodnik; mapa użycia w katalogu (`#reuse`).
+- 74 stany (23 nowe), 8 targetów; katalog 35 sekcji. Bez wywołań generatora. Szczegóły: `changelog.md` (r8), `responsive-spec.md` (sekcja r8). Sceny podróży do przeglądu: `podroz.html` i `ogrod.html?garden=<id>`.
 
 Rewizja r7.4 na bazie r7.3 (Q394–Q402): punktacja i poziomy jak w aplikacji od 2026-11-20 (X = 80, położenie bez linii 0, k linii X·3^(k−1), Kolorowa rabata +720, Pełne podlanie +480, Pusta grządka z reguły, poziom co 800 punktów). Zmieniają się liczby stanów i kart oraz tła wynikające z poziomu; wygląd bez zmian. 51 stanów (`game.level-up-no-clear` usunięty). Szczegóły: `changelog.md`, sekcja r7.4; tabela „Tła stanów” niżej przeliczona.
 
@@ -42,6 +51,7 @@ cd prototype
 python3 -m http.server 8741 --bind 127.0.0.1
 ```
 
+- r8: podgląd Lidera działa pod http://127.0.0.1:8761/ (serwer bez pamięci podręcznej); polecenie wyżej z portem 8741 też działa.
 - Prototyp: http://127.0.0.1:8741/index.html?mode=user_preview&state=home.first-run&target=iphone-standard
 - Capture: http://127.0.0.1:8741/index.html?mode=capture&state=<state_id>&target=<target_id>
 - Katalog: http://127.0.0.1:8741/catalog.html?target=mac-wide
@@ -76,6 +86,8 @@ Klucze kolorów w kodzie i DOM (`data-color`) bez zmian; zmienia się symbol na 
 
 ## Tła stanów (Q104)
 
+r8: gra klasyczna nie ma tła z kręgu motywów ani pola `background` — tło to mapa ogrodu poziomu (`element.game.garden-backdrop`, `data-garden`, `data-land`, `data-revealed`; poziom = 1 + ⌊wynik / 800⌋, w stanie z ruchem do końca sceny przejścia poziom sprzed ruchu). Ekran startowy i wyzwanie dnia jak niżej. Tabela niżej opisuje r7.4 (kolumna „Tło” dla gry klasycznej nieaktualna).
+
 Ekran startowy ma zawsze `blossom-wall`. Gra klasyczna losuje tło przy każdej nowej grze; w prototypie wynik losowania jest zapisany w scenariuszu stanu (pole `background`), więc capture jest powtarzalny. Wyzwanie dnia liczy tło z daty ciągu: numer dnia od 1970-01-01 (UTC) modulo 3 w kolejności `blossom-wall`, `garden-dusk`, `hedge`; dla 2026-11-10 wychodzi `garden-dusk`. Kadr: 9:16 dla powierzchni wyższej niż szeroka, 16:9 dla pozostałych (`responsive-spec.md`, „Tła na targetach”). Tło stanu ma atrybut `data-background` na `element.product-work-surface`.
 
 | Stan | Tło |
@@ -99,6 +111,12 @@ r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n
 
 ## Klikalność w `user_preview`
 
+- r8: ekran startowy — mapa, „Kontynuuj”, „Nowa gra”: wejście do poziomu (ok. 4,2 s), potem stan gry poziomu (`game.classic-resumed`, `game.classic-start` albo `game.journey-level-*` z `classicLevel` stanu). „Wyzwanie dnia” bez podróży.
+- r8: awans w grze (np. `game.level-transition`, `game.garden-end`, `game.land-change`, `game.level-up` albo własna gra): karty ruchu, po karcie „Nowy poziom” scena przejścia, potem gra z nowym tłem. Scena nie przyjmuje gestów.
+- r8: pauza → panel („Graj dalej” zamyka, „Ekran główny” → `home.resume-available`, w wyzwaniu dnia → dialog końca podejścia). Konewka: stuknięcie włącza podlewanie, stuknięcie zajętego pola zbija je i zużywa Konewkę; pierwsza Konewka w grze otwiera samouczek. Koniec gry → „Zagraj ponownie” → wejście do poziomu → nowa gra od progu najwyższego poziomu.
+- r8: „▶ Odtwórz animację” jest też w `game.level-entry` i `game.can-tutorial`.
+- r8.4: `game.no-fit-with-cans` — Konewka pulsuje; stuknięcie włącza podlewanie (komunikat się chowa). Podlanie pola w wierszu 6, kolumnie 4 daje miejsce kwadratowi 2×2: komunikat i oznaczenie trójki znikają, gra trwa. Podlanie innego pola zużywa ostatnią Konewkę — krok końca gry, potem panel. Drugie stuknięcie Konewki wyłącza podlewanie i przywraca komunikat.
+
 - Start: „Kontynuuj” → `game.classic-resumed`, „Nowa gra” → `game.classic-start`, „Wyzwanie dnia” → `game.daily-start`. W stanach `.en` przejście trafia do wersji `.en`, gdy istnieje.
 - Gra działa na żywo w każdym stanie `game.*`: przeciąganie, podgląd, czyszczenie, punkty, seria, nowa trójka, z animacjami r5 (rozkwit, linia ×2, pochwała, doliczanie wyniku, nowa trójka). Koniec gry: krok końca 1,5 s (stuknięcie, klik albo Esc go skraca), potem panel końca z wynikiem z tej rozgrywki; przy nowym rekordzie deszcz płatków. Stany `game.no-moves-*` same przechodzą w panel po 1,5 s.
 - Przełącznik dźwięku (ekran startowy i nagłówek gry) zmienia stan i ikonę; dźwięku prototyp nie odtwarza (komunikat narzędzia). W stanach z klatką (przeciąganie, czyszczenie) pierwsze chwycenie klocka zastępuje klatkę stanem gry.
@@ -114,6 +132,41 @@ r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r8.4
+
+Własna kontrola Designera: **zielona**. Receipty `tmp/project/commands/2146` (stany capture i nowe stany na 8 targetach, jawne błędy), `2147` (na żywo), `2144` (katalog r8.4), `2145` (katalog bazy r8.3 do porównania), `2131`, `2132` i `2143` (styk rośliny z kartą przed i po poprawce); skrypty `tmp/r84/check.cjs`, `live.cjs`, `live-se.cjs`, `catalog.cjs`, `shot.cjs`, `zoom.cjs`, `board.cjs` (plansza stanu z reguł gry). Bez wywołań generatora. Wynik capture procesu i pomiaru anchoru Lidera wpiszę po jego wiadomości.
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura i zasoby | Układ paczki bez zmian; wszystkie zasoby lokalne, 0 żądań poza lokalnym serwerem; nowych plików graficznych brak. `checksums.sha256` przeliczony dla wszystkich plików paczki. |
+| Manifest | `schema_version` 3, `revision_id` `r8.4`, `id_migrations` `[]`, 8 targetów bez zmian, 77 stanów (2 nowe), każdy `fixture_id` istnieje, każdy stan ma scenariusz (`default` i `english`). |
+| Otwarcie w `mode=capture` (2146) | 164 pary: 76 stanów × iphone-standard i mac-wide (`game.dragging-under-card` tylko iphone-se) oraz 2 nowe stany na pozostałych 6 targetach. `problems: []`: anchor `element.product-work-surface` dokładnie raz, w rozmiarze targetu, gotowy, bez `data-prototype-tool` i interakcji w anchorze; DOM stały 250 ms; 0 błędów konsoli i nieudanych żądań; ID bez duplikatów. Jawne błędy 4/4 (brak `target`, nieznany stan, target, parametr). |
+| Nowy stan na 8 targetach (2146) | PL i EN: komunikat w 1 wierszu, tabliczka nie na polach planszy, pigułce ani trójce i w powierzchni; Konewka `attention`, 3 klocki `no-fit`, plansza bez przygaszenia. Nad trójką: mac-wide, iphone-standard, android-standard, mobile-compact, mobile-large, tablet-narrow; w miejscu karty: iphone-se, phone-landscape (wynik ukryty). |
+| Kontrakty interakcji | Każdy element z `data-interaction-id` ma `data-action` i `data-expected-effect` (0 braków w stanach i katalogu); warstwa `element.game.no-fit-cans` bez interakcji. |
+| Na żywo `user_preview` (2147) | 15/15 (iphone-standard): komunikat i puls Konewki (`canCall`); stuknięcie → podlewanie, komunikat schowany, podpowiedź; podlanie (5,3) → trójka bez oznaczenia, Konewki 0, gra trwa; podlanie (0,0) → krok końca (`element.game.no-moves`), potem panel; wyłączenie podlewania → komunikat wraca; nieudane przeciągnięcie → oznaczenie zostaje; reduced-motion → wyróżnienie bez animacji; EN. Położenie w miejscu karty (iphone-se, phone-landscape): wynik ukryty przy komunikacie, widoczny przy podlewaniu — 2/2. |
+| Katalog (2144) | 35 sekcji, mac-wide i 360 px, `default` i `english`: 0 błędów; okazy `with-cans` i `attention`; trójka bez pustego slotu i bez `slot_empty_sr`. Okazy poza ramką (`component.garden-backdrop`, `component.place-fog`, na 360 px `component.move-card`, EN `component.dialog`) i przewijanie w poziomie przy 360 px EN — tak samo w bazie r8.3 (2145), nie z tej rewizji. |
+| Styk rośliny z kartą (2131, 2132, 2143) | Przed: `game.queue-drops` iphone-standard — karta (do 233 px) zasłaniała roślinę 2 kropelek (od ok. 175 px), widać było tylko łodygę przy dolnej krawędzi karty. Po: roślina nad kartą, tekst karty odkryty (obejrzany wycinek). `game.full-watering` bez zmian. |
+| Strony poza manifestem (2148) | `ogrod.html`, `podroz.html`, `pokaz.html` otwierają się bez błędów konsoli po zmianie wspólnego runtime. |
+| Obejrzane zrzuty | `game.no-fit-with-cans` na iphone-standard, mac-wide, mobile-compact, iphone-se, phone-landscape (PL i EN), podlewanie na żywo, `game.queue-drops`, katalog `component.no-moves-step`, `component.combo-badge.with-can`. |
+| Nieudane i pośrednie przebiegi | 2130: brak modułu PIL w skrypcie wycinka (bez wpływu na paczkę). 2134: test klikał pulsujący przycisk Konewki, Playwright czekał na jego bezruch — test klika z `force`, prototyp bez zmian. 2136–2140: pierwszy tekst „Żaden klocek się nie mieści — użyj Konewki” zawijał się w 2 wiersze i zasłaniał dolny rząd pól na mobile-compact, iphone-se i pigułkę na phone-landscape — tekst skrócony, położenie w miejscu karty dla iphone-se i phone-landscape. |
+| Capture procesu i anchor (Lider) | `process capture full`, źródło `prototype`, 6 par (iphone-standard i mac-wide × `game.no-fit-with-cans`, `game.no-fit-with-cans.en`, `game.queue-drops`): outcome `succeeded`, 0 porażek; anchor `element.product-work-surface` dokładnie raz, w rozmiarze targetu. Manifest capture `dbfbdc9dd040…` (`tmp/captures/prototype/dbfbdc9dd040fa5395905cba9f90875dc27e2b040b344a046a1beda331f41072/`). |
+
+### r8
+
+Własna kontrola Designera: **zielona**. Receipty `tmp/project/commands/2085` (capture iphone-standard), `2086` (capture mac-wide), `2083` (nowe stany na pozostałych 6 targetach), `2082` (interakcje), `2087` (katalog, `ogrod.html`, `podroz.html`); skrypty `tmp/r8/check.cjs`, `live.cjs`, `pages.cjs`. Bez wywołań generatora. Wynik capture procesu i pomiaru anchoru Lidera wpiszę po jego wiadomości.
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura | `index.html`, `catalog.html`, `README.md`, `responsive-spec.md`, `changelog.md`, `prototype-manifest.json`, `assets/fixtures.json`, `checksums.sha256`; strony scen `ogrod.html`, `podroz.html` poza manifestem; `krainy.html`, `przejscie-poziomu.html`, `zmiana-krainy.html` usunięte. |
+| Manifest | `schema_version` 3, `revision_id` `r8`, `id_migrations` `[]`, 8 targetów bez zmian, 74 stany, każdy `fixture_id` istnieje, każdy stan ma scenariusz. |
+| Otwarcie w `mode=capture` | 73 stany × iphone-standard i 73 × mac-wide (`game.dragging-under-card` tylko iphone-se): anchor `element.product-work-surface` dokładnie raz, wymiary targetu, bez `data-prototype-tool` w anchorze, bez błędów konsoli i żądań poza originem; stany ze sceną gotowe dopiero po klatce sceny (`data-capture-frame` tail / title). Dodatkowo 9 nowych stanów × iphone-se, phone-landscape, tablet-narrow, mobile-compact, android-standard, mobile-large: 78/78. |
+| Kontrakty interakcji | W każdym stanie każdy aktywny przycisk ma `data-interaction-id`, a każdy element z `data-interaction-id` ma `data-action` i `data-expected-effect` (0 braków); katalog: 0 braków w obu fixture. |
+| Interakcje `user_preview` (iphone-standard) | 10/10: wejście z „Nowa gra” (`home.journey-level-7` → „Poziom 7 · Kwietna ściana”); `game.level-transition` — scena po 5,4 s, powrót „Poziom 8”, wynik 5600, 3 miejsca odkryte (19,8 s); `game.garden-end` — koniec Kwietnej ściany, wejście do Stawu z liliami, „Poziom 11” (49,4 s); `game.land-change` — „Poziom 21 · Różana brama”, `data-land=summer` (53,3 s); pauza i pauza wyzwania; Konewka (pola 33 → 32, ×3 → ×2, wyłączenie); samouczek do końca i „Graj”; „Zagraj ponownie” → wejście → `game.journey-level-24`; mapa z zapisem → `game.classic-resumed`. |
+| Strony poza manifestem | Katalog 35 sekcji (mac-wide i iphone-standard, pl i en) bez błędów; `ogrod.html` 16 ogrodów z `component.gardener` i `component.place-fog`, bez błędów; `podroz.html` bez błędów. |
+| Zasoby | Wszystkie lokalne; nowe obrazy: brak (palety krain, mapy i ogrodnik ze szkiców). Usunięte: `home-hero.webp`, 6 teł kręgu motywów. |
+| Obejrzane zrzuty | Mapa podróży (poziomy 7, 21, 68; iphone-se, phone-landscape), gra w lecie, karta 8 z wycinkiem ogrodu, karta 9 (po poprawce rozmiaru „+1 Konewka” w gnieździe mac-wide), samouczek, podlewanie, panel końca z ogrodem i krainą, scena zmiany krainy. |
+| Capture procesu i anchor (Lider) | Do wpisania po wyniku Lidera. |
 
 ### r7.4
 

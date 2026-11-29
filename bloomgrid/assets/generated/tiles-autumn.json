@@ -1,0 +1,19 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Game asset sheet for a cozy garden block-puzzle game. The attached image is the existing tile set of this game: match its tile shape, rounded corners, thick darker outline, glossy candy-like gloss, highlight band across the top, small sparkle in the top-left corner and darker bevel along the bottom edge exactly, but use the new colors and flowers listed below and do not copy its flowers. Five square game tiles with rounded corners, arranged in one horizontal row, evenly spaced with wide gaps between them, each tile the same size, front view, no perspective, on a plain flat pure white background.\n\nOn each tile sits one big, bold, stylized flower that fills most of the tile: semi-realistic shapes but exaggerated, extra saturated, with strong color gradients in every petal, a contrasting glowing center, crisp dark outlines and small bright highlights, so it reads clearly even at very small size. Each flower has a clearly different silhouette. The five tile colors must differ strongly in brightness (from very light to very dark), not only in hue, so they stay distinguishable for color-blind players. Cheerful, lush and colorful, in the style of a polished casual mobile game:\n1. deep plum-burgundy tile (very dark) with a pompon dahlia: a perfect ball of many tight rolled petals shading from raspberry to dark wine\n2. burnt-orange tile (medium) with a spider chrysanthemum: many long thin curling petals radiating like fireworks, copper to amber\n3. mustard-golden tile (light) with a black-eyed Susan (rudbeckia): one ring of broad golden petals around a big dark brown-black domed center\n4. soft lilac-mauve tile (medium-light) with an aster: a star of many very narrow pale violet petals around a small yellow center\n5. dark forest-green tile (dark) with a white Japanese anemone: five broad rounded white petals with a ring of golden stamens around a green center\n\nThe five tiles must look like one consistent set with the reference set: identical tile shape, outline, lighting and gloss; only color and flower differ. No text, no letters, no numbers, no watermark, no shadows outside the tiles.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/tiles-autumn.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/tiles.png",
+      "sha256": "1f57cc9a23f50253e18c0e4e3a4a27fea222471366a0f76d0f7dbf9456ddb962"
+    }
+  ],
+  "aspect": "16:9",
+  "seconds": 19.758,
+  "cost_usd": 0.141478,
+  "at": "2026-11-27T18:29:11+01:00",
+  "images": [
+    "prototype/assets/generated/tiles-autumn.png"
+  ],
+  "text": null
+}

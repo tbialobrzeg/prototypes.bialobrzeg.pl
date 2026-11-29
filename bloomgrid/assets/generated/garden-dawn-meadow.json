@@ -1,0 +1,35 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single hidden garden, \"Meadow at Dawn\", seen from a high bird's-eye view with a gentle isometric tilt, a close, detailed view of one garden. Hero artwork: vivid, deep, alive. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nAttached references: the FIRST image is another garden map of the same game — match exactly its style, painting technique, scale of objects, camera angle and the look of its narrow stone-edged sandy footpath; do not copy its layout or content. The SECOND image is the world map of the game, for style and palette. The THIRD image shows the game's flower tiles: use it only for how rich, saturated and glossy the colors are.\n\nLight and color: soft golden sunrise light from the upper left, dew sparkling on petals and grass, long soft cast shadows to the lower right, a thin golden morning haze only at the far top edge. Deep saturated jewel-tone colors, juicy greens, glowing rim light on petals. No grey or white haze over the garden.\n\nComposition: ONE single, clearly visible, narrow winding footpath of warm sandy earth edged with small stones enters at the bottom-left corner and winds gently across the whole picture to the upper-right corner, never turning back, with no branches, forks or loops, never hidden under trees. Beside the path (next to it, not on it), one after another and at similar distances from each other along the path, there are exactly five distinct blooming places, each clearly recognisable, each with open grass around it:\n1. near the entrance: a field of red poppies sparkling with morning dew;\n2. a small hill covered with bluebells and white daisies;\n3. an old stone well wrapped in flowering bindweed (morning glory);\n4. a few wooden beehives among blooming purple heather;\n5. at the end of the path, upper right: a wild cherry tree in full pink-white blossom, petals drifting around it — the most spectacular place.\nBetween the places: meadow grass, wildflowers, a few bushes and small trees. Nothing else as large as the five places.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures, no animals except tiny bees and butterflies. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-dawn-meadow.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/lands/garden-lily-pond.webp",
+      "sha256": "10fb9bd585a393e498f0e32f14c1acef5dcc4b701b3aab63ea697c13992b11de"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/lands/map-spring-meadow-v8.webp",
+      "sha256": "84039ea228fd208efebdf3e83c81d6127e215fe1ae5923a75120c19dc1afd73c"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/tiles.png",
+      "sha256": "1f57cc9a23f50253e18c0e4e3a4a27fea222471366a0f76d0f7dbf9456ddb962"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 47.076,
+  "cost_usd": 0.143124,
+  "at": "2026-11-27T23:03:17+01:00",
+  "images": [
+    "prototype/assets/generated/garden-dawn-meadow.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-dawn-meadow.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

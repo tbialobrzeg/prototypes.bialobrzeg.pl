@@ -1,0 +1,23 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Background illustration for a cozy garden block-puzzle game. The attached images are a style and palette reference only (existing backgrounds of this game): match their soft gouache / storybook painting style, flat layered shapes, visible brush texture and cheerful, polished casual-game quality, but do not copy or draw any of their objects.\n\nTheme: \"Summer Rose Garden\" — a sunny summer garden at golden afternoon: warm blue sky with a few soft clouds, a white arched pergola covered in climbing roses hinted at one side edge, lavender borders, tall lilies, chamomile and hydrangea bushes along the bottom and side edges, a few bees and a butterfly near the top corners, warm haze over distant soft green hills in the middle.\n\nComposition: the large central area must stay calm, simple and slightly darker and less saturated — only soft distant shapes and gentle sky there, darker towards the center so bright game pieces stand out — because the game board and glossy pieces are placed on top of it. Keep all the detail near the edges and corners. The picture must also work when cropped from the sides to a narrower frame, so put detail near the top and bottom edges as well. Gentle vignette.\n\nDo not draw any game tiles, rounded squares, square flower icons, buttons, boards, frames or grids anywhere; flowers grow naturally on stems. No text, no letters, no UI elements, no watermark.\n\nThe painting must be full-bleed: it fills the whole picture edge to edge, with no white or paper margin, no painted border, no frame and no blank corners.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/bg-summer-desktop.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/img/bg-dawn-meadow-desktop.webp",
+      "sha256": "42049f65bcd8450091538d6c09a3cbd9a1f090a566ca0fb434f164190cfb2b02"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/img/bg-lily-pond-desktop.webp",
+      "sha256": "bdf391f2fc12a59cb56c2af99a38599e2e2940665f0bd4752319368b5cf72ecc"
+    }
+  ],
+  "aspect": "16:9",
+  "seconds": 19.15,
+  "cost_usd": 0.141246,
+  "at": "2026-11-27T18:28:18+01:00",
+  "images": [
+    "prototype/assets/generated/bg-summer-desktop.png"
+  ],
+  "text": null
+}

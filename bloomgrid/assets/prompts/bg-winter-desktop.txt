@@ -1,0 +1,9 @@
+Background illustration for a cozy garden block-puzzle game. The attached images are a style and palette reference only (existing backgrounds of this game): match their soft gouache / storybook painting style, flat layered shapes, visible brush texture and cheerful, polished casual-game quality, but do not copy or draw any of their objects.
+
+Theme: "Frost Garden" — a quiet winter garden on a clear frosty morning: pale blue and lilac sky, snow-covered pine branches and holly with red berries at the side edges, snowdrops, Christmas roses and crocuses peeking through the snow along the bottom edges, a robin on a frosted branch near a top corner, gentle falling snowflakes, soft snowy hills fading into mist in the middle, cool blue tones with a touch of warm sunrise gold.
+
+Composition: the large central area must stay calm, simple and slightly darker and less saturated — only soft distant shapes and gentle sky there, darker towards the center so bright game pieces stand out — because the game board and glossy pieces are placed on top of it. Keep all the detail near the edges and corners. The picture must also work when cropped from the sides to a narrower frame, so put detail near the top and bottom edges as well. Gentle vignette.
+
+Do not draw any game tiles, rounded squares, square flower icons, buttons, boards, frames or grids anywhere; flowers grow naturally on stems. No text, no letters, no UI elements, no watermark.
+
+The painting must be full-bleed: it fills the whole picture edge to edge, with no white or paper margin, no painted border, no frame and no blank corners.

@@ -1,0 +1,35 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium world map illustration for a mobile garden puzzle game: the enchanted land \"Golden Orchard\" in autumn, seen from a high bird's-eye view with a gentle isometric tilt. This map is the hero artwork of the game world: vivid, deep, dramatic and alive. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, with a rich hand-painted texture (visible soft brush strokes, like a premium storybook painting), not a flat vector look.\n\nAttached references: the FIRST image is the map of the previous land of the same game (\"Summer Rose Garden\") and the SECOND image is the map of the first land (\"Spring Meadow\"): paint the new land in exactly the same style, painting technique, level of detail, camera angle, scale of objects and the same kind of narrow winding sandy footpath edged with small stones, so all maps clearly belong to one world. Do NOT copy their layout, their places or their seasons: this is a different land. The THIRD image shows the autumn flower tiles of the game (dahlia, chrysanthemum, rudbeckia, aster, anemone): these flowers are the stars of this land; keep them rich and saturated.\n\nSeason and light: golden autumn, warm low late-afternoon sun from the upper left, long amber cast shadows to the lower right behind every tree, wall, fence and cottage, golden light glowing through the leaves. Deep saturated jewel-tone colors: trees in flame orange, crimson, amber and deep gold, ruby and golden apples, glowing orange pumpkins, dahlias in burgundy, scarlet and gold, violet asters, bronze chrysanthemums, deep olive and bronze-green grass with drifts of fallen leaves, clear dark-teal water with golden reflections. Strong contrast between glowing sunlit areas and deep cool shade. No grey or white haze anywhere; colors stay clear and deep from edge to edge.\n\nThe path: ONE clear, narrow, winding footpath of warm sandy earth edged with small stones. It enters the map at the bottom-left edge through a small open wooden gate in a hawthorn hedge (the ENTRANCE of the land), and leaves the map at the top edge, right of center, through an old stone gateway with an open wooden gate (the EXIT of the land). It is a single continuous line with exactly two ends (the entrance and the exit): it never splits, never forms loops, crossings or wide sandy plazas, has no side branches and no dead ends, is never hidden under trees, and passes right beside four autumn gardens one after another in this order:\n1. bottom-left, close to the entrance: \"Apple Orchard\" — gnarled apple trees heavy with red and golden fruit, a wicker basket of apples and an old wooden ladder against a tree.\n2. lower-right of center: \"Pumpkin Patch\" — beds of big orange pumpkins among huge leaves, straw bales, corn sheaves and one giant golden pumpkin as big as a cottage with glowing round windows.\n3. upper-left of center: \"Dahlia Garden\" — generous beds of tall dahlias in burgundy, scarlet, orange and gold, asters and anemones, framed by an old stone wall dressed in crimson creeper.\n4. upper-right, close to the exit: \"Maple Grove\" — a magical grove of blazing scarlet and gold maple trees around a small mirror-still pond, with mushrooms and ferns on emerald moss.\nEach garden is a clearly recognisable landmark of similar size with open space around it, and the path touches each one. Between them: rolling autumn hills, a winding stream with small wooden footbridges off the path, a few thatched cottages with smoking chimneys, hedgerows with red berries, wooden fences, stacked firewood, falling leaves.\n\nThe map is seen from above, so there is no sky and no horizon: the land continues up to the top edge. Absolutely no people, no gardeners, no figures, no scarecrows. No text, no letters, no labels, no numbers, no compass, no legend, no map border, no paper edge, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/map-golden-orchard.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/map-summer-rose-garden-v2.png",
+      "sha256": "76a2170fd23b0788038117c69b6503285cc9ce8869c19411cfe630058955a3a5"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/map-spring-meadow-v8.png",
+      "sha256": "1040b38c5420f138efed32abb911bb0904e888697c458fb59f210782a6e490b4"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/tiles-autumn.png",
+      "sha256": "32e6fd9a73830d777f2de59145befbbb48cc49c0b870728ed68b53c04870dfdf"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 44.232,
+  "cost_usd": 0.143434,
+  "at": "2026-11-28T02:21:54+01:00",
+  "images": [
+    "prototype/assets/generated/map-golden-orchard.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/map-golden-orchard.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

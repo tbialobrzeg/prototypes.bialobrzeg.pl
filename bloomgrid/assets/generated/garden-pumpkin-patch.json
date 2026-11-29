@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single magical autumn harvest garden, \"Pumpkin Patch\", seen from a high bird's-eye view with a gentle isometric tilt, a close, detailed view of one garden. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nThe attached image is a detail of this game's art (a meadow garden in spring). Match exactly its painting style, level of detail and the look of the narrow stone-edged sandy footpath and the stones along it. Use it ONLY for the painting style and the path: its fresh spring greens, its light and its layout do NOT apply here; the season, colors and layout of this new picture are described below.\n\nLight and color: golden autumn, warm low sunset light from the upper left, long amber cast shadows to the lower right, a warm golden glow over everything. Deep saturated jewel-tone colors: glowing orange, copper and deep golden pumpkins, striped green and cream squashes, bronze, burgundy and yellow chrysanthemums, golden straw and corn, deep green and bronze pumpkin leaves, rich dark earth. Rich and glowing, not pastel, no grey or white haze, no washed-out colors.\n\nCharacter of this garden: a cozy harvest garden of pumpkin beds with big leaves and curling tendrils, straw bales, corn sheaves and pots of chrysanthemums, low wooden fences. Clearly different from an orchard, a flower garden or a forest.\n\nLayout (very important):\n- A low rustic split-rail fence with chrysanthemums at its foot runs along the whole bottom edge of the picture. In it, at the bottom center, is the ENTRANCE: an open wooden farm gate.\n- A tall row of golden corn and a wooden fence run along the whole top edge. In the fence, at the top center, is the EXIT: an open wooden gate.\n- ONE single sandy footpath, edged with small stones, goes from the entrance gate up to the exit gate in a simple wide S-shape: from the entrance it bends up to the left, then crosses the middle of the picture to the right, then bends up to the left again and ends at the exit gate at the top center. It is ONE single continuous line with exactly two ends (the entrance gate and the exit gate): no loops, no circles, no branches, no forks, no dead ends, no second path, no side paths, no paths between the beds, no path going around any place, and the path never passes under or through any arch, door, gate, tunnel or building except the entrance gate and the exit gate. Everything else stands next to it on the grass.\n- Five places stand directly BESIDE the path, each one right at the stone edging of the path, close enough to touch it, but never on the path, never over it and never blocking it; they are spaced evenly along the path, in this order from the entrance:\n  1. lower right, just right of the path near the entrance: a pumpkin bed of big round orange pumpkins among huge leaves and curling vines;\n  2. lower left, left of the path: an old wooden wheelbarrow heaped with small pumpkins and colorful striped squashes;\n  3. middle right, right of the path: golden straw bales and tied corn sheaves with pots of bronze and yellow chrysanthemums on them;\n  4. middle left, left of the path: a low wooden trellis fence covered with climbing vines of ornamental gourds in yellow, green and orange; it stands beside the path, the path does NOT go under it;\n  5. upper right, right of the path, just before the exit gate: a giant magical golden pumpkin as big as a small cottage, with a little round wooden door and round windows glowing warm gold from inside, surrounded by burgundy and yellow chrysanthemums — the most spectacular place; its door faces away from the path and no path leads to it.\nBetween the places only grass, fallen leaves, straw and low autumn flowers; nothing else large.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures, no scarecrows, no statues, no animals except tiny bees and butterflies. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-pumpkin-patch.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/tmp/tasks/BLG-22/work/r73/swiat/ref/ref-meadow-v3-path.png",
+      "sha256": "e5c3c6a5dbbcad0faee97e913688e81e09128af11ad95a69720367a5dc1aeb04"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 26.562,
+  "cost_usd": 0.142444,
+  "at": "2026-11-28T02:18:18+01:00",
+  "images": [
+    "prototype/assets/generated/garden-pumpkin-patch.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-pumpkin-patch.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

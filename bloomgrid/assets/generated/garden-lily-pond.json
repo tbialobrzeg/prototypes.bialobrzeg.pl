@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single hidden garden, \"Lily Pond\", seen from a high bird's-eye view with a gentle isometric tilt, much closer and more detailed than a world map — like zooming into one place of the world. This map is a hero artwork: vivid, deep, dramatic and alive. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nAttached references: the FIRST image is the world map of the same game: paint this garden in exactly the same style, painting technique, palette, light and the same look of the narrow stone-edged sandy footpath, so it clearly belongs to the same world; do not copy its layout. The SECOND image shows the game's flower tiles: use it only for how rich, saturated and glossy the colors are.\n\nLight and color: warm golden-hour sun from the upper left, long soft cast shadows to the lower right, deep saturated jewel-tone colors, juicy greens, deep clear turquoise water with bright sun sparkles and soft reflections, glowing rim light on leaves and petals. No grey or white haze; colors stay clear and deep from edge to edge.\n\nComposition: a large, beautiful lily pond fills the middle of the picture, with pink and white water lilies, lily pads, reeds, cattails, irises, weeping willows and flowering shrubs around it. ONE single, clearly visible, narrow winding footpath of warm sandy earth edged with small stones enters the picture at the bottom-left edge and winds gently along the pond shore towards the upper-right, without any turning back, without branches, forks or loops, never hidden under trees. Along this one path, one after another and at similar distances from each other, there are exactly three distinct landmarks, each clearly recognisable and with open space around it:\n1. lower-left part: a small arched wooden footbridge where the path crosses a little stream that flows into the pond;\n2. center-right: a short wooden jetty (pier) reaching into the pond with a small rowing boat tied to it, next to the path;\n3. upper-right: a white wooden gazebo (pavilion) with climbing roses on a small grassy point by the water at the end of the path.\nNothing else as large as these three landmarks.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures. No text, no letters, no labels, no numbers, no compass, no map border, no paper edge, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-lily-pond.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/lands/map-spring-meadow-v8.webp",
+      "sha256": "84039ea228fd208efebdf3e83c81d6127e215fe1ae5923a75120c19dc1afd73c"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/tiles.png",
+      "sha256": "1f57cc9a23f50253e18c0e4e3a4a27fea222471366a0f76d0f7dbf9456ddb962"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 26.448,
+  "cost_usd": 0.141996,
+  "at": "2026-11-27T22:41:20+01:00",
+  "images": [
+    "prototype/assets/generated/garden-lily-pond.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-lily-pond.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

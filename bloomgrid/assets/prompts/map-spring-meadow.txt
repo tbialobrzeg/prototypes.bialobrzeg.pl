@@ -1,0 +1,13 @@
+World map illustration for a cozy garden block-puzzle game: the land "Spring Meadow" seen from a high bird's-eye view with a gentle isometric tilt, like a hand-painted fantasy strategy map. The attached images are a style and palette reference only (existing backgrounds of this game): match their soft gouache / storybook painting style, visible brush texture, warm light and cheerful, polished casual-game quality, but do not copy their compositions.
+
+One continuous landscape of rolling green hills, small woods, a winding stream and soft shadows, lit by warm late-morning sun from the upper left. A single clear winding footpath of pale sandy earth, edged with tiny stones and flowers, meanders through the whole land and visits six distinct garden places, in this order along the path:
+1. bottom-left: "Meadow at Dawn" — an open wildflower meadow with daisies, poppies and dandelions, morning mist;
+2. lower-left-center: "Flower Wall" — an old brick garden wall covered with pink blossoming climbing flowers and a little wooden gate;
+3. center: "Lily Pond" — a round pond with water lilies, a small arched wooden bridge and reeds;
+4. right-center: "Hedge Maze" — a small green hedge labyrinth with a fountain in the middle;
+5. upper-right: "Dusk Garden" — a garden with a pergola, lanterns and roses in warm sunset-coloured light;
+6. top-center: "Firefly Glade" — a forest clearing under tall trees, slightly darker, with tiny glowing fireflies.
+
+Each place is a clearly recognisable landmark, similar in size, with open space around it, connected by the path; the path is clearly visible all the way from place 1 to place 6. Between the places: meadows, groves, a few cottages, fences and orchards. The map is seen from above, so there is no sky and no horizon.
+
+No text, no letters, no labels, no numbers, no compass, no legend, no map border, no paper edge, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.

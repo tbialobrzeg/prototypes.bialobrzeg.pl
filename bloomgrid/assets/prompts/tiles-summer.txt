@@ -1,0 +1,10 @@
+Game asset sheet for a cozy garden block-puzzle game. The attached image is the existing tile set of this game: match its tile shape, rounded corners, thick darker outline, glossy candy-like gloss, highlight band across the top, small sparkle in the top-left corner and darker bevel along the bottom edge exactly, but use the new colors and flowers listed below and do not copy its flowers. Five square game tiles with rounded corners, arranged in one horizontal row, evenly spaced with wide gaps between them, each tile the same size, front view, no perspective, on a plain flat pure white background.
+
+On each tile sits one big, bold, stylized flower that fills most of the tile: semi-realistic shapes but exaggerated, extra saturated, with strong color gradients in every petal, a contrasting glowing center, crisp dark outlines and small bright highlights, so it reads clearly even at very small size. Each flower has a clearly different silhouette. The five tile colors must differ strongly in brightness (from very light to very dark), not only in hue, so they stay distinguishable for color-blind players. Cheerful, lush and colorful, in the style of a polished casual mobile game:
+1. deep crimson-red tile (dark) with a garden rose: layered spiralling velvety petals shading from scarlet to dark wine
+2. bright orange tile (medium-light) with a tiger lily: six recurved pointed petals with small dark spots, long stamens
+3. very pale cream-ivory tile (very light) with a chamomile daisy: ring of pure white petals around a big domed golden center
+4. deep violet-purple tile (dark) with a lavender sprig: a spike of many tiny lilac-to-purple florets with two slim grey-green leaves
+5. turquoise-teal tile (medium) with a hydrangea cluster: a round ball of small four-petal florets in sky-blue to aqua shades
+
+The five tiles must look like one consistent set with the reference set: identical tile shape, outline, lighting and gloss; only color and flower differ. No text, no letters, no numbers, no watermark, no shadows outside the tiles.

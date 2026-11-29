@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single hidden walled garden, \"Blossom Wall\", seen from a high bird's-eye view with a gentle isometric tilt, a close, detailed view of one garden. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nThe attached images are details of this game's art. Match exactly their painting style and level of detail: the first image (an old brick wall with climbing roses and a little arched wooden door) sets the deep, saturated, jewel-tone color and the look of brick walls and roses; the second image (a meadow garden) sets the look of the narrow stone-edged sandy footpath and the lawn. Use them ONLY for style; the layout of this new picture is completely different and is described below.\n\nLight and color: fresh golden morning light from the upper left, long soft cast shadows to the lower right, deep saturated jewel-tone colors: rich crimson and pink roses, deep violet wisteria, vivid tulips, juicy deep greens, warm red-brown bricks. Vibrant and alive, not pastel, no grey or white haze, no washed-out colors.\n\nCharacter of this garden: an old walled flower garden of warm red bricks, climbing plants, roses, wisteria and small grassy terraces held by low old stone and brick walls along the sides of the picture. Clearly different from an open meadow.\n\nLayout (very important):\n- An old red brick wall covered with climbing roses runs along the whole bottom edge of the picture. In it, at the bottom center, is the ENTRANCE: an open arched wooden door.\n- A second, higher brick wall with roses runs along the whole top edge. In it, at the top center, is the EXIT: an open wrought-iron garden gate.\n- ONE single sandy footpath, edged with small stones, goes from the entrance door up to the exit gate. It zigzags gently: from the entrance it curves up to the right, then sweeps back to the left across the middle of the picture, then curves back to the right and up to the exit gate at the top center. It is ONE continuous line: no loops, no circles around anything, no branches, no forks, no second path, no side paths, never hidden under trees or arches, nothing built over it, nothing standing on it.\n- Five blooming places stand on the lawn directly BESIDE the path, each one right at the stone edging of the path, close enough to touch it, but never on the path, never over it and never blocking it; they are spaced evenly along the path, in this order from the entrance:\n  1. lower left, just left of the path near the entrance: a short section of old crumbling brick wall overgrown with climbing red and pink roses, standing beside the path;\n  2. lower right, right of the path: a small stone archway in a low side wall with a cascade of deep violet wisteria pouring over it; the archway stands beside the path and does not span it;\n  3. middle left, left of the path: a short flight of old stone steps leading up onto a small grassy terrace on the left, lined with terracotta pots of bright red, yellow and pink tulips; the steps start beside the path;\n  4. middle right, right of the path: a small old wooden garden door in a low brick wall, overgrown with colorful sweet peas; it stands beside the path and the path does not go through it;\n  5. upper left, left of the path, just before the exit gate: a wooden garden bench under a big magnolia tree in full deep-pink blossom with drifting petals — the most spectacular place.\nBetween the places only lawn, low flower borders and small flowers; nothing else large.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures, no animals except tiny bees and butterflies. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-blossom-wall.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/tmp/tasks/BLG-22/work/r73/kwietna/ref-wall-v8.png",
+      "sha256": "61d1a9cd899dcb6d56ca62e45183cb4ba3f82227548899e4d85f51b9ae5e239c"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/tmp/tasks/BLG-22/work/r73/kwietna/ref-meadow-style.png",
+      "sha256": "db395281ec5f917ad95d4c418a596afa4508ec714d7266891d1a95236b23ceb5"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 29.957,
+  "cost_usd": 0.14177,
+  "at": "2026-11-28T01:35:26+01:00",
+  "images": [
+    "prototype/assets/generated/garden-blossom-wall.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-blossom-wall.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

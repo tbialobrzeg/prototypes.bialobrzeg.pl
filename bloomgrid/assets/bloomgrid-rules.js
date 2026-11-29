@@ -94,6 +94,24 @@
     return [0, 1, 2].map(function () { return { shape: SHAPES[Math.floor(next() * SHAPES.length)].id, color: COLORS[Math.floor(next() * COLORS.length)] }; });
   }
 
+  /* r8, trójka uzupełniana od razu (Q429): nowy klocek losowany jak w R-1.3, ale tak, żeby gdzieś się mieścił, jeśli to możliwe. */
+  function dealFitting(board, next) {
+    for (var k = 0; k < 40; k++) {
+      var p = { shape: SHAPES[Math.floor(next() * SHAPES.length)].id, color: COLORS[Math.floor(next() * COLORS.length)] };
+      if (fitsAnywhere(board, BY_ID[p.shape])) return p;
+    }
+    return { shape: 'single', color: COLORS[Math.floor(next() * COLORS.length)] };
+  }
+  /* r8, Konewka (Q425, korekta Tomasza 2026-11-28): jedna Konewka czyści jedno wybrane zajęte pole; bez punktów i kropelek. */
+  var CANS_MAX = 3, CAN_CELLS = 1;
+  function waterCell(state, i) {
+    if (state.board[i] === null) return null;
+    var board = state.board.slice(), color = board[i]; board[i] = null;
+    var s2 = Object.assign({}, state, { board: board });
+    s2.over = isOver(board, state.tray) && !(state.cans > 0);
+    return { state: s2, cell: i, color: color };
+  }
+
   function isOver(board, tray) {
     var left = tray.filter(function (p) { return p; });
     return left.length > 0 && !left.some(function (p) { return fitsAnywhere(board, BY_ID[p.shape]); });
@@ -112,11 +130,16 @@
     var isEmpty = a.lines.length > 0 && board.every(function (x) { return x === null; });
     var pts = score(sh.cells.length, a.lines, state.drops, isEmpty ? emptyBonus(!!(opts && opts.daily), levelOf(state.score)) : 0);
     var tray = state.tray.slice(); tray[slot] = null;
-    var dealt = false;
-    if (tray.every(function (t) { return !t; })) { tray = deal(next); dealt = true; }
-    var s2 = { board: board, tray: tray, score: Math.min(9999999, state.score + pts.total), drops: pts.dropsAfter };
-    s2.over = isOver(board, tray);
-    return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, placedBoard: a.next } };
+    var dealt = false, dealtSlot = null;
+    /* r8 (Q425, korekta Tomasza 2026-11-28): Pełne podlanie daje Konewkę zamiast +6X; zapas najwyżej CANS_MAX. */
+    var cans = state.cans || 0, cansGain = 0;
+    if (opts && opts.cans) { pts.total -= pts.full; pts.full = 0; cansGain = Math.min(pts.fullCount, CANS_MAX - cans); cans += cansGain; }
+    if (opts && opts.refill) { tray[slot] = deal(next)[0]; dealtSlot = slot; } /* Q451: bez gwarancji zmieszczenia (z gwarancją gra nie miała końca) */
+    else if (tray.every(function (t) { return !t; })) { tray = deal(next); dealt = true; }
+    var s2 = { board: board, tray: tray, score: Math.min(9999999, state.score + pts.total), drops: pts.dropsAfter, cans: cans };
+    s2.over = isOver(board, tray) && !(opts && opts.cans && cans > 0);
+    pts.cansGain = cansGain;
+    return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, dealtSlot: dealtSlot, placedBoard: a.next } };
   }
 
   /* R-2.5 (Q54): grupowanie cyfr jak Intl.NumberFormat — pl od 10 000 (twarda spacja, „1234”, „12 345”), en przecinek od 1 000 („1,234”).
@@ -130,6 +153,6 @@
   window.BGRules = {
     N: N, COLORS: COLORS, SHAPES: SHAPES, shape: function (id) { return BY_ID[id]; },
     parseBoard: parseBoard, canPlace: canPlace, fitsAnywhere: fitsAnywhere, analyze: analyze,
-    score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, rng: rng, deal: deal, isOver: isOver, play: play, formatNumber: formatNumber
+    score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber
   };
 })();

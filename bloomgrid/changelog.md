@@ -1,5 +1,484 @@
 # Changelog
 
+## r8.4 „Konewka: brak ruchu z Konewkami” (2026-11-29)
+
+- Rewizja bazowa: `r8.3` (zaakceptowana). Rewizja docelowa: `r8.4`; manifest ma teraz `revision_id` `r8.4` (r8.1–r8.3 zostawiały w manifeście `r8`).
+- Wejście: brief Lidera `BLG-DESIGNER-BRIEF-r8.4.md`; decyzje Reprezentanta Q469 (gra mówi, co zrobić, gdy nic się nie mieści, a są Konewki), Q470 B (Konewki od 0 w każdej grze), Q477 (ten stan rozstrzyga prototyp).
+- Migracje ID: brak (`id_migrations: []`). Obrazy: **bez wywołań generatora**, bez nowych plików graficznych (ikona Konewki to istniejący `component.watering-can-icon`).
+
+### Nowy stan: brak ruchu z Konewkami
+
+- `game.no-fit-with-cans` i `game.no-fit-with-cans.en`: gra klasyczna, żaden klocek trójki się nie mieści (kwadrat 2×2, linia 5, kwadrat 3×3), Konewki ×1. Plansza z jednym polem (wiersz 6, kolumna 4), którego podlanie daje miejsce kwadratowi 2×2 — w user_preview widać oba zakończenia: właściwe pole → gra dalej, inne pole → krok końca gry i panel.
+- Komunikat w **tym samym komponencie** co krok końca: `component.no-moves-step`, nowy wariant `with-cans` (`data-variant`), nowe ID `element.game.no-fit-cans` (warstwa, bez interakcji) i `element.game.no-fit-cans.message` (`role="status"`, `aria-live="polite"`). Tekst: „Brak miejsca — użyj Konewki” / „No room — use a watering can” (nowy tekst `no_fit_cans`), z ikoną Konewki po ostatnim słowie; tabliczka z niebieską obwódką (pomoc pod ręką, nie koniec gry). Krótszy niż „Żaden klocek się nie mieści — użyj Konewki” z briefu, bo ten zawijał się w 2 wiersze na każdym telefonie i zasłaniał dolny rząd pól — teraz jeden wiersz na każdym targecie, w tonie kroku końca („Nie ma już miejsca na żaden klocek”).
+- Położenie: nad trójką jak krok końca (mac-wide, tablet-narrow, telefony w pionie); gdzie tabliczka nie mieści się między polami a trójką (iphone-se) albo pasek z pigułką stoi tuż nad trójką (phone-landscape) — w miejscu karty komunikatu, wynik pod nią ukryty jak pod kartą. Komunikat nigdy nie zasłania pól planszy, pigułki z Konewką ani trójki; pasek zostaje widoczny.
+- Trójka: klocki w wariancie `no-fit` jak w kroku końca (oznaczenie także poza końcem gry — drugi wyjątek od Q26), bez zasłony i bez panelu; plansza bez przygaszenia; gra trwa.
+- Przycisk Konewki: nowy wariant `attention` (`data-variant` na `element.game.watering-can`) w `component.combo-badge` `with-can` — złota obwódka, pierścień i poświata; w grze puls 1,2 s (nowy wiersz 16 w tabeli „Ruch”), przy ograniczeniu ruchu i w capture stała poświata bez ruchu.
+- Zachowanie: stuknięcie Konewki → podlewanie jak w `game.watering-can-aiming` (komunikat i wyróżnienie chowają się, mówi podpowiedź); wyłączenie podlewania → wracają; podlane pole, przez które klocek się mieści → komunikat, oznaczenie i wyróżnienie znikają; ostatnia Konewka zużyta, a nic się nie mieści → krok końca gry (`element.game.no-moves`), potem panel. Po ruchu, który zostawia trójkę bez miejsca przy zapasie Konewek, komunikat pojawia się po animacji ruchu (jak krok końca). Kontrakt `interaction.game.watering-can` (`data-expected-effect`) opisuje te przypadki.
+- Katalog: `component.no-moves-step` — opis i okaz wariantu `with-cans`; `component.combo-badge.with-can` — stan i okaz `attention`, wiersz interakcji; lista stanów i mapa użycia.
+
+### Poprawki tekstu
+
+- Podpis karty kropelek (`card_drops_hint`, karta 5): „3 kropelki = Konewka” / „3 drops = a watering can” (było „3 kropelki = Pełne podlanie” / „3 drops = Full bloom”, które nie mówiło, co daje Pełne podlanie od r8). Zmienia się tekst w stanach z kartą kropelek (np. `game.queue-drops`).
+- Katalog `component.piece-tray`: usunięty opis pustego slotu i „nowej trójki po położeniu wszystkich trzech” (sprzed r8.1), okazy „1 empty” i „2 empty” oraz tekst dla czytnika `slot_empty_sr` („Położony” / „Placed”, usunięty z fixture). Runtime: wariant slotu `empty` i jego styl usunięte (trójka jest zawsze pełna, R-1.1).
+- Konewki bez przenoszenia (Q470 B): opis r8 („Konewka i trójka”, korekta wyżej), katalog `component.combo-badge.with-can` i kontrakt „Zagraj ponownie” (`interaction.game.over.play-again`: „kropelki przechodzą (Q364), Konewki od 0 (Q470 B)”; było „kropelki i Konewki przechodzą”). Zachowanie prototypu już było zgodne: „Nowa gra” i „Zagraj ponownie” otwierają stany bez Konewek (`game.classic-start`, `game.journey-level-*`).
+
+### Styk rośliny Podlewania z kartą (uwaga Reprezentanta)
+
+- Sprawdzone na iphone-standard (`game.queue-drops`): to nie było zamierzone „nachodzenie na kartę” z r7.3. Karta komunikatu stoi 6 px nad paskiem, a roślina pigułki z r8.2 wychodzi ok. 60 px ponad pigułkę — karta (warstwa nad paskiem) zasłaniała roślinę do łodygi, akurat wtedy, gdy kropelki ją ożywiają; widać było tylko łodygę dochodzącą do dolnej krawędzi karty.
+- Poprawka: na telefonach roślina pigułki leży nad kartą (z-index 10 nad warstwą kart 9) i nachodzi na dolny lewy róg karty (jej ilustrację), tak jak kwiatek w kroku „Pełne podlanie!” (Q348). Tekst karty nie jest zasłonięty. Doniczka, rozmiar rośliny i położenie karty bez zmian; mac-wide bez zmian.
+
+### Stany (77; było 75)
+
+- Nowe: `game.no-fit-with-cans`, `game.no-fit-with-cans.en`.
+- Nowe ID: `element.game.no-fit-cans`, `element.game.no-fit-cans.message`; nowe warianty: `component.no-moves-step` `with-cans`, przycisk Konewki `attention`. Nowy tekst fixture: `no_fit_cans`. Usunięte: tekst `slot_empty_sr`, wariant slotu `empty`.
+
+## r8.3 (2026-11-28)
+
+- Tylko dane: `home.resume-available` ma `classicLevel` 24 (było 4): pole oznacza najwyższy osiągnięty poziom gry klasycznej (rekord 18 420 → 24, Q457), a nie poziom zapisanej gry (jej wynik 2400 = poziom 4, „Kontynuuj” wraca do niej bez zmian, Q460). Wygląd, ID i komponenty bez zmian.
+
+## r8.2 (2026-11-28)
+
+- `responsive-spec.md`, tabela „Ruch”: wiersz 7 (r8.2) — wjazd jednego nowego klocka 420 ms (Q452) zamiast trójki 3 × 80 ms; wiersz 12 (korekta Q366): nowy klocek zamiast nowej trójki.
+- Trójka uzupełniana od razu **bez gwarancji zmieszczenia** (Q451, Reprezentant po symulacji `tmp/sim/refill-sim.cjs`: z gwarancją ze szkicu r8.1 — 40 prób, potem 1×1 — gra klasyczna nie miała końca w 200/200 gier; bez gwarancji mediana 282 ruchy i koniec gry zostaje). Gwarancja ze szkicu r8.1 nie przechodzi do gry.
+
+## r8.1 (2026-11-28, poprawki po przeglądzie Tomasza)
+
+- **Napisy mieszczą się na ekranie:** w scenach (`ogrod.html`) nazwa miejsca, podpis i etykieta u góry szersze niż ekran minus 12 px z każdej strony dostają proporcjonalnie mniejszą czcionkę (najmniej 14 px), a gdy i tak się nie mieszczą — zawijają się (`fitTexts`, `__ogFit`); zmierzone 16 ogrodów × wszystkie kroki na telefonie: 330 napisów, żaden poza ekranem. Na mapie podróży nazwa krainy i wiersz ogrodu zostają w jednej linii (`BG.fitLine`, najmniej 13 i 11 px; „Kraina Letniego Różanego Ogrodu” na 360 px).
+- **Pierwsze wejście do ogrodu** (pierwszy poziom ogrodu): pełna scena wejścia (`__ogScene(1)`); powrót do poziomu, w który gracz już grał — końcówka z ogrodnikiem jak dotąd.
+- **Wyzwanie dnia nie kończy się wyjściem** (Tomasz: „wyjście nie kasuje wyzwania”): dom i „Ekran główny” w pauzie wracają do `home.daily-in-progress` bez pytania; podejście zapisane do powrotu tego samego dnia; przycisk „Wyzwanie dnia” na ekranie startowym ma podpis „Dzisiejsze podejście · wynik 1240” (`meta_daily_saved`). Tekst pauzy wyzwania: „Wyzwanie dnia jest zapisane. Możesz do niego wrócić dziś, kiedy chcesz.” Dialog „Zakończyć podejście?” (`game.daily-exit-confirm`) nie jest już osiągalny z gry — do usunięcia razem ze zmianą wymagania R-3.5 w etapie B.
+- Nowy stan `home.daily-in-progress`.
+
+## r8 „Podróż przez krainy” (2026-11-28)
+
+- Rewizja bazowa: `r7.4` (zaakceptowana) plus zaakceptowane szkice poza rewizją (commity 6b4ea9c…bbb8cde; sekcje „Szkic …” niżej). Rewizja docelowa: `r8`.
+- Wejście: brief Lidera `BLG-DESIGNER-BRIEF-r8.md` (jedna spójna rewizja, każdy ekran według podróży) i dodatkowe wymaganie Tomasza od Lidera: element pokazany na kilku ekranach to jeden komponent katalogu, nic nie jest rysowane dwa razy.
+- Migracje ID: brak (`id_migrations: []`) — żadne publiczne ID nie zostało zastąpione innym. Zmiany znaczenia i usunięcia niżej.
+- Obrazy: **bez wywołań generatora**; mapy, obrazy z generatora, ogrodnik i sposób chodzenia bez zmian.
+
+### Co działa wszędzie (decyzje Tomasza ze szkiców)
+
+- **Model podróży** (Q432–Q436): poziom gry klasycznej liczony w całej podróży (1–80), `BG.journeyPos`: kraina ⌊(L−1)/20⌋, ogród ⌊(L−1)/5⌋ mod 4, ukończone poziomy ogrodu (L−1) mod 5. Nowa gra od progu najwyższego osiągniętego poziomu (Q418–Q423): scenariusze ekranu startowego mają pole `classicLevel`.
+- **Ekran startowy**: mapa podróży (`element.home.journey-map`, `component.journey-map`) zamiast obrazka `home-hero` na każdym stanie `home.*`; stuknięcie mapy, „Kontynuuj”, „Nowa gra” → wejście do poziomu.
+- **Wejście do poziomu** (`element.game.level-entry`): końcówka przejścia z `ogrod.html` (`__ogPlayTail`: wyłonienie 0,8 s, postój 1 s, napis 1,4 s, wygaszenie) — z ekranu startowego i z „Zagraj ponownie” w grze klasycznej; potem stan gry.
+- **Gra klasyczna**: tło z mapy ogrodu wokół ostatnio odsłoniętego miejsca z mgłą nad nieodkrytymi (`element.game.garden-backdrop`, `component.garden-backdrop`), etykieta „Poziom n · ogród”, kafle krainy (`data-land` powierzchni; wiosna — kafle r7, lato/jesień/zima — `assets/lands/tile-*`). Krąg motywów r6–r7.4 (`BG.CIRCLE`, `BG.motifOf`, pole `background` scenariuszy gry klasycznej, tła `bg-dawn-meadow-*`, `bg-lily-pond-*`, `bg-firefly-night-*`) usunięty.
+- **Przejście poziomu w grze** (`element.game.level-scene`, `data-scene` level | garden-end | land-change): po karcie „Nowy poziom” plansza, trójka, wynik i etykieta odpływają, gra pokazuje całą scenę z `ogrod.html` (tryb osadzenia `board=0` — bez przykładowej planszy sceny; nowa funkcja `__ogScene`), kolejka kart czeka; potem gra wraca z nowym tłem, etykietą i kaflami (Q428). Na pierwszy poziom ogrodu: scena końca ogrodu albo zmiany krainy, a po niej wejście do nowego ogrodu (krok 1; tak jak `podroz.html`).
+- **Konewka i trójka** (szkic Konewki): jedna pigułka kwiatek + kropelki → Konewka ×N (`component.combo-badge` wariant `with-can`, `element.game.watering-can`); Pełne podlanie daje Konewkę zamiast +480 (zapas najwyżej 3); jedna Konewka czyści jedno wybrane pole; podlewanie trwa do ponownego stuknięcia albo braku Konewek; podpowiedź `element.game.can-hint`; samouczek `element.game.can-tutorial` przy pierwszej Konewce; trójka uzupełniana od razu z gwarancją zmieszczenia, jeśli to możliwe (Q429); koniec gry dopiero bez ruchu i bez Konewek. Gra klasyczna i wyzwanie dnia (Konewki i kropelki wyzwania osobne, Q365). **Korekta r8.4 (Q470 B):** Konewki zaczynają się od 0 w każdej grze i nie przechodzą do następnej gry klasycznej (kropelki przechodzą, Q364); brak ruchu z Konewkami ma komunikat (stan `game.no-fit-with-cans`).
+- **Pauza** (`element.game.pause`, panel `element.game.pause-panel`, `element.game.pause.resume`, `element.game.pause.home`, `element.game.pause.text`): w grze klasycznej i w wyzwaniu dnia. „Ekran główny” w wyzwaniu dnia otwiera dialog końca podejścia (jak wyjście, R-3.5) — tekst panelu wyzwania „Wyzwanie dnia czeka. Wyjście na ekran główny kończy to podejście.” (rozstrzygnięcie Designera, do potwierdzenia).
+- **Koniec gry klasycznej**: panel pokazuje „Poziom n · ogród” (`element.game.over.level`, zmienione znaczenie: ogród zamiast motywu) i krainę (nowe `element.game.over.land`); „Zagraj ponownie” → wejście do poziomu → nowa gra od progu najwyższego poziomu.
+- **Teksty**: nowe w `assets/fixtures.json` `strings` (pl i en): `journey_*`, `scene_*`, `pause_*`, `can_*`, `card_can_*`, `tut_*`, `lands`, `land_titles`, `gardens` (16 nazw ogrodów po angielsku). Usunięty `card_full_sub` (karta 6).
+
+### Komponenty — połączone duplikaty (wymaganie Tomasza: jeden element = jeden komponent)
+
+- **Konewka** narysowana 4 razy w szkicach (`canSVG` w `BG.play`, `CAN` w `BG.canTutorial`, `mcx-bigcan` w karcie 9) i raz w r7.3 (`mcx-can` w karcie 5) → `component.watering-can-icon` (`BG.canIcon`, parametr `plus`); przycisk Konewki `BG.canButton` wspólny dla gry i samouczka; konewka nad polem `BG.fx.pour` wspólna dla gry i samouczka.
+- **Mgła** w 5 wersjach (`.lt-fog`, `.lt-fog-old`, `.lt-mfog` w `ogrod.html`, `.bg-gmap-fog` na tle gry, `.bg-jmap-fog` na mapie podróży) → `component.place-fog` (`BG.fog`, warianty `place` i `land`). Mapa podróży używa teraz obłoków krainy z `world.json` (te same co w scenach) zamiast osobnej plamy 64×42.
+- **Okno**: panel pauzy pożyczał klasy samouczka (`.bg-tut-card`, `.bg-tut-btn`, `.bg-tut-btns.is-col`) → `component.panel` (`BG.panel`: zasłona, karta z ramą, tytuł, treść, przyciski `component.button`), z którego są zbudowane `component.dialog`, `component.game-over-panel` (DOM i ID bez zmian), panel pauzy (`BG.pausePanel`) i samouczek. Przyciski pauzy i samouczka to `component.button` (było: osobne style).
+- **Ogrodnik**: `.lt-walker` w scenach i `.bg-jmap-gardener` (osobny wycinek arkusza) na mapie → `component.gardener` (`BG.gardener`, warianty `scene` i `still`).
+- **Pigułka Podlewania**: `BG.comboBadge` ma parametr `can` (wariant `with-can`) — gra i samouczek budują ją tak samo (było: dopinanie strzałki i przycisku w dwóch miejscach).
+- **Przycisk pauzy**: `component.icon-button` wariant `pause` z ikoną `pause` (było: ręcznie nadpisany `innerHTML` i dwie sprzeczne reguły CSS).
+- **Tło ogrodu**: jeden `BG.gardenBackdrop` (było: kod w `index.html`).
+- Katalog: sekcja „Mapa użycia komponentów” (`#reuse`) i opis miejsc użycia w każdej nowej sekcji.
+
+### Usunięte
+
+- Parametry `sketch` i `level` (`index.html` przyjmuje tylko `mode`, `state`, `target`, `capture_scenario`), przyciski testowe szkiców („+1 Konewka (test)”, „Samouczek Konewki”, poziom ±1/+5/+20), linki „(szkic)” w pasku podglądu — zostają „Katalog komponentów” i „Podróż (sceny)” → `podroz.html`.
+- Strony `krainy.html`, `przejscie-poziomu.html`, `zmiana-krainy.html` i odwołania do nich w `ogrod.html`.
+- Premia +480 (karta 6 „Pełne podlanie! +480”); w jej miejscu karta 9 „Pełne podlanie! +1 Konewka” (`data-art="9"`, wariant `can`) albo „Konewki: 3 z 3 · najpierw użyj jednej” przy pełnym zapasie (wariant `can-full`). Wynik `game.full-watering` po ruchu 6640 (było 7120).
+- Obraz `assets/img/home-hero.webp` i tła kręgu motywów `assets/img/bg-dawn-meadow-*`, `bg-lily-pond-*`, `bg-firefly-night-*` (6 plików; oryginały z pochodzeniem zostają w `assets/generated/`). Nieużywane już `assets/lands/bg-summer|autumn|winter-desktop.webp` (szkic A1) zostają w paczce — do decyzji Lidera.
+
+### Stany (74; było 51)
+
+- Nowe (23): `home.journey-level-7`, `home.journey-level-21`, `home.journey-level-68`; `game.level-entry`; `game.journey-level-4`, `-7`, `-21`, `-24`, `-48`, `-68` (nowa gra od progu poziomu, każda kraina); `game.pause`, `game.pause.en`, `game.pause-daily`; `game.watering-can-1`, `game.watering-can-3`, `game.watering-can-aiming`, `game.can-tutorial`, `game.can-tutorial.en`; `game.full-watering.en`, `game.full-watering-max`; `game.level-transition` (7 → 8), `game.garden-end` (10 → 11), `game.land-change` (20 → 21).
+- Zapas Konewek 0: każdy inny stan gry (np. `game.classic-resumed`).
+- `mode=capture`: `game.level-entry` — klatka postoju wejścia; `game.level-transition`, `game.garden-end`, `game.land-change` — klatka napisu sceny; `game.can-tutorial` — klatka po pierwszym polu. `data-prototype-ready` dopiero po gotowości ramki sceny.
+- Zmienione dane: pole `background` usunięte ze scenariuszy gry klasycznej (tło z poziomu); puste sloty trójki w 24 scenariuszach uzupełnione (r8: slot nigdy nie jest pusty) — `square2 drop` tam, gdzie gra trwa, `line5-v poppy` (nie mieści się) w stanach końca gry; `home.*` mają `classicLevel` (1, 4 dla `home.resume-available` = poziom zapisanej gry, 24 dla rekordu 18 420).
+- Znana niespójność danych r7.4: stany gry z rekordem 18 420 (poziom 24) mają wyniki poziomów 2–9; po Q418 nowa gra zaczynałaby od poziomu 24. Stany zostały jako okazy ruchów; klikanie „Nowa gra” / „Zagraj ponownie” prowadzi do `game.journey-level-*` najbliższego najwyższemu poziomowi.
+
+### Pliki
+
+- `index.html` (przepisany render stanów), `assets/bloomgrid-ui.js` (komponenty r8), `assets/bloomgrid-rules.js` (komentarze), `assets/bloomgrid.css` (style r8, palety krain przeniesione z `krainy.html`, style szkiców usunięte), `ogrod.html` (BG.fog, BG.gardener, `board=0`, `__ogScene`, `__ogStill`), `podroz.html` (nazwy), `catalog.html` (11 nowych sekcji, karty 8 i 9, palety, poziomy), `assets/fixtures.json`, `prototype-manifest.json`, `responsive-spec.md` (sekcja r8), `README.md`.
+- Otwarte: teksty scen `ogrod.html` (nazwy 80 miejsc, „Nowy ogród · …”, „Nowa kraina · …”) są tylko po polsku — stany `.en` nie pokazują scen; tłumaczenie scen to osobna decyzja.
+
+- Poprawki Lidera po odbiorze (2026-11-28): `home.journey-level-7/-21/-68` mają zapisaną grę (5200, 16 400, 54 000 — „Kontynuuj” do stanu gry tego poziomu); ogrodnik na mapie podróży większy (×0,85) ze złotą poświatą pod stopami; wersja `?v=r8b` przy stylach i skryptach wszystkich stron (Chrome trzymał starą kopię `bloomgrid.css` w `ogrod.html` i ogrodnik w scenach był niewidoczny); tytuł katalogu r8.
+
+## Szkic mapy podróży na ekranie startowym, wejścia do ogrodu i pauzy (2026-11-28, poza rewizją)
+
+- `index.html?…&sketch=mapa&level=N` (link „Mapa podróży (szkic)”): ekran startowy z mapą podróży (`element.home.journey-map`, `component.journey-map`) zamiast obrazka: pasek „Odkrywaj 4 krainy i 16 ogrodów”, cała mapa bieżącej krainy, ogrody przebyte (złoty znak z kwiatem), bieżący (pulsujący znak, ogrodnik na postoju), przyszłe (mgła, „?”); pod mapą „Kraina Wiosennej Łąki” (nazwy krain z „Kraina”), „Ogród 2 z 4 · Kwietna ściana”, 5 kropek miejsc i 4 kółka krain. Pozycja z najwyższego poziomu: kraina ⌊(L−1)/20⌋, ogród ⌊(L−1)/5⌋ mod 4, miejsca (L−1) mod 5. Przyciski podglądu: poziom ±1, +5, +20.
+- **Wejście z ekranu startowego** (Kontynuuj, Nowa gra, stuknięcie mapy) do poziomu, w który gracz już grał: końcówka przejścia tego poziomu z `ogrod.html` (`__ogPlayTail`): obraz z ogrodnikiem przy odsłoniętym miejscu wyłania się z czerni (0,8 s), postój (1 s), napis miejsca (1,4 s), wygaszenie, gra — razem ok. 4 s (Tomasz: mózg potrzebuje czasu na zauważenie). Całą scenę gra pokazuje przy przejściu poziomu.
+- **Gra po wejściu:** etykieta „Poziom N · ogród”, tło z mapy bieżącego ogrodu wokół ostatnio odsłoniętego miejsca, mgła nad miejscami jeszcze nieodkrytymi.
+- **Pauza** w grze (`element.game.pause`, pomarańczowa pigułka z napisem „Pauza”, inna niż przełączniki dźwięku): panel „Gra jest zapisana. Twój poziom i postęp w ogrodzie zostają…”, „Graj dalej” / „Ekran główny”.
+- **Karta „Pełne podlanie! +1 Konewka”** z własną ilustracją (karta 9: konewka z „+1”, wpadające kropelki).
+- `ogrod.html`: numery poziomów w napisach scen liczone w całej podróży (kraina 20, ogród 5), jak w grze.
+
+## Szkic Konewki i trójki uzupełnianej (2026-11-28, poza rewizją)
+
+- `index.html?…&sketch=konewka` (link „Konewka (szkic)” w pasku podglądu): gra klasyczna z Konewką i trójką uzupełnianą od razu; bez parametru prototyp r7.4 bez zmian. Manifest, stany, ID i fixtury bez zmian.
+- **Konewka** (Q425 z korektą Tomasza 2026-11-28): Pełne podlanie daje Konewkę zamiast +480 (zapas najwyżej 3); jedna Konewka czyści jedno wybrane zajęte pole, bez punktów i kropelek; stuknięcie Konewki włącza podlewanie, każde stuknięcie zajętego pola zużywa jedną Konewkę (konewka nad polem, krople, kółko wody, rozkwit), ponowne stuknięcie Konewki albo brak Konewek kończy podlewanie; koniec gry dopiero, gdy żaden klocek się nie mieści i nie ma Konewek.
+- **Jeden element:** kwiatek, kropelki, strzałka i Konewka ×N w jednej pigułce Podlewania (`element.game.combo`, przycisk `element.game.watering-can`); karta „Pełne podlanie!” mówi „+1 Konewka”.
+- **Samouczek** (`element.game.can-tutorial`) przy pierwszej Konewce: przykładowa plansza 4×4, 3 Konewki, ręka stuka Konewkę, zbija 2 pola, wyłącza Konewkę; „Pokaż jeszcze raz” i „Graj”. W szkicu start z 3 Konewkami i samouczkiem; przyciski testowe „+1 Konewka (test)” i „Samouczek Konewki”.
+- **Trójka uzupełniana od razu** (Q429): po położeniu klocka w jego miejsce wjeżdża nowy, losowany tak, żeby gdzieś się mieścił, jeśli to możliwe.
+
+## Szkic świata: 4 krainy, 16 ogrodów (2026-11-28, poza rewizją)
+
+- Zlecenie Lidera po akceptacji Kwietnej ściany (commit 2003a30): cała podróż, 4 krainy × 4 ogrody × 5 poziomów (Q432–Q436), do obejrzenia przez Tomasza. Sposób chodzenia ogrodnika bez zmian. Manifest, stany, ID i fixtury r7.4 bez zmian.
+- Praca w trzech etapach: etap 1 (silnik świata, Designer wewnętrzny), etap 2 (14 ogrodów, czterech Designerów równolegle, po jednej krainie, według `tmp/tasks/BLG-22/work/r73/swiat/jak-dodac-ogrod.md`), etap 3 (zmiana krainy, strona podróży, domknięcie paczki).
+- **Obrazy z generatora** (`google/gemini-3-pro-image`, `--size 2K`, 2752×1536; wygenerował Lider; prompty w `assets/prompts/`, pochodzenie w `assets/generated/<obraz>.json`):
+  - mapy ogrodów: `garden-lily-pond-v3`, `garden-dusk-greenhouse`, `garden-rose-arch` (odrzucona, zostaje jako zapis) i `garden-rose-arch-v2`, `garden-lavender-field`, `garden-hydrangea-fountain`, `garden-chamomile-hill`, `garden-apple-orchard`, `garden-pumpkin-patch`, `garden-dahlia-garden`, `garden-maple-grove`, `garden-snowdrop-glade`, `garden-ice-pond`, `garden-holly-court`, `garden-aurora-garden`;
+  - mapy krain: `map-golden-orchard`, `map-frost-garden`;
+  - razem 17 obrazów, 2,4319 USD (z plików pochodzenia).
+- **Etap 1 — silnik świata:**
+  - `assets/lands/world.json`: 4 krainy (mapa, drogi, wejście i wyjście krainy, mgła miejsc, które nie są ogrodami) i 16 ogrodów (położenie, postój, mgła i droga od poprzedniego ogrodu na mapie krainy); po 4. ogrodzie krainy następny jest 1. ogród następnej krainy.
+  - `ogrod.html?garden=<id>` działa dla każdego ogrodu ze świata (wcześniej stałe CFG Łąki i Kwietnej ściany); ogród bez `garden-<id>.json` pokazuje „Ogród w budowie”; lista wszystkich ogrodów nad sceną.
+  - Mapy krain: Złoty Sad i Szronowy Ogród — nowe `map-golden-orchard.webp`/`.json` i `map-frost-garden.webp`/`.json` (droga z koloru piasku, 4 ogrody, wejście i wyjście krainy); lato — 4 z 6 punktów `map-summer-rose-garden` (Różana brama, Lawendowe pole, Fontanna hortensji, Rumiankowe wzgórze), drogi lata w `world.json`; wiosna — v8 z 4 ogrodami.
+  - Narzędzia ogrodu dla Designerów w `tmp/tasks/BLG-22/work/r73/swiat/tools/` (maska drogi, wycinek, środek drogi, plan tras, wklejenie, nakładka, klatki).
+- **Etap 2 — 14 ogrodów** (pliki `assets/lands/garden-<id>.webp` i `.json` Designerów krain; `garden-lily-pond.*` zastępuje stary szkic Stawu z modelu 3 elementów).
+- **Etap 3:**
+  - **Zmiana krainy** (ostatnie przejście 4. ogrodu krainy; wiosna→lato 28,55 s, lato→jesień 27,44 s, jesień→zima 26,19 s; marsz z ostatniego miejsca do bramy ogrodu z limitem 7 s jak inne marsze — wcześniej 4,5 s i ogrodnik biegł za szybko): plansza odpływa; ogrodnik wychodzi bramą ogrodu, kamera unosi się w mapę krainy; ogrodnik idzie drogą krainy do jej wyjścia i znika; kamera odjeżdża na całą krainę, napis „Kraina ukończona · …” („Wszystkie 4 ogrody rozkwitły · dalej: …”); kamera płynie w bok przez granicę pór roku (mapa następnej krainy leży obok, z miękkim brzegiem); ogrodnik wchodzi wejściem nowej krainy i idzie do pierwszego ogrodu, staje, obraca się przodem, podnosi rękę, mgła nad ogrodem się rozwiewa; napis „Nowa kraina · …”, pod nim „Ogród · …”. Etykieta: „Ogród ukończony” → „Kraina ukończona” → „Wejście do krainy” → „Ogród”. Jedna oś kamery, bez cięcia.
+  - **Wejście do pierwszego ogrodu krainy** jak wejście do Kwietnej ściany; zaczyna się kadrem końca zmiany krainy (ten sam napis), więc nie ma podwójnego wejścia.
+  - **Powtórka:** przycisk „Odtwórz jako powtórkę (stuknięcie ×3)” na `ogrod.html`: stuknięcie przyspiesza resztę sceny ×3, nic nie pomija.
+  - **`podroz.html`** (link „Podróż (szkic)” na pasku narzędzi): lista 4 krain i 16 ogrodów z linkami, „Odtwórz podróż” gra kolejno wszystkie przejścia od wybranego ogrodu (wybór z listy albo „▶ stąd”), ×3 domyślnie (cała podróż ok. 9 min), widoki mac-wide i iphone-standard; ogród w budowie pomija z krótkim napisem. Sceny z `ogrod.html?garden=<id>&embed=1` w dwóch ramkach na zmianę (następny ogród ładuje się w tle).
+  - Prośby Designera lata: postój Fontanny hortensji na drodze pod płytami (było w misie fontanny), postój Rumiankowego wzgórza przy drzwiach wiatraka i wyjście krainy łąką obok wiatraka (było na skrzydłach); occluder skrzydeł furty wyjścia w `garden-hydrangea-fountain.json`; legenda nakładki tras z nazw miejsc ogrodu.
+  - Telefon, kadr przejścia na poziom 5: środek kadru najwyżej 100 px pola w bok i 150 px w pionie od postoju (wcześniej 40% drogi w stronę bramy wyjścia, przez co ogrodnik wypadał z kadru np. w Stawie z liliami i Kwietnej ścianie); ogrodnik przy obrocie, ręce i mgle jest cały w kadrze we wszystkich 80 przejściach poziomów na mac-wide i iphone-standard (sprawdzenie `tmp/tasks/BLG-22/work/r73/swiat/inframe.cjs`).
+  - Nowa kolejność miejsc (zmiana Designerów krain po etapie 2): Szklarnia o zmroku — Klosze z rozsadą i świecami; Inspekt nocnych lewkonii; Stół ogrodnika z pelargoniami i latarnią; Paprocie i fiołki wokół poidełka ze świecami; Stara szklarnia pełna orchidei świecąca od środka. Dyniowe pole — Taczka pełna dyń i kabaczków; Płotek z pnącymi tykwami; Grządka dyń wśród liści; Bele słomy i snopki kukurydzy z chryzantemami; Olbrzymia złota dynia-domek świecąca oknami. Zorzowy ogród — Kamienna latarnia w jaśminie zimowym; Krąg świecących ciemierników; Lustro czarnego lodu z odbiciem zorzy; Srebrne drzewko z lodowymi lampionami; Kryształowa altana pełna zimowych kwiatów.
+  - Telefon: napis końcowy zmiany ogrodu i krainy mniejszy (18 px), żeby „Nowa kraina · Szronowy Ogród” mieścił się w 393 px.
+- Czasy scen Łąki o świcie i Kwietnej ściany bez zmian (9,71 / 13,42 / 13,44 / 10,80 / 12,18 / 18,63 s i 17,09 / 13,75 / 13,75 / 13,75 / 13,76 / 23,98 s).
+- `derived.json`: wszystkie nowe `garden-*.webp` i mapy krain.
+- Sprawdzenie: 16 ogrodów otwiera się z 6 przejściami bez błędów konsoli; trzy zmiany krainy grają do końca na mac-wide i iphone-standard bez błędów; „Odtwórz podróż” ×3 przechodzi ogrody i zmianę krainy bez błędów; powtórka ×3: 23,69 s sceny w 9,4 s po stuknięciu. Skrypty i klatki: `tmp/tasks/BLG-22/work/r73/swiat/` (`check.cjs`, `krainy.cjs`, `podroz.cjs`, `replay.cjs`, `krainy/`).
+
+## Szkic ogrodu 2 „Kwietna ściana”: wejście z mapy krainy, 5 poziomów, wyjście do Stawu z liliami (2026-11-28, poza rewizją)
+
+- Brief Lidera po akceptacji Łąki o świcie (commit 1413b56): drugi ogród krainy, 5 poziomów, w tym samym rytmie co Łąka. Miejsca uzgodnione z Tomaszem, od bliskich do dalekich: 1 stary mur z pnącymi różami, 2 kaskada glicynii nad bramą, 3 schody z donicami tulipanów, 4 furtka obrośnięta groszkiem pachnącym, 5 ławka pod różową magnolią. Manifest, stany, ID i fixtury r7.4 bez zmian.
+- **Mapa z generatora** (`google/gemini-3-pro-image`, `--size 2K`, 2752×1536; wzorce: wycinek mapy krainy v8 z Kwietną ścianą i wycinek Łąki v3, oba w `tmp/tasks/BLG-22/work/r73/kwietna/`; obie próby wygenerował Lider za zgodą Tomasza):
+  - `assets/generated/garden-blossom-wall.png` (prompt `garden-blossom-wall.txt`): 0,14177 USD — pętla, droga przez łuk z glicynią; odrzucona, zostaje jako zapis;
+  - `assets/generated/garden-blossom-wall-v2.png` (prompt `garden-blossom-wall-v2.txt`): 0,14283 USD — przyjęta; WebP `assets/lands/garden-blossom-wall.webp`.
+  - Razem 0,2846 USD; budżet ogrodu wyczerpany.
+- **Układ v2 (sprawdzony na pikselach, maska piasku):** drzwi w murze z różami na dole, kuta furta u góry, droga główna od drzwi w górę i w lewo, schodami z tulipanami na górny taras i do furty. Dwie krótkie odnogi bez wyjścia (decyzja Lidera: dojścia do miejsc 2 i 4): przy wejściu w prawo pod łuk z glicynią, od środka w prawo do drzwi z groszkiem. Odstępstwo od reguły „miejsce nie leży na drodze”: schody (miejsce 3) są częścią drogi głównej; przed odsłonięciem schodów żadna trasa ich nie używa.
+- **Nowy plik `assets/lands/garden-blossom-wall.json`** (ten sam format co Łąka): wejście, wyjście z krokami przez furtę (`exitThrough`), `maxStopDistance`, miejsca (`at`, `stop`, `branch`, `stopDistance2K`, ciasna `fog`), `occluders` (fragmenty mapy nad ogrodnikiem: łuk z glicynią, łuk drzwi wejścia z `feetAbove`), trasy `walk` i `exitWalk` z `bloom`. Graf dróg i trasy liczy `tmp/tasks/BLG-22/work/r73/kwietna/plan.cjs` (graf `graph.json`, środek drogi z koloru piasku `trace.cjs`).
+- **Postoje** (najwyżej 80 px mapy 2K od krawędzi mgły; gdy droga leży przy miejscu — na drodze ok. 30 px 2K od mgły, inaczej po trawie jak Łąka v3): mur z różami 60 (trawa, zejście 231 px pola: najbliższa droga leży daleko), glicynia 29 (koniec odnogi), schody 30 (droga u stóp schodów), furtka z groszkiem 47 (koniec odnogi), ławka 60 (trawa, zejście 73 px) px mapy 2K. Trasy najkrótsze po grafie dróg (Dijkstra), z pominięciem mgły nieodkrytych miejsc; kwiaty tylko na odcinkach przechodzonych pierwszy raz; powrót odnogą i powtórny przemarsz bez kwiatów.
+- **Tempo:** krok jak na Łące (75 px pola na sekundę), ale trasa dłuższa niż na 7 s idzie szybciej tak, by cały marsz z ruszaniem i obrotami trwał najwyżej ok. 7 s (trasy 521–863 px); krok dłuższy proporcjonalnie do √ prędkości. Łąka bez zmian (jej trasy mieszczą się w 7 s).
+- **`ogrod.html?garden=blossom-wall`** (ta sama strona co Łąka, parametr; link „Kwietna ściana (szkic)” na pasku narzędzi i w opisie Łąki):
+  - **Wejście z mapy krainy → poziom 1** (17,09 s): 0 s kadr, którym kończy się Łąka (ogrodnik przodem przed murem, „Nowy ogród · Kwietna ściana”); 0,2–0,9 s napis gaśnie; 0,8–1,99 s ogrodnik obraca się i idzie do drzwi w murze na mapie krainy, znika w nich; 1,74–4,74 s kamera zniża się, a mapa ogrodu (położona w polu mapy krainy tak, że jej drzwi wejścia leżą na drzwiach muru) rośnie z miękkimi brzegami i wyostrza się, bez cięcia; 3,74 s ogrodnik w progu drzwi ogrodu; 4,94–11,94 s marsz drogą i trawą do muru z różami; dalej jak przejście poziomu (przodem, ręka, mgła, napis, plansza).
+  - **Poziomy 1 → 5** w rytmie Łąki: 13,75 / 13,75 / 13,75 / 13,76 s.
+  - **Poziom 5 → ogród ukończony → Staw z liliami** (23,98 s): od ławki na drogę i do furty (1,6–8,22 s), ogrodnik znika w furcie, wzlot kamery w mapę krainy, marsz po odcinku 2-3 mapy v6 (11,22–18,23 s, dwa obroty przez klatkę przodem tam, gdzie droga zawraca), mgła nad Stawem się rozwiewa, napis „Nowy ogród · Staw z liliami”.
+  - Ślad kwiatów odcinka 1-2 mapy krainy (z Łąki) widać w scenach na mapie krainy.
+- `ogrod.html` (Łąka bez zmian w zachowaniu): parametry ogrodu (`CFG`), occluders z `feetAbove`, zakończenie i podglądy z mapą bieżącego ogrodu.
+- Sprawdzenie: każde z 6 przejść gra do końca w „Odtwórz wszystkie po kolei” w czasie rzeczywistym na mac-wide i iphone-standard, bez błędów konsoli i odpowiedzi ≥ 400; skok kamery wejścia najwyżej 6 px, wyjścia 12 px ekranu na 20 ms; Łąka po zmianach: te same czasy scen, bez błędów. Skrypty: `tmp/tasks/BLG-22/work/r73/kwietna/shot.cjs`, `overlay.cjs`.
+
+## Szkic ogrodu, przeróbka 3: postoje przy miejscach, spokojny krok, wyjście bramą na mapę krainy (2026-11-27, poza rewizją)
+
+- Uwagi Tomasza do `ogrod.html` („bardzo ładnie, ale…”): ciągłość na końcu ogrodu, dłuższe marsze, mgła bez zmian; potem: „ogrodnik po dojściu do punktu w ogrodzie nie może stać dalej niż jakaś maksymalna odległość”; potem o trasach: zejście na trawę OK, ale ma iść „racjonalnie, możliwie najkrótszą drogą”, a wracając na drogę nie stawiać kwiatów; potem (Lider przed pokazem): postój przy studni ma być przy samej studni. Mapa bez zmian, bez nowych obrazów (koszt 0). Manifest, stany, ID i fixtury r7.4 bez zmian.
+- **Reguła postoju `maxStopDistance`** (nowe pole w `assets/lands/garden-dawn-meadow.json`): postój ogrodnika leży najwyżej 80 px mapy 2K (40 px pola 1376) od krawędzi mgły odsłanianego miejsca.
+  - Wymóg dla przyszłych map ogrodów: w prompcie mapy każde miejsce przylega do ścieżki.
+  - **Mgła zaciśnięta do samych miejsc:** studnia z powojem `[512, 384, 92, 104]` i `[596, 462, 30, 26]` (było `[515, 385, 108, 122]`, `[600, 470, 45, 30]`); pole maków bez skrawka przy studni (usunięta elipsa `[455, 470, 85, 45]`, prawy brzeg `[492, 595, 45, 34]` zamiast `[500, 600, 60, 40]`); płatki wiśni `[445, 250, 45, 28]` zamiast `[470, 260, 60, 35]` (bez zapasu w stronę studni). Pagórek i pasieka już obejmowały samo miejsce.
+  - **Postój względem samego miejsca:** po stronie miejsca bliższej ścieżce, w wycinku ±25° od poziomu ze środka miejsca, 60 px 2K za brzegiem mgły, nie bliżej niż 60 px 2K od mgły innych miejsc; z kandydatów najkrótsze zejście po trawie. `branch` to punkt ścieżki najbliższy postojowi.
+  - Na mapie Łąki o świcie żaden punkt ścieżki nie spełnia reguły, więc ogrodnik w każdym miejscu schodzi na trawę. Postoje od krawędzi mgły: maki 61, pagórek 61, studnia 60, pasieka 60, wiśnia 60 px mapy 2K. Zejścia po trawie: 144, 39, 76, 29, 97 px pola.
+  - Studnia: postój na trawie z prawej strony studni (przy daszku i korbie); zejście z zakrętu drogi na prawo od studni, za pasieką. Ogrodnik w przejściu 2 → 3 idzie drogą obok pasieki pod mgłą, a w 3 → 4 wraca drogą do pasieki.
+- **Trasy v2 (najkrótsze):** przejście z postoju A do postoju B: najkrótszym odcinkiem po trawie z A na ścieżkę, ścieżką (także wstecz) do punktu najbliższego B, prosto po trawie do B. Po trawie wprost tylko, gdy B jest bliżej A niż ścieżka i odcinek nie przecina żadnego miejsca (na tej mapie nie zachodzi). Żadna trasa nie wchodzi w mgłę nieodkrytych miejsc.
+  - Długości tras (px pola): wejście → 1: 199, 1 → 2: 477, 2 → 3: 477, 3 → 4: 280, 4 → 5: 383, wyjście do bramy: 205.
+  - **Ślad kwiatów** tylko na odcinkach drogi i trawy przechodzonych pierwszy raz (`bloom` w każdej trasie: zakresy długości wzdłuż łamanej). Powrót z trawy tą samą linią i powtórny przemarsz drogą (3 → 4 i 4 → 5 między pasieką a wiśnią) są bez nowych kwiatów.
+  - Obrót przez klatkę przodem tylko przy zawróceniu w poziomie (jak dotąd); na trasach v2 żadna zmiana kierunku nie przekracza progu 20 px, więc obrotów nie ma.
+  - Nowe pola JSON: `walk` (punkty i `bloom` tras przejść), `exitWalk` (od wiśni do łuku wyjścia). `path` i `exitPath` (środek piasku) bez zmian. Trasy liczy `tmp/tasks/BLG-22/work/r73/stops/plan3.cjs`, nakładka `stops/trasy-v3.png`.
+  - Kamera kadruje ogrodnika razem z miejscem (kadr między postojem a środkiem miejsca, jak dotąd).
+- **Spokojny krok:** 75 px pola na sekundę (było 220), cykl 6 klatek chodu co 80 px drogi (było 125). Klatki nadal z przebytej drogi.
+  - Po samej ścieżce między dawnymi postojami marsz trwałby 2,0–2,5 s. Z regułą postoju marsze trwają: wejście → 1: 2,96 s, 1 → 2: 6,67 s, 2 → 3: 6,69 s, 3 → 4: 4,05 s, 4 → 5: 5,43 s. Równe odstępy nie dają się utrzymać razem z regułą postoju na tej mapie.
+  - Sceny: 9,71 / 13,42 / 13,44 / 10,80 / 12,18 s.
+  - Kamera rusza za ogrodnikiem łagodnie (bez skoku w 0,7 s), we wszystkich przejściach.
+- **Nowe przejście „Poziom 5 → ogród ukończony → Kwietna ściana”** (ostatni przycisk, także w „Odtwórz wszystkie po kolei”; `?step=6`), 18,63 s:
+  - 0–1,1 s plansza odpływa w płatki i nie wraca; 1,3 s etykieta „Ogród ukończony · Łąka o świcie”; brama wyjścia mocniej świeci.
+  - 1,6–5,1 s ogrodnik wraca od wiśni po trawie na drogę (bez kwiatów) i idzie drogą do łuku z róż, za nim rozkwitają kwiaty; 4,5–5,1 s znika pod łukiem w blasku bramy.
+  - 4,8–7,8 s kamera unosi się: widać cały ogród w jasnej mgiełce, ogród (z miękkimi brzegami) maleje w swoje miejsce na mapie krainy v8 przy Łące o świcie i rozpływa się, mapa krainy wyostrza się, obłoki mijają kamerę. Jedna oś kamery w polu mapy krainy, bez cięcia.
+  - 6,5 s ogrodnik pojawia się na drodze przed Łąką o świcie; 8,1–12,88 s idzie gęstą ścieżką 1-2 z `map-spring-meadow-v6.json` do Kwietnej ściany (droga nie zawraca, więc bez obrotu); ogrody 2–6 pod mgłą jak w A2.
+  - 12,88 s staje; obraca się przodem przez klatkę, podnosi rękę; 13,53–15,03 s mgła nad Kwietną ścianą się rozwiewa; 15,23 s etykieta „Wejście do ogrodu · Kwietna ściana”.
+  - 15,43 s do końca: napis „Nowy ogród · Kwietna ściana” (nad nim „Ogród ukończony · Łąka o świcie”, pod nim „Wiosenna Łąka · drugi ogród krainy”) zostaje.
+- Wygląd mgły ogrodu bez zmian (Tomasz poprawi ją osobno); zmieniony tylko zasięg elips (wyżej). Mgła krainy w zakończeniu jak w A2.
+- Sprawdzenie: każde z 6 przejść gra do końca w „Odtwórz wszystkie po kolei” w czasie rzeczywistym na mac-wide i iphone-standard, bez błędów konsoli i odpowiedzi ≥ 400; skok kamery w zakończeniu najwyżej 21 px ekranu na 20 ms. Skrypty: `tmp/tasks/BLG-22/work/r73/ogshot3.cjs`, `stops/plan3.cjs`, `stops/overlay3.cjs`, `stops/crop.cjs`.
+
+## Szkic ogrodu, przeróbka 2: Łąka o świcie z bramami i równą drogą (2026-11-27, poza rewizją)
+
+- Uwagi Tomasza: „jest ładnie, ale studnia coś nie działa, mgła jest ucięta tam; dodatkowo studnia jest pierwsza, a wizualnie wydaje się dalsza; nie ma jasnego wejścia do ogrodu i wyjścia; niektóre trasy są dużo dłuższe od innych, powinno być bardziej równo”. Zgoda na nową mapę, limit 0,30 USD.
+- **Mapa:**
+  - `assets/generated/garden-dawn-meadow-v2.png` (prompt `garden-dawn-meadow-v2.txt`, wzorzec: cała mapa v1): 0,141242 USD — model powtórzył układ v1 (pętla, studnia nad drogą), dodał tylko furtki; odrzucona.
+  - Poprawka `assets/generated/garden-dawn-meadow-v3.png` (prompt `garden-dawn-meadow-v3.txt`, wzorzec: wycinek v1 z pasieką, wiśnią i studnią, tylko dla stylu — `tmp/tasks/BLG-22/work/r73/path/meadow-style-crop.png`): 0,141946 USD — furtka wejścia na dole, łuk z róż na górze, jedna droga bez pętli i rozgałęzień, 5 miejsc obok drogi.
+  - Razem 0,283188 USD. `assets/lands/garden-dawn-meadow.webp` zawiera teraz v3.
+- **Kolejność odsłaniania jak u Tomasza** (od bliskiego do dalekiego):
+
+  | Przejście | Odsłania |
+  |---|---|
+  | wejście → poziom 1 | maki |
+  | 1 → 2 | pagórek |
+  | 2 → 3 | studnia |
+  | 3 → 4 | pasieka |
+  | 4 → 5 | wiśnia |
+
+- **Postoje** w równych odstępach łuku: odcinki 165, 150, 130, 150, 160 px. Marsze 1,05 / 0,98 / 0,89 / 0,98 / 1,03 s (różnica 18%), bez zawracania.
+- `assets/lands/garden-dawn-meadow.json`:
+  - nowe współrzędne: wejście, wyjście, `exitPath` (droga od wiśni do łuku), miejsca, postoje, mgła nad całymi miejscami z dala od drogi, gęsta ścieżka z koloru piasku;
+  - bez `occluders` (studnia stoi obok drogi).
+- `ogrod.html`: start tuż za furtką; po odsłonięciu wiśni kamera kadruje ogrodnika, wiśnię i bramę wyjścia, brama rozbłyskuje, linia „Odkryte 5 z 5 miejsc ogrodu · dalej brama wyjścia”.
+
+## Szkic ogrodu, przeróbka: ogród 1 „Łąka o świcie”, 5 poziomów (2026-11-27, poza rewizją)
+
+- Tomasz: „ok, zrób najpierw podgląd pod pierwszą krainę i przejście poziomów”, potem „nie, przejście poziomów w jednym ogrodzie najpierw”.
+  - Q436: ogród ma 5 poziomów, kraina 4 ogrody = 20 poziomów (zastępuje 3 poziomy z Q434).
+  - Uwagi do Stawu: mgła słaba, nad mostkiem niewidoczna; odwiedzane miejsca mają kwitnąć.
+  - Zakres tego kroku: tylko ogród 1, bez pozostałych ogrodów i bez przejścia między ogrodami.
+- **Mapa** `assets/generated/garden-dawn-meadow.png` (`--size 2K`, 2752×1536; prompt `garden-dawn-meadow.txt`; wzorce: mapa Stawu `garden-lily-pond.webp`, mapa krainy v8, `tiles.png`): 0,143124 USD, bez poprawki. WebP `assets/lands/garden-dawn-meadow.webp`.
+- **Miejsca i poziomy** (każde przejście odsłania jedno miejsce):
+
+  | Przejście | Odsłania |
+  |---|---|
+  | wejście do ogrodu → poziom 1 | pole maków w porannej rosie |
+  | 1 → 2 | pagórek dzwonków i stokrotek |
+  | 2 → 3 | pasieka wśród kwitnącego wrzosu |
+  | 3 → 4 | stara studnia oplątana powojem |
+  | 4 → 5 | dzika wiśnia w pełnym rozkwicie |
+
+  - Po poziomie 5 ogrodnik wyrusza na mapę krainy (osobna scena, poza tym krokiem).
+  - Na mapie pasieka leży przy drodze przed studnią, więc kolejność 3 i 4 jest zamieniona względem listy Tomasza.
+- **Ścieżka** na mapie tworzy pętlę (dolny odcinek wraca do wejścia). Droga ogrodnika idzie środkową odnogą wokół pagórka, górą obok pasieki, za daszkiem studni do wiśni i nie używa dolnego odcinka.
+  - Gęste punkty z koloru piasku, wygładzone, sprawdzone nakładką ze stopami.
+  - Daszek studni zasłania ogrodnika idącego za studnią: nowy element `occluders` (wycinek mapy nad postacią).
+- **Mgła wyraźna:** gęstsza, z miękką poświatą, kilka plam nad każdym nieodkrytym miejscem (także pierwszym), z dala od drogi do miejsca.
+- `ogrod.html`:
+  - 5 przejść, „Odtwórz wszystkie po kolei”;
+  - etykieta „Wejście do ogrodu” / „Poziom n” → „Poziom n+1”;
+  - napis „Poziom n · Łąka o świcie” nad nazwą miejsca, „Odkryte n z 5 miejsc ogrodu”;
+  - 5 podglądów tła gry (Q435);
+  - współrzędne w `assets/lands/garden-dawn-meadow.json`.
+- Mapa Stawu (`garden-lily-pond.*`) zostaje w paczce jako materiał szkicu (wzorzec stylu mapy Łąki); strona już jej nie używa.
+
+## Szkic ogrodu „Staw z liliami”: nowy model postępu (2026-11-27, poza rewizją)
+
+- Tomasz: „tak” na Q433–Q435, zgoda na mapę ogrodu do 0,30 USD. Nowy model:
+  - kraina = 4 ogrody, 12 poziomów;
+  - ogród = 3 poziomy i własna malowana mapa z 3 elementami do odsłonięcia;
+  - poziom co 800 punktów.
+  - Zasada „do połowy drogi” i 12 postojów na mapie krainy (przeróbka 4 A2) przestają obowiązywać. Strony A2 i A3 bez zmian w tym kroku.
+- **Nowa strona `ogrod.html`** (link „Ogród (szkic)” w pasku narzędzi):
+  - wybór przejścia „Poziom 1 → 2”, „Poziom 2 → 3”, „Poziom 3 → ogród ukończony” oraz „Odtwórz wszystkie po kolei”;
+  - oś czasu i opis sekund przeliczane dla wybranego przejścia; `?step=k` otwiera przejście k.
+- **Przejście poziomu:**
+  - plansza odpływa w płatki, przygaszone tło gry rozjaśnia się w mapę ogrodu;
+  - ogrodnik idzie środkiem ścieżki od wejścia albo od poprzedniego miejsca do kolejnego miejsca pod mgłą;
+  - staje, obraca się przodem, podnosi rękę; dopiero wtedy mgła nad miejscem się rozwiewa; opuszcza rękę;
+  - napis „Poziom n · Staw z liliami” nad nazwą miejsca i „Odkryte k z 3 miejsc ogrodu”;
+  - kamera ustawia kadr wokół odkrytego miejsca, wraca przygaszenie, plansza wraca.
+  - Czasy: 9,1 s (1 → 2), 11,6 s (2 → 3, jeden obrót na zakręcie), 11,7 s (3 → ukończony).
+- **Ostatnie przejście** kończy się odjazdem kamery na cały ogród i zapowiedzią „Dalej: mapa krainy Wiosenna Łąka” (droga do kolejnego ogrodu, scena A2), bez powrotu planszy.
+- **Tło gry (Q435):** fragment mapy ogrodu wokół ostatnio odsłoniętego miejsca, przygaszony i lekko rozmyty pod planszą (na poziomie 1: wejście do ogrodu). Na stronie są 3 podglądy tła po poziomach.
+- **Mapa ogrodu** (`--size 2K`, 2752×1536):
+  - `assets/generated/garden-lily-pond.png` (prompt `garden-lily-pond.txt`, wzorce: mapa krainy v8, `tiles.png`): 0,141996 USD — pomost był na środku stawu, przy końcu ścieżki (nierówne odstępy);
+  - poprawka `garden-lily-pond-v2.png` (prompt `garden-lily-pond-v2.txt`, wzorce: v1, mapa v8): 0,14166 USD — pomost przeniesiony na górny lewy brzeg, w połowie drogi;
+  - razem 0,283656 USD. WebP `assets/lands/garden-lily-pond.webp`.
+- **Miejsca** (w kolejności ścieżki): 1 Mostek nad strumieniem, 2 Pomost z łódką, 3 Różana altana.
+  - Współrzędne wejścia, miejsc, postojów, mgły i ścieżki są w `assets/lands/garden-lily-pond.json`.
+  - Ścieżka: gęste punkty z koloru piasku, na mostku środkiem pomostu, sprawdzone nakładką ze stopami postaci.
+  - Mgła leży tylko nad miejscami, z dala od drogi do nich.
+
+## Szkic A2, przeróbka 4: każde przejście poziomu Wiosennej Łąki (2026-11-27, poza rewizją)
+
+- Tomasz chce zobaczyć przejście każdego poziomu, żeby sprawdzić, że ogrodnik idzie drogą po kolei, a nie zawsze do tego samego miejsca.
+- **Wybór przejścia** w `przejscie-poziomu.html`: przyciski 1 → 2 … 11 → 12 oraz „Odtwórz wszystkie po kolei” (przejścia jedno po drugim, przerwa 0,9 s na planszy). Oś czasu, opis sekund i suwak przeliczają się dla wybranego przejścia. Parametr `?lv=n` otwiera przejście n → n + 1.
+- **Zasada drogi (Q427, ogród trwa 2 poziomy):**
+  - poziom nieparzysty stoi w ogrodzie (punkt `stop`), parzysty w połowie długości łuku odcinka do następnego ogrodu;
+  - przejście na poziom parzysty: z ogrodu przez pierwszą połowę odcinka; mgła nad następnym ogrodem zostaje; obrót przodem, ręka w górę, napis „Poziom n · ogród” bez „Nowy ogród”; krótsze (6,5–8,1 s);
+  - przejście na poziom nieparzysty: od połowy drogi do nowego ogrodu, pełna sekwencja z A2 (staje, przodem, ręka, mgła się rozwiewa, napis „Nowy ogród · Poziom n · ogród”, nowe tło); 8,5–10,8 s;
+  - na starcie mapa w stanie poziomu: ogrody do bieżącego odkryte, dalsze pod mgłą (dodana mgła nad Kwietną ścianą), ślad kwiatów na całej przebytej drodze.
+- Dotychczasowy przykład 4 → 5 szedł z Kwietnej ściany do Stawu w jednym kroku; teraz 4 → 5 idzie od połowy odcinka 2 → 3 (przy nawrocie ścieżki) do Stawu z liliami.
+- `assets/lands/map-spring-meadow-v6.json`:
+  - nowy odcinek `6-7` (leśna ścieżka od polany świetlików w głąb lasu, granica krainy) — połowa tego odcinka to postój poziomu 12;
+  - `levels`: punkty postoju poziomów 1–12, połowy liczone skryptem w połowie długości łuku krzywej Catmulla-Roma;
+  - poziomy 6 i 10 stoją blisko siebie przy rozwidleniu nad stawem, bo droga do polany świetlików wraca przez to rozwidlenie (układ mapy).
+- Linie nowości poziomów (akcent ramy przy nowym ogrodzie, dekoracja przy drugim poziomie) są treścią przykładową szkicu.
+- Bez generowania obrazów. Zmiana krainy (A3) bez zmian.
+
+## Szkic A3: zmiana krainy (2026-11-27, poza rewizją; baza r7.4 + szkice A1, A2)
+
+- Brief Lidera A3 (Tomasz: „ok, rób A3”): klikalny szkic sceny zmiany krainy, awans z poziomu 12 (Noc świetlików, ostatni ogród Wiosennej Łąki) na poziom 13 (Różana brama, pierwszy ogród Letniego Różanego Ogrodu).
+  - Nowa strona `zmiana-krainy.html`, link „Zmiana krainy (szkic)” w pasku narzędzi podglądu (`BG.previewToolbar`).
+  - Manifest, stany, ID i fixtury r7.4 bez zmian.
+- Decyzje: spektakularniej niż przejście poziomu, ok. 16 s (Q430); gra w całości przy każdej zmianie krainy, bez przyspieszania (Q431); plansza się nie czyści (Q428).
+- **Przebieg (16,4 s):**
+  - rozkwit planszy w płatki 0–3 s;
+  - mapa wiosny 1,5 s; ogrodnik idzie do polany świetlików 2,0–3,5 s, przodem 3,65 s;
+  - kamera wznosi się nad całą krainą 3,7–5,3 s, przebyta ścieżka rozbłyskuje złotem 3,9–5,3 s;
+  - przejście pór roku 5,3–7,6 s: lato rozlewa się od złotej ścieżki (maska wzdłuż ścieżki), kwiaty lata wzdłuż ścieżki, złota godzina → słońce lata, płatki wiśni → płatki róż; mgła lata od 6,9 s;
+  - kamera opada 7,6–8,7 s; ogrodnik wchodzi do Różanej bramy 8,5–10,3 s;
+  - przodem 10,5 s, ręka w górę 10,82 s, mgła nad Różaną bramą rozwiewa się 11,0–12,5 s, ręka w dół 12,6 s;
+  - etykieta 12,7 s, napis „Nowa kraina · Letni Różany Ogród · Poziom 13 · Różana brama” u dołu kadru 12,9–14,9 s, nowe kwiaty od 13,4 s;
+  - mapa gaśnie 14,3 s, plansza wraca 14,6–15,4 s, klocki przebarwiają się falą od środka na letnie kafle 15,1–16,3 s (mak → róża, słonecznik → lilia tygrysia, stokrotka → rumianek, kropla → hortensja, wrzos → lawenda), także w trójce.
+- **Mapa Letniego Różanego Ogrodu** (`--size 2K`, 2752×1536):
+  - `assets/generated/map-summer-rose-garden.png` (prompt `map-summer-rose-garden.txt`, wzorce: mapa v8, `tiles-summer.png`, `bg-summer-desktop.webp`): 0,143194 USD — w prawym górnym rogu niebo i horyzont, ścieżka z rozgałęzieniami;
+  - poprawka `map-summer-rose-garden-v2.png` (prompt `map-summer-rose-garden-v2.txt`, wzorce: v1, mapa v8, kafle lata): 0,1444502 USD — niebo zniknęło tylko częściowo (pas mgły i wzgórz u góry), rozgałęzienia zostały; użyta, bo lepsza od v1.
+  - Razem 0,2876442 USD. WebP `assets/lands/map-summer-rose-garden.webp`.
+  - Ogrody lata: Różana brama, Lawendowe pole, Fontanna hortensji, Staw lilii tygrysich, Rumiankowe wzgórze, Różana altana.
+- **Ścieżka lata** w `assets/lands/map-summer-rose-garden.json`: odcinek od wejścia na mapę do Różanej bramy, gęste punkty (co ok. 15–25 px), sprawdzone nakładką ze stopami postaci; dalsze odcinki (krok A4) nieodczytane. Wiosna: ostatni kawałek odcinka 5 → 6 z `map-spring-meadow-v6.json`.
+- Dźwięk tylko na osi czasu: fanfara krainy, muzyka wiosny → lata, dzwonki, akord krainy.
+
+## Szkic A2, przeróbka 3: ogrodnik po ścieżce, ręka przed mgłą (2026-11-27, poza rewizją)
+
+- Tomasz: „ogrodnik nie idzie po ścieżce, kwiaty nie trafiają na ścieżkę, robi jakieś skróty; jak dojdzie, to niech najpierw się obróci wprost, podniesie rękę, mgła się wtedy rozchodzi, a jak się rozejdzie, to wtedy pokazujemy opis poziomu”.
+- **Ścieżka:** `assets/lands/map-spring-meadow-v6.json` ma teraz gęste punkty środka ścieżki (co ok. 15–25 px) dla wszystkich odcinków 1 → 6, a stopy przy ogrodach leżą na środku ścieżki.
+  - Środek pasa piasku wykryty z koloru na obrazie 2K wzdłuż normalnych do prowadnicy (`tmp/tasks/BLG-22/work/r73/path/trace.cjs`), sprawdzony nakładkami.
+  - Ręcznie poprawione: 1 → 2 (słoneczna trawa ma kolor piasku), fragment nad labiryntem i leśna ścieżka do polany (cień).
+  - Odcinek 2 → 3: 40 punktów, z łukiem spod furtki, nawrotem i mostkiem; postać i kwiaty śladu są na piasku (`tmp/tasks/BLG-22/work/r73/sciezka-nakladka.png`).
+- **Ruch:** krzywa Catmulla-Roma przez te punkty, stała prędkość wzdłuż długości łuku (prędkość z przeróbki 2), ruszanie i hamowanie po 0,3 s na odcinku.
+  - Zakręty z obrotem bez zmian w zasadzie (zawrócenie w poziomie ≥ 20 px).
+  - Marsz 2,7–4,73 s, obrót 4,73–5,37 s, marsz 5,37–6,21 s, obrót 6,21–6,85 s, mostek i brzeg stawu 6,85–8,3 s.
+  - Kwiaty śladu na tej samej krzywej, 6 px od środka (było 9).
+- **Koniec sceny (13,4 s):**
+  - 8,3 s staje (mgła cała), oddech 0,2 s;
+  - 8,5 s półobrót, 8,62 s przodem;
+  - 8,82 s podnosi rękę;
+  - 9,0–10,5 s mgła nad stawem rozwiewa się (ręka w górze cały czas);
+  - 10,6 s opuszcza rękę;
+  - 10,7–11,2 s etykieta, 10,9–12,9 s napis (nowość od 11,4 s);
+  - mapa gaśnie 12,3–13,1 s, plansza wraca 12,6–13,4 s;
+  - powtórka ×3 ok. 5,1 s.
+- Czasy końca w kodzie liczone od dojścia (`ARR`, `TURN_AT`, `HAND_UP`, `LIFT`, `GONE`, `HAND_DOWN`, `PILL`, `TITLE`, `FADE`, `BACK`); oś czasu i opis na stronie przeliczone. Bez generowania.
+
+## Szkic A2, przeróbka 3: mgła rozwiewa się po dojściu (2026-11-27, poza rewizją)
+
+- Tomasz: „mgła się rozchodzi za szybko, powinna dopiero jak ogrodnik dojdzie, chwilę zaczeka, mgła się rozchodzi, a ogrodnik patrzy na wprost i podnosi rękę. Reszta ok.”
+- **Nowy koniec sceny (12,5 s zamiast 11,9 s):**
+  - dojście do stawu 7,32 s, mgła nad stawem jeszcze cała;
+  - czekanie 7,32–8,22 s: ogrodnik stoi i lekko oddycha (bez obrotu do stawu);
+  - mgła nad stawem rozwiewa się 8,22–9,72 s, staw rozbłyskuje od 8,22 s;
+  - w tym czasie ogrodnik odwraca się przodem (półobrót 8,22 s, przodem 8,33 s) i od 8,5 s podnosi rękę, ręka w górze do 9,72 s, potem stoi przodem;
+  - etykieta 9,8–10,3 s; napis u dołu 10,0–12,0 s, nowość od 10,5 s;
+  - mapa gaśnie 11,4–12,2 s, plansza wraca 11,7–12,5 s;
+  - powtórka ×3 ok. 4,2 s.
+- Oś czasu i opis na stronie przeliczone; moment mgły i ręki w kodzie: `LIFT` = 8220 ms, `LIFT_MS` = 1500 ms.
+- Mgła nad stawem nieco węższa przy mostku (plamy przesunięte w lewo), żeby ogrodnik na mostku i przy jego stopie nie wchodził w mgłę; sprawdzone na klatkach mostka (6,9 s) i czekania (7,8 s). Mgła dalej miękka. Bez generowania.
+
+## Szkic A2, przeróbka 3: mapa 2K i miękka mgła (2026-11-27, poza rewizją)
+
+- Uwagi Tomasza po teście v6:
+  - „widzę chmury, a nie mgłę, które za dużo zasłaniają, lepsza była mgła”;
+  - „mgła powinna zasłaniać mniej, żeby ogrodnik idący po drodze nie wchodził w chmury”;
+  - kwiaty na deskach mostka zostają.
+- **Mgła:** malowane chmury `fog-1…4.webp` zastąpione miękką, półprzezroczystą mgłą CSS w duchu wersji z v3, ale tylko nad samymi nieodkrytymi ogrodami.
+  - Tabela `FOG` w scenie: elipsy w pikselach mapy. Staw 4 plamy, labirynt 3, Ogród o zmroku 1, polana 2.
+  - Mgła trzyma się z dala od ścieżki i od postaci idącej ścieżką (postać sięga 92 px nad stopy).
+  - Rozwiewa się nad stawem bliżej (przesunięcie 70 px, skala 1,4 zamiast 160 px i 1,7).
+  - Kolorów mapy poza ogrodami nie gasi.
+  - Sprawdzone na klatkach marszu, obu zakrętów, mostka i pauzy, na mac-wide i iphone-standard.
+- **Mapa 2K** (`process image generate --size 2K`):
+  - v7 (`map-spring-meadow-v7.txt`: prompt v6 z wzorcem układu v6, kafle i arkusz ogrodnika): 2752×1536, ale model wmalował w mapę dwie postacie ogrodnika (z wzorca postaci) — odrzucona.
+  - Poprawka v8 (`map-spring-meadow-v8.txt`: wzorce mapa v6 i kafle, bez arkusza ogrodnika, „no people”): 2752×1536, bez postaci, układ jak v6 (siatka sprawdzona) → `assets/lands/map-spring-meadow-v8.webp`.
+  - Rysowana w polu 1376×768, więc współrzędne z `map-spring-meadow-v6.json` obowiązują bez zmian. Przy przybliżeniu kamery obraz jest ostry.
+- **Obrazy z generatora w tym kroku:**
+  - `map-spring-meadow-v7.png`: 0,142916 USD;
+  - `map-spring-meadow-v8.png`: 0,142374 USD;
+  - razem 0,28529 USD.
+- Usunięte nieużywane: `assets/lands/fog-1…4.webp`, `assets/lands/map-spring-meadow-v6.webp`. `assets/generated/fog-clouds.png` i `map-spring-meadow-v6.png` z pochodzeniem zostają.
+
+## Szkic A2, przeróbka 3: mapa od zera i malowana mgła (2026-11-27, poza rewizją)
+
+- Tomasz: „ok” na oba kroki — mapa od zera bez wzorca układu oraz malowana mgła zamiast białych plam CSS. Limit kroku 0,60 USD.
+- **Mapa:**
+  - `assets/prompts/map-spring-meadow-v4.txt`: opis 6 miejsc w tej samej kolejności, kręta ścieżka, złota godzina, długie cienie, głębokie nasycone kolory, połyski. Jedyny wzorzec: arkusz kafli `assets/generated/tiles.png`, bez map i teł.
+  - v4: żywa, ale ścieżka rozlewa się w szerokie place, a staw jest podwójny.
+  - Poprawka v5 (`map-spring-meadow-v5.txt`, wzorzec układu v4 + arkusz ogrodnika dla stylu): model oddał niemal ten sam obraz.
+  - Poprawka v6 (`map-spring-meadow-v6.txt`, bez wzorca układu; wzorce: kafle i arkusz ogrodnika): jedna wąska ścieżka, jeden staw, głębokie światło, świecąca polana świetlików, malowana faktura.
+  - Wybrana v6 (bije v3: kontrast, głębia, szczegóły) → `assets/lands/map-spring-meadow-v6.webp`.
+- **Współrzędne v6** w nowym pliku `assets/lands/map-spring-meadow-v6.json`, odczytane z siatki 1,3–2×; `map-spring-meadow.json` dalej opisuje mapę v1.
+  - Ścieżka 2 → 3 na v6 zawraca dwa razy: spod furtki w prawo, w górę do mostka, przez mostek w prawo i prawym brzegiem stawu.
+  - `walkPlan` wyznacza zakręty sam: zawrócenie w poziomie o co najmniej 20 px.
+  - Marsz 2,7–4,52 s, obrót 4,52–5,16 s, marsz 5,16–5,74 s, obrót 5,74–6,38 s, marsz przez mostek 6,38–7,32 s, obrót do stawu 7,32–7,96 s, stoi do 8,6 s, potem przodem i macha.
+  - Prędkość i długość kroku jak w przeróbce 2. Reszta osi czasu bez zmian (napis 9,4 s, scena 11,9 s).
+- **Malowana mgła:**
+  - `assets/generated/fog-clouds.png`: 4 chmury na czarnym tle, prompt `assets/prompts/fog-clouds.txt`, wzorzec stylu: mapa v6.
+  - Wycięte do `assets/lands/fog-1.webp` … `fog-4.webp` z przezroczystością z jasności (opis w `assets/lands/derived.json`).
+  - Każdy nieodkryty ogród ma 4 chmury zamiast białych plam CSS. Nad stawem rozwiewają się (6,2–8,06 s), reszta dryfuje.
+- Na iphone-standard kadr pauzy przesunięty bliżej ogrodnika (ogrodnik nie stoi przy krawędzi).
+- **Obrazy z generatora w tym kroku:**
+  - `map-spring-meadow-v4.png`: 0,140688 USD;
+  - `map-spring-meadow-v5.png`: 0,141742 USD;
+  - `map-spring-meadow-v6.png`: 0,143648 USD;
+  - `fog-clouds.png`: 0,139266 USD;
+  - razem 0,565344 USD.
+- Usunięty `assets/lands/map-spring-meadow-v3.webp` (scena go już nie używa); `assets/generated/map-spring-meadow-v2/v3.png` z pochodzeniem zostają.
+
+## Szkic A2, przeróbka 3: żywa mapa (2026-11-27, poza rewizją)
+
+- Tomasz o mapie: „czemu mapa jest taka mdła, bez kontrastów i życia… mapa to nie tło, to ma być żywe: żywe kolory, barwy, ultra głębokie kolory i szczegóły, coś premium mega”.
+  - Przyczyna: prompt v1 dopasowywał mapę do miękkiego gwaszu teł gry, a tła mają celowo spokojny środek pod planszę.
+- **Nowy prompt** `assets/prompts/map-spring-meadow-v2.txt`. Bez teł jako wzorca.
+  - Wzorce: obecna mapa wyłącznie dla układu („far too pale… repaint much more vivid”) oraz arkusz kafli `assets/generated/tiles.png` dla żywych kolorów gry.
+  - Treść: nasycone kolory, kontrast światła i cienia, złota godzina, połyski na wodzie, bogate detale, mgła tylko przy łące.
+- **Poprawka** `assets/prompts/map-spring-meadow-v3.txt`: wzorzec układu v2, mocniejsze światło złotej godziny, długie cienie, głębsze cienie, ostrzejsze krawędzie. v3 jest nieco głębsza od v2 i to ją używa scena.
+- **Obrazy z generatora:**
+  - `assets/generated/map-spring-meadow-v2.png`: 0,141796 USD;
+  - `assets/generated/map-spring-meadow-v3.png`: 0,141708 USD;
+  - razem 0,283504 USD, proporcja 16:9, ok. 1376×768 (opcji rozmiaru nadal brak).
+- WebP sceny: `assets/lands/map-spring-meadow-v3.webp` (opis w `assets/lands/derived.json`).
+  - Układ miejsc i ścieżek jest ten sam co w v1, więc `map-spring-meadow.json` nie zmienił współrzędnych, tylko opis.
+  - `map-spring-meadow.webp` (v1) zostaje: jest wzorcem w pochodzeniu `gardener-walk` i `gardener-turn`.
+- **Scena:**
+  - mgła nad nieodkrytymi ogrodami szybciej zanika na brzegu i ma chłodniejszy odcień;
+  - usunięta ogólna biała mgiełka na brzegach mapy (`.lt-haze`), która zmywała kolory odkrytych części;
+  - ciepła poświata winiety zmniejszona z 0,22 do 0,1.
+
+## Szkic A2, przeróbka 3: obrót, pauza przy stawie, napis u dołu (2026-11-27, poza rewizją)
+
+- Uwagi Tomasza:
+  1. Napis wchodził za wcześnie i zasłaniał miejsce, do którego doszedł ogrodnik.
+  2. Na zakręcie ogrodnik skokowo odbijał się lustrzanie; zamiast tego ma najpierw spojrzeć na wprost, potem obrócić się i iść dalej.
+  3. Mapa za miękka — czeka na opcję rozmiaru w `process image generate`, mapy nie generowano.
+- Scena 11,9 s zamiast 9,3 s; oś czasu na stronie w sekundach rzeczywistych (funkcja `T` z przeróbki 2 to teraz tożsamość). 0–3,4 s bez zmian.
+- **Marsz:** odcinek do zakrętu 2,7–5,44 s, obrót 5,44–6,08 s, odcinek do stawu 6,08–7,24 s. Czas ruchu nadal 3,9 s, dzielony według długości odcinków (600 i 256 px mapy). Każdy odcinek rusza i hamuje.
+- **Obrót na zakręcie:** półobrót, stoi 3/4, przodem 180 ms, stoi 3/4 w lewo, półobrót w lewo. Lustro przełącza się dopiero po klatce „przodem”.
+  - Zakręt jest jeden: nawrót w najdalej wysuniętym w prawo punkcie ścieżki 2 → 3.
+  - Kierunek wynika z odcinka, nie z próbki ruchu, więc prawie pionowy fragment ścieżki nie daje już mignięcia w drugą stronę.
+- **Krok:** klatka chodu i kołysanie zależą od przebytej drogi, więc stopy nie ślizgają się przy ruszaniu i hamowaniu. W bezruchu postać lekko oddycha.
+- **Pauza przy stawie:**
+  - Mgła nad stawem rozwiewa się 6,2–8,06 s. Kamera 6,9–8,2 s ustawia ogrodnika i staw razem w górnej części kadru, potem lekko dryfuje.
+  - Od zniknięcia mgły do napisu jest ok. 1,3 s spokoju.
+  - 8,4–8,9 s zmienia się etykieta na górze. 8,6 s ogrodnik odwraca się przodem, od 8,78 s macha.
+- **Napis** 9,4–11,4 s u dołu kadru (wznosi się z dołu), iskry wokół napisu, nowość od 9,9 s; nie zasłania ogrodnika ani stawu.
+- **Zakończenie:** mapa gaśnie 10,8–11,6 s, plansza wraca 11,1–11,9 s. Powtórka ×3 ok. 4,0 s.
+- **Obraz z generatora:** `assets/generated/gardener-turn.png`.
+  - Prompt `assets/prompts/gardener-turn.txt`, wzorce `assets/generated/gardener-walk.png` i `assets/lands/map-spring-meadow.webp`, proporcja 16:9.
+  - Koszt 0,142212 USD, bez poprawki.
+  - Arkusz ma 4 klatki: stoi 3/4, półobrót z krokiem, przodem, przodem macha.
+  - Pasek `assets/lands/gardener-turn.webp` (opis w `assets/lands/derived.json`), postać tej samej wysokości co w chodzie.
+- Manifest, stany, ID i fixtury r7.4 bez zmian.
+
+## Szkic A2, malowany ogrodnik (2026-11-27, poza rewizją)
+
+- Po doładowaniu konta: `assets/generated/gardener-walk.png` z generatora (prompt `assets/prompts/gardener-walk.txt`, wzorzec stylu `assets/lands/map-spring-meadow.webp`, 21:9), 0,139608 USD, bez poprawki. Arkusz ma 6 spójnych klatek chodu.
+- Pasek klatek `assets/lands/gardener-walk.webp` (opis w `assets/lands/derived.json`). W `przejscie-poziomu.html` malowana postać zastępuje ogrodnika SVG: klatki zmieniają się skokowo (cykl 570 ms przy wydłużonym marszu), lekkie kołysanie, obrót w stronę marszu, cień; postać ok. 92 px mapy (na ekranie ok. 130–150 px) i idzie nad mgłą, więc jest czytelna przy kamerze.
+- Mapa 2× czeka na opcję rozmiaru w `process image generate` (Lider procesu).
+
+## Szkic A2, przeróbka 2 (2026-11-27, poza rewizją)
+
+- Tomasz: „zrób premium, przejście ludzika po mapie trochę wolniejsze … o 50% dłuższe”. Marsz ogrodnika 2,7–6,6 s (3,9 s zamiast 2,6 s), spokojniejszy krok; wszystko po marszu przesunięte o +1,3 s, scena 9,3 s (zastępuje „ok. 8 s” z Q430; powtórka ze stuknięciem nadal ×3). Oś czasu na stronie przelicza warstwy funkcją `T`.
+- Rozkwit na początku wzmocniony bez generowania: płatki wylatują z kafli planszy falą od środka (kolor pola), flara światła z poświatą, migoczące iskry unoszą się z dołu, duże rozmyte płatki na pierwszym planie (głębia), 7 kwiatów z malowanych płatków.
+- Ogrodnik (SVG) większy o ok. 45% do czasu malowanej postaci.
+- `assets/lands/map-spring-meadow.json`: wszystkie odcinki ścieżki odczytane z siatki w powiększeniu 2× (1 → 2, 2 → 3, 3 → 4, 4 → 5, 5 → 6), nowe punkty postoju przy ogrodach; uwaga, że mostek prowadzi na wodę, a polana świetlików jest osiągalna tylko północną ścieżką.
+- **Nie zrobione (wymaga obrazów):** malowana postać ogrodnika — prompt `assets/prompts/gardener-walk.txt` (arkusz 6 klatek chodu w jednym rzędzie, 21:9, wzorzec stylu: mapa) gotowy, generator odmówił: OpenRouter 402 („requires at least $1.00 in balance for image output”), bez obrazu i bez kosztu. Mapa 2×: `process image generate` nie przekazuje rozdzielczości wyjścia (tylko `aspect`), więc obraz ma zawsze ok. 1376×768; 2× wymaga opcji rozmiaru w komendzie (zmiana procesu) albo kilku obrazów-kafli mapy (ok. 4 × 0,14 $).
+
+## Szkic A2, przeróbka: przejście poziomu na mapie krainy (2026-11-27, poza rewizją)
+
+- Uwagi Tomasza do szkicu A2: scena ma być premium, nie mechaniczna; zamiast kółek połączonych kreską — malowana mapa świata, po której ogrodnik faktycznie idzie, z mgłą nieodkrytych terenów. Q430 i Q431 bez zmian.
+- `przejscie-poziomu.html` przerobiona: rozkwit z malowanych płatków w ciepłym, miękkim świetle (0,2–3,4 s), mapa Wiosennej Łąki wyłania się (2,2–2,9 s), ogrodnik z animacją kroku idzie ścieżką z Kwietnej ściany do Stawu z liliami, za nim rozkwitają kwiaty (2,7–5,3 s), kamera płynnie za nim podąża (wygładzenie, wyprzedzenie), mgła nad stawem rozwiewa się (4,9–6,3 s), kamera przybliża staw (5,2–6,4 s), etykieta poziomu zmienia się przed napisem (5,0–5,5 s), napis i nowość (5,6–7,5 s), mapa gaśnie, plansza wraca (6,9–8,0 s). Krzywe ruchu na każdym odcinku osobno (bez liniowych przejść). Usunięta zielona falista linia i stara mapa SVG.
+- **Mapa krainy** (trwały element świata, także ekran podróży w kroku A4): `assets/generated/map-spring-meadow.png` z generatora (prompt `assets/prompts/map-spring-meadow.txt`, wzorce stylu `bg-dawn-meadow-desktop.webp`, `bg-lily-pond-desktop.webp`, `bg-hedge-desktop.webp`), WebP `assets/lands/map-spring-meadow.webp`; współrzędne 6 miejsc i ścieżki w `assets/lands/map-spring-meadow.json` (odcinek 2 → 3 dokładny, pozostałe przybliżone).
+- **Kafle zimy** w `krainy.html` zamiast notki o braku: `assets/generated/tiles-winter.png` z generatora (prompt `tiles-winter.txt`), wycinki `assets/lands/tile-winter-*.webp` (gwiazda betlejemska, przebiśnieg, ciemiernik, krokus, jaśmin zimowy); opis w `assets/lands/derived.json`.
+- Obrazy z generatora w tej przeróbce: 2 (mapa 0,143516 USD, kafle zimy 0,141896 USD; razem 0,285412 USD), bez ponowień.
+
+## Szkic A2: przejście poziomu (2026-11-27, poza rewizją; baza r7.4 + szkic A1)
+
+- Brief Lidera A2: klikalny szkic sceny przejścia poziomu (Q430: osobne, spektakularne wydarzenie zamiast karty, ok. 8 s, gra stoi; Q431: pierwsze przejście ogrodu w całości, od drugiego stuknięcie przyspiesza, nie pomija). Nowa strona `przejscie-poziomu.html` (link „Przejście poziomu (szkic)” w pasku narzędzi podglądu, `BG.previewToolbar`); manifest, stany, ID i fixtury r7.4 bez zmian.
+- Scena „Poziom 5 · Staw z liliami” (kraina 1 ma 6 ogrodów po 2 poziomy, więc 4 → 5 to przejście z Kwietnej ściany do Stawu z liliami): plansza odpływa (0–0,8 s), rozkwit z promieniami, kwiatami, płatkami i motylami (0,5–3,6 s), mapa podróży z przelotem znacznika i zapalaniem ścieżki (2,4–5,2 s), napis i linia nowości (4,8–7,2 s), przenikanie tła (5,0–6,2 s), nowa etykieta poziomu (6,2–6,8 s), powrót planszy (7,0–8,0 s). Powtórka: stuknięcie przyspiesza całą scenę ×3. Strona ma przełącznik mac-wide / iphone-standard, suwak klatki i oś czasu warstw W1–W8 i dźwięku.
+- Grafika: istniejące tła ogrodów (6 motywów), płatki i kafel; mapa, droga, znacznik ogrodnika, kwiaty, motyle i ikona nowości to własne SVG/CSS. **Bez wywołań generatora.** Dźwięku prototyp nie odtwarza — miejsca fanfary `level-up` i dzwonków opisuje oś czasu.
+
+## Szkic A1: krainy (2026-11-27, poza rewizją; baza r7.4)
+
+- Brief Lidera A1: szybki podgląd wyglądu 4 krain do oceny gustu przez Tomasza. Nowa strona `krainy.html` (link „Krainy (szkic)” w pasku narzędzi podglądu, `BG.previewToolbar`); manifest, stany, ID i fixtury r7.4 bez zmian.
+- Krainy: 1 Wiosenna Łąka (obecna gra, kafle i tło Łąki o świcie), 2 Letni Różany Ogród (róża, lilia tygrysia, rumianek, lawenda, hortensja), 3 Złoty Sad (dalia, chryzantema, rudbekia, aster, zawilec), 4 Szronowy Ogród (tło; kafli brak).
+- **Obrazy z generatora** (`process image generate`, model google/gemini-3-pro-image, pochodzenie w `assets/generated/<obraz>.json`, prompty w `assets/prompts/`): `tiles-summer.png`, `tiles-autumn.png` (wzorzec stylu `assets/generated/tiles.png`), `bg-summer-desktop.png`, `bg-autumn-desktop.png`, `bg-winter-desktop.png` (wzorce stylu `bg-dawn-meadow-desktop.webp`, `bg-lily-pond-desktop.webp`). Razem 5 obrazów, 0,706 USD. `tiles-winter` nie powstał: OpenRouter odpowiedział 402 (brak środków na koncie) przy pierwszym wsadzie i dwóch ponowieniach — bez obrazu i bez kosztu.
+- Wycinki WebP w `assets/lands/` (opis i luminancje w `assets/lands/derived.json`). Arkusze kafli mają po 8 kafli; wybrane 5 z promptu.
+
 ## r7.4
 
 - Rewizja bazowa: `r7.3` (w `prototype/` pod Gitem przed tą zmianą). Rewizja docelowa: `r7.4`.

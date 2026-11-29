@@ -1,0 +1,9 @@
+Game art asset sheet: four separate soft clouds of magical mist, painted for a premium mobile garden game, to be laid over a world map to hide undiscovered places.
+
+The attached image is the game's world map: paint the mist in exactly the same hand-painted storybook style, with the same soft brush texture and the same warm golden-hour light from the upper left, so it belongs on that map.
+
+The four mist clouds: thick, fluffy, rounded billowing mist banks seen from above, each a different organic shape (one wide and low, one round and puffy, one long and drifting, one with several small curls), white and pale ivory with warm golden sunlit edges on the upper left, soft lavender-blue and cool grey-blue shading on the lower right, with soft wispy edges that fade out gradually. Dense and opaque in the middle, so they fully hide what is below.
+
+Layout: the four clouds arranged in a 2 by 2 grid, each centered in its own quarter, clearly separated with wide empty space between them, none touching the edges of the image or each other.
+
+Background: plain flat pure black (#000000) everywhere around the clouds, no gradient, no texture, no stars, no ground, no scenery. No text, no letters, no numbers, no frame, no grid lines, no watermark.

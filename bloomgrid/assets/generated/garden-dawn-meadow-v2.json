@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single hidden garden, \"Meadow at Dawn\", seen from a high bird's-eye view with a gentle isometric tilt, a close, detailed view of one garden. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nAttached reference: the previous version of this garden. Keep exactly its painting style, palette, sunrise light, level of detail, the look of the narrow stone-edged sandy footpath and the look of the five blooming places, but use a NEW, simpler layout described below.\n\nLight and color: soft golden sunrise light from the upper left, dew sparkling on petals and grass, long soft cast shadows to the lower right. Deep saturated jewel-tone colors, juicy greens, glowing rim light on petals. No grey or white haze over the garden.\n\nLayout:\n- ENTRANCE GATE at the bottom center-left, in the foreground: a small wooden garden gate set in a low flowering hedge that runs along the bottom edge of the picture.\n- EXIT GATE at the top center-right, in the far background: an arch of climbing roses and green vines in a hedge along the top edge, through which the path leads on beyond the garden.\n- ONE single path of warm sandy earth edged with small stones goes from the entrance gate to the exit gate, gently winding in a soft S-curve up through the picture. No loops, no circles around anything, no branches, no forks, no dead ends, never turning back, never hidden under trees, nothing built over the path (no roofs, no arches over the path except the exit gate itself).\n- Five blooming places stand BESIDE the path (alternating left and right of it), never on it and never over it, each with open lawn around it, at EQUAL distances from each other along the path, from near to far:\n  1. close to the entrance: a field of red poppies sparkling with morning dew;\n  2. a small round hill covered with bluebells and white daisies;\n  3. an old stone well wrapped in flowering bindweed (morning glory), standing on the lawn a little away from the path;\n  4. a few wooden beehives among blooming purple heather;\n  5. right before the exit gate: a wild cherry tree in full pink-white blossom with petals drifting — the most spectacular place.\nNothing else as large as these places; between them meadow grass and small wildflowers.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures, no animals except tiny bees and butterflies. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-dawn-meadow-v2.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/garden-dawn-meadow.png",
+      "sha256": "1a09c743d40075a981c469111dd7f9c423971e48fae66fb0f6509dcc153e7b58"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 32.891,
+  "cost_usd": 0.141242,
+  "at": "2026-11-27T23:24:42+01:00",
+  "images": [
+    "prototype/assets/generated/garden-dawn-meadow-v2.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-dawn-meadow-v2.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

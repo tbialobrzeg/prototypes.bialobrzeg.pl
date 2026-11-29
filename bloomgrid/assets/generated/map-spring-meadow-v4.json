@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium world map illustration for a mobile garden puzzle game: the enchanted land \"Spring Meadow\" seen from a high bird's-eye view with a gentle isometric tilt. This map is the hero artwork of the game world: vivid, deep, dramatic and alive. AAA mobile game key art quality, ultra-detailed, crisp sharp edges.\n\nThe attached image shows the game's flower tiles: use it only as a reference for how rich, saturated and glossy the game's colors are. Do not copy its content or layout.\n\nLight and color: dramatic low golden-hour sun from the upper left. Long, clearly cast shadows stretch to the lower right behind every tree, hedge, wall, fence, cottage and the bridge. Strong contrast between glowing warm sunlit areas (gold, amber, bright lime green) and deep cool shade (rich blue-green, teal, violet). Deep saturated jewel-tone colors everywhere, juicy greens, glowing rim light on leaves and petals, backlit translucent foliage, bright sparkling sun glints on the water. No grey or white haze over the land; colors stay clear and deep from edge to edge. Only a thin golden morning mist lies over the meadow in the bottom-left corner.\n\nRich hand-painted detail: individual flowers in many colors, pebbles and stones edging the path, thatched roofs with visible straw texture, brick walls, tree bark, leaves, lily pads and blossoms, grass tufts, fence planks, small butterflies.\n\nLayout: one continuous landscape with rolling hills, groves, a winding stream, a few thatched cottages, an orchard and vegetable plots. A single clear winding footpath of warm sandy earth, edged with small stones and flowers, meanders through the whole land and visits six distinct garden places, in this order along the path:\n1. bottom-left corner: \"Meadow at Dawn\" — an open wildflower meadow with daisies, red poppies and dandelions, thin golden morning mist;\n2. lower-left of center: \"Flower Wall\" — an old brick garden wall covered with vivid pink climbing roses, with a little wooden gate the path passes by;\n3. exact center: \"Lily Pond\" — a round pond of deep clear turquoise water with pink water lilies, a small arched wooden bridge and reeds; the path passes along its right side;\n4. right of center: \"Hedge Maze\" — a deep green hedge labyrinth with a white stone fountain in the middle;\n5. upper-right: \"Dusk Garden\" — a garden with a wooden pergola, glowing lanterns and red and coral roses;\n6. top-center: \"Firefly Glade\" — a forest clearing under tall dark trees, deeper and cooler in tone, with tiny glowing fireflies.\nEach place is a clearly recognisable landmark of similar size with open space around it. The path is clearly visible all the way from place 1 to place 6 and is never hidden under trees.\n\nThe map is seen from above, so there is no sky and no horizon. No text, no letters, no labels, no numbers, no compass, no legend, no map border, no paper edge, no frame, no UI elements, no characters, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/map-spring-meadow-v4.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/tiles.png",
+      "sha256": "1f57cc9a23f50253e18c0e4e3a4a27fea222471366a0f76d0f7dbf9456ddb962"
+    }
+  ],
+  "aspect": "16:9",
+  "size": null,
+  "seconds": 20.468,
+  "cost_usd": 0.140688,
+  "at": "2026-11-27T20:44:54+01:00",
+  "images": [
+    "prototype/assets/generated/map-spring-meadow-v4.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/map-spring-meadow-v4.png",
+      "width": 1376,
+      "height": 768
+    }
+  ],
+  "text": null
+}

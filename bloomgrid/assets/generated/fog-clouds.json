@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Game art asset sheet: four separate soft clouds of magical mist, painted for a premium mobile garden game, to be laid over a world map to hide undiscovered places.\n\nThe attached image is the game's world map: paint the mist in exactly the same hand-painted storybook style, with the same soft brush texture and the same warm golden-hour light from the upper left, so it belongs on that map.\n\nThe four mist clouds: thick, fluffy, rounded billowing mist banks seen from above, each a different organic shape (one wide and low, one round and puffy, one long and drifting, one with several small curls), white and pale ivory with warm golden sunlit edges on the upper left, soft lavender-blue and cool grey-blue shading on the lower right, with soft wispy edges that fade out gradually. Dense and opaque in the middle, so they fully hide what is below.\n\nLayout: the four clouds arranged in a 2 by 2 grid, each centered in its own quarter, clearly separated with wide empty space between them, none touching the edges of the image or each other.\n\nBackground: plain flat pure black (#000000) everywhere around the clouds, no gradient, no texture, no stars, no ground, no scenery. No text, no letters, no numbers, no frame, no grid lines, no watermark.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/fog-clouds.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/map-spring-meadow-v6.png",
+      "sha256": "fd7579b546489cf302fec698b259d623e7dfbd7635ebc08a74d10708a1032d2d"
+    }
+  ],
+  "aspect": "16:9",
+  "size": null,
+  "seconds": 19.325,
+  "cost_usd": 0.139266,
+  "at": "2026-11-27T20:48:32+01:00",
+  "images": [
+    "prototype/assets/generated/fog-clouds.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/fog-clouds.png",
+      "width": 1376,
+      "height": 768
+    }
+  ],
+  "text": null
+}

@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "The attached image is a potted plant icon from a cozy garden block-puzzle game. Create a set of four game icons in exactly the same art style: polished casual mobile game, glossy, juicy and candy-like, extra saturated colors with strong gradients, thick darker outline, bright soft highlights, crisp clean edges, readable at 64 pixels.\n\nThe four icons show ONE plant at four stages of being watered back to life, WITHOUT any pot: each plant grows out of the same small rounded mound of dark rich soil at its bottom (the soil mound is identical in all four, same size, same position at the bottom center of its quarter). Arrange the four plants side by side in one horizontal row, evenly spaced, each centered in its own quarter of the image, all standing on the same baseline near the bottom edge, none touching each other or the image edges.\n\nFrom left to right:\n1. Withered: a thin stem bent over and drooping to the side, two small dry curled leaves in faded olive and brown, a small closed bud hanging down with brownish dry tips. Muted, tired colors.\n2. Reviving: the stem stands straight up again, three fresh lime-green leaves, a closed plump pink bud pointing up, a tiny glint of water on one leaf.\n3. Opening: taller stem, four glossy emerald and lime leaves, the flower half open, five pink to magenta petals starting to unfold around a golden center.\n4. Full bloom: the tallest stem, five plump glossy leaves, one big open flower facing the viewer with five broad rounded petals shading from bright pink to deep magenta, a glowing golden-yellow center with small dots, a small sparkle near the flower.\n\nThe plants are tall and slender relative to the soil mound: the full-bloom plant is about three times as tall as it is wide. Front view, no perspective, on a plain flat pure white background, no shadow on the background. No pot, no vase, no container, no text, no letters, no numbers, no watermark, no tiles, no frames.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/plant-stages-sheet.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/plant-4-flower.png",
+      "sha256": "ccd1b9fdb718d3ff5dab6770144ce59e9b1f1433d1b3b7dc92c58e1ed7cd94ca"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 25.326,
+  "cost_usd": 0.141078,
+  "at": "2026-11-28T11:34:04+01:00",
+  "images": [
+    "prototype/assets/generated/plant-stages-sheet.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/plant-stages-sheet.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

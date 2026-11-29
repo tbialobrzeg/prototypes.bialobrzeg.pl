@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single magical frozen water garden, \"Ice Pond\", seen from a high bird's-eye view with a gentle isometric tilt, a close, detailed view of one garden. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nThe attached image is a detail of this game's art (a meadow garden in spring). Match exactly its painting style, level of detail and the look of the narrow stone-edged sandy footpath and the stones along it. Use it ONLY for the painting style and the path: its green spring lawn, its light and its layout do NOT apply here; the season, colors and layout of this new picture are described below.\n\nLight and color: a bright winter midday, clear sun from the upper left, crisp cool blue shadows to the lower right, brilliant sparkles on ice and snow. Snow and ice everywhere, but the picture is full of deep, rich color: ice in deep turquoise, sapphire and teal with glowing light inside, snow in luminous blues and lilacs with warm golden sunlit edges, scarlet dogwood stems, golden-yellow winter jasmine, ruby and plum hellebores, deep evergreen pines. Rich and jewel-like, not pastel, not grey, no white haze, no washed-out colors.\n\nCharacter of this garden: a garden of frozen ponds: deep turquoise ice with frozen bubbles and swirls under its surface, snowy banks, frosted reeds and colorful winter stems. A large frozen pond fills the left part of the picture and a second one fills the right part; the path runs on a snowy bank between them. Clearly different from a snowy woodland, a holly courtyard or a night garden.\n\nLayout (very important):\n- A low snow-covered stone wall with red berry bushes runs along the whole bottom edge of the picture. In it, at the bottom center, is the ENTRANCE: an open small wooden gate.\n- A row of snowy pine trees and frosted shrubs runs along the whole top edge. Between them, at the top center, is the EXIT: an open wooden gate between two snowy stone posts.\n- ONE single narrow footpath of warm sandy earth, swept clear of snow and edged with small stones, goes from the entrance gate up to the exit gate in a simple wide S-shape along the bank between the ponds: from the entrance it bends up to the left, then crosses the middle of the picture to the right, then bends up to the left again and ends at the exit gate at the top center. It is ONE single continuous line with exactly two ends (the entrance gate and the exit gate): no loops, no circles, no branches, no forks, no dead ends, no second path, no side paths, no path going around any place, no bridges and no paths on the ice; the path never crosses water or ice and never passes under or through any arch, door, gate or building except the entrance gate and the exit gate. The warm sandy path stays clearly visible against the snow along its whole length.\n- Five places lie directly BESIDE the path, each one right at the stone edging of the path, on the bank or on the ice touching the bank, close enough to touch from the path, but never on the path, never over it and never blocking it; they are spaced evenly along the path, in this order from the entrance:\n  1. lower right, just right of the path near the entrance: frosted golden reeds and cattails at the edge of the right pond, with plum and ruby hellebores blooming in the snow of the bank;\n  2. lower left, left of the path: a small wooden jetty on the left pond, dusted with snow, with a red wooden sled and a pair of old skates on it; it starts at the bank beside the path and no path leads onto it;\n  3. middle right, right of the path: a little cluster of magical crystal ice flowers growing out of the ice of the right pond close to the bank, glowing turquoise and violet from inside;\n  4. middle left, left of the path: a snowy islet at the edge of the left pond, a few steps from the bank, with bright scarlet dogwood stems and arching branches of golden winter jasmine; no path leads to it;\n  5. upper right, right of the path, just before the exit gate: a frozen waterfall pouring over a rocky ledge into the right pond in great cascades of turquoise and sapphire ice, with long glittering icicles and rainbow sparkles where the sun hits it — the most spectacular place.\nBetween the places only snow, frosted grass, low shrubs and smooth ice; nothing else large.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures, no snowmen, no statues, no animals except one or two tiny birds. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-ice-pond.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/tmp/tasks/BLG-22/work/r73/swiat/ref/ref-meadow-v3-path.png",
+      "sha256": "e5c3c6a5dbbcad0faee97e913688e81e09128af11ad95a69720367a5dc1aeb04"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 28.573,
+  "cost_usd": 0.142454,
+  "at": "2026-11-28T02:20:09+01:00",
+  "images": [
+    "prototype/assets/generated/garden-ice-pond.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-ice-pond.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

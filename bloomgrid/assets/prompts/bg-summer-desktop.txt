@@ -1,0 +1,9 @@
+Background illustration for a cozy garden block-puzzle game. The attached images are a style and palette reference only (existing backgrounds of this game): match their soft gouache / storybook painting style, flat layered shapes, visible brush texture and cheerful, polished casual-game quality, but do not copy or draw any of their objects.
+
+Theme: "Summer Rose Garden" — a sunny summer garden at golden afternoon: warm blue sky with a few soft clouds, a white arched pergola covered in climbing roses hinted at one side edge, lavender borders, tall lilies, chamomile and hydrangea bushes along the bottom and side edges, a few bees and a butterfly near the top corners, warm haze over distant soft green hills in the middle.
+
+Composition: the large central area must stay calm, simple and slightly darker and less saturated — only soft distant shapes and gentle sky there, darker towards the center so bright game pieces stand out — because the game board and glossy pieces are placed on top of it. Keep all the detail near the edges and corners. The picture must also work when cropped from the sides to a narrower frame, so put detail near the top and bottom edges as well. Gentle vignette.
+
+Do not draw any game tiles, rounded squares, square flower icons, buttons, boards, frames or grids anywhere; flowers grow naturally on stems. No text, no letters, no UI elements, no watermark.
+
+The painting must be full-bleed: it fills the whole picture edge to edge, with no white or paper margin, no painted border, no frame and no blank corners.

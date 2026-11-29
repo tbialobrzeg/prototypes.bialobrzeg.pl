@@ -1,0 +1,19 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Character sprite sheet for a cozy garden game: a walk cycle of one small friendly gardener character. The attached image is the game's world map: paint the character in exactly the same soft gouache / storybook style, palette, outline softness and warm light, so the character looks like it belongs on that map.\n\nThe character: a cheerful young gardener seen from the side in a slight three-quarter view from above (matching the map's gentle top-down tilt), walking to the right. Wide-brimmed straw hat with a red ribbon, short brown hair, rosy cheeks, a sage-green shirt with rolled sleeves, a cream canvas apron with a pocket, brown trousers, small brown boots, holding a small light-blue watering can in the front hand. Simple, rounded, readable shapes with clear silhouette, so it reads well when small.\n\nLayout: exactly 6 frames of one smooth walk cycle (contact, down, passing, up, contact with the other leg, passing), arranged in one single horizontal row, left to right, evenly spaced with clear empty space between frames, every frame the same size and scale, the character standing on the same baseline in every frame, full body visible, feet included. Only the legs, arms and a slight up-and-down body bob change between frames; the character's face, clothes, hat and colors are identical in all frames.\n\nPlain flat pure white background, no ground, no shadow, no scenery, no text, no letters, no numbers, no frame borders, no grid lines, no watermark.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/gardener-walk.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/lands/map-spring-meadow.webp",
+      "sha256": "dd4049d6f66e49d3e06fd10aa9fea8bce99f112340d2f6914d7f885c3ba7ee29"
+    }
+  ],
+  "aspect": "21:9",
+  "seconds": 17.341,
+  "cost_usd": 0.139608,
+  "at": "2026-11-27T19:44:31+01:00",
+  "images": [
+    "prototype/assets/generated/gardener-walk.png"
+  ],
+  "text": null
+}

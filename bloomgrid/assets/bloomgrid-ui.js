@@ -56,6 +56,8 @@
     /* r7: muzyka — nuta ósemkowa; wyciszona — ta sama nuta przekreślona ukośną kreską (z jasnym obrysem, czytelna na kremowym przycisku). */
     'music-on': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="3.1" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15.1" rx="3.1" ry="2.5" fill="currentColor"/></svg>',
     'music-off': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="3.1" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15.1" rx="3.1" ry="2.5" fill="currentColor"/><path d="M3.5 3.5 20.5 20.5" stroke="#F2DDB4" stroke-width="4.4" stroke-linecap="round"/><path d="M3.5 3.5 20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    /* r8: pauza — dwie pionowe kreski (element.game.pause). */
+    pause: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="11.5" y="3" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>',
     'no-fit': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M6 18 18 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
   };
   BG.icon = function (name, size) {
@@ -68,24 +70,24 @@
   /* Tła z R-5.4: ekran startowy i wyzwanie dnia (data modulo 3). */
   BG.BACKGROUNDS = ['blossom-wall', 'garden-dusk', 'hedge'];
   BG.HOME_BACKGROUND = 'blossom-wall';
-  /* r6 (Q147, Q148): krąg 6 motywów poziomów gry klasycznej. Poziom n ma motyw CIRCLE[(start + n − 1) mod 6].
-     r7.1 (Q237, „dzień w podróży”): kolejność Łąka o świcie, Kwietna ściana, Staw z liliami, Żywopłot, Ogród o zmroku, Noc świetlików;
-     start 0 (Q219: motyw wynika wyłącznie z poziomu, poziom 1 ma inne tło niż ekran startowy). */
-  BG.CIRCLE = ['dawn-meadow', 'blossom-wall', 'lily-pond', 'hedge', 'garden-dusk', 'firefly-night'];
+  /* r8: krąg 6 motywów poziomów (r6–r7.1, BG.CIRCLE, BG.motifOf) usunięty — gra klasyczna ma tło ogrodu podróży (BG.gardenBackdrop). */
   /* r7.4 (Q394–Q402, R-2.11; zastępuje progi Q197/Q371): nowy poziom co 10X = 800 punktów — poziom = 1 + ⌊wynik / 800⌋; próg awansu na poziom k + 1 to 800 · k. */
   BG.levelThreshold = function (k) { return 10 * R.X * k; };
   BG.levelOf = R.levelOf;
-  BG.motifOf = function (start, level) { return BG.CIRCLE[(start + level - 1) % BG.CIRCLE.length]; };
-  BG.assets = ['assets/bloomgrid-mark.svg', 'assets/img/home-hero.webp', 'assets/img/board-frame.webp', 'assets/img/cell-empty.webp', 'assets/img/slot.webp', 'assets/img/card.webp',
+  BG.assets = ['assets/bloomgrid-mark.svg', 'assets/lands/gardener-walk.webp', 'assets/lands/gardener-turn.webp', 'assets/img/board-frame.webp', 'assets/img/cell-empty.webp', 'assets/img/slot.webp', 'assets/img/card.webp',
     'assets/img/btn-primary.webp', 'assets/img/btn-secondary.webp', 'assets/img/btn-danger.webp', 'assets/img/icon-home.webp', 'assets/img/badge-combo.webp', 'assets/img/badge-coin.webp',
     'assets/img/daily-ribbon.webp', 'assets/img/daily-sun-cap.webp', 'assets/img/daily-card.webp',
     /* r7.3 (Q355, Q358): kwiatek Podlewania w 3 stopniach (0 kropelek kiełek, 1 pąk, 2 kwiat); listki, mały złoty kwiat i zwiędła roślina usunięte. */
     'assets/img/plant-1.webp', 'assets/img/plant-3.webp', 'assets/img/plant-4.webp',
+    'assets/img/plant-pot.webp', 'assets/img/plant-stage-1.webp', 'assets/img/plant-stage-2.webp', 'assets/img/plant-stage-3.webp', 'assets/img/plant-stage-4.webp',
     /* r7.3: ostre obrazy powiększonego kwiatka wskaźnika w święcie pełnego podlania (pąk, kwiat, złoty kwiat; wycinki z tych samych
        oryginałów, 352×384). */
     'assets/img/plant-3-big.webp', 'assets/img/plant-4-big.webp', 'assets/img/plant-5-big.webp']
     .concat(['poppy', 'sun', 'leaf', 'drop', 'berry'].reduce(function (a, c) { return a.concat(['assets/img/tile-' + c + '.webp', 'assets/img/tile-' + c + '-s.webp', 'assets/img/petal-' + c + '.webp']); }, []))
-    .concat(BG.CIRCLE.reduce(function (a, b) { return a.concat(['assets/img/bg-' + b + '-phone.webp', 'assets/img/bg-' + b + '-desktop.webp']); }, []));
+    /* r8: tła z kręgu motywów tylko dla ekranu startowego i wyzwania dnia (BG.BACKGROUNDS); gra klasyczna ma tło ogrodu (component.garden-backdrop).
+       Kafle krain 2–4 (Q424, szkic A1): assets/lands/tile-<pora>-<kwiat>.webp. */
+    .concat(BG.BACKGROUNDS.reduce(function (a, b) { return a.concat(['assets/img/bg-' + b + '-phone.webp', 'assets/img/bg-' + b + '-desktop.webp']); }, []))
+    .concat(['summer-rose', 'summer-lily', 'summer-chamomile', 'summer-lavender', 'summer-hydrangea', 'autumn-dahlia', 'autumn-chrysanthemum', 'autumn-rudbeckia', 'autumn-aster', 'autumn-anemone', 'winter-poinsettia', 'winter-snowdrop', 'winter-hellebore', 'winter-crocus', 'winter-jasmine'].map(function (t) { return 'assets/lands/tile-' + t + '.webp'; }));
   /* Tło wyzwania dnia (Q104): wyliczane z daty ciągu (RRRR-MM-DD): numer dnia od 1970-01-01 modulo 3 w kolejności BG.BACKGROUNDS. */
   BG.dailyBackground = function (iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -258,8 +260,9 @@
         var self = this;
         tray.forEach(function (p, i) {
           slots[i].replaceChildren();
-          slots[i].setAttribute('data-variant', p ? 'filled' : 'empty');
-          if (!p) { slots[i].append(h('span', { 'class': 'bg-sr' }, o.S.slot_empty_sr)); self.pieces[i] = null; return; }
+          /* r8.4: trójka jest zawsze pełna (R-1.1, Q442) — wariant slotu empty i tekst slot_empty_sr usunięte. */
+          slots[i].setAttribute('data-variant', 'filled');
+          if (!p) { self.pieces[i] = null; return; }
           var pe = makePiece(p, i);
           slots[i].append(pe); self.pieces[i] = pe;
         });
@@ -323,11 +326,15 @@
      (component.full-watering), potem 0 i nadmiar. o: { drops 0–3, S, elementId } */
   BG.comboBadge = function (o) {
     var drops = Math.max(0, Math.min(3, o.drops || 0)), stage = BG.plantStage(drops);
-    var plant = h('span', { 'class': 'bg-plant', 'data-img': String(stage) },
-      h('img', { src: 'assets/img/plant-' + stage + '.webp', alt: '', draggable: 'false' }));
+    /* r8.2 (Tomasz 2026-11-28): podlewanie ożywia kwiatek — ta sama doniczka, nad nią roślina w 4 stanach (0 kropelek uschnięta,
+       1 odżywa, 2 rozwija się, 3 pełny rozkwit), większa niż doniczka i wychodząca ponad pigułkę; nowy stan wyrasta (BG.fx.grow). */
+    var plant = h('span', { 'class': 'bg-plant', 'data-img': String(stage), 'data-growth': String(drops + 1) },
+      h('img', { 'class': 'bg-plant-grow', src: 'assets/img/plant-stage-' + (drops + 1) + '.webp', alt: '', draggable: 'false' }),
+      h('img', { 'class': 'bg-plant-pot', src: 'assets/img/plant-pot.webp', alt: '', draggable: 'false' }));
     var dropEls = h('span', { 'class': 'bg-drops', 'aria-hidden': 'true' }, [0, 1, 2].map(function (i) { return h('span', { 'class': 'bg-drop', 'data-full': i < drops ? 'true' : 'false', html: BG.dropSVG(i < drops) }); }));
-    return h('div', { 'class': 'bg-combo', 'data-component-id': 'component.combo-badge', 'data-element-id': o.elementId, 'data-stage': stage, 'data-drops': drops },
-      plant, dropEls, h('span', { 'class': 'bg-sr' }, BG.fmt(o.S.watering_sr, { d: drops })));
+    /* r8 (szkic Konewki, Tomasz 2026-11-28: jeden element): wariant with-can — kwiatek, kropelki, strzałka i przycisk Konewki (BG.canButton) w jednej pigułce. */
+    return h('div', { 'class': 'bg-combo' + (o.can ? ' has-can' : ''), 'data-component-id': 'component.combo-badge', 'data-element-id': o.elementId, 'data-variant': o.can ? 'with-can' : null, 'data-stage': stage, 'data-drops': drops },
+      plant, dropEls, h('span', { 'class': 'bg-sr' }, BG.fmt(o.S.watering_sr, { d: drops })), o.can ? h('span', { 'class': 'bg-combo-arrow', 'aria-hidden': 'true' }) : null, o.can || null);
   };
 
   /* r7.3 (Q368): podpis karty punktów mówi tylko, co gracz zrobił — bez rachunku pól: „1 linia”, „3 linie naraz”, „5 linii naraz”,
@@ -369,9 +376,10 @@
       if (p.empty) { c.head = S.card_empty_head; c.headId = 'praise'; c.variant = 'empty-garden'; }
       else if (o.praise) { c.head = S[BG.PRAISE_TEXT[o.praise]]; c.headId = 'praise'; c.variant = o.praise; c.rung = String(({ great: 1, wonderful: 2, amazing: 3, paradise: 4 })[o.praise] || 0); }
     } else if (step === 'drops') { c.head = BG.dropsLabel(S, o.gain); c.headId = 'drops'; c.sub = S.card_drops_hint; }
-    else if (step === 'full') { c.head = S.full_watering; c.headId = 'full'; c.num = '+' + BG.num(6 * R.X * (o.count || 1), loc); c.sub = S.card_full_sub; }
+    /* r8 (Q425, korekta Tomasza 2026-11-28): Pełne podlanie daje Konewkę zamiast +480; przy pełnym zapasie (3) karta mówi, że najpierw trzeba użyć jednej. */
+    else if (step === 'full') { c.head = S.full_watering; c.headId = 'full'; c.variant = o.cansGain ? 'can' : 'can-full'; c.num = o.cansGain ? S.card_can_gain : BG.fmt(S.card_can_full, { n: R.CANS_MAX }); c.sub = o.cansGain ? S.card_can_sub : S.card_can_full_sub; }
     else if (step === 'record') { c.head = S.new_record; c.headId = 'record'; c.num = BG.num(o.score, loc); }
-    else if (step === 'level') { c.head = S.card_level_head; c.headId = 'level'; c.num = String(o.level.n); c.sub = S.motifs[o.level.motif]; }
+    else if (step === 'level') { c.head = S.card_level_head; c.headId = 'level'; c.num = String(o.level.n); c.sub = o.level.name; }
     return c;
   };
   /* r7.3, korekta Q366 (Tomasz zaakceptował sekcję katalogu „Komunikaty chwilowe”): osiem kart, każda z własną ilustracją (data-art 1–8),
@@ -401,13 +409,15 @@
     /* 4 · Pusta grządka: mini-plansza w drewnianej ramie rozkwita płatkami falą od środka; złota poświata. */
     4: function () { var cells = ''; for (var i = 0; i < 16; i++) { var r = Math.floor(i / 4), c = i % 4, ring = Math.max(Math.abs(r - 1.5), Math.abs(c - 1.5)); cells += '<span class="mcx-cell">' + ((i * 7) % 3 !== 1 ? mcImg('petal-' + MC_COLS[(i * 3) % 5] + '.webp', 'mcx-bloom', 'animation-delay:' + Math.round(ring * 140) + 'ms;transform:rotate(' + ((i * 47) % 360) + 'deg)') : '') + '</span>'; } return '<span class="mcx-glow gold"></span><div class="mcx-board">' + cells + '</div>'; },
     /* 5 · kropelki: konewka podlewa pąk w doniczce, dwie krople w locie, pod spodem licznik kropelek po ruchu (z 3). */
-    5: function (o) { var n = Math.max(0, Math.min(3, o.dropsAfter != null ? o.dropsAfter : (o.gain || 1))); return '<span class="mcx-glow blue"></span>' + mcImg('plant-3-big.webp', 'mcx-pot') + '<svg class="mcx-can" viewBox="0 0 64 44"><path d="M10 14h26l4 24H14z" fill="#5FB0E8" stroke="#145C9E" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 20l20-10 3 4-21 13" fill="#5FB0E8" stroke="#145C9E" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 14c0-9 18-9 18 0" fill="none" stroke="#145C9E" stroke-width="3" stroke-linecap="round"/><path d="M16 22h16" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/></svg><span class="mcx-drop d1">' + BG.dropSVG(true) + '</span><span class="mcx-drop d2">' + BG.dropSVG(true) + '</span><span class="mcx-meter">' + [0, 1, 2].map(function (i) { return '<span class="bg-drop' + (i === n - 1 ? ' is-new' : '') + '">' + BG.dropSVG(i < n) + '</span>'; }).join('') + '</span>'; },
-    /* 6 · Pełne podlanie: kwiat rozkwita z pąka w złoty kwiat na złotych promieniach, rozbłysk płatków (girlanda na ramce karty). */
-    6: function () { return '<span class="mcx-rays gold"></span><span class="mcx-glow gold"></span>' + [3, 4, 5].map(function (s) { return mcImg('plant-' + s + '-big.webp', 'mcx-plant p' + s); }).join('') + '<span class="mcx-burst">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = i / 8 * Math.PI * 2; return mcImg('petal-' + MC_COLS[i % 5] + '.webp', 'mcx-bpetal', '--dx:' + Math.round(Math.cos(a) * 46) + '%;--dy:' + Math.round(Math.sin(a) * 40 - 14) + '%;--rot:' + (i * 50) + 'deg;animation-delay:' + (500 + i * 20) + 'ms'); }).join('') + '</span>'; },
+    5: function (o) { var n = Math.max(0, Math.min(3, o.dropsAfter != null ? o.dropsAfter : (o.gain || 1))); return '<span class="mcx-glow blue"></span>' + mcImg('plant-3-big.webp', 'mcx-pot') + BG.canIcon({ cls: 'mcx-can' }) + '<span class="mcx-drop d1">' + BG.dropSVG(true) + '</span><span class="mcx-drop d2">' + BG.dropSVG(true) + '</span><span class="mcx-meter">' + [0, 1, 2].map(function (i) { return '<span class="bg-drop' + (i === n - 1 ? ' is-new' : '') + '">' + BG.dropSVG(i < n) + '</span>'; }).join('') + '</span>'; },
     /* 7 · nowy rekord: złoty puchar z gwiazdą w wieńcu laurowym, konfetti z płatków, błysk przez puchar. */
     7: function () { var g = 'mcxg7-' + (++mcUid); return '<span class="mcx-rays soft"></span><svg class="mcx-cup" viewBox="0 0 80 80"><defs><linearGradient id="' + g + '" x1="0" x2="1"><stop offset="0" stop-color="#E9A23A"/><stop offset=".45" stop-color="#FFE48A"/><stop offset="1" stop-color="#C9851A"/></linearGradient></defs><path d="M14 20c-12 2-10 22 8 22M66 20c12 2 10 22-8 22" fill="none" stroke="#B5730E" stroke-width="4" stroke-linecap="round"/><path d="M20 12h40c0 24-6 36-20 38C26 48 20 36 20 12z" fill="url(#' + g + ')" stroke="#8A5206" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 50h8v10h-8z" fill="#E9A23A" stroke="#8A5206" stroke-width="2.4"/><path d="M26 60h28l3 10H23z" fill="#7A3A10" stroke="#4A2008" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 20l3.6 7.4 8 .7-6 5.3 1.8 7.9L40 37.2l-7.4 4.1 1.8-7.9-6-5.3 8-.7z" fill="#fff8d0" stroke="#B5730E" stroke-width="1.4"/><path d="M8 66c4-12 10-20 18-24M72 66c-4-12-10-20-18-24" fill="none" stroke="#3E8E3A" stroke-width="3" stroke-linecap="round"/><g fill="#5DBB4A" stroke="#2E6E2A" stroke-width="1">' + [0, 1, 2].map(function (i) { return '<ellipse cx="' + (10 + i * 4) + '" cy="' + (60 - i * 7) + '" rx="5" ry="2.6" transform="rotate(-50 ' + (10 + i * 4) + ' ' + (60 - i * 7) + ')"/><ellipse cx="' + (70 - i * 4) + '" cy="' + (60 - i * 7) + '" rx="5" ry="2.6" transform="rotate(50 ' + (70 - i * 4) + ' ' + (60 - i * 7) + ')"/>'; }).join('') + '</g><path class="mcx-shine" d="M26 14l6 0-8 28-4 0z" fill="#fff" opacity=".55"/></svg>' + [0, 1, 2, 3, 4, 5].map(function (i) { return mcImg('petal-' + MC_COLS[(i + 1) % 5] + '.webp', 'mcx-confetti', 'left:' + (6 + i * 16) + '%;--rot:' + ((i % 2 ? 1 : -1) * (160 + i * 30)) + 'deg;top:' + [4, 64, 20, 72, 8, 58][i] + '%;animation-delay:' + (i * 90) + 'ms'); }).join(''); },
-    /* 8 · nowy poziom: okno w łuku, w którym ogród poprzedniego poziomu przechodzi w ogród nowego (miniatury teł motywów). */
-    8: function (o) { var n = o.level.n, old = BG.motifOf(0, Math.max(1, n - 1)); return '<span class="mcx-rays soft"></span><span class="mcx-window"><span class="mcx-scene old" style="background-image:url(' + MC_IMG + 'bg-' + old + '-phone.webp)"></span><span class="mcx-scene new" style="background-image:url(' + MC_IMG + 'bg-' + o.level.motif + '-phone.webp)"></span></span>' + mcSpark('mcx-spark', 'right:4%;top:2%') + mcSpark('mcx-spark s2', 'left:2%;bottom:14%'); }
+    /* 8 · nowy poziom (r8): okno w łuku, w którym miejsce poprzedniego poziomu przechodzi w miejsce nowego — wycinki map ogrodów
+       (o.level.from / o.level.to: { img, at }), bez teł kręgu motywów r7. */
+    8: function (o) { var sc = function (f, cls) { return '<span class="mcx-scene ' + cls + '" style="background-image:url(' + f.img + ');background-size:auto 300%;background-position:' + (f.at[0] / 13.76).toFixed(1) + '% ' + (f.at[1] / 7.68).toFixed(1) + '%"></span>'; };
+      return '<span class="mcx-rays soft"></span><span class="mcx-window">' + sc(o.level.from || o.level.to, 'old') + sc(o.level.to, 'new') + '</span>' + mcSpark('mcx-spark', 'right:4%;top:2%') + mcSpark('mcx-spark s2', 'left:2%;bottom:14%'); },
+    /* 9 · Pełne podlanie (r8, zastępuje kartę 6 „+480”): trzy kropelki wlatują do dużej konewki (component.watering-can-icon z „+1”), promienie, iskry. */
+    9: function (o, c) { return '<span class="mcx-rays gold"></span><span class="mcx-glow blue"></span>' + BG.canIcon({ cls: 'mcx-bigcan', plus: c.variant === 'can' ? '+1' : '3' }) + [0, 1, 2].map(function (i) { return '<span class="mcx-fdrop f' + i + '" style="animation-delay:' + (i * 140) + 'ms">' + BG.dropSVG(true) + '</span>'; }).join('') + mcSpark('mcx-spark', 'right:4%;top:6%') + mcSpark('mcx-spark s2', 'left:6%;bottom:10%'); }
   };
   /* Ilustracja i dźwięk (R-6.1; nazwy z source/app/sound/output/sound-output.ts) karty z treści. */
   BG.cardArt = function (o, c) {
@@ -418,13 +428,13 @@
       if (c.headId === 'praise') return { art: 2, sound: 'praise-' + c.variant };
       return { art: 1, sound: o.points && o.points.cleared > 0 ? 'line' : 'place' };
     }
-    return ({ drops: { art: 5, sound: 'watering-drop' }, full: { art: 6, sound: 'watering-grow' }, record: { art: 7, sound: 'new-record' }, level: { art: 8, sound: 'level-up' } })[step];
+    return ({ drops: { art: 5, sound: 'watering-drop' }, full: { art: 9, sound: 'watering-grow' }, record: { art: 7, sound: 'new-record' }, level: { art: 8, sound: 'level-up' } })[step];
   };
   /* Czas karty (korekta Q366): tyle, ile trzeba na przeczytanie — max(2000, 1200 + 40 ms × liczba znaków treści), zaokrąglony do 100 ms;
-     karty z największym efektem (4 Pusta grządka, 6 Pełne podlanie, 8 Nowy poziom) co najmniej 3000 ms. */
+     karty z największym efektem (4 Pusta grządka, 8 Nowy poziom, 9 Pełne podlanie — r8 zamiast 6) co najmniej 3000 ms. */
   BG.cardMs = function (c, art) {
     var n = [c.head, c.num, c.sub].filter(Boolean).join(' ').length, ms = Math.max(2000, 1200 + 40 * n);
-    if (art === 4 || art === 6 || art === 8) ms = Math.max(3000, ms);
+    if (art === 4 || art === 8 || art === 9) ms = Math.max(3000, ms);
     return Math.round(ms / 100) * 100;
   };
   BG.moveCard = function (o) {
@@ -433,7 +443,7 @@
     var head = c.head ? h('span', { 'class': 'bg-mcard-head', 'data-element-id': headIds[c.headId] || null, 'data-component-id': c.headId === 'praise' ? 'component.praise' : null, 'data-variant': c.headId === 'praise' ? c.variant : null }, c.head) : null;
     var num = c.num ? h('span', { 'class': 'bg-mcard-num', 'data-element-id': c.numId === 'points' ? ids.points : null, 'data-component-id': c.numId === 'points' ? 'component.move-points' : null }, c.num) : null;
     var sub = c.sub ? h('span', { 'class': 'bg-mcard-sub' }, c.sub) : null;
-    var garland = (a.art === 4 || a.art === 6) ? h('span', { 'class': 'mcx-garland', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { var p = i < 5 ? 'left:' + (8 + i * 21) + '%;top:-7px' : 'left:' + (8 + (i - 5) * 21) + '%;bottom:-7px'; return mcImg('petal-' + MC_COLS[i % 5] + '.webp', 'mcx-gpetal', p + ';--rot:' + (i * 61) + 'deg;animation-delay:' + (i * 60) + 'ms'); }).join('') }) : null;
+    var garland = (a.art === 4 || a.art === 9) ? h('span', { 'class': 'mcx-garland', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { var p = i < 5 ? 'left:' + (8 + i * 21) + '%;top:-7px' : 'left:' + (8 + (i - 5) * 21) + '%;bottom:-7px'; return mcImg('petal-' + MC_COLS[i % 5] + '.webp', 'mcx-gpetal', p + ';--rot:' + (i * 61) + 'deg;animation-delay:' + (i * 60) + 'ms'); }).join('') }) : null;
     var fall = a.art === 4 ? h('span', { 'class': 'mcx-fall', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5].map(function (i) { return mcImg('petal-' + MC_COLS[(i + 2) % 5] + '.webp', 'mcx-fpetal', 'left:' + (12 + i * 15) + '%;top:' + [10, 60, 25, 70, 15, 50][i] + '%;--rot:' + (i * 70) + 'deg;animation-delay:' + (i * 120) + 'ms'); }).join('') }) : null;
     return h('div', { 'class': 'bg-mcard', 'data-component-id': 'component.move-card', 'data-element-id': ids.card, 'data-step': o.step || 'points', 'data-variant': c.variant, 'data-rung': c.rung,
       'data-art': String(a.art), 'data-sound': a.sound, 'data-duration-ms': String(BG.cardMs(c, a.art)), role: 'status', 'aria-live': 'polite' },
@@ -449,7 +459,7 @@
     if (pv === 'empty-garden') pv = null;
     var points = Object.assign({}, p, { empty: ms.empty || p.empty || 0 });
     if (clear) steps.push({ step: 'points', praise: pv, points: points });
-    if (p.fullCount > 0) steps.push({ step: 'full', count: p.fullCount, dropsBefore: p.dropsBefore, dropsAfter: p.dropsAfter });
+    if (p.fullCount > 0) steps.push({ step: 'full', count: p.fullCount, dropsBefore: p.dropsBefore, dropsAfter: p.dropsAfter, cansGain: p.cansGain || 0, cansAfter: ms.cansAfter });
     else if (p.dropsGain > 0) steps.push({ step: 'drops', gain: p.dropsGain, dropsAfter: p.dropsAfter });
     if (ms.record) steps.push({ step: 'record', score: ms.score });
     if (ms.level) steps.push({ step: 'level', level: ms.level });
@@ -457,8 +467,9 @@
   };
 
   /* component.icon-button */
+  /* r8: wariant pause — pomarańczowa pigułka z ikoną i widocznym napisem (o.text), inna niż przełączniki dźwięku. */
   BG.iconButton = function (o) {
-    return h('button', merge({ type: 'button', 'class': 'bg-icon-btn', 'data-component-id': 'component.icon-button', 'data-element-id': o.elementId, 'aria-label': o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), BG.icon(o.icon || 'home'));
+    return h('button', merge({ type: 'button', 'class': 'bg-icon-btn' + (o.variant === 'pause' ? ' bg-pause-btn' : ''), 'data-component-id': 'component.icon-button', 'data-variant': o.variant || 'home', 'data-element-id': o.elementId, 'aria-label': o.text ? null : o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), BG.icon(o.icon || 'home'), o.text ? h('span', {}, o.text) : null);
   };
   /* component.sound-toggle (r5, Q143) — trwały przełącznik: aria-pressed="true" = dźwięk włączony. Prototyp dźwięku nie odtwarza. */
   /* r7: dwa przełączniki — kind 'music' (nuta, „Muzyka”) i 'effects' (głośnik, „Efekty”); data-kind = wariant katalogu music / effects. */
@@ -477,9 +488,14 @@
   };
   /* component.no-moves-step (r5, Q128–Q131) — krok końca gry: warstwa na całą powierzchnię (stuknięcie, klik albo Esc pokazuje panel od razu)
      z komunikatem nad trójką. Komunikat ustawia layout() nad górną krawędzią trójki. */
+  /* r8.4 (Q469, Q477): wariant with-cans — żaden klocek się nie mieści, ale gracz ma Konewki: ta sama tabliczka nad trójką z niebieską
+     obwódką, tekstem „Żaden klocek się nie mieści — użyj Konewki” i ikoną Konewki (component.watering-can-icon); warstwa nie przyjmuje
+     gestów (gra trwa), bez przygaszenia planszy i bez panelu końca. */
   BG.noMovesStep = function (o) {
-    var msg = h('div', { 'class': 'bg-nomoves-msg', 'data-element-id': o.elementId + '.message', role: 'status', 'aria-live': 'assertive' }, o.S.no_moves);
-    var el = h('div', merge({ 'class': 'bg-nomoves', 'data-component-id': 'component.no-moves-step', 'data-element-id': o.elementId }, ia(o)), msg);
+    var cans = o.variant === 'with-cans';
+    var msg = h('div', { 'class': 'bg-nomoves-msg', 'data-element-id': o.elementId + '.message', role: 'status', 'aria-live': cans ? 'polite' : 'assertive' },
+      cans ? h('span', { 'class': 'bg-nomoves-text' }, o.S.no_fit_cans + '\u00a0', h('span', { 'class': 'bg-nomoves-can', 'aria-hidden': 'true', html: BG.canIcon() })) : o.S.no_moves);
+    var el = h('div', merge({ 'class': 'bg-nomoves' + (cans ? ' is-cans' : ''), 'data-component-id': 'component.no-moves-step', 'data-element-id': o.elementId, 'data-variant': cans ? 'with-cans' : null }, ia(o)), msg);
     el._msg = msg;
     return el;
   };
@@ -531,20 +547,22 @@
      ostre przy powiększeniu), świeci złotą poświatą (pulsuje 2×), od 2400 ms (80%) wraca do zwykłego rozmiaru; potem zwykły obraz. 'still': stała klatka szczytu
      (powiększony złoty kwiat z poświatą). 'reduced': bez wzrostu i zmiany obrazu, tylko poświata (przezroczystość). Zwraca restore(). */
   BG.fwPill = function (pill, mode, timers, ms) {
-    var pl = pill && pill.querySelector('.bg-plant'), img = pl && pl.querySelector('img');
+    var pl = pill && pill.querySelector('.bg-plant'), img = pl && pl.querySelector('.bg-plant-grow');
     if (!pl || !img) return function () {};
     var src0 = img.getAttribute('src');
     /* Korekta Q366: rozkwit trwa tyle co karta 6 (data-duration-ms, domyślnie 3000 ms). */
     if (ms) { pill.style.animationDuration = ms + 'ms'; pl.style.animationDuration = ms + 'ms'; }
     pill.classList.add('is-fw', mode === 'still' ? 'is-fw-still' : mode === 'reduced' ? 'is-fw-reduced' : 'is-fw-anim');
-    if (mode === 'still') img.setAttribute('src', 'assets/img/plant-5-big.webp');
-    if (mode === 'anim') BG.FW_STAGES.forEach(function (s) {
-      var f = function () { img.setAttribute('src', 'assets/img/plant-' + s[1] + '-big.webp'); };
+    /* r8.2: rozkwit przechodzi przez stany rośliny do pełnego kwiatu (doniczka bez zmian). */
+    if (mode === 'still') img.setAttribute('src', 'assets/img/plant-stage-4.webp');
+    if (mode === 'anim') [[0, 3], [350, 4]].forEach(function (s) {
+      var f = function () { img.setAttribute('src', 'assets/img/plant-stage-' + s[1] + '.webp'); };
       if (s[0]) timers.push(setTimeout(f, s[0])); else f();
     });
     return function () { pill.classList.remove('is-fw', 'is-fw-still', 'is-fw-reduced', 'is-fw-anim', 'is-fw-skip'); img.setAttribute('src', src0); };
   };
-  /* component.level-label (r6, Q147, Q152) — środek nagłówka gry klasycznej: „Poziom n” i nazwa motywu; ta sama budowa co nazwa trybu wyzwania. */
+  /* component.level-label (r6, Q147, Q152; r8) — środek nagłówka gry klasycznej: „Poziom n” i nazwa ogrodu podróży (r8 zamiast nazwy motywu r7);
+     ta sama budowa co nazwa trybu wyzwania. set(n, nazwa ogrodu, id ogrodu, id krainy). */
   BG.levelLabel = function (o) {
     var num = h('span', { 'class': 'bg-level-num' }), name = h('span', { 'class': 'bg-level-name' });
     /* Zwykły tekst czytany „Poziom n: nazwa” (separator tylko dla czytnika); awans ogłasza plakietka awansu (role=status), etykieta nie ogłasza drugi raz. */
@@ -552,11 +570,11 @@
     /* r7 (Q232): na telefonach etykieta stoi w wierszu pod nagłówkiem, w jednej linii „Poziom n · ogród” (kropka środkowa widoczna tylko tam). */
     var dot = h('span', { 'class': 'bg-level-dot', 'aria-hidden': 'true' }, ' · ');
     var el = h('div', { 'class': 'bg-level', 'data-component-id': 'component.level-label', 'data-element-id': o.elementId }, num, sep, dot, name);
-    var api = { el: el, set: function (n, motif) {
-      num.textContent = BG.fmt(o.S.level, { n: n }); name.textContent = o.S.motifs[motif];
-      el.setAttribute('data-level', n); el.setAttribute('data-motif', motif);
+    var api = { el: el, set: function (n, gardenName, gardenId, landId) {
+      num.textContent = BG.fmt(o.S.level, { n: n }); name.textContent = gardenName || '';
+      el.setAttribute('data-level', n); if (gardenId) el.setAttribute('data-garden', gardenId); if (landId) el.setAttribute('data-land', landId);
     } };
-    api.set(o.level, o.motif);
+    api.set(o.level, o.gardenName, o.gardenId, o.landId);
     return api;
   };
   /* r7.3 (Q342): component.level-up-badge (plakietka awansu na wyniku) usunięty — awans jest wpisem karty ruchu (BG.moveCard). */
@@ -589,16 +607,17 @@
     var ip = o.prefix.indexOf('element.') === 0 ? o.prefix.replace('element.', 'interaction.') : null;
     var keep = BG.button({ elementId: o.prefix + 'keep', variant: 'primary', label: S.confirm_keep, interactionId: ip && ip + 'keep', action: 'tap / Escape', expected: 'zamyka dialog; gra trwa bez zmian', onClick: o.onKeep, demo: o.demoKeep });
     var end = BG.button({ elementId: o.prefix + 'end', variant: 'danger', label: S.confirm_end, interactionId: ip && ip + 'end', action: 'tap', expected: 'kończy podejście bez zapisu wyniku do rekordu; navigate screen.home', onClick: o.onEnd });
-    var card = h('div', { 'class': 'bg-card' + (o.row ? ' is-row' : ''), 'data-component-id': 'component.dialog', 'data-element-id': o.elementId, role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': tid, 'aria-describedby': bid },
-      h('h2', { id: tid }, S.confirm_title), h('p', { id: bid }, S.confirm_body), h('div', { 'class': 'bg-actions' }, keep, end));
-    card.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.onKeep) { e.preventDefault(); o.onKeep(); } });
-    return o.scrim === false ? card : h('div', { 'class': 'bg-scrim' }, card);
+    /* r8: okno z component.panel (wspólne z pauzą, samouczkiem i panelem końca gry). */
+    var el = BG.panel({ componentId: 'component.dialog', elementId: o.elementId, role: 'alertdialog', title: S.confirm_title, titleId: tid, describedBy: bid, row: o.row, scrim: o.scrim,
+      body: [h('p', { id: bid }, S.confirm_body)], actions: [keep, end] });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.onKeep) { e.preventDefault(); o.onKeep(); } });
+    return el;
   };
   /* component.game-over-panel — szablon: mode, score, record, newRecord, dailyInfo (until-midnight | new-available) (R-3.4) */
   BG.gameOverPanel = function (o) {
     var S = o.S, loc = o.loc, tid = o.elementId + '.title', p = o.prefix, ip = p.indexOf('element.') === 0 ? p.replace('element.', 'interaction.') : null;
     var newDay = o.mode === 'daily' && o.dailyInfo === 'new-available';
-    var again = BG.button({ elementId: p + 'play-again', variant: 'primary', label: S.play_again, interactionId: ip && ip + 'play-again', action: 'tap', expected: o.mode === 'daily' ? 'navigate game.daily-start (nowe podejście, ciąg bieżącej daty)' : 'navigate game.classic-start (nowa gra klasyczna; r7.3, Q364: kwiatek zachowuje kropelki — przy kropelkach game.classic-start-drops)', onClick: o.onAgain, demo: o.demoAgain });
+    var again = BG.button({ elementId: p + 'play-again', variant: 'primary', label: S.play_again, interactionId: ip && ip + 'play-again', action: 'tap', expected: o.mode === 'daily' ? 'navigate game.daily-start (nowe podejście, ciąg bieżącej daty)' : (o.againExpected || 'wejście do poziomu (element.game.level-entry), potem nowa gra klasyczna od progu najwyższego poziomu (Q418); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)'), onClick: o.onAgain, demo: o.demoAgain });
     var home = BG.button({ elementId: p + 'to-home', variant: 'secondary', label: S.to_home, interactionId: ip && ip + 'to-home', action: 'tap', expected: 'navigate screen.home', onClick: o.onHome });
     /* r5 (Q130): różnica do rekordu sprzed gry (recordBefore) — „Do rekordu zabrakło N”, przy równym wyniku „Rekord wyrównany”;
        przy nowym rekordzie plakietka „Nowy rekord!”; po podejściu innego dnia (R-3.6) bez różnicy. */
@@ -607,9 +626,10 @@
       gap = o.score === before ? h('div', { 'class': 'bg-over-gap', 'data-element-id': p + 'record-gap', 'data-variant': 'tied' }, S.record_tied)
         : o.score < before ? h('div', { 'class': 'bg-over-gap', 'data-element-id': p + 'record-gap', 'data-variant': 'gap' }, BG.fmt(S.record_gap, { n: BG.num(before - o.score, loc) })) : null;
     }
-    var card = h('div', { 'class': 'bg-card bg-over' + (o.row ? ' is-row' : ''), 'data-component-id': 'component.game-over-panel', 'data-element-id': o.elementId, 'data-variant': o.mode, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': tid, 'aria-describedby': p + 'reason' },
+    /* r8: okno z component.panel (wspólne z dialogiem, pauzą i samouczkiem). */
+    return BG.panel({ componentId: 'component.game-over-panel', elementId: o.elementId, variant: o.mode, cls: 'bg-over', row: o.row, scrim: o.scrim, titleId: tid, describedBy: p + 'reason', titleCls: 'bg-over-title',
       /* r5 (Q107): gra klasyczna to tryb domyślny — tytuł bez nazwy trybu; wyzwanie dnia z nazwą. */
-      h('h2', { id: tid, 'class': 'bg-over-title' }, o.mode === 'daily' ? S.game_over + ' · ' + S.mode_daily : S.game_over),
+      title: o.mode === 'daily' ? S.game_over + ' · ' + S.mode_daily : S.game_over, body: [
       /* r5 (Q130): powód końca — zawsze (także po podejściu innego dnia). */
       h('p', { id: p + 'reason', 'class': 'bg-over-reason', 'data-element-id': p + 'reason' }, BG.icon('no-fit', 16), h('span', {}, S.over_reason)),
       /* R-3.6 (Q44): podejście zakończone innego dnia nie zmienia rekordu — panel nie pokazuje rekordu ani „Nowy rekord!”. */
@@ -617,16 +637,16 @@
       h('div', { 'class': 'bg-over-score', 'data-element-id': p + 'score' }, BG.num(o.score, loc)),
       newDay ? null : h('div', { 'class': 'bg-over-record', 'data-element-id': p + 'record' }, (o.mode === 'daily' ? S.record_daily : S.record) + ' ' + BG.num(o.record, loc)),
       gap,
-      /* r6 (sugestia do Q151): osiągnięty poziom w panelu końca gry klasycznej. */
-      o.mode !== 'daily' && o.level ? h('div', { 'class': 'bg-over-level', 'data-element-id': p + 'level' }, BG.fmt(S.over_level, { n: o.level, name: S.motifs[o.motif] })) : null,
+      /* r6 (sugestia do Q151): osiągnięty poziom w panelu końca gry klasycznej; r8: „Poziom n · ogród” i kraina podróży zamiast motywu. */
+      o.mode !== 'daily' && o.level ? h('div', { 'class': 'bg-over-level', 'data-element-id': p + 'level' }, BG.fmt(S.over_level, { n: o.level, name: o.gardenName })) : null,
+      o.mode !== 'daily' && o.landTitle ? h('div', { 'class': 'bg-over-land', 'data-element-id': p + 'land' }, o.landTitle) : null,
       /* r7.3 (Q364, Q365): w grze klasycznej kropelki kwiatka (0–2) przechodzą do następnej gry — panel pokazuje zebrane krople
          i „2 z 3 kropelek — dokończ w następnej grze”, gdy są; wyzwanie dnia ma własny kwiatek od zera w każdym podejściu (bez wiersza). */
       o.mode !== 'daily' && o.drops > 0 ? h('div', { 'class': 'bg-over-drops', 'data-element-id': p + 'drops' },
         h('span', { 'class': 'bg-drops', 'aria-hidden': 'true' }, [0, 1, 2].map(function (i) { return h('span', { 'class': 'bg-drop', html: BG.dropSVG(i < o.drops) }); })),
         h('span', {}, BG.fmt(S.over_drops, { d: o.drops }))) : null,
-      o.mode === 'daily' ? h('div', { 'class': 'bg-daily-info', 'data-element-id': p + 'daily-info', 'data-variant': o.dailyInfo }, BG.icon('calendar', 20), o.dailyInfo === 'new-available' ? S.daily_new_available : S.daily_until_midnight) : null,
-      h('div', { 'class': 'bg-actions' }, again, home));
-    return o.scrim === false ? card : h('div', { 'class': 'bg-scrim' }, card);
+      o.mode === 'daily' ? h('div', { 'class': 'bg-daily-info', 'data-element-id': p + 'daily-info', 'data-variant': o.dailyInfo }, BG.icon('calendar', 20), o.dailyInfo === 'new-available' ? S.daily_new_available : S.daily_until_midnight) : null],
+      actions: [again, home] });
   };
 
   /* component.alert — komunikaty błędów: save-error (R-4.5), read-error (R-4.6), crash (R-5.3) */
@@ -786,6 +806,232 @@
     }
   };
 
+  /* r8 „Podróż przez krainy” (Q432–Q436): 4 krainy × 4 ogrody × 5 poziomów (assets/lands/world.json). Poziom gry klasycznej L (1–80, liczony
+     w całej podróży; R-2.11: 1 + ⌊wynik / 800⌋, nowa gra od progu najwyższego poziomu, Q418–Q423) → kraina ⌊(L−1)/20⌋, ogród ⌊(L−1)/5⌋ mod 4,
+     ukończone poziomy ogrodu (L−1) mod 5 (places). Wejście do poziomu L to krok step = places + 1 sceny ogrodu (ogrod.html), który odsłania miejsce
+     step — na poziomie L odsłonięte są miejsca 1 … step (revealed). */
+  BG.LAND_KEYS = { 'spring-meadow': 'spring', 'summer-rose-garden': 'summer', 'golden-orchard': 'autumn', 'frost-garden': 'winter' };
+  /* Napis w jednej linii (Tomasz 2026-11-28: długie nazwy na wąskim telefonie): gdy się zawija, czcionka maleje co 0,5 px do minimum. */
+  BG.fitLine = function (el, min) {
+    if (!el) return; el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+    var fs = parseFloat(getComputedStyle(el).fontSize), box = el.parentElement;
+    var over = function () { var s = 0; [].forEach.call(box.children, function (c) { s += c.offsetWidth; }); return s + 8 > box.clientWidth; };
+    while (over() && fs > min) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+  };
+  BG.journeyPos = function (world, level) {
+    var i = Math.max(0, level - 1), li = Math.floor(i / 20) % world.lands.length, land = world.lands[li];
+    var gi = Math.floor(i / 5) % land.gardens.length;
+    return { land: land, landIndex: li, landKey: BG.LAND_KEYS[land.id], garden: land.gardens[gi], gardenIndex: gi, places: i % 5, step: i % 5 + 1, revealed: i % 5 + 1, level: level };
+  };
+  /* Nazwy krain i ogrodów z fixture (strings.lands, land_titles, gardens; pl i en), klucze z world.json. */
+  BG.landName = function (S, land) { return (S.lands && S.lands[land.id]) || land.name; };
+  BG.landTitle = function (S, land) { return (S.land_titles && S.land_titles[land.id]) || land.name; };
+  BG.gardenName = function (S, g) { return (S.gardens && S.gardens[g.id]) || g.name; };
+
+  /* component.place-fog (r8): jedna mgła — ten sam element w scenach ogrodu i krainy (ogrod.html), na tle gry (component.garden-backdrop)
+     i na mapie podróży (component.journey-map). box [cx, cy, rx, ry] w polu mapy 1376×768.
+     Warianty: place — mgła nieodkrytego miejsca na mapie ogrodu (gęsta, z poświatą); land — mgła ogrodu albo miejsca na mapie krainy (lżejsza). */
+  BG.fog = function (box, variant) {
+    return h('div', { 'class': 'bg-fog', 'data-component-id': 'component.place-fog', 'data-variant': variant || 'place', 'aria-hidden': 'true',
+      style: { left: (box[0] - box[2]) + 'px', top: (box[1] - box[3]) + 'px', width: 2 * box[2] + 'px', height: 2 * box[3] + 'px' } });
+  };
+
+  /* component.gardener (r8): ogrodnik — ta sama postać w scenach (marsz: arkusz gardener-walk, 6 klatek; postoje i obrót: gardener-turn, 4 klatki)
+     i na mapie podróży. Pole 38×92 px mapy ogrodu; sceny ustawiają klatki animacjami na .spr i .pose; o.frame (0 bokiem, 1 w pół obrotu, 2 przodem,
+     3 z ręką w górze) daje stałą klatkę postoju (wariant still). */
+  BG.gardener = function (o) {
+    o = o || {};
+    var spr = h('div', { 'class': 'spr' }), pose = h('div', { 'class': 'pose' });
+    var el = h('div', { 'class': 'bg-gardener' + (o.cls ? ' ' + o.cls : ''), 'data-component-id': 'component.gardener', 'data-variant': o.frame != null ? 'still' : 'scene' },
+      h('div', { 'class': 'bg-gardener-shadow' }), h('div', { 'class': 'body', role: o.label === false ? null : 'img', 'aria-label': o.label === false ? null : (o.label || 'ogrodnik') }, spr, pose));
+    if (o.frame != null) { spr.style.opacity = '0'; pose.style.opacity = '1'; pose.style.backgroundPosition = (o.frame * 100 / 3).toFixed(3) + '% 0'; }
+    return el;
+  };
+
+  /* component.journey-map (r8; szkic mapy podróży 2026-11-28): ekran startowy — kraina, w której gracz jest, z jej mapy; ogrody przebyte (złoty znak
+     z kwiatem), bieżący (pulsujący znak, ogrodnik na postoju — component.gardener), przyszłe pod mgłą krainy (component.place-fog land, te same
+     obłoki co w scenach) ze znakiem „?”. Pozycja z najwyższego osiągniętego poziomu (classicLevel). Pod mapą nazwa krainy, „Ogród n z 4 · nazwa”,
+     5 kropek poziomów ogrodu (ukończone, bieżący) i 4 kółka krain. Stuknięcie mapy = wejście do poziomu (jak „Kontynuuj” albo „Nowa gra”). */
+  BG.journeyMap = function (o) {
+    var S = o.S, pos = BG.journeyPos(o.world, o.level), land = pos.land, W = 1376, H = 768;
+    var gName = BG.gardenName(S, pos.garden), nG = o.world.lands.reduce(function (a, l) { return a + l.gardens.length; }, 0);
+    var el = h('button', { type: 'button', 'class': 'bg-jmap', 'data-element-id': o.elementId, 'data-component-id': 'component.journey-map', 'data-land': land.id, 'data-garden': pos.garden.id, 'data-level': String(o.level),
+      'data-interaction-id': o.interactionId || null, 'data-action': o.interactionId ? 'tap' : null, 'data-expected-effect': o.expected || null,
+      'aria-label': BG.fmt(S.journey_sr, { land: BG.landTitle(S, land), n: pos.gardenIndex + 1, m: land.gardens.length, garden: gName }) });
+    var view = h('div', { 'class': 'bg-jmap-view' });
+    var map = h('div', { 'class': 'bg-jmap-world', style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + land.map.img + ')' } });
+    land.gardens.forEach(function (g, k) {
+      var state = k < pos.gardenIndex ? 'done' : k === pos.gardenIndex ? 'current' : 'future';
+      if (state === 'future') (g.fog || []).forEach(function (b) { map.append(BG.fog(b, 'land')); });
+      var mk = h('span', { 'class': 'bg-jmap-mark is-' + state, style: { left: g.at[0] + 'px', top: g.at[1] + 'px' } });
+      if (state === 'done') mk.append(h('img', { src: 'assets/img/petal-' + ['poppy', 'sun', 'berry', 'drop'][k % 4] + '.webp', alt: '' }));
+      if (state === 'future') mk.append(h('span', { 'class': 'bg-jmap-q' }, '?'));
+      if (state === 'current') mk.append(h('span', { 'class': 'bg-jmap-ring' }));
+      map.append(mk);
+    });
+    (land.decorFog || []).forEach(function (b) { map.append(BG.fog(b, 'land')); });
+    map.append(h('span', { 'class': 'bg-jmap-gardener', style: { left: pos.garden.stop[0] + 'px', top: pos.garden.stop[1] + 'px' } }, BG.gardener({ frame: 3, label: false })));
+    view.append(map);
+    var dots = h('span', { 'class': 'bg-jmap-places', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function (k) { return h('span', { 'class': 'bg-jmap-place' + (k < pos.places ? ' is-on' : k === pos.places ? ' is-next' : '') }); }));
+    var lands = h('span', { 'class': 'bg-jmap-lands', 'aria-hidden': 'true' }, o.world.lands.map(function (l, k) {
+      return h('span', { 'class': 'bg-jmap-land is-' + l.id + (k < pos.landIndex ? ' is-done' : k === pos.landIndex ? ' is-current' : ''), title: BG.landName(S, l) }); }));
+    var info = h('span', { 'class': 'bg-jmap-info' },
+      h('span', { 'class': 'bg-jmap-l1' }, h('span', { 'class': 'bg-jmap-land-name', 'data-element-id': o.elementId + '.land' }, BG.landTitle(S, land)), lands),
+      h('span', { 'class': 'bg-jmap-l2' }, h('span', { 'data-element-id': o.elementId + '.garden' }, BG.fmt(S.journey_garden, { n: pos.gardenIndex + 1, m: land.gardens.length, garden: gName })), dots));
+    var head = h('span', { 'class': 'bg-jmap-head', 'data-element-id': o.elementId + '.head' }, BG.fmt(S.journey_head, { l: o.world.lands.length, g: nG }));
+    el.append(head, view, info);
+    /* Kadr: cała mapa krainy (widok ma jej proporcje), znaczniki i ogrodnik w stałym rozmiarze ekranowym (--inv). */
+    el.layout = function () {
+      BG.fitLine(el.querySelector('.bg-jmap-land-name'), 13); BG.fitLine(el.querySelector('.bg-jmap-l2 > span'), 11);
+      var vw = view.clientWidth, vh = view.clientHeight; if (!vw) return;
+      var k = Math.max(vw / W, vh / H);
+      var cx = (pos.garden.at[0] + pos.garden.stop[0]) / 2, cy = (pos.garden.at[1] + pos.garden.stop[1]) / 2;
+      var x = Math.min(0, Math.max(vw - W * k, vw / 2 - cx * k)), y = Math.min(0, Math.max(vh - H * k, vh / 2 - cy * k));
+      map.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')';
+      map.style.setProperty('--inv', String(1 / k));
+    };
+    if (o.onClick) el.addEventListener('click', o.onClick);
+    el.pos = pos;
+    return el;
+  };
+
+  /* component.garden-backdrop (r8, Q435): tło gry klasycznej — mapa bieżącego ogrodu wokół ostatnio odsłoniętego miejsca, mgła (component.place-fog
+     place) nad miejscami jeszcze nieodkrytymi, przygaszenie pod planszą. Kadr: telefon 1,5 wysokości ekranu, komputer 1,5 szerokości; miejsce
+     w środku, kadr nie wychodzi poza mapę. o: { pos, gm (garden-<id>.json), width, height, wide, elementId } */
+  BG.gardenBackdrop = function (o) {
+    var W = 1376, H = 768, gm = o.gm, n = o.pos.revealed, e = n > 0 ? gm.elements[n - 1] : null, at = e ? e.at : (gm.entrance || [688, 700]);
+    var sw = o.width, sh = o.height, k = o.wide ? 1.5 * sw / W : 1.5 * sh / H;
+    var x = Math.min(0, Math.max(sw - W * k, sw / 2 - at[0] * k)), y = Math.min(0, Math.max(sh - H * k, sh / 2 - at[1] * k));
+    var cam = h('div', { 'class': 'bg-gmap-cam', style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + o.pos.garden.img + ')', transform: 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')' } });
+    gm.elements.forEach(function (el) { if (el.n <= n) return; (el.fog || []).forEach(function (b) { cam.append(BG.fog(b, 'place')); }); });
+    return h('div', { 'class': 'bg-gmap', 'data-component-id': 'component.garden-backdrop', 'data-element-id': o.elementId || null, 'data-garden': o.pos.garden.id, 'data-land': o.pos.land.id, 'data-revealed': String(n), 'aria-hidden': 'true' }, cam);
+  };
+
+  /* component.watering-can-icon (r8): jedna konewka — przycisk Konewki, konewka nad podlewanym polem, samouczek, karta 5 (kropelki) i karta 9
+     (Pełne podlanie → +1 Konewka). o: { cls, plus (napis na brzuścu, np. „+1”) }; rozmiar i przechylenie daje miejsce użycia (CSS). */
+  BG.canIcon = function (o) {
+    o = o || {};
+    return '<svg class="bg-can-icon' + (o.cls ? ' ' + o.cls : '') + '" viewBox="0 0 64 46" aria-hidden="true"><path d="M10 15h26l4 25H14z" fill="#5FB0E8" stroke="#145C9E" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 21l20-10 3 4-21 13" fill="#5FB0E8" stroke="#145C9E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="58" cy="12" r="4" fill="#8FD0F8" stroke="#145C9E" stroke-width="2"/><path d="M14 15c0-9.5 18-9.5 18 0" fill="none" stroke="#145C9E" stroke-width="3" stroke-linecap="round"/><path d="M16 23h16" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>'
+      + (o.plus ? '<text x="25" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" stroke="#145C9E" stroke-width=".8" paint-order="stroke">' + o.plus + '</text>' : '') + '</svg>';
+  };
+  /* Przycisk Konewki (element.game.watering-can) w pigułce Podlewania (component.combo-badge, wariant with-can): ikona, „×N”;
+     aria-pressed = podlewanie włączone; bez Konewek nieaktywny. Ten sam przycisk w grze i w samouczku (tam bez ID i bez interakcji). */
+  BG.canButton = function (o) {
+    var n = h('span', { 'class': 'bg-can-n' }, '×' + (o.count || 0));
+    var b = h('button', merge({ type: 'button', 'class': 'bg-can', 'data-element-id': o.elementId || null, 'aria-pressed': o.pressed ? 'true' : 'false', tabindex: o.inert ? '-1' : null }, ia(o)),
+      h('span', { 'class': 'bg-can-art', html: BG.canIcon() }), n);
+    b.setCount = function (c, S) { n.textContent = '×' + c; b.disabled = !o.inert && c === 0; b.setAttribute('data-count', String(c)); if (S) b.setAttribute('aria-label', BG.fmt(S.can_sr, { n: c })); };
+    /* r8.4: wariant attention — żaden klocek się nie mieści, a są Konewki: złota pulsująca poświata (tabela „Ruch”, wiersz 16). */
+    b.setAttention = function (on) { if (on) b.setAttribute('data-variant', 'attention'); else b.removeAttribute('data-variant'); };
+    b.setCount(o.count || 0, o.S);
+    return b;
+  };
+  /* Konewka nad polem (podlewanie w grze i w samouczku): konewka przechyla się, z dzióbka kapią krople, na polu rozchodzi się kółko wody,
+     potem pole rozkwita i znika. layer — warstwa efektów nad polami, box { x, y, s } pola w tej warstwie. */
+  BG.fx.pour = function (layer, box) {
+    var cw = Math.round(box.s * 1.9), cx = box.x + box.s / 2;
+    var can = h('div', { 'class': 'fx-can', html: BG.canIcon(), style: { left: Math.round(cx - cw * 0.92) + 'px', top: Math.round(box.y - cw * 0.62) + 'px', width: cw + 'px' } });
+    layer.append(can); setTimeout(function () { can.remove(); }, 760);
+    [0, 1, 2, 3].forEach(function (k) {
+      var d = h('span', { 'class': 'fx-can-drop', style: { left: Math.round(cx - 3 + (k - 1.5) * box.s * 0.12) + 'px', top: Math.round(box.y - box.s * 0.25) + 'px', animationDelay: (200 + k * 60) + 'ms', '--fall': Math.round(box.s * 0.6) + 'px' } });
+      layer.append(d); setTimeout(function () { d.remove(); }, 800);
+    });
+    var ring = h('span', { 'class': 'fx-can-splash', style: { left: box.x + 'px', top: box.y + 'px', width: box.s + 'px', height: box.s + 'px' } });
+    layer.append(ring); setTimeout(function () { ring.remove(); }, 900);
+  };
+
+  /* component.panel (r8): wspólne okno nad ekranem — zasłona (.bg-scrim), karta z ramą z obrazu (.bg-card), tytuł, treść, przyciski
+     (component.button). Używają go: component.dialog, component.game-over-panel, panel pauzy (element.game.pause-panel)
+     i samouczek Konewki (element.game.can-tutorial). o: { elementId, componentId, variant, role, title, titleId, titleCls, label, describedBy,
+     body: [węzły], actions: [component.button], row, cls, scrim } */
+  BG.panel = function (o) {
+    var tid = o.titleId || (o.elementId ? o.elementId + '.title' : null);
+    var card = h('div', { 'class': 'bg-card' + (o.cls ? ' ' + o.cls : '') + (o.row ? ' is-row' : ''), 'data-component-id': o.componentId || 'component.panel', 'data-element-id': o.elementId || null, 'data-variant': o.variant || null,
+      role: o.role || 'dialog', 'aria-modal': 'true', 'aria-labelledby': o.title != null ? tid : null, 'aria-label': o.title == null ? o.label : null, 'aria-describedby': o.describedBy || null },
+      o.title != null ? h('h2', { id: tid, 'class': o.titleCls || null }, o.title) : null, o.body || null, o.actions ? h('div', { 'class': 'bg-actions' }, o.actions) : null);
+    return o.scrim === false ? card : h('div', { 'class': 'bg-scrim' }, card);
+  };
+
+  /* Panel pauzy (r8; szkic pauzy 2026-11-28): gra klasyczna — gra zapisana, poziom i postęp w ogrodzie zostają; „Graj dalej” zamyka panel,
+     „Ekran główny” wraca do ekranu startowego z zapisaną grą. Wyzwanie dnia — podejście czeka; „Ekran główny” pyta jak wyjście (component.dialog). */
+  BG.pausePanel = function (o) {
+    var S = o.S, p = 'element.game.pause.';
+    var resume = BG.button({ elementId: p + 'resume', variant: 'primary', label: S.pause_resume, interactionId: 'interaction.game.pause.resume', action: 'tap / Escape', expected: 'zamyka panel pauzy; gra trwa bez zmian', onClick: o.onResume });
+    var home = BG.button({ elementId: p + 'home', variant: 'secondary', label: S.pause_home, interactionId: 'interaction.game.pause.home', action: 'tap',
+      expected: o.daily ? 'open component.dialog „' + S.confirm_title + '” (jak wyjście z wyzwania dnia)' : 'navigate home.resume-available: gra zapisana do „' + S.continue + '”', onClick: o.onHome });
+    var el = BG.panel({ elementId: 'element.game.pause-panel', variant: o.daily ? 'daily' : 'classic', title: S.pause_title, describedBy: p + 'text', cls: 'bg-pause', row: o.row, scrim: o.scrim,
+      body: [h('p', { id: p + 'text', 'data-element-id': p + 'text' }, o.daily ? S.pause_text_daily : S.pause_text)], actions: [resume, home] });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.onResume) { e.preventDefault(); o.onResume(); } });
+    return el;
+  };
+
+  /* Samouczek Konewki (r8; szkic 2026-11-28): przy pierwszej Konewce gra pokazuje na przykładowej planszy, jak działa: 3 Konewki, stuknięcie
+     Konewki, zbicie 2 pól, wyłączenie Konewki. Ręka pokazuje stuknięcia; „Pokaż jeszcze raz” i „Graj”. Okno: component.panel; pigułka:
+     component.combo-badge z przyciskiem Konewki; pola: component.board-cell; podlewanie: BG.fx.pour.
+     o.still = true (capture): stała klatka chwili po pierwszym polu — „Każde pole zużywa jedną Konewkę.”, ×2, podlewanie włączone, ręka nad drugim polem. */
+  BG.canTutorial = function (o) {
+    var S = o.S, host = o.host, timers = [], cell = 46;
+    var HAND = '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M14 4c2.2 0 4 1.8 4 4v14l2-.3V18c0-2 1.6-3.4 3.5-3.4S27 16 27 18v4.5l1.2-.2c1.9-.3 3.8 1 3.8 3v1.2c1.9-.2 3.6 1.2 3.6 3.1V36c0 6-4.6 10-10.6 10h-4.4c-3.4 0-6.4-1.8-8-4.7L5 31.5c-1-1.8-.4-4 1.4-5 1.6-.9 3.6-.5 4.7.9l.9 1.2V8c0-2.2 1.8-4 4-4z" fill="#FFE3C8" stroke="#6B3E1E" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+    var LAYOUT = ['.pl.', 'sbbd', 'lsdp', 'bp.s'], COL = { p: 'poppy', s: 'sun', l: 'leaf', d: 'drop', b: 'berry' };
+    var caption = h('p', { 'class': 'bg-tut-caption', 'aria-live': 'polite', 'data-element-id': 'element.game.can-tutorial.caption' });
+    var stage = h('div', { 'class': 'bg-tut-stage' });
+    var can = BG.canButton({ count: 3, inert: true });
+    var pill = BG.comboBadge({ drops: 3, S: S, elementId: null, can: can }); /* „Za 3 kropelki dostajesz Konewkę”: pełne kropelki i rozkwit */
+    var grid = h('div', { 'class': 'bg-tut-grid', style: { '--cell': cell + 'px' } });
+    var cells = [];
+    LAYOUT.join('').split('').forEach(function (ch) { var c = BG.cell({ color: COL[ch] }); c.style.width = cell + 'px'; c.style.height = cell + 'px'; c.style.setProperty('--cell', cell + 'px'); cells.push(c); grid.append(c); });
+    var fxl = h('div', { 'class': 'bg-tut-fx' });
+    var boardBox = h('div', { 'class': 'bg-tut-board' }, grid, fxl);
+    var hand = h('div', { 'class': 'bg-tut-hand', html: HAND });
+    stage.append(h('div', { 'class': 'bg-tut-pillrow' }, pill), boardBox, hand);
+    var again = BG.button({ elementId: 'element.game.can-tutorial.replay', variant: 'secondary', label: S.tut_again, interactionId: 'interaction.game.can-tutorial.replay', action: 'tap', expected: 'odtwarza samouczek od początku (przykładowa plansza, 3 Konewki)', onClick: function () { run(); } });
+    var play = BG.button({ elementId: 'element.game.can-tutorial.play', variant: 'primary', label: S.tut_play, interactionId: 'interaction.game.can-tutorial.play', action: 'tap / Escape', expected: 'zamyka samouczek; gra trwa z Konewkami gracza, podlewanie wyłączone', onClick: function () { close(); } });
+    var overlay = BG.panel({ elementId: 'element.game.can-tutorial', title: S.tut_title, cls: 'bg-tut', row: true, body: [caption, stage], actions: [again, play] });
+    var btns = overlay.querySelector('.bg-actions');
+    host.append(overlay);
+    function at(ms, f) { timers.push(setTimeout(f, ms)); }
+    function rel(el) { var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = s.width / stage.offsetWidth || 1; return { x: (r.left - s.left) / k, y: (r.top - s.top) / k, w: r.width / k, h: r.height / k }; }
+    var handOn = null;
+    function moveHand(el) { handOn = el; var r = rel(el); hand.style.transform = 'translate(' + Math.round(r.x + r.w * 0.45) + 'px,' + Math.round(r.y + r.h * 0.5) + 'px)'; }
+    function tap() { BG.fx.play(hand, 'is-tap', 380); }
+    function aim(on) { can.setAttribute('aria-pressed', on ? 'true' : 'false'); boardBox.classList.toggle('is-watering', on); }
+    function empty(c) { c.setAttribute('data-variant', 'empty'); c.removeAttribute('data-color'); }
+    function pour(c) {
+      var r = rel(c), g = rel(grid), x = r.x - g.x, y = r.y - g.y, col = c.getAttribute('data-color');
+      BG.fx.pour(fxl, { x: x, y: y, s: cell });
+      setTimeout(function () {
+        var bl = h('div', { 'class': 'bg-cell fx-tile fx-bloom', 'data-variant': 'filled', 'data-color': col, style: { position: 'absolute', left: x + 'px', top: y + 'px', width: cell + 'px', height: cell + 'px', '--cell': cell + 'px', animationDuration: '600ms' } });
+        fxl.append(bl);
+        for (var k = 0; k < 4; k++) { var a = (k * 90 + 30) * Math.PI / 180; fxl.append(h('img', { 'class': 'fx-petal', src: 'assets/img/petal-' + col + '.webp', alt: '', style: { left: (x + cell / 2) + 'px', top: (y + cell / 2) + 'px', width: '22px', height: '22px', animationDuration: '600ms', '--dx': Math.round(Math.cos(a) * 34) + 'px', '--dy': Math.round(Math.sin(a) * 16 + 30) + 'px', '--rot': (k * 70) + 'deg' } })); }
+        empty(c);
+      }, 380);
+      setTimeout(function () { fxl.replaceChildren(); }, 1000);
+    }
+    var steps = [
+      [0, S.tut_1, function () { pill.classList.add('is-lit'); moveHand(pill.querySelector('.bg-drops')); }],
+      [2200, S.tut_2, function () { pill.classList.remove('is-lit'); moveHand(can); }],
+      [3000, null, function () { tap(); aim(true); }],
+      [4200, S.tut_3, function () { moveHand(cells[5]); }],
+      [5000, null, function () { tap(); pour(cells[5]); can.setCount(2); }],
+      [6400, S.tut_4, function () { moveHand(cells[10]); }],
+      [7200, null, function () { tap(); pour(cells[10]); can.setCount(1); }],
+      [8600, S.tut_5, function () { moveHand(can); }],
+      [9400, null, function () { tap(); aim(false); }],
+      [10600, null, function () { hand.classList.add('is-away'); btns.classList.add('is-on'); }]
+    ];
+    function reset() {
+      timers.forEach(clearTimeout); timers = [];
+      LAYOUT.join('').split('').forEach(function (ch, i) { var c = cells[i]; if (COL[ch]) { c.setAttribute('data-variant', 'filled'); c.setAttribute('data-color', COL[ch]); } else empty(c); });
+      can.setCount(3); aim(false); hand.classList.remove('is-away'); btns.classList.remove('is-on'); pill.classList.remove('is-lit');
+    }
+    function run() { reset(); steps.forEach(function (s) { at(s[0], function () { if (s[1]) caption.textContent = s[1]; s[2](); }); }); }
+    function close() { timers.forEach(clearTimeout); overlay.remove(); if (o.onClose) o.onClose(); }
+    overlay.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+    if (o.still) { reset(); caption.textContent = S.tut_4; aim(true); empty(cells[5]); can.setCount(2); btns.classList.add('is-on'); overlay.setAttribute('data-capture-frame', 'second-cell'); }
+    else requestAnimationFrame(function () { BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250); run(); });
+    return { el: overlay, close: close, layout: function () { if (o.still) moveHand(cells[10]); else if (handOn) moveHand(handOn); } };
+  };
+
   /* Rozgrywka na żywo: plansza + trójka + wynik + seria + punkty ruchu, przeciąganie (R-1.4, R-1.5, R-1.8). */
   BG.play = function (o) {
     var g = o.geo, S = o.S, loc = o.loc, st = o.state, next = R.rng(o.seed), surface = o.surface, ids = o.ids;
@@ -802,7 +1048,7 @@
        w kroku „Pełne podlanie!” kwiatek wskaźnika rozkwita (BG.fwPill) przez czas karty, potem zaczyna od nowa;
        nowy poziom (tło, etykieta) — gdy zaczyna się krok poziomu (o.onLevelStep). */
     var queue = [], running = false;
-    function cardEl(spec) { return BG.moveCard({ S: S, loc: loc, step: spec.step, praise: spec.praise, points: spec.points, gain: spec.gain, dropsAfter: spec.dropsAfter, count: spec.count, score: spec.score, level: spec.level, ids: cardIds }); }
+    function cardEl(spec) { return BG.moveCard({ S: S, loc: loc, step: spec.step, praise: spec.praise, points: spec.points, gain: spec.gain, dropsAfter: spec.dropsAfter, count: spec.count, score: spec.score, level: spec.level, cansGain: spec.cansGain, ids: cardIds }); }
     function enqueue(steps) { queue = queue.concat(steps); if (!running) nextStep(); }
     function nextStep() {
       cardNow = null;
@@ -815,9 +1061,13 @@
         var rs = BG.fwPill(comboHost.firstChild, reduced ? "reduced" : "anim", [], ms);
         fwNow = { stop: function () { rs(); fwNow = null; } };
         after = function () { if (fwNow) fwNow.stop(); paintCombo(s.dropsAfter, true); nextStep(); };
+        /* Konewka przybywa z kartą „Pełne podlanie” (i pierwsza otwiera samouczek); cansAfter z kroku, inaczej stan po ruchu. */
+        if (s.can || s.cansAfter != null) paintCan(s.cansAfter != null ? s.cansAfter : (st.cans || 0), true);
       }
       if (s.step === 'drops') paintCombo(s.dropsAfter, true);
       if (s.step === 'level' && o.onLevelStep) o.onLevelStep(s.level.n);
+      /* r8: po karcie „Nowy poziom” scena przejścia (o.onLevelEnd); kolejka czeka na jej koniec. */
+      if (s.step === 'level' && o.onLevelEnd) { var nx = after; after = function () { o.onLevelEnd(s.level, nx); }; }
       cardNow = BG.fx.card(cardCfg.host, el, reduced, cardCfg.place, after);
     }
     /* Stała klatka (capture i stany bez odtwarzania): jeden krok kolejki; w user_preview znika po swoim czasie. */
@@ -855,9 +1105,73 @@
     function paintCombo(d, bump) {
       var old = comboHost.firstChild, oldStage = old ? +old.getAttribute('data-stage') : 0;
       shownDrops = d;
-      var cb = BG.comboBadge({ drops: d, S: S, elementId: ids.combo });
+      var cb = BG.comboBadge({ drops: d, S: S, elementId: ids.combo, can: canBtn });
       comboHost.replaceChildren(cb);
       if (bump && o.animate) { if (+cb.getAttribute('data-stage') !== oldStage) BG.fx.grow(cb, reduced); else BG.fx.pop(cb, reduced); }
+    }
+    /* r8 (Q425, korekta Tomasza 2026-11-28: czyści wybrane pola po jednym). Konewka w pigułce Podlewania (component.combo-badge with-can):
+       stuknięcie włącza podlewanie (plansza czeka na pola), każde stuknięcie w zajęte pole zużywa jedną Konewkę i czyści to jedno pole z rozkwitem
+       (R.CAN_CELLS = 1); ponowne stuknięcie Konewki albo brak Konewek kończy podlewanie. */
+    var canBtn = null, aiming = false, shownCans = st.cans || 0, firstCanSeen = !!(st.cans);
+    function paintCan(n, bump) {
+      if (!canBtn) return;
+      shownCans = n;
+      var pours = st.pours || 0, total = n + (pours ? 1 : 0);
+      canBtn.setCount(total, S);
+      if (bump && o.animate) BG.fx.play(canBtn, 'fx-can-gain', 700);
+      if (total > 0 && !firstCanSeen) { firstCanSeen = true; if (o.onFirstCan && bump) o.onFirstCan(); }
+    }
+    function setAim(on) {
+      aiming = on && !!canBtn && !canBtn.disabled;
+      if (canBtn) canBtn.setAttribute('aria-pressed', aiming ? 'true' : 'false');
+      board.el.classList.toggle('is-watering', aiming);
+      if (o.onHint) o.onHint(aiming ? S.can_hint : '');
+      reportStuck();
+    }
+    /* r8.4 (Q469, Q477): brak ruchu z Konewkami — żaden klocek trójki się nie mieści, ale zostały Konewki (gra trwa, R-1.7).
+       Gra zgłasza go o.onStuck(on, aiming) (komunikat component.no-moves-step with-cans i oznaczenie trójki) i wyróżnia przycisk Konewki
+       (wariant attention), dopóki podlewanie jest wyłączone. Po podlaniu pola, przez które klocek znów się mieści, oznaczenie znika. */
+    function stuckNow() { return !!o.cans && !st.over && R.isOver(st.board, st.tray) && ((st.cans || 0) + (st.pours || 0)) > 0; }
+    function reportStuck() {
+      if (!o.cans || st.over) return;
+      var s = stuckNow();
+      if (canBtn) canBtn.setAttention(s && !aiming);
+      if (o.onStuck) o.onStuck(s, aiming);
+    }
+    function pour(i) {
+      if (st.board[i] === null) { BG.fx.play(board.cells[i], 'fx-can-miss', 300); return; }
+      if (!st.pours) { if (!shownCans && !st.cans) { setAim(false); return; } st.cans = Math.max(0, (st.cans || 0) - 1); st.pours = R.CAN_CELLS; }
+      var res = R.waterCell(st, i), b = board.cellBox(i);
+      var pours = st.pours - 1, cans = st.cans;
+      st = res.state; st.pours = pours; st.cans = cans;
+      st.over = R.isOver(st.board, st.tray) && !(cans > 0 || pours > 0);
+      var reducedNow = reduced || !o.animate;
+      /* Konewka (1,9 pola) nad polem przechyla się, z dzióbka kapią krople, na polu rozchodzi się kółko wody (BG.fx.pour, wspólne z samouczkiem). */
+      if (!reducedNow) BG.fx.pour(board.fx, b);
+      setTimeout(function () {
+        board.render(st.board, {});
+        BG.fx.bloom(board, [i], function () { return res.color; }, reducedNow, BG.MOTION.mono);
+      }, reducedNow ? 0 : 330);
+      paintCan(cans, false);
+      /* Podlewanie trwa, dopóki gracz go nie wyłączy (drugie stuknięcie Konewki) albo nie skończą się Konewki. */
+      if (!pours && !cans) setAim(false);
+      reportStuck();
+      if (o.onMove) o.onMove(st, st.score, {});
+      if (st.over && o.onOver) { busy = true; setTimeout(function () { o.onOver(st, tray); }, 900); }
+    }
+    if (o.cans) {
+      st.cans = st.cans || 0; st.pours = st.pours || 0;
+      canBtn = BG.canButton({ elementId: 'element.game.watering-can', S: S, count: st.cans, interactionId: 'interaction.game.watering-can', action: 'tap',
+        expected: 'aria-pressed false → true: podlewanie włączone (obwódka planszy, podpowiedź); każde stuknięcie zajętego pola zużywa jedną Konewkę i czyści to pole z rozkwitem, bez punktów i kropelek; ponowne stuknięcie albo brak Konewek: aria-pressed false; bez Konewek przycisk nieaktywny. Gdy żaden klocek się nie mieści (game.no-fit-with-cans): przycisk wyróżniony (data-variant=attention), stuknięcie włącza podlewanie i chowa komunikat element.game.no-fit-cans; gdy po podlaniu klocek się mieści — komunikat i oznaczenie trójki znikają; gdy Konewki się skończą, a klocek dalej się nie mieści — krok końca gry (element.game.no-moves)' });
+      canBtn.addEventListener('click', function () { if (busy || (o.blocked && o.blocked())) return; clearStatic(); setAim(!aiming); });
+      /* Jeden element z Podlewaniem (Tomasz 2026-11-28): kwiatek, kropelki, strzałka i Konewka w jednej pigułce (paintCombo). */
+      board.grid.addEventListener('pointerdown', function (e) {
+        if (!aiming || busy) return;
+        var ce = e.target.closest('.bg-cell'), i = board.cells.indexOf(ce);
+        if (i < 0) return;
+        e.preventDefault(); pour(i);
+      });
+      paintCan(shownCans, false);
     }
     var staticGhost = null, staticView = false;
     /* Widok stanu z fixture: zwykła plansza, klatka czyszczenia (frame) albo statyczne przeciąganie (drag). */
@@ -930,6 +1244,7 @@
       if (busy || drag || e.button > 0 || (o.blocked && o.blocked())) return;
       e.preventDefault();
       clearStatic();
+      if (aiming) setAim(false);
       pe = tray.pieces[i];
       var p = st.tray[i]; if (!p || !pe) return;
       var sh = R.shape(p.shape), L = local(e), sz = size(sh), touch = e.pointerType !== 'mouse';
@@ -972,12 +1287,14 @@
       var d = end();
       d.pe.setAttribute('data-variant', 'tray');
       board.render(st.board, {});
+      reportStuck();
     }
     function up(e) {
       if (!drag || e.pointerId !== drag.id) return;
       var d = end();
-      if (!d.hit) { d.pe.setAttribute('data-variant', 'tray'); board.render(st.board, {}); return; } /* R-1.5 */
-      var res = R.play(st, d.i, d.hit.row, d.hit.col, next, { daily: !o.levels });
+      if (!d.hit) { d.pe.setAttribute('data-variant', 'tray'); board.render(st.board, {}); reportStuck(); return; } /* R-1.5 */
+      var res = R.play(st, d.i, d.hit.row, d.hit.col, next, { daily: !o.levels, cans: !!o.cans, refill: !!o.refill });
+      if (o.cans) { res.state.pours = st.pours || 0; if (res.state.pours) res.state.over = false; }
       commit(res);
     }
     /* r5: stan po ruchu jest od razu końcowy (plansza po czyszczeniu, nowa trójka, wynik), a animacje grają na warstwie efektów (Q136). */
@@ -1003,37 +1320,44 @@
         if (mv.clearedCells.length) BG.fx.bloom(board, mv.clearedCells, function (i) { return mv.placedBoard[i]; }, reduced, monoLines.length ? BG.MOTION.mono : BG.MOTION.bloom); /* (2) */
         monoLines.forEach(function (l) { BG.fx.sweep(board, l, S, reduced); });                                                   /* (3) */
         if (mv.dealt) BG.fx.deal(tray.pieces, reduced);                                                                          /* (7) */
+        if (mv.dealtSlot != null) BG.fx.play(tray.pieces[mv.dealtSlot], 'fx-refill', 420);
         BG.fx.countUp(scoreApi, before, st.score, reduced);                                                                      /* (6) */
       } else scoreApi.set(st.score);
       /* r7.3 (Q356, Q360): kroki tego ruchu na koniec kolejki komunikatów (najwyżej 4: punkty → kropelki albo Pełne podlanie → rekord → poziom). */
       var ms = o.milestones ? o.milestones(st, before, x) : {};
       ms.empty = emptyPts;
       var steps = BG.stepsFor(mv, ms);
+      if (o.cans) steps.forEach(function (s) { if (s.step === 'full') s.cansAfter = st.cans; });
       /* r7.3 (Q366, Q367): Pusta grządka to karta 4 jak każda inna — kolejka startuje od razu. */
       if (anim) enqueue(steps);
       else {
-        paintCombo(st.drops || 0, false);
+        paintCombo(st.drops || 0, false); paintCan(st.cans || 0, false);
         if (ms.level && o.onLevelStep) o.onLevelStep(ms.level.n);
       }
       if (o.onMove) o.onMove(st, before, x);
       /* Koniec gry (Q128): krok końca zaczyna się po animacji ruchu. */
+      var wait = !anim ? 0 : reduced ? BG.MOTION.fade : !mv.clearedCells.length ? BG.MOTION.settle : mv.lines.some(function (l) { return l.mono; }) ? BG.MOTION.mono : BG.MOTION.bloom;
       if (st.over && o.onOver) {
-        var wait = !anim ? 0 : reduced ? BG.MOTION.fade : !mv.clearedCells.length ? BG.MOTION.settle : mv.lines.some(function (l) { return l.mono; }) ? BG.MOTION.mono : BG.MOTION.bloom;
         busy = true;
         setTimeout(function () { o.onOver(st, tray); }, wait);
-      }
+      } else if (stuckNow()) setTimeout(reportStuck, wait); /* r8.4: komunikat brak ruchu z Konewkami — po animacji ruchu, jak krok końca */
+      else reportStuck();
     }
     paintAll();
+    reportStuck();
     /* r7: „Odtwórz” w user_preview — stan zaczyna się sprzed ruchu i prototyp sam wykonuje ruch ze scenariusza, więc widać jego animacje.
        r7.4: premię Pustej grządki liczy R.play z reguły (R-2.10), bez danych stanu. */
     function playMove(m, x) {
       x = x || {};
       clearStatic();
-      var res = R.play(st, m.slot, m.row, m.col, next, { daily: !o.levels });
+      var res = R.play(st, m.slot, m.row, m.col, next, { daily: !o.levels, cans: !!o.cans, refill: !!o.refill });
+      if (o.cans) { res.state.pours = st.pours || 0; if (res.state.pours) res.state.over = false; }
       commit(res, x);
     }
     staticGhostPos = function () { if (o.afterLayout) o.afterLayout(); };
-    return { get state() { return st; }, playMove: playMove, layout: relayout };
+    function addCan() { if (!o.cans) return; st.cans = Math.min(R.CANS_MAX, (st.cans || 0) + 1); st.over = false; busy = false; paintCan(st.cans, true); reportStuck(); }
+    /* busy: kolejka kart ruchu jeszcze trwa (karta na ekranie albo następne w kolejce) — samouczek i pokaz czekają na jej koniec. */
+    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, playMove: playMove, layout: relayout, addCan: addCan, aim: function (on) { setAim(on); } };
   };
 
   /* Pasek narzędzi podglądu (standard paczki) — narzędzie prototypu poza element.product-work-surface; tylko user_preview i katalog. */
@@ -1045,6 +1369,8 @@
     var bar = h('div', { 'class': 'pt-bar', 'data-prototype-tool': 'preview-toolbar', role: 'region', 'aria-label': 'Pasek narzędzi podglądu' });
     var row1 = h('div', { 'class': 'pt-row' });
     row1.append(h('a', { 'class': 'pt-link', href: o.catalogHref, 'aria-current': o.catalogCurrent ? 'page' : null }, 'Katalog komponentów'));
+    /* r8: sceny podróży (16 ogrodów × 6 przejść, zmiany krain) z osią czasu — podroz.html i ogrod.html. */
+    row1.append(h('a', { 'class': 'pt-link', href: 'podroz.html' }, 'Podróż (sceny)'));
     if (o.backHref) row1.append(h('a', { 'class': 'pt-link', href: o.backHref }, 'Prototyp'));
     /* r7: „Odtwórz” — stany z animacją (pochwała, Podlewanie, Kolorowa rabata, święto, awans) zaczynają od nowa i odtwarzają ruch. */
     if (o.replay) row1.append(h('button', { type: 'button', 'class': 'pt-btn', 'data-prototype-tool': 'replay', onclick: function () { location.reload(); } }, '▶ Odtwórz animację'));

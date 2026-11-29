@@ -1,0 +1,18 @@
+Premium world map illustration for a mobile garden puzzle game: the enchanted land "Spring Meadow" seen from a high bird's-eye view with a gentle isometric tilt. This map is the hero artwork of the game world: vivid, deep, dramatic and alive. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, with a rich hand-painted texture (visible soft brush strokes, like a premium storybook painting), not a flat vector look.
+
+The FIRST attached image is the previous version of this map. Keep its colors, saturation, richness of detail and the general placement of the places, but fix these problems:
+- the path is unclear: instead of wide sandy areas, paint ONE clear, narrow, winding footpath of warm sandy earth edged with small stones, a single line that never splits, never forms loops or plazas, and visits the six places one after another;
+- the pond must be one single round pond (not two ponds), with one small arched wooden bridge crossing a narrow part of it; the path passes along the pond's right side;
+- the lighting is still too even: make it a dramatic low golden-hour sun from the upper left with long, clearly visible cast shadows stretching to the lower right behind every tree, hedge, wall, fence and cottage, glowing warm sunlit patches and deep cool blue-green shade.
+The SECOND attached image is the game's walking gardener character: the map must match his soft painted storybook style and outline softness, so he looks at home on it (do not paint the character on the map).
+
+Six places along the path, in this order:
+1. bottom-left corner: "Meadow at Dawn" — an open wildflower meadow with daisies, red poppies and dandelions, thin golden morning mist (the only mist on the map);
+2. lower-left of center: "Flower Wall" — an old brick garden wall covered with vivid pink climbing roses, with a little wooden gate the path passes by;
+3. exact center: "Lily Pond" — deep clear turquoise water with pink water lilies, sparkling sun glints, reeds and the small arched wooden bridge;
+4. right of center: "Hedge Maze" — a deep green hedge labyrinth with a white stone fountain in the middle;
+5. upper-right: "Dusk Garden" — a garden with a wooden pergola, glowing lanterns and red and coral roses;
+6. top-center: "Firefly Glade" — a forest clearing under tall dark trees, deeper and cooler in tone, with tiny glowing fireflies.
+Between them: a winding stream, a few thatched cottages, an orchard and vegetable plots. No grey or white haze over the land.
+
+The map is seen from above, so there is no sky and no horizon. No text, no letters, no labels, no numbers, no compass, no legend, no map border, no paper edge, no frame, no UI elements, no characters, no watermark. Full-bleed painting edge to edge.

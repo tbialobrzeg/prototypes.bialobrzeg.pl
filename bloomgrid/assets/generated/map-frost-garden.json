@@ -1,0 +1,35 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium world map illustration for a mobile garden puzzle game: the enchanted land \"Frost Garden\" in winter, seen from a high bird's-eye view with a gentle isometric tilt. This map is the hero artwork of the game world: vivid, deep, dramatic and alive. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, with a rich hand-painted texture (visible soft brush strokes, like a premium storybook painting), not a flat vector look.\n\nAttached references: the FIRST image is the map of an earlier land of the same game (\"Summer Rose Garden\") and the SECOND image is the map of the first land (\"Spring Meadow\"): paint the new land in exactly the same style, painting technique, level of detail, camera angle, scale of objects and the same kind of narrow winding sandy footpath edged with small stones, so all maps clearly belong to one world. Do NOT copy their layout, their places or their seasons: this is a different land. The THIRD image shows the winter flower tiles of the game (poinsettia, snowdrop, hellebore, crocus, winter jasmine): these flowers are the stars of this land; keep them rich and saturated.\n\nSeason and light: deep winter with fresh snow and sparkling frost, but full of color. Low rose-gold sunrise light from the upper left with long violet-blue shadows to the lower right over most of the land; the top-right corner is already a magical night garden where the snow glows with reflected northern-light colors (emerald, teal, violet, magenta) and warm lanterns, like a dark enchanted corner of the map. Deep saturated jewel-tone colors: snow in luminous blues, lilacs and rose-gold, deep turquoise and sapphire ice, scarlet holly and rowan berries, ruby poinsettias, white snowdrops, plum hellebores, violet and golden crocuses, golden winter jasmine, warm golden lights, deep blue-green firs. Strong contrast between glowing lit areas and deep cool shade. No grey or white haze anywhere; colors stay clear and deep from edge to edge; never a pale, white-out picture.\n\nThe path: ONE clear, narrow, winding footpath of warm sandy earth, swept clear of snow and edged with small stones, clearly visible against the snow along its whole length. It enters the map at the bottom-left edge through a small open wooden gate in a snowy hedge (the ENTRANCE of the land), and leaves the map at the top edge, right of center, through a snowy stone gateway with an open wrought-iron gate (the EXIT of the land). It is a single continuous line with exactly two ends (the entrance and the exit): it never splits, never forms loops, crossings or wide plazas, has no side branches and no dead ends, never crosses ice, is never hidden under trees, and passes right beside four winter gardens one after another in this order:\n1. bottom-left, close to the entrance: \"Snowdrop Glade\" — a ring of frosted silver birches around a clearing carpeted with glowing snowdrops and crocuses breaking through the snow.\n2. lower-right of center: \"Ice Pond\" — frozen ponds of deep turquoise ice with a frozen waterfall of sapphire icicles, a small wooden jetty with a red sled, scarlet dogwood on the banks.\n3. upper-left of center: \"Holly Court\" — a cozy courtyard of snowy red-brick walls, glossy holly with scarlet berries, pots of poinsettias, lanterns and a huge fir tree glittering with golden lights.\n4. upper-right, close to the exit, in the night corner: \"Aurora Garden\" — a crystal pavilion of ice and glass full of blooming winter flowers, ice lanterns and snow shimmering with aurora colors.\nEach garden is a clearly recognisable landmark of similar size with open space around it, and the path touches each one. Between them: snowy rolling hills, snow-laden fir and pine trees, a frozen winding stream, a few cottages with snowy thatched roofs, glowing windows and smoking chimneys, wooden fences capped with snow, red-berried bushes.\n\nThe map is seen from above, so there is no sky and no horizon: the land continues up to the top edge; the aurora is visible only as colored light reflected on the snow and ice. Absolutely no people, no gardeners, no figures, no snowmen. No text, no letters, no labels, no numbers, no compass, no legend, no map border, no paper edge, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/map-frost-garden.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/map-summer-rose-garden-v2.png",
+      "sha256": "76a2170fd23b0788038117c69b6503285cc9ce8869c19411cfe630058955a3a5"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/map-spring-meadow-v8.png",
+      "sha256": "1040b38c5420f138efed32abb911bb0904e888697c458fb59f210782a6e490b4"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/tiles-winter.png",
+      "sha256": "0b0cb103db8ae66898a34b60d9ab93467fe05721c2fd1f9ab521b97bf8e70fe0"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 39.699,
+  "cost_usd": 0.1421832,
+  "at": "2026-11-28T02:22:34+01:00",
+  "images": [
+    "prototype/assets/generated/map-frost-garden.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/map-frost-garden.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

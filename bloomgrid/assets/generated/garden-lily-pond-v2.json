@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single hidden garden, \"Lily Pond\", seen from a high bird's-eye view with a gentle isometric tilt. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nAttached references: the FIRST image is the previous version of this exact garden: keep its style, colors, golden-hour light, the pond, the willows, the flowers, the arched wooden footbridge at the lower left, the white rose gazebo at the upper right and the narrow stone-edged sandy footpath that enters at the bottom edge, passes over the footbridge, winds up along the left shore, runs along the top shore and ends at the gazebo. Change only ONE thing: move the wooden jetty with the small rowing boat so that it starts directly from the footpath on the TOP-LEFT shore of the pond, about halfway along the path between the footbridge and the gazebo, reaching into the pond towards the lower right; remove the jetty from its old place in the middle-right of the pond (keep water and lily pads there instead). The three landmarks — footbridge, jetty with boat, gazebo — must be at similar distances from each other along the one path. The SECOND image is the world map of the same game, for style only.\n\nLight and color: warm golden-hour sun from the upper left, long soft cast shadows to the lower right, deep saturated jewel-tone colors, deep clear turquoise water with sun sparkles. No grey or white haze.\n\nThe path is ONE single line: no branches, no forks, no loops, never turning back, never hidden under trees.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-lily-pond-v2.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/generated/garden-lily-pond.png",
+      "sha256": "7cee337906fcfae1b7c1c8d781ac45940c5fc1c86c2a6bf9c3250705e076354b"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/lands/map-spring-meadow-v8.webp",
+      "sha256": "84039ea228fd208efebdf3e83c81d6127e215fe1ae5923a75120c19dc1afd73c"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 30.745,
+  "cost_usd": 0.14166,
+  "at": "2026-11-27T22:42:20+01:00",
+  "images": [
+    "prototype/assets/generated/garden-lily-pond-v2.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-lily-pond-v2.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

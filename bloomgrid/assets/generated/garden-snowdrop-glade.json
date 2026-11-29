@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single enchanted winter woodland garden, \"Snowdrop Glade\", seen from a high bird's-eye view with a gentle isometric tilt, a close, detailed view of one garden. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nThe attached image is a detail of this game's art (a meadow garden in spring). Match exactly its painting style, level of detail and the look of the narrow stone-edged sandy footpath and the stones along it. Use it ONLY for the painting style and the path: its green spring lawn, its light and its layout do NOT apply here; the season, colors and layout of this new picture are described below.\n\nLight and color: a clear frosty winter morning, low rose-gold sunrise light from the upper left, long cool blue shadows to the lower right, sparkling frost crystals catching the light. Snow and frost everywhere, but the picture is full of deep, rich color: snow in luminous blues, lilacs and warm pink-gold where the sun touches it, deep violet and golden crocuses, pure white snowdrops with green tips, plum and ruby hellebores, scarlet rowan berries, silver-white birch bark, deep evergreen greens. Rich and jewel-like, not pastel, not grey, no white haze, no washed-out colors.\n\nCharacter of this garden: a quiet magical glade of silver birches in fresh snow, with clumps of snowdrops and crocuses breaking through the snow, mossy boulders and a frozen brook. Clearly different from a frozen pond, a holly courtyard or a night garden.\n\nLayout (very important):\n- A low snowy hedge of evergreen box with red berries runs along the whole bottom edge of the picture. In it, at the bottom center, is the ENTRANCE: an open little wooden gate with snow on its top rail.\n- A row of snow-covered silver birches and dark fir trees runs along the whole top edge. Between them, at the top center, is the EXIT: an open wooden gate between two snowy stone posts.\n- ONE single narrow footpath of warm sandy earth, swept clear of snow and edged with small stones, goes from the entrance gate up to the exit gate in a simple wide S-shape: from the entrance it bends up to the right, then crosses the middle of the picture to the left, then bends up to the right again and ends at the exit gate at the top center. It is ONE single continuous line with exactly two ends (the entrance gate and the exit gate): no loops, no circles, no branches, no forks, no dead ends, no second path, no side paths, no path going around any place, no bridges; the path never crosses water or ice and never passes under or through any arch, door, gate or building except the entrance gate and the exit gate. The warm sandy path stays clearly visible against the snow along its whole length.\n- Five places stand in the snow directly BESIDE the path, each one right at the stone edging of the path, close enough to touch it, but never on the path, never over it and never blocking it; they are spaced evenly along the path, in this order from the entrance:\n  1. lower left, just left of the path near the entrance: thick clumps of white snowdrops under a young silver birch;\n  2. lower right, right of the path: violet, purple and golden crocuses breaking through the snow around a mossy boulder with a cap of snow;\n  3. middle left, left of the path: a small wooden bird feeder on a post with a snowy roof, beside a rowan tree full of scarlet berries, with two tiny red-breasted birds;\n  4. middle right, right of the path: a little frozen brook with blue ice, icicles hanging from its stones and plum and ruby hellebores on its banks; it runs away from the path to the right and never crosses it;\n  5. upper left, left of the path, just before the exit gate: a ring of tall silver birches glittering with frost around a magical clearing carpeted with thousands of snowdrops that glow softly like tiny lanterns, with sparkling frost motes floating in the sunrise light — the most spectacular place; no path leads into the ring.\nBetween the places only snow, frosted grass, small evergreens and low winter flowers; nothing else large.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures, no snowmen, no statues, no animals except two tiny birds. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-snowdrop-glade.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/tmp/tasks/BLG-22/work/r73/swiat/ref/ref-meadow-v3-path.png",
+      "sha256": "e5c3c6a5dbbcad0faee97e913688e81e09128af11ad95a69720367a5dc1aeb04"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 26.331,
+  "cost_usd": 0.142744,
+  "at": "2026-11-28T02:19:40+01:00",
+  "images": [
+    "prototype/assets/generated/garden-snowdrop-glade.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-snowdrop-glade.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

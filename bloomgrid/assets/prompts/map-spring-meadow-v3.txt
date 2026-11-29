@@ -1,0 +1,16 @@
+Premium world map illustration for a mobile garden puzzle game: the land "Spring Meadow" seen from a high bird's-eye view with a gentle isometric tilt. This map is a vivid, living hero artwork of the game world, not a background.
+
+The FIRST attached image is the current version of this exact map. Keep its layout exactly: the same composition, the same positions and sizes of all six places, the same winding path running through the same spots, the same stream, cottages, orchard, vegetable plots and woods, so it is the same world seen from the same camera. Its colors are already good, but its lighting is still flat and evenly lit: repaint it with much more depth and drama — a strong low golden-hour sun from the upper left, clearly cast long shadows to the lower right behind every tree, hedge, wall, fence, cottage and bridge, darker and cooler shaded areas with deep blue-green tones, bright warm sunlit patches, glowing backlit leaves and petals, bright specular sparkles on the pond and stream, and a gentle depth of tone from the darker forest at the top to the sunlit meadow. Sharper, more defined edges and finer texture detail everywhere.
+The SECOND attached image shows the game's flower tiles: use it only as a reference for how rich, saturated and glossy the game's colors are.
+
+Look and quality: AAA mobile game key art quality, ultra-detailed, crisp and sharp edges, rich saturated jewel-tone colors, deep juicy greens, glowing warm highlights and deep cool shadows, strong contrast of light and shadow. Rich hand-painted detail everywhere: individual flowers in many colors, pebbles and stones along the path, textured thatch and roof tiles, bark and leaves, lily pads and blossoms, grass tufts, fence planks. Clean, polished, magical and alive, but still readable from above. No grey haze over the land: colors stay clear and deep from edge to edge; only a thin morning mist lies over the bottom-left meadow.
+
+A single clear winding footpath of warm sandy earth, edged with small stones and flowers, meanders through the whole land and visits six distinct garden places, in this order along the path (same positions as in the first image):
+1. bottom-left: "Meadow at Dawn" — an open wildflower meadow with daisies, red poppies and dandelions, thin morning mist;
+2. lower-left-center: "Flower Wall" — an old brick garden wall covered with vivid pink blossoming climbing flowers and a little wooden gate;
+3. center: "Lily Pond" — a pond of deep clear turquoise water with pink water lilies, a small arched wooden bridge and reeds;
+4. right-center: "Hedge Maze" — a deep green hedge labyrinth with a white stone fountain in the middle;
+5. upper-right: "Dusk Garden" — a garden with a pergola, glowing lanterns and red and coral roses;
+6. top-center: "Firefly Glade" — a forest clearing under tall trees, deeper and cooler in tone, with tiny glowing fireflies.
+
+The map is seen from above, so there is no sky and no horizon. No text, no letters, no labels, no numbers, no compass, no legend, no map border, no paper edge, no frame, no UI elements, no characters, no watermark. Full-bleed painting edge to edge.

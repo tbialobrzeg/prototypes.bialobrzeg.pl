@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium garden map illustration for a mobile garden puzzle game: one single summer rose garden, \"Rose Arch Garden\", seen from a high bird's-eye view with a gentle isometric tilt, a close, detailed view of one garden. AAA mobile game key art quality, ultra-detailed, crisp sharp edges, rich hand-painted texture (visible soft brush strokes, premium storybook painting), not a flat vector look.\n\nThe attached images are details of this game's art. Match exactly their painting style and level of detail: the first image (deep red and coral rose bushes with a white wooden rose arch in summer sun) sets the deep, saturated, jewel-tone color and the look of the roses and white woodwork; the second image (a meadow garden) sets the look of the narrow stone-edged sandy footpath and the lawn. Use them ONLY for style; the layout of this new picture is completely different and is described below (in particular: the path does not pass through any arch).\n\nLight and color: high summer, bright full afternoon sun from the upper left, clear warm light, crisp cast shadows to the lower right behind every bush, arch and pavilion. Deep saturated jewel-tone colors: deep crimson, ruby, coral and hot-pink roses, a few golden-yellow roses, rich emerald and juicy lime greens, dark glossy boxwood, bright white painted wood with warm sunlit highlights. Strong contrast between glowing sunlit areas and deep cool shade. Vibrant and alive, not pastel, no grey or white haze, no washed-out colors.\n\nCharacter of this garden: a formal summer rose garden with clipped low boxwood edging, rose beds, white painted garden woodwork and a lush green lawn. Clearly different from a meadow, a pond or a brick-walled garden.\n\nLayout (very important):\n- A low white picket fence covered with red rambling roses runs along the whole bottom edge of the picture. In it, at the bottom center, is the ENTRANCE: an open white picket garden gate.\n- A tall clipped dark-green yew hedge with roses at its foot runs along the whole top edge. In it, at the top center, is the EXIT: an open white wooden garden gate.\n- ONE single sandy footpath, edged with small stones, goes from the entrance gate up to the exit gate in a simple wide S-shape: from the entrance it bends up to the right, then crosses the middle of the picture to the left, then bends up to the right again and ends at the exit gate at the top center. It is ONE single continuous line with exactly two ends (the entrance gate and the exit gate): no loops, no circles, no branches, no forks, no dead ends, no second path, no side paths, no path going around any place, and the path never passes under or through any arch, door, gate, pergola or building except the entrance gate and the exit gate. Everything else stands next to it on the lawn.\n- Five blooming places stand on the lawn directly BESIDE the path, each one right at the stone edging of the path, close enough to touch it, but never on the path, never over it and never blocking it; they are spaced evenly along the path, in this order from the entrance:\n  1. lower left, just left of the path near the entrance: a half-round bed of deep crimson and coral shrub roses inside a low clipped boxwood edging;\n  2. lower right, right of the path: a freestanding white wooden rose arch with a lattice side, smothered in climbing coral and red roses; it stands on the lawn beside the path with its opening parallel to the path, the path does NOT go through it and no path leads to it;\n  3. middle left, left of the path: a small round lawn ringed by standard rose trees (roses on tall single stems) in big terracotta pots, in hot pink, golden yellow and ruby red;\n  4. middle right, right of the path: a white wooden garden swing seat hanging from a white frame, surrounded by tall bushes of pink and cream roses; it stands on the lawn beside the path and no path leads to it;\n  5. upper left, left of the path, just before the exit gate: an elegant white garden pavilion (gazebo) with a domed roof, completely wrapped in climbing crimson and pink roses with petals drifting in the sun — the most spectacular place; its steps face away from the path and no path leads to it.\nBetween the places only lawn, low boxwood edging, small flower borders and scattered rose petals; nothing else large.\n\nSeen from above, so there is no sky and no horizon. Absolutely no people, no gardeners, no figures, no statues, no animals except tiny bees and butterflies. No text, no letters, no labels, no numbers, no map border, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/garden-rose-arch.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/tmp/tasks/BLG-22/work/r73/swiat/ref/ref-summer-rose-arch.png",
+      "sha256": "9c476274ac26ac08ab8d17f1264964f0148b3fad20f64240d7cda972aefbb630"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/tmp/tasks/BLG-22/work/r73/swiat/ref/ref-meadow-v3-path.png",
+      "sha256": "e5c3c6a5dbbcad0faee97e913688e81e09128af11ad95a69720367a5dc1aeb04"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 40.253,
+  "cost_usd": 0.143816,
+  "at": "2026-11-28T02:15:35+01:00",
+  "images": [
+    "prototype/assets/generated/garden-rose-arch.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/garden-rose-arch.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "World map illustration for a cozy garden block-puzzle game: the land \"Spring Meadow\" seen from a high bird's-eye view with a gentle isometric tilt, like a hand-painted fantasy strategy map. The attached images are a style and palette reference only (existing backgrounds of this game): match their soft gouache / storybook painting style, visible brush texture, warm light and cheerful, polished casual-game quality, but do not copy their compositions.\n\nOne continuous landscape of rolling green hills, small woods, a winding stream and soft shadows, lit by warm late-morning sun from the upper left. A single clear winding footpath of pale sandy earth, edged with tiny stones and flowers, meanders through the whole land and visits six distinct garden places, in this order along the path:\n1. bottom-left: \"Meadow at Dawn\" — an open wildflower meadow with daisies, poppies and dandelions, morning mist;\n2. lower-left-center: \"Flower Wall\" — an old brick garden wall covered with pink blossoming climbing flowers and a little wooden gate;\n3. center: \"Lily Pond\" — a round pond with water lilies, a small arched wooden bridge and reeds;\n4. right-center: \"Hedge Maze\" — a small green hedge labyrinth with a fountain in the middle;\n5. upper-right: \"Dusk Garden\" — a garden with a pergola, lanterns and roses in warm sunset-coloured light;\n6. top-center: \"Firefly Glade\" — a forest clearing under tall trees, slightly darker, with tiny glowing fireflies.\n\nEach place is a clearly recognisable landmark, similar in size, with open space around it, connected by the path; the path is clearly visible all the way from place 1 to place 6. Between the places: meadows, groves, a few cottages, fences and orchards. The map is seen from above, so there is no sky and no horizon.\n\nNo text, no letters, no labels, no numbers, no compass, no legend, no map border, no paper edge, no frame, no UI elements, no watermark. Full-bleed painting edge to edge.\n",
+  "prompt_file": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/prompts/map-spring-meadow.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/img/bg-dawn-meadow-desktop.webp",
+      "sha256": "42049f65bcd8450091538d6c09a3cbd9a1f090a566ca0fb434f164190cfb2b02"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/img/bg-lily-pond-desktop.webp",
+      "sha256": "bdf391f2fc12a59cb56c2af99a38599e2e2940665f0bd4752319368b5cf72ecc"
+    },
+    {
+      "path": "/Users/tomab/Projects/ClosedLoopDevelopmentV4/Projects/Bloomgrid/prototype/assets/img/bg-hedge-desktop.webp",
+      "sha256": "c68cb9795468a9016addda92ac50aa2700c307be59d798d495ec7e4719c13de5"
+    }
+  ],
+  "aspect": "16:9",
+  "seconds": 30.332,
+  "cost_usd": 0.143516,
+  "at": "2026-11-27T19:04:07+01:00",
+  "images": [
+    "prototype/assets/generated/map-spring-meadow.png"
+  ],
+  "text": null
+}

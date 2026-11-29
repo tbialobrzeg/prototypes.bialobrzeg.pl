@@ -1,4 +1,69 @@
-# Bloomgrid r7.4 — specyfikacja responsywności i ruchu
+# Bloomgrid r8.4 — specyfikacja responsywności i ruchu
+
+## r8.4 „Konewka: brak ruchu z Konewkami” (Q469, Q470 B, Q477)
+
+Dotyczy wszystkich 8 targetów; sekcje niżej obowiązują tam, gdzie r8.4 ich nie zmienia.
+
+### Brak ruchu z Konewkami (`game.no-fit-with-cans`)
+
+- Kiedy: żaden klocek trójki nie mieści się na planszy, a zapas Konewek > 0 (gra klasyczna i wyzwanie dnia). Gra trwa — bez zasłony, panelu i limitu czasu; plansza **bez** przygaszenia (gracz podlewa jej pola).
+- Komunikat: `component.no-moves-step`, wariant `with-cans` (`element.game.no-fit-cans`, tekst `element.game.no-fit-cans.message`): tabliczka krok końca (krem, 17 px / 800, zaokrąglenie 16 px), obwódka 2 px `#2D7CC0` zamiast ceglanej, padding 16 px, ikona Konewki 28×20 px po ostatnim słowie. Tekst w jednym wierszu na każdym targecie: PL „Brak miejsca — użyj Konewki” (270 px z ikoną), EN „No room — use a watering can” (280 px); najwęższa tabliczka mobile-compact ma 296 px na tekst. Warstwa nie przyjmuje gestów.
+- Położenie (tabliczka nigdy na polach planszy ani na pigułce z Konewką, nigdy na trójce):
+  - mac-wide, tablet-narrow, telefony w pionie (iphone-standard, android-standard, mobile-compact, mobile-large): nad trójką jak krok końca — tekst 12 px nad trójką, tabliczka 4 px nad nią, na szerokość trójki; tabliczka może nachodzić na dolną ramę planszy (nie na pola). Zmierzone: iphone-standard tabliczka 665–703 px (pola do 646), mobile-compact 623–661 (pola do 609), mac-wide 599–638 w kolumnie trójki; pasek z pigułką zostaje widoczny (inaczej niż w kroku końca).
+  - phone-landscape (pasek z pigułką stoi 11 px nad trójką), iphone-se (między polami a trójką 15 px) i każde okno, gdzie tabliczka nie mieści się między polami planszy a trójką: w miejscu karty komunikatu — tabliczka 6 px nad paskiem, na szerokość trójki. Wynik pod tabliczką jest ukryty, jak pod kartą komunikatu; komunikat czeka, aż skończy się kolejka kart ostatniego ruchu (nigdy dwa naraz). Zmierzone: iphone-se 103–141 px (pigułka od 154), phone-landscape 141–180 (pigułka od 193).
+- Trójka: klocki w wariancie `no-fit`, slot z kreskowaniem i znakiem przekreślonego koła (jak krok końca), nazwa dostępna z dopiskiem „ — nie mieści się”. Oznaczenie znika, gdy po podlaniu pola któryś klocek znów się mieści.
+- Przycisk Konewki (`element.game.watering-can`): wariant `attention` (`data-variant`), dopóki podlewanie jest wyłączone — złota obwódka 2 px `#D79A12`, pierścień 5 px rgba(255,214,90,.5), poświata 14 px; ruch: wiersz 16 w „Ruch”. Po stuknięciu: podlewanie jak w `game.watering-can-aiming` (obwódka planszy, podpowiedź), komunikat i wyróżnienie schowane; po wyłączeniu podlewania wracają, jeśli dalej nic się nie mieści. Ostatnia Konewka zużyta i nic się nie mieści — krok końca gry (sekcja „Krok końca gry”), potem panel.
+
+### Inne zmiany r8.4
+
+- Podpis karty kropelek (karta 5, `card_drops_hint`): „3 kropelki = Konewka” / „3 drops = a watering can” (było „… = Pełne podlanie” / „… = Full bloom”). Długość karty bez zmian (krótszy tekst).
+- Konewki od 0 w każdej grze (Q470 B): „Zagraj ponownie” i „Nowa gra” zaczynają bez Konewek; kropelki gry klasycznej dalej przechodzą (Q364).
+- Trójka bez pustego slotu: wariant slotu `empty` i tekst `slot_empty_sr` usunięte (trójka zawsze pełna od r8.2).
+- Roślina Podlewania nad kartą komunikatu (telefony w pionie): karta stoi 6 px nad paskiem, a roślina pigułki (r8.2) wychodzi do ok. 60 px ponad pigułkę (2 kropelki, iphone-standard: od 175 px, karta do 233 px) — w r8.3 karta ją zasłaniała. Na telefonach (także w poziomie) roślina ma z-index 10 nad warstwą kart (9) i nachodzi na dolny lewy róg karty (ilustrację), jak kwiatek w kroku „Pełne podlanie!” (Q348). mac-wide bez zmian (karta stoi pod pigułką).
+
+
+## r8 „Podróż przez krainy” (baza r7.4 + zaakceptowane szkice, Q418–Q436) — zastępuje krąg motywów, +480 i obrazek ekranu startowego
+
+Wszystko poniżej dotyczy wszystkich 8 targetów; liczby w px powierzchni roboczej. Sekcje r7.4 i starsze dalej obowiązują tam, gdzie r8 ich nie zmienia.
+
+### Model podróży
+
+- 4 krainy × 4 ogrody × 5 poziomów (`assets/lands/world.json`), 80 poziomów. Poziom gry klasycznej L = 1 + ⌊wynik / 800⌋ (R-2.11) liczony w całej podróży; nowa gra zaczyna się od progu najwyższego osiągniętego poziomu, wynik 800 · (L − 1) (Q418–Q423).
+- L → kraina ⌊(L−1)/20⌋, ogród ⌊(L−1)/5⌋ mod 4, ukończone poziomy ogrodu (L−1) mod 5. Wejście do poziomu L to krok (L−1) mod 5 + 1 sceny ogrodu (`ogrod.html`), który odsłania miejsce o tym numerze; na poziomie L odsłonięte są miejsca 1 … (L−1) mod 5 + 1.
+- Przejście L → L+1: krok bieżącego ogrodu; gdy L+1 jest pierwszym poziomem ogrodu — scena końca ogrodu (krok 6; po 4. ogrodzie krainy: zmiana krainy), a po niej wejście do nowego ogrodu (krok 1), które zaczyna się ostatnią klatką sceny końca.
+
+### screen.home — mapa podróży (`component.journey-map`)
+
+- Miejsce obrazka r7 (`home-hero`) pod znakiem: karta 18 px pod znakiem, szerokość kolumny menu do 400 px (mac-wide do 560 px), wyśrodkowana; od góry: pasek „Odkrywaj 4 krainy i 16 ogrodów” (15 px / 900, biały na zielonym), mapa w proporcji 1376:768 (cała mapa krainy, kadr w środku bieżącego ogrodu, nie wychodzi poza mapę), stopka: nazwa krainy (17 px / 900) i 4 kółka krain (16 px) w jednym wierszu, „Ogród n z 4 · nazwa” (14 px / 700) i 5 kropek (9 px) w drugim.
+- Znaki na mapie w stałym rozmiarze ekranowym: przebyty ogród 30 px, bieżący 20 px z pulsem (tylko `user_preview`), przyszły 24 px z „?”; ogrodnik (`component.gardener`, klatka 3) w 0,6 rozmiaru sceny, stopy na postoju ogrodu; mgła przyszłych ogrodów to obłoki krainy w skali mapy.
+- Telefony w pionie: karta mapy kurczy się w pionie przed przyciskami menu (flex-shrink), przyciski bez zmian; iphone-se mieści mapę, „Kontynuuj”, „Nowa gra” i „Wyzwanie dnia” bez przewijania. `phone-landscape`: mapa 300 px bez paska „Odkrywaj…”, w lewej kolumnie pod znakiem; menu po prawej jak w r6.
+
+### screen.game — gra klasyczna
+
+- Tło: `component.garden-backdrop` na całej powierzchni pod ekranem (z-index 0): mapa ogrodu w wysokości 1,5 ekranu na telefonach (także w poziomie) i w szerokości 1,5 ekranu na mac-wide; ostatnio odsłonięte miejsce w środku kadru, kadr przycięty do mapy; mgła nad nieodkrytymi miejscami; winieta ku brzegom (do 35% ciemności). Tło nie przewija się z ekranem.
+- Etykieta poziomu: „Poziom n · ogród” — miejsce i wymiary jak w r7 (telefony: wiersz pod nagłówkiem, jedna linia; mac-wide: środek nagłówka, dwa wiersze). Najdłuższa nazwa ogrodu: „Ostrokrzewowy dziedziniec” (25 znaków) — przy braku miejsca skraca się wielokropkiem jak nazwa motywu r7 (pomiar na 320–375 px do zrobienia przy capture Lidera).
+- Kafle krainy: powierzchnia ma `data-land` (spring | summer | autumn | winter); te same wymiary kafli, inne obrazy (`assets/lands/tile-*`).
+- Nagłówek: dom, pauza, „Muzyka”, „Efekty” w lewej grupie (gra klasyczna i wyzwanie dnia). Pauza to pigułka 44 px wysokości (mac-wide 56 px) z ikoną 16 px i napisem 15 px / 900 (mac-wide 18 px), padding 10/12 px.
+- Pigułka Podlewania z Konewką (`component.combo-badge` with-can): kwiatek, 3 kropelki, strzałka 14 px, przycisk Konewki 26 px wysokości (mac-wide 28 px), ikona 32×22 px, „×N” 15 px / 900. Miejsce pigułki jak w r7.3 (pasek nad planszą, mac-wide w kolumnie pod wynikiem).
+- Podlewanie włączone: obwódka planszy 3 px (#8FD3FF) odsunięta o 3 px, pulsuje 1,4 s (tylko `user_preview`); podpowiedź `element.game.can-hint` przy dolnej krawędzi ekranu (8 px), do 90% szerokości, 14 px / 800, biała na granatowym 88%.
+- Konewka nad polem: 1,9 pola szerokości, wejście 0,14 s, przechył do 28°, 4 krople od 0,2 s, kółko wody 0,55 s od 0,4 s, rozkwit pola od 0,33 s (600 ms), razem ok. 0,9 s. Pole puste: drgnięcie 0,3 s.
+- Trójka uzupełniana od razu (Q429): nowy klocek wjeżdża w slot położonego (24 px z dołu, skala 0,6 → 1, 420 ms); slot nigdy nie jest pusty.
+- Okna (`component.panel`: dialog, panel końca, pauza, samouczek): jak „Nakładki: dialog i panel końca gry” — karta do 380 px (mac-wide 460 px), przyciski w kolumnie, na mac-wide i w poziomie w wierszu. Samouczek: plansza 4×4 pól 46 px, przyciski w wierszu na każdym targecie.
+- Panel końca gry klasycznej: pod „Poziom n · ogród” wiersz z nazwą krainy (14 px / 700).
+
+### Sceny w grze (`element.game.level-entry`, `element.game.level-scene`)
+
+- Warstwa na całej powierzchni (z-index 80), czarne tło, scena `ogrod.html` w trybie osadzenia skalowana „contain”: targety o szerokości ≥ 1024 px (mac-wide) — kadr 1440×900; pozostałe — kadr 393×852. Na targetach o innych proporcjach czarne pasy (np. android-standard 412×915: kadr 412×893, pasy po 11 px; phone-landscape: kadr 181×393 na środku).
+- Wejście do poziomu: wyłonienie z czerni 0,8 s, postój 1 s, napis miejsca 1,4 s, wygaszenie warstwy 0,5 s.
+- Przejście poziomu: po karcie „Nowy poziom” plansza, trójka, wynik i etykieta poziomu odpływają (0,4 s: przezroczystość, skala 0,96, rozmycie 4 px); scena 9,7–28,6 s zależnie od kroku (czasy: changelog, szkice ogrodów); koniec — w chwili powrotu planszy sceny (krok 1–5) albo po całej scenie końca ogrodu / zmiany krainy, potem wejście do nowego ogrodu; warstwa gaśnie 0,5 s, gra wraca z nowym tłem, etykietą i kaflami. Kolejka kart czeka na koniec sceny.
+- `mode=capture`: wejście — klatka postoju (koniec rozwiewania mgły, bez etykiety sceny); przejście — klatka napisu sceny (napis + 0,7 s).
+
+### Ograniczenie ruchu (prefers-reduced-motion)
+
+Jak w r7.3: wejścia i zaniki tylko przezroczystością 150 ms; konewka nad polem i ręka samouczka bez ruchu (pole znika od razu z przezroczystością). Sceny podróży grają bez zmian (to treść, nie ozdobnik) — do decyzji przy wdrożeniu.
+
+---
+
 
 r7.4 (Q394–Q402): punktacja i poziomy jak w aplikacji od 2026-11-20 (sekcja „Punktacja i poziomy (r7.4)”). Wygląd, układ i ruch bez zmian; zmieniają się liczby w kartach i stanach oraz tła stanów, które wynikają z poziomu (README.md, „Tła stanów”). Opisy punktów i progów w starszych sekcjach zastępuje ta sekcja.
 
@@ -360,6 +425,7 @@ Zasady: animacje grają tylko po interakcji gracza i nie blokują gry — stan p
 | 5 | punkty ruchu (r7.3: usunięte, punkty są w karcie ruchu — 14) | 300 ms | ease-out; 10 px w górę i pojawienie; zostają widoczne do następnego położenia (r4: znikały po 1,4 s) | przezroczystość 150 ms |
 | 6 | wynik dolicza się | ≤ 400 ms | ease-out cubic, wartość pośrednia zaokrąglana, `requestAnimationFrame` | od razu nowa wartość |
 | 7 | nowa trójka | 3 × 80 ms | klocki wjeżdżają kolejno: start co 80 ms, każdy wjazd 240 ms `cubic-bezier(.2,.8,.3,1.2)`, z 18 px niżej i skali 0,7 | przezroczystość 150 ms, wszystkie naraz |
+| 7 (r8.2) | nowy klocek trójki (zastępuje 7; Q442, Q452) | 420 ms | po położeniu klocka na jego miejsce wjeżdża jeden nowy klocek: `cubic-bezier(.3,1.4,.5,1)`, z 24 px niżej i skali 0,6, przezroczystość 0 → 1 (jak `.fx-refill` szkicu r8.1); dwa pozostałe klocki bez animacji; nowy klocek można chwycić w trakcie wjazdu | przezroczystość 150 ms |
 | 8 | nowy rekord — deszcz płatków na karcie panelu | 1000 ms | 18 płatków pięciu kolorów, start rozłożony do 400 ms, spadek liniowy przez kartę z obrotem, każdy kończy w 1000 ms. r6 (Q176): droga spadku = wysokość karty + 48 px (`--fall`; start 24 px nad górną krawędzią karty, koniec 24 px pod dolną), więc płatki są na karcie przez całą sekundę na każdym targecie. Zmierzone: mac-wide karta 325 px, droga 373 px (r5: stałe 520 px — płatki opuszczały kartę po ok. 60% czasu); iphone-standard karta 324 px; płatków na karcie w 250 / 500 / 750 ms: 14 / 18 / 18 z 18 | brak |
 | 9 | krok końca gry | 1500 ms | przygaszenie planszy 300 ms ease-out, komunikat wsuwa się 8 px w górę w 300 ms; po 1,5 s panel końca: 250 ms ease-out (12 px w górę, skala 0,96 → 1); stuknięcie, klik albo Esc skraca krok | ten sam czas 1,5 s; komunikat i panel tylko przezroczystość 150 ms |
 | 10 | r6: awans — plakietka poziomu na wyniku (Q150, Q188). r7.3: usunięta, awans jest wpisem karty ruchu (14); zostaje wyskok etykiety poziomu (250 ms) | 1500 ms | ease-out; skala 0,7 → 1,06 (14%) → 1 (22%), postój, zanik od 85% (1275 ms); równocześnie etykieta poziomu jak 4 (250 ms) i — gdy ruch czyści 2+ linie — pochwała nad planszą | pojawienie 150 ms, widoczna, zanik 150 ms (tylko przezroczystość); etykieta: przezroczystość 150 ms |
@@ -369,9 +435,10 @@ Zasady: animacje grają tylko po interakcji gracza i nie blokują gry — stan p
 | 13 | Podlewanie — nowy stopień kwiatka (r7.3: z początkiem kroku kropelek; więdnięcie usunięte, Q358) | 300 ms | nowy stopień: kwiatek podskakuje (ease-out; skala 0,85 → 1,15 z 6 px w górę (45%) → 1) i pigułka rozbłyska złotą poświatą (40%) | tylko przezroczystość 150 ms |
 | 14 | r7.3: kolejka komunikatów — krok karty ruchu (Q356, Q360) | 2000 ms na krok | wejście 250 ms ease-out (8 px w górę, skala 0,96 → 1); pochwała w karcie wyskakuje 350 ms ease-out (skala 0,7 → 1,08 (60%) → 1); „Rajski ogród!” z rozbłyskiem 16 płatków (800 ms); postój; zanik w ostatnich 300 ms ease-in (6 px w górę); potem następny krok (punkty → kropelki albo święto 15 → rekord → poziom). Przygaszenie nad klockiem: przezroczystość 18% (przejście 120 ms). Po Pustej grządce kolejka startuje 1500 ms po ruchu | wejście i zanik tylko przezroczystością po 150 ms, ten sam czas; przygaszenie bez przejścia |
 | 15 | r7.3: święto pełnego podlania (Q344, Q357; krok 2 kolejki przy 3 kropelkach) | 3000 ms | 0–300 ms: promienie i poświata wchodzą, promienie obracają się o 24° do końca; girlanda rozkwita falą od rogu planszy najbliżej pigułki (kwiatek 450 ms: skala 0 → 1,25 → 1, start do 700 ms); kwiatek wskaźnika Podlewania (poprawka r7.3, jedyny kwiatek) rośnie od dna doniczki ze skali 1 do pełnego powiększenia (0–900 ms, ease-out) i rozkwita: obraz pąk (0 ms) → kwiat (300 ms) → złoty kwiat (600 ms); 600 ms: rozbłysk 14 płatków z kwiatu; złota poświata kwiatka z dwoma pulsami (szczyty 900 i 1800 ms), pigułka świeci (szczyt 900 ms); 300–800 ms: napis wyskakuje (0,6 → 1,08 → 1); płatki w tle spadają 2,2 s (start do 1 s); 2400–3000 ms: kwiatek wraca do skali 1 i traci poświatę, potem zwykły obraz; 2500–3000 ms: warstwy gasną. Stuknięcie: warstwy gasną i kwiatek wraca do skali 1 w 150 ms | kwiatek bez wzrostu i zmiany obrazu, ze stałą złotą poświatą; girlanda, promienie i napis: pojawienie 150 ms, postój, zanik 150 ms; bez obrotu, fali i deszczu; 3000 ms |
-| 12 (korekta Q366) | Pusta grządka (zastępuje 12 i 12 (r7)) | pauza trójki 1900 ms | efekt tylko w karcie 4 (kolejka od razu); na planszy zwykły rozkwit czyszczonych linii jak 2; wynik dolicza się 1500 ms (ease-out cubic); nowa trójka pojawia się po 1900 ms (wjazd jak 7), wcześniej miejsca trójki puste; stuknięcie albo klik w ekran gry po 600 ms kończy pauzę (karta 4 znika, trójka od razu, następna karta) | rozkwit linii przezroczystością 150 ms, wynik od razu; trójka po 1900 ms także tu (reguła produktu, Q254); pominięcie po 600 ms |
+| 12 (korekta Q366) | Pusta grządka (zastępuje 12 i 12 (r7)) | pauza Pustej grządki 1900 ms | efekt tylko w karcie 4 (kolejka od razu); na planszy zwykły rozkwit czyszczonych linii jak 2; wynik dolicza się 1500 ms (ease-out cubic); nowy klocek (r8.2: na miejscu położonego, wjazd jak 7 (r8.2)) pojawia się po 1900 ms (wjazd jak 7), wcześniej miejsca trójki puste; stuknięcie albo klik w ekran gry po 600 ms kończy pauzę (karta 4 znika, trójka od razu, następna karta) | rozkwit linii przezroczystością 150 ms, wynik od razu; trójka po 1900 ms także tu (reguła produktu, Q254); pominięcie po 600 ms |
 | 14 (korekta Q366) | karta komunikatu (zastępuje 14) | max(2000, 1200 + 40 ms × znaki), karty 4, 6, 8 ≥ 3000 ms | wejście 250 ms ease-out (10 px w górę, skala 0,94 → 1), nagłówek 350 ms od 100 ms; efekt ilustracji własny dla karty (tabela w „Osiem kart”), do ok. 1,6 s; postój w klatce szczytowej; zanik 300 ms na końcu; następna karta od razu | bez wejścia i efektu ilustracji; pojawienie i zanik przezroczystością 150 ms; ten sam czas |
 | 15 (korekta Q366) | rozkwit kwiatka wskaźnika przy karcie 6 (zastępuje 15) | czas karty 6 (3000 ms) | jak 15, ale bez warstw święta, napisu i pominięcia: rośnie do 30% czasu, pąk → kwiat → złoty kwiat 0 / 300 / 600 ms, dwa pulsy poświaty, wraca od 80% | bez wzrostu i zmiany obrazu, stała złota poświata |
+| 16 (r8.4) | wyróżnienie przycisku Konewki (`attention`) przy braku ruchu z Konewkami | 1200 ms, w pętli, dopóki stan trwa | ease-in-out; skala 1 → 1,1 (50%) → 1; pierścień 4 → 6 px i poświata 8 → 18 px (przezroczystość 0,45 → 0,85) i z powrotem; komunikat `element.game.no-fit-cans.message` wsuwa się jak w 9 (8 px w górę, 300 ms ease-out) po animacji ruchu (150 / 450 / 600 ms); w `mode=capture` stała klatka: obwódka, pierścień 5 px i poświata 14 px | bez ruchu: stała obwódka, pierścień i poświata; komunikat tylko przezroczystość 150 ms |
 | — | pochwała (Q139; r7: Q233, Q234). r7.3: zastąpiona kartą ruchu (14); opis r7 niżej | 800 ms | ease-out; skala 0,7 → 1,06 (20%) → 1 (30%), potem unosi się o 30% wysokości i gaśnie od 75%. r7: szczebel drabiny albo „Kolorowa rabata!” (sekcja „Pochwały i Podlewanie (r7)”), najwyżej jedna na ruch. Przy „Rajski ogród!” rozbłysk 16 płatków z środka pochwały (800 ms ease-out, do 120 px w bok, obrót, zanik). Przy „Kolorowa rabata!” złoty błysk linii (wiersz 3). Pochwała nie zasłania trójki | pojawienie 144 ms, widoczna, zanik 144 ms (tylko przezroczystość); bez rozbłysku i błysku |
 
 - r6 (Q175): stany `game.line-clear`, `game.color-bonus`, `game.combo` pokazują stan po ruchu (plansza po czyszczeniu, wynik i punkty ruchu, seria); rozkwit i ramka czyszczenia są tylko w katalogu (`foundation.motion`) i na żywo.
