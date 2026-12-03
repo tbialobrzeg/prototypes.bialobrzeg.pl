@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — prototyp r8</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r8b">
-<script src="assets/bloomgrid-rules.js?v=r8b"></script>
-<script src="assets/bloomgrid-ui.js?v=r8b"></script>
+<title>Bloomgrid — prototyp r8.5</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r85">
+<script src="assets/bloomgrid-rules.js?v=r85"></script>
+<script src="assets/bloomgrid-ui.js?v=r85"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -220,7 +220,8 @@
     var S = ctx.S, loc = ctx.loc, sc = ctx.sc, wide = ctx.geo.wide;
     var screen = h('div', { 'class': 'bg-screen bg-home' });
     var rec = sc.records, L = sc.classicLevel || 1, savedL = sc.saved ? BG.levelOf(sc.saved.score) : null;
-    var metaRec = BG.fmt(S.meta_record, { n: BG.num(rec.classic, loc) });
+    /* r8.5 (Q535 a): gra klasyczna nie ma rekordu — wiersz informacji „Nowa gra” mówi, od którego poziomu zacznie się nowa gra (Q418: próg najwyższego poziomu). */
+    var metaNew = BG.fmt(S.meta_new_level, { n: String(L) });
     var metaDaily = BG.fmt(S.meta_daily, { date: S.daily_date, n: BG.num(rec.daily, loc) });
     var newState = startStateFor(L);
     /* Kontynuuj: stan gry zapisanej na poziomie savedL — game.classic-resumed (poziom 4 z r7.4) albo stan podróży tego poziomu. */
@@ -240,7 +241,7 @@
     if (sc.notice === 'read-error') actions.append(BG.alert({ variant: 'read-error', S: S, elementId: 'element.home.read-error' }));
     if (sc.saved) actions.append(BG.menuButton({ elementId: 'element.home.continue', variant: 'primary', icon: 'resume', label: S.continue, meta: BG.fmt(S.meta_saved, { n: BG.num(sc.saved.score, loc) }),
       interactionId: 'interaction.home.continue', action: 'tap', expected: 'wejście do poziomu ' + savedL + ' zapisanej gry (element.game.level-entry), potem game.classic-resumed: zapisana gra klasyczna (plansza, trójka, wynik, kropelki, Konewki, dalszy ciąg klocków; R-4.2)', onClick: function () { enter(savedL, resumeState); } }));
-    actions.append(BG.menuButton({ elementId: 'element.home.new-game', variant: sc.saved ? 'secondary' : 'primary', icon: 'play', label: S.new_game, meta: metaRec,
+    actions.append(BG.menuButton({ elementId: 'element.home.new-game', variant: sc.saved ? 'secondary' : 'primary', icon: 'play', label: S.new_game, meta: metaNew,
       interactionId: 'interaction.home.new-game', action: 'tap', expected: 'wejście do poziomu ' + L + ' (element.game.level-entry), potem ' + newState + ': nowa gra od progu najwyższego poziomu (Q418)' + (sc.saved ? '; usuwa zapisaną grę bez potwierdzenia, rekord bez zmian (R-4.4)' : ''), onClick: function () { enter(L, newState); } }));
     if (sc.dailySaved) metaDaily = BG.fmt(S.meta_daily_saved, { n: BG.num(sc.dailySaved.score, loc) });
     actions.append(BG.menuButton({ elementId: 'element.home.daily', variant: 'secondary', icon: 'calendar', label: S.daily, meta: metaDaily,
@@ -271,14 +272,8 @@
     var screen = h('div', { 'class': 'bg-screen' });
     var overlay = null, crash = null, levelApi = null, scene = null;
     function closeOverlay() { if (overlay) { overlay.remove(); overlay = null; } }
-    function openConfirm(focus) {
-      closeOverlay();
-      overlay = BG.dialog({ elementId: 'element.game.confirm', prefix: 'element.game.confirm.', S: S, row: geo.wide || geo.layout === 'landscape',
-        onKeep: function () { closeOverlay(); }, onEnd: function () { ctx.nav.go('home.with-records'); } });
-      surface.append(overlay);
-      if (focus) overlay.querySelector('[data-element-id="element.game.confirm.keep"]').focus();
-    }
-    /* Pauza (r8): panel component.panel; gra klasyczna — „Ekran główny” wraca z zapisaną grą; wyzwanie dnia — pyta jak wyjście. */
+    /* Pauza (r8): panel component.panel; „Ekran główny” wraca bez pytania — gra klasyczna z zapisaną grą, wyzwanie dnia z zapisanym podejściem
+       (r8.1; r8.5, Q544: dialog „Zakończyć podejście?” usunięty z produktu). */
     function openPause(focus, live) {
       closeOverlay();
       overlay = BG.pausePanel({ S: S, daily: daily, row: geo.wide || geo.layout === 'landscape',
@@ -288,30 +283,32 @@
       if (live) BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250);
       if (focus) overlay.querySelector('[data-element-id="element.game.pause.resume"]').focus();
     }
-    var recordBefore = daily ? sc.records.daily : sc.records.classic;
+    /* r8.5 (Q535): rekord tylko w wyzwaniu dnia. W grze klasycznej sc.records.classic to niewidoczny zapis danych — prototyp liczy z niego tylko
+       poziom nowej gry po „Zagraj ponownie” (najwyższy osiągnięty poziom, Q418). */
+    var recordBefore = daily ? sc.records.daily : 0, classicBest = daily ? 0 : sc.records.classic;
     function openOver(o, focus, live) {
       closeOverlay();
       endMarks();
-      var L = BG.levelOf(o.score), pos = posOf(L), again = daily ? 'game.daily-start' : startStateFor(BG.levelOf(Math.max(o.record || 0, o.score)));
+      var L = BG.levelOf(o.score), pos = posOf(L), top = BG.levelOf(Math.max(classicBest, o.score)), again = daily ? 'game.daily-start' : startStateFor(top);
       overlay = BG.gameOverPanel({ elementId: 'element.game.over', prefix: 'element.game.over.', S: S, loc: loc, mode: sc.mode, score: o.score, record: o.record, recordBefore: recordBefore, newRecord: o.newRecord, dailyInfo: o.dailyInfo, row: geo.wide || geo.layout === 'landscape',
         /* r8: „Poziom n · ogród” i kraina podróży (zamiast motywu r7). */
         level: daily ? null : L, gardenName: daily ? null : BG.gardenName(S, pos.garden), landTitle: daily ? null : BG.landTitle(S, pos.land),
         /* r7.3 (Q364, Q365): kropelki gry klasycznej przechodzą do następnej gry; wyzwanie dnia — bez przenoszenia. */
         drops: daily ? 0 : (o.drops || 0),
-        againExpected: daily ? null : 'wejście do poziomu ' + BG.levelOf(Math.max(o.record || 0, o.score)) + ' (element.game.level-entry), potem ' + again + ': nowa gra od progu najwyższego poziomu (Q418); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)',
-        onAgain: function () { if (daily) ctx.nav.go('game.daily-start'); else { closeOverlay(); playEntry(surface, BG.levelOf(Math.max(o.record || 0, o.score)), function () { ctx.nav.go(again); }); } },
+        againExpected: daily ? null : 'wejście do poziomu ' + top + ' (element.game.level-entry), potem ' + again + ': nowa gra od progu najwyższego poziomu (Q418); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)',
+        onAgain: function () { if (daily) ctx.nav.go('game.daily-start'); else { closeOverlay(); playEntry(surface, top, function () { ctx.nav.go(again); }); } },
         onHome: function () { ctx.nav.go('home.with-records'); } });
       surface.append(overlay);
-      /* Nagłówek pod panelem zgadza się z panelem: po nowym rekordzie pokazuje nowy rekord (R-4.1, R-3.4);
-         po podejściu zakończonym innego dnia nie pokazuje rekordu dnia (R-3.6). */
-      if (daily && o.dailyInfo === 'new-available') record.el.remove();
-      else if (o.newRecord) record.set(o.record);
+      /* Wyzwanie dnia: nagłówek pod panelem zgadza się z panelem — po nowym rekordzie dnia pokazuje nowy rekord (R-4.1, R-3.4);
+         po podejściu zakończonym innego dnia nie pokazuje rekordu dnia (R-3.6). Gra klasyczna nie ma rekordu w nagłówku (r8.5). */
+      if (record && o.dailyInfo === 'new-available') record.el.remove();
+      else if (record && o.newRecord) record.set(o.record);
       var card = overlay.querySelector('.bg-card');
       if (live) {
         /* Q131: panel przez 300 ms nie przyjmuje kliknięć, więc stuknięcie, które skróciło krok, nie uruchamia przycisku panelu. */
         card.inert = true; setTimeout(function () { card.inert = false; if (focus) overlay.querySelector('[data-element-id="element.game.over.play-again"]').focus(); }, 300);
         if (BG.fx.reduced()) BG.fx.fade(card); else BG.fx.play(card, 'fx-panel', 250);
-        if (o.newRecord) BG.fx.rain(card, BG.fx.reduced());
+        if (daily && o.newRecord) BG.fx.rain(card, BG.fx.reduced());
       } else if (focus) overlay.querySelector('[data-element-id="element.game.over.play-again"]').focus();
     }
     /* Q129: oznaczenie klocków trójki i przygaszenie planszy — tylko w chwili końca gry (krok końca i pod panelem końca). */
@@ -428,14 +425,18 @@
     var pauseBtn = BG.iconButton({ elementId: 'element.game.pause', variant: 'pause', icon: 'pause', label: S.pause_label, text: S.pause_label, interactionId: 'interaction.game.pause', action: 'tap',
       expected: 'open element.game.pause-panel (component.panel): „' + S.pause_resume + '” / „' + S.pause_home + '”' + (daily ? '' : '; gra zapisana, poziom i postęp w ogrodzie zostają') + ' (game.pause' + (daily ? '-daily' : '') + ')',
       onClick: function () { if (blocked()) return; openPause(true, true); } });
-    var record = BG.scoreDisplay({ variant: 'record', label: daily ? S.record_daily : S.record, value: daily ? sc.records.daily : sc.records.classic, loc: loc, elementId: 'element.game.record' });
+    /* r8.5 (Q535 a): rekord w nagłówku tylko w wyzwaniu dnia („Rekord dnia”). */
+    var record = daily ? BG.scoreDisplay({ variant: 'record', label: S.record_daily, value: sc.records.daily, loc: loc, elementId: 'element.game.record' }) : null;
     var score = BG.scoreDisplay({ variant: 'score', label: S.score, value: sc.score, loc: loc, elementId: 'element.game.score' });
     score.el.style.setProperty('--score-fs', geo.wide ? '60px' : '40px');
     /* r3 (Q107): gra klasyczna to tryb domyślny — bez nazwy trybu w nagłówku; nazwa i data tylko w wyzwaniu dnia (Q108).
        r8: etykieta poziomu „Poziom n · ogród” (component.level-label). */
     var centerEl = daily ? BG.modeLabel({ variant: 'daily', S: S, elementId: 'element.game.mode' }) : (levelApi = BG.levelLabel({ S: S, elementId: 'element.game.level', level: 1 })).el;
-    var head = h('header', { 'class': 'bg-game-head' }, h('div', { 'class': 'bg-head-left' }, exit, pauseBtn, soundToggles(ctx, 'game')),
-      geo.wide ? centerEl : null, record.el);
+    /* r8.5: gra klasyczna bez rekordu — para „Muzyka” / „Efekty” przechodzi w prawy róg nagłówka (to samo miejsce co na ekranie startowym),
+       więc nagłówek nie ma pustego prawego rogu; wyzwanie dnia bez zmian (dźwięk po lewej, rekord dnia po prawej). */
+    var head = daily
+      ? h('header', { 'class': 'bg-game-head' }, h('div', { 'class': 'bg-head-left' }, exit, pauseBtn, soundToggles(ctx, 'game')), geo.wide ? centerEl : null, record.el)
+      : h('header', { 'class': 'bg-game-head' }, h('div', { 'class': 'bg-head-left' }, exit, pauseBtn), geo.wide ? centerEl : null, h('div', { 'class': 'bg-head-right' }, soundToggles(ctx, 'game')));
     var levelRow = geo.wide ? null : h('div', { 'class': 'bg-level-row' }, centerEl);
     var board = BG.board({ geo: geo, S: S, elementId: 'element.game.board', elementPrefix: 'element.game.board.' });
     var tray = BG.tray({ geo: geo, S: S, elementId: 'element.game.tray' });
@@ -514,7 +515,8 @@
         var n = BG.levelOf(after), pn = posOf(n), pb = posOf(BG.levelOf(beforeScore));
         m.level = { n: n, name: BG.gardenName(S, pn.garden), garden: pn.garden.id, from: placeOf(pb), to: placeOf(pn) };
       }
-      if (!recordShown && recordBefore > 0 && after > recordBefore && beforeScore <= recordBefore) { m.record = true; if (live) recordShown = true; }
+      /* r8.5 (Q535): karta „Nowy rekord dnia!” tylko w wyzwaniu dnia, przy rekordzie dnia sprzed gry > 0 (Q352). */
+      if (daily && !recordShown && recordBefore > 0 && after > recordBefore && beforeScore <= recordBefore) { m.record = true; if (live) recordShown = true; }
       return m;
     }
 
@@ -604,16 +606,15 @@
       onLevelEnd: daily ? null : function (lv, next) { playLevelScene(lv, next); },
       onStuck: onStuck,
       onOver: function (s) {
-        openNoMoves({ score: s.score, record: Math.max(recordBefore, s.score), newRecord: s.score > recordBefore, dailyInfo: 'until-midnight', drops: s.drops || 0 }, true);
+        openNoMoves({ score: s.score, record: Math.max(recordBefore, s.score), newRecord: daily && s.score > recordBefore, dailyInfo: 'until-midnight', drops: s.drops || 0 }, true);
       }
     });
     /* Pokaz całości (pokaz.html): narzędzie prototypu — stan gry, ruch jak gracza i blokada (panel, scena, samouczek); tylko user_preview. */
     if (ctx.nav.live) window.__bgGame = { state: function () { return game.state; }, busy: function () { return game.busy; }, play: function (m) { if (!blocked()) game.playMove(m); }, blocked: blocked };
     if (sc.aiming) game.aim(true);
-    if (sc.overlay === 'confirm') openConfirm(false);
     if (sc.overlay === 'pause') openPause(false, false);
     if (sc.tutorial) { tutApi = BG.canTutorial({ S: S, host: surface, still: !ctx.nav.live, onClose: function () { overlay = null; } }); overlay = tutApi.el; }
-    if (sc.over) openOver({ score: sc.score, record: sc.over.record, newRecord: sc.over.newRecord, dailyInfo: sc.over.dailyInfo, drops: sc.drops || 0 }, false, false);
+    if (sc.over) openOver({ score: sc.score, record: sc.over.record, newRecord: daily && !!sc.over.newRecord, dailyInfo: sc.over.dailyInfo, drops: sc.drops || 0 }, false, false);
     if (moveRes && moveRes.move.points.empty && !replay && view.card && view.card.step === 'points') tray.pieces.filter(Boolean).forEach(function (pe) { pe.style.visibility = 'hidden'; });
     /* Wejście do poziomu (game.level-entry) i sceny przejścia (game.level-transition, -garden-end, -land-change): capture — stała klatka sceny
        (postój wejścia / napis sceny); user_preview — wejście gra od razu, przejście po ruchu i kartach. */
@@ -626,7 +627,7 @@
       var nL = BG.levelOf(state.score), list0 = scenesFor(nL), pn0 = posOf(nL);
       pending.push(stillScene(surface, 'element.game.level-scene', list0.length > 1 ? (list0[0].cross ? 'land-change' : 'garden-end') : 'level', list0[0], 'title', BG.fmt(S.scene_level_sr, { n: nL, garden: BG.gardenName(S, pn0.garden) })));
     }
-    if (sc.noMoves) openNoMoves({ score: sc.score, record: Math.max(recordBefore, sc.score), newRecord: sc.score > recordBefore, dailyInfo: 'until-midnight', drops: sc.drops || 0 }, ctx.nav.live);
+    if (sc.noMoves) openNoMoves({ score: sc.score, record: Math.max(recordBefore, sc.score), newRecord: daily && sc.score > recordBefore, dailyInfo: 'until-midnight', drops: sc.drops || 0 }, ctx.nav.live);
     if (sc.alert === 'crash') {
       crash = h('div', { 'class': 'bg-crash' }, BG.alert({ variant: 'crash', S: S, elementId: 'element.app.crash', interactionId: 'interaction.app.crash-restart',
         onAction: function () { ctx.nav.go('home.resume-available'); } }));
@@ -637,7 +638,7 @@
       layout: function () { game.layout(); placeStep(); if (tutApi) tutApi.layout(); },
       start: startFn,
       focus: function () {
-        var f = surface.querySelector('[data-element-id="element.game.confirm.keep"], [data-element-id="element.game.over.play-again"], [data-element-id="element.game.pause.resume"]');
+        var f = surface.querySelector('[data-element-id="element.game.over.play-again"], [data-element-id="element.game.pause.resume"]');
         if (f) f.focus();
       }
     };

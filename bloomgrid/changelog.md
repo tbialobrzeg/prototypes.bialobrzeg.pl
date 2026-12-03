@@ -1,5 +1,66 @@
 # Changelog
 
+## r8.5 „Rekord tylko w wyzwaniu dnia” (2026-12-04)
+
+- Rewizja bazowa: `r8.4` (zaakceptowana). Rewizja docelowa: `r8.5` (manifest `revision_id` `r8.5`).
+- Wejście: brief Lidera `BLG-DESIGNER-BRIEF-r8.5.md` i dopisek Lidera z 2026-12-04; decyzje Reprezentanta Q535 (a) i (b), Q542, Q544. Powód (Tomasz, 2026-12-02): nowa gra klasyczna zaczyna się od progu najwyższego poziomu, więc rekord liczony z wynikiem startowym pada prawie w każdej grze i dubluje postęp poziomów; rekord ma sens tylko w wyzwaniu dnia.
+- Migracje ID: brak (`id_migrations: []`). `element.game.over.record-gap` zostaje w wyzwaniu dnia z tym samym znaczeniem, więc droga do poziomu dostała **nowe** ID (`element.game.over.level-gap`), a nie migrację.
+- Obrazy: **bez wywołań generatora**, bez nowych plików graficznych. Usunięty `assets/img/btn-danger.webp` (wpis w `assets/img/derived.json` też; oryginał `assets/generated/ui-kit.png` zostaje).
+- Do pokazania Tomaszowi przy odbiorze (warunek Q542): nagłówek gry klasycznej (punkt 1), panel końca gry klasycznej (punkt 2), wiersz „Nowa gra” na ekranie startowym (punkt 3), „Nowy rekord dnia!” na karcie i panelu (punkt 4), brak dialogu wyjścia z wyzwania (punkt 5).
+
+### 1. Gra klasyczna bez rekordu w nagłówku (Q535 a)
+
+- `element.game.record` (`component.score-display`, wariant `record`) występuje tylko w wyzwaniu dnia („Rekord dnia”, jak w r8.4). W stanach gry klasycznej go nie ma.
+- Miejsce po rekordzie (decyzja układu Designera): para przełączników „Muzyka” / „Efekty” (`element.game.music`, `element.game.sound`) przechodzi z lewej grupy do prawego rogu nagłówka (nowy kontener `.bg-head-right`, prawa kolumna siatki nagłówka), prawą krawędzią na prawej krawędzi treści — na mac-wide na prawej krawędzi kolumny trójki, tam gdzie stał rekord (siatka Q112). To ten sam róg, w którym para stoi na ekranie startowym. Lewa grupa: dom i pauza. Wyzwanie dnia bez zmian (dom, pauza, dźwięk po lewej; rekord dnia po prawej). ID, rozmiary i kontrakty przełączników bez zmian; zmienia się tylko ich położenie w grze klasycznej.
+
+### 2. Panel końca gry klasycznej: „Do poziomu n+1 brakuje N” (Q535 a)
+
+- Usunięte z panelu gry klasycznej: wiersz rekordu (`element.game.over.record`), plakietka „Nowy rekord!” (`element.game.over.new-record`), „Rekord wyrównany” i „Do rekordu zabrakło N” (`element.game.over.record-gap`) oraz deszcz płatków na panelu.
+- Nowy wiersz `element.game.over.level-gap` (`data-variant="level"`) w miejscu różnicy do rekordu, bezpośrednio pod wynikiem: „Do poziomu {n+1} brakuje {N}” / „{N} to level {n+1}”, gdzie n = poziom osiągnięty w tej grze (R-2.11), N = 800 × n − wynik (zawsze 80–800, bo wynik jest wielokrotnością 80), grupowanie cyfr jak R-2.5. Ten sam wiersz co różnica do rekordu dnia (klasa `.bg-over-gap`, 16 px / 800 `#2A1C10`) — jeden element, inny wariant i ID. Pod nim bez zmian „Poziom n · ogród”, kraina i kropelki, więc układ nie ma dziury (panel jest o jeden wiersz niższy niż w r8.4).
+- Teksty fixture: nowy `over_level_gap` („Do poziomu {n} brakuje {d}” / „{d} to level {n}”).
+- Stany: `game.over-classic` i `game.over-classic.en` pokazują duże N („Do poziomu 7 brakuje 720”); **usunięte** `game.over-classic-new-record` i `game.over-classic-tied` (tracą sens); **nowy** `game.over-classic-near-level` — małe N (wynik 4720, „Do poziomu 7 brakuje 80”). Decyzja Designera: jeden nowy stan zamiast dwóch, bo duże N pokazuje już `game.over-classic`.
+- Dane: scenariusze gry klasycznej z panelem (`over`) nie mają pól `record` i `newRecord`; `records.classic` w scenariuszach zostaje jako niewidoczny zapis danych (brief: zapis rekordu klasycznego zostaje) — prototyp liczy z niego tylko poziom nowej gry po „Zagraj ponownie” (Q418), jak w r8.4.
+
+### 3. Ekran startowy bez rekordu gry klasycznej (Q535 a)
+
+- Wiersz informacji przycisku „Nowa gra” (`element.home.new-game`, `component.menu-button`) zamiast „Rekord 18 420” mówi, od którego poziomu zacznie się nowa gra: „Od poziomu {n}” / „From level {n}” (n = najwyższy osiągnięty poziom, Q418; `home.first-run` — „Od poziomu 1”). Decyzja układu Designera: przyciski menu zostają tej samej wysokości (dwa wiersze), a wiersz pokazuje przebytą drogę zamiast rekordu. Dotyczy wszystkich stanów `home.*`. Teksty fixture: usunięty `meta_record`, nowy `meta_new_level`. „Wyzwanie dnia” bez zmian („Rekord dnia 2980”).
+- Kontrakt `interaction.home.new-game`: bez dopisku „rekord bez zmian”.
+
+### 4. Wyzwanie dnia: „Nowy rekord dnia!” / „New daily best!” (Q535 b, Q115)
+
+- Tekst `new_record`: „Nowy rekord dnia!” / „New daily best!” (było „Nowy rekord!” / „New best!”) — na karcie komunikatu (`element.game.new-record`, karta 7) i na plakietce panelu (`element.game.over.new-record`). Etykieta „Rekord dnia” / „Today's best”, „Do rekordu zabrakło N” i „Rekord wyrównany” bez zmian.
+- Karta rekordu tylko w wyzwaniu dnia, przy rekordzie dnia sprzed podejścia > 0 (Q352, R-2.13); w grze klasycznej nie ma jej nigdy. `game.move-card-record` jest teraz wyzwaniem dnia (było: gra klasyczna): rekord dnia 4700, ruch 4640 → 4880, karta „Nowy rekord dnia!” / 4880; bez karty poziomu (wyzwanie nie ma poziomów).
+- Czas karty 7 co najmniej 3000 ms, jak karty 4, 8 i 9 (R-2.13: karta rekordu dnia, Q536.2, Q537.3; w r8.4 2000 ms) — `BG.cardMs`, `data-duration-ms`.
+- Nowe stany panelu wyzwania: `game.over-daily-new-record` i `game.over-daily-new-record.en` (wynik 3280 > rekord dnia 2980: plakietka, „Rekord dnia 3280”, na żywo deszcz płatków), `game.over-daily-tied` (wynik 2960 = rekord dnia 2960: „Rekord wyrównany”). Zachowanie wyzwania bez zmian.
+
+### 5. Dialog „Zakończyć podejście?” usunięty (Q544, dopisek Lidera)
+
+- Wyjście i „Ekran główny” w pauzie wyzwania dnia od r8.1 prowadzą na ekran startowy bez pytania (podejście zapisane); dialog nie był już osiągalny. Usunięte: stan `game.daily-exit-confirm`, komponent `component.dialog` (`BG.dialog`, sekcja katalogu), elementy `element.game.confirm`, `element.game.confirm.keep`, `element.game.confirm.end` (oraz atrybuty `id` tytułu i treści `element.game.confirm.title` / `.body`, które nie były publicznymi ID), interakcje `interaction.game.confirm.keep`, `interaction.game.confirm.end`, teksty `confirm_title`, `confirm_body`, `confirm_keep`, `confirm_end`.
+- Wariant `danger` przycisku `component.button` (jedyne użycie: „Zakończ” w dialogu) usunięty razem z obrazem `btn-danger.webp` i regułami CSS.
+- Poprawiony kontrakt `interaction.game.pause.home` w wyzwaniu dnia: „navigate home.daily-in-progress bez pytania” (był nieaktualny opis z r8 „open component.dialog”).
+
+### 6. Katalog `component.piece-tray` (zaległość BLG-42)
+
+- Sprawdzone: opis pustego slotu, okazy pustych slotów i `slot_empty_sr` usunięte w r8.4 (katalog i fixture bez `slot_empty_sr`). Zostały dwa resztkowe opisy poza sekcją trójki — poprawione: kontrakt „puszczenie tam, gdzie się mieści” w `component.piece` („slot pusty; po trzecim klocku nowa trójka” → na miejsce klocka od razu wjeżdża nowy, slot nigdy nie jest pusty; brak ruchu z Konewkami albo krok końca) i opis stanu `game.no-moves-daily` w planie stanów („jeden slot pusty” → trójka pełna).
+
+### Katalog
+
+- `component.score-display` (wariant `record` tylko w wyzwaniu dnia, okaz `catalog.record.classic` usunięty), `component.menu-button` („Od poziomu n”), `component.game-over-panel` (parametry classic/daily, nowa kolejność wierszy, okazy: classic duże i małe N, daily z różnicą, wyrównany, nowy rekord dnia z deszczem, new-available; usunięte okazy classic tied i classic new record), `component.move-card` (karta 7 tylko wyzwanie dnia, okaz 4880), `component.sound-toggle` (położenie w nagłówku gry klasycznej), `component.icon-button` (wyjście z wyzwania bez dialogu), `component.button` (bez `danger`), `component.panel`, mapa użycia (`#reuse`: score-display, sound-toggle, wiersz różnicy panelu), plan stanów. Sekcja `component.dialog` usunięta (34 sekcje).
+
+- Poprawki tekstu katalogu przy okazji (kontrola znalazła „undefined” z r8): opis kart w `component.move-card` i stanu `game.full-watering` odwoływał się do usuniętego w r8 tekstu `card_full_sub`, a `component.level-label` do nieistniejącego `card_level` — teraz teksty karty 9 i „Nowy poziom! 3”.
+
+### Stany (78; było 77)
+
+- Nowe (4): `game.over-classic-near-level`, `game.over-daily-new-record`, `game.over-daily-new-record.en`, `game.over-daily-tied`.
+- Usunięte (3): `game.over-classic-new-record`, `game.over-classic-tied`, `game.daily-exit-confirm`.
+- Zmienione: wszystkie `game.*` gry klasycznej (nagłówek bez rekordu, dźwięk po prawej), `game.over-classic`, `game.over-classic.en` (panel bez rekordu, z drogą do poziomu), `home.*` (wiersz „Nowa gra”), `game.move-card-record` (wyzwanie dnia, „Nowy rekord dnia!”).
+- ID: nowe `element.game.over.level-gap`; usunięte `element.game.confirm`, `element.game.confirm.keep`, `element.game.confirm.end`, `interaction.game.confirm.keep`, `interaction.game.confirm.end`, komponent `component.dialog`, wariant `component.button` `danger` (okaz katalogu `catalog.button.danger`); `element.game.record`, `element.game.over.record`, `.record-gap`, `.new-record`, `element.game.new-record` — tylko w wyzwaniu dnia (znaczenie: rekord dnia).
+
+### Pliki
+
+- `index.html`, `assets/bloomgrid-ui.js`, `assets/bloomgrid.css` (`.bg-head-right`, bez `danger`), `assets/fixtures.json`, `assets/img/derived.json`, `catalog.html`, `prototype-manifest.json`, `responsive-spec.md` (sekcja r8.5), `README.md`; wersja `?v=r85` przy stylach i skryptach `index.html`, `catalog.html`, `ogrod.html`, `podroz.html` (pamięć podręczna przeglądarki).
+- Do aktualizacji przez Lidera poza prototypem (nie zmieniam): wymagania, które dalej mówią o rekordzie trybu klasycznego — R-3.1 (ekran startowy pokazuje rekord trybu klasycznego), R-3.4 (panel z rekordem trybu), R-3.5 (pytanie przy wyjściu z wyzwania), R-2.13/R-2.14 („Nowy rekord!” / „New best!”), test_design R-1.x z `element.game.record` w grze klasycznej.
+
 ## r8.4 „Konewka: brak ruchu z Konewkami” (2026-11-29)
 
 - Rewizja bazowa: `r8.3` (zaakceptowana). Rewizja docelowa: `r8.4`; manifest ma teraz `revision_id` `r8.4` (r8.1–r8.3 zostawiały w manifeście `r8`).

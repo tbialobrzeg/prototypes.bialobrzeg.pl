@@ -9,7 +9,6 @@
         "mode_daily": "Wyzwanie dnia",
         "daily_date": "10 listopada",
         "score": "Wynik",
-        "record": "Rekord",
         "record_daily": "Rekord dnia",
         "exit_label": "Wyjdź do ekranu startowego",
         "watering_sr": "Podlewanie: {d} z 3 kropelek",
@@ -33,19 +32,15 @@
         "new_game": "Nowa gra",
         "continue": "Kontynuuj",
         "daily": "Wyzwanie dnia",
-        "meta_record": "Rekord {n}",
         "meta_saved": "Zapisana gra · wynik {n}",
+        "meta_new_level": "Od poziomu {n}",
         "meta_daily": "Rekord dnia {n}",
         "play_again": "Zagraj ponownie",
         "to_home": "Ekran startowy",
         "game_over": "Koniec gry",
-        "new_record": "Nowy rekord!",
+        "new_record": "Nowy rekord dnia!",
         "daily_until_midnight": "Ten sam ciąg klocków obowiązuje do północy.",
         "daily_new_available": "Nowe wyzwanie dnia jest już dostępne.",
-        "confirm_title": "Zakończyć podejście?",
-        "confirm_body": "Wynik nie trafi do rekordu",
-        "confirm_end": "Zakończ",
-        "confirm_keep": "Graj dalej",
         "save_error": "Nie udało się zapisać gry",
         "retry": "Spróbuj ponownie",
         "read_error": "Nie udało się odczytać zapisanej gry",
@@ -66,6 +61,7 @@
         "over_reason": "Brak ruchów — żaden klocek się nie mieści",
         "record_gap": "Do rekordu zabrakło {n}",
         "record_tied": "Rekord wyrównany",
+        "over_level_gap": "Do poziomu {n} brakuje {d}",
         "sound": "Efekty",
         "music": "Muzyka",
         "praise_2": "Świetnie!",
@@ -570,42 +566,6 @@
             "col": 5
           }
         },
-        "game.daily-exit-confirm": {
-          "screen": "game",
-          "mode": "daily",
-          "records": {
-            "classic": 18420,
-            "daily": 2980
-          },
-          "seed": 20261110,
-          "board": [
-            "........",
-            "........",
-            "....s...",
-            "...ss...",
-            "b..d....",
-            "bb.dd...",
-            "lbbpl...",
-            "llppl.d."
-          ],
-          "tray": [
-            {
-              "shape": "line4-h",
-              "color": "berry"
-            },
-            {
-              "shape": "square2",
-              "color": "drop"
-            },
-            {
-              "shape": "z4-h",
-              "color": "poppy"
-            }
-          ],
-          "score": 880,
-          "drops": 0,
-          "overlay": "confirm"
-        },
         "game.save-error": {
           "screen": "game",
           "mode": "classic",
@@ -712,12 +672,9 @@
           ],
           "score": 4080,
           "drops": 2,
-          "over": {
-            "record": 18420,
-            "newRecord": false
-          }
+          "over": {}
         },
-        "game.over-classic-new-record": {
+        "game.over-classic-near-level": {
           "screen": "game",
           "mode": "classic",
           "records": {
@@ -749,12 +706,9 @@
               "color": "poppy"
             }
           ],
-          "score": 22000,
+          "score": 4720,
           "drops": 0,
-          "over": {
-            "record": 22000,
-            "newRecord": true
-          }
+          "over": {}
         },
         "game.over-daily": {
           "screen": "game",
@@ -792,6 +746,86 @@
           "drops": 0,
           "over": {
             "record": 2980,
+            "newRecord": false,
+            "dailyInfo": "until-midnight"
+          }
+        },
+        "game.over-daily-new-record": {
+          "screen": "game",
+          "mode": "daily",
+          "records": {
+            "classic": 18420,
+            "daily": 2980
+          },
+          "seed": 1,
+          "board": [
+            "pdsl.bsd",
+            "lb.dpsl.",
+            "sdplb.bp",
+            ".bsdlpds",
+            "dlb.sp.l",
+            "sp.dlbsd",
+            "ldsbp.pl",
+            "d.spl.sd"
+          ],
+          "tray": [
+            {
+              "shape": "line5-v",
+              "color": "poppy"
+            },
+            {
+              "shape": "rect-3x2",
+              "color": "drop"
+            },
+            {
+              "shape": "line4-v",
+              "color": "poppy"
+            }
+          ],
+          "score": 3280,
+          "drops": 0,
+          "over": {
+            "record": 3280,
+            "newRecord": true,
+            "dailyInfo": "until-midnight"
+          }
+        },
+        "game.over-daily-tied": {
+          "screen": "game",
+          "mode": "daily",
+          "records": {
+            "classic": 18420,
+            "daily": 2960
+          },
+          "seed": 1,
+          "board": [
+            "pdsl.bsd",
+            "lb.dpsl.",
+            "sdplb.bp",
+            ".bsdlpds",
+            "dlb.sp.l",
+            "sp.dlbsd",
+            "ldsbp.pl",
+            "d.spl.sd"
+          ],
+          "tray": [
+            {
+              "shape": "line5-v",
+              "color": "poppy"
+            },
+            {
+              "shape": "rect-3x2",
+              "color": "drop"
+            },
+            {
+              "shape": "line4-v",
+              "color": "poppy"
+            }
+          ],
+          "score": 2960,
+          "drops": 0,
+          "over": {
+            "record": 2960,
             "newRecord": false,
             "dailyInfo": "until-midnight"
           }
@@ -1002,45 +1036,6 @@
           "score": 2160,
           "drops": 0,
           "noMoves": true
-        },
-        "game.over-classic-tied": {
-          "screen": "game",
-          "mode": "classic",
-          "records": {
-            "classic": 18420,
-            "daily": 2980
-          },
-          "seed": 1,
-          "board": [
-            "pdsl.bsd",
-            "lb.dpsl.",
-            "sdplb.bp",
-            ".bsdlpds",
-            "dlb.sp.l",
-            "sp.dlbsd",
-            "ldsbp.pl",
-            "d.spl.sd"
-          ],
-          "tray": [
-            {
-              "shape": "square3",
-              "color": "berry"
-            },
-            {
-              "shape": "line5-h",
-              "color": "sun"
-            },
-            {
-              "shape": "line5-v",
-              "color": "poppy"
-            }
-          ],
-          "score": 18420,
-          "drops": 0,
-          "over": {
-            "record": 18420,
-            "newRecord": false
-          }
         },
         "game.level-up": {
           "screen": "game",
@@ -1682,10 +1677,10 @@
         },
         "game.move-card-record": {
           "screen": "game",
-          "mode": "classic",
+          "mode": "daily",
           "records": {
-            "classic": 4700,
-            "daily": 2980
+            "classic": 18420,
+            "daily": 4700
           },
           "seed": 21,
           "board": [
@@ -2546,7 +2541,6 @@
         "mode_daily": "Daily challenge",
         "daily_date": "November 10",
         "score": "Score",
-        "record": "Best",
         "record_daily": "Today's best",
         "exit_label": "Exit to home screen",
         "watering_sr": "Watering: {d} of 3 drops",
@@ -2570,19 +2564,15 @@
         "new_game": "New game",
         "continue": "Continue",
         "daily": "Daily challenge",
-        "meta_record": "Best {n}",
         "meta_saved": "Saved game · score {n}",
+        "meta_new_level": "From level {n}",
         "meta_daily": "Today's best {n}",
         "play_again": "Play again",
         "to_home": "Home",
         "game_over": "Game over",
-        "new_record": "New best!",
+        "new_record": "New daily best!",
         "daily_until_midnight": "The same pieces apply until midnight.",
         "daily_new_available": "A new daily challenge is available.",
-        "confirm_title": "End this attempt?",
-        "confirm_body": "Your score won't count toward your best",
-        "confirm_end": "End attempt",
-        "confirm_keep": "Keep playing",
         "save_error": "Couldn't save the game",
         "retry": "Try again",
         "read_error": "Couldn't read the saved game",
@@ -2603,6 +2593,7 @@
         "over_reason": "No moves left — no piece fits",
         "record_gap": "{n} short of your best",
         "record_tied": "Best score tied",
+        "over_level_gap": "{d} to level {n}",
         "sound": "Sound effects",
         "music": "Music",
         "praise_2": "Great!",
@@ -2764,10 +2755,7 @@
           ],
           "score": 4080,
           "drops": 2,
-          "over": {
-            "record": 18420,
-            "newRecord": false
-          }
+          "over": {}
         },
         "game.over-daily": {
           "screen": "game",
@@ -2806,6 +2794,46 @@
           "over": {
             "record": 2980,
             "newRecord": false,
+            "dailyInfo": "until-midnight"
+          }
+        },
+        "game.over-daily-new-record": {
+          "screen": "game",
+          "mode": "daily",
+          "records": {
+            "classic": 18420,
+            "daily": 2980
+          },
+          "seed": 1,
+          "board": [
+            "pdsl.bsd",
+            "lb.dpsl.",
+            "sdplb.bp",
+            ".bsdlpds",
+            "dlb.sp.l",
+            "sp.dlbsd",
+            "ldsbp.pl",
+            "d.spl.sd"
+          ],
+          "tray": [
+            {
+              "shape": "line5-v",
+              "color": "poppy"
+            },
+            {
+              "shape": "rect-3x2",
+              "color": "drop"
+            },
+            {
+              "shape": "line4-v",
+              "color": "poppy"
+            }
+          ],
+          "score": 3280,
+          "drops": 0,
+          "over": {
+            "record": 3280,
+            "newRecord": true,
             "dailyInfo": "until-midnight"
           }
         },

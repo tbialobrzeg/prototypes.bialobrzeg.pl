@@ -1,4 +1,6 @@
-# Bloomgrid — paczka prototypu `r8.4`
+# Bloomgrid — paczka prototypu `r8.5`
+
+Rewizja r8.5 „Rekord tylko w wyzwaniu dnia” na bazie r8.4 (Q535 a i b, Q542, Q544): gra klasyczna nie pokazuje rekordu nigdzie — nagłówek gry klasycznej bez rekordu (przełączniki „Muzyka” / „Efekty” w prawym rogu), „Nowa gra” na ekranie startowym z „Od poziomu n”, panel końca gry klasycznej z „Do poziomu n+1 brakuje N” (`element.game.over.level-gap`) zamiast rekordu i różnicy; w wyzwaniu dnia „Nowy rekord dnia!” / „New daily best!” na karcie i panelu. Dialog „Zakończyć podejście?” (`component.dialog`, `game.daily-exit-confirm`) i wariant `danger` przycisku usunięte. 78 stanów (4 nowe, 3 usunięte). Bez wywołań generatora. Szczegóły: `changelog.md` (r8.5), `responsive-spec.md` (sekcja r8.5).
 
 Rewizja r8.4 „Konewka: brak ruchu z Konewkami” na bazie r8.3 (Q469, Q470 B, Q477): gdy żaden klocek się nie mieści, a gracz ma Konewki, gra mówi „Brak miejsca — użyj Konewki” w tej samej tabliczce co krok końca (`component.no-moves-step`, wariant `with-cans`), wyróżnia przycisk Konewki (wariant `attention`) i oznacza trójkę; gra trwa. Podpis karty kropelek „3 kropelki = Konewka”, Konewki od 0 w każdej grze, katalog trójki bez pustego slotu, roślina Podlewania nad kartą komunikatu na telefonach. 77 stanów (2 nowe: `game.no-fit-with-cans`, `.en`). Bez wywołań generatora. Szczegóły: `changelog.md` (r8.4), `responsive-spec.md` (sekcja r8.4, „Ruch” wiersz 16).
 
@@ -111,16 +113,17 @@ r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n
 
 ## Klikalność w `user_preview`
 
+- r8.5: `game.move-card-record` (wyzwanie dnia) odtwarza ruch 4640 → 4880 i kartę „Nowy rekord dnia!”; `game.over-daily-new-record` — w user_preview bez odtwarzania (stała klatka), deszcz płatków na żywo po końcu podejścia w grze. Gra klasyczna nie pokazuje karty rekordu ani rekordu w nagłówku i panelu. „Zagraj ponownie” w grze klasycznej → wejście do najwyższego poziomu, jak w r8.4.
 - r8: ekran startowy — mapa, „Kontynuuj”, „Nowa gra”: wejście do poziomu (ok. 4,2 s), potem stan gry poziomu (`game.classic-resumed`, `game.classic-start` albo `game.journey-level-*` z `classicLevel` stanu). „Wyzwanie dnia” bez podróży.
 - r8: awans w grze (np. `game.level-transition`, `game.garden-end`, `game.land-change`, `game.level-up` albo własna gra): karty ruchu, po karcie „Nowy poziom” scena przejścia, potem gra z nowym tłem. Scena nie przyjmuje gestów.
-- r8: pauza → panel („Graj dalej” zamyka, „Ekran główny” → `home.resume-available`, w wyzwaniu dnia → dialog końca podejścia). Konewka: stuknięcie włącza podlewanie, stuknięcie zajętego pola zbija je i zużywa Konewkę; pierwsza Konewka w grze otwiera samouczek. Koniec gry → „Zagraj ponownie” → wejście do poziomu → nowa gra od progu najwyższego poziomu.
+- r8: pauza → panel („Graj dalej” zamyka, „Ekran główny” → `home.resume-available`, w wyzwaniu dnia → `home.daily-in-progress` bez pytania; r8.5: dialogu nie ma). Konewka: stuknięcie włącza podlewanie, stuknięcie zajętego pola zbija je i zużywa Konewkę; pierwsza Konewka w grze otwiera samouczek. Koniec gry → „Zagraj ponownie” → wejście do poziomu → nowa gra od progu najwyższego poziomu.
 - r8: „▶ Odtwórz animację” jest też w `game.level-entry` i `game.can-tutorial`.
 - r8.4: `game.no-fit-with-cans` — Konewka pulsuje; stuknięcie włącza podlewanie (komunikat się chowa). Podlanie pola w wierszu 6, kolumnie 4 daje miejsce kwadratowi 2×2: komunikat i oznaczenie trójki znikają, gra trwa. Podlanie innego pola zużywa ostatnią Konewkę — krok końca gry, potem panel. Drugie stuknięcie Konewki wyłącza podlewanie i przywraca komunikat.
 
 - Start: „Kontynuuj” → `game.classic-resumed`, „Nowa gra” → `game.classic-start`, „Wyzwanie dnia” → `game.daily-start`. W stanach `.en` przejście trafia do wersji `.en`, gdy istnieje.
 - Gra działa na żywo w każdym stanie `game.*`: przeciąganie, podgląd, czyszczenie, punkty, seria, nowa trójka, z animacjami r5 (rozkwit, linia ×2, pochwała, doliczanie wyniku, nowa trójka). Koniec gry: krok końca 1,5 s (stuknięcie, klik albo Esc go skraca), potem panel końca z wynikiem z tej rozgrywki; przy nowym rekordzie deszcz płatków. Stany `game.no-moves-*` same przechodzą w panel po 1,5 s.
 - Przełącznik dźwięku (ekran startowy i nagłówek gry) zmienia stan i ikonę; dźwięku prototyp nie odtwarza (komunikat narzędzia). W stanach z klatką (przeciąganie, czyszczenie) pierwsze chwycenie klocka zastępuje klatkę stanem gry.
-- Wyjście: w trybie klasycznym → `home.resume-available`, w wyzwaniu dnia → dialog „Zakończyć podejście?” („Graj dalej” go zamyka, „Zakończ” → `home.with-records`).
+- Wyjście: w trybie klasycznym → `home.resume-available`, w wyzwaniu dnia → `home.daily-in-progress` bez pytania (r8.1; r8.5, Q544: dialog „Zakończyć podejście?” usunięty).
 - Panel końca: „Zagraj ponownie” → start tego samego trybu, „Ekran startowy” (r6, Q184; wcześniej „Do startu”) → `home.with-records`.
 - `game.save-error`: „Spróbuj ponownie” symuluje udany zapis — komunikat znika. `game.crash`: „Uruchom ponownie” → `home.resume-available`.
 - r6: przeciąganie jak w r5. `game.level-up-praise`: plakietka awansu na wyniku znika po 1,5 s, pochwała nad planszą po 0,8 s. `game.empty-garden`: przy otwarciu stanu animacja pustej grządki (1,2 s), potem pusta plansza z punktami ruchu. `game.level-5`: kwadrat 2×2 przeciągnięty w lewy górny róg daje awans na poziom 6 — plakietka, przenikanie tła, nowa etykieta. `game.level-up`: plakietka znika po 1,5 s.
@@ -132,6 +135,26 @@ r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r8.5
+
+Własna kontrola Designera: **zielona**. Receipty `tmp/project/commands/2205` (pełna kontrola: 78 stanów × 8 targetów, katalog, jawne błędy, strony poza manifestem), `2209` (powtórka iphone-standard i mac-wide oraz katalog po ostatnich poprawkach tekstu katalogu i czasu karty 7), `2207` (na żywo), `2203` i `2204` (zrzuty bazy r8.4 i pierwszej wersji r8.5); skrypty `tmp/r85/check.cjs`, `live.cjs`, `shot.cjs`, `undef.cjs`, `fixtures_r85.py`. Bez wywołań generatora. Capture procesu i pomiar anchoru: **do wykonania przez Lidera** (wynik wpiszę po wiadomości Lidera).
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura i zasoby | Układ paczki bez zmian; usunięty `assets/img/btn-danger.webp` (i jego wpis w `derived.json`), brak nowych plików graficznych; 0 żądań poza lokalnym serwerem. `checksums.sha256` przeliczony dla wszystkich plików paczki (bez `showcase/`). |
+| Manifest | `schema_version` 3, `revision_id` `r8.5`, `id_migrations` `[]`, 8 targetów bez zmian, 78 stanów (4 nowe, 3 usunięte); każdy `fixture_id` istnieje, każdy stan ma scenariusz w `default` / `english`. |
+| Otwarcie w `mode=capture` (2205) | 617 par (78 stanów × 8 targetów; `game.dragging-under-card` tylko iphone-se), `problems: []`: anchor `element.product-work-surface` dokładnie raz, w rozmiarze targetu, gotowy, bez `data-prototype-tool` i interakcji; DOM stały 250 ms; 0 błędów konsoli i nieudanych żądań; ID bez duplikatów. Powtórka 2209: 154 pary, `problems: []`. |
+| Rekord tylko w wyzwaniu dnia (2205) | Każdy stan `home.*` i gry klasycznej: brak `element.game.record`, `element.game.over.record`, `.record-gap`, `.new-record`, `element.game.new-record` i słowa „rekord/best” w grze; każdy stan wyzwania dnia (poza `game.over-daily-new-day`, R-3.6) ma rekord dnia w nagłówku; `element.game.confirm` nigdzie. |
+| Nagłówek gry (2205) | Na 8 targetach w PL i EN elementy nagłówka nie nakładają się i są w powierzchni; para dźwięku gry klasycznej prawą krawędzią na prawej krawędzi nagłówka (0 px), odstęp od lewej grupy 99 px (mobile-compact) – 179 px; wyzwanie dnia bez zmian (najmniejszy odstęp 21 px, mobile-compact). |
+| Panel końca gry klasycznej (2205) | `element.game.over.level-gap` w 1 wierszu na 8 targetach: „Do poziomu 7 brakuje 720”, „Do poziomu 7 brakuje 80”, „720 to level 7”. |
+| Kontrakty interakcji | Każdy element z `data-interaction-id` ma `data-action` i `data-expected-effect` (0 braków w stanach i katalogu). |
+| Na żywo `user_preview` (2207) | `game.move-card-record`: kolejka punkty → kropelki → „Nowy rekord dnia! 4880” (`data-duration-ms` 3000), nagłówek „Rekord dnia 4700”; `game.queue-points` (klasyczna): punkty → kropelki → poziom, bez karty rekordu i rekordu w nagłówku; wyjście i „Ekran główny” w pauzie wyzwania → `home.daily-in-progress` bez dialogu; kontrakty „Zagraj ponownie” i „Nowa gra” (poziom 24). 0 błędów. |
+| Jawne błędy (2205, 2209) | 5/5: brak `target`, usunięte stany `game.daily-exit-confirm` i `game.over-classic-tied`, nieznany target, nieznany parametr — jawny błąd, bez gotowości. |
+| Katalog (2209) | 34 sekcje (bez `component.dialog`), mac-wide i 360 px, `default` i `english`: 0 błędów konsoli, 0 braków kontraktów, okazy `level-gap` (2), brak okazu `catalog.record.classic` i wariantu `danger`, trójka i klocek bez pustego slotu, brak tekstu „undefined/NaN” (w 2205 były 3 z r8 — poprawione). |
+| Strony poza manifestem (2205, 2209) | `ogrod.html`, `podroz.html`, `pokaz.html` bez błędów konsoli. |
+| Obejrzane zrzuty | `game.over-classic` (iphone-standard, phone-landscape, mobile-compact EN), `game.over-classic-near-level` (iphone-se), `game.classic-start` (mac-wide, mobile-compact), `game.move-card-record` (iphone-standard, mac-wide), `game.over-daily-new-record.en` (mobile-compact), `game.over-daily-tied` (iphone-standard), `home.first-run` (iphone-se), katalog `component.game-over-panel` (mac-wide). |
+| Capture procesu i anchor (Lider) | Do wykonania przez Lidera; proponowane pary: iphone-standard i mac-wide × `game.over-classic`, `game.over-classic-near-level`, `game.over-daily-new-record`, `game.move-card-record`, `game.classic-start`, `home.with-records`. |
 
 ### r8.4
 

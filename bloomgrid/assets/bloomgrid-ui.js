@@ -75,7 +75,7 @@
   BG.levelThreshold = function (k) { return 10 * R.X * k; };
   BG.levelOf = R.levelOf;
   BG.assets = ['assets/bloomgrid-mark.svg', 'assets/lands/gardener-walk.webp', 'assets/lands/gardener-turn.webp', 'assets/img/board-frame.webp', 'assets/img/cell-empty.webp', 'assets/img/slot.webp', 'assets/img/card.webp',
-    'assets/img/btn-primary.webp', 'assets/img/btn-secondary.webp', 'assets/img/btn-danger.webp', 'assets/img/icon-home.webp', 'assets/img/badge-combo.webp', 'assets/img/badge-coin.webp',
+    'assets/img/btn-primary.webp', 'assets/img/btn-secondary.webp', 'assets/img/icon-home.webp', 'assets/img/badge-combo.webp', 'assets/img/badge-coin.webp',
     'assets/img/daily-ribbon.webp', 'assets/img/daily-sun-cap.webp', 'assets/img/daily-card.webp',
     /* r7.3 (Q355, Q358): kwiatek Podlewania w 3 stopniach (0 kropelek kiełek, 1 pąk, 2 kwiat); listki, mały złoty kwiat i zwiędła roślina usunięte. */
     'assets/img/plant-1.webp', 'assets/img/plant-3.webp', 'assets/img/plant-4.webp',
@@ -361,7 +361,7 @@
        4 empty-garden  „Pusta grządka!” / „+1200” / „2 linie naraz · Pusta grządka +960”
        5 drops         „+1 kropelka” | „+2 kropelki” / — / „3 kropelki = Pełne podlanie”
        6 full          „Pełne podlanie!” / „+480” (r7.4) / „kwiatek zaczyna od nowa”
-       7 record        „Nowy rekord!” / „18 421” / —
+       7 record        „Nowy rekord dnia!” / „4880” / — (r8.5, Q535: tylko wyzwanie dnia)
        8 level         „Nowy poziom!” / „4” / „Żywopłot”
      Korekta Q366: każda treść ma własną ilustrację, kolor, animację i dźwięk (BG.cardArt, data-art 1–8; obwódka pochwały rośnie ze szczeblem, data-rung). Publiczne ID nagłówka i liczby zostają z wcześniejszych
      wersji (element.game.praise, element.game.move-points, element.game.drops-gain, element.game.full-watering, element.game.new-record,
@@ -434,7 +434,8 @@
      karty z największym efektem (4 Pusta grządka, 8 Nowy poziom, 9 Pełne podlanie — r8 zamiast 6) co najmniej 3000 ms. */
   BG.cardMs = function (c, art) {
     var n = [c.head, c.num, c.sub].filter(Boolean).join(' ').length, ms = Math.max(2000, 1200 + 40 * n);
-    if (art === 4 || art === 8 || art === 9) ms = Math.max(3000, ms);
+    /* r8.5: karta rekordu dnia (7) też co najmniej 3000 ms (R-2.13, Q536.2, Q537.3 — fanfara rekordu dnia). */
+    if (art === 4 || art === 7 || art === 8 || art === 9) ms = Math.max(3000, ms);
     return Math.round(ms / 100) * 100;
   };
   BG.moveCard = function (o) {
@@ -601,31 +602,26 @@
       h('div', { 'class': 'bg-wordmark-row' }, h('img', { src: 'assets/bloomgrid-mark.svg', alt: '', draggable: 'false' }), h('h1', { 'class': 'bg-wordmark-name', style: { margin: 0 } }, o.S.app_name)),
       o.tagline === false ? null : h('span', { 'class': 'bg-wordmark-tag' }, o.S.tagline));
   };
-  /* component.dialog — potwierdzenie końca podejścia (R-3.5) */
-  BG.dialog = function (o) {
-    var S = o.S, tid = o.elementId + '.title', bid = o.elementId + '.body';
-    var ip = o.prefix.indexOf('element.') === 0 ? o.prefix.replace('element.', 'interaction.') : null;
-    var keep = BG.button({ elementId: o.prefix + 'keep', variant: 'primary', label: S.confirm_keep, interactionId: ip && ip + 'keep', action: 'tap / Escape', expected: 'zamyka dialog; gra trwa bez zmian', onClick: o.onKeep, demo: o.demoKeep });
-    var end = BG.button({ elementId: o.prefix + 'end', variant: 'danger', label: S.confirm_end, interactionId: ip && ip + 'end', action: 'tap', expected: 'kończy podejście bez zapisu wyniku do rekordu; navigate screen.home', onClick: o.onEnd });
-    /* r8: okno z component.panel (wspólne z pauzą, samouczkiem i panelem końca gry). */
-    var el = BG.panel({ componentId: 'component.dialog', elementId: o.elementId, role: 'alertdialog', title: S.confirm_title, titleId: tid, describedBy: bid, row: o.row, scrim: o.scrim,
-      body: [h('p', { id: bid }, S.confirm_body)], actions: [keep, end] });
-    el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.onKeep) { e.preventDefault(); o.onKeep(); } });
-    return el;
-  };
-  /* component.game-over-panel — szablon: mode, score, record, newRecord, dailyInfo (until-midnight | new-available) (R-3.4) */
+  /* r8.5 (Q544): component.dialog (potwierdzenie końca podejścia wyzwania dnia, element.game.confirm) usunięty — wyjście z wyzwania dnia
+     wraca na ekran startowy bez pytania, podejście zapisane (r8.1). */
+  /* component.game-over-panel — szablon: mode, score, record, newRecord, dailyInfo (until-midnight | new-available) (R-3.4).
+     r8.5 (Q535 a): gra klasyczna nie ma rekordu — panel classic bez wiersza rekordu, „Nowy rekord!” i różnicy do rekordu; zamiast różnicy
+     „Do poziomu n+1 brakuje N” (element.game.over.level-gap, ten sam wiersz .bg-over-gap): N = 800 × n − wynik, n = poziom osiągnięty w tej grze. */
   BG.gameOverPanel = function (o) {
     var S = o.S, loc = o.loc, tid = o.elementId + '.title', p = o.prefix, ip = p.indexOf('element.') === 0 ? p.replace('element.', 'interaction.') : null;
-    var newDay = o.mode === 'daily' && o.dailyInfo === 'new-available';
-    var again = BG.button({ elementId: p + 'play-again', variant: 'primary', label: S.play_again, interactionId: ip && ip + 'play-again', action: 'tap', expected: o.mode === 'daily' ? 'navigate game.daily-start (nowe podejście, ciąg bieżącej daty)' : (o.againExpected || 'wejście do poziomu (element.game.level-entry), potem nowa gra klasyczna od progu najwyższego poziomu (Q418); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)'), onClick: o.onAgain, demo: o.demoAgain });
+    var daily = o.mode === 'daily', newDay = daily && o.dailyInfo === 'new-available';
+    var again = BG.button({ elementId: p + 'play-again', variant: 'primary', label: S.play_again, interactionId: ip && ip + 'play-again', action: 'tap', expected: daily ? 'navigate game.daily-start (nowe podejście, ciąg bieżącej daty)' : (o.againExpected || 'wejście do poziomu (element.game.level-entry), potem nowa gra klasyczna od progu najwyższego poziomu (Q418); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)'), onClick: o.onAgain, demo: o.demoAgain });
     var home = BG.button({ elementId: p + 'to-home', variant: 'secondary', label: S.to_home, interactionId: ip && ip + 'to-home', action: 'tap', expected: 'navigate screen.home', onClick: o.onHome });
-    /* r5 (Q130): różnica do rekordu sprzed gry (recordBefore) — „Do rekordu zabrakło N”, przy równym wyniku „Rekord wyrównany”;
-       przy nowym rekordzie plakietka „Nowy rekord!”; po podejściu innego dnia (R-3.6) bez różnicy. */
+    /* Wiersz różnicy (.bg-over-gap) pod wynikiem. Wyzwanie dnia (r5, Q130): różnica do rekordu dnia sprzed gry (recordBefore) — „Do rekordu zabrakło N”,
+       przy równym wyniku „Rekord wyrównany”; przy nowym rekordzie dnia plakietka „Nowy rekord dnia!” zamiast różnicy; po podejściu innego dnia (R-3.6) bez różnicy.
+       Gra klasyczna (r8.5): droga do następnego poziomu (data-variant="level"). */
     var before = o.recordBefore, gap = null;
-    if (!newDay && !o.newRecord && typeof before === 'number' && before > 0) {
+    if (daily && !newDay && !o.newRecord && typeof before === 'number' && before > 0) {
       gap = o.score === before ? h('div', { 'class': 'bg-over-gap', 'data-element-id': p + 'record-gap', 'data-variant': 'tied' }, S.record_tied)
         : o.score < before ? h('div', { 'class': 'bg-over-gap', 'data-element-id': p + 'record-gap', 'data-variant': 'gap' }, BG.fmt(S.record_gap, { n: BG.num(before - o.score, loc) })) : null;
     }
+    if (!daily && o.level) gap = h('div', { 'class': 'bg-over-gap', 'data-element-id': p + 'level-gap', 'data-variant': 'level' },
+      BG.fmt(S.over_level_gap, { n: String(o.level + 1), d: BG.num(BG.levelThreshold(o.level) - o.score, loc) }));
     /* r8: okno z component.panel (wspólne z dialogiem, pauzą i samouczkiem). */
     return BG.panel({ componentId: 'component.game-over-panel', elementId: o.elementId, variant: o.mode, cls: 'bg-over', row: o.row, scrim: o.scrim, titleId: tid, describedBy: p + 'reason', titleCls: 'bg-over-title',
       /* r5 (Q107): gra klasyczna to tryb domyślny — tytuł bez nazwy trybu; wyzwanie dnia z nazwą. */
@@ -633,9 +629,10 @@
       /* r5 (Q130): powód końca — zawsze (także po podejściu innego dnia). */
       h('p', { id: p + 'reason', 'class': 'bg-over-reason', 'data-element-id': p + 'reason' }, BG.icon('no-fit', 16), h('span', {}, S.over_reason)),
       /* R-3.6 (Q44): podejście zakończone innego dnia nie zmienia rekordu — panel nie pokazuje rekordu ani „Nowy rekord!”. */
-      o.newRecord && !newDay ? h('span', { 'class': 'bg-newrec', 'data-element-id': p + 'new-record' }, BG.icon('star', 18), S.new_record) : null,
+      daily && o.newRecord && !newDay ? h('span', { 'class': 'bg-newrec', 'data-element-id': p + 'new-record' }, BG.icon('star', 18), S.new_record) : null,
       h('div', { 'class': 'bg-over-score', 'data-element-id': p + 'score' }, BG.num(o.score, loc)),
-      newDay ? null : h('div', { 'class': 'bg-over-record', 'data-element-id': p + 'record' }, (o.mode === 'daily' ? S.record_daily : S.record) + ' ' + BG.num(o.record, loc)),
+      /* r8.5: wiersz rekordu tylko w wyzwaniu dnia („Rekord dnia N”). */
+      daily && !newDay ? h('div', { 'class': 'bg-over-record', 'data-element-id': p + 'record' }, S.record_daily + ' ' + BG.num(o.record, loc)) : null,
       gap,
       /* r6 (sugestia do Q151): osiągnięty poziom w panelu końca gry klasycznej; r8: „Poziom n · ogród” i kraina podróży zamiast motywu. */
       o.mode !== 'daily' && o.level ? h('div', { 'class': 'bg-over-level', 'data-element-id': p + 'level' }, BG.fmt(S.over_level, { n: o.level, name: o.gardenName })) : null,
@@ -941,7 +938,7 @@
   };
 
   /* component.panel (r8): wspólne okno nad ekranem — zasłona (.bg-scrim), karta z ramą z obrazu (.bg-card), tytuł, treść, przyciski
-     (component.button). Używają go: component.dialog, component.game-over-panel, panel pauzy (element.game.pause-panel)
+     (component.button). Używają go: component.game-over-panel, panel pauzy (element.game.pause-panel)
      i samouczek Konewki (element.game.can-tutorial). o: { elementId, componentId, variant, role, title, titleId, titleCls, label, describedBy,
      body: [węzły], actions: [component.button], row, cls, scrim } */
   BG.panel = function (o) {
@@ -953,12 +950,12 @@
   };
 
   /* Panel pauzy (r8; szkic pauzy 2026-11-28): gra klasyczna — gra zapisana, poziom i postęp w ogrodzie zostają; „Graj dalej” zamyka panel,
-     „Ekran główny” wraca do ekranu startowego z zapisaną grą. Wyzwanie dnia — podejście czeka; „Ekran główny” pyta jak wyjście (component.dialog). */
+     „Ekran główny” wraca do ekranu startowego z zapisaną grą. Wyzwanie dnia — „Ekran główny” wraca bez pytania, podejście zapisane do powrotu tego dnia (r8.1, Q544). */
   BG.pausePanel = function (o) {
     var S = o.S, p = 'element.game.pause.';
     var resume = BG.button({ elementId: p + 'resume', variant: 'primary', label: S.pause_resume, interactionId: 'interaction.game.pause.resume', action: 'tap / Escape', expected: 'zamyka panel pauzy; gra trwa bez zmian', onClick: o.onResume });
     var home = BG.button({ elementId: p + 'home', variant: 'secondary', label: S.pause_home, interactionId: 'interaction.game.pause.home', action: 'tap',
-      expected: o.daily ? 'open component.dialog „' + S.confirm_title + '” (jak wyjście z wyzwania dnia)' : 'navigate home.resume-available: gra zapisana do „' + S.continue + '”', onClick: o.onHome });
+      expected: o.daily ? 'navigate home.daily-in-progress bez pytania: podejście wyzwania zapisane do powrotu tego samego dnia (r8.1, Q544)' : 'navigate home.resume-available: gra zapisana do „' + S.continue + '”', onClick: o.onHome });
     var el = BG.panel({ elementId: 'element.game.pause-panel', variant: o.daily ? 'daily' : 'classic', title: S.pause_title, describedBy: p + 'text', cls: 'bg-pause', row: o.row, scrim: o.scrim,
       body: [h('p', { id: p + 'text', 'data-element-id': p + 'text' }, o.daily ? S.pause_text_daily : S.pause_text)], actions: [resume, home] });
     el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.onResume) { e.preventDefault(); o.onResume(); } });

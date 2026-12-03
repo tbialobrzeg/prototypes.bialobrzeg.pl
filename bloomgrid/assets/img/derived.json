@@ -215,21 +215,6 @@
       "key": true,
       "q": 88
     },
-    "btn-danger.webp": {
-      "source": "ui-kit",
-      "rect": [
-        40,
-        304,
-        458,
-        410
-      ],
-      "size": [
-        288,
-        73
-      ],
-      "key": true,
-      "q": 88
-    },
     "icon-home.webp": {
       "source": "ui-kit",
       "rect": [

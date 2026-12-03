@@ -202,7 +202,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-btn{border-image-width:50% 26px}
 .bg-menu-btn[data-variant=primary],.bg-btn[data-variant=primary]{border-image-source:url(img/btn-primary.webp)}
 .bg-menu-btn[data-variant=secondary],.bg-btn[data-variant=secondary]{border-image-source:url(img/btn-secondary.webp)}
-.bg-btn[data-variant=danger]{border-image-source:url(img/btn-danger.webp)}
 .bg-menu-btn[data-variant=primary]{background:none;color:var(--green-d)}
 .bg-menu-btn[data-variant=secondary]{background:none;color:var(--ink)}
 .bg-menu-btn-ic{flex:none;display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.4)}
@@ -219,7 +218,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:16px;border-width:2px;border-style:solid;border-color:transparent;font:800 17px/1.2 var(--font);cursor:pointer;text-align:center}
 .bg-btn[data-variant=primary]{background:none;color:var(--green-d)}
 .bg-btn[data-variant=secondary]{background:none;color:var(--ink)}
-.bg-btn[data-variant=danger]{background:none;color:var(--danger)}
 .bg-btn:active,.bg-btn[data-demo=pressed]{transform:translateY(2px)}
 
 :is(.bg-btn,.bg-menu-btn,.bg-icon-btn):focus-visible,:is(.bg-btn,.bg-menu-btn,.bg-icon-btn)[data-demo=focus]{outline:3px solid var(--focus);outline-offset:3px}
@@ -231,10 +229,10 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-wordmark-name{font-weight:900;font-size:var(--wm-fs,34px);letter-spacing:-.015em;line-height:1;color:var(--ink)}
 .bg-wordmark-tag{font-weight:600;font-size:15px;color:var(--ink-2)}
 
-/* component.dialog i component.game-over-panel */
+/* component.panel (okno: component.game-over-panel, pauza, samouczek) */
 .bg-scrim{position:absolute;inset:0;z-index:40;display:flex;align-items:safe center;justify-content:center;padding:16px;overflow-y:auto;background:rgba(28,22,14,.46)}
 .bg-card{width:min(100%,380px);padding:24px 22px 22px;border-radius:24px;background:none;border:0 solid transparent;border-image:url(img/card.webp) 40 fill / 28px stretch;filter:drop-shadow(0 18px 30px rgba(28,20,10,.45));display:flex;flex-direction:column;gap:14px}
-/* Wyzwanie dnia (Q108): dialog wyjścia i panel końca na karcie ze złotą listwą i słońcami w narożnikach. */
+/* Wyzwanie dnia (Q108): panel końca i pauza na karcie ze złotą listwą i słońcami w narożnikach. */
 [data-game-mode=daily] .bg-card{border-image:url(img/daily-card.webp) 42 fill / 22px / 6px stretch}
 /* r4 (Q111): tekst kart wyśrodkowany w poziomie, także wielowierszowy; wiersze wyrównane długością (text-wrap: balance). */
 .bg-card{text-align:center;text-wrap:balance}
@@ -285,6 +283,9 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-game-head > :last-child{justify-self:end}
 /* r7: lewa grupa zawsze w pierwszej kolumnie przy lewej krawędzi, także gdy jest jedynym dzieckiem (telefon bez rekordu, np. nowy dzień wyzwania). */
 .bg-game-head > .bg-head-left{grid-column:1;justify-self:start}
+/* r8.5 (Q535 a): gra klasyczna bez rekordu — para przełączników dźwięku w prawej kolumnie siatki, prawa krawędź na prawej krawędzi treści
+   (mac-wide: na prawej krawędzi kolumny trójki, jak wcześniej rekord, Q112). */
+.bg-game-head > .bg-head-right{grid-column:3;justify-self:end;display:flex;align-items:center}
 .bg-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;height:var(--strip-h,44px)}
 .bg-phone .bg-game-main{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0}
 .bg-phone .bg-score-wrap{margin-top:var(--score-gap,8px)}

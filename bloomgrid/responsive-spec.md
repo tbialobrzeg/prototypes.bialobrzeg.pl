@@ -1,4 +1,28 @@
-# Bloomgrid r8.4 — specyfikacja responsywności i ruchu
+# Bloomgrid r8.5 — specyfikacja responsywności i ruchu
+
+## r8.5 „Rekord tylko w wyzwaniu dnia” (Q535, Q542, Q544)
+
+Dotyczy wszystkich 8 targetów; sekcje niżej obowiązują tam, gdzie r8.5 ich nie zmienia. Wzmianki niżej o rekordzie w grze klasycznej, o dialogu wyjścia („Nakładki: dialog i panel końca gry”, „dialog wyjścia”) i o wariancie `danger` są historyczne — r8.5 je zastępuje.
+
+### Nagłówek gry klasycznej (bez rekordu)
+
+- Siatka nagłówka bez zmian (`1fr auto 1fr`, min. 48 px, mac-wide 56 px). Kolumna 1: dom (`element.game.exit`) i pauza (`element.game.pause`), odstęp jak dotąd (telefony 4 px, mac-wide 12 px). Kolumna 3 (`.bg-head-right`): para „Muzyka” / „Efekty” (`component.sound-toggle`, 44 px, mac-wide 56 px, odstęp 4 / 12 px), wyrównana do prawej: prawa krawędź na prawej krawędzi treści (telefony 16 px od krawędzi kolumny; mac-wide na prawej krawędzi kolumny trójki, jak wcześniej rekord, siatka Q112; phone-landscape — prawa krawędź kolumny bocznej). Środek: na mac-wide etykieta poziomu (bez zmian), na telefonach pusty (etykieta poziomu w wierszu pod nagłówkiem, Q232).
+- Zmierzone (r8.5, `game.classic-start`): para dźwięku iphone-standard x 285–377, mobile-compact 252–344, mac-wide 1104–1228, phone-landscape 716–808; odstęp lewej grupy od pary dźwięku 99 px (mobile-compact) – 179 px (mobile-large, tablet-narrow), 114 px iphone-se; wysokość nagłówka bez zmian (48 / 56 px); nic się nie nakłada (pomiar wszystkich stanów gry klasycznej na 8 targetach w Raporcie kontroli).
+- Wyzwanie dnia bez zmian: dom, pauza, „Muzyka”, „Efekty” po lewej, rekord dnia (`element.game.record`) po prawej.
+
+### Panel końca gry klasycznej
+
+- Kolejność wierszy: tytuł „Koniec gry”, powód, wynik (54 px), **„Do poziomu n+1 brakuje N”** (`element.game.over.level-gap`, 16 px / 800 `#2A1C10`, wiersz `.bg-over-gap` jak różnica do rekordu dnia), „Poziom n · ogród”, kraina, kropelki (gdy są), przyciski. Bez wiersza rekordu, plakietki i różnicy do rekordu; panel o jeden wiersz niższy niż w r8.4 (karta wyśrodkowana jak dotąd).
+- Wiersz drogi do poziomu mieści się w 1 wierszu na każdym targecie (PL i EN; najdłuższy możliwy tekst ma 5 znaków liczby poziomu i 3 cyfry N).
+- Panel wyzwania dnia bez zmian (rekord dnia, „Nowy rekord dnia!” — plakietka może być szersza o ok. 40 px niż „Nowy rekord!”, mieści się w karcie na 360 px).
+
+### Ekran startowy
+
+- „Nowa gra”: wiersz informacji „Od poziomu n” / „From level n” zamiast „Rekord N”; przycisk zostaje dwuwierszowy (min. 68 px), więc układ ekranu startowego się nie zmienia.
+
+### Karta „Nowy rekord dnia!”
+
+- Tylko w wyzwaniu dnia. Nagłówek karty 22 px / 900 (mac-wide 26 px) mieści „Nowy rekord dnia!” / „New daily best!” w jednym wierszu na iphone-standard i szerszych (na 360 px może się zawinąć — nagłówki kart zawijają się w wyrównane wiersze jak dotąd). Czas karty: co najmniej 3000 ms, jak karty 4, 8 i 9 (R-2.13, Q536.2; `data-duration-ms` 3000; w r8.4 karta 7 miała 2000 ms).
 
 ## r8.4 „Konewka: brak ruchu z Konewkami” (Q469, Q470 B, Q477)
 
