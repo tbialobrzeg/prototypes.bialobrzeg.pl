@@ -1,4 +1,14 @@
-# Bloomgrid r8.5 — specyfikacja responsywności i ruchu
+# Bloomgrid r8.6 — specyfikacja responsywności i ruchu
+
+## r8.6 „Nieaktywna pauza” (Q549, Q559, Q563, Q565)
+
+Dotyczy wszystkich 8 targetów; geometria nagłówka bez zmian (pauza nieaktywna ma ten sam rozmiar i położenie co aktywna, nic się nie przesuwa).
+
+- Przycisk pauzy (`element.game.pause`, `component.icon-button` wariant `pause`) jest nieaktywny od położenia klocka, po którym przychodzi karta komunikatu (także karta poziomu bez czyszczenia linii), pauza Pustej grządki (1900 ms albo do stuknięcia) albo koniec gry — do końca kolejki kart (także scena przejścia poziomu po karcie „Nowy poziom”) oraz w kroku końca i panelu końca.
+- Q565: położenie klocka bez karty nie zmienia pauzy — zostaje aktywna przez całe osiadanie, rozkwit i błysk (wiersze 1–3 tabeli „Ruch”); domyślne jest ciche, duża pigułka nie miga na szaro przy każdym ruchu. Podlewanie pola Konewką bez końca gry pauzy nie blokuje.
+- Wygląd: szarość 85%, krycie 55% (jak przycisk Konewki przy zapasie 0), kursor zwykły, bez hover i pressed. Zmiana aktywna ↔ nieaktywna bez animacji (przejście jest natychmiastowe także przy reduced-motion).
+- Dom (`element.game.exit`) jest zawsze aktywny.
+- Stała klatka (`mode=capture`): pauza nieaktywna w każdym stanie z kartą komunikatu, krokiem końca, panelem końca albo sceną przejścia poziomu; w pozostałych aktywna.
 
 ## r8.5 „Rekord tylko w wyzwaniu dnia” (Q535, Q542, Q544)
 

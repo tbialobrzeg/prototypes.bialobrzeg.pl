@@ -911,6 +911,9 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-icon-btn.bg-pause-btn{width:auto;gap:5px;padding:0 12px 0 10px;border-radius:999px;background:linear-gradient(#FFB54A,#E9792A);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(140,60,10,.35),0 0 0 2px #9A4A12;color:#fff;font:900 15px var(--font);text-shadow:0 1px 1px rgba(120,40,0,.5)}
 .bg-icon-btn.bg-pause-btn svg{display:block;visibility:visible;filter:drop-shadow(0 1px 1px rgba(120,40,0,.5))}
 .bg-wide .bg-icon-btn.bg-pause-btn{font-size:18px;padding:0 16px 0 14px}
+/* r8.6: nieaktywna pauza (karta komunikatu, animacja ruchu, pauza Pustej grządki, od ruchu kończącego grę) — jak Konewka przy zapasie 0:
+   szarość 85%, krycie 55%, bez hover i pressed, kursor zwykły. */
+.bg-icon-btn:disabled,.bg-icon-btn:disabled:hover,.bg-icon-btn:disabled:active,.bg-icon-btn:disabled[data-demo]{filter:grayscale(.85);opacity:.55;transform:none;cursor:default}
 
 /* component.garden-backdrop — tło gry klasycznej z mapy ogrodu (Q435). */
 .bg-gmap{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}

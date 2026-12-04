@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r8.5",
+  "revision_id": "r8.6",
   "id_migrations": [],
   "targets": [
     { "target_id": "mac-wide", "width": 1440, "height": 900 },
@@ -36,6 +36,7 @@
     { "state_id": "game.pause", "fixture_id": "default" },
     { "state_id": "game.pause.en", "fixture_id": "english" },
     { "state_id": "game.pause-daily", "fixture_id": "default" },
+    { "state_id": "game.pause-disabled", "fixture_id": "default" },
     { "state_id": "game.watering-can-1", "fixture_id": "default" },
     { "state_id": "game.watering-can-3", "fixture_id": "default" },
     { "state_id": "game.watering-can-aiming", "fixture_id": "default" },

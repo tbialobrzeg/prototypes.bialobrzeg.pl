@@ -1,5 +1,33 @@
 # Changelog
 
+## r8.6 „Nieaktywna pauza” (2026-12-04)
+
+- Rewizja bazowa: `r8.5` (zaakceptowana). Rewizja docelowa: `r8.6` (manifest `revision_id` `r8.6`).
+- Wejście: brief Lidera `BLG-DESIGNER-BRIEF-r8.6.md`; decyzje Reprezentanta Q549, Q559, Q563. Powód: pauza nie może zasłonić chwil sukcesu (karty komunikatów, karta poziomu, „Nowy rekord dnia!” z fanfarą).
+- Migracje ID: brak (`id_migrations: []`). Obrazy: **bez wywołań generatora**, bez nowych plików graficznych.
+
+### 1. Stan „nieaktywny” `component.icon-button`, wariant `pause`
+
+- Nowy stan interakcji (tylko wariant `pause`): atrybuty `disabled` i `aria-disabled="true"`; wygląd jak przycisk Konewki przy zapasie 0 — szarość 85%, krycie 55%, kursor zwykły; bez hover i pressed; stuknięcie nic nie robi i nie gra efektu. Bez podpisu „dlaczego” (świadomy wyjątek Reprezentanta). Powrót do aktywnej bez animacji. Rozmiar i położenie bez zmian.
+- Katalog: sekcja `component.icon-button` — tytuł „Przycisk ikony — wyjście i pauza”, wariant `pause` w „Warianty”, tabela „Stany interakcji” (było „Brak disabled/busy”) z wierszem „nieaktywny” i jego użyciem tylko w wariancie `pause`; dwa nowe okazy: `pause` (aktywna) i `pause — nieaktywna` (`catalog.icon-button.pause`, `catalog.icon-button.pause-disabled`). `component.panel`: wiersz interakcji `element.game.pause` z dopiskiem o nieaktywnej pauzie, stan `game.pause-disabled`. Plan stanów: nowy wiersz.
+
+### 2. Kiedy pauza jest nieaktywna (kontrakt `element.game.pause`)
+
+- Nieaktywna (poprawka Reprezentanta Q565): od położenia klocka, po którym przychodzi karta komunikatu (punkty i pochwały, kropelki, Pełne podlanie, Nowy rekord dnia, Nowy poziom — także karta poziomu bez czyszczenia linii), pauza Pustej grządki albo koniec gry — do końca kolejki kart (razem ze sceną przejścia poziomu, która należy do kroku „Nowy poziom”) oraz w kroku końca i panelu końca (także gdy koniec gry daje ostatnie podlanie Konewką). Położenie klocka bez karty: pauza zostaje aktywna przez całe osiadanie, rozkwit i błysk (Q565: duża pigułka migająca na szaro przy każdym ruchu łamie zasadę „domyślne jest ciche”). Dom (`element.game.exit`) zawsze aktywny.
+- Pierwsza wersja r8.6 (przed Q565) blokowała pauzę także w czasie animacji każdego ruchu bez karty; usunięte.
+- Decyzja Designera przyjęta przez Lidera: podlanie pola Konewką, które nie kończy gry, pauzy nie blokuje (to nie ruch klockiem i nie ma karty); scena wejścia do poziomu (`game.level-entry`) też nie — brief jej nie wymienia (pauza była w niej i jest dalej bez skutku, jak przed r8.6).
+- `data-expected-effect` `interaction.game.pause`: dopisany warunek nieaktywności i „stuknięcie nieaktywnej pauzy: brak skutku, brak efektu”.
+
+### 3. Stany (79; było 78)
+
+- Nowy: `game.pause-disabled` — gra klasyczna z kartą „Świetnie!” (ruch jak `game.praise-great`, stała klatka bez odtwarzania), pauza nieaktywna, dom aktywny; w user_preview karta znika po swoim czasie i pauza wraca do aktywnej (wtedy otwiera panel).
+- Zmienione (pauza nieaktywna w stałej klatce): `game.line-clear`, `game.color-bonus`, `game.combo`, `game.combo-color`, `game.praise-great`, `game.praise-wonderful`, `game.praise-amazing`, `game.praise-paradise`, `game.flower-bed`, `game.level-up`, `game.level-up-praise`, `game.empty-garden`, `game.empty-garden-level-up`, `game.queue-points`, `game.queue-drops`, `game.queue-level`, `game.move-card-record`, `game.full-watering`, `game.full-watering.en`, `game.full-watering-max`, `game.dragging-under-card` (karta komunikatu); `game.no-moves-classic`, `game.no-moves-classic.en`, `game.no-moves-daily` (krok końca); `game.over-classic`, `game.over-classic.en`, `game.over-classic-near-level`, `game.over-daily`, `game.over-daily.en`, `game.over-daily-new-record`, `game.over-daily-new-record.en`, `game.over-daily-tied`, `game.over-daily-new-day` (panel końca); `game.level-transition`, `game.garden-end`, `game.land-change` (scena przejścia poziomu) — 36 stanów, z nowym 37 z nieaktywną pauzą.
+- Pozostałe stany gry: pauza aktywna jak w r8.5.
+
+### Pliki
+
+- `index.html` (stan pauzy z gry, kroku i panelu końca), `assets/bloomgrid-ui.js` (`BG.iconButton` z `disabled`, `BG.iconButtonDisabled`, `game.locked` w `BG.play`), `assets/bloomgrid.css` (`.bg-icon-btn:disabled`), `assets/fixtures.json` (scenariusz `game.pause-disabled`), `prototype-manifest.json`, `catalog.html`, `responsive-spec.md` (sekcja r8.6), `README.md`, `pokaz.html` (pokaz czeka, aż pauza znów jest aktywna, zanim ją stuknie); wersja `?v=r86` przy stylach i skryptach `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`.
+
 ## r8.5 „Rekord tylko w wyzwaniu dnia” (2026-12-04)
 
 - Rewizja bazowa: `r8.4` (zaakceptowana). Rewizja docelowa: `r8.5` (manifest `revision_id` `r8.5`).

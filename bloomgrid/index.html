@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — prototyp r8.5</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r85">
-<script src="assets/bloomgrid-rules.js?v=r85"></script>
-<script src="assets/bloomgrid-ui.js?v=r85"></script>
+<title>Bloomgrid — prototyp r8.6</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r86">
+<script src="assets/bloomgrid-rules.js?v=r86"></script>
+<script src="assets/bloomgrid-ui.js?v=r86"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -271,6 +271,8 @@
     var S = ctx.S, loc = ctx.loc, geo = ctx.geo, sc = ctx.sc, daily = sc.mode === 'daily';
     var screen = h('div', { 'class': 'bg-screen' });
     var overlay = null, crash = null, levelApi = null, scene = null;
+    /* r8.6: ended — od ruchu kończącego grę (krok końca, panel końca) pauza zostaje nieaktywna. */
+    var ended = false;
     function closeOverlay() { if (overlay) { overlay.remove(); overlay = null; } }
     /* Pauza (r8): panel component.panel; „Ekran główny” wraca bez pytania — gra klasyczna z zapisaną grą, wyzwanie dnia z zapisanym podejściem
        (r8.1; r8.5, Q544: dialog „Zakończyć podejście?” usunięty z produktu). */
@@ -288,6 +290,7 @@
     var recordBefore = daily ? sc.records.daily : 0, classicBest = daily ? 0 : sc.records.classic;
     function openOver(o, focus, live) {
       closeOverlay();
+      ended = true;
       endMarks();
       var L = BG.levelOf(o.score), pos = posOf(L), top = BG.levelOf(Math.max(classicBest, o.score)), again = daily ? 'game.daily-start' : startStateFor(top);
       overlay = BG.gameOverPanel({ elementId: 'element.game.over', prefix: 'element.game.over.', S: S, loc: loc, mode: sc.mode, score: o.score, record: o.record, recordBefore: recordBefore, newRecord: o.newRecord, dailyInfo: o.dailyInfo, row: geo.wide || geo.layout === 'landscape',
@@ -365,6 +368,7 @@
     var step = null;
     function openNoMoves(o, live) {
       dropStuck();
+      ended = true;
       endMarks();
       main.classList.add('is-ending');
       step = BG.noMovesStep({ elementId: 'element.game.no-moves', S: S, interactionId: 'interaction.game.no-moves-skip', action: 'tap / klik / Escape',
@@ -423,8 +427,9 @@
     });
     /* r8: pauza (szkic Tomasza 2026-11-28) — pomarańczowa pigułka „Pauza” obok domu, w grze klasycznej i w wyzwaniu dnia. */
     var pauseBtn = BG.iconButton({ elementId: 'element.game.pause', variant: 'pause', icon: 'pause', label: S.pause_label, text: S.pause_label, interactionId: 'interaction.game.pause', action: 'tap',
-      expected: 'open element.game.pause-panel (component.panel): „' + S.pause_resume + '” / „' + S.pause_home + '”' + (daily ? '' : '; gra zapisana, poziom i postęp w ogrodzie zostają') + ' (game.pause' + (daily ? '-daily' : '') + ')',
-      onClick: function () { if (blocked()) return; openPause(true, true); } });
+      expected: 'open element.game.pause-panel (component.panel): „' + S.pause_resume + '” / „' + S.pause_home + '”' + (daily ? '' : '; gra zapisana, poziom i postęp w ogrodzie zostają') + ' (game.pause' + (daily ? '-daily' : '') + ')' +
+        '. Nieaktywna (disabled, aria-disabled="true", szara 55%; r8.6, Q549, Q559, Q563, Q565) od położenia klocka, po którym przychodzi karta komunikatu (także karta poziomu bez czyszczenia linii), pauza Pustej grządki albo koniec gry — do końca kolejki kart (ze sceną przejścia poziomu) oraz w kroku i panelu końca; położenie klocka bez karty: pauza aktywna przez całe osiadanie, rozkwit i błysk; stuknięcie nieaktywnej pauzy: brak skutku, brak efektu (game.pause-disabled)',
+      onClick: function () { if (blocked() || pauseBtn.disabled) return; openPause(true, true); } });
     /* r8.5 (Q535 a): rekord w nagłówku tylko w wyzwaniu dnia („Rekord dnia”). */
     var record = daily ? BG.scoreDisplay({ variant: 'record', label: S.record_daily, value: sc.records.daily, loc: loc, elementId: 'element.game.record' }) : null;
     var score = BG.scoreDisplay({ variant: 'score', label: S.score, value: sc.score, loc: loc, elementId: 'element.game.score' });
@@ -627,12 +632,17 @@
       var nL = BG.levelOf(state.score), list0 = scenesFor(nL), pn0 = posOf(nL);
       pending.push(stillScene(surface, 'element.game.level-scene', list0.length > 1 ? (list0[0].cross ? 'land-change' : 'garden-end') : 'level', list0[0], 'title', BG.fmt(S.scene_level_sr, { n: nL, garden: BG.gardenName(S, pn0.garden) })));
     }
+    /* r8.6: stan przycisku pauzy z gry (game.locked), kroku i panelu końca oraz stałej klatki sceny przejścia poziomu; w user_preview
+       sprawdzany co 100 ms, dopóki ekran gry jest w dokumencie; w mode=capture raz, przed gotowością (DOM bez zmian po gotowości). */
+    function syncPause() { BG.iconButtonDisabled(pauseBtn, ended || game.locked || (!!sc.scene && !ctx.nav.live)); }
+    if (ctx.nav.live) { var pauseTimer = setInterval(function () { if (!screen.isConnected) { clearInterval(pauseTimer); return; } syncPause(); }, 100); }
     if (sc.noMoves) openNoMoves({ score: sc.score, record: Math.max(recordBefore, sc.score), newRecord: daily && sc.score > recordBefore, dailyInfo: 'until-midnight', drops: sc.drops || 0 }, ctx.nav.live);
     if (sc.alert === 'crash') {
       crash = h('div', { 'class': 'bg-crash' }, BG.alert({ variant: 'crash', S: S, elementId: 'element.app.crash', interactionId: 'interaction.app.crash-restart',
         onAction: function () { ctx.nav.go('home.resume-available'); } }));
       surface.append(crash);
     }
+    syncPause();
     return {
       images: images,
       layout: function () { game.layout(); placeStep(); if (tutApi) tutApi.layout(); },

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — katalog komponentów r8.5</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r85">
-<script src="assets/bloomgrid-rules.js?v=r85"></script>
-<script src="assets/bloomgrid-ui.js?v=r85"></script>
+<title>Bloomgrid — katalog komponentów r8.6</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r86">
+<script src="assets/bloomgrid-rules.js?v=r86"></script>
+<script src="assets/bloomgrid-ui.js?v=r86"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -290,10 +290,10 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       root.append(section('component.panel', 'Okno — wspólne (r8)',
         'Jedno okno nad ekranem: zasłona, karta z ramą z obrazu (<code>card.webp</code>, w wyzwaniu dnia <code>daily-card.webp</code>), tytuł, treść i przyciski <a href="#component.button">component.button</a>. Z niego są zbudowane: <a href="#component.game-over-panel">component.game-over-panel</a>, panel pauzy (<code>element.game.pause-panel</code>) i samouczek Konewki. Szkic pauzy pożyczał klasy samouczka (<code>.bg-tut-card</code>, <code>.bg-tut-btn</code>) — usunięte.',
         [['Pauza', 'Przycisk <code>element.game.pause</code> (<a href="#component.icon-button">component.icon-button</a> <code>pause</code>) obok domu w grze klasycznej i w wyzwaniu dnia. Panel: tytuł „' + S.pause_title + '”, tekst gry klasycznej „' + S.pause_text + '”, wyzwania dnia „' + S.pause_text_daily + '”.'],
-         ['Interakcja', table(['element', 'action', 'expected_effect'], [['<code>element.game.pause</code>', 'tap', 'otwiera panel pauzy'], ['<code>element.game.pause.resume</code> „' + S.pause_resume + '”', 'tap / Escape', 'zamyka panel; gra trwa bez zmian'], ['<code>element.game.pause.home</code> „' + S.pause_home + '”', 'tap', 'gra klasyczna: <code>home.resume-available</code> (gra zapisana); wyzwanie dnia: <code>home.daily-in-progress</code> bez pytania, podejście zapisane (r8.1; r8.5, Q544: bez dialogu)']])],
+         ['Interakcja', table(['element', 'action', 'expected_effect'], [['<code>element.game.pause</code>', 'tap', 'otwiera panel pauzy; nieaktywna pauza (r8.6, <a href="#component.icon-button">component.icon-button</a>): brak skutku, brak efektu'], ['<code>element.game.pause.resume</code> „' + S.pause_resume + '”', 'tap / Escape', 'zamyka panel; gra trwa bez zmian'], ['<code>element.game.pause.home</code> „' + S.pause_home + '”', 'tap', 'gra klasyczna: <code>home.resume-available</code> (gra zapisana); wyzwanie dnia: <code>home.daily-in-progress</code> bez pytania, podejście zapisane (r8.1; r8.5, Q544: bez dialogu)']])],
          ['Rola', '<code>role="dialog"</code>, <code>aria-modal</code>, nazwa z tytułu, opis z treści.'],
          ['Responsywność', 'Karta do 380 px (mac-wide 460 px), przyciski w kolumnie, na mac-wide i w poziomie obok siebie.'],
-         ['Stany', '<code>game.pause</code>, <code>game.pause.en</code>, <code>game.pause-daily</code>, <code>game.can-tutorial</code>, <code>game.over-*</code>.']],
+         ['Stany', '<code>game.pause</code>, <code>game.pause.en</code>, <code>game.pause-daily</code>, <code>game.can-tutorial</code>, <code>game.over-*</code>; przycisk pauzy nieaktywny: <code>game.pause-disabled</code> (r8.6).']],
         [spm('pauza — gra klasyczna', 'bez zasłony', pauseC), spm('pauza — wyzwanie dnia', 'karta wyzwania', h('div', { 'data-game-mode': 'daily', style: { position: 'relative', width: '360px', height: '330px' } }, pauseD))]));
 
       /* Sceny w grze */
@@ -575,17 +575,22 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
 
 
     /* component.icon-button */
-    root.append(section('component.icon-button', 'Przycisk ikony — wyjście',
-      'Przycisk 44×44 px z ikoną domu w nagłówku ekranu gry. Ta sama oprawa ma dwa kontrakty zależnie od trybu (R-3.5).',
-      [['Warianty', '<code>exit</code> (ikona domu).'],
+    root.append(section('component.icon-button', 'Przycisk ikony — wyjście i pauza',
+      'Przycisk 44×44 px z ikoną domu w nagłówku ekranu gry. Ta sama oprawa ma dwa kontrakty zależnie od trybu (R-3.5). Wariant <code>pause</code> (r8) — pomarańczowa pigułka „' + S.pause_label + '” obok domu, otwiera panel pauzy (<a href="#component.panel">component.panel</a>).',
+      [['Warianty', '<code>exit</code> (ikona domu; w DOM <code>data-variant="home"</code>) i <code>pause</code> (pigułka z ikoną i napisem „' + S.pause_label + '”).'],
        ['Interakcje', table(['Kontekst', 'action', 'expected_effect'], [
          ['<code>screen.game</code>, tryb klasyczny (<code>element.game.exit</code>, <code>interaction.game.exit</code>)', 'tap / klik', 'navigate <code>screen.home</code> (<code>home.resume-available</code>) bez pytania; gra zachowana do „' + S.continue + '”'],
          ['<code>screen.game</code>, wyzwanie dnia (<code>element.game.exit</code>, <code>interaction.game.exit</code>)', 'tap / klik', 'navigate <code>home.daily-in-progress</code> bez pytania; podejście zapisane do powrotu tego samego dnia (r8.1; r8.5, Q544: dialog „Zakończyć podejście?” usunięty)']])],
        ['Wygląd (r3)', 'Kremowy kafel z zielonym domkiem (<code>assets/img/icon-home.webp</code>); ikona SVG w DOM zostaje, niewidoczna, więc nazwa dostępna i rozmiar się nie zmieniają. Ikona : kafel ≥ 5:1.'],
-       ['Stany interakcji', 'default, hover (rozjaśnienie 6%), pressed (przesunięcie 1 px, przyciemnienie 5%), focus-visible (obrys 3 px <code>#1F5FBF</code>). Brak <code>disabled</code>/<code>busy</code>. Nie jest przełącznikiem.'],
+       ['Stany interakcji', table(['Stan', 'Wygląd i zachowanie', 'Użycie'], [
+         ['default, hover, pressed, focus-visible', 'hover: rozjaśnienie 6%; pressed: przesunięcie 1 px, przyciemnienie 5%; focus-visible: obrys 3 px <code>#1F5FBF</code>', 'oba warianty'],
+         ['nieaktywny (r8.6, Q549, Q559, Q563)', 'jak przycisk Konewki przy zapasie 0 (<a href="#component.combo-badge.with-can">component.combo-badge.with-can</a>): szarość 85%, krycie 55%, kursor zwykły; atrybuty <code>disabled</code> i <code>aria-disabled="true"</code> (poza kolejnością fokusu, czytnik ogłasza „niedostępny”); bez hover i pressed; stuknięcie nic nie robi i nie gra efektu. Bez podpisu „dlaczego” (świadomy wyjątek Reprezentanta: blokada trwa sekundy, a jej przyczyna — karta, animacja, krok albo panel końca — jest wtedy na ekranie). Gdy warunek mija, przycisk wraca do default bez animacji.', 'tylko wariant <code>pause</code> (<code>element.game.pause</code>): od położenia klocka, po którym przychodzi karta komunikatu (punkty, pochwała, kropelki, Pełne podlanie, Nowy rekord dnia, Nowy poziom — także bez czyszczenia linii), pauza Pustej grządki albo koniec gry — do końca kolejki kart (ze sceną przejścia poziomu) oraz w kroku i panelu końca. Q565: położenie klocka bez karty nie wyszarza pauzy — zostaje aktywna przez osiadanie, rozkwit i błysk (domyślne jest ciche). Dom (<code>exit</code>) zawsze aktywny. Stany: <code>game.pause-disabled</code> i każdy stan z kartą, krokiem albo panelem końca (np. <code>game.praise-*</code>, <code>game.full-watering*</code>, <code>game.empty-garden</code>, <code>game.level-transition</code>, <code>game.no-moves-*</code>, <code>game.over-*</code>)']]) + 'Brak <code>busy</code>. Nie jest przełącznikiem.'],
        ['Rola i nazwa dostępna', '<code>button</code>, nazwa „' + S.exit_label + '” (<code>aria-label</code> i <code>title</code>).'],
        ['Responsywność', 'Telefony: 44×44 px, lewy róg nagłówka. mac-wide (Q112, Q113): 56×56 px z proporcjonalnie większą ikoną, lewa krawędź na lewej krawędzi planszy, środek na jednej linii ze środkiem tabliczki rekordu.']],
-      ['default', 'hover', 'pressed', 'focus'].map(function (d) { return spm(d, '', BG.iconButton({ elementId: 'catalog.icon-button.' + d, label: S.exit_label, icon: 'home', demo: d === 'default' ? null : d })); })));
+      ['default', 'hover', 'pressed', 'focus'].map(function (d) { return spm(d, '', BG.iconButton({ elementId: 'catalog.icon-button.' + d, label: S.exit_label, icon: 'home', demo: d === 'default' ? null : d })); })
+        /* r8.6: wariant pause — aktywny i nieaktywny (obok siebie, na tym samym tle). */
+        .concat([spm('pause', 'aktywna', BG.iconButton({ elementId: 'catalog.icon-button.pause', variant: 'pause', icon: 'pause', label: S.pause_label, text: S.pause_label })),
+          spm('pause — nieaktywna', 'disabled, aria-disabled, szara 55%', BG.iconButton({ elementId: 'catalog.icon-button.pause-disabled', variant: 'pause', icon: 'pause', label: S.pause_label, text: S.pause_label, disabled: true }))])));
 
     /* component.menu-button */
     var meta = { cont: BG.fmt(S.meta_saved, { n: BG.num(1240, loc) }), rec: BG.fmt(S.meta_new_level, { n: '24' }), daily: BG.fmt(S.meta_daily, { date: S.daily_date, n: BG.num(C.records.daily, loc) }) };
@@ -937,6 +942,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.level-entry', 'screen.game', 'r8: wejście do poziomu 7 (Kwietna ściana, krok 2); capture: klatka postoju; user_preview: końcówka przejścia, potem gra'],
       ['game.journey-level-4 / -7 / -21 / -24 / -48 / -68', 'screen.game', 'r8: nowa gra od progu poziomu (Q418): wiosna 4 i 7, lato 21 i 24, jesień 48, zima 68 — tło ogrodu z mgłą, kafle krainy, „Poziom n · ogród”'],
       ['game.pause, game.pause.en, game.pause-daily', 'screen.game', 'r8: panel pauzy otwarty — gra klasyczna i wyzwanie dnia'],
+      ['game.pause-disabled', 'screen.game', 'r8.6: gra klasyczna z kartą „' + S.praise_2 + '” (ruch jak <code>game.praise-great</code>, stała klatka) — przycisk pauzy nieaktywny (szary, 55%), dom aktywny; user_preview: karta znika po swoim czasie i pauza wraca do aktywnej'],
       ['game.watering-can-1 / -3', 'screen.game', 'r8: zapas Konewek 1 i 3 (zapas 0: każdy inny stan gry)'],
       ['game.watering-can-aiming', 'screen.game', 'r8: podlewanie włączone (2 Konewki), obwódka planszy, podpowiedź'],
       ['game.can-tutorial, game.can-tutorial.en', 'screen.game', 'r8: samouczek Konewki, stała klatka po pierwszym polu'],

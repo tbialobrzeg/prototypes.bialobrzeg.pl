@@ -177,6 +177,8 @@
     if (c.act === 'continue') { var k = d.querySelector('[data-element-id="element.home.continue"]'); if (k) k.click(); }
     if (c.act === 'pause') {
       var pb = d.querySelector('[data-element-id="element.game.pause"]'); if (!pb) return;
+      /* r8.6: pauza nieaktywna w czasie animacji ruchu i kart — pokaz czeka, aż znów jest aktywna (najwyżej 10 s). */
+      for (var t0 = Date.now(); pb.disabled && Date.now() - t0 < 10000;) await sleep(200, id);
       pb.click(); await sleep(3500, id);
       var rb = doc().querySelector('[data-element-id="element.game.pause.resume"]'); if (rb) rb.click(); await sleep(1500, id);
     }

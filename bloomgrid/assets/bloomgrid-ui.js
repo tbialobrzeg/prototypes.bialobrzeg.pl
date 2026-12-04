@@ -469,8 +469,17 @@
 
   /* component.icon-button */
   /* r8: wariant pause — pomarańczowa pigułka z ikoną i widocznym napisem (o.text), inna niż przełączniki dźwięku. */
+  /* r8.6 (Q549, Q559, Q563): stan nieaktywny tylko w wariancie pause — o.disabled albo BG.iconButtonDisabled(el, on): atrybuty disabled
+     i aria-disabled="true", wygląd jak Konewka przy zapasie 0 (szary, 55%), bez hover i pressed; stuknięcie nic nie robi i nie gra efektu. */
   BG.iconButton = function (o) {
-    return h('button', merge({ type: 'button', 'class': 'bg-icon-btn' + (o.variant === 'pause' ? ' bg-pause-btn' : ''), 'data-component-id': 'component.icon-button', 'data-variant': o.variant || 'home', 'data-element-id': o.elementId, 'aria-label': o.text ? null : o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), BG.icon(o.icon || 'home'), o.text ? h('span', {}, o.text) : null);
+    var b = h('button', merge({ type: 'button', 'class': 'bg-icon-btn' + (o.variant === 'pause' ? ' bg-pause-btn' : ''), 'data-component-id': 'component.icon-button', 'data-variant': o.variant || 'home', 'data-element-id': o.elementId, 'aria-label': o.text ? null : o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), BG.icon(o.icon || 'home'), o.text ? h('span', {}, o.text) : null);
+    if (o.disabled) BG.iconButtonDisabled(b, true);
+    return b;
+  };
+  BG.iconButtonDisabled = function (b, on) {
+    if (b.disabled === !!on) return;
+    b.disabled = !!on;
+    if (on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
   };
   /* component.sound-toggle (r5, Q143) — trwały przełącznik: aria-pressed="true" = dźwięk włączony. Prototyp dźwięku nie odtwarza. */
   /* r7: dwa przełączniki — kind 'music' (nuta, „Muzyka”) i 'effects' (głośnik, „Efekty”); data-kind = wariant katalogu music / effects. */
@@ -1035,6 +1044,9 @@
     var board = o.board, tray = o.tray, scoreApi = o.score, strip = o.strip;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var busy = false, drag = null;
+    /* r8.6: emptyHold — pauza Pustej grządki trwa; razem z kolejką kart i krokiem końca daje game.locked (pauza nieaktywna).
+       Q565: zwykłe położenie klocka bez karty nie blokuje pauzy (osiadanie, rozkwit i błysk z pauzą aktywną). */
+    var emptyHold = false;
     /* r7.3: w pasku zostaje tylko Podlewanie; punkty ruchu są w karcie ruchu (o.card: { host, place(el) }; bez o.card karta stoi pod paskiem). */
     var comboHost = h('div', { 'class': 'bg-strip-left' }), pointsHost = h('div', { 'class': 'bg-strip-right' });
     strip.replaceChildren(comboHost, pointsHost);
@@ -1306,9 +1318,10 @@
       if (anim && emptyPts) {
         /* r7 / korekta Q366, r7.4: Pusta grządka (premia z reguły R-2.10 w R.play) — komunikat to karta 4; nowa trójka po 1900 ms albo po stuknięciu (od 600 ms). */
         var hid = tray.pieces.filter(Boolean); hid.forEach(function (pe) { pe.style.visibility = 'hidden'; });
+        emptyHold = true;
         BG.fx.settle(mv.cells.map(function (i) { return board.cells[i]; }).filter(Boolean), reduced);
         BG.fx.emptyGarden(board, mv.clearedCells, function (i) { return mv.placedBoard[i]; }, reduced,
-          { screen: surface, score: scoreApi, from: before, to: st.score, after: function () { hid.forEach(function (pe) { pe.style.visibility = ''; }); if (mv.dealt) BG.fx.deal(tray.pieces, reduced); },
+          { screen: surface, score: scoreApi, from: before, to: st.score, after: function () { emptyHold = false; hid.forEach(function (pe) { pe.style.visibility = ''; }); if (mv.dealt) BG.fx.deal(tray.pieces, reduced); },
             skip: function () { if (cardNow && cardNow.el.getAttribute('data-art') === '4' && cardNow.skip) cardNow.skip(); } });
       } else if (anim) {
         var cleared = {}; mv.clearedCells.forEach(function (i) { cleared[i] = true; });
@@ -1354,7 +1367,11 @@
     staticGhostPos = function () { if (o.afterLayout) o.afterLayout(); };
     function addCan() { if (!o.cans) return; st.cans = Math.min(R.CANS_MAX, (st.cans || 0) + 1); st.over = false; busy = false; paintCan(st.cans, true); reportStuck(); }
     /* busy: kolejka kart ruchu jeszcze trwa (karta na ekranie albo następne w kolejce) — samouczek i pokaz czekają na jej koniec. */
-    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, playMove: playMove, layout: relayout, addCan: addCan, aim: function (on) { setAim(on); } };
+    /* r8.6, Q565: locked — pauza nieaktywna od położenia klocka, po którym przychodzi karta (kolejka startuje w commit() od razu, więc
+       także animacja tego ruchu), do końca kolejki kart; karta stałej klatki stanu; pauza Pustej grządki; od ruchu kończącego grę (busy).
+       Położenie klocka bez karty pauzy nie blokuje. */
+    function locked() { return busy || running || queue.length > 0 || emptyHold || !!(cardNow && cardNow.el.parentNode); }
+    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, playMove: playMove, layout: relayout, addCan: addCan, aim: function (on) { setAim(on); } };
   };
 
   /* Pasek narzędzi podglądu (standard paczki) — narzędzie prototypu poza element.product-work-surface; tylko user_preview i katalog. */

@@ -1,4 +1,6 @@
-# Bloomgrid — paczka prototypu `r8.5`
+# Bloomgrid — paczka prototypu `r8.6`
+
+Rewizja r8.6 „Nieaktywna pauza” na bazie r8.5 (Q549, Q559, Q563, Q565): przycisk pauzy (`element.game.pause`, `component.icon-button` wariant `pause`) ma stan nieaktywny — szary 55% jak Konewka przy zapasie 0, `disabled` i `aria-disabled="true"`, bez hover i pressed, stuknięcie bez skutku i efektu — od położenia klocka, po którym przychodzi karta komunikatu, pauza Pustej grządki albo koniec gry, do końca kolejki kart (ze sceną przejścia poziomu) oraz w kroku i panelu końca; położenie klocka bez karty zostawia pauzę aktywną (Q565); dom zawsze aktywny. 79 stanów (nowy `game.pause-disabled`). Bez wywołań generatora. Szczegóły: `changelog.md` (r8.6), `responsive-spec.md` (sekcja r8.6).
 
 Rewizja r8.5 „Rekord tylko w wyzwaniu dnia” na bazie r8.4 (Q535 a i b, Q542, Q544): gra klasyczna nie pokazuje rekordu nigdzie — nagłówek gry klasycznej bez rekordu (przełączniki „Muzyka” / „Efekty” w prawym rogu), „Nowa gra” na ekranie startowym z „Od poziomu n”, panel końca gry klasycznej z „Do poziomu n+1 brakuje N” (`element.game.over.level-gap`) zamiast rekordu i różnicy; w wyzwaniu dnia „Nowy rekord dnia!” / „New daily best!” na karcie i panelu. Dialog „Zakończyć podejście?” (`component.dialog`, `game.daily-exit-confirm`) i wariant `danger` przycisku usunięte. 78 stanów (4 nowe, 3 usunięte). Bez wywołań generatora. Szczegóły: `changelog.md` (r8.5), `responsive-spec.md` (sekcja r8.5).
 
@@ -113,6 +115,7 @@ r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n
 
 ## Klikalność w `user_preview`
 
+- r8.6: `game.pause-disabled` — karta „Świetnie!” na ekranie, pauza szara i nieaktywna (stuknięcie nic nie robi); po ok. 2 s karta znika, pauza wraca i otwiera panel. W każdym stanie z odtwarzaniem ruchu (`game.praise-*`, `game.empty-garden`, `game.level-transition` …) i we własnej grze pauza szarzeje od położenia klocka, po którym przychodzi karta, do końca kart (i sceny poziomu), a po ruchu kończącym grę zostaje szara do wyjścia z panelu końca. Położenie klocka bez karty jej nie zmienia (Q565).
 - r8.5: `game.move-card-record` (wyzwanie dnia) odtwarza ruch 4640 → 4880 i kartę „Nowy rekord dnia!”; `game.over-daily-new-record` — w user_preview bez odtwarzania (stała klatka), deszcz płatków na żywo po końcu podejścia w grze. Gra klasyczna nie pokazuje karty rekordu ani rekordu w nagłówku i panelu. „Zagraj ponownie” w grze klasycznej → wejście do najwyższego poziomu, jak w r8.4.
 - r8: ekran startowy — mapa, „Kontynuuj”, „Nowa gra”: wejście do poziomu (ok. 4,2 s), potem stan gry poziomu (`game.classic-resumed`, `game.classic-start` albo `game.journey-level-*` z `classicLevel` stanu). „Wyzwanie dnia” bez podróży.
 - r8: awans w grze (np. `game.level-transition`, `game.garden-end`, `game.land-change`, `game.level-up` albo własna gra): karty ruchu, po karcie „Nowy poziom” scena przejścia, potem gra z nowym tłem. Scena nie przyjmuje gestów.
@@ -135,6 +138,24 @@ r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r8.6
+
+Własna kontrola Designera: **zielona**. Receipt `tmp/project/commands/2236` (pełna kontrola: 79 stanów × 8 targetów, na żywo, katalog, jawne błędy, strony poza manifestem; skrypt `tmp/r86/check.cjs`, zrzuty `tmp/r86/check/`); `2235` — pierwszy przebieg na iphone-standard i mac-wide znalazł błąd (karta stałej klatki nie blokowała pauzy, bo ekran nie był jeszcze w dokumencie), poprawione. Bez wywołań generatora. Capture procesu i pomiar anchoru (Lider, 2026-12-04): **12/12 par OK**.
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura i zasoby | Układ paczki bez zmian, brak nowych plików graficznych; 0 żądań poza lokalnym serwerem. `checksums.sha256` przeliczony dla wszystkich plików paczki (bez `showcase/`). |
+| Manifest | `schema_version` 3, `revision_id` `r8.6`, `id_migrations` `[]`, 8 targetów bez zmian, 79 stanów (nowy `game.pause-disabled`, `fixture_id` `default`, scenariusz w `default`). |
+| Otwarcie w `mode=capture` (2236) | 625 par (79 stanów × 8 targetów; `game.dragging-under-card` tylko iphone-se), `problems: []`: anchor `element.product-work-surface` dokładnie raz, w rozmiarze targetu, gotowy, bez `data-prototype-tool` i interakcji; DOM stały 250 ms; 0 błędów konsoli i nieudanych żądań; ID bez duplikatów; każdy `data-interaction-id` z `data-action` i `data-expected-effect`. |
+| Nieaktywna pauza w stałej klatce (2236) | W każdym stanie `screen.game` pauza ma `disabled` dokładnie wtedy, gdy na ekranie jest karta komunikatu, krok końca, panel końca albo scena przejścia poziomu: 37 stanów na każdym swoim targecie (lista w `changelog.md`, r8.6 p. 3), pozostałe aktywne. Nieaktywna: `aria-disabled="true"`, krycie 0,55, filtr `grayscale`; aktywna: bez `aria-disabled`, krycie 1. Dom (`element.game.exit`) aktywny w każdym stanie. |
+| Na żywo `user_preview` (2236, iphone-standard) | `game.pause-disabled`: nieaktywna przy karcie, stuknięcie bez skutku (panel się nie otwiera), aktywna po 2,2 s, stuknięcie otwiera panel. `game.praise-great`: aktywna przed ruchem, nieaktywna po ruchu (stuknięcie bez skutku), aktywna po kolejce (5,6 s). `game.empty-garden`: nieaktywna w pauzie Pustej grządki i dalej przez karty i scenę poziomu, aktywna po 21 s. `game.no-moves-classic`: nieaktywna w kroku końca i przy panelu końca. Dom aktywny we wszystkich chwilach. 0 błędów. |
+| Jawne błędy (2236) | 4/4: brak `target`, nieznany target, nieznany parametr, nieznany stan — jawny błąd, bez gotowości. |
+| Katalog (2236) | 34 sekcje, mac-wide i 360 px, `default` i `english`: 0 błędów konsoli, 0 braków kontraktów, bez „undefined/NaN”; `component.icon-button` z tabelą „Stany interakcji” (wiersz „nieaktywny”) i okazami `pause` (aktywna, krycie 1) i `pause — nieaktywna` (`disabled`, `aria-disabled="true"`, krycie 0,55). |
+| Strony poza manifestem (2236) | `ogrod.html`, `podroz.html`, `pokaz.html` bez błędów konsoli; pokaz czeka na aktywną pauzę przed stuknięciem. |
+| Obejrzane zrzuty | `game.pause-disabled` (iphone-standard, mac-wide): pauza szara, dom i przełączniki dźwięku bez zmian, karta „Świetnie! +240”; katalog `component.icon-button` (mac-wide). |
+| Poprawka Q565 na żywo (receipty `tmp/tasks/BLG-64/commands/1` i `2`, skrypt `tmp/r86/q565.cjs`) | iphone-standard i mac-wide. Położenie klocka bez karty (`game.classic-start`, `game.journey-level-24`; 4 nowe pola na planszy): pauza aktywna we wszystkich 30 próbkach co 50 ms przez 1,5 s osiadania, bez karty. Ruch z kartą: `game.praise-great` — nieaktywna od ruchu (ok. 0,7 s) do końca kolejki (ok. 5,6 s); `game.queue-level` (karta poziomu i scena) — od ok. 0,7 s do ok. 19,5 s; przed ruchem aktywna. Stała klatka bez zmian: `game.pause-disabled` nieaktywna, `game.classic-start` aktywna, anchor raz. Katalog bez błędów, opis z Q565. 0 błędów konsoli. Pozostałe wiersze tej tabeli dotyczą wersji przed Q565; poprawka zmienia tylko zachowanie na żywo po ruchu bez karty, stałych klatek nie zmienia. |
+| Capture procesu i anchor (Lider, 2026-12-04) | 12/12 par OK: iphone-standard i mac-wide × `game.pause-disabled`, `game.classic-start`, `game.move-card-record`, `game.no-moves-classic`, `game.over-classic`, `game.pause`; anchor `element.product-work-surface` dokładnie raz i w rozmiarze targetu. Wyniki: `tmp/captures/prototype/ed6e6e2e642dd0a153bc73455f2f767da4f3c1f417e6c3b22fc56d06fe5272bd/`. Lider obejrzał `game.pause-disabled` (oba targety) i `game.pause` (iphone-standard): zgodne z briefem. Rozstrzygnięcia Designera (podlanie Konewką bez końca gry nie blokuje pauzy; `game.level-entry` bez zmian) przyjęte przez Lidera. |
 
 ### r8.5
 

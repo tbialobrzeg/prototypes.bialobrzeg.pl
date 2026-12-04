@@ -2305,6 +2305,47 @@
           "drops": 0,
           "overlay": "pause"
         },
+        "game.pause-disabled": {
+          "screen": "game",
+          "mode": "classic",
+          "records": {
+            "classic": 18420,
+            "daily": 2980
+          },
+          "seed": 21,
+          "board": [
+            "........",
+            "........",
+            "........",
+            "l.......",
+            "........",
+            "........",
+            "pdsbl.pd",
+            "dspbl.sb"
+          ],
+          "tray": [
+            {
+              "shape": "line2-v",
+              "color": "drop"
+            },
+            {
+              "shape": "square2",
+              "color": "sun"
+            },
+            {
+              "shape": "line3-h",
+              "color": "berry"
+            }
+          ],
+          "score": 1680,
+          "drops": 0,
+          "move": {
+            "slot": 0,
+            "row": 6,
+            "col": 5
+          },
+          "replay": false
+        },
         "game.full-watering-max": {
           "screen": "game",
           "mode": "classic",
