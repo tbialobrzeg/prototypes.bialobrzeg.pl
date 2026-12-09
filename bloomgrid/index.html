@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r86">
-<script src="assets/bloomgrid-rules.js?v=r86"></script>
-<script src="assets/bloomgrid-ui.js?v=r86"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r874">
+<script src="assets/bloomgrid-rules.js?v=r874"></script>
+<script src="assets/bloomgrid-ui.js?v=r874"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -77,6 +77,8 @@
     'class': 'bg-surface ' + (geo.wide ? 'bg-wide' : 'bg-phone') + (geo.layout === 'landscape' ? ' bg-land' : '') + (tg.height > tg.width ? ' is-portrait' : ' is-landscape') + (mode === 'user_preview' ? ' bg-anim' : ''),
     'data-background': background,
     'data-layout': geo.layout,
+    /* r8.7: telefon w poziomie niższy niż 352 px (phone-landscape-short) — panele w wariancie ciasnym (responsive-spec, „Niskie okna (r8.7)”). */
+    'data-panel': geo.panelTight ? 'tight' : null,
     'data-game-mode': sc.screen === 'game' ? sc.mode : null,
     'data-element-id': 'element.product-work-surface',
     'data-screen-id': SCREEN[sc.screen],
@@ -349,15 +351,18 @@
       if (!stuck) { stuck = BG.noMovesStep({ variant: 'with-cans', elementId: 'element.game.no-fit-cans', S: S }); screen.append(stuck); }
       showStuck(!aiming, !was);
     }
-    function dropStuck() { if (!stuck) return; if (stuck._place === 'card') score.el.style.visibility = ''; stuck.remove(); stuck = null; }
+    /* r8.7: komunikat w miejscu karty chowa wynik (card) albo etykietę poziomu (level-row, phone-merged); po zniknięciu wracają. */
+    function releaseStuck() { if (!stuck) return; if (stuck._place === 'card') score.el.style.visibility = ''; if (stuck._place === 'level-row' && levelRow) levelRow.style.visibility = ''; }
+    function dropStuck() { if (!stuck) return; releaseStuck(); stuck.remove(); stuck = null; }
     function showStuck(vis, anim) {
       if (!stuck) return;
-      if (!vis) { stuck.hidden = true; if (stuck._place === 'card') score.el.style.visibility = ''; return; }
+      if (!vis) { stuck.hidden = true; releaseStuck(); return; }
       stuck.hidden = false;
       placeStep();
-      /* W miejscu karty komunikatu (niskie okna) komunikat czeka, aż skończy się kolejka kart ostatniego ruchu — nigdy dwa naraz. */
-      if (stuck._place === 'card' && game && game.busy) {
-        stuck.hidden = true; score.el.style.visibility = '';
+      /* W miejscu karty komunikatu (niskie okna; r8.7: także wiersz poziomu w phone-merged, który karta zasłania) komunikat czeka,
+         aż skończy się kolejka kart ostatniego ruchu — nigdy dwa naraz. */
+      if (stuck._place !== 'tray' && game && game.busy) {
+        stuck.hidden = true; releaseStuck();
         var s0 = stuck; setTimeout(function () { if (stuck === s0 && !board.el.classList.contains('is-watering')) showStuck(true, anim); }, 200);
         return;
       }
@@ -406,17 +411,51 @@
         var top = tr.top - 12, place = 'tray';
         if (el === stuck) {
           var plaque = m.offsetHeight + 16, gridB = rel(board.grid).bottom;
-          if (land || (!geo.wide && tr.top - 4 - plaque < gridB)) place = 'card';
+          /* r8.7: phone-merged — miejsce karty nad linią odniesienia (górna krawędź wiersza wyniku) ma do nagłówka tylko wiersz poziomu (28 px),
+             więc tabliczka ma wariant wąski 24 px dokładnie w wierszu poziomu: nie zasłania przycisków nagłówka, pigułki z Konewką, pól ani trójki. */
+          /* r8.7.2 (stan łączony z błędem zapisu): gdy na ekranie jest komunikat błędu zapisu (pas w wierszu poziomu albo komunikat między
+             planszą a trójką), komunikat stoi przy pigułce z Konewką — 'can': po prawej od pigułki w pasku Podlewania (telefony w pionie i w
+             poziomie; prawa część paska jest pusta), 'can-below': pod pigułką i cyframi wyniku, na szerokość treści, nad polami planszy (phone-merged, gdzie po prawej od pigułki stoi wynik). Oba
+             komunikaty widoczne, wynik i przyciski nagłówka odsłonięte. mac-wide bez zmian (zapis pod trójką, komunikat nad trójką). */
+          var withSave = !geo.wide && saveBox && saveBox.isConnected;
+          if (withSave) place = mergedLayout ? 'can-below' : 'can';
+          else if (mergedLayout) place = 'level-row';
+          else if (land || (!geo.wide && tr.top - 4 - plaque < gridB)) place = 'card';
+          m.setAttribute('data-place', place);
+          if (withSave) {
+            var pill = rel(strip.querySelector('.bg-combo')), contentR = tr.left + tr.width;
+            if (place === 'can') {
+              m.style.left = pill.left + pill.width + 12 + 'px';
+              m.style.width = contentR - (pill.left + pill.width + 12) + 'px';
+              top = (pill.top + pill.bottom) / 2 - m.offsetHeight / 2;
+            } else {
+              m.style.left = tr.left + 'px';
+              m.style.width = tr.width + 'px';
+              top = Math.max(pill.bottom, rel(score.el.querySelector('.bg-score-value')).bottom) + 1;
+            }
+          }
           if (place === 'card') top = rel(strip).top - 14;
+          if (place === 'level-row') { var lr = rel(levelRow); top = lr.bottom - 3; m.style.left = lr.left + 'px'; m.style.width = lr.width + 'px'; }
           var prev = el._place; el._place = place;
           if (place === 'card') {
             var sc2 = rel(score.el), pT = top - plaque + 8, pB = top + 8;
             score.el.style.visibility = sc2.bottom > pT && sc2.top < pB ? 'hidden' : '';
           } else if (prev === 'card') score.el.style.visibility = '';
+          if (levelRow) levelRow.style.visibility = place === 'level-row' ? 'hidden' : '';
         }
-        if (el === stuck) m.setAttribute('data-place', place);
         m.style.top = top + 'px';
       });
+    }
+    /* r8.7.1: komunikat błędu zapisu w phone-merged i w telefonie w poziomie niższym niż 352 px (geo.saveBand) — pas 36 px w miejscu
+       wiersza poziomu (od jego górnej krawędzi, na jego szerokość; wiersz poziomu i etykieta „Wynik” schowane), cyfry wyniku zostają widoczne
+       pod pasem (błąd zapisu potrafi trwać całą grę, Q201). Pole dotyku „Spróbuj ponownie” 44 px: od górnej krawędzi pasa w dół (nie wchodzi
+       na przyciski nagłówka). Q201: nigdy przyciski nagłówka, plansza ani trójka; R-7.5: pigułka z Konewką widoczna. */
+    function placeSave() {
+      if (!saveBox || !geo.saveBand || !saveBox.isConnected) return;
+      var sr = screen.getBoundingClientRect(), k = sr.width / screen.offsetWidth || 1, lr = levelRow.getBoundingClientRect();
+      saveBox.style.top = Math.round((lr.top - sr.top) / k) + 'px';
+      saveBox.style.left = (lr.left - sr.left) / k + 'px';
+      saveBox.style.width = lr.width / k + 'px';
     }
     function blocked() { return !ctx.nav.live || !!overlay || !!crash || !!scene; }
     var exit = BG.iconButton({
@@ -434,6 +473,18 @@
     var record = daily ? BG.scoreDisplay({ variant: 'record', label: S.record_daily, value: sc.records.daily, loc: loc, elementId: 'element.game.record' }) : null;
     var score = BG.scoreDisplay({ variant: 'score', label: S.score, value: sc.score, loc: loc, elementId: 'element.game.score' });
     score.el.style.setProperty('--score-fs', geo.wide ? '60px' : '40px');
+    /* r8.7: w phone-merged wynik stoi po prawej od pigułki Podlewania z Konewką; cyfry 40 px maleją (do 28 px), gdy wynik nie mieści się
+       w miejscu po prawej od pigułki (szerokość wiersza − pigułka − 36 px: odstęp 12 + tabliczka 2 × 12). Liczone przy każdej zmianie wyniku. */
+    var mergedLayout = geo.layout === 'phone-merged';
+    function fitScore() {
+      if (!mergedLayout || !strip || !strip.isConnected) return;
+      var pill = strip.querySelector('.bg-combo'), play = scoreWrap.parentElement;
+      if (!pill || !play) return;
+      var maxW = play.clientWidth - pill.offsetWidth - 36, fs = 40;
+      score.el.style.setProperty('--score-fs', fs + 'px');
+      while (score.el.offsetWidth > maxW && fs > 28) { fs -= 1; score.el.style.setProperty('--score-fs', fs + 'px'); }
+    }
+    if (mergedLayout) { var setScore0 = score.set; score.set = function (n) { setScore0(n); fitScore(); }; }
     /* r3 (Q107): gra klasyczna to tryb domyślny — bez nazwy trybu w nagłówku; nazwa i data tylko w wyzwaniu dnia (Q108).
        r8: etykieta poziomu „Poziom n · ogród” (component.level-label). */
     var centerEl = daily ? BG.modeLabel({ variant: 'daily', S: S, elementId: 'element.game.mode' }) : (levelApi = BG.levelLabel({ S: S, elementId: 'element.game.level', level: 1 })).el;
@@ -446,12 +497,16 @@
     var board = BG.board({ geo: geo, S: S, elementId: 'element.game.board', elementPrefix: 'element.game.board.' });
     var tray = BG.tray({ geo: geo, S: S, elementId: 'element.game.tray' });
     var strip = h('div', { 'class': 'bg-strip', style: { '--board-w': geo.boardW + 'px' } });
-    var saveWrap = null;
+    var saveWrap = null, saveBox = null;
     var scoreWrap = h('div', { 'class': 'bg-score-wrap' }, score.el);
     if (sc.alert === 'save-error') {
-      saveWrap = h('div', { 'class': 'bg-save-wrap' + (geo.saveOver ? ' is-over' : '') }, BG.alert({ variant: 'save-error', S: S, line: geo.saveOver, elementId: 'element.game.save-error', interactionId: 'interaction.game.save-retry',
-        onAction: function () { if (!ctx.nav.live) return; saveWrap.remove(); ctx.nav.say('Symulacja: ponowny zapis udany — komunikat znika (R-4.5)'); } }));
-      if (geo.saveOver) { scoreWrap.append(saveWrap); saveWrap = null; }
+      saveWrap = saveBox = h('div', { 'class': 'bg-save-wrap' + (geo.saveOver ? ' is-over' : '') + (geo.saveBand ? ' is-band' : '') }, BG.alert({ variant: 'save-error', S: S, line: geo.saveOver, elementId: 'element.game.save-error', interactionId: 'interaction.game.save-retry',
+        onAction: function () { if (!ctx.nav.live) return; saveBox.remove(); screen.removeAttribute('data-save-band'); if (stuck && !stuck.hidden) showStuck(true, false); ctx.nav.say('Symulacja: ponowny zapis udany — komunikat znika (R-4.5)'); } }));
+      /* r8.7.1: w phone-merged i phone-landscape-short komunikat nie leży na wierszu wyniku (zasłaniałby cyfry wyniku, a w phone-merged
+         także pigułkę z Konewką, R-7.5), tylko w pasie w miejscu wiersza poziomu (placeSave); data-save-band chowa wiersz poziomu
+         i etykietę „Wynik”, cyfry zostają. */
+      if (geo.saveBand) screen.setAttribute('data-save-band', '');
+      if (geo.saveOver) { if (!geo.saveBand) scoreWrap.append(saveWrap); saveWrap = null; }
     }
     var main, side = null;
     var cardSlot = geo.wide ? h('div', { 'class': 'bg-card-slot' }) : null;
@@ -470,6 +525,7 @@
         saveWrap, h('div', { 'class': 'bg-tray-wrap' }, tray.el));
     }
     screen.append(main);
+    if (saveBox && geo.saveBand) screen.append(saveBox);
     if (cardLayer) screen.append(cardLayer);
     /* Podpowiedź podlewania (r8): element.game.can-hint, widoczna tylko przy włączonej Konewce. */
     var hint = h('div', { 'class': 'bg-can-hint', role: 'status', 'aria-live': 'polite', 'data-element-id': 'element.game.can-hint' });
@@ -645,7 +701,7 @@
     syncPause();
     return {
       images: images,
-      layout: function () { game.layout(); placeStep(); if (tutApi) tutApi.layout(); },
+      layout: function () { fitScore(); game.layout(); placeStep(); placeSave(); if (tutApi) tutApi.layout(); },
       start: startFn,
       focus: function () {
         var f = surface.querySelector('[data-element-id="element.game.over.play-again"], [data-element-id="element.game.pause.resume"]');

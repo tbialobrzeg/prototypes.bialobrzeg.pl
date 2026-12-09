@@ -152,7 +152,10 @@
       if ((sideW - 3 * spx) % 2) spx -= 1;
       /* r7 (Q232): kolumna = nagłówek 48 + wiersz poziomu 24 + wynik 58 + pasek 44 + trójka, przerwy 4 px. */
       var side = 48 + 24 + 58 + 44 + 4 * 4 + S(pl);
-      return withSizes(cl, pl, { layout: 'landscape', sideW: sideW, slotPx: spx, slotGap: (sideW - 3 * spx) / 2, sp: { t: 12, b: 12 }, minH: Math.max(B(cl) + 40, side + 24), saveOver: true });
+      /* r8.7: okno niższe niż 352 px (najwyższy panel — koniec wyzwania z nowym rekordem dnia, 336 px — plus margines 2 × 8 px) ma panele
+         w wariancie ciasnym (panelTight: przerwy 5 px, wynik panelu 44 px; responsive-spec, „Niskie okna (r8.7)”). 852×340: kolumna 306 px
+         (nagłówek 48, wiersz poziomu 24, wynik 58, pasek 44, trójka 116, przerwy 4 × 4) i plansza 295 px + 40 mieszczą się bez zmian kolumny. */
+      return withSizes(cl, pl, { layout: 'landscape', sideW: sideW, slotPx: spx, slotGap: (sideW - 3 * spx) / 2, sp: { t: 12, b: 12 }, minH: Math.max(B(cl) + 40, side + 24), saveOver: true, panelTight: H < 352, saveBand: true });
     }
     /* Telefon w pionie. Wysokości: nagłówek 48, wynik 58, pasek 2 + 44, rama planszy wystaje 8 px. */
     /* r7 (Q232): wiersz poziomu 24 px pod nagłówkiem; najmniejsze odstępy: góra i dół 4, wynik 4, trójka 8 px.
@@ -161,20 +164,26 @@
     /* r7.3 (Q345): pasek Podlewania 2 + 54 px (było 2 + 44) — większa roślina (56×61) i odstęp od wyniku. */
     var need = function (sp, c, p, merged) { return sp.t + 48 + 24 + sp.s + 58 + (merged ? 12 : 56) + B(c) + sp.g + S(p) + sp.b; };
     var c0 = g.cell, p0 = g.pc, alert = 76;
-    if (H >= need(NAT, c0, p0)) return withSizes(c0, p0, { layout: 'phone', sp: NAT, minH: need(NAT, c0, p0), saveOver: H < need(NAT, c0, p0) + alert });
+    /* r8.7.2 (Q201, decyzja Reprezentanta 2026-12-04): saveBand — komunikat błędu zapisu w pasie w miejscu wiersza poziomu, cyfry wyniku
+       widoczne (index.html, placeSave). Tam, gdzie komunikat nie mieści się w kolumnie (saveOver), w każdym układzie telefonu i w poziomie;
+       w układzie naturalnym z miejscem na 76 px komunikat stoi w kolumnie między planszą a trójką (bez zmian). */
+    if (H >= need(NAT, c0, p0)) return withSizes(c0, p0, { layout: 'phone', sp: NAT, minH: need(NAT, c0, p0), saveOver: H < need(NAT, c0, p0) + alert, saveBand: H < need(NAT, c0, p0) + alert });
     var slack = H - need(MINSP, c0, p0);
     if (slack >= 0) {
       var k = slack / (need(NAT, c0, p0) - need(MINSP, c0, p0)), sp = {};
       for (var key in NAT) sp[key] = Math.round(MINSP[key] + (NAT[key] - MINSP[key]) * k);
-      return withSizes(c0, p0, { layout: 'phone', sp: sp, minH: need(sp, c0, p0), saveOver: true });
+      return withSizes(c0, p0, { layout: 'phone', sp: sp, minH: need(sp, c0, p0), saveOver: true, saveBand: true });
     }
     for (var c = c0 - 1; c >= MIN; c--) {
       var p = Math.floor(p0 * c / c0);
-      if (need(MINSP, c, p) <= H) return withSizes(c, p, { layout: 'phone', sp: MINSP, minH: need(MINSP, c, p), saveOver: true });
+      if (need(MINSP, c, p) <= H) return withSizes(c, p, { layout: 'phone', sp: MINSP, minH: need(MINSP, c, p), saveOver: true, saveBand: true });
     }
-    /* Q199: seria i punkty ruchu w wierszu wyniku; pole 32 px; okno niższe niż ten układ przewija ekran (Q181: granica 375×548). */
+    /* Q199: seria i punkty ruchu w wierszu wyniku; pole 32 px; okno niższe niż ten układ przewija ekran (Q181: granica 375×548).
+       r8.7: wiersz wyniku (58 px) ma po lewej pigułkę Podlewania z przyciskiem Konewki (wariant zwarty, 32 px, dolna krawędź 4 px nad dołem
+       wiersza), po prawej wynik; pasek pod wierszem 12 px (rama planszy wysunięta 8 px + 4). Przy 375 px szerokości: 4 + 48 + 24 + 4 + 58 + 12
+       + plansza 295 + 8 + trójka 91 + 4 = 548 px — 375×548 mieści się dokładnie; phone-merged obejmuje okna 548–591 px (od 592 px układ phone). */
     var pm = Math.floor(p0 * MIN / c0);
-    return withSizes(MIN, pm, { layout: 'phone-merged', sp: MINSP, minH: need(MINSP, MIN, pm, true), saveOver: true });
+    return withSizes(MIN, pm, { layout: 'phone-merged', sp: MINSP, minH: need(MINSP, MIN, pm, true), saveOver: true, saveBand: true });
   };
 
   /* component.board-cell */
@@ -823,6 +832,7 @@
     var fs = parseFloat(getComputedStyle(el).fontSize), box = el.parentElement;
     var over = function () { var s = 0; [].forEach.call(box.children, function (c) { s += c.offsetWidth; }); return s + 8 > box.clientWidth; };
     while (over() && fs > min) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    return !over();
   };
   BG.journeyPos = function (world, level) {
     var i = Math.max(0, level - 1), li = Math.floor(i / 20) % world.lands.length, land = world.lands[li];
@@ -888,7 +898,13 @@
     el.append(head, view, info);
     /* Kadr: cała mapa krainy (widok ma jej proporcje), znaczniki i ogrodnik w stałym rozmiarze ekranowym (--inv). */
     el.layout = function () {
-      BG.fitLine(el.querySelector('.bg-jmap-land-name'), 13); BG.fitLine(el.querySelector('.bg-jmap-l2 > span'), 11);
+      /* r8.7.4 (BLG-85, Reprezentant produktu 2026-12-07): o formie nazwy decyduje szerokość karty, nie kraina — gdy najdłuższy tytuł krainy
+         w tym języku nie mieści się obok kropek krain nawet przy 13 px (karta 300 px w poziomie, 328 px na mobile-compact), karta pokazuje
+         krótką nazwę (strings.lands) w każdej krainie, żeby kropki zostały w karcie, a forma nazwy była ta sama. */
+      var landEl = el.querySelector('.bg-jmap-land-name');
+      var short = o.world.lands.some(function (l) { landEl.textContent = BG.landTitle(S, l); return !BG.fitLine(landEl, 13); });
+      landEl.textContent = short ? BG.landName(S, land) : BG.landTitle(S, land); BG.fitLine(landEl, 13);
+      BG.fitLine(el.querySelector('.bg-jmap-l2 > span'), 11);
       var vw = view.clientWidth, vh = view.clientHeight; if (!vw) return;
       var k = Math.max(vw / W, vh / H);
       var cx = (pos.garden.at[0] + pos.garden.stop[0]) / 2, cy = (pos.garden.at[1] + pos.garden.stop[1]) / 2;

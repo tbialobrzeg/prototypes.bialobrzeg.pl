@@ -337,10 +337,18 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-land .bg-home{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:32px;max-width:900px}
 .bg-land .bg-home .bg-home-top{margin-top:0;height:100%;justify-content:center}
 .bg-land .bg-home .bg-home-actions{margin:0;padding-top:0}
+/* r8.7.4 (BLG-85, Reprezentant produktu 2026-12-07): menu w poziomie wyśrodkowane w wysokości ekranu, ale nie wyżej niż 8 px pod przełącznikami
+   dźwięku (y ≥ 64 przy pad-t 12 i przełącznikach 12–56): kolumna menu na pełną wysokość, odstępy nad i pod menu równe, górny co najmniej 40 px
+   (+ przerwa 12 px menu = 52 px od górnej krawędzi treści). Przy 852×340 z „Kontynuuj” menu 64–299,8 (było 52,1–287,9); poza tym bez zmian. */
+.bg-land .bg-home .bg-home-actions{align-self:stretch}
+.bg-land .bg-home .bg-home-actions::before{content:"";flex:1 1 0;min-height:40px}
+.bg-land .bg-home .bg-home-actions::after{content:"";flex:1 1 0}
 
 /* r6 (Q177): na niskich oknach panel końca i dialog mają mniejsze odstępy (karta mieści się w oknie bez przewijania). */
 .bg-surface[data-layout=landscape] .bg-card,.bg-surface[data-layout=phone-merged] .bg-card{padding:14px 18px 14px;gap:8px}
 .bg-surface[data-layout=landscape] .bg-scrim,.bg-surface[data-layout=phone-merged] .bg-scrim{padding:8px 16px}
+/* r8.7.3 (BLG-84 Q-1, Reprezentant produktu 2026-12-07): w poziomie karta okna do 420 px — dwa przyciski obok siebie mieszczą się w treści karty bez łamania etykiet („Zagraj ponownie” + „Ekran startowy” 362 px przy treści 384 px; przy 380 px drugi przycisk dochodził do ramy). Samouczek Konewki zostaje 680 px. */
+.bg-surface[data-layout=landscape] .bg-card{width:min(100%,420px)}
 /* r4 (Q112): wspólna siatka mac-wide. Nagłówek ma szerokość planszy + odstępu + kolumny tacki (564 + 72 + 380 = 1016 px),
    więc przycisk domu stoi na lewej krawędzi planszy, a rekord na prawej krawędzi kolumny tacki. */
 /* r6: siatka Q112 od szerokości planszy (laptop: plansza mniejsza od wysokości okna) — nagłówek = plansza + 72 + 380. */
@@ -412,10 +420,11 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* phone-merged: Podlewanie przy dolnej krawędzi wiersza wyniku (na wysokości cyfr), żeby roślina nie sięgała do wiersza poziomu. */
 .bg-surface[data-layout=phone-merged] .bg-strip-left{align-self:end;margin-bottom:4px}
 /* Zwarte Podlewanie (r7): w wierszu wyniku (phone-merged) i na wąskim pasku z dwoma dopiskami (is-tight) — krople w kolumnie, roślina 38 px szerokości. */
-.bg-surface[data-layout=phone-merged] .bg-combo,.bg-strip.is-tight .bg-combo{padding:0 7px 0 38px;gap:3px}
-.bg-surface[data-layout=phone-merged] .bg-plant,.bg-strip.is-tight .bg-plant{width:38px;height:42px}
-.bg-surface[data-layout=phone-merged] .bg-drops,.bg-strip.is-tight .bg-drops{flex-direction:column;gap:0}
-.bg-surface[data-layout=phone-merged] .bg-drop,.bg-strip.is-tight .bg-drop{width:7px;height:9px}
+/* r8.7: reguły zwartego Podlewania dotyczą tylko pigułki w grze (.bg-play) — wcześniej obejmowały też pigułkę samouczka i krople panelu końca. */
+.bg-surface[data-layout=phone-merged] .bg-play .bg-combo,.bg-strip.is-tight .bg-combo{padding:0 7px 0 38px;gap:3px}
+.bg-surface[data-layout=phone-merged] .bg-play .bg-plant,.bg-strip.is-tight .bg-plant{width:38px;height:42px}
+.bg-surface[data-layout=phone-merged] .bg-play .bg-drops,.bg-strip.is-tight .bg-drops{flex-direction:column;gap:0}
+.bg-surface[data-layout=phone-merged] .bg-play .bg-drop,.bg-strip.is-tight .bg-drop{width:7px;height:9px}
 /* Oś przełącznika: telefony — prawa krawędź treści (przycisków menu, 16 px); mac-wide — prawa krawędź siatki gry (rekord i kolumna trójki). */
 .bg-home-sound{position:absolute;top:var(--pad-t,59px);right:16px;z-index:2}
 /* r7: na telefonach w pionie para przełączników stoi w osobnym rzędzie nad znakiem — znak schodzi o 44 + 12 px. */
@@ -547,7 +556,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-phone .bg-strip{--strip-h:54px}
 .bg-wide .bg-combo{height:38px;font-size:21px;padding-left:70px}
 .bg-wide .bg-plant{width:66px;height:72px}
-/* landscape (tymczasowo, BLG-20): pasek 44 px jak w r7.2, roślina 44×48. */
+/* landscape: pasek 44 px jak w r7.2, roślina 44×48, pełna pigułka z przyciskiem Konewki w kolumnie (r8.7: obowiązuje, także przy 852×340). */
 .bg-land .bg-strip{--strip-h:44px}
 .bg-land .bg-combo{height:30px;padding-left:46px}
 .bg-land .bg-plant{width:44px;height:48px}
@@ -980,3 +989,51 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* Styk rośliny Podlewania z kartą komunikatu (uwaga Reprezentanta): na telefonach w pionie karta stoi tuż nad paskiem i zasłaniała roślinę
    wychodzącą ponad pigułkę (r8.2). Roślina leży nad kartą (z-index 10 > warstwa kart 9), jak kwiatek w święcie pełnego podlania (Q348). */
 .bg-phone .bg-strip .bg-combo:not(.is-fw) .bg-plant{z-index:10}
+
+/* ===== r8.7 „Niskie okna” (Q177, Q181, Q199, Q201, Q348, Q349; brief r8.7) — responsive-spec, „Niskie okna (r8.7)” ===== */
+/* phone-merged: wiersz wyniku na szerokość treści. Po lewej pigułka Podlewania z przyciskiem Konewki (wariant zwarty, lewa krawędź na lewej
+   krawędzi treści — pod przyciskiem domu), po prawej wynik wyrównany do prawej: tabliczka wyniku kończy się na prawej krawędzi treści (pod „Efektami").
+   Odstęp pigułka–tabliczka wyniku ≥ 12 px; cyfry wyniku 40 px maleją do 28 px, gdy wynik się nie mieści (index.html, fitScore). */
+.bg-surface[data-layout=phone-merged] .bg-play{grid-template-columns:auto minmax(0,1fr);column-gap:24px;width:100%}
+.bg-surface[data-layout=phone-merged] .bg-play > .bg-score-wrap{grid-column:2;justify-self:end;margin-right:12px}
+/* Komunikat „Brak miejsca — użyj Konewki” w phone-merged: wariant wąski w wierszu poziomu (24 px, tekst 14 px w jednym wierszu, ikona 22×16). */
+.bg-nomoves.is-cans .bg-nomoves-msg[data-place=level-row]{font-size:14px;line-height:18px;padding:0 16px;white-space:nowrap}
+.bg-nomoves.is-cans .bg-nomoves-msg[data-place=level-row]::before{inset:-3px 4px;border-radius:12px;box-shadow:0 0 0 2px #2D7CC0,0 3px 8px rgba(20,12,4,.3)}
+.bg-nomoves-msg[data-place=level-row] .bg-nomoves-can{width:22px;height:16px;vertical-align:-3px}
+/* r8.7.1: komunikat błędu zapisu w phone-merged i phone-landscape-short (geo.saveBand) — pas 36 px w miejscu wiersza poziomu, na jego
+   szerokość (index.html, placeSave), nad rośliną Podlewania (z-index 11 > 10). Wiersz poziomu i etykieta „Wynik” schowane; cyfry wyniku
+   zostają, tabliczka wyniku zaczyna się 4 px nad cyframi. Przycisk „Spróbuj ponownie” 32 px wysokości, pole dotyku 44 px od górnej krawędzi
+   pasa w dół (2 px nad przyciskiem, 10 px pod nim): nad pasem są przyciski nagłówka, pod nim tylko cyfry wyniku (bez akcji). */
+.bg-save-wrap.is-over.is-band{top:0;left:0;transform:none;z-index:11}
+.bg-save-wrap.is-band .bg-alert.is-line{height:36px;padding:0 2px 0 10px}
+.bg-save-wrap.is-band .bg-alert.is-line .bg-btn{position:relative;min-height:32px;height:32px;padding:0 12px;font-size:14px}
+.bg-save-wrap.is-band .bg-alert.is-line .bg-btn::after{content:"";position:absolute;left:-2px;right:-2px;top:-4px;bottom:-12px}
+.bg-screen[data-save-band] .bg-level-row{visibility:hidden}
+.bg-screen[data-save-band] .bg-score[data-variant=score] .bg-score-label{visibility:hidden}
+.bg-screen[data-save-band] .bg-score[data-variant=score]::before{top:12px}
+/* r8.7.2: komunikat R-7.6 przy pigułce z Konewką, gdy na ekranie jest też komunikat błędu zapisu (index.html, placeStep).
+   'can' — po prawej od pigułki w pasku Podlewania, wyśrodkowany na pigułce, do prawej krawędzi treści; tekst 13 px w 1–2 wierszach (balance).
+   'can-below' (phone-merged) — 1 px pod pigułką i cyframi wyniku, na szerokość treści, 16 px wysokości: tekst 12 px w jednym wierszu
+   na pasku 12 px i górnej ramie planszy (nie na polach; może nachodzić na dolny brzeg tabliczki wyniku). Niebieska obwódka jak w r8.4,
+   ikona Konewki 18×13 (w can-below 16×12). */
+.bg-nomoves.is-cans .bg-nomoves-msg[data-place=can],.bg-nomoves.is-cans .bg-nomoves-msg[data-place=can-below]{transform:none;padding:0 8px}
+.bg-nomoves.is-cans .bg-nomoves-msg[data-place=can]{font-size:13px;line-height:15px}
+.bg-nomoves.is-cans .bg-nomoves-msg[data-place=can-below]{font-size:12px;line-height:14px;height:14px;white-space:nowrap}
+.bg-nomoves.is-cans .bg-nomoves-msg[data-place=can]::before{inset:-4px 0;border-radius:10px;box-shadow:0 0 0 2px #2D7CC0,0 3px 8px rgba(20,12,4,.3)}
+.bg-nomoves.is-cans .bg-nomoves-msg[data-place=can-below]::before{inset:-1px 0;border-radius:8px;box-shadow:0 0 0 2px #2D7CC0,0 3px 8px rgba(20,12,4,.3)}
+.bg-nomoves-msg[data-place=can] .bg-nomoves-can{width:18px;height:13px;vertical-align:-2px}
+.bg-nomoves-msg[data-place=can-below] .bg-nomoves-can{width:16px;height:12px;vertical-align:-2px}
+/* Telefon w poziomie (także 852×393): samouczek Konewki w dwóch kolumnach — po lewej tytuł, podpis i przyciski (w kolumnie), po prawej
+   pigułka obok planszy 4×4; karta do 680 px. W r8.6 samouczek w jednej kolumnie wychodził poza ekran w poziomie (442 px przy 393 px). */
+.bg-surface[data-layout=landscape] .bg-card.bg-tut{width:min(100%,680px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;column-gap:20px;row-gap:8px;align-items:center}
+.bg-surface[data-layout=landscape] .bg-tut > h2{grid-column:1;grid-row:1}
+.bg-surface[data-layout=landscape] .bg-tut > .bg-tut-caption{grid-column:1;grid-row:2}
+.bg-surface[data-layout=landscape] .bg-tut > .bg-actions{grid-column:1;grid-row:3;flex-direction:column;margin-top:0}
+.bg-surface[data-layout=landscape] .bg-tut > .bg-tut-stage{grid-column:2;grid-row:1 / 4;flex-direction:row;align-items:center;gap:16px;padding:0}
+.bg-surface[data-layout=landscape] .bg-tut-pillrow{padding-top:56px}
+/* Telefon w poziomie niższy niż 352 px (phone-landscape-short 852×340): panele ciasne — przerwy 5 px, padding 10 / 18 px, wynik panelu 44 px. */
+.bg-surface[data-panel=tight] .bg-card{gap:5px;padding:10px 18px}
+.bg-surface[data-panel=tight] .bg-over-score{font-size:44px}
+.bg-surface[data-panel=tight] .bg-actions{margin-top:2px}
+/* Wiersz wyniku phone-merged ma stałą wysokość (58 px + odstęp), więc mniejsze cyfry dużego wyniku nie przesuwają planszy. */
+.bg-surface[data-layout=phone-merged] .bg-play{grid-template-rows:calc(58px + var(--score-gap,4px)) auto}

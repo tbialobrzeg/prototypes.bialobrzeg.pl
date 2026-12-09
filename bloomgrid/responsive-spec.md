@@ -1,4 +1,93 @@
-# Bloomgrid r8.6 — specyfikacja responsywności i ruchu
+# Bloomgrid r8.7.2 — specyfikacja responsywności i ruchu
+
+## r8.7.2 „Wynik i Konewka przy błędzie zapisu” (Q201, R-4.5, R-7.5, R-7.6; decyzje Reprezentanta produktu 2026-12-04)
+
+Powód: błąd zapisu potrafi trwać całą grę (tryb prywatny, Q201), więc na każdym oknie gracz widzi wynik, a komunikat „Brak miejsca — użyj Konewki” nie znika pod komunikatem zapisu. Dotyczy tylko stanów z komunikatem błędu zapisu; pozostałe stany na wszystkich 10 targetach bez zmian.
+
+**Komunikat błędu zapisu — gdzie stoi** (`element.game.save-error`, `component.alert` `save-error`):
+
+| Target | Położenie | Pas / komunikat | Cyfry wyniku | „Spróbuj ponownie” (pole dotyku) |
+|---|---|---|---|---|
+| mac-wide | pod trójką w kolumnie (r6, bez zmian) | 848–1228 × 737,5–801,5 | 170,5–233,5 | 44 px przycisku |
+| iphone-standard, android-standard, mobile-large, tablet-narrow | między planszą a trójką (r6, bez zmian; miejsce na 76 px jest) | np. iphone-standard 627–691 | widoczne, nad paskiem | 44 px przycisku |
+| iphone-se 375×667 | **pas w miejscu wiersza poziomu** (r8.7.2; było: na wierszu wyniku, wynik zasłonięty) | 16–359 × 59–95 | 103–145 | 32 px, pole 44 px: 59–103 |
+| mobile-compact 360×800 | **pas w miejscu wiersza poziomu** (r8.7.2; było: na wierszu wyniku) | 16–344 × 107–143 | 189,5–231,5 | 32 px, pole 44 px: 107–151 |
+| phone-landscape 852×393 | **pas w miejscu wiersza poziomu** (r8.7.2; było: na wierszu wyniku) | 427,5–807,5 × 96–132 | 139,5–181,5 | 32 px, pole 44 px: 96–140 |
+| phone-short 375×548 | pas w miejscu wiersza poziomu (r8.7.1) | 16–359 × 52–88 | 96–138 | 32 px, pole 44 px: 52–96 |
+| phone-landscape-short 852×340 | pas w miejscu wiersza poziomu (r8.7.1) | 399,5–779,5 × 69–105 | 113–155 | 32 px, pole 44 px: 69–113 |
+
+- Reguła (`BG.fitHeight` → `saveBand`): pas zawsze tam, gdzie komunikat 76 px nie mieści się w kolumnie (`saveOver`) — każdy układ telefonu w pionie (naturalny bez zapasu 76 px, ściśnięty, `phone-merged`) i każde okno w poziomie. Wygląd i zachowanie pasa jak w r8.7.1: 36 px od górnej krawędzi wiersza poziomu, na jego szerokość, z-index 11; wiersz poziomu i etykieta „Wynik” schowane, cyfry widoczne (≥ 8 px pod pasem), tabliczka wyniku od 4 px nad cyframi; pole dotyku od górnej krawędzi pasa w dół, więc nigdy na przyciskach nagłówka (kończą się 2–6 px nad pasem); pod pasem tylko cyfry wyniku. Po udanym ponowieniu pas znika, wiersz poziomu i „Wynik” wracają.
+- mac-wide w niskim oknie szerokim (poniżej targetów paczki) bez zmian: wariant jednowierszowy na wierszu wyniku (r6).
+
+**Stan łączony — błąd zapisu i brak ruchu z Konewkami** (`game.save-error-no-fit-with-cans`, `.en`): gdy na ekranie jest komunikat błędu zapisu (pas albo komunikat między planszą a trójką), komunikat R-7.6 (`element.game.no-fit-cans.message`) stoi **przy pigułce z Konewką** — tam, gdzie gracz ma stuknąć:
+
+- `data-place="can"` (wszystkie telefony w pionie poza `phone-merged` i telefony w poziomie): po prawej od pigułki w pasku Podlewania (prawa część paska jest pusta od r7.3), 12 px od pigułki do prawej krawędzi treści, wyśrodkowany na pigułce; tekst 13 px / 15 px w 2 wierszach („Brak miejsca —” / „użyj Konewki” z ikoną 18×13; EN „No room — use a” / „watering can”), tabliczka 38 px z obwódką 2 px `#2D7CC0`, zaokrąglenie 10 px. Przykłady: iphone-se 220,5–359 × 151–189 (pigułka 154–186), iphone-standard 221,5–377 × 204,5–242,5, phone-landscape 620–807,5 × 188,5–226,5, phone-landscape-short 592–779,5 × 162–200.
+- `data-place="can-below"` (`phone-merged`, gdzie po prawej od pigułki stoi wynik): 1 px pod pigułką i cyframi wyniku, na szerokość treści, jeden wiersz 12 px / 14 px, ikona 16×12; 375×548: 16–359 × 138–154 — na pasku 12 px i górnej ramie planszy (pola od 156), może nachodzić na dolny brzeg tabliczki wyniku (cyfry do 138).
+- mac-wide: bez zmian — zapis pod trójką, R-7.6 nad trójką (r8.4); oba widoczne.
+- Oba komunikaty widoczne, wynik widoczny, przyciski nagłówka, pigułka z Konewką, pola planszy i trójka odsłonięte. Zachowanie R-7.6 jak w r8.4: chowa się przy włączonym podlewaniu, wraca po wyłączeniu, czeka na koniec kolejki kart. Po udanym ponowieniu zapisu R-7.6 wraca na swoje zwykłe miejsce (`tray`, `card` albo `level-row`).
+
+## r8.7 „Niskie okna” (Q177, Q181, Q199, Q201, Q232, Q348, Q349; brief r8.7)
+
+Dotyczy tylko okien, w których układ naturalny się nie mieści: `phone-merged` (telefon w pionie, przy 375 px szerokości okna 548–591 px; od 592 px układ `phone`, BG.fitHeight r8.6 bez zmian) i telefon w poziomie (`landscape`) przy niskim oknie. Wygląd w oknach naturalnych (iphone-standard, mac-wide i pozostałe targety) bez zmian; wyjątek: samouczek Konewki w poziomie także na `phone-landscape` 852×393 (w r8.6 wychodził poza ekran, niżej).
+
+Nowe targety (manifest): `phone-short` 375×548 — telefon w pionie, dotyk, widoczny obszar iPhone SE w Safari z paskami (dolna granica Q181); `phone-landscape-short` 852×340 — telefon w poziomie z paskami Safari (dolna granica Q181). Każdy stan paczki otwiera się na obu; żaden ekran nie przewija się ani w pionie, ani w poziomie (zmierzone: wszystkie stany × oba targety). `phone-landscape-short` jest osobnym targetem, a nie wariantem okna stanu, bo standard paczki wiąże rozmiar powierzchni (`element.product-work-surface`) z `targets[].width × height`.
+
+### Telefon w pionie, `phone-merged` (375×548)
+
+Kolejność od góry (px od górnej krawędzi powierzchni 375×548; razem dokładnie 548):
+
+| Pas | Wysokość | Położenie |
+|---|---|---|
+| margines górny | 4 | 0–4 |
+| nagłówek (dom, pauza / „Muzyka”, „Efekty”) | 48 | 4–52 (przyciski 6–50) |
+| wiersz poziomu (etykieta albo wstęga wyzwania) | 24 | 52–76 |
+| odstęp wyniku | 4 | 76–80 |
+| **wiersz wyniku**: pigułka Podlewania z Konewką + wynik | 58 | 80–138 |
+| pasek (rama planszy wysunięta 8 px + 4) | 12 | 138–150 |
+| plansza (pole 32 px) | 295 | 150–445 (pola 156–439) |
+| odstęp trójki | 8 | 445–453 |
+| trójka (pole klocka 13 px) | 91 | 453–544 |
+| margines dolny | 4 | 544–548 |
+
+`BG.fitHeight`: arytmetyka r8.6 bez zmian — `phone-merged` = góra 4 + 48 + 24 + 4 + 58 + 12 + plansza + 8 + trójka + 4; przy 375 px: 548 px (375×548 mieści się dokładnie). W oknach 549–591 px nadmiar dzieli się po równo nad i pod grupą gry (wynik + plansza), jak dotąd.
+
+**Wiersz wyniku** (szerokość treści, 16–359 px; siatka `auto 1fr`, odstęp 24 px; stała wysokość 58 px + odstęp, więc wiersz nie zmienia wysokości przy żadnym wyniku):
+
+- Po lewej `component.combo-badge` wariant `with-can` w wariancie zwartym: lewa krawędź na lewej krawędzi treści (x 16, pod przyciskiem domu), dolna krawędź 4 px nad dołem wiersza (pigułka 32 px: 102–134), roślina w ramce 38×42 (r8.2: rośnie ponad pigułkę, nad wierszem wyniku), krople w kolumnie 7×9, strzałka 14 px, przycisk Konewki `element.game.watering-can` **jak na innych targetach**: 26 px wysokości, ok. 66 px szerokości (ikona 32×22, „×N” 15 px / 900; 375×548: 81–147,5 × 105–131); wariant `attention` (r8.4) bez zmian. Pigułka ok. 138 px (16–154,5). Wariant zwarty to układ, nie usunięcie funkcji: Konewka z licznikiem jest zawsze w pigułce.
+- Po prawej `element.game.score` wyrównany do prawej: prawa krawędź elementu 12 px od prawej krawędzi treści (x 347), więc tabliczka wyniku (wystaje 12 px) kończy się na prawej krawędzi treści (x 359, pod „Efektami”). Etykieta „Wynik” 13 px, cyfry 40 px. Gdy wynik nie mieści się w miejscu po prawej od pigułki (szerokość wiersza − pigułka − 36 px = 168,5 px przy 375 px), cyfry maleją o 1 px do najwyżej 28 px; przeliczane przy każdej zmianie wyniku (także w czasie doliczania). Tabliczka wyniku jest zawsze ≥ 12 px od pigułki. Zmierzone: „0” 41 px (305,6–347), „4080” 106 px, „59 200” 140 px — 40 px; „9 999 999” — cyfry 33 px, 166 px (180,8–347), prześwit tabliczka–pigułka 14,3 px.
+- Pasek 12 px pod wierszem jest pusty (punkty ruchu są w karcie ruchu, r7.3).
+
+**Karta ruchu** (`component.move-card`, Q348, Q349 — obowiązuje, nie tymczasowo): warstwa nad ekranem, karta na szerokość treści (343 px), wyśrodkowana. Linia odniesienia: górna krawędź wiersza wyniku (80 px). Nad nią do górnej krawędzi nagłówka (4 px) jest 70 px, a karta ma 104–117 px, więc w `phone-merged` zawsze działa reguła 2: karta stoi od górnej krawędzi nagłówka w dół (375×548: 4–108 px, najwyższa karta — punkty z najdłuższym rozbiciem w 2 wierszach, `game.move-card-longest` — 4–120,7 px). Zasłania nagłówek, wiersz poziomu, wynik (ukryty, jak dotąd) i górę pigułki (roślina Podlewania jest nad kartą, z-index 10 > 9, jak w r8.4). Do planszy nie dochodzi (rama od 142 px); gdyby dłuższa karta weszła na planszę, część nad planszą ma tło 82% (reguła 3). Przygaszenie nad klockiem 18%, nigdy na trójce, `pointer-events: none` (stuknięcie trafia w przycisk Konewki pod kartą).
+
+**Komunikat R-7.6 „Brak miejsca — użyj Konewki”** (`component.no-moves-step` wariant `with-cans`, `element.game.no-fit-cans.message`): w miejscu karty nad linią odniesienia; w `phone-merged` to miejsce między nagłówkiem a wierszem wyniku jest tylko wierszem poziomu (28 px), więc tabliczka ma **wariant wąski** (`data-place="level-row"`): 24 px wysokości dokładnie w wierszu poziomu (52–76 px), na szerokość treści (16–359), tekst 14 px / 800 w jednym wierszu (PL i EN), ikona Konewki 22×16 px po ostatnim słowie, obwódka 2 px `#2D7CC0`, zaokrąglenie 12 px. Etykieta poziomu (wstęga wyzwania) pod tabliczką jest ukryta i wraca, gdy tabliczka znika. Tabliczka nie zasłania przycisków nagłówka, pigułki z Konewką, pól planszy ani trójki; wynik zostaje widoczny. Jak w r8.4: czeka na koniec kolejki kart ostatniego ruchu (karta zasłania wiersz poziomu), chowa się przy włączonym podlewaniu, wraca po wyłączeniu.
+
+**Komunikat błędu zapisu** (Q201, `element.game.save-error`, wariant jednowierszowy; r8.7.1, decyzja Reprezentanta produktu 2026-12-04 — błąd zapisu potrafi trwać całą grę, np. tryb prywatny, więc gracz nie może grać bez wyniku): w `phone-merged` i w telefonie w poziomie niższym niż 352 px (`phone-landscape-short`; `BG.fitHeight` → `saveBand`) komunikat leży w **pasie 36 px w miejscu wiersza poziomu** — od jego górnej krawędzi, na jego szerokość (375×548: 16–359 × 52–88 px; 852×340: 399,5–779,5 × 69–105 px), nad rośliną Podlewania (z-index 11): ikona, „Nie zapisano”, „Spróbuj ponownie”. Wiersz poziomu i etykieta „Wynik” są schowane; **cyfry wyniku zostają widoczne** 8 px pod pasem (375×548: 96–138 px; 852×340: 113–155 px), tabliczka wyniku zaczyna się 4 px nad cyframi. Przycisk „Spróbuj ponownie” 32 px wysokości (tekst 14 px), **pole dotyku 44 px** od górnej krawędzi pasa w dół (2 px nad przyciskiem, 10 px pod nim; szerokość przycisku): nad pasem są przyciski nagłówka (375×548: do 50 px; 852×340: do 63 px), więc pole dotyku na nie nie wchodzi; pod pasem są tylko cyfry wyniku (bez akcji). Komunikat nigdy nie zasłania przycisków nagłówka, pigułki z Konewką (R-7.5), planszy ani trójki. Po udanym „Spróbuj ponownie” pas znika, wiersz poziomu i etykieta „Wynik” wracają. r8.7.2: ten sam pas na każdym oknie telefonu, w którym komunikat nie mieści się w kolumnie (`iphone-se`, `mobile-compact`, `phone-landscape` i inne; sekcja „r8.7.2”).
+
+**Krok końca gry** (`element.game.no-moves.message`) bez zmian reguły r5: tabliczka 4 px nad trójką (375×548: 412–449 px), na dolnym rzędzie przygaszonej planszy (pola do 439 px), nigdy na trójce.
+
+**Ekrany poza grą (375×548):**
+
+- Ekran startowy: przełączniki 4–48, znak 60–128, karta mapy od 158 px kurczy się przed przyciskami menu (bez zapisu: 158–379; z „Kontynuuj”: 158–296, z błędem odczytu: 158–308; najmniejsza — wyzwanie w toku: 158–278, pas mapy ok. 40 px), przyciski menu bez zmian (70,6 px, odstęp 12), ostatni kończy się 4 px nad dolną krawędzią (544).
+- Panel końca gry klasycznej i wyzwania, pauza (r8.5: dialog wyjścia usunięty — wyjście bez pytania, „Ekran główny” w pauzie), samouczek Konewki: karta wyśrodkowana, padding 14 / 18 px, przerwy 8 px (r6); najwyższy panel (wyzwanie z nowym rekordem dnia) 64–484 px, pauza 145–403, samouczek mieści się w powierzchni. Przyciski jeden pod drugim.
+- r8.7 (poprawka): reguły zwartego Podlewania `phone-merged` obejmują tylko pigułkę w grze — pigułka samouczka i krople w wierszu kropelek panelu końca mają zwykły wygląd (w r8.6 przy 375×548 dostawały krople w kolumnie).
+
+### Telefon w poziomie przy 852×340 (`landscape`)
+
+- Kolumna 380 px bez zmian (Q180, Q200): nagłówek 48, wiersz poziomu 24, wynik 58, pasek 44, trójka 116, przerwy 4 px — 306 px; plansza 295 px (pole 32). Przy 852×340 kolumna i plansza mieszczą się bez zmiany kolumny (`minH` 335 ≤ 340). Zmierzone: nagłówek 19–63, wiersz poziomu 69–93, wynik 97–155, pigułka 166–196, trójka 207–323; plansza 22,5–317,5.
+- Pigułka Podlewania: pełna, z przyciskiem Konewki, w pasku 44 px nad trójką (roślina 44×48) — obowiązuje (było „tymczasowo, BLG-20”); 852×340: 399,5–580, przycisk Konewki 510,5–577 × 168–194.
+- Karta ruchu (Q348, Q349): linia odniesienia — górna krawędź paska Podlewania w kolumnie; karta 6 px nad nią, na szerokość kolumny (380 px). Zmierzone 852×340: karta 104 px 49–153, najwyższa (`game.move-card-longest`, 117 px) 36–153 — mieści się nad pigułką (reguła 1; od nagłówka 19 px jest 134 px); gdyby karta była wyższa niż 134 px, stoi od górnej krawędzi nagłówka (reguła 2) i może zajść na pigułkę, nigdy na trójkę (od 207 px).
+- Komunikat R-7.6: w miejscu karty, tabliczka 6 px nad paskiem (852×340: tabliczka ok. 115–153, pigułka od 166), wynik pod nią ukryty — jak w r8.4.
+- Komunikat zapisu: na wierszu wyniku w kolumnie (99–153), pigułka i trójka widoczne — jak w r6.
+- Ekran startowy: dwie kolumny jak w r6; 852×340: znak 14–84, mapa 98–326, menu 64–300 (z „Kontynuuj”; r8.7.4: menu wyśrodkowane w pionie, ale nie wyżej niż 8 px pod przełącznikami dźwięku 12–56 — w r8.7.3 menu 52–288 zachodziło 3,9 px pod przełączniki). Karta mapy: nazwa krainy w jednym wierszu do 13 px; gdy najdłuższy tytuł krainy w danym języku nie mieści się obok kropek krain (karta 300 px w poziomie, 328 px na mobile-compact), krótka nazwa w każdej krainie (r8.7.4).
+- **Panele ciasne** (okno w poziomie niższe niż 352 px; powierzchnia ma `data-panel="tight"`): przerwy 5 px, padding 10 / 18 px, wynik panelu 44 px (było 54), przyciski 2 px niżej niż treść. Najwyższy panel (koniec wyzwania z nowym rekordem dnia) 22–318 px przy 852×340 (w r8.6 wychodził 4 px poza ekran); koniec gry klasycznej 29–311, pauza 81–259. Na 852×393 i wyższych bez zmian.
+- **Samouczek Konewki w poziomie** (wszystkie okna `landscape`, także `phone-landscape` 852×393 — tam w r8.6 karta miała 442 px wysokości i wychodziła poza ekran): karta do 680 px w dwóch kolumnach; po lewej tytuł, podpis i przyciski „Pokaż jeszcze raz” / „Graj” jeden pod drugim (na szerokość kolumny), po prawej pigułka (64 → 56 px miejsca na roślinę nad nią) obok planszy 4×4 (pola 46 px), odstęp kolumn 20 px, pigułka–plansza 16 px. 852×340: karta ok. 233 px wysokości, wyśrodkowana.
+
+### Stany r8.7
+
+- `game.move-card-longest` — karta punktów z najdłuższym rozbiciem: „Pusta grządka!” / „+21 600” / „5 linii naraz · Kolorowa rabata +720 · Pusta grządka +14 400” (podpis w 2 wierszach; karta 116,7 px na telefonach). Wszystkie targety.
+- `game.journey-level-35`, `game.journey-level-35.en`, `game.journey-level-75` — najdłuższe nazwy ogrodów w wierszu poziomu (Q232): EN „Level 35 · Hydrangea fountain”, PL „Poziom 75 · Ostrokrzewowy dziedziniec” (263 px na phone-short) — jedna linia bez wielokropka na każdym targecie. Wszystkie targety.
+- Na `phone-short` i `phone-landscape-short` brief wymienia: `game.classic-start`, `game.daily-start`, `game.combo-color`, `game.watering-can-3`, `game.no-fit-with-cans` (+ `.en`), `game.move-card-longest`, `game.queue-level` (karta poziomu), `game.journey-level-35.en`, `game.journey-level-75`; ekrany poza grą: `home.*`, `game.over-classic`, `game.over-daily`, `game.over-daily-new-record`, `game.pause`, `game.save-error`. Pozostałe stany paczki też mają oba targety.
+
 
 ## r8.6 „Nieaktywna pauza” (Q549, Q559, Q563, Q565)
 
@@ -44,7 +133,7 @@ Dotyczy wszystkich 8 targetów; sekcje niżej obowiązują tam, gdzie r8.4 ich n
 - Komunikat: `component.no-moves-step`, wariant `with-cans` (`element.game.no-fit-cans`, tekst `element.game.no-fit-cans.message`): tabliczka krok końca (krem, 17 px / 800, zaokrąglenie 16 px), obwódka 2 px `#2D7CC0` zamiast ceglanej, padding 16 px, ikona Konewki 28×20 px po ostatnim słowie. Tekst w jednym wierszu na każdym targecie: PL „Brak miejsca — użyj Konewki” (270 px z ikoną), EN „No room — use a watering can” (280 px); najwęższa tabliczka mobile-compact ma 296 px na tekst. Warstwa nie przyjmuje gestów.
 - Położenie (tabliczka nigdy na polach planszy ani na pigułce z Konewką, nigdy na trójce):
   - mac-wide, tablet-narrow, telefony w pionie (iphone-standard, android-standard, mobile-compact, mobile-large): nad trójką jak krok końca — tekst 12 px nad trójką, tabliczka 4 px nad nią, na szerokość trójki; tabliczka może nachodzić na dolną ramę planszy (nie na pola). Zmierzone: iphone-standard tabliczka 665–703 px (pola do 646), mobile-compact 623–661 (pola do 609), mac-wide 599–638 w kolumnie trójki; pasek z pigułką zostaje widoczny (inaczej niż w kroku końca).
-  - phone-landscape (pasek z pigułką stoi 11 px nad trójką), iphone-se (między polami a trójką 15 px) i każde okno, gdzie tabliczka nie mieści się między polami planszy a trójką: w miejscu karty komunikatu — tabliczka 6 px nad paskiem, na szerokość trójki. Wynik pod tabliczką jest ukryty, jak pod kartą komunikatu; komunikat czeka, aż skończy się kolejka kart ostatniego ruchu (nigdy dwa naraz). Zmierzone: iphone-se 103–141 px (pigułka od 154), phone-landscape 141–180 (pigułka od 193).
+  - phone-landscape (pasek z pigułką stoi 11 px nad trójką), iphone-se (między polami a trójką 15 px) i każde okno, gdzie tabliczka nie mieści się między polami planszy a trójką: w miejscu karty komunikatu — tabliczka 6 px nad paskiem, na szerokość trójki. r8.7: w `phone-merged` wariant wąski 24 px w wierszu poziomu (sekcja r8.7). Wynik pod tabliczką jest ukryty, jak pod kartą komunikatu; komunikat czeka, aż skończy się kolejka kart ostatniego ruchu (nigdy dwa naraz). Zmierzone: iphone-se 103–141 px (pigułka od 154), phone-landscape 141–180 (pigułka od 193).
 - Trójka: klocki w wariancie `no-fit`, slot z kreskowaniem i znakiem przekreślonego koła (jak krok końca), nazwa dostępna z dopiskiem „ — nie mieści się”. Oznaczenie znika, gdy po podlaniu pola któryś klocek znów się mieści.
 - Przycisk Konewki (`element.game.watering-can`): wariant `attention` (`data-variant`), dopóki podlewanie jest wyłączone — złota obwódka 2 px `#D79A12`, pierścień 5 px rgba(255,214,90,.5), poświata 14 px; ruch: wiersz 16 w „Ruch”. Po stuknięciu: podlewanie jak w `game.watering-can-aiming` (obwódka planszy, podpowiedź), komunikat i wyróżnienie schowane; po wyłączeniu podlewania wracają, jeśli dalej nic się nie mieści. Ostatnia Konewka zużyta i nic się nie mieści — krok końca gry (sekcja „Krok końca gry”), potem panel.
 
@@ -113,7 +202,7 @@ r7.4 (Q394–Q402): punktacja i poziomy jak w aplikacji od 2026-11-20 (sekcja �
 
 r7.3, korekta Q366 (zaakceptowana przez Tomasza): komunikaty chwilowe to osiem kart z własną ilustracją, kolorem, animacją, dźwiękiem i czasem (2–3,4 s), jedna naraz w kolejce; poza kartą nie ma efektów komunikatów (zostaje rozkwit kwiatka wskaźnika przy karcie 6), a przy Pustej grządce trójka pojawia się po 1900 ms (stuknięcie po 600 ms pomija). Opis: podsekcja „Osiem kart” i wiersze 12, 14, 15 (korekta Q366) w „Ruch”; zastępuje opisy wcześniejsze tam, gdzie się różnią.
 
-r7.3 (Q339–Q362) wprowadza jeden sposób komunikatów chwilowych: kartę ruchu w stałym miejscu nad planszą, w kolejce kroków po 2000 ms (punkty z pochwałą i pełnym rozbiciem → kropelki albo święto → nowy rekord → nowy poziom) zamiast pochwały nad planszą, dopisków punktów w pasku i plakietki awansu na wyniku. Podlewanie to kropelki za zbicie kilku linii naraz (L − 1), bez serii i więdnięcia; 3 kropelki dają święto pełnego podlania (+500). Roślina Podlewania jest większa (telefony 56×61, mac-wide 66×72), pasek Podlewania na telefonach ma 54 px (było 44), kolumna mac-wide ma nowe odstępy i gniazdo karty. Na linii jednego koloru plakietka „+500” zamiast „×2”. Opis: sekcja „Karta ruchu i święto pełnego podlania (r7.3)”, wiersze 14 i 15 w „Ruch”; zmienione miejsca oznacza „r7.3”. Układy `phone-merged` i `landscape` dostały kartę i święto tymczasowo (Q349); dopracuje je BLG-20.
+r7.3 (Q339–Q362) wprowadza jeden sposób komunikatów chwilowych: kartę ruchu w stałym miejscu nad planszą, w kolejce kroków po 2000 ms (punkty z pochwałą i pełnym rozbiciem → kropelki albo święto → nowy rekord → nowy poziom) zamiast pochwały nad planszą, dopisków punktów w pasku i plakietki awansu na wyniku. Podlewanie to kropelki za zbicie kilku linii naraz (L − 1), bez serii i więdnięcia; 3 kropelki dają święto pełnego podlania (+500). Roślina Podlewania jest większa (telefony 56×61, mac-wide 66×72), pasek Podlewania na telefonach ma 54 px (było 44), kolumna mac-wide ma nowe odstępy i gniazdo karty. Na linii jednego koloru plakietka „+500” zamiast „×2”. Opis: sekcja „Karta ruchu i święto pełnego podlania (r7.3)”, wiersze 14 i 15 w „Ruch”; zmienione miejsca oznacza „r7.3”. Układy `phone-merged` i `landscape` mają kartę i święto w położeniu telefonu (Q349, potwierdzone 2026-12-04, opis r8.7 na początku pliku): karta jest warstwą nad ekranem według reguł Q348; w `phone-merged` jej linia odniesienia to górna krawędź wiersza wyniku (karta stoi od górnej krawędzi nagłówka, reguła 2), w `landscape` — górna krawędź paska Podlewania w kolumnie; najwyższa karta przy 375×548 i 852×340 nie wchodzi na trójkę (r8.7, zmierzone).
 
 r7 (Q232–Q234 i brief r7) dodaje: dwa przełączniki obok siebie, „Muzyka” i „Efekty”, na ekranie startowym i w nagłówku gry (sekcje „screen.game — telefony”, „screen.home”). Na telefonach etykieta poziomu i nazwa trybu przechodzą do wiersza 24 px pod nagłówkiem (sekcja „Etykieta poziomu”). Sekcja „Wysokość okna (r6)” ma nowe minimalne odstępy. Dochodzą też: drabina czterech pochwał, „Kolorowa rabata!”, „Podlewanie” zamiast plakietki serii oraz święto Pustej grządki (premia max(1000, 500 × poziom), w wyzwaniu 2000; ok. 2,5 s); opisują je sekcja „Pochwały i Podlewanie (r7)” i wiersze 4, 12, 13 oraz „—” w „Ruch”. Geometria planszy, trójki i mac-wide bez zmian. Na telefonach w pionie grupa gry przesuwa się o wiersz poziomu (24 px), plansza nie zmienia rozmiaru, poza oknami, które w r6 i tak się kurczyły.
 
@@ -123,7 +212,7 @@ r5 (Q128–Q143, Q162) dodaje: przełącznik dźwięku na ekranie startowym i w 
 
 r4 (Q111–Q114) zmienia geometrię w trzech miejscach, opisanych niżej: wspólna siatka ekranu gry na mac-wide (sekcja „screen.game — mac-wide”), całkowite szerokości slotów trójki na wszystkich targetach (sekcja „Geometria planszy i trójki”) i przyciski menu z wyśrodkowanym tekstem i większym wierszem informacji (sekcja „screen.home”, Q111, Q115). Pozostała geometria jak w r3 (r3: wygląd z Q96, Q102; brak nazwy trybu w grze klasycznej, Q107). Nowe są sekcje „Tło i grafiki” i „Tła na targetach” na końcu.
 
-Targety: `mac-wide` 1440×900, `iphone-standard` 393×852, `iphone-se` 375×667 (r6, Q178), `android-standard` 412×915, `mobile-compact` 360×800, `mobile-large` 440×956, `tablet-narrow` 820×1180, `phone-landscape` 852×393. `element.product-work-surface` obejmuje cały ekran targetu.
+Targety: `mac-wide` 1440×900, `iphone-standard` 393×852, `iphone-se` 375×667 (r6, Q178), `android-standard` 412×915, `mobile-compact` 360×800, `mobile-large` 440×956, `tablet-narrow` 820×1180, `phone-landscape` 852×393; r8.7: `phone-short` 375×548 i `phone-landscape-short` 852×340 (granice Q181). `element.product-work-surface` obejmuje cały ekran targetu.
 
 ## Reguła układu dla dowolnej szerokości okna (r2, Q65 wariant A)
 
@@ -147,7 +236,7 @@ Każdy ekran — start, gra (także wyzwanie dnia), krok końca, panel końca, d
 | Układ (`data-layout`) | Kiedy | Co |
 |---|---|---|
 | `phone` | okno < 1024 px, wyższe niż szerokie | jak r5: nagłówek, wynik, pasek serii i punktów, plansza, trójka w kolumnie do 440 px |
-| `phone-merged` (Q199) | jak `phone`, ale po skurczeniu odstępów i planszy do pola 32 px nadal brak miejsca (375 px szerokości: okno < 578 px) | seria (skrócona do ikony i „×c”) po lewej i punkty ruchu po prawej stronie wyniku, w jego wierszu; pasek znika z układu; pole 32 px |
+| `phone-merged` (Q199) | jak `phone`, ale po skurczeniu odstępów i planszy do pola 32 px nadal brak miejsca (375 px szerokości: okno < 578 px; od r7.3 — pasek 56 px — okno < 592 px, r8.7) | seria (skrócona do ikony i „×c”) po lewej i punkty ruchu po prawej stronie wyniku, w jego wierszu; pasek znika z układu; pole 32 px |
 | `landscape` (Q180, Q200) | okno < 1024 px, szersze niż wysokie | plansza po lewej na całą wysokość, po prawej kolumna 380 px: nagłówek (dom, dźwięk, poziom albo nazwa trybu, rekord), wynik, pasek, trójka; odstęp 32 px; ekran startowy w dwóch kolumnach (Q202) |
 | `wide` | okno ≥ 1024 px | siatka Q112; plansza od wysokości okna (pole do 64 px), nagłówek = plansza + 72 + 380 px |
 
@@ -159,8 +248,8 @@ Każdy ekran — start, gra (także wyzwanie dnia), krok końca, panel końca, d
 4. Gdy i to się nie mieści, ekran przewija się (wysokość ekranu = `--min-h`), pole zostaje 32 px.
 - Szerokość: margines boczny 16 px; gdy przy nim pole byłoby < 32 px (okno węższe niż 344 px), margines 12 px.
 - Ekran startowy: te same odstępy; potem zmniejsza się obrazek (ozdoba, do 48 px wysokości), przyciski menu nie.
-- Panel końca i dialog: w `phone-merged` i `landscape` karta ma mniejsze odstępy (padding 14 / 18 px, przerwy 8 px), w `landscape` przyciski obok siebie.
-- Komunikat błędu zapisu (Q201): gdy jego 76 px nie mieści się w kolumnie (każde okno niższe niż układ naturalny + 76 px: `iphone-se`, 390×660, 375×548, poziomo), leży na wierszu wyniku w wariancie jednowierszowym (ikona, „Nie zapisano”, „Spróbuj ponownie”; 56 px), szerokość treści (poziomo: kolumny). Zasłania wynik, serię i punkty, nigdy przycisków nagłówka, planszy ani trójki.
+- Panel końca i dialog: w `phone-merged` i `landscape` karta ma mniejsze odstępy (padding 14 / 18 px, przerwy 8 px), w `landscape` przyciski obok siebie. r8.7.3: w `landscape` karta okna (panel końca, pauza, dialogi; bez samouczka) ma do 420 px szerokości (było 380), żeby dwa przyciski obok siebie mieściły się w treści karty bez łamania etykiet (PL „Zagraj ponownie” + „Ekran startowy” = 362 px, treść 384 px); wysokość karty bez zmian.
+- Komunikat błędu zapisu (Q201): gdy jego 76 px nie mieści się w kolumnie (każde okno niższe niż układ naturalny + 76 px: `iphone-se`, 390×660, 375×548, poziomo), leży na wierszu wyniku w wariancie jednowierszowym (ikona, „Nie zapisano”, „Spróbuj ponownie”; 56 px), szerokość treści (poziomo: kolumny). Zasłania wynik, serię i punkty, nigdy przycisków nagłówka, planszy ani trójki. r8.7.1 / r8.7.2: na telefonach w pionie i w poziomie zamiast tego pas w miejscu wiersza poziomu, cyfry wyniku widoczne (sekcja „r8.7.2”); wariant na wierszu wyniku zostaje tylko w niskim oknie szerokim.
 - ~~Punkty ruchu (Q203): suma i dopiski serii i koloru, gdy się mieszczą; gdy nie — zostaje dopisek o większej wartości (mobile-compact, `phone-merged`). W `phone-merged` suma nad dopiskiem, dopisek może zawinąć się w 2 wiersze.~~ — r7.3: punkty ruchu z pełnym rozbiciem są w karcie ruchu; reguła Q203 i dopiski w pasku usunięte.
 
 ## Marginesy treści
@@ -351,7 +440,7 @@ r7.3: pochwała nie stoi już nad środkiem planszy, tylko jako największy elem
   - Krople to zapas wody (3 − ruchy bez linii). Przy ostatniej kropli pąk i kwiat (×4, ×5) zmieniają się w obraz zwiędłej rośliny (`plant-wilt.webp`). Kiełek, listki i złoty kwiat zostają swoim obrazem, przygaszonym (CSS `saturate(.5) brightness(.9) sepia(.2)`), żeby stopień był dalej czytelny.
   - Bez koloru stopień czyta się z kształtu rośliny i z „×c”, a zapas z liczby pełnych kropli. Czytnik dostaje pełny tekst: „Podlewanie ×c, zapas wody: d z 3”.
   - Wariant zwarty: krople stoją w kolumnie (7×9 px), roślina ma ramkę 38×42 px, pigułka zaczyna się 38 px od lewej. Pigułka ma wtedy ok. 78 px zamiast ok. 113 px.
-    - W `phone-merged` wariant zwarty obowiązuje zawsze (r6: skrócona plakietka). Pigułka stoi w wierszu wyniku po lewej, dolną krawędzią 4 px nad dołem wyniku, więc roślina nie sięga do wiersza poziomu.
+    - W `phone-merged` wariant zwarty obowiązuje zawsze (r6: skrócona plakietka). Pigułka stoi w wierszu wyniku po lewej, dolną krawędzią 4 px nad dołem wyniku, więc roślina nie sięga do wiersza poziomu. r8.7: z przyciskiem Konewki, wynik po prawej — sekcja „r8.7 „Niskie okna”” na początku pliku.
     - Na pasku telefonu wariant zwarty włącza się (klasa `is-tight` na pasku), gdy suma i oba dopiski nie mieszczą się obok pełnej pigułki. Dopiero gdy i to nie wystarcza, zostaje jeden dopisek o większej wartości (Q203).
     - Zmierzone: mobile-compact i `iphone-se` w `game.combo-color` mają wariant zwarty i jeden dopisek „kolorowa rabata +500” w jednym wierszu. Między tabliczką punktów a pigułką zostaje co najmniej 2 px.
   - `phone-merged`, r7: wiersz wyniku jest 12 px szerszy z każdej strony niż plansza, ale nie szerszy niż treść. Seria i punkty sięgają w boczny margines planszy. Dopisek w tym wierszu ma 11,5 px, nie ma ikony i zajmuje najwyżej 2 wiersze, np. „kolorowa rabata” / „+500”.
@@ -421,7 +510,7 @@ r7.3: pochwała nie stoi już nad środkiem planszy, tylko jako największy elem
 - Kiedy: krok punktów tylko przy ruchu z czyszczeniem (r7.4; było: bez czyszczenia, gdy ruch ma rekord albo poziom, Q347). „Nowy rekord!” raz na grę, w ruchu przekroczenia rekordu trybu sprzed gry; przy rekordzie 0 sprzed gry bez (Q352); w wyzwaniu dnia tylko, gdy podejście liczy się do rekordu dnia (R-3.6). Poziom tylko w grze klasycznej.
 - Czas: każdy krok 2000 ms (wejście 250 ms, zanik w ostatnich 300 ms); zastępowanie bez kolejki (Q340, Q353) zastąpiła kolejka (Q360).
 - mac-wide: gniazdo 216 px w kolumnie trójki pod Podlewaniem; karta do 380 px, wyśrodkowana na osi kolumny, przy górnej krawędzi gniazda. Nie zasłania planszy, wyniku ani trójki.
-- Telefony (`phone`; tymczasowo także `phone-merged` i `landscape`, Q349): warstwa nad ekranem, karta do szerokości treści (kolumna `landscape`: 380 px), wyśrodkowana nad planszą (`landscape`: nad kolumną). Położenie w pionie (Q348):
+- Telefony (`phone`, `phone-merged`, `landscape`; Q349, r8.7): warstwa nad ekranem, karta do szerokości treści (kolumna `landscape`: 380 px), wyśrodkowana nad planszą (`landscape`: nad kolumną). Położenie w pionie (Q348):
   1. dolna krawędź 6 px nad górną krawędzią paska Podlewania (`phone-merged`: nad wierszem wyniku), więc karta zachodzi na wynik, wiersz poziomu i nagłówek;
   2. gdy karta jest wyższa niż miejsce od górnej krawędzi nagłówka do tej linii, stoi od górnej krawędzi nagłówka i schodzi w dół — na pasek, a dopiero potem na górę planszy;
   3. część na planszy (z ramą wysuniętą 8 px) — karta półprzezroczysta (tło 82%); plansza nie maleje.

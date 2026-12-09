@@ -1,5 +1,131 @@
 # Changelog
 
+## r8.7.4 „Menu pod przełącznikami i krótka nazwa krainy” (2026-12-07)
+
+- Rewizja bazowa: `r8.7.3` (przyjęta przez Reprezentanta produktu). Rewizja docelowa: `r8.7.4` (manifest `revision_id` `r8.7.4`).
+- Wejście: decyzje Reprezentanta produktu 2026-12-07 (runda BLG-85): Q-1 A — na ekranie startowym w poziomie przy 852×340 przełączniki Muzyka i Efekty (y 12–56) zachodziły 3,9 px na „Kontynuuj” (od 52,1) w 5 stanach z „Kontynuuj”; warunek akceptacji — kropki krain wychodziły poza kartę mapy przy długiej nazwie krainy („Kraina Letniego Różanego Ogrodu”: wiersz 39,6 px poza kartą 300 px w poziomie i 11,6 px poza kartą 328 px na mobile-compact; pomiar `tmp/r874/overflow.mjs`, wynik `tmp/r874/overflow-r873.json`). Sposób poprawki kropek wybrał Lider (designer: internal).
+- Migracje ID: brak (`id_migrations: []`). Stany i targety bez zmian (85 stanów, 10 targetów). Obrazy: **bez wywołań generatora**, bez nowych plików graficznych.
+
+### Menu w poziomie nie wyżej niż 8 px pod przełącznikami
+
+- `landscape`: kolumna menu ekranu startowego ma pełną wysokość treści, a menu stoi w niej wyśrodkowane, z górnym odstępem co najmniej 40 px (+ przerwa 12 px = 52 px od górnej krawędzi treści, czyli y ≥ 64 przy przełącznikach 12–56). 852×340 z „Kontynuuj”: menu 64–299,8 (było 52,1–287,9). Pozostałe stany i 852×393: przyciski bez zmian (pomiar `tmp/tasks/BLG-85/probe.mjs`, `tmp/r874/home-r873.json` → `home-r874.json`).
+
+### Krótka nazwa krainy w karcie mapy
+
+- `component.journey-map`: nazwa krainy w jednym wierszu z kropkami krain (czcionka maleje do 13 px, jak dotąd). O formie nazwy decyduje szerokość karty (poprawka Reprezentanta przy odbiorze, zasada „to samo wygląda tak samo”): gdy najdłuższy tytuł krainy w danym języku (`strings.land_titles`) nie mieści się nawet przy 13 px, karta pokazuje krótką nazwę (`strings.lands`, np. „Letni Różany Ogród”, „Wiosenna Łąka”, EN „Summer Rose Garden”) w każdej krainie i znów dopasowuje czcionkę. Dotyczy karty 300 px w poziomie i 328 px na mobile-compact; na szerszych kartach bez zmian. Po zmianie żaden wiersz karty nie wychodzi poza kartę na 110 pomiarach (10 targetów × 11 stanów `home.*`, `tmp/r874/overflow-r874.json`).
+- Skutek: w Krainie Letniego Różanego Ogrodu w poziomie krótka nazwa ma 17 px zamiast 13 px, więc wiersz jest o 2,7 px wyższy; kolumna znaku i mapy 14,4–325,6 przy 852×340 (było 15,8–324,2), bez przewijania.
+
+### Pliki
+
+- `assets/bloomgrid.css` (kolumna menu `.bg-land`), `assets/bloomgrid-ui.js` (`BG.fitLine` zwraca, czy napis się mieści; karta mapy z krótką nazwą), `responsive-spec.md` (ekran startowy w poziomie), `catalog.html` (nagłówek, `component.journey-map` i `component.menu-button` — responsywność), `prototype-manifest.json` (`revision_id`), `README.md` (Raport kontroli r8.7.4), wersja zasobów `?v=r874` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`, `checksums.sha256`.
+
+## r8.7.3 „Szersza karta okna w poziomie” (2026-12-07)
+
+- Rewizja bazowa: `r8.7.2` (przyjęta przez Reprezentanta produktu). Rewizja docelowa: `r8.7.3` (manifest `revision_id` `r8.7.3`).
+- Wejście: decyzja Reprezentanta produktu 2026-12-07 (BLG-84, Q-1 wariant A): w poziomie po polsku przyciski panelu końca („Zagraj ponownie” 181,9 px + „Ekran startowy” 170,3 px + przerwa 10 px = 362,2 px) nie mieściły się w treści karty 380 px (344 px) — drugi przycisk dochodził do ramy (616,2 przy krawędzi 616). Etykiety przycisków nadal się nie łamią.
+- Migracje ID: brak (`id_migrations: []`). Stany i targety bez zmian (85 stanów, 10 targetów). Obrazy: **bez wywołań generatora**, bez nowych plików graficznych.
+
+### Karta okna w poziomie do 420 px
+
+- `landscape` (`phone-landscape`, `phone-landscape-short`): karta `component.panel` (panel końca obu trybów, pauza, dialogi) do 420 px szerokości (było 380); samouczek Konewki bez zmian (680 px). Karta 216–636 px, treść 234–618 px, przyciski 234–421 i 431–618 px (równe, 187 px). Mniej łamań tekstu, więc część kart jest niższa (np. koniec gry klasycznej 852×340: 38,4–301,6, było 29,3–310,7); zasłona się nie przewija.
+- Inne układy bez zmian (32 z 48 zmierzonych par okien i stanów paneli identyczne; `tmp/r873/probe-r872.json` → `probe-r873.json`).
+
+### Pliki
+
+- `assets/bloomgrid.css` (reguła r8.7.3 przy regułach r6 dla niskich okien), `responsive-spec.md` (panel końca i dialog), `catalog.html` (nagłówek, `component.panel` — responsywność), `prototype-manifest.json` (`revision_id`), `README.md` (Raport kontroli r8.7.3), wersja zasobów `?v=r873` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`, `checksums.sha256`.
+
+## r8.7.2 „Wynik i Konewka przy błędzie zapisu” (2026-12-04)
+
+- Rewizja bazowa: `r8.7.1` (przyjęta przez Reprezentanta produktu, commit ab4b5ed). Rewizja docelowa: `r8.7.2` (manifest `revision_id` `r8.7.2`).
+- Wejście: decyzje Reprezentanta produktu 2026-12-04 przekazane przez Lidera (powód: błąd zapisu może trwać całą grę na każdym oknie, Q201): (1) na każdym targecie, na którym komunikat błędu zapisu zasłania wynik, cyfry wyniku widoczne, pole dotyku „Spróbuj ponownie” ≥ 44 px, Q201 bez zmian; (2) stan łączony — błąd zapisu i brak ruchu z Konewkami (R-7.6) naraz: oba komunikaty widoczne, wynik widoczny, przyciski nagłówka wolne; nowy stan w manifeście.
+- Migracje ID: brak (`id_migrations: []`). Nowe stany: `game.save-error-no-fit-with-cans` (`default`), `game.save-error-no-fit-with-cans.en` (`english`); 85 stanów, 10 targetów. Nowa wartość `data-place` komunikatu R-7.6: `can`, `can-below`. Obrazy: **bez wywołań generatora**, bez nowych plików graficznych.
+
+### 1. Komunikat błędu zapisu na wszystkich 10 targetach
+
+- Sprawdzone wszystkie targety (`tmp/r872/survey/`): komunikat zasłaniał wynik na `iphone-se`, `mobile-compact` i `phone-landscape` (wariant jednowierszowy na wierszu wyniku, r6). Na `mac-wide` (pod trójką), `iphone-standard`, `android-standard`, `mobile-large`, `tablet-narrow` (między planszą a trójką) wynik był widoczny — bez zmian.
+- `iphone-se`, `mobile-compact`, `phone-landscape`: pas r8.7.1 w miejscu wiersza poziomu (iphone-se 59–95, cyfry 103–145; mobile-compact 107–143, cyfry 189,5–231,5; phone-landscape 96–132, cyfry 139,5–181,5); „Spróbuj ponownie” 32 px z polem dotyku 44 px od górnej krawędzi pasa w dół, przyciski nagłówka kończą się nad pasem.
+- `BG.fitHeight`: `saveBand` = `saveOver` w każdym układzie telefonu w pionie (naturalny bez zapasu 76 px, ściśnięty, `phone-merged`) i `true` w każdym oknie w poziomie (było: tylko `phone-merged` i poziom niższy niż 352 px). Niskie okno szerokie bez zmian (poza targetami).
+
+### 2. Stan łączony: błąd zapisu i brak ruchu z Konewkami
+
+- Komunikat R-7.6 przy pigułce z Konewką, gdy na ekranie jest komunikat zapisu: `can` — po prawej od pigułki w pasku Podlewania, 13 px w 2 wierszach (telefony w pionie i w poziomie; było: nad trójką, gdzie na iphone-standard, android-standard, mobile-large, tablet-narrow trafiał na komunikat zapisu, albo w miejscu karty, gdzie zasłaniał wynik); `can-below` — w `phone-merged` 1 px pod pigułką i cyframi wyniku, na szerokość treści, 12 px w jednym wierszu (375×548: 138–154, pola od 156; było: wiersz poziomu pod pasem zapisu). mac-wide bez zmian (zapis pod trójką, R-7.6 nad trójką).
+- Po udanym „Spróbuj ponownie” R-7.6 wraca na swoje zwykłe miejsce (`tray`, `card`, `level-row`). Konewka chowa i przywraca R-7.6 jak w r8.4.
+
+### Pliki
+
+- `assets/bloomgrid-ui.js` (`saveBand`), `index.html` (`placeStep`: `can`, `can-below`; ponowienie przelicza miejsce R-7.6), `assets/bloomgrid.css` (blok r8.7.2 w sekcji r8.7), `assets/fixtures.json` (scenariusz `game.save-error-no-fit-with-cans` w `default` i `english`), `prototype-manifest.json`, `responsive-spec.md` (sekcja „r8.7.2”), `catalog.html` (nagłówek, `component.alert`, `component.no-moves-step`, plan stanów), `README.md` (Raport kontroli r8.7.2, wynik capture r8.7.1), wersja zasobów `?v=r872` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`, `checksums.sha256`.
+
+## r8.7.1 „Wynik przy błędzie zapisu” (2026-12-04)
+
+- Rewizja bazowa: `r8.7` (przyjęta przez Reprezentanta produktu z odstępstwem A — tabliczka R-7.6 w wierszu poziomu). Rewizja docelowa: `r8.7.1` (manifest `revision_id` `r8.7.1`).
+- Wejście: decyzja Reprezentanta produktu 2026-12-04 przekazana przez Lidera — odstępstwo B r8.7 (komunikat błędu zapisu zasłaniał wynik w `phone-merged`) wraca, bo błąd zapisu potrafi trwać całą grę (tryb prywatny, Q201), więc gracz nie może grać bez wyniku. Rezultat: (1) cyfry wyniku widoczne w czasie błędu zapisu w `phone-merged` i `phone-landscape-short`; (2) „Spróbuj ponownie” z polem dotyku ≥ 44 px; (3) Q201 bez zmian — komunikat nigdy nie zasłania przycisków nagłówka, planszy ani trójki. Zakres: tylko stan błędu zapisu w tych dwóch układach.
+- Migracje ID: brak (`id_migrations: []`). Stany i targety bez zmian (83 stany, 10 targetów). Obrazy: **bez wywołań generatora**, bez nowych plików graficznych.
+
+### Komunikat błędu zapisu w `phone-merged` i `phone-landscape-short`
+
+- Miejsce: pas 36 px **w miejscu wiersza poziomu** (kierunek Reprezentanta, jak tabliczka R-7.6), od górnej krawędzi wiersza, na jego szerokość — 375×548: 16–359 × 52–88 px (w r8.7 pas 46 px, 52–98, wynik ukryty); 852×340: 399,5–779,5 × 69–105 px (w r8.7 komunikat na wierszu wyniku zasłaniał wynik). Nad rośliną Podlewania (z-index 11).
+- Wiersz poziomu i etykieta „Wynik” schowane na czas komunikatu; **cyfry wyniku widoczne** 8 px pod pasem (375×548: 96–138; 852×340: 113–155), tabliczka wyniku od 4 px nad cyframi. Dopasowanie cyfr `phone-merged` (40 → 28 px) bez zmian.
+- „Spróbuj ponownie”: przycisk 32 px (tekst 14 px), **pole dotyku 44 px** od górnej krawędzi pasa w dół (2 px nad przyciskiem, 10 px pod nim, na szerokość przycisku). Nad pasem przyciski nagłówka (do 50 px / do 63 px) — pole dotyku na nie nie wchodzi; pod pasem tylko cyfry wyniku (bez akcji).
+- Po udanym ponowieniu pas znika, wiersz poziomu i etykieta „Wynik” wracają.
+- `BG.fitHeight`: nowe pole `saveBand` (`phone-merged`; `landscape` niższy niż 352 px). Inne okna z wariantem jednowierszowym bez zmian (`iphone-se`, `phone-landscape` 852×393: komunikat na wierszu wyniku, r6).
+- Pliki: `index.html` (`placeSave`, `data-save-band`), `assets/bloomgrid-ui.js` (`saveBand`), `assets/bloomgrid.css` (blok r8.7.1 w sekcji r8.7), `responsive-spec.md` („Niskie okna (r8.7)”, komunikat błędu zapisu), `catalog.html` (`component.alert`, nagłówek), `README.md` (Raport kontroli r8.7.1 i wynik capture r8.7), `prototype-manifest.json` (`revision_id`), wersja zasobów `?v=r871` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`, `checksums.sha256`.
+
+## r8.7 „Niskie okna” (2026-12-04)
+
+- Rewizja bazowa: `r8.6` (zaakceptowana). Rewizja docelowa: `r8.7` (manifest `revision_id` `r8.7`).
+- Wejście: brief Lidera `BLG-DESIGNER-BRIEF-r8.7.md` (decyzja Reprezentanta produktu 2026-12-04, runda BLG-20 Q-A) i uzupełnienie Lidera po BLG-20 (commit 794383a: aplikacja ma `BG.fitHeight` r8.6 dla `phone`; komunikat R-7.6 na iphone-se w miejscu karty). Cel: każdy ekran mieści się bez przewijania do 375×548 w pionie i 852×340 w poziomie (Q177, Q181), bez wymyślania układów w aplikacji (Q349, Q542).
+- Migracje ID: brak (`id_migrations: []`). Publiczne ID bez zmian znaczenia. Obrazy: **bez wywołań generatora**, bez nowych plików graficznych.
+- Wygląd w oknach naturalnych bez zmian. Jedyna zmiana widoczna na dotychczasowym targecie: samouczek Konewki na `phone-landscape` 852×393 (w r8.6 wychodził poza ekran; punkt 6).
+
+### 1. Nowe targety (10; było 8)
+
+- `phone-short` 375×548 — telefon w pionie, dotyk, widoczny obszar iPhone SE w Safari z paskami; układ `phone-merged`.
+- `phone-landscape-short` 852×340 — telefon w poziomie z paskami Safari; układ `landscape`. Osobny target, nie wariant okna stanu: standard paczki wiąże rozmiar `element.product-work-surface` z `targets[].width × height`, więc stan z innym oknem na `phone-landscape` miałby anchor innego rozmiaru niż target.
+- Oba targety obejmują wszystkie stany paczki (bez `target_ids`), więc capture sprawdza każdy ekran na granicy Q181. Lider dopisuje je do `process/capture-targets.json` produktu.
+
+### 2. `phone-merged`: pigułka Podlewania z przyciskiem Konewki w wierszu wyniku
+
+- Wiersz wyniku na szerokość treści: po lewej `component.combo-badge` `with-can` w wariancie zwartym (roślina 38×42, krople w kolumnie, strzałka, przycisk Konewki `element.game.watering-can` w rozmiarze jak na innych targetach, 26 px × ok. 66 px), lewą krawędzią pod przyciskiem domu; po prawej `element.game.score` wyrównany do prawej (tabliczka do prawej krawędzi treści). W r8.6 pigułka z Konewką (138 px) zachodziła na wynik wyśrodkowany nad planszą.
+- Cyfry wyniku 40 px maleją do najwyżej 28 px, gdy wynik nie mieści się po prawej od pigułki (zmierzone: do „59 200” 40 px; „9 999 999” 33 px, 166 px); wiersz ma stałą wysokość, plansza nie skacze.
+- `BG.fitHeight`: arytmetyka bez zmian (375×548 mieści się dokładnie: 4 + 48 + 24 + 4 + 58 + 12 + 295 + 8 + 91 + 4); dopisany opis wiersza i granicy `phone-merged` (548–591 px przy 375 px) oraz pole `panelTight` dla telefonu w poziomie (punkt 7).
+- Poprawka: reguły zwartego Podlewania `phone-merged` obejmują tylko pigułkę w grze (`.bg-play`) — w r8.6 pigułka samouczka i krople wiersza kropelek panelu końca też dostawały krople w kolumnie.
+
+### 3. Karta ruchu w `phone-merged` i `landscape` — położenie obowiązujące (Q348, Q349)
+
+- Zdania „tymczasowo, BLG-20” zastąpione treścią obowiązującą: `responsive-spec.md` (akapit r7.3, „Karta ruchu”), `catalog.html` (`component.combo-badge` „Wygląd” i „Responsywność”, `component.move-card` „Responsywność”), komentarz w `assets/bloomgrid.css`.
+- `phone-merged`: linia odniesienia — górna krawędź wiersza wyniku; nad nią 70 px, więc karta zawsze stoi od górnej krawędzi nagłówka w dół (375×548: 4–108 px, najwyższa 4–120,7), zachodzi na górę pigułki, nie na planszę. `landscape`: linia — górna krawędź paska Podlewania w kolumnie (852×340: 49–153, najwyższa 36–153; pigułka od 166, trójka od 207).
+
+### 4. Komunikat R-7.6 w `phone-merged` (`component.no-moves-step` `with-cans`)
+
+- W miejscu karty nad linią odniesienia; to miejsce jest w `phone-merged` tylko wierszem poziomu, więc nowy wariant wąski (`data-place="level-row"` na `element.game.no-fit-cans.message`): 24 px dokładnie w wierszu poziomu (52–76 px), tekst 14 px w jednym wierszu, ikona 22×16; etykieta poziomu pod nim ukryta. Nie zasłania przycisków nagłówka, pigułki z Konewką, pól ani trójki; wynik widoczny. Czeka na koniec kolejki kart (r8.4). Telefon w poziomie przy 852×340: w miejscu karty jak w r8.4. Wartości `data-place`: `tray`, `card`, nowa `level-row`.
+
+### 5. Komunikat błędu zapisu w `phone-merged` (Q201)
+
+- Wiersz wyniku ma teraz przycisk Konewki (R-7.5), więc komunikat jednowierszowy leży w pasie 46 px od górnej krawędzi wiersza poziomu (375×548: 52–98 px) nad pigułką, na szerokość treści, z przyciskiem „Spróbuj ponownie” 40 px; wynik pod nim ukryty i wraca po ponowieniu. W r8.6 komunikat zasłaniał pigułkę, a roślina wystawała nad nim.
+- Poprawka w `index.html`: „Spróbuj ponownie” w wariancie jednowierszowym usuwa komunikat (w r8.6 odwołanie do wyzerowanej zmiennej dawało błąd w `user_preview` na niskich oknach).
+
+### 6. Samouczek Konewki w poziomie
+
+- `landscape` (852×393 i 852×340): karta do 680 px w dwóch kolumnach — tytuł, podpis i przyciski w kolumnie po lewej, pigułka obok planszy 4×4 po prawej. W r8.6 karta jednokolumnowa miała 442 px wysokości i wychodziła poza ekran na `phone-landscape`.
+
+### 7. Panele przy 852×340
+
+- Powierzchnia ma `data-panel="tight"`, gdy telefon w poziomie jest niższy niż 352 px: przerwy 5 px, padding 10 / 18 px, wynik panelu 44 px. Koniec wyzwania z nowym rekordem dnia: 22–318 px (w r8.6 wychodził 4 px poza ekran). Wyższe okna bez zmian.
+
+### 8. Ekrany poza grą przy 375×548 (bez zmian wyglądu, zmierzone)
+
+- Ekran startowy: karta mapy kurczy się przed przyciskami menu, ostatni przycisk 4 px nad dolną krawędzią; panele końca, pauza i samouczek mieszczą się w ekranie (najwyższy panel 64–484 px). Dialog wyjścia nie istnieje od r8.5 (Q544) — jego miejsce zajmuje pauza.
+
+### 9. Stany (83; było 79)
+
+- Nowe (wszystkie targety): `game.move-card-longest` (karta punktów z najdłuższym rozbiciem: „Pusta grządka!” / „+21 600” / „5 linii naraz · Kolorowa rabata +720 · Pusta grządka +14 400”), `game.journey-level-35`, `game.journey-level-35.en` („Level 35 · Hydrangea fountain”), `game.journey-level-75` („Poziom 75 · Ostrokrzewowy dziedziniec”).
+- Zmienione: każdy stan dostaje dwa nowe targety; w stanach `screen.game` na `phone-short` zmienia się położenie wyniku, a w `game.no-fit-with-cans*` i `game.save-error` położenie komunikatu (punkty 2, 4, 5). `game.can-tutorial*` na `phone-landscape` — punkt 6.
+- Pary stan × target: 821 (82 stany × 10 targetów + `game.dragging-under-card` tylko na `iphone-se`).
+
+### Pliki
+
+- `prototype-manifest.json` (targety, stany, `revision_id`), `index.html` (wynik w `phone-merged`, komunikaty R-7.6 i zapisu, `data-panel`), `assets/bloomgrid-ui.js` (`BG.fitHeight`: opis i `panelTight`), `assets/bloomgrid.css` (blok r8.7, zawężenie reguł zwartego Podlewania), `assets/fixtures.json` (4 scenariusze), `catalog.html`, `responsive-spec.md` (sekcja r8.7), `README.md`; wersja `?v=r87` przy stylach i skryptach `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`.
+
 ## r8.6 „Nieaktywna pauza” (2026-12-04)
 
 - Rewizja bazowa: `r8.5` (zaakceptowana). Rewizja docelowa: `r8.6` (manifest `revision_id` `r8.6`).

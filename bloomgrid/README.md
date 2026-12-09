@@ -1,4 +1,14 @@
-# Bloomgrid — paczka prototypu `r8.6`
+# Bloomgrid — paczka prototypu `r8.7.4`
+
+Rewizja r8.7.4 „Menu pod przełącznikami i krótka nazwa krainy” na bazie r8.7.3 (Reprezentant produktu 2026-12-07, runda BLG-85): na ekranie startowym w poziomie menu nie wyżej niż 8 px pod przełącznikami dźwięku; w karcie mapy krótkie nazwy krain, gdy najdłuższy tytuł nie mieści się obok kropek krain.
+
+Rewizja r8.7.3 „Szersza karta okna w poziomie” na bazie r8.7.2 (Reprezentant produktu 2026-12-07, BLG-84 Q-1 A): w poziomie karta okna do 420 px, dwa przyciski obok siebie mieszczą się w treści karty bez łamania etykiet.
+
+Rewizja r8.7.2 „Wynik i Konewka przy błędzie zapisu” na bazie r8.7.1 (decyzje Reprezentanta produktu 2026-12-04, Q201, R-7.5, R-7.6): pas komunikatu zapisu z widocznymi cyframi wyniku na każdym oknie, w którym komunikat leżał na wierszu wyniku (`iphone-se`, `mobile-compact`, `phone-landscape`); nowy stan `game.save-error-no-fit-with-cans` (+ `.en`) — przy jednoczesnym braku ruchu z Konewkami „Brak miejsca — użyj Konewki” stoi przy pigułce z Konewką.
+
+Rewizja r8.7.1 „Wynik przy błędzie zapisu” na bazie r8.7 (decyzja Reprezentanta produktu 2026-12-04, Q201, R-7.5): w `phone-merged` i `phone-landscape-short` komunikat błędu zapisu leży w pasie 36 px w miejscu wiersza poziomu, cyfry wyniku zostają widoczne pod nim, „Spróbuj ponownie” ma pole dotyku 44 px, które nie wchodzi na przyciski nagłówka. Reszta r8.7 bez zmian.
+
+Rewizja r8.7 „Niskie okna” na bazie r8.6 (brief r8.7; Q177, Q181, Q199, Q201, Q232, Q348, Q349): dwa nowe targety na granicy Q181 — `phone-short` 375×548 (`phone-merged`) i `phone-landscape-short` 852×340 (`landscape`) — dla każdego stanu paczki. W `phone-merged` pigułka Podlewania z przyciskiem Konewki stoi w wierszu wyniku po lewej, wynik po prawej (cyfry maleją przy bardzo dużym wyniku); karta ruchu w `phone-merged` i `landscape` według Q348 (już nie „tymczasowo”); komunikat „Brak miejsca — użyj Konewki” w `phone-merged` w wariancie wąskim w wierszu poziomu, komunikat zapisu nad pigułką; samouczek Konewki w poziomie w dwóch kolumnach (także 852×393, gdzie wychodził poza ekran); panele ciasne przy 852×340. Wygląd w oknach naturalnych bez zmian. 83 stany (4 nowe: `game.move-card-longest`, `game.journey-level-35`, `.en`, `game.journey-level-75`), 10 targetów, 821 par. Bez wywołań generatora. Szczegóły: `changelog.md` (r8.7), `responsive-spec.md` (sekcja r8.7).
 
 Rewizja r8.6 „Nieaktywna pauza” na bazie r8.5 (Q549, Q559, Q563, Q565): przycisk pauzy (`element.game.pause`, `component.icon-button` wariant `pause`) ma stan nieaktywny — szary 55% jak Konewka przy zapasie 0, `disabled` i `aria-disabled="true"`, bez hover i pressed, stuknięcie bez skutku i efektu — od położenia klocka, po którym przychodzi karta komunikatu, pauza Pustej grządki albo koniec gry, do końca kolejki kart (ze sceną przejścia poziomu) oraz w kroku i panelu końca; położenie klocka bez karty zostawia pauzę aktywną (Q565); dom zawsze aktywny. 79 stanów (nowy `game.pause-disabled`). Bez wywołań generatora. Szczegóły: `changelog.md` (r8.6), `responsive-spec.md` (sekcja r8.6).
 
@@ -138,6 +148,80 @@ r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r8.7.4
+
+Własna kontrola Lidera (designer: internal): **zielona**. Receipt `tmp/project/commands/2574` (pełna kontrola `tmp/r874/check.cjs` po regule nazwy krainy z szerokości karty: 85 stanów × 10 targetów = 841 par, `problems: []`, jawne błędy 5/5, katalog 6, strony poza manifestem 3 bez błędów), pomiar ekranu startowego `tmp/tasks/BLG-85/probe.mjs` (11 stanów × 4 targety) i wierszy karty mapy `tmp/r874/overflow.mjs` (11 stanów × 10 targetów). Bez wywołań generatora.
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura i zasoby | Układ paczki bez zmian, brak nowych plików. `checksums.sha256` przeliczony (bez `showcase/`). Wersja zasobów `?v=r874` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`. |
+| Manifest | `schema_version` 3, `revision_id` `r8.7.4`, `id_migrations` `[]`, 10 targetów, 85 stanów bez zmian. |
+| Otwarcie w `mode=capture` (2574) | 841 par bez problemów: anchor raz i w rozmiarze targetu, gotowość, DOM stały, 0 błędów konsoli, kontrakty interakcji, bez przewijania. |
+| Menu w poziomie (probe) | 852×340, 5 stanów z „Kontynuuj”: przyciski od 64 (było 52,1), przełączniki 12–56 bez nachodzenia; pozostałe stany i 852×393 — przyciski identyczne z r8.7.3. |
+| Karta mapy (overflow) | 110 pomiarów: żaden wiersz karty poza kartą (r8.7.3: 18 pomiarów z wierszem krainy poza kartą — 39,6 px w poziomie, 11,6 px na mobile-compact). |
+| Obejrzane zrzuty | `home.resume-available` na `phone-landscape-short` i `mobile-compact` (`tmp/r874/check/`): menu pod przełącznikami, „Letni Różany Ogród” i 4 kropki krain w karcie. |
+
+### r8.7.3
+
+Własna kontrola Lidera (designer: internal): **zielona**. Receipty `tmp/project/commands/2566` (pełna kontrola `tmp/r873/check.cjs`: 85 stanów × 10 targetów = 841 par, `problems: []`, jawne błędy 5/5, katalog 6, strony poza manifestem 3 bez błędów) i pomiar paneli `tmp/r873/probe.mjs` (8 stanów paneli × 6 targetów). Bez wywołań generatora.
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura i zasoby | Układ paczki bez zmian, brak nowych plików. `checksums.sha256` przeliczony (bez `showcase/`). Wersja zasobów `?v=r873` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`. |
+| Manifest | `schema_version` 3, `revision_id` `r8.7.3`, `id_migrations` `[]`, 10 targetów, 85 stanów bez zmian. |
+| Otwarcie w `mode=capture` (2566) | 841 par bez problemów: anchor raz i w rozmiarze targetu, gotowość, DOM stały, 0 błędów konsoli, kontrakty interakcji, bez przewijania. |
+| Panele w poziomie (probe) | `phone-landscape` i `phone-landscape-short`: karta 216–636 px, przyciski 234–421 i 431–618 px, prawa krawędź przycisku = krawędź treści karty (618), zasłona bez przewijania we wszystkich 16 parach; pozostałe 32 pary (iphone-standard, iphone-se, phone-short, mac-wide) identyczne z r8.7.2. |
+| Obejrzane zrzuty | `game.over-classic` i `game.over-daily-new-record` na `phone-landscape-short` (`tmp/r873/check/`): przyciski z odstępem od ramy, karta w oknie 340 px. |
+
+### r8.7.2
+
+Własna kontrola Designera: **zielona**. Receipty `tmp/project/commands/2397` (pełna kontrola `tmp/r872/check.cjs`: 85 stanów × 10 targetów = 841 par, jawne błędy, katalog, strony poza manifestem), `2394` (błąd zapisu i stan łączony na 10 targetach, `tmp/r872/hit.cjs`, 550 sprawdzeń), `2398` (na żywo, `tmp/r87/live.cjs`), `2395` i `2396` (porównanie z r8.7.1). Bez wywołań generatora. Capture procesu i pomiar anchoru (Lider, 2026-12-04): **13/13 par OK**. Reprezentant produktu przyjął r8.7.2.
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura i zasoby | Układ paczki bez zmian, brak nowych plików; 0 żądań poza lokalnym serwerem. `checksums.sha256` przeliczony (332 pliki, bez `showcase/`; `shasum -c` bez różnic). Wersja zasobów `?v=r872` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`. |
+| Manifest | `schema_version` 3, `revision_id` `r8.7.2`, `id_migrations` `[]`, 10 targetów, 85 stanów (nowe `game.save-error-no-fit-with-cans` — `default`, `game.save-error-no-fit-with-cans.en` — `english`; scenariusze w obu fixture). |
+| Otwarcie w `mode=capture` (2397) | 841 par, `problems: []`: anchor raz i w rozmiarze targetu, gotowość, DOM stały 250 ms, 0 błędów konsoli i nieudanych żądań, ID bez duplikatów, kontrakty interakcji, bez przewijania, żaden widoczny element z ID poza powierzchnią; tabliczka R-7.6 (także `can`, `can-below`) nie na polach, pigułce, trójce ani nagłówku. Jawne błędy 5/5. Katalog: 6 przebiegów (mac-wide, mobile-compact, phone-short × `default` / `english`) bez błędów, braków kontraktów i „undefined/NaN”. `ogrod.html`, `podroz.html`, `pokaz.html` bez błędów. |
+| Przegląd 10 targetów (`tmp/r872/survey/`) | Komunikat zapisu zasłaniał wynik na `iphone-se`, `mobile-compact`, `phone-landscape` (oraz na dwóch targetach r8.7.1); na `mac-wide`, `iphone-standard`, `android-standard`, `mobile-large`, `tablet-narrow` wynik widoczny. Stan łączony przed zmianą: R-7.6 trafiał na komunikat zapisu (telefony z komunikatem między planszą a trójką), na pas zapisu (`phone-short`) albo zasłaniał wynik (miejsce karty). |
+| Błąd zapisu i stan łączony (2394) | `game.save-error`, `game.save-error-no-fit-with-cans`, `.en` × 10 targetów × `capture` i `user_preview` (wymiary przeliczone na piksele powierzchni), 550 sprawdzeń, wszystkie OK: pole dotyku „Spróbuj ponownie” ≥ 44 px (`elementFromPoint`); pole dotyku zaczyna się nie wyżej niż dolna krawędź przycisków nagłówka; każdy przycisk nagłówka odbiera stuknięcie w środku, przy dolnej krawędzi i po bokach; cyfry wyniku odbierają `elementFromPoint` w 5 punktach (widoczne, nie przykryte); przycisk Konewki odsłonięty; zapis nie na planszy, trójce ani pigułce. Stan łączony: tekst R-7.6 widoczny (3 punkty), tabliczka nie na komunikacie zapisu, cyfrach, nagłówku, polach, trójce ani pigułce i w powierzchni. `user_preview`: Konewka chowa R-7.6, wyłączenie przywraca go przy pigułce; „Spróbuj ponownie” usuwa zapis, „Wynik” wraca, R-7.6 wraca na swoje zwykłe miejsce (`phone-short`: `level-row`; w poziomie i na iphone-se: `card` — jak w `game.no-fit-with-cans`). 0 błędów konsoli. |
+| Na żywo `user_preview` (2398) | 29/29 jak w r8.7.1. |
+| Bez zmian poza stanami błędu zapisu (2395, 2396) | 47 zrzutów bajt w bajt równych r8.7.1 (HEAD): `game.no-fit-with-cans` i `.en` oraz `game.classic-start` na 10 targetach, `game.save-error` na `mac-wide`, `iphone-standard`, `android-standard`, `mobile-large`, `tablet-narrow`, `phone-short`, `phone-landscape-short` i 12 par okien naturalnych z kontroli r8.7. |
+| Obejrzane zrzuty | `game.save-error` na `phone-landscape`, `iphone-se`; `game.save-error-no-fit-with-cans` na `phone-short`, `iphone-se`, `mobile-compact`, `phone-landscape-short`; `.en` na `iphone-standard` (`tmp/r872/v1/`, `tmp/r872/v2/`). |
+| Capture procesu i anchor (Lider, 2026-12-04) | 13/13 par udanych: `iphone-se`, `mobile-compact`, `phone-landscape`, `phone-short`, `phone-landscape-short`, `iphone-standard` × `game.save-error`, `game.save-error-no-fit-with-cans`; `mac-wide` × `game.save-error-no-fit-with-cans.en`; anchor `element.product-work-surface` zmierzony, rozmiar zrzutu = target. Paczka sha256 `baee8e5d5bde937753778224a296889e85321e7efa8ce8f37bdbbafc0e13847e`. |
+
+### r8.7.1
+
+Własna kontrola Designera: **zielona**. Receipty `tmp/project/commands/2361` (pełna kontrola `tmp/r87/check.cjs`: 83 stany × 10 targetów = 821 par, jawne błędy, katalog, strony poza manifestem; 2359 i 2360 przerwane domyślnym limitem 60 s komendy, nie błędem paczki), `2358` (pole dotyku i odsłonięcie, `tmp/r871/hit.cjs`), `2362` (na żywo, `tmp/r87/live.cjs`), `2363` i `2364` (okna naturalne r8.6 wobec r8.7.1). Bez wywołań generatora. Capture procesu i pomiar anchoru (Lider, 2026-12-04): **6/6 par OK**. Reprezentant produktu przyjął r8.7.1 (commit ab4b5ed).
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura i zasoby | Układ paczki bez zmian, brak nowych plików; 0 żądań poza lokalnym serwerem. `checksums.sha256` przeliczony (332 pliki, bez `showcase/`; `shasum -c` bez różnic). Wersja zasobów `?v=r871` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`. |
+| Manifest | `schema_version` 3, `revision_id` `r8.7.1`, `id_migrations` `[]`, 10 targetów i 83 stany bez zmian wobec r8.7. |
+| Otwarcie w `mode=capture` (2361) | 821 par, `problems: []` — te same sprawdzenia co r8.7 (anchor raz i w rozmiarze targetu, gotowość, DOM stały, 0 błędów konsoli, kontrakty interakcji, bez przewijania, żaden widoczny element z ID poza powierzchnią; komunikat zapisu nie na pigułce w `phone-merged`). Jawne błędy 5/5. Katalog: 0 błędów i braków kontraktów, `default` i `english`. `ogrod.html`, `podroz.html`, `pokaz.html` bez błędów. |
+| Błąd zapisu: pole dotyku i odsłonięcie (2358) | `game.save-error` na `phone-short` i `phone-landscape-short`, w `capture` i `user_preview` (wynik przeliczony na piksele powierzchni): pas 36 px (375×548: 52–88; 852×340: 69–105), przycisk 32 px, pole dotyku „Spróbuj ponownie” 44 px (`elementFromPoint`) od górnej krawędzi pasa; przyciski nagłówka kończą się 2 px (375×548) i 6 px (852×340) nad polem dotyku i odbierają stuknięcie w swoim dolnym brzegu; cyfry wyniku odbierają `elementFromPoint` (widoczne), 8 px pod pasem, etykieta „Wynik” schowana; przycisk Konewki odsłonięty; pas nie zachodzi na planszę ani trójkę. `user_preview`: stuknięcie 9 px pod przyciskiem ponawia zapis — pas znika, wiersz poziomu i „Wynik” wracają. 0 błędów konsoli. |
+| Na żywo `user_preview` (2362) | 29/29 jak w r8.7; `game.save-error` (phone-short): komunikat widoczny, **wynik widoczny**, Konewka widoczna; „Spróbuj ponownie” usuwa komunikat. |
+| Okna naturalne i reszta r8.7 bez zmian (2363, 2364) | 20 zrzutów bajt w bajt równych r8.6 (HEAD): `game.save-error` na `mac-wide`, `iphone-standard`, `iphone-se`, `android-standard`, `mobile-compact`, `mobile-large`, `tablet-narrow`, `phone-landscape` i 12 par okien naturalnych z kontroli r8.7. Nowe reguły CSS działają tylko przy `.is-band` i `data-save-band` (ustawiane wyłącznie przy błędzie zapisu w `saveBand`). |
+| Obejrzane zrzuty | `game.save-error` na `phone-short` i `phone-landscape-short` (przed i po zmianie, `tmp/r871/before/`, `tmp/r871/after/`). |
+| Capture procesu i anchor (Lider, 2026-12-04) | 6/6 par OK: `phone-short` i `phone-landscape-short` × `game.save-error`, `game.classic-start`, `game.no-fit-with-cans`. |
+
+### r8.7
+
+Własna kontrola Designera: **zielona**. Receipt `tmp/project/commands/2298` (pełna kontrola: 83 stany × 10 targetów = 821 par, jawne błędy, katalog, strony poza manifestem; skrypt `tmp/r87/check.cjs`, zrzuty i geometria `tmp/r87/check/`); `2297` — kontrola na żywo (`tmp/r87/live.cjs`, 29/29). Bez wywołań generatora. Capture procesu i pomiar anchoru (Lider, 2026-12-04): **26/26 par OK**. Reprezentant produktu przyjął r8.7 z odstępstwem A (tabliczka R-7.6 w wierszu poziomu); odstępstwo B (komunikat zapisu zasłaniał wynik) poprawia r8.7.1.
+
+| Kontrola | Wynik |
+|---|---|
+| Struktura i zasoby | Układ paczki bez zmian, brak nowych plików graficznych; 0 żądań poza lokalnym serwerem. `checksums.sha256` przeliczony dla wszystkich plików paczki (332, bez `showcase/`). Wersja zasobów `?v=r87` w `index.html`, `catalog.html`, `ogrod.html`, `podroz.html`. |
+| Manifest | `schema_version` 3, `revision_id` `r8.7`, `id_migrations` `[]`, 10 targetów (nowe `phone-short` 375×548, `phone-landscape-short` 852×340), 83 stany (nowe `game.move-card-longest`, `game.journey-level-35`, `game.journey-level-35.en`, `game.journey-level-75`; scenariusze w `default` / `english`). |
+| Otwarcie w `mode=capture` (2298) | 821 par, `problems: []`: anchor `element.product-work-surface` dokładnie raz, w rozmiarze targetu, gotowy, bez `data-prototype-tool` i interakcji; DOM stały 250 ms; 0 błędów konsoli i nieudanych żądań; ID bez duplikatów; każdy `data-interaction-id` z `data-action` i `data-expected-effect`; pauza nieaktywna dokładnie przy karcie, kroku i panelu końca, scenie (r8.6). r8.7: w każdej parze bez przewijania (`scrollHeight`/`scrollWidth` ≤ powierzchnia) i żaden widoczny element z ID poza powierzchnią — także wszystkie stany na 375×548 i 852×340. |
+| Geometria r8.7 (2298, `tmp/r87/check/geo.json`) | `phone-short`: tabliczka wyniku ≥ 12 px od pigułki we wszystkich stanach gry; pigułka 16–154,5 × 102–134, przycisk Konewki 81–147,5 × 105–131 (26 × 66,5 px jak w r8.6); komunikat R-7.6 w wierszu poziomu 52–76 — nie na polach, pigułce, nagłówku ani trójce; komunikat zapisu 52–98, nad pigułką (od 102); karta od 4 px, najwyższa (`game.move-card-longest`) do 120,7, plansza od 142 (rama). `phone-landscape-short`: karta 49–153 (najwyższa 36–153), pigułka od 166, trójka od 207; panel końca wyzwania z rekordem 22–318. Wynik 9 999 999 (kopia robocza fixture, `tmp/r87/proto-max`): cyfry 33 px, wynik 180,8–347, prześwit do pigułki 14,3 px, wiersz bez zmiany wysokości. |
+| Na żywo `user_preview` (2297) | `game.no-fit-with-cans` (phone-short): tabliczka `data-place="level-row"`, wiersz poziomu ukryty, wynik widoczny; stuknięcie Konewki chowa tabliczkę i przywraca wiersz, ponowne — tabliczka wraca. `game.save-error` (phone-short): komunikat widoczny, wynik ukryty, Konewka widoczna; „Spróbuj ponownie” usuwa komunikat i przywraca wynik (w r8.6 błąd skryptu). `game.praise-great`, `game.move-card-longest` (phone-short, odtworzenie ruchu): karta od 4 px po wejściu, po kolejce wynik widoczny, tabliczka wyniku ≥ 12 px od pigułki przy doliczaniu. Samouczek na `phone-landscape` i `phone-landscape-short`: po pokazie „Graj” zamyka. 0 błędów konsoli. |
+| Okna naturalne bez zmian | 12 zrzutów iphone-standard i mac-wide (`game.classic-start`, `game.no-moves-daily`, `game.over-classic`, `game.pause-disabled`, `game.pause`, `game.praise-great`) bajt w bajt równe zrzutom kontroli r8.6 (`tmp/r86/check/` wobec `tmp/r87/natural/`). Reguły CSS r8.7 dotyczą tylko `data-layout="phone-merged"`, `data-layout="landscape"` (samouczek) i `data-panel="tight"`. |
+| Jawne błędy (2298) | 5/5: brak `target`, nieznany target, nieznany parametr, nieznany stan, niedozwolona para (`game.dragging-under-card` × `phone-short`) — jawny błąd, bez gotowości. |
+| Katalog (2298) | 34 sekcje, mac-wide, 360 px i 375×548, `default` i `english`: 0 błędów konsoli, 0 braków kontraktów, bez „undefined/NaN”, bez „tymczasowo”/„BLG-20”; tabela responsywności z `phone-short` (phone-merged) i `phone-landscape-short` (landscape). |
+| Strony poza manifestem (2298) | `ogrod.html`, `podroz.html`, `pokaz.html` bez błędów konsoli. |
+| Obejrzane zrzuty | `phone-short`: `game.classic-start`, `game.daily-start`, `game.combo-color`, `game.watering-can-3`, `game.no-fit-with-cans` (+ `.en`), `game.save-error`, `game.move-card-longest`, `game.queue-level`, `game.journey-level-75`, `game.journey-level-35.en`, `home.*`, panele końca, pauza, samouczek; `phone-landscape-short`: wszystkie stany (arkusz), samouczek, panel z rekordem dnia; `phone-landscape`: samouczek; `iphone-se`: `game.no-fit-with-cans`. |
+| Capture procesu i anchor (Lider, 2026-12-04) | 26/26 par udanych: `phone-short` i `phone-landscape-short` × `game.classic-start`, `game.daily-start`, `game.combo-color`, `game.watering-can-3`, `game.no-fit-with-cans`, `game.move-card-longest`, `game.level-up`, `game.journey-level-35.en`, `home.first-run`, `game.over-classic`, `game.over-daily-new-record`, `game.pause`, `game.save-error`; anchor `element.product-work-surface` zmierzony, rozmiar zrzutu = target (375×548, 852×340). Paczka sha256 `b7e75e1c449baafeac1eab9777116f26b3ffe5c30605149ee00ffc4441d2be80`, wyniki `tmp/captures/prototype/b7e75e1c449baafeac1eab9777116f26b3ffe5c30605149ee00ffc4441d2be80/`. Oba targety dopisane przez Lidera do `process/capture-targets.json`. |
 
 ### r8.6
 

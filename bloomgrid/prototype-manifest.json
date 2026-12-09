@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r8.6",
+  "revision_id": "r8.7.4",
   "id_migrations": [],
   "targets": [
     { "target_id": "mac-wide", "width": 1440, "height": 900 },
@@ -10,7 +10,9 @@
     { "target_id": "mobile-compact", "width": 360, "height": 800 },
     { "target_id": "mobile-large", "width": 440, "height": 956 },
     { "target_id": "tablet-narrow", "width": 820, "height": 1180 },
-    { "target_id": "phone-landscape", "width": 852, "height": 393 }
+    { "target_id": "phone-landscape", "width": 852, "height": 393 },
+    { "target_id": "phone-short", "width": 375, "height": 548 },
+    { "target_id": "phone-landscape-short", "width": 852, "height": 340 }
   ],
   "states": [
     { "state_id": "home.first-run", "fixture_id": "default" },
@@ -32,6 +34,9 @@
     { "state_id": "game.journey-level-24", "fixture_id": "default" },
     { "state_id": "game.journey-level-48", "fixture_id": "default" },
     { "state_id": "game.journey-level-68", "fixture_id": "default" },
+    { "state_id": "game.journey-level-35", "fixture_id": "default" },
+    { "state_id": "game.journey-level-35.en", "fixture_id": "english" },
+    { "state_id": "game.journey-level-75", "fixture_id": "default" },
     { "state_id": "game.daily-start", "fixture_id": "default" },
     { "state_id": "game.pause", "fixture_id": "default" },
     { "state_id": "game.pause.en", "fixture_id": "english" },
@@ -64,6 +69,8 @@
     { "state_id": "game.no-moves-classic.en", "fixture_id": "english" },
     { "state_id": "game.no-fit-with-cans", "fixture_id": "default" },
     { "state_id": "game.no-fit-with-cans.en", "fixture_id": "english" },
+    { "state_id": "game.save-error-no-fit-with-cans", "fixture_id": "default" },
+    { "state_id": "game.save-error-no-fit-with-cans.en", "fixture_id": "english" },
     { "state_id": "game.no-moves-daily", "fixture_id": "default" },
     { "state_id": "game.level-up", "fixture_id": "default" },
     { "state_id": "game.level-transition", "fixture_id": "default" },
@@ -88,6 +95,7 @@
     { "state_id": "game.queue-drops", "fixture_id": "default" },
     { "state_id": "game.queue-level", "fixture_id": "default" },
     { "state_id": "game.move-card-record", "fixture_id": "default" },
+    { "state_id": "game.move-card-longest", "fixture_id": "default" },
     { "state_id": "game.full-watering", "fixture_id": "default" },
     { "state_id": "game.full-watering.en", "fixture_id": "english" },
     { "state_id": "game.full-watering-max", "fixture_id": "default" },

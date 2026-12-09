@@ -2532,6 +2532,154 @@
           "dailySaved": {
             "score": 1240
           }
+        },
+        "game.journey-level-35": {
+          "screen": "game",
+          "mode": "classic",
+          "records": {
+            "classic": 27440,
+            "daily": 2980
+          },
+          "seed": 3535,
+          "board": [
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........"
+          ],
+          "tray": [
+            {
+              "shape": "t4-down",
+              "color": "poppy"
+            },
+            {
+              "shape": "square2",
+              "color": "drop"
+            },
+            {
+              "shape": "line3-h",
+              "color": "sun"
+            }
+          ],
+          "score": 27200,
+          "drops": 0
+        },
+        "game.journey-level-75": {
+          "screen": "game",
+          "mode": "classic",
+          "records": {
+            "classic": 59600,
+            "daily": 2980
+          },
+          "seed": 7575,
+          "board": [
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........"
+          ],
+          "tray": [
+            {
+              "shape": "t4-down",
+              "color": "poppy"
+            },
+            {
+              "shape": "square2",
+              "color": "drop"
+            },
+            {
+              "shape": "line3-h",
+              "color": "sun"
+            }
+          ],
+          "score": 59200,
+          "drops": 0
+        },
+        "game.move-card-longest": {
+          "screen": "game",
+          "mode": "classic",
+          "records": {
+            "classic": 27440,
+            "daily": 2980
+          },
+          "seed": 3030,
+          "board": [
+            "..ssssss",
+            "..pdlbpd",
+            "..lbpdsl",
+            "pd......",
+            "lb......",
+            "sp......",
+            "db......",
+            "bl......"
+          ],
+          "tray": [
+            {
+              "shape": "rect-3x2",
+              "color": "sun"
+            },
+            {
+              "shape": "square2",
+              "color": "berry"
+            },
+            {
+              "shape": "line3-h",
+              "color": "drop"
+            }
+          ],
+          "score": 23200,
+          "drops": 0,
+          "move": {
+            "slot": 0,
+            "row": 0,
+            "col": 0
+          },
+          "replay": true
+        },
+        "game.save-error-no-fit-with-cans": {
+          "screen": "game",
+          "mode": "classic",
+          "records": {
+            "classic": 18420,
+            "daily": 2980
+          },
+          "seed": 1,
+          "board": [
+            "pdsl.bsd",
+            "lb.dpsl.",
+            "sdplb.bp",
+            ".bsdlpds",
+            "dl..sp.l",
+            "sp.dlbsd",
+            "ldsbp.pl",
+            "d.spl.sd"
+          ],
+          "tray": [
+            {
+              "shape": "square2",
+              "color": "berry"
+            },
+            {
+              "shape": "line5-h",
+              "color": "sun"
+            },
+            {
+              "shape": "square3",
+              "color": "drop"
+            }
+          ],
+          "score": 4080,
+          "drops": 0,
+          "cans": 1,
+          "alert": "save-error"
         }
       },
       "catalog": {
@@ -3064,6 +3212,78 @@
           },
           "step": "full",
           "replay": true
+        },
+        "game.journey-level-35": {
+          "screen": "game",
+          "mode": "classic",
+          "records": {
+            "classic": 27440,
+            "daily": 2980
+          },
+          "seed": 3535,
+          "board": [
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........"
+          ],
+          "tray": [
+            {
+              "shape": "t4-down",
+              "color": "poppy"
+            },
+            {
+              "shape": "square2",
+              "color": "drop"
+            },
+            {
+              "shape": "line3-h",
+              "color": "sun"
+            }
+          ],
+          "score": 27200,
+          "drops": 0
+        },
+        "game.save-error-no-fit-with-cans": {
+          "screen": "game",
+          "mode": "classic",
+          "records": {
+            "classic": 18420,
+            "daily": 2980
+          },
+          "seed": 1,
+          "board": [
+            "pdsl.bsd",
+            "lb.dpsl.",
+            "sdplb.bp",
+            ".bsdlpds",
+            "dl..sp.l",
+            "sp.dlbsd",
+            "ldsbp.pl",
+            "d.spl.sd"
+          ],
+          "tray": [
+            {
+              "shape": "square2",
+              "color": "berry"
+            },
+            {
+              "shape": "line5-h",
+              "color": "sun"
+            },
+            {
+              "shape": "square3",
+              "color": "drop"
+            }
+          ],
+          "score": 4080,
+          "drops": 0,
+          "cans": 1,
+          "alert": "save-error"
         }
       },
       "catalog": {
