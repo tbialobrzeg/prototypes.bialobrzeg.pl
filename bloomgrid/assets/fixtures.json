@@ -189,6 +189,8 @@
     "next": "Dalej",
     "again": "Jeszcze raz",
     "map": "Mapa",
+    "map_play": "Graj · Poziom {n}",
+    "map_play_saved": "Graj · Poziom {n} · Kontynuuj",
     "play": "Graj",
     "close": "Zamknij",
     "fail_almost": "Prawie!",
@@ -2922,45 +2924,6 @@
      },
      "gardenIndex": 2
     },
-    "journey.level-map-locked": {
-     "screen": "map",
-     "records": {
-      "classic": 0,
-      "daily": 298
-     },
-     "levels": {
-      "current": 7,
-      "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
-       "4": 1,
-       "5": 3,
-       "6": 2
-      }
-     },
-     "mapToast": true
-    },
-    "journey.level-map-card": {
-     "screen": "map",
-     "records": {
-      "classic": 0,
-      "daily": 298
-     },
-     "levels": {
-      "current": 7,
-      "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
-       "4": 1,
-       "5": 3,
-       "6": 2
-      }
-     },
-     "gardenIndex": 0,
-     "mapCard": 3
-    },
     "journey.level-map-complete": {
      "screen": "map",
      "records": {
@@ -3733,28 +3696,6 @@
      "drops": 1,
      "grass": "c"
     },
-    "journey.level-map-card-saved": {
-     "screen": "map",
-     "records": {
-      "classic": 0,
-      "daily": 298
-     },
-     "levels": {
-      "current": 7,
-      "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
-       "4": 1,
-       "5": 3,
-       "6": 2
-      },
-      "attempt": true,
-      "attemptLevel": 7
-     },
-     "gardenIndex": 0,
-     "mapCard": 3
-    },
     "game.level-green-replay": {
      "screen": "game",
      "mode": "level",
@@ -4122,6 +4063,8 @@
     "next": "Next",
     "again": "Try again",
     "map": "Map",
+    "map_play": "Play · Level {n}",
+    "map_play_saved": "Play · Level {n} · Continue",
     "play": "Play",
     "close": "Close",
     "fail_almost": "So close!",

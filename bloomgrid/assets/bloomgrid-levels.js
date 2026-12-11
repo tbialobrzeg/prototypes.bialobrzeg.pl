@@ -125,7 +125,10 @@
   };
 
   /* ===== component.level-goal-card — karta celu na starcie poziomu (Q-N4-3) =====
-     2,5 s (3,5 s z wierszem nowości) albo do stuknięcia; ikona celu przelatuje do licznika w nagłówku. o: { S, level, data, goal, seeds, still, onClose, flyTo } */
+     2,5 s albo do stuknięcia; ikona celu przelatuje do licznika w nagłówku. o: { S, level, data, goal, seeds, still, onClose, flyTo }
+     r9.7 (Q-N4-35, Tomasz: „ekran wyjaśniający coś nie może znikać […], musi być button dalej”): karta z drugim wierszem — historią (poziom 1)
+     albo nowością (3, 6, 7, 9) — nie zamyka się sama ani stuknięciem w tło, tylko przyciskiem „Dalej” (element.game.level-goal-card.next,
+     fokus po pokazaniu, Enter i spacja); bez wskazówki „Stuknij, aby zacząć”. Zamknięcie przyciskiem — ten sam przelot ikony do licznika. */
   BG.NOVELTY_ART = { shape: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2F140B"/><path d="M14 4h20v10h10v20H34v10H14V34H4V14h10z" fill="#5E321B" stroke="#E9C98E" stroke-width="2"/></svg>',
     brick: '<img src="assets/levels/brick.svg?v=r93" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">' };
   BG.levelGoalCard = function (o) {
@@ -141,16 +144,20 @@
       else art.innerHTML = BG.NOVELTY_ART[nov];
       newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, art, h('div', {}, h('b', {}, S.novelty_head + ': ' + S['novelty_' + nov + '_name']), h('span', {}, S['novelty_' + nov])));
     }
-    var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov ? 'novelty' : 'plain', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': p + '.title' },
+    var story = d.n === 1 && S.card_story_1, needNext = !!(nov || story), next = null;
+    if (needNext) next = BG.button({ elementId: p + '.next', variant: 'primary', label: S.next, interactionId: 'interaction.game.level-goal-card.next', action: 'tap / Enter / spacja',
+      expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta z historią albo nowością nie zamyka się sama ani stuknięciem w tło, Q-N4-35)', onClick: function () { close(); } });
+    var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov ? 'novelty' : story ? 'story' : 'plain', role: 'dialog', 'aria-modal': needNext ? 'true' : 'false', 'aria-labelledby': p + '.title' },
       h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, BG.fmt(S.level_n, { n: d.n })),
       ics,
       h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
-      d.n === 1 && S.card_story_1 ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, S.card_story_1) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
+      story ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, S.card_story_1) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
       h('div', { 'class': 'bg-goalcard-bag', 'data-element-id': p + '.bag' }, o.seeds ? [h('span', { 'class': 'bg-goal-ic', html: BAG }), h('span', {}, BG.fmt(S.card_bag, { s: BG.seedsText(S, o.seeds) }))] : S.card_no_bag),
       newRow,
-      h('div', { 'class': 'bg-goalcard-hint', 'aria-hidden': 'true' }, S.card_tap));
-    var scrim = h('div', { 'class': 'bg-goalcard-scrim', 'data-element-id': p + '.backdrop', 'data-interaction-id': 'interaction.game.level-goal-card', 'data-action': 'tap',
-      'data-expected-effect': 'zamyka kartę celu (bez stuknięcia po ' + (nov || d.n === 1 ? '3,5' : '2,5') + ' s); ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch' }, card);
+      needNext ? h('div', { 'class': 'bg-goalcard-actions' }, next) : h('div', { 'class': 'bg-goalcard-hint', 'aria-hidden': 'true' }, S.card_tap));
+    var scrim = needNext ? h('div', { 'class': 'bg-goalcard-scrim is-next', 'data-element-id': p + '.backdrop' }, card)
+      : h('div', { 'class': 'bg-goalcard-scrim', 'data-element-id': p + '.backdrop', 'data-interaction-id': 'interaction.game.level-goal-card', 'data-action': 'tap',
+      'data-expected-effect': 'zamyka kartę celu (bez stuknięcia po 2,5 s); ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch' }, card);
     var closed = false, timer = null;
     function close() {
       if (closed) return; closed = true; clearTimeout(timer);
@@ -171,8 +178,8 @@
     }
     if (!o.still) {
       card.classList.add(BG.fx.reduced() ? 'fx-fade' : 'fx-goalcard-in');
-      scrim.addEventListener('click', close);
-      timer = setTimeout(close, nov || d.n === 1 ? 3500 : 2500); /* r9.4: poziom 1 ze zdaniem o ogrodzie — 3,5 s jak nowość */
+      if (needNext) requestAnimationFrame(function () { next.focus({ preventScroll: true }); }); /* r9.7: tylko „Dalej” zamyka kartę z historią albo nowością */
+      else { scrim.addEventListener('click', close); timer = setTimeout(close, 2500); }
     }
     return { el: scrim, close: close };
   };
@@ -220,7 +227,7 @@
     return h('div', { 'class': 'bg-rating', 'data-element-id': elementId, role: 'img', 'aria-label': null }, [0, 1, 2].map(function (k) {
       return h('span', { 'class': 'bg-rating-flower', 'data-on': k < r ? 'true' : 'false', html: BG.ratingFlowerSVG(k >= r), style: { animationDelay: (k * 450) + 'ms' } }); }));
   };
-  /* o: { S, loc, kind: 'win' | 'fail', level, rating, score, seedsLeft, progress, reason: 'bag' | 'space', canNote, row, onNext, onAgain, onMap } */
+  /* o: { S, loc, kind: 'win' | 'fail', level, rating, score, seedsLeft, progress, reason: 'bag' | 'space', canNote, row, onNext, onAgain, onHome } */
   BG.levelResult = function (o) {
     var S = o.S, loc = o.loc, win = o.kind === 'win', p = win ? 'element.game.level-win' : 'element.game.level-fail', ip = p.replace('element.', 'interaction.');
     var body = [], actions;
@@ -231,8 +238,7 @@
          ogrodu (jest w etykiecie poziomu nad planszą); bez wyniku; „Rozsiane nasiona: N”, gdy w worku zostały nasiona. */
       body.push(h('div', { 'class': 'bg-result-level is-sub', 'data-element-id': p + '.subtitle' }, S['win_sub_' + (o.goalKind || 'green')] || S.win_sub_green), rr,
         o.seedsLeft ? h('div', { 'class': 'bg-result-seeds', 'data-element-id': p + '.seeds' }, BG.fmt(S.win_seeds, { n: o.seedsLeft })) : null);
-      actions = [BG.button({ elementId: p + '.next', variant: 'primary', label: S.next, interactionId: ip + '.next', action: 'tap', expected: o.nextExpected || 'scena przejścia na mapie, potem karta celu następnego poziomu (po poziomie 10: mapa z „Kolejne ogrody wkrótce”)', onClick: o.onNext }),
-        BG.button({ elementId: p + '.again', variant: 'secondary', label: S.again, interactionId: ip + '.again', action: 'tap', expected: 'nowa próba tego samego poziomu: ta sama plansza, nowe losowe klocki; karta celu; ocena zostaje najlepsza z prób', onClick: o.onAgain })];
+      actions = [BG.button({ elementId: p + '.next', variant: 'primary', label: S.next, interactionId: ip + '.next', action: 'tap', expected: o.nextExpected || 'scena przejścia na mapie, potem karta celu następnego poziomu (po poziomie 10: mapa z „Kolejne ogrody wkrótce”)', onClick: o.onNext })]; /* r9.7 (Q-N4-37): karta wygranej ma tylko „Dalej” — bez „Jeszcze raz” (powtórek ukończonych poziomów nie ma, Q-N4-36). */
     } else {
       var almost = o.progress.ratio >= 0.5;
       /* N4: przyczyna jednym brzmieniem — przy „Prawie!” wiersz pod tytułem, inaczej sama jest tytułem (bez powtórzenia). */
@@ -240,7 +246,8 @@
         h('div', { 'class': 'bg-result-missing', 'data-element-id': p + '.missing', id: p + '.missing' }, BG.goalIcon(o.progress.items.filter(function (i) { return i.left > 0; })[0] || o.progress.items[0]), h('span', {}, BG.missingText(S, o.progress))),
         o.canNote ? h('div', { 'class': 'bg-result-can', 'data-element-id': p + '.can-note' }, h('span', { 'class': 'bg-can-ic', 'aria-hidden': 'true', html: BG.canIcon({ plus: '+1' }) }), h('span', {}, S.can_note)) : null);
       actions = [BG.button({ elementId: p + '.again', variant: 'primary', label: S.again, interactionId: ip + '.again', action: 'tap', expected: 'nowa próba tego samego poziomu od razu (ta sama plansza, nowe losowe klocki, karta celu)' + (o.canNote ? '; próba zaczyna się z +1 Konewką' : '') + '; bez żyć i czekania', onClick: o.onAgain }),
-        BG.button({ elementId: p + '.map', variant: 'secondary', label: S.map, interactionId: ip + '.map', action: 'tap', expected: 'navigate journey.level-map (mapa poziomów)', onClick: o.onMap })];
+        /* r9.7 (Q-N4-36): „Ekran startowy” zamiast „Mapa” — mapa nie służy już do wybierania poziomów. */
+        BG.button({ elementId: p + '.home', variant: 'secondary', label: S.to_home, interactionId: ip + '.home', action: 'tap', expected: 'navigate screen.home (home.levels-progress): „Graj · Poziom n” wraca do tego poziomu', onClick: o.onHome })];
     }
     var title = win ? BG.fmt(S.win_title, { n: o.level }) : (o.progress.ratio >= 0.5 ? S.fail_almost : (o.reason === 'bag' ? S.fail_bag : S.fail_space));
     return BG.panel({ componentId: 'component.level-result', elementId: p, variant: win ? 'win' : (o.progress.ratio >= 0.5 ? 'almost' : 'fail'), cls: 'bg-result bg-over', row: o.row, title: title, titleCls: 'bg-result-title', describedBy: win ? null : (o.progress.ratio >= 0.5 ? p + '.reason' : p + '.missing'), body: body, actions: actions });
@@ -274,9 +281,9 @@
 
 
   /* ===== component.level-map — mapa poziomów (Q-N4-9) =====
-     Widok mapy jednego ogrodu (obraz mapy ogrodu z prototypu r8) z pięcioma miejscami-przyciskami: ukończone (złote, 1–3 kwiaty), bieżące
-     (zielone, pulsuje, ogrodnik obok), zamknięte (kłódka i numer). Ogrody 3–4 krainy: przygaszone miejsca bez numerów, „Wkrótce” przy miejscu 11.
-     o: { S, world, GM, gardenIndex, progress: { current, ratings: {n: r} }, onPin(n, kind), elementId } */
+     Widok mapy jednego ogrodu (obraz mapy ogrodu z prototypu r8). r9.7 (Q-N4-36): podróż do oglądania, bez wybierania poziomów — ukończone
+     miejsca z ozdobą kwiatów oceny, ogrodnik przy bieżącym, mgła nad dalszymi; ogrody 3–4 krainy przygaszone, we mgle, „Wkrótce” przy miejscu 11.
+     o: { S, world, GM, gardenIndex, progress: { current, ratings: {n: r} }, elementId } */
   BG.levelMapView = function (o) {
     var S = o.S, land = o.world.lands[0], g = land.gardens[o.gardenIndex], gm = o.GM[g.id], W = 1376, H = 768;
     var soon = o.gardenIndex >= 2, base = o.gardenIndex * 5;
@@ -284,22 +291,21 @@
     var blur = h('div', { 'class': 'bg-lmap-blur', 'aria-hidden': 'true', style: { backgroundImage: 'url(' + g.img + ')' } });
     var track = h('div', { 'class': 'bg-lmap-track' }, cam);
     var view = h('div', { 'class': 'bg-lmap-view', 'data-element-id': o.elementId, 'data-component-id': 'component.level-map', 'data-garden': g.id }, blur, track);
+    /* r9.7 (Q-N4-36): mapa bez wybierania poziomów — miejsca nie są przyciskami. Ukończone: ozdoba z kwiatami oceny (1–3, jak kafle, bez liczby,
+       element.journey.rating-n); bieżące: ogrodnik na postoju; dalsze i ogrody „Wkrótce”: mgła nad miejscem (component.place-fog, jak w r8). */
     var pins = [];
     gm.elements.slice(0, 5).forEach(function (e, k) {
-      var n = base + k + 1, at = e.at, kind = soon ? 'soon' : n < o.progress.current ? 'done' : n === o.progress.current ? 'current' : 'locked';
+      var n = base + k + 1, at = e.at, kind = soon ? 'soon' : n < o.progress.current ? 'done' : n === o.progress.current ? 'current' : 'future';
       if (o.progress.current > 10 && !soon) kind = 'done';
-      var r = o.progress.ratings[n] || 0;
-      var lab = kind === 'done' ? BG.fmt(S.pin_done_sr, { n: n, r: r }) : kind === 'current' ? BG.fmt(S.pin_current_sr, { n: n }) : kind === 'locked' ? BG.fmt(S.pin_locked_sr, { n: n }) : S.soon;
-      var pin = h('button', { type: 'button', 'class': 'bg-lpin', 'data-variant': kind, 'data-element-id': soon ? null : 'element.journey.level-' + n, 'aria-label': lab, 'aria-disabled': kind === 'soon' ? 'true' : null,
-        'data-interaction-id': soon ? null : 'interaction.journey.level-' + n, 'data-action': soon ? null : 'tap',
-        'data-expected-effect': soon ? null : kind === 'done' ? 'otwiera kartę poziomu ' + n + ' (element.journey.level-card): ocena ' + r + ' z 3, „' + S.play + '”' : kind === 'current' ? 'wejście do poziomu ' + n + ' (element.game.level-entry), potem karta celu' : 'komunikat „' + BG.fmt(S.locked, { n: o.progress.current }) + '” (element.journey.locked)',
-        style: { left: at[0] + 'px', top: at[1] + 'px' } });
-      if (kind === 'done' || kind === 'current') pin.append(h('span', {}, String(n)));
-      if (kind === 'locked') { pin.innerHTML = LOCK; pin.append(h('span', { 'class': 'bg-lpin-n' }, String(n))); }
-      if (kind === 'done') pin.append(h('span', { 'class': 'bg-lpin-stars', 'aria-hidden': 'true' }, [0, 1, 2].map(function (q) { return h('span', { html: BG.ratingFlowerSVG(q >= r) , style: { opacity: q < r ? 1 : 0.0 } }); })));
-      if (!soon && o.onPin) pin.addEventListener('click', function () { o.onPin(n, kind); });
-      cam.append(pin); pins.push(pin);
-      if (kind === 'current') { var gd = h('span', { 'class': 'bg-lmap-gardener', style: { left: at[0] + 'px', top: at[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
+      if (kind === 'done') {
+        var r = Math.max(1, Math.min(3, o.progress.ratings[n] || 1));
+        var deco = h('span', { 'class': 'bg-lplace', 'data-variant': 'done', 'data-rating': String(r), 'data-element-id': 'element.journey.rating-' + n, role: 'img', 'aria-label': BG.fmt(S.pin_done_sr, { n: n, r: r }),
+          style: { left: at[0] + 'px', top: at[1] + 'px' } }, Array.apply(null, Array(r)).map(function () { return h('span', { 'class': 'bg-lplace-f', html: BG.ratingFlowerSVG(false) }); }));
+        cam.append(deco); pins.push(deco);
+      } else if (kind === 'future' || kind === 'soon') {
+        (e.fog || []).forEach(function (b) { cam.append(BG.fog(b, 'place')); });
+      }
+      if (kind === 'current') { var gd = h('span', { 'class': 'bg-lmap-gardener', 'data-element-id': 'element.journey.gardener', role: 'img', 'aria-label': BG.fmt(S.pin_current_sr, { n: n }), style: { left: at[0] + 'px', top: at[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
       if (soon && k === 0) cam.append(h('span', { 'class': 'bg-lpin-soon', 'data-element-id': 'element.journey.soon', style: { left: at[0] + 'px', top: at[1] + 'px' } }, S.soon));
     });
     return {
@@ -335,6 +341,9 @@
           return;
         }
         view.classList.remove('is-scroll'); track.style.width = ''; track.style.height = '';
+        /* r9.7: miejsce na przycisk „Graj · Poziom n” pod mapą (o.bottomPad) — miejsca mieszczą się nad nim. */
+        var pb = o.bottomPad ? o.bottomPad() : 0;
+        if (pb) { vh -= pb; kFit = Math.min((vw - 140) / Math.max(1, x1 - x0), (vh - Math.min(150, vh * 0.35)) / Math.max(1, y1 - y0)); k = Math.min(kCover, kFit); }
         var x = W * k <= vw ? (vw - W * k) / 2 : Math.min(0, Math.max(vw - W * k, vw / 2 - cx * k));
         var y = H * k <= vh ? (vh - H * k) / 2 : Math.min(0, Math.max(vh - H * k, vh / 2 - cy * k));
         cam.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')';

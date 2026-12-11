@@ -1327,3 +1327,18 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .mcx-glow[data-color]{background:var(--bq-t2)}
 .bg-badge .bg-badge-bq{display:block;width:16px;height:16px;margin-top:-2px}.bg-badge .bg-badge-bq svg{width:100%;height:100%;display:block}
 .bg-wide .bg-badge .bg-badge-bq{width:20px;height:20px}
+/* r9.7 (Q-N4-35): karta celu z historią albo nowością — przycisk „Dalej” zamiast wskazówki; tło nie zamyka karty. */
+.bg-goalcard-scrim.is-next{cursor:default}
+.bg-goalcard-actions{margin-top:14px;display:flex;justify-content:center}
+.bg-goalcard-actions .bg-btn{min-width:180px}
+[data-layout=landscape] .bg-goalcard-actions{margin-top:8px}
+[data-layout=landscape] .bg-goalcard-actions .bg-btn{min-height:40px;padding-top:6px;padding-bottom:6px}
+/* r9.7 (Q-N4-36): mapa poziomów do oglądania — ozdoba ukończonego miejsca (kwiaty oceny, nie przycisk) i przycisk „Graj · Poziom n”. */
+.bg-lplace{position:absolute;z-index:2;display:flex;gap:calc(2px * var(--inv,1));transform:translate(-50%,-50%);padding:calc(4px * var(--inv,1)) calc(7px * var(--inv,1));border-radius:calc(22px * var(--inv,1));
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,250,232,.95),rgba(246,226,178,.92));box-shadow:0 0 0 calc(2px * var(--inv,1)) rgba(122,74,16,.85),0 calc(3px * var(--inv,1)) calc(8px * var(--inv,1)) rgba(0,0,0,.45);pointer-events:none}
+.bg-lplace-f svg{width:calc(28px * var(--inv,1));height:calc(28px * var(--inv,1));display:block;filter:drop-shadow(0 1px 1px rgba(80,40,0,.35))}
+.bg-lmap-play{position:absolute;z-index:4;left:50%;bottom:calc(var(--pad-b,34px) + 6px);transform:translateX(-50%);display:flex;justify-content:center}
+.bg-wide .bg-lmap-play{bottom:28px}
+[data-layout=landscape] .bg-lmap-play{bottom:10px}
+.bg-lmap-play .bg-btn{min-width:230px;white-space:nowrap;box-shadow:0 6px 16px rgba(10,6,2,.45)}
+[data-layout=landscape] .bg-lmap-play .bg-btn{min-height:44px;padding-top:6px;padding-bottom:6px}

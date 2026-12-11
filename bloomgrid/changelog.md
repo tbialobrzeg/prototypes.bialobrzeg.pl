@@ -1,5 +1,44 @@
 # Changelog
 
+## r9.7 „Wyjaśnienie czeka na Dalej, mapa do oglądania” (2026-12-12)
+
+- Rewizja bazowa: `r9.6` (HEAD dc5e8ba). Rewizja docelowa: `r9.7`.
+- Wejście: Tomasz 2026-12-12 (Q-N4-35): „ekran wyjaśniający coś nie może znikać jak ten z cegłą, nie przeczytałem, musi być button dalej”. Wymaganie: R-9.8 w `requirements/requirements.json`.
+- **Karta celu z drugim wierszem** (`BG.levelGoalCard`, `assets/bloomgrid-levels.js`): poziom 1 (historia ogrodu, `data-variant="story"`) oraz poziomy 3 (kształt), 6 (kolor), 7 (cegła) i 9 (Kamień) (`data-variant="novelty"`).
+  - Nie zamyka się sama ani stuknięciem w tło; wcześniej znikała po 3,5 s.
+  - Ma przycisk główny „Dalej” / „Next” (`BG.button` primary, `element.game.level-goal-card.next`, `interaction.game.level-goal-card.next`, action „tap / Enter / spacja”, expected_effect w atrybutach). Fokus przechodzi na przycisk po pokazaniu karty.
+  - Wskazówka „Stuknij, aby zacząć” znika z tych kart; zasłona nie ma interakcji (`.bg-goalcard-scrim.is-next`, bez kursora wskazującego).
+  - Zamknięcie przyciskiem uruchamia ten sam przelot ikony celu do licznika w nagłówku (przy ograniczeniu ruchu znikanie przezroczystością).
+  - Na telefonie w poziomie przycisk 40 px wysokości, karta mieści się na `phone-landscape-short` (852×340).
+- **Zwykła karta celu** (poziomy 2, 4, 5, 8, 10): bez zmian — 2,5 s albo stuknięcie, wskazówka zostaje.
+- **Capture:** `game.level-goal-card` (poziom 1) i `game.level-goal-card-novelty` (poziom 7) pokazują przycisk „Dalej”; `game.level-goal-card-colors` (poziom 8) zostaje zwykłą kartą.
+- **Przegląd innych ekranów znikających same po czasie:**
+  - Samouczek Konewki (`element.game.can-tutorial`): okno nie znika samo — zamyka je tylko „Graj” albo Escape, a „Pokaż jeszcze raz” odtwarza pokaz. Podpisy kroków zmieniają się co ok. 2 s razem z pokazem ręki; czasy podpisów ustala R-7.7, więc bez zmian w tej rewizji (do decyzji, jeśli i tu ma być „Dalej” na każdym kroku).
+  - Karta ruchu „+1 Konewka” / „stuknij Konewkę, potem pola” i karta kropelek „3 kropelki = Konewka”: krótkie karty nagrody w kolejce ruchu, bez zmian (zasadę wyjaśnia samouczek).
+  - Karty pochwał, kwiatów, Pustej grządki, Kolorowej rabaty i rekordu dnia: bez zmian.
+  - Komunikat mapy „Najpierw ukończ poziom n” (2,4 s): krótka informacja o stanie, nie wyjaśnia zasady — bez zmian.
+  - Krok końca („Brak ruchów”, „Worek nasion pusty”, 1,5 s) prowadzi do panelu z przyciskami — bez zmian.
+  - Wskazówka podlewania („Stuknij pole — Konewka je podleje…”) stoi, dopóki trwa podlewanie — bez zmian.
+- **Katalog:** opis czasu i interakcji karty celu w dwóch wariantach, nowy wzór zwykłej karty (poziom 2), wzory poziomów 1, 7 i 9 z „Dalej”.
+
+### Mapa poziomów bez wybierania poziomów (Q-N4-36, Tomasz 2026-12-12)
+
+- **Mapa (`BG.levelMapView`, `screen.level-map`)** pokazuje podróż jak przed r9, do oglądania:
+  - Kółka-przyciski miejsc (`element.journey.level-1…10`) usunięte; na mapie nie ma żadnego przycisku.
+  - Ukończone miejsce: ozdoba z 1–3 kwiatami oceny (te same malowane kwiaty co na karcie wygranej, bez liczby, bez pustych kwiatów; `element.journey.rating-N`, `role="img"`, nazwa „Poziom N: ocena r z 3”), nie przycisk.
+  - Bieżące miejsce: ogrodnik na postoju (`element.journey.gardener`).
+  - Dalsze miejsca i ogrody 3–4 „Wkrótce”: mgła nad miejscem (component.place-fog, jak w r8), bez kłódek i numerów.
+  - Zakładki ogrodów i strzałki przewijania zostają do oglądania.
+- **Przycisk główny mapy** `element.journey.play` (`BG.button` primary): „Graj · Poziom n” / „Play · Level n”, przy zapisanej próbie „Graj · Poziom n · Kontynuuj” / „Play · Level n · Continue” (teksty `map_play`, `map_play_saved`). Prowadzi jak „Graj” z ekranu startowego: wejście do poziomu, potem karta celu albo zapisana próba. Po poziomie 10 przycisku nie ma, zostaje karta „Kolejne ogrody wkrótce”.
+  - Na telefonie w poziomie mapa zostawia miejsce na przycisk pod sobą (`bottomPad`), żeby miejsca nie chowały się pod nim.
+- **Usunięte:** karta poziomu `element.journey.level-card` (z oceną, celem i „Graj”), komunikat „Najpierw ukończ poziom n” (`element.journey.locked`), dopisek o usuwaniu zapisanej próby (Q-N4-13), powtarzanie ukończonych poziomów.
+- **Panel porażki:** „Mapa” zamienione na „Ekran startowy” / „Home” — `element.game.level-fail.home` (było `element.game.level-fail.map`; migracja ID elementu i interakcji); prowadzi do `home.levels-progress` (poziom 1: `home.first-run`).
+- **Karta wygranej (Q-N4-37):** tylko „Dalej” — usunięty `element.game.level-win.again`. W panelu porażki „Jeszcze raz” zostaje.
+- **Manifest:** usunięte stany `journey.level-map-card`, `journey.level-map-card-saved` i `journey.level-map-locked` (i ich scenariusze w fixtures), migracja każdego do `journey.level-map`. Manifest: 125 stanów.
+- **Katalog:** sekcja mapy poziomów opisuje mapę do oglądania i `element.journey.play`; tabela interakcji karty wyniku bez „Jeszcze raz” wygranej i z „Ekran startowy” porażki.
+
+- Wersja zasobów `?v=r97`; manifest: `revision_id` r9.7.
+
 ## r9.6 „Szybszy marsz na dłuższej drodze” (2026-12-11)
 
 - Rewizja bazowa: `r9.5` (HEAD 03bdcc6). Rewizja docelowa: `r9.6`.
