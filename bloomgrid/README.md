@@ -1,4 +1,6 @@
-# Bloomgrid — paczka prototypu `r9`
+# Bloomgrid — paczka prototypu `r9.1`
+
+Rewizja r9.1 „Darń z kiełkiem” na bazie r9 (decyzja Tomasza T-4, 2026-12-11): pole zazielenione domyślnie ma wariant C, darń i mech z kiełkiem pośrodku pola. Warianty A i B zostają na `probki.html` do porównania. Raport kontroli r9.1: zmiana tylko domyślnej wartości `data-grass` (z `a` na `c`) i kolejności reguł CSS; stany z jawnym `grass` bez zmian; `checksums.sha256` przeliczony.
 
 Rewizja r9 „Poziomy z celem” (etap 1, poziomy 1–10) na bazie r8.7.4 (Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10). Ekran startowy ma „Graj · Poziom n”, „Wolna grządka” i „Wyzwanie dnia”. Doszła mapa poziomów (`screen.level-map`). Gra w poziomie ma licznik celu i worek nasion, kartę celu z nowością, ziemię zieleniejącą po wyczyszczeniu linii, cegłę i Kamień oraz planszę w kształcie. Koniec próby: Rozkwit nasion i karta z oceną kwiatami albo „Prawie!”. Pauza ma „Zacznij od nowa”. Próbki trawy A/B/C (T-4) są na `probki.html`. Szczegóły i ID: `changelog.md`. Mapa poziomów na telefonie: http://127.0.0.1:8741/index.html?mode=user_preview&state=journey.level-map&target=iphone-standard.
 

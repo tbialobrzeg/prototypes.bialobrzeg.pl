@@ -1,5 +1,13 @@
 # Changelog
 
+## r9.1 „Darń z kiełkiem” (2026-12-11)
+
+- Rewizja bazowa: `r9` (przyjęta przez Reprezentanta produktu). Rewizja docelowa: `r9.1`.
+- Wejście: decyzja Tomasza T-4 (2026-12-11, „C”): pole zazielenione to darń i mech z kiełkiem pośrodku pola.
+- Zmiana: domyślny wariant powierzchni `data-grass` to `c` (było `a`); w `assets/bloomgrid.css` reguła domyślna wskazuje `levels/grass-c.svg`. Warianty A i B zostają na `probki.html` i w stanach z jawnym wariantem.
+- Migracje ID: brak. Stany i targety bez zmian. Obrazy: bez wywołań generatora.
+- Pliki: `assets/bloomgrid.css`, `index.html`, `prototype-manifest.json`, `README.md`, wersja zasobów `?v=r91`, `checksums.sha256`.
+
 ## r9 „Poziomy z celem” — etap 1, poziomy 1–10 (2026-12-11)
 
 - Rewizja bazowa: `r8.7.4`. Rewizja docelowa: `r9` (manifest `revision_id` `r9`).

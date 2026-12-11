@@ -1040,9 +1040,9 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 
 /* ===================== r9: poziomy z celem, etap 1 (Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10) ===================== */
 /* component.board-cell — teren poziomu. Ziemia (data-ground=soil): ciepły brąz z bruzdami; zazielenione pole (grass): próbka T-4
-   wybrana na powierzchni (data-grass a | b | c; domyślnie a). Kafel i przeszkoda zakrywają teren. */
-.bg-surface,[data-grass=a]{--grass:url(levels/grass-a.svg)}
-.bg-surface[data-grass=c],[data-grass=c]{--grass:url(levels/grass-c.svg)}
+   wybrana na powierzchni (data-grass a | b | c; domyślnie c — wybór Tomasza T-4, 2026-12-11). Kafel i przeszkoda zakrywają teren. */
+.bg-surface,.bg-surface[data-grass=c],[data-grass=c]{--grass:url(levels/grass-c.svg)}
+.bg-surface[data-grass=a],[data-grass=a]{--grass:url(levels/grass-a.svg)}
 .bg-cell[data-ground=soil][data-variant=empty]{background:url(levels/soil.svg) center/100% 100% no-repeat}
 .bg-cell[data-ground=grass][data-variant=empty]{background:var(--grass) center/100% 100% no-repeat}
 /* Próbka B: zazielenione pole odsłania fragment malowanej mapy ogrodu (raster istniejącej mapy), jedno wspólne płótno pod całą planszą. */
