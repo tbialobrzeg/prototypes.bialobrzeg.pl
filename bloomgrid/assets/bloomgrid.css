@@ -1052,7 +1052,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
   background-position:0 0,calc(var(--cx) * -1 * (var(--cell) + var(--gap)) - var(--reveal-x,180px)) calc(var(--cy) * -1 * (var(--cell) + var(--gap)));
   background-repeat:no-repeat;box-shadow:inset 0 0 0 1.5px rgba(16,36,8,.55),inset 0 2px 4px rgba(255,255,220,.25)}
 .bg-cell[data-variant=obstacle]{background:var(--obst) center/100% 100% no-repeat;border-radius:0}
-.bg-cell[data-color=brick]{--obst:url(levels/brick.svg)}
+.bg-cell[data-color=brick]{--obst:url(levels/brick.svg?v=r93)}
 .bg-cell[data-color=stone]{--obst:url(levels/stone.svg)}
 .bg-cell[data-color=stone-cracked]{--obst:url(levels/stone-cracked.svg)}
 .bg-cell[data-variant=void]{background:none;box-shadow:none;visibility:hidden}

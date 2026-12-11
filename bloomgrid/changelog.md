@@ -1,5 +1,13 @@
 # Changelog
 
+## r9.3 „Czerwona cegła” (2026-12-11)
+
+- Rewizja bazowa: `r9.2`. Rewizja docelowa: `r9.3`.
+- Wejście: ocena Tomasza 2026-12-11: „kamienie bardziej się odróżniają od ziemi, cegły się zlewają”.
+- Cegła (`assets/levels/brick.svg`): ciemnoczerwone cegły (#D4463A → #6A120E) zamiast terakoty, jasnoszara fuga (#E9E4DA), obrys #2E0805 3,5 px. Kamień bez zmian.
+- Migracje ID: brak. Stany bez zmian. Obrazy: bez wywołań generatora.
+- Pliki: `assets/levels/brick.svg`, `assets/bloomgrid.css` i `assets/bloomgrid-levels.js` (adres z `?v=r93`), `prototype-manifest.json`, `README.md`, wersja zasobów `?v=r93`, `checksums.sha256`.
+
 ## r9.2 „Jasna ziemia i czytelne próbki” (2026-12-11)
 
 - Rewizja bazowa: `r9.1`. Rewizja docelowa: `r9.2`.

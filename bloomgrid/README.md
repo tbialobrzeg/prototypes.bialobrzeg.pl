@@ -1,4 +1,6 @@
-# Bloomgrid — paczka prototypu `r9.2`
+# Bloomgrid — paczka prototypu `r9.3`
+
+Rewizja r9.3 „Czerwona cegła” na bazie r9.2 (uwaga Tomasza 2026-12-11: „cegły się zlewają” z jasną ziemią; Kamień bez zmian): cegła ciemnoczerwona z jasnoszarą fugą i grubym ciemnym obrysem. Raport kontroli r9.3: obejrzany `game.level-7` (iphone-standard); `checksums.sha256` przeliczony.
 
 Rewizja r9.2 „Jasna ziemia i czytelne próbki” na bazie r9.1 (uwaga Tomasza 2026-12-11: na stronie próbek trzy warianty wyglądały tak samo, a ziemia była podobna do pustego pola): ziemia to jasna, sypka ziemia grządki (ok. 2× jaśniejsza niż puste pole), strona próbek od razu pokazuje stan `game.level-greened-wide` (poziom 4, połowa planszy zazieleniona), a „Odtwórz od zera” — ruch zazieleniający rząd. Raport kontroli r9.2: obejrzane `game.level-7` (iphone-standard) i `probki.html` (1440×1000); nowy stan w manifeście i `fixtures.json` (`default`); `checksums.sha256` przeliczony.
 

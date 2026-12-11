@@ -123,7 +123,7 @@
   /* ===== component.level-goal-card — karta celu na starcie poziomu (Q-N4-3) =====
      2,5 s (3,5 s z wierszem nowości) albo do stuknięcia; ikona celu przelatuje do licznika w nagłówku. o: { S, level, data, goal, seeds, still, onClose, flyTo } */
   BG.NOVELTY_ART = { shape: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2F140B"/><path d="M14 4h20v10h10v20H34v10H14V34H4V14h10z" fill="#5E321B" stroke="#E9C98E" stroke-width="2"/></svg>',
-    brick: '<img src="assets/levels/brick.svg" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">' };
+    brick: '<img src="assets/levels/brick.svg?v=r93" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">' };
   BG.levelGoalCard = function (o) {
     var S = o.S, d = o.data, goal = o.goal, p = 'element.game.level-goal-card';
     var items = goal.kind === 'color' ? Object.keys(goal.colors).map(function (c) { return { kind: 'color', color: c }; }) : [{ kind: goal.kind }];
