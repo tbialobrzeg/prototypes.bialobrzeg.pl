@@ -72,7 +72,7 @@
   BG.HOME_BACKGROUND = 'blossom-wall';
   /* r8: krąg 6 motywów poziomów (r6–r7.1, BG.CIRCLE, BG.motifOf) usunięty — gra klasyczna ma tło ogrodu podróży (BG.gardenBackdrop). */
   /* r7.4 (Q394–Q402, R-2.11; zastępuje progi Q197/Q371): nowy poziom co 10X = 800 punktów — poziom = 1 + ⌊wynik / 800⌋; próg awansu na poziom k + 1 to 800 · k. */
-  BG.levelThreshold = function (k) { return 10 * R.X * k; };
+  BG.levelThreshold = function (k) { return R.FLOWERS_PER_LEVEL * k; }; /* r9.5: kwiaty do poziomu k+1 */
   BG.levelOf = R.levelOf;
   BG.assets = ['assets/bloomgrid-mark.svg', 'assets/lands/gardener-walk.webp', 'assets/lands/gardener-turn.webp', 'assets/img/board-frame.webp', 'assets/img/cell-empty.webp', 'assets/img/slot.webp', 'assets/img/card.webp',
     'assets/img/btn-primary.webp', 'assets/img/btn-secondary.webp', 'assets/img/icon-home.webp', 'assets/img/badge-combo.webp', 'assets/img/badge-coin.webp',
@@ -243,7 +243,7 @@
         /* Plakietka nie zasłania żadnego pola (Q59): rząd — od prawej krawędzi ramki na wysokości rzędu;
            kolumna — nad górną krawędzią ramki nad kolumną. Pola zaczynają się pad + gap od krawędzi planszy. */
         var bp = api.badgePos(l);
-        badges.append(h('span', { 'class': 'bg-badge is-' + l.kind, style: { left: bp.x + 'px', top: bp.y + 'px' } }, h('span', { 'aria-hidden': 'true' }, S.bonus_badge), h('span', { 'class': 'bg-sr' }, S.bonus_sr)));
+        badges.append(h('span', { 'class': 'bg-badge is-' + l.kind, style: { left: bp.x + 'px', top: bp.y + 'px' } }, h('span', { 'class': 'bg-badge-bq', 'aria-hidden': 'true', html: BG.bouquetSVG(3) }), h('span', { 'class': 'bg-sr' }, S.bonus_sr))); /* r9.5: zamiast „+720” mały bukiet (Kolorowa rabata nie dodaje kwiatów) */
       });
       var filled = board.filter(function (x) { return x && x !== 'void'; }).length;
       el.setAttribute('aria-label', BG.fmt(S.board_sr, { n: filled }));
@@ -383,13 +383,36 @@
      element.game.level-up). Bez interakcji (pointer-events: none). o: { step, praise, points, gain, dropsAfter, score, level: { n, motif }, ids } */
   BG.dropsLabel = function (S, n) { return BG.fmt(S[n === 1 ? 'card_drops_1' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'card_drops_few' : 'card_drops_many'], { n: n }); };
   BG.PRAISE_TEXT = { great: 'praise_2', wonderful: 'praise_3', amazing: 'praise_4', paradise: 'praise_5', flowerbed: 'praise_flowerbed' };
+  /* r9.5 (rezygnacja z punktów, decyzja Tomasza 2026-12-11): karta ruchu z czyszczeniem mówi o kwiatach i rabatach, nie o punktach.
+     Wolna grządka i wyzwanie dnia: 1 linia — „+8 kwiatów”; od 2 linii — szczebel drabiny / „+15 kwiatów” / „2 rabaty zakwitły naraz”;
+     Kolorowa rabata i Pusta grządka — ich nagłówek, liczba kwiatów (bez premii) i ten sam podpis od 2 linii.
+     Poziom z celem (o.lv): 1 linia bez karty (BG.stepsFor), od 2 linii — szczebel / duży wiersz „2 rabaty zakwitły” / „Ziemia pod nimi ożywa”
+     (gdy ruch ożywił ziemię); Kolorowa rabata i Pusta grządka — sam nagłówek z ilustracją. Liczba rabat = liczba linii (rung bukietu 1–5). */
+  BG.plural = BG.plural || function (S, n, base) {
+    var one = S[base + '_1'], few = S[base + '_few'], many = S[base + '_many'];
+    if (n === 1) return one;
+    if (few && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) return few;
+    return many;
+  };
+  BG.flowersOf = function (p) { var k = p.cleared || 0; return p.flowers != null ? p.flowers : k ? 8 * k - (k > 1 ? k - 1 : 0) : 0; };
+  BG.flowersLabel = function (S, n, loc) { return BG.fmt(S.card_flowers, { n: BG.num(n, loc), w: BG.plural(S, n, 'flower') }); };
+  BG.bedsLabel = function (S, k, lv) { return BG.fmt(S[(lv ? 'card_beds_lv' : 'card_beds') + (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? '_few' : '_many')], { k: k }); };
   BG.cardContent = function (o) {
-    var S = o.S, loc = o.loc, step = o.step || 'points', c = { head: null, num: null, sub: null, variant: step, headId: null, numId: null, rung: '0' };
+    var S = o.S, loc = o.loc, step = o.step || 'points', c = { head: null, num: null, sub: null, variant: step, headId: null, numId: null, rung: '0', beds: 0 };
     if (step === 'points') {
-      var p = Object.assign({}, o.points, { empty: o.points.empty || 0 });
-      c.num = '+' + BG.num(BG.pointsOf(p), loc); c.numId = 'points'; c.sub = BG.pointsSub(p, S, loc);
+      var p = Object.assign({}, o.points, { empty: o.points.empty || 0 }), k = p.cleared || 0;
+      var mono = p.mono || (o.points.lines && o.points.lines.some && o.points.lines.some(function (l) { return l.mono; }));
+      c.beds = k;
       if (p.empty) { c.head = S.card_empty_head; c.headId = 'praise'; c.variant = 'empty-garden'; }
-      else if (o.praise) { c.head = S[BG.PRAISE_TEXT[o.praise]]; c.headId = 'praise'; c.variant = o.praise; c.rung = String(({ great: 1, wonderful: 2, amazing: 3, paradise: 4 })[o.praise] || 0); }
+      else if (o.praise === 'flowerbed' || mono) { c.head = S.praise_flowerbed; c.headId = 'praise'; c.variant = 'flowerbed'; }
+      else if (o.praise) { c.head = S[BG.PRAISE_TEXT[o.praise]]; c.headId = 'praise'; c.variant = o.praise; }
+      c.rung = String(Math.min(5, Math.max(1, k)));
+      if (o.lv) {
+        if (c.variant === o.praise && o.praise && o.praise !== 'flowerbed') { c.num = BG.bedsLabel(S, k, true); c.numId = 'points'; c.numText = true; if (o.greened) c.sub = S.card_soil_revive; }
+      } else {
+        c.num = BG.flowersLabel(S, BG.flowersOf(p), loc); c.numId = 'points'; c.numText = true;
+        if (k >= 2) c.sub = BG.bedsLabel(S, k, false);
+      }
     } else if (step === 'drops') { c.head = BG.dropsLabel(S, o.gain); c.headId = 'drops'; c.sub = S.card_drops_hint; }
     /* r8 (Q425, korekta Tomasza 2026-11-28): Pełne podlanie daje Konewkę zamiast +480; przy pełnym zapasie (3) karta mówi, że najpierw trzeba użyć jednej. */
     else if (step === 'full') { c.head = S.full_watering; c.headId = 'full'; c.variant = o.cansGain ? 'can' : 'can-full'; c.num = o.cansGain ? S.card_can_gain : BG.fmt(S.card_can_full, { n: R.CANS_MAX }); c.sub = o.cansGain ? S.card_can_sub : S.card_can_full_sub; }
@@ -407,20 +430,67 @@
   function mcStar(cls, style) { return '<svg class="' + cls + '" style="' + (style || '') + '" viewBox="0 0 24 24"><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z" fill="#FFE070" stroke="#B5730E" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 5.5l1.6 3.8 3.9.3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></svg>'; }
   function mcSpark(cls, style) { return '<svg class="' + cls + '" style="' + (style || '') + '" viewBox="0 0 20 20"><path d="M10 0c.6 5 4.4 8.8 10 10-5.6 1.2-9.4 5-10 10-.6-5-4.4-8.8-10-10 5.6-1.2 9.4-5 10-10z" fill="#fff"/></svg>'; }
   var mcUid = 0;
+  /* r9.5: bukiet karty pochwały — ręczne SVG w stylu kafli (gradienty, połysk, ciemny obrys). Rośnie z liczbą rabat: 1–5 główek
+     (≥ 5 rabat = pełny bukiet), Kolorowa rabata — 5 główek jednego koloru. Kwiaty kafli: mak (poppy), słonecznik (sun), koniczyna (leaf),
+     chaber (drop), kwiat wiśni (berry). Bez is-play stoi klatka szczytowa (capture); is-play: rożek, łodygi rosną, główki rozkwitają kolejno. */
+  var BQ_POS = { 1: [[50, 33, 1.18]], 2: [[37, 38, 1.02], [63, 31, 1.06]], 3: [[30, 42, .95], [51, 25, 1.02], [70, 40, .95]],
+    4: [[27, 44, .9], [42, 26, .94], [61, 23, .94], [74, 43, .9]], 5: [[24, 47, .86], [36, 28, .88], [53, 18, .92], [68, 29, .88], [77, 48, .84]] };
+  var BQ_ORDER = { 1: ['poppy'], 2: ['poppy', 'drop'], 3: ['drop', 'sun', 'poppy'], 4: ['berry', 'sun', 'poppy', 'drop'], 5: ['leaf', 'drop', 'sun', 'poppy', 'berry'] };
+  function bqHead(col, x, y, k, u, i) {
+    var g = 'bq' + u + '-' + i, t = 'translate(' + x + ' ' + y + ') scale(' + k + ')', d = 'animation-delay:' + (380 + i * 130) + 'ms';
+    var P = { poppy: ['#FF8A6A', '#E8402E', '#8E1408', '#3E0A04'], sun: ['#FFF1A0', '#FFC93A', '#D9820E', '#5C3006'], leaf: ['#C8F08A', '#5FB53A', '#2A6E1A', '#173E0C'],
+      drop: ['#BFE0FF', '#4A92EE', '#1C3E9E', '#0E1E52'], berry: ['#FFE6F0', '#FF9EC4', '#D6508A', '#5A1232'] }[col];
+    var defs = '<defs><radialGradient id="' + g + '" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="' + P[0] + '"/><stop offset=".55" stop-color="' + P[1] + '"/><stop offset="1" stop-color="' + P[2] + '"/></radialGradient></defs>';
+    var body = '', ol = 'stroke="' + P[3] + '" stroke-width="1.3" stroke-linejoin="round"';
+    if (col === 'poppy') {
+      for (var a = 0; a < 5; a++) body += '<ellipse cx="0" cy="-6.2" rx="6.4" ry="7" fill="url(#' + g + ')" ' + ol + ' transform="rotate(' + (a * 72 + 10) + ')"/>';
+      body += '<circle r="3.6" fill="#2A1410" stroke="#120604" stroke-width="1"/><g fill="#5A4A3A">' + [0, 60, 120, 180, 240, 300].map(function (r) { return '<circle cx="' + (Math.cos(r * Math.PI / 180) * 2).toFixed(1) + '" cy="' + (Math.sin(r * Math.PI / 180) * 2).toFixed(1) + '" r=".6"/>'; }).join('') + '</g>';
+    } else if (col === 'sun') {
+      for (var b = 0; b < 12; b++) body += '<path d="M0-4.5C2-6 2.4-10 0-13.5-2.4-10-2-6 0-4.5z" fill="url(#' + g + ')" ' + ol + ' transform="rotate(' + (b * 30) + ')"/>';
+      body += '<circle r="5.4" fill="#6B3A14" stroke="#2E1404" stroke-width="1.2"/><circle r="3.6" fill="#8A5224"/><g fill="#3A1C06">' + [0, 72, 144, 216, 288].map(function (r) { return '<circle cx="' + (Math.cos(r * Math.PI / 180) * 2.6).toFixed(1) + '" cy="' + (Math.sin(r * Math.PI / 180) * 2.6).toFixed(1) + '" r=".7"/>'; }).join('') + '</g>';
+    } else if (col === 'drop') {
+      for (var c = 0; c < 8; c++) body += '<path d="M-2.6-3.5L-4.6-11.5-2.2-10.2-1-13 0-10.6 1-13 2.2-10.2 4.6-11.5 2.6-3.5z" fill="url(#' + g + ')" ' + ol + ' transform="rotate(' + (c * 45 + 8) + ')"/>';
+      body += '<circle r="3.8" fill="#4A2A8A" stroke="#1E0E44" stroke-width="1"/><g fill="#D8C8FF">' + [20, 140, 260].map(function (r) { return '<circle cx="' + (Math.cos(r * Math.PI / 180) * 1.7).toFixed(1) + '" cy="' + (Math.sin(r * Math.PI / 180) * 1.7).toFixed(1) + '" r=".75"/>'; }).join('') + '</g>';
+    } else if (col === 'berry') {
+      for (var e = 0; e < 5; e++) body += '<path d="M0-1.5C-5-3-6.2-9-3.2-12.2-1.8-13.6-.6-12.4 0-11.2.6-12.4 1.8-13.6 3.2-12.2 6.2-9 5-3 0-1.5z" fill="url(#' + g + ')" ' + ol + ' transform="rotate(' + (e * 72 - 4) + ')"/>';
+      body += '<circle r="2.8" fill="#FFE07A" stroke="#B5730E" stroke-width=".9"/><g fill="#C0185A">' + [0, 72, 144, 216, 288].map(function (r) { return '<circle cx="' + (Math.cos(r * Math.PI / 180) * 4.2).toFixed(1) + '" cy="' + (Math.sin(r * Math.PI / 180) * 4.2).toFixed(1) + '" r=".8"/>'; }).join('') + '</g>';
+    } else {
+      for (var f = 0; f < 4; f++) body += '<path d="M0 0C-1.6-2.4-7.6-4-8.2-8.8-8.6-12.6-4.2-13.6-2.4-11.2-1.4-10 0-8.6 0-8.6S1.4-10 2.4-11.2C4.2-13.6 8.6-12.6 8.2-8.8 7.6-4 1.6-2.4 0 0z" fill="url(#' + g + ')" ' + ol + ' transform="rotate(' + (f * 90 + 45) + ')"/>';
+      body += '<g stroke="#E6FFC8" stroke-width=".9" stroke-linecap="round" opacity=".8">' + [45, 135, 225, 315].map(function (r) { return '<path d="M0 0L' + (Math.cos((r - 90) * Math.PI / 180) * 6).toFixed(1) + ' ' + (Math.sin((r - 90) * Math.PI / 180) * 6).toFixed(1) + '"/>'; }).join('') + '</g>';
+    }
+    body += '<ellipse cx="-3.4" cy="-5.4" rx="3.4" ry="1.8" fill="#fff" opacity=".55" transform="rotate(-30 -3.4 -5.4)"/>';
+    return defs + '<g class="bq-head" style="' + d + '" transform="' + t + '"><g class="bq-bloom">' + body + '</g></g>';
+  }
+  BG.bouquetSVG = function (n, colors) {
+    n = Math.max(1, Math.min(5, n || 1)); var u = ++mcUid, pos = BQ_POS[n], cols = colors || BQ_ORDER[n];
+    var stems = pos.map(function (q, i) { return '<path class="bq-stem" pathLength="1" style="animation-delay:' + (200 + i * 130) + 'ms" d="M' + (48 + (q[0] - 50) * .12).toFixed(1) + ' 74Q' + ((q[0] + 50) / 2).toFixed(1) + ' ' + ((q[1] + 74) / 2 + 4).toFixed(1) + ' ' + q[0] + ' ' + (q[1] + 6) + '"/>'; }).join('');
+    var leaves = '<path d="M44 66C34 64 24 56 20 46 30 46 40 54 44 66z" fill="url(#bqL' + u + ')" stroke="#1E4A10" stroke-width="1.3"/><path d="M56 64C64 58 74 54 82 56 78 64 66 68 56 64z" fill="url(#bqL' + u + ')" stroke="#1E4A10" stroke-width="1.3"/>' +
+      (n >= 3 ? '<path d="M50 62C46 54 46 46 50 40 54 46 54 54 50 62z" fill="url(#bqL' + u + ')" stroke="#1E4A10" stroke-width="1.2"/>' : '');
+    var heads = pos.map(function (q, i) { return bqHead(cols[i % cols.length], q[0], q[1], q[2] * (n === 1 ? 1.45 : n === 2 ? 1.3 : 1.24), u, i); }).join('');
+    return '<svg class="mcx-bouquet" viewBox="0 0 100 100" aria-hidden="true"><defs>' +
+      '<linearGradient id="bqW' + u + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1D2"/><stop offset=".55" stop-color="#EBC488"/><stop offset="1" stop-color="#B9844A"/></linearGradient>' +
+      '<linearGradient id="bqW2' + u + '" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DDB0"/><stop offset="1" stop-color="#A9733C"/></linearGradient>' +
+      '<linearGradient id="bqL' + u + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8E06A"/><stop offset="1" stop-color="#3C8A22"/></linearGradient>' +
+      '<linearGradient id="bqR' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8AA8"/><stop offset="1" stop-color="#C2234E"/></linearGradient></defs>' +
+      '<ellipse cx="50" cy="95" rx="20" ry="3.2" fill="rgba(60,30,0,.22)"/>' +
+      '<g class="bq-greens"><g fill="none" stroke="#3E7E22" stroke-width="2.6" stroke-linecap="round">' + stems + '</g>' + leaves + '</g>' + heads +
+      '<g class="bq-wrap"><path d="M22 58L50 97 78 58C69 63 59 61 50 65 41 61 31 63 22 58z" fill="url(#bqW' + u + ')" stroke="#5A3414" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="M50 65L50 97 78 58C69 63 59 61 50 65z" fill="url(#bqW2' + u + ')" opacity=".55"/>' +
+      '<path d="M31 64C37 67 43 66 47 70" fill="none" stroke="#FFF8E6" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>' +
+      '<path d="M50 78C44 72 38 72 38 77 38 82 45 81 50 78zM50 78C56 72 62 72 62 77 62 82 55 81 50 78z" fill="url(#bqR' + u + ')" stroke="#6A0A24" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M50 78L45 89M50 78L55 88" stroke="#C2234E" stroke-width="2.4" stroke-linecap="round"/><circle cx="50" cy="78" r="2.6" fill="#E0436A" stroke="#6A0A24" stroke-width="1.1"/></g></svg>';
+  };
   BG.CARD_ART = {
     /* 1 · punkty: pięć kwiatów na pasie ziemi, przez który przechodzi świetlny błysk. */
     1: function () { return '<div class="mcx-strip">' + MC_COLS.map(function (c, i) { return mcImg('tile-' + c + '-s.webp', 'mcx-tile', 'animation-delay:' + (i * 70) + 'ms'); }).join('') + '<span class="mcx-sweep"></span></div>' + mcSpark('mcx-spark', 'right:2%;top:14%'); },
-    /* 2 · pochwała: złota rozeta ze wstążkami na obracających się promieniach; gwiazdki według szczebla (1–3, „Rajski ogród!” 3 i płatki). */
+    /* 2 · r9.5: bukiet rośnie z liczbą rabat (data-rung 1–5); od 2 rabat iskry, „Rajski ogród!” (≥ 5) z płatkami w powietrzu. */
     2: function (o, c) {
-      var g = 'mcxg2-' + (++mcUid), d = '';
-      for (var i = 0; i < 24; i++) { var a = i / 24 * Math.PI * 2, r = i % 2 ? 36 : 42; d += (i ? 'L' : 'M') + (50 + Math.cos(a) * r).toFixed(1) + ' ' + (46 + Math.sin(a) * r).toFixed(1); }
-      var stars = [['left:-2%;top:6%;width:30%', ''], ['right:-4%;top:30%;width:24%', ' s2'], ['left:4%;bottom:2%;width:20%', ' s3']].slice(0, Math.min(3, +c.rung || 1));
-      return '<span class="mcx-rays"></span><svg class="mcx-rosette" viewBox="0 0 100 100"><defs><radialGradient id="' + g + '" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".55" stop-color="#FFD24A"/><stop offset="1" stop-color="#E08E0B"/></radialGradient></defs><path d="M30 70l-10 26 13-6 7 12 8-26zM70 70l10 26-13-6-7 12-8-26z" fill="#D4306F" stroke="#7A1E4A" stroke-width="2" stroke-linejoin="round"/><path d="' + d + 'Z" fill="url(#' + g + ')" stroke="#9A5A06" stroke-width="2.4" stroke-linejoin="round"/><circle cx="50" cy="46" r="25" fill="#FFF3C4" stroke="#C98A12" stroke-width="2"/><path d="M50 30l5 10.5 11.5 1-8.7 7.6 2.6 11.3L50 54.5l-10.4 5.9 2.6-11.3-8.7-7.6 11.5-1z" fill="#FFB020" stroke="#9A5A06" stroke-width="1.8" stroke-linejoin="round"/></svg>'
-        + stars.map(function (s) { return mcStar('mcx-star' + s[1], s[0]); }).join('')
-        + (c.rung === '4' ? [0, 1, 2, 3].map(function (i) { return mcImg('petal-' + MC_COLS[i] + '.webp', 'mcx-confetti', 'left:' + [70, 8, 78, 40][i] + '%;top:' + [4, 70, 70, -2][i] + '%;--rot:' + (i * 80) + 'deg;animation-delay:' + (300 + i * 80) + 'ms'); }).join('') : '');
+      var n = +c.rung || 1;
+      return '<span class="mcx-rays' + (n >= 4 ? '' : ' soft') + '"></span>' + BG.bouquetSVG(n) + (n >= 2 ? mcSpark('mcx-spark', 'right:4%;top:6%') : '') + (n >= 3 ? mcSpark('mcx-spark s2', 'left:4%;top:20%') : '')
+        + (n >= 5 ? [0, 1, 2, 3].map(function (i) { return mcImg('petal-' + MC_COLS[i] + '.webp', 'mcx-confetti', 'left:' + [74, 6, 80, 40][i] + '%;top:' + [4, 64, 62, -2][i] + '%;--rot:' + (i * 80) + 'deg;animation-delay:' + (700 + i * 80) + 'ms'); }).join('') : '');
     },
-    /* 3 · Kolorowa rabata: łuk pięciu jednakowych kwiatów wiśni w różowej poświacie, złota smuga i iskry. */
-    3: function () { return '<span class="mcx-glow pink"></span><div class="mcx-arc">' + [0, 1, 2, 3, 4].map(function (i) { return mcImg('tile-berry-s.webp', 'mcx-tile', 'animation-delay:' + (i * 80) + 'ms;transform:translateY(' + [8, 2, 0, 2, 8][i] + 'px) rotate(' + [-14, -7, 0, 7, 14][i] + 'deg)'); }).join('') + '<span class="mcx-sweep gold"></span></div>' + mcSpark('mcx-spark', 'left:4%;top:4%') + mcSpark('mcx-spark s2', 'right:6%;bottom:8%'); },
+    /* 3 · r9.5 Kolorowa rabata: bukiet pięciu kwiatów jednego koloru (kolor linii; bez danych — kwiat wiśni) w poświacie tego koloru. */
+    3: function (o) { var col = o.monoColor || 'berry'; return '<span class="mcx-tint" data-color="' + col + '"></span><span class="mcx-glow pink" data-color="' + col + '"></span>' + BG.bouquetSVG(5, [col]) + mcSpark('mcx-spark', 'right:4%;top:8%') + mcSpark('mcx-spark s2', 'left:6%;top:16%'); },
     /* 4 · Pusta grządka: mini-plansza w drewnianej ramie rozkwita płatkami falą od środka; złota poświata. */
     4: function () { var cells = ''; for (var i = 0; i < 16; i++) { var r = Math.floor(i / 4), c = i % 4, ring = Math.max(Math.abs(r - 1.5), Math.abs(c - 1.5)); cells += '<span class="mcx-cell">' + ((i * 7) % 3 !== 1 ? mcImg('petal-' + MC_COLS[(i * 3) % 5] + '.webp', 'mcx-bloom', 'animation-delay:' + Math.round(ring * 140) + 'ms;transform:rotate(' + ((i * 47) % 360) + 'deg)') : '') + '</span>'; } return '<span class="mcx-glow gold"></span><div class="mcx-board">' + cells + '</div>'; },
     /* 5 · kropelki: konewka podlewa pąk w doniczce, dwie krople w locie, pod spodem licznik kropelek po ruchu (z 3). */
@@ -440,8 +510,9 @@
     if (step === 'points') {
       if (c.variant === 'empty-garden') return { art: 4, sound: 'empty-garden' };
       if (c.variant === 'flowerbed') return { art: 3, sound: 'flower-bed' };
+      /* r9.5: bukiet rośnie z liczbą rabat (ilustracja 2, data-rung 1–5); 1 linia — bukiet z jednym kwiatem zamiast paska kafli. */
       if (c.headId === 'praise') return { art: 2, sound: 'praise-' + c.variant };
-      return { art: 1, sound: o.points && o.points.cleared > 0 ? 'line' : 'place' };
+      return { art: 2, sound: o.points && o.points.cleared > 0 ? 'line' : 'place' };
     }
     return ({ drops: { art: 5, sound: 'watering-drop' }, full: { art: 9, sound: 'watering-grow' }, record: { art: 7, sound: 'new-record' }, level: { art: 8, sound: 'level-up' } })[step];
   };
@@ -457,7 +528,7 @@
     var ids = o.ids || {}, c = BG.cardContent(o), a = BG.cardArt(o, c);
     var headIds = { praise: ids.praise, drops: ids.drops, full: ids.full || 'element.game.full-watering', record: ids.record, level: ids.level };
     var head = c.head ? h('span', { 'class': 'bg-mcard-head', 'data-element-id': headIds[c.headId] || null, 'data-component-id': c.headId === 'praise' ? 'component.praise' : null, 'data-variant': c.headId === 'praise' ? c.variant : null }, c.head) : null;
-    var num = c.num ? h('span', { 'class': 'bg-mcard-num', 'data-element-id': c.numId === 'points' ? ids.points : null, 'data-component-id': c.numId === 'points' ? 'component.move-points' : null }, c.num) : null;
+    var num = c.num ? h('span', { 'class': 'bg-mcard-num' + (c.numText ? ' is-text' : ''), 'data-element-id': c.numId === 'points' ? ids.points : null, 'data-component-id': c.numId === 'points' ? 'component.move-points' : null }, c.num) : null;
     var sub = c.sub ? h('span', { 'class': 'bg-mcard-sub' }, c.sub) : null;
     var garland = (a.art === 4 || a.art === 9) ? h('span', { 'class': 'mcx-garland', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { var p = i < 5 ? 'left:' + (8 + i * 21) + '%;top:-7px' : 'left:' + (8 + (i - 5) * 21) + '%;bottom:-7px'; return mcImg('petal-' + MC_COLS[i % 5] + '.webp', 'mcx-gpetal', p + ';--rot:' + (i * 61) + 'deg;animation-delay:' + (i * 60) + 'ms'); }).join('') }) : null;
     var fall = a.art === 4 ? h('span', { 'class': 'mcx-fall', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5].map(function (i) { return mcImg('petal-' + MC_COLS[(i + 2) % 5] + '.webp', 'mcx-fpetal', 'left:' + (12 + i * 15) + '%;top:' + [10, 60, 25, 70, 15, 50][i] + '%;--rot:' + (i * 70) + 'deg;animation-delay:' + (i * 120) + 'ms'); }).join('') }) : null;
@@ -474,7 +545,10 @@
     var pv = clear ? BG.praiseFor(mv, !!ms.empty) : null;
     if (pv === 'empty-garden') pv = null;
     var points = Object.assign({}, p, { empty: ms.empty || p.empty || 0 });
-    if (clear) steps.push({ step: 'points', praise: pv, points: points });
+    /* r9.5: na poziomie z celem ruch z 1 linią (bez Kolorowej rabaty i Pustej grządki) nie ma karty — wystarczy animacja płatków. */
+    var lvQuiet = ms.lv && p.cleared === 1 && !pv && !points.empty;
+    var monoL = mv.lines.filter(function (l) { return l.mono; })[0];
+    if (clear && !lvQuiet) steps.push({ step: 'points', praise: pv, points: points, lv: !!ms.lv, greened: mv.greened ? mv.greened.length : 0, monoColor: monoL && mv.placedBoard ? mv.placedBoard[monoL.cells[0]] : null });
     if (p.fullCount > 0) steps.push({ step: 'full', count: p.fullCount, dropsBefore: p.dropsBefore, dropsAfter: p.dropsAfter, cansGain: p.cansGain || 0, cansAfter: ms.cansAfter });
     else if (p.dropsGain > 0) steps.push({ step: 'drops', gain: p.dropsGain, dropsAfter: p.dropsAfter });
     if (ms.record) steps.push({ step: 'record', score: ms.score });
@@ -594,9 +668,10 @@
     var sep = h('span', { 'class': 'bg-sr' }, ': ');
     /* r7 (Q232): na telefonach etykieta stoi w wierszu pod nagłówkiem, w jednej linii „Poziom n · ogród” (kropka środkowa widoczna tylko tam). */
     var dot = h('span', { 'class': 'bg-level-dot', 'aria-hidden': 'true' }, ' · ');
-    var el = h('div', { 'class': 'bg-level', 'data-component-id': 'component.level-label', 'data-element-id': o.elementId }, num, sep, dot, name);
+    var el = h('div', { 'class': 'bg-level', 'data-component-id': 'component.level-label', 'data-element-id': o.elementId, 'data-variant': o.free ? 'free' : 'level' }, num, sep, dot, name);
     var api = { el: el, set: function (n, gardenName, gardenId, landId) {
-      num.textContent = BG.fmt(o.S.level, { n: n }); name.textContent = gardenName || '';
+      /* r9.5 poprawka (R-2.11, Q-N4-14): wariant free — „Wolna grządka · ogród” zamiast „Poziom n · ogród”. */
+      num.textContent = o.free ? o.S.home_free : BG.fmt(o.S.level, { n: n }); name.textContent = gardenName || '';
       el.setAttribute('data-level', n); if (gardenId) el.setAttribute('data-garden', gardenId); if (landId) el.setAttribute('data-land', landId);
     } };
     api.set(o.level, o.gardenName, o.gardenId, o.landId);
@@ -630,11 +705,11 @@
      wraca na ekran startowy bez pytania, podejście zapisane (r8.1). */
   /* component.game-over-panel — szablon: mode, score, record, newRecord, dailyInfo (until-midnight | new-available) (R-3.4).
      r8.5 (Q535 a): gra klasyczna nie ma rekordu — panel classic bez wiersza rekordu, „Nowy rekord!” i różnicy do rekordu; zamiast różnicy
-     „Do poziomu n+1 brakuje N” (element.game.over.level-gap, ten sam wiersz .bg-over-gap): N = 800 × n − wynik, n = poziom osiągnięty w tej grze. */
+     r9.5 poprawka (Q-N4-14): bez wiersza drogi do poziomu (element.game.over.level-gap usunięty) — Wolna grządka nie ma poziomów. */
   BG.gameOverPanel = function (o) {
     var S = o.S, loc = o.loc, tid = o.elementId + '.title', p = o.prefix, ip = p.indexOf('element.') === 0 ? p.replace('element.', 'interaction.') : null;
     var daily = o.mode === 'daily', newDay = daily && o.dailyInfo === 'new-available';
-    var again = BG.button({ elementId: p + 'play-again', variant: 'primary', label: S.play_again, interactionId: ip && ip + 'play-again', action: 'tap', expected: daily ? 'navigate game.daily-start (nowe podejście, ciąg bieżącej daty)' : (o.againExpected || 'wejście do poziomu (element.game.level-entry), potem nowa gra klasyczna od progu najwyższego poziomu (Q418); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)'), onClick: o.onAgain, demo: o.demoAgain });
+    var again = BG.button({ elementId: p + 'play-again', variant: 'primary', label: S.play_again, interactionId: ip && ip + 'play-again', action: 'tap', expected: daily ? 'navigate game.daily-start (nowe podejście, ciąg bieżącej daty)' : (o.againExpected || 'navigate game.classic-start: nowa Wolna grządka w tej samej pozycji podróży (R-9.19); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)'), onClick: o.onAgain, demo: o.demoAgain });
     var home = BG.button({ elementId: p + 'to-home', variant: 'secondary', label: S.to_home, interactionId: ip && ip + 'to-home', action: 'tap', expected: 'navigate screen.home', onClick: o.onHome });
     /* Wiersz różnicy (.bg-over-gap) pod wynikiem. Wyzwanie dnia (r5, Q130): różnica do rekordu dnia sprzed gry (recordBefore) — „Do rekordu zabrakło N”,
        przy równym wyniku „Rekord wyrównany”; przy nowym rekordzie dnia plakietka „Nowy rekord dnia!” zamiast różnicy; po podejściu innego dnia (R-3.6) bez różnicy.
@@ -644,8 +719,7 @@
       gap = o.score === before ? h('div', { 'class': 'bg-over-gap', 'data-element-id': p + 'record-gap', 'data-variant': 'tied' }, S.record_tied)
         : o.score < before ? h('div', { 'class': 'bg-over-gap', 'data-element-id': p + 'record-gap', 'data-variant': 'gap' }, BG.fmt(S.record_gap, { n: BG.num(before - o.score, loc) })) : null;
     }
-    if (!daily && o.level) gap = h('div', { 'class': 'bg-over-gap', 'data-element-id': p + 'level-gap', 'data-variant': 'level' },
-      BG.fmt(S.over_level_gap, { n: String(o.level + 1), d: BG.num(BG.levelThreshold(o.level) - o.score, loc) }));
+    /* r9.5 poprawka (Q-N4-14, R-9.17): Wolna grządka nie ma poziomów — panel końca bez wiersza „Do poziomu n brakuje…”. */
     /* r8: okno z component.panel (wspólne z dialogiem, pauzą i samouczkiem). */
     return BG.panel({ componentId: 'component.game-over-panel', elementId: o.elementId, variant: o.mode, cls: 'bg-over', row: o.row, scrim: o.scrim, titleId: tid, describedBy: p + 'reason', titleCls: 'bg-over-title',
       /* r5 (Q107): gra klasyczna to tryb domyślny — tytuł bez nazwy trybu; wyzwanie dnia z nazwą. */
@@ -654,12 +728,14 @@
       h('p', { id: p + 'reason', 'class': 'bg-over-reason', 'data-element-id': p + 'reason' }, BG.icon('no-fit', 16), h('span', {}, S.over_reason)),
       /* R-3.6 (Q44): podejście zakończone innego dnia nie zmienia rekordu — panel nie pokazuje rekordu ani „Nowy rekord!”. */
       daily && o.newRecord && !newDay ? h('span', { 'class': 'bg-newrec', 'data-element-id': p + 'new-record' }, BG.icon('star', 18), S.new_record) : null,
-      h('div', { 'class': 'bg-over-score', 'data-element-id': p + 'score' }, BG.num(o.score, loc)),
+      /* r9.5: wynik to kwiaty — nad liczbą mały podpis „Zakwitło kwiatów”. */
+      h('div', { 'class': 'bg-over-score', 'data-element-id': p + 'score' }, h('small', { 'class': 'bg-over-score-label' }, S.score), BG.num(o.score, loc)),
       /* r8.5: wiersz rekordu tylko w wyzwaniu dnia („Rekord dnia N”). */
       daily && !newDay ? h('div', { 'class': 'bg-over-record', 'data-element-id': p + 'record' }, S.record_daily + ' ' + BG.num(o.record, loc)) : null,
       gap,
       /* r6 (sugestia do Q151): osiągnięty poziom w panelu końca gry klasycznej; r8: „Poziom n · ogród” i kraina podróży zamiast motywu. */
-      o.mode !== 'daily' && o.level ? h('div', { 'class': 'bg-over-level', 'data-element-id': p + 'level' }, BG.fmt(S.over_level, { n: o.level, name: o.gardenName })) : null,
+      /* r9.5 poprawka (R-2.11, Q-N4-14): „Wolna grządka · ogród” — ogród pozycji podróży z R-9.19, bez numeru poziomu. */
+      o.mode !== 'daily' && o.gardenName ? h('div', { 'class': 'bg-over-level', 'data-element-id': p + 'level' }, BG.fmt(S.over_free, { name: o.gardenName })) : null,
       o.mode !== 'daily' && o.landTitle ? h('div', { 'class': 'bg-over-land', 'data-element-id': p + 'land' }, o.landTitle) : null,
       /* r7.3 (Q364, Q365): w grze klasycznej kropelki kwiatka (0–2) przechodzą do następnej gry — panel pokazuje zebrane krople
          i „2 z 3 kropelek — dokończ w następnej grze”, gdy są; wyzwanie dnia ma własny kwiatek od zera w każdym podejściu (bez wiersza). */
@@ -1178,7 +1254,7 @@
        w kroku „Pełne podlanie!” kwiatek wskaźnika rozkwita (BG.fwPill) przez czas karty, potem zaczyna od nowa;
        nowy poziom (tło, etykieta) — gdy zaczyna się krok poziomu (o.onLevelStep). */
     var queue = [], running = false;
-    function cardEl(spec) { return BG.moveCard({ S: S, loc: loc, step: spec.step, praise: spec.praise, points: spec.points, gain: spec.gain, dropsAfter: spec.dropsAfter, count: spec.count, score: spec.score, level: spec.level, cansGain: spec.cansGain, ids: cardIds }); }
+    function cardEl(spec) { return BG.moveCard({ S: S, loc: loc, step: spec.step, praise: spec.praise, points: spec.points, lv: spec.lv, greened: spec.greened, monoColor: spec.monoColor, gain: spec.gain, dropsAfter: spec.dropsAfter, count: spec.count, score: spec.score, level: spec.level, cansGain: spec.cansGain, ids: cardIds }); }
     function enqueue(steps) { queue = queue.concat(steps); if (!running) nextStep(); }
     function nextStep() {
       cardNow = null;
@@ -1465,6 +1541,7 @@
       /* r7.3 (Q356, Q360): kroki tego ruchu na koniec kolejki komunikatów (najwyżej 4: punkty → kropelki albo Pełne podlanie → rekord → poziom). */
       var ms = o.milestones ? o.milestones(st, before, x) : {};
       ms.empty = emptyPts;
+      ms.lv = !!o.onLevelCheck;
       var steps = BG.stepsFor(mv, ms);
       if (o.cans) steps.forEach(function (s) { if (s.step === 'full') s.cansAfter = st.cans; });
       /* r7.3 (Q366, Q367): Pusta grządka to karta 4 jak każda inna — kolejka startuje od razu. */

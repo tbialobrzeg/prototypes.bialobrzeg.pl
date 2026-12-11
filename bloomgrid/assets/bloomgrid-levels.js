@@ -226,8 +226,10 @@
     var body = [], actions;
     if (win) {
       var rr = BG.ratingRow(o.rating, p + '.rating'); rr.setAttribute('aria-label', BG.fmt(S.rating_sr, { r: o.rating }));
-      body.push(h('div', { 'class': 'bg-result-level', 'data-element-id': p + '.garden' }, o.gardenName), rr,
-        h('div', { 'class': 'bg-result-score', 'data-element-id': p + '.score' }, h('small', {}, S.score), BG.num(o.score, loc)),
+      /* r9.5 (rezygnacja z punktów): tytuł „Poziom n ukończony!” zostaje (spójny z mapą i panelem „Prawie!”), podtytuł mówi, co gracz
+         zrobił z ogrodem — „Ogród ożywiony!” (cel ziemi), „Bukiet zebrany!” (kolory), „Grządka uprzątnięta!” (Pusta grządka) — zamiast nazwy
+         ogrodu (jest w etykiecie poziomu nad planszą); bez wyniku; „Rozsiane nasiona: N”, gdy w worku zostały nasiona. */
+      body.push(h('div', { 'class': 'bg-result-level is-sub', 'data-element-id': p + '.subtitle' }, S['win_sub_' + (o.goalKind || 'green')] || S.win_sub_green), rr,
         o.seedsLeft ? h('div', { 'class': 'bg-result-seeds', 'data-element-id': p + '.seeds' }, BG.fmt(S.win_seeds, { n: o.seedsLeft })) : null);
       actions = [BG.button({ elementId: p + '.next', variant: 'primary', label: S.next, interactionId: ip + '.next', action: 'tap', expected: o.nextExpected || 'scena przejścia na mapie, potem karta celu następnego poziomu (po poziomie 10: mapa z „Kolejne ogrody wkrótce”)', onClick: o.onNext }),
         BG.button({ elementId: p + '.again', variant: 'secondary', label: S.again, interactionId: ip + '.again', action: 'tap', expected: 'nowa próba tego samego poziomu: ta sama plansza, nowe losowe klocki; karta celu; ocena zostaje najlepsza z prób', onClick: o.onAgain })];

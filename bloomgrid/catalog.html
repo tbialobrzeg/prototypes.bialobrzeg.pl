@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — katalog komponentów r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r94">
-<script src="assets/bloomgrid-rules.js?v=r94"></script>
-<script src="assets/bloomgrid-ui.js?v=r94"></script>
-<script src="assets/bloomgrid-levels.js?v=r94"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r95">
+<script src="assets/bloomgrid-rules.js?v=r95"></script>
+<script src="assets/bloomgrid-ui.js?v=r95"></script>
+<script src="assets/bloomgrid-levels.js?v=r95"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -214,12 +214,18 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       var Pk = function (place, k, mono, empty) { var lines = BGRules.X * Math.pow(3, k - 1); return { place: 0, cleared: k, lines: lines, full: 0, mono: mono || 0, empty: empty || 0, total: lines + (mono || 0) + (empty || 0) }; };
       var items = [
         /* r7.4 (Q394–Q402): liczby z reguł punktacji (X = 80; linie X·3^(k−1), Kolorowa rabata +9X, Pusta grządka max(12X, 6X × poziom), rekord wielokrotnością X); wygląd kart bez zmian. */
-        ['1', 'punkty', { points: Pk(0, 1) }],
-        ['2', 'punkty z pochwałą', { praise: 'wonderful', points: Pk(3, 3) }],
-        ['3', 'Kolorowa rabata', { praise: 'flowerbed', points: Pk(0, 1, 720) }],
+        /* r9.5 (rezygnacja z punktów): karta mówi o kwiatach i rabatach; bukiet rośnie z liczbą rabat (1–5), Kolorowa rabata — bukiet jednego koloru. */
+        ['1', '1 rabata — bukiet z 1 kwiatem', { points: Pk(0, 1) }],
+        ['2', '2 rabaty — „Świetnie!”', { praise: 'great', points: Pk(0, 2) }],
+        ['2b', '3 rabaty — „Wspaniale!”', { praise: 'wonderful', points: Pk(3, 3) }],
+        ['2c', '4 rabaty — „Cudownie!”', { praise: 'amazing', points: Pk(0, 4) }],
+        ['2d', '5 rabat — „Rajski ogród!”', { praise: 'paradise', points: Pk(0, 5) }],
+        ['2e', 'poziom z celem — 2 rabaty, ziemia ożywa', { praise: 'great', points: Pk(0, 2), lv: true, greened: 5 }],
+        ['3', 'Kolorowa rabata — bukiet maków', { praise: 'flowerbed', points: Pk(0, 1, 720), monoColor: 'poppy' }],
+        ['3b', 'Kolorowa rabata na poziomie — sam nagłówek', { praise: 'flowerbed', points: Pk(0, 1, 720), monoColor: 'drop', lv: true }],
         ['4', 'Pusta grządka', { points: Pk(0, 2, 0, 960) }],
         ['5', 'kropelki', { step: 'drops', gain: 2 }],
-        ['7', 'nowy rekord dnia (tylko wyzwanie dnia, r8.5)', { step: 'record', score: 4880 }],
+        ['7', 'nowy rekord dnia (tylko wyzwanie dnia, r8.5)', { step: 'record', score: 488 }],
         /* r8: karta 8 z nazwą ogrodu i wycinkami map ogrodów; karta 9 (Pełne podlanie → +1 Konewka) zastępuje kartę 6 „+480”. */
         ['8', 'nowy poziom', { step: 'level', level: lvObj(8, S) }],
         ['9', 'Pełne podlanie → Konewka', { step: 'full', count: 1, cansGain: 1 }],
@@ -228,7 +234,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
          Domyślnie klatka szczytowa (do zrzutu); „▶” odtwarza wejście i efekt karty (klasa is-play przez data-duration-ms). */
       var card = function (it, size) {
         var nr = it[0], o = it[2], id = 'specimen.move-card.' + nr + '-' + size;
-        return BG.moveCard({ S: S, loc: loc, step: o.step || 'points', praise: o.praise || null, points: o.points, gain: o.gain, dropsAfter: o.dropsAfter, count: o.count, score: o.score, level: o.level, cansGain: o.cansGain,
+        return BG.moveCard({ S: S, loc: loc, step: o.step || 'points', praise: o.praise || null, points: o.points, gain: o.gain, dropsAfter: o.dropsAfter, count: o.count, score: o.score, level: o.level, cansGain: o.cansGain, lv: o.lv, greened: o.greened, monoColor: o.monoColor,
           ids: { card: id + (o.cansGain === 0 ? '-full' : ''), praise: id + '.head', points: id + '.num', drops: id + '.head', full: id + '.head', level: id + '.head', record: id + '.head' } });
       };
       var play = function (el) { el.classList.remove('is-play'); void el.offsetWidth; el.classList.add('is-play'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('is-play'); }, +el.getAttribute('data-duration-ms')); };
@@ -365,7 +371,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
         ['component.button', 'panel końca gry, pauza, samouczek (przyciski okien), komunikaty błędów'],
         ['component.score-display', 'wynik (score) w obu trybach; rekord dnia (record) tylko w nagłówku wyzwania dnia (r8.5)'],
         ['component.sound-toggle', 'ekran startowy (prawy górny róg), nagłówek gry: wyzwanie dnia — lewa grupa, gra klasyczna — prawy róg (r8.5)'],
-        ['wiersz różnicy panelu końca (.bg-over-gap)', 'component.game-over-panel: element.game.over.record-gap (wyzwanie dnia, warianty gap / tied) i element.game.over.level-gap (gra klasyczna, wariant level, r8.5)'],
+        ['wiersz różnicy panelu końca (.bg-over-gap)', 'component.game-over-panel: element.game.over.record-gap (wyzwanie dnia, warianty gap / tied); r9.5 poprawka (Q-N4-14): element.game.over.level-gap usunięty — Wolna grządka nie ma poziomów'],
         ['component.combo-badge', 'pasek gry (classic i daily), samouczek Konewki; wariant with-can z przyciskiem Konewki'],
         ['component.watering-can-icon', 'przycisk Konewki, BG.fx.pour (gra, samouczek), karta 5, karta 9, r8.4: komunikat brak ruchu z Konewkami'],
         ['component.no-moves-step', 'krok końca gry (wariant domyślny) i r8.4 brak ruchu z Konewkami (wariant with-cans) — jedna tabliczka, jedno miejsce nad trójką'],
@@ -616,14 +622,16 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
     /* r6: component.level-label (Q147, Q151, Q152) */
     root.append(section('component.level-label', 'Etykieta poziomu',
       'Środek nagłówka gry klasycznej (to samo miejsce i ta sama budowa w dwóch wierszach co nazwa trybu wyzwania dnia): „' + BG.fmt(S.level, { n: 3 }) + '” i nazwa motywu tła poziomu. Poziom wynika z wyniku, nie jest osobno zapisywany (Q153): poziom = 1 + liczba osiągniętych progów 300, 800, 2000, 3500, 6000, 9000, dalej co 4000 (13&nbsp;000, 17&nbsp;000, …) — Q197. Wyzwanie dnia nie ma poziomów i tej etykiety.',
-      [['Warianty', 'Jeden. Treść: <code>level</code> (liczba) i <code>motif</code> (klucz z kręgu, <code>data-level</code>, <code>data-motif</code>).'],
+      [['Warianty', 'r9.5 poprawka (R-2.11, Q-N4-14): <code>data-variant="level"</code> — próba poziomu, „Poziom L · ogród”; <code>data-variant="free"</code> — Wolna grządka, „' + S.home_free + ' · ogród” z ogrodem pozycji podróży poziomu bieżącego (R-9.19), bez numeru. Treść: <code>level</code>, nazwa ogrodu, <code>data-garden</code>, <code>data-land</code>.'],
        ['Wygląd', 'Kremowa tabliczka jak wynik i rekord (<code>rgba(255,246,226,.92)</code>, wystaje 4 px w pionie i 12 px w bok); „Poziom n” 16 px / 800 <code>#2A1C10</code>, nazwa motywu 12,5 px / 700 <code>#5A4630</code> w jednym wierszu (nazwy motywów mają do 14 znaków, żeby zmieściły się na mobile-compact); interlinia 1,15. mac-wide: 18 / 14 px. Kontrast ≥ 6,9:1 na każdym tle.'],
-       ['Zmiana poziomu', 'Przy awansie etykieta od razu pokazuje nowy poziom i motyw z animacją <code>fx-pop</code> 250 ms (reduced-motion: przezroczystość 150 ms); równocześnie przenikanie tła (<a href="#foundation.motion">foundation.motion</a> 11) i wpis „' + S.card_level_head + ' 3” w karcie ruchu (r7.3, zamiast plakietki awansu).'],
+       ['Zmiana poziomu', 'r9.5 poprawka (Q-N4-14, R-9.17): brak — Wolna grządka nie ma awansu, a w próbie poziomu poziom jest stały; etykieta nie zmienia się w trakcie gry.'],
        ['Stany interakcji', 'Brak.'],
        ['Rola i nazwa dostępna', 'Zwykły tekst czytany „' + BG.fmt(S.level, { n: 3 }) + ': ' + S.motifs['dawn-meadow'] + '” (dwukropek tylko dla czytnika). Awans ogłasza karta ruchu (<code>role="status"</code>); etykieta nie ogłasza drugi raz.'],
        ['Responsywność', 'mac-wide: środek nagłówka, dwa wiersze jak w r6. r7 (Q232): telefony (także w poziomie) — wiersz 24 px pod nagłówkiem, jedna linia „' + BG.fmt(S.level, { n: 2504 }) + ' · ' + S.motifs['garden-dusk'] + '” (14 / 13 px) na tabliczce 20 px (≥ 2 px od tabliczki wyniku), wyśrodkowana; nie zawija się, a gdy brak miejsca, nazwa ogrodu skraca się wielokropkiem. Wstęga wyzwania dnia w tym samym wierszu: „' + S.mode_daily + ' · ' + S.daily_date + '”.']],
       /* r8: nazwa ogrodu podróży zamiast motywu; najdłuższa nazwa — „Ostrokrzewowy dziedziniec” (poziom 51–55). */
-      [1, 7, 24, 53, 80].map(function (L) { var p = BG.journeyPos(W, L); return spm('poziom ' + L, BG.landName(S, p.land), h('div', { style: { padding: '8px 24px' } }, BG.levelLabel({ S: S, elementId: 'catalog.level.' + L, level: L, gardenName: BG.gardenName(S, p.garden), gardenId: p.garden.id, landId: p.land.id }).el)); })));
+      [1, 7, 24, 53, 80].map(function (L) { var p = BG.journeyPos(W, L); return spm('poziom ' + L, BG.landName(S, p.land), h('div', { style: { padding: '8px 24px' } }, BG.levelLabel({ S: S, elementId: 'catalog.level.' + L, level: L, gardenName: BG.gardenName(S, p.garden), gardenId: p.garden.id, landId: p.land.id }).el)); })
+      /* r9.5 poprawka (R-2.11, Q-N4-14): wariant free (data-variant="free") — Wolna grządka: „Wolna grządka · ogród” pozycji podróży z R-9.19 (poziomy 1–10), bez numeru poziomu. */
+        .concat([1, 6, 10].map(function (L) { var p = BG.journeyPos(W, L); return spm('Wolna grządka, pozycja poziomu ' + L, BG.landName(S, p.land), h('div', { style: { padding: '8px 24px' } }, BG.levelLabel({ S: S, elementId: 'catalog.level-free.' + L, level: L, free: true, gardenName: BG.gardenName(S, p.garden), gardenId: p.garden.id, landId: p.land.id }).el)); }))));
 
     /* r7.3 (Q342): component.level-up-badge usunięty — awans jest wpisem karty ruchu (component.move-card). */
 
@@ -647,7 +655,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
           spm('pause — nieaktywna', 'disabled, aria-disabled, szara 55%', BG.iconButton({ elementId: 'catalog.icon-button.pause-disabled', variant: 'pause', icon: 'pause', label: S.pause_label, text: S.pause_label, disabled: true }))])));
 
     /* component.menu-button */
-    var meta = { cont: BG.fmt(S.meta_saved, { n: BG.num(1240, loc) }), rec: BG.fmt(S.meta_new_level, { n: '24' }), daily: BG.fmt(S.meta_daily, { date: S.daily_date, n: BG.num(C.records.daily, loc) }) };
+    var meta = { cont: BG.fmt(S.meta_saved, { n: BG.num(124, loc) }), rec: BG.fmt(S.meta_new_level, { n: '24' }), daily: BG.fmt(S.meta_daily, { date: S.daily_date, n: BG.num(C.records.daily, loc) }) };
     root.append(section('component.menu-button', 'Przycisk menu startowego',
       'Duży przycisk ekranu startowego: etykieta trybu i wiersz informacji (poziom startu nowej gry, rekord dnia, zapisany wynik). r8.5 (Q535 a): gra klasyczna nie ma rekordu — wiersz informacji „' + S.new_game + '” mówi, od którego poziomu zacznie się nowa gra („' + BG.fmt(S.meta_new_level, { n: '24' }) + '”: najwyższy osiągnięty poziom, Q418; przy pierwszym uruchomieniu „' + BG.fmt(S.meta_new_level, { n: '1' }) + '”); „' + S.daily + '” pokazuje rekord wyzwania bieżącej daty.',
       [['Warianty', '<ul><li><code>primary</code> — błyszcząca zielona pigułka (<code>assets/img/btn-primary.webp</code>), ciemnozielony tekst <code>#123F14</code> (5,7:1); pierwsza akcja ekranu: „' + S.continue + '”, gdy jest zapisana gra, w przeciwnym razie „' + S.new_game + '”</li><li><code>secondary</code> — kremowa pigułka z zieloną obwódką (<code>btn-secondary.webp</code>), tekst <code>#2A1C10</code> (12,3:1)</li></ul>'],
@@ -693,36 +701,36 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
     /* component.game-over-panel */
     function over(id, o) { return h('div', { 'class': 'cat-cardbox', 'data-game-mode': o.mode === 'daily' ? 'daily' : null }, BG.gameOverPanel(Object.assign({ elementId: id, prefix: id + '.', S: S, loc: loc, scrim: false }, o))); }
     root.append(section('component.game-over-panel', 'Panel końca gry',
-      'Szablon końca gry obu trybów (R-3.4): wynik, „' + S.play_again + '” i „' + S.to_home + '”; w grze klasycznej droga do następnego poziomu, poziom i kraina, w wyzwaniu dnia rekord dnia, „' + S.new_record + '” przy pobiciu i informacja o ciągu. r8.5 (Q535 a): gra klasyczna nie ma rekordu — panel classic bez wiersza rekordu, „Nowy rekord” i różnicy do rekordu. Panel leży nad planszą na zasłonie; końcowa plansza jest pod nią widoczna.',
+      'Szablon końca gry obu trybów (R-3.4): wynik, „' + S.play_again + '” i „' + S.to_home + '”; w Wolnej grządce „' + S.home_free + ' · ogród” i kraina (r9.5 poprawka: bez poziomów), w wyzwaniu dnia rekord dnia, „' + S.new_record + '” przy pobiciu i informacja o ciągu. r8.5 (Q535 a): gra klasyczna nie ma rekordu — panel classic bez wiersza rekordu, „Nowy rekord” i różnicy do rekordu. Panel leży nad planszą na zasłonie; końcowa plansza jest pod nią widoczna.',
       [['Parametry szablonu', table(['parametr', 'wartości', 'skutek'], [
          ['<code>mode</code>', 'classic | daily', 'tytuł: classic — „' + S.game_over + '” (r5: bez nazwy trybu, tryb domyślny, Q107); daily — „' + S.game_over + ' · ' + S.mode_daily + '”'],
          ['<code>score</code>', '0–9 999 999', 'duża liczba 54 px'],
          ['<code>record</code>', 'liczba, tylko daily', '„' + S.record_daily + ' N” (<code>element.game.over.record</code>) pod wynikiem: rekord dnia po tym podejściu (przy nowym rekordzie równy wynikowi). Gra klasyczna: bez wiersza (r8.5)'],
          ['<code>newRecord</code>', 'true | false, tylko daily', 'visible: plakietka z gwiazdką „' + S.new_record + '” (<code>element.game.over.new-record</code>) nad wynikiem; hidden: brak. Na żywo przy nowym rekordzie dnia deszcz płatków na karcie, 1 s (animacja 8). Gra klasyczna: nigdy (r8.5)'],
-         ['<code>recordBefore</code> (r5, Q130), tylko daily', 'rekord dnia sprzed podejścia', 'wynik &lt; rekord: „' + BG.fmt(S.record_gap, { n: BG.num(820, loc) }) + '” (<code>element.game.over.record-gap</code>, <code>data-variant="gap"</code>, grupowanie cyfr jak R-2.5); wynik = rekord: „' + S.record_tied + '” (<code>data-variant="tied"</code>); nowy rekord dnia: bez tej linii (jest „' + S.new_record + '”); podejście innego dnia (<code>new-available</code>, R-3.6): bez tej linii'],
-         ['<code>level</code> (r8.5, Q535 a), tylko classic', 'poziom n osiągnięty w tej grze', '„' + BG.fmt(S.over_level_gap, { n: '7', d: BG.num(720, loc) }) + '” (<code>element.game.over.level-gap</code>, <code>data-variant="level"</code>) w miejscu różnicy do rekordu, pod wynikiem: N = próg poziomu n + 1 (800 × n, R-2.11) minus wynik, zawsze 80…800 (wynik jest wielokrotnością 80); poziom n + 1 jako liczba, grupowanie cyfr jak R-2.5. Ten sam wiersz co różnica do rekordu dnia (<code>.bg-over-gap</code>: 16 px / 800 <code>#2A1C10</code>) — jeden komponent, inny wariant i ID'],
-         ['<code>level</code>, <code>gardenName</code>, <code>landTitle</code> (r6, Q152; r8)', 'tylko classic', '„' + BG.fmt(S.over_level, { n: 6, name: BG.gardenName(S, BG.journeyPos(W, 6).garden) }) + '” (<code>element.game.over.level</code>, 15 px / 700 <code>#5A4630</code>, 7,7:1) i kraina (<code>element.game.over.land</code>) pod drogą do następnego poziomu, nad przyciskami; wyzwanie dnia bez tych linii'],
+         ['<code>recordBefore</code> (r5, Q130), tylko daily', 'rekord dnia sprzed podejścia', 'wynik &lt; rekord: „' + BG.fmt(S.record_gap, { n: BG.num(82, loc) }) + '” (<code>element.game.over.record-gap</code>, <code>data-variant="gap"</code>, grupowanie cyfr jak R-2.5); wynik = rekord: „' + S.record_tied + '” (<code>data-variant="tied"</code>); nowy rekord dnia: bez tej linii (jest „' + S.new_record + '”); podejście innego dnia (<code>new-available</code>, R-3.6): bez tej linii'],
+         ['(r9.5 poprawka, Q-N4-14)', 'tylko classic', 'bez wiersza drogi do poziomu („Do poziomu n brakuje…”, <code>element.game.over.level-gap</code> usunięty): Wolna grządka nie ma poziomów (R-9.17)'],
+         ['<code>gardenName</code>, <code>landTitle</code> (r6, Q152; r8; r9.5 poprawka R-2.11)', 'tylko classic', '„' + BG.fmt(S.over_free, { name: BG.gardenName(S, BG.journeyPos(W, 1).garden) }) + '” (<code>element.game.over.level</code>, 15 px / 700 <code>#5A4630</code>, 7,7:1) — ogród pozycji podróży Wolnej grządki (R-9.19), i kraina (<code>element.game.over.land</code>) pod wynikiem, nad przyciskami; wyzwanie dnia bez tych linii'],
          ['<code>drops</code> (r7.3, Q364, Q365)', '0–2, tylko classic', 'gdy &gt; 0: „' + BG.fmt(S.over_drops, { d: 2 }) + '” z trzema kroplami (pełne = zebrane), <code>element.game.over.drops</code>, 14 px / 700 <code>#145C9E</code>, pod krainą; kropelki gry klasycznej przechodzą do następnej gry; wyzwanie dnia ma własny kwiatek od zera w każdym podejściu — bez wiersza'],
          ['powód końca (r5, Q130)', 'stały', '„' + S.over_reason + '” (<code>element.game.over.reason</code>, z ikoną przekreślonego koła) pod tytułem, we wszystkich wariantach, także po podejściu innego dnia; opis dostępny panelu (<code>aria-describedby</code>)'],
          ['<code>dailyInfo</code>', 'until-midnight | new-available (tylko daily)', '„' + S.daily_until_midnight + '” albo, gdy data zmieniła się od rozpoczęcia podejścia, „' + S.daily_new_available + '”. Przy <code>new-available</code> panel nie pokazuje wiersza rekordu ani „' + S.new_record + '” — podejście zakończone innego dnia nie zmienia rekordu (R-3.6, Q44)']])],
-       ['Kolejność wierszy', '<ul><li>classic: tytuł, powód, wynik, „' + BG.fmt(S.over_level_gap, { n: '7', d: BG.num(720, loc) }) + '”, „Poziom n · ogród”, kraina, kropelki (gdy są), przyciski</li><li>daily: tytuł, powód, „' + S.new_record + '” (gdy jest), wynik, „' + S.record_daily + ' N”, różnica albo „' + S.record_tied + '” (gdy jest), informacja o ciągu, przyciski</li></ul>'],
+       ['Kolejność wierszy', '<ul><li>classic: tytuł, powód, wynik, „' + S.home_free + ' · ogród”, kraina, kropelki (gdy są), przyciski</li><li>daily: tytuł, powód, „' + S.new_record + '” (gdy jest), wynik, „' + S.record_daily + ' N”, różnica albo „' + S.record_tied + '” (gdy jest), informacja o ciągu, przyciski</li></ul>'],
        ['Interakcje', table(['Element', 'action', 'expected_effect'], [
-         ['„' + S.play_again + '” (<code>element.game.over.play-again</code>, <code>interaction.game.over.play-again</code>), classic', 'tap / klik', 'wejście do poziomu (<code>element.game.level-entry</code>), potem nowa gra klasyczna od progu najwyższego poziomu (<code>game.journey-level-*</code>, Q418); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)'],
+         ['„' + S.play_again + '” (<code>element.game.over.play-again</code>, <code>interaction.game.over.play-again</code>), classic', 'tap / klik', 'navigate <code>game.classic-start</code>: nowa Wolna grządka w tej samej pozycji podróży (R-9.19), bez sceny wejścia (r9.5 poprawka); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)'],
          ['jw., daily', 'tap / klik', 'navigate <code>game.daily-start</code>: nowe podejście od pierwszej trójki ciągu bieżącej daty'],
          ['„' + S.to_home + '” (<code>element.game.over.to-home</code>, <code>interaction.game.over.to-home</code>)', 'tap / klik', 'navigate <code>screen.home</code> (z aktualnym rekordem dnia i poziomem)']])],
        ['Stany interakcji', 'Fokus startuje na „' + S.play_again + '”. Escape i zasłona: brak efektu (gra się skończyła, trzeba wybrać akcję).'],
        ['Rola i nazwa dostępna', '<code>dialog</code>, <code>aria-modal="true"</code>, nazwa z tytułu.'],
        ['Nagłówek ekranu pod panelem', 'Wyzwanie dnia: rekord dnia w nagłówku zgadza się z panelem — przy <code>newRecord=true</code> pokazuje nowy rekord; przy <code>new-available</code> rekordu w nagłówku nie ma (tytuł trybu z datą zostaje). Gra klasyczna: nagłówek bez rekordu.'],
-       ['Responsywność', 'Karta do 380 px (mac-wide do 460 px); telefony: przyciski w kolumnie, mac-wide: w rzędzie, etykiety w jednym wierszu. Informacja dnia zawija się. Wiersz drogi do poziomu w jednym wierszu na każdym targecie (najdłuższy „' + BG.fmt(S.over_level_gap, { n: '12 501', d: BG.num(800, loc) }) + '”).']],
-      [spm('classic', 'duże N: wynik 4080, poziom 6 → „' + BG.fmt(S.over_level_gap, { n: '7', d: BG.num(720, loc) }) + '”', over('catalog.over.classic', { mode: 'classic', score: 4080, level: BG.levelOf(4080), gardenName: BG.gardenName(S, BG.journeyPos(W, BG.levelOf(4080)).garden), landTitle: BG.landTitle(S, BG.journeyPos(W, BG.levelOf(4080)).land), drops: 2 })),
-       spm('classic', 'małe N: wynik 4720 → „' + BG.fmt(S.over_level_gap, { n: '7', d: BG.num(80, loc) }) + '”', over('catalog.over.classic-near', { mode: 'classic', score: 4720, level: BG.levelOf(4720), gardenName: BG.gardenName(S, BG.journeyPos(W, BG.levelOf(4720)).garden), landTitle: BG.landTitle(S, BG.journeyPos(W, BG.levelOf(4720)).land) })),
-       spm('daily', 'until-midnight, różnica do rekordu dnia', over('catalog.over.daily', { mode: 'daily', score: 2160, record: C.records.daily, recordBefore: C.records.daily, dailyInfo: 'until-midnight' })),
-       spm('daily', 'rekord dnia wyrównany', over('catalog.over.daily-tied', { mode: 'daily', score: 2960, record: 2960, recordBefore: 2960, dailyInfo: 'until-midnight' })),
+       ['Responsywność', 'Karta do 380 px (mac-wide do 460 px); telefony: przyciski w kolumnie, mac-wide: w rzędzie, etykiety w jednym wierszu. Informacja dnia zawija się.']],
+      [spm('classic', 'Wolna grządka, pozycja poziomu 1, 408 kwiatów, 2 kropelki', over('catalog.over.classic', { mode: 'classic', score: 408, gardenName: BG.gardenName(S, BG.journeyPos(W, 1).garden), landTitle: BG.landTitle(S, BG.journeyPos(W, 1).land), drops: 2 })),
+       spm('classic', 'Wolna grządka, pozycja poziomu 6, 472 kwiaty', over('catalog.over.classic-near', { mode: 'classic', score: 472, gardenName: BG.gardenName(S, BG.journeyPos(W, 6).garden), landTitle: BG.landTitle(S, BG.journeyPos(W, 6).land) })),
+       spm('daily', 'until-midnight, różnica do rekordu dnia', over('catalog.over.daily', { mode: 'daily', score: 216, record: C.records.daily, recordBefore: C.records.daily, dailyInfo: 'until-midnight' })),
+       spm('daily', 'rekord dnia wyrównany', over('catalog.over.daily-tied', { mode: 'daily', score: 296, record: 296, recordBefore: 296, dailyInfo: 'until-midnight' })),
        spm('daily', 'newRecord=true · odtwórz deszcz płatków', (function () {
-         var box = over('catalog.over.daily-record', { mode: 'daily', score: 3280, record: 3280, newRecord: true, recordBefore: C.records.daily, dailyInfo: 'until-midnight' });
+         var box = over('catalog.over.daily-record', { mode: 'daily', score: 328, record: 328, newRecord: true, recordBefore: C.records.daily, dailyInfo: 'until-midnight' });
          return h('div', {}, box, replayBtn(function () { BG.fx.rain(box.querySelector('.bg-card'), BG.fx.reduced()); }));
        })()),
-       spm('daily', 'new-available: bez rekordu, bez różnicy i bez „' + S.new_record + '”; powód zostaje', over('catalog.over.daily-new', { mode: 'daily', score: 3310, recordBefore: C.records.daily, dailyInfo: 'new-available' }))]));
+       spm('daily', 'new-available: bez rekordu, bez różnicy i bez „' + S.new_record + '”; powód zostaje', over('catalog.over.daily-new', { mode: 'daily', score: 331, recordBefore: C.records.daily, dailyInfo: 'new-available' }))]));
 
     /* component.alert */
     root.append(section('component.alert', 'Komunikat błędu',
@@ -817,8 +825,8 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       return b;
     }
     function moveDemo(id, rows, slotPiece, r, c, label) {
-      var b = miniBoard(id, rows), st0 = { board: BGRules.parseBoard(rows), tray: [slotPiece, null, null], score: 4210, drops: 0 };
-      var sc = BG.scoreDisplay({ variant: 'score', label: S.score, value: 4210, loc: loc, elementId: id + '.score' });
+      var b = miniBoard(id, rows), st0 = { board: BGRules.parseBoard(rows), tray: [slotPiece, null, null], score: 421, drops: 0 };
+      var sc = BG.scoreDisplay({ variant: 'score', label: S.score, value: 421, loc: loc, elementId: id + '.score' });
       sc.el.style.setProperty('--score-fs', '30px');
       var strip = h('div', { 'class': 'cat-strip' });
       /* r7.3: karta ruchu zamiast pochwały nad planszą i punktów w pasku. */
@@ -904,7 +912,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
        spm('12', 'Pusta grządka: karta 4, doliczanie wyniku, nowa trójka po 1,9 s (stuknięcie po 0,6 s pomija)', (function () {
          var gE = BG.geometry(narrow ? { width: Math.min(393, ctg.width - 40), height: 800 } : { width: 393, height: 852 });
          var bE = BG.board({ geo: gE, S: S, elementId: 'catalog.motion.empty', elementPrefix: 'catalog.motion.empty.' });
-         var scE = BG.scoreDisplay({ variant: 'score', label: S.score, value: 7680, loc: loc, elementId: 'catalog.motion.empty.score' });
+         var scE = BG.scoreDisplay({ variant: 'score', label: S.score, value: 768, loc: loc, elementId: 'catalog.motion.empty.score' });
          scE.el.style.setProperty('--score-fs', '30px');
          var tE = BG.tray({ geo: gE, S: S, elementId: 'catalog.motion.empty.tray' }); tE.el.style.width = (3 * gE.slotPx + 2 * gE.slotGap) + 'px';
          var deal = [{ shape: 't4-up', color: 'poppy' }, { shape: 'square2', color: 'drop' }, { shape: 'line3-h', color: 'sun' }];
@@ -955,12 +963,11 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.combo', 'screen.game', 'r6 (Q175): stan po ruchu z czyszczeniem przy Podlewaniu z 1 kropelką; r7.3 (Q362): seria usunięta — karta punktów bez „Podlewanie +N” (ID stanu bez zmian)'],
       ['game.save-error', 'screen.game', 'wznowiona gra z komunikatem „' + S.save_error + '” (R-4.5)'],
       ['game.crash', 'screen.game', 'pasek „' + S.crash + '” na zasłonie (R-5.3)'],
-      ['game.over-classic', 'screen.game', 'panel końca gry, classic; powód końca i (r8.5) „' + BG.fmt(S.over_level_gap, { n: '7', d: BG.num(720, loc) }) + '” bez rekordu, pod panelem przygaszona plansza i oznaczona trójka; r7.3 (Q364): „' + BG.fmt(S.over_drops, { d: 2 }) + '”'],
+      ['game.over-classic', 'screen.game', 'panel końca gry, classic; powód końca, wynik w kwiatach, „' + S.home_free + ' · ogród” i kraina (r9.5 poprawka: bez drogi do poziomu), pod panelem przygaszona plansza i oznaczona trójka; r7.3 (Q364): „' + BG.fmt(S.over_drops, { d: 2 }) + '”'],
       ['game.over-classic.en', 'screen.game', 'jw. po angielsku'],
-      ['game.over-classic-near-level', 'screen.game', 'r8.5: classic, małe N — wynik 4720, „' + BG.fmt(S.over_level_gap, { n: '7', d: BG.num(80, loc) }) + '” (zastępuje game.over-classic-new-record i game.over-classic-tied)'],
-      ['game.over-daily', 'screen.game', 'daily, until-midnight; r5: powód końca i „' + BG.fmt(S.record_gap, { n: BG.num(820, loc) }) + '”'],
+      ['game.over-daily', 'screen.game', 'daily, until-midnight; r5: powód końca i „' + BG.fmt(S.record_gap, { n: BG.num(82, loc) }) + '”'],
       ['game.over-daily.en', 'screen.game', 'jw. po angielsku'],
-      ['game.over-daily-new-record', 'screen.game', 'r8.5: daily, „' + S.new_record + '” nad wynikiem 3280, „' + S.record_daily + ' 3280”; na żywo deszcz płatków'],
+      ['game.over-daily-new-record', 'screen.game', 'r8.5: daily, „' + S.new_record + '” nad liczbą 328, „' + S.record_daily + ' 328”; na żywo deszcz płatków'],
       ['game.over-daily-new-record.en', 'screen.game', 'r8.5: jw. po angielsku'],
       ['game.over-daily-tied', 'screen.game', 'r8.5: daily, „' + S.record_tied + '” (wynik 2960 równy rekordowi dnia, Q130)'],
       ['game.over-daily-new-day', 'screen.game', 'daily, new-available: wynik bez rekordu i bez „' + S.new_record + '” (R-3.6); nagłówek bez rekordu dnia, tytuł z datą zostaje; powód końca zostaje, różnicy do rekordu brak'],
@@ -976,7 +983,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.level-5', 'screen.game', 'r6: poziom 5, tło <code>garden-dusk</code>, wynik 3920 (r7.4) — w user_preview ruch z linią, który da co najmniej 80 punktów, daje awans na poziom 6 z przenikaniem tła'],
       ['game.level-6', 'screen.game', 'r6: poziom 6, tło <code>firefly-night</code>, wynik 4480 (r7.4)'],
       ['game.level-up-praise', 'screen.game', 'stan po ruchu z linią jednego koloru i awansem na poziom 4: r7.3 — ostatni krok kolejki, karta „' + S.card_level_head + '” / 4 / „' + S.motifs.hedge + '” (wcześniej „' + S.praise_flowerbed + '”)'],
-      ['game.empty-garden', 'screen.game', 'r7.4 (Q394–Q402): ruch na poziomie 6 opróżnia planszę (1 linia), wynik 4560 → 7520: +80 i premia „' + BG.fmt(S.card_empty, { n: BG.num(2880, loc) }) + '” (max(12X, 6X × 6) = 36X); klatka: karta 4, miejsca trójki puste (trójka po 1900 ms, Q241); awans 6 → 10 w ostatniej karcie'],
+      ['game.empty-garden', 'screen.game', 'r7.4 (Q394–Q402): ruch na poziomie 6 opróżnia planszę (1 linia), wynik 4560 → 7520: +80 i premia „' + BG.fmt(S.card_empty, { n: BG.num(288, loc) }) + '” (max(12X, 6X × 6) = 36X); klatka: karta 4, miejsca trójki puste (trójka po 1900 ms, Q241); awans 6 → 10 w ostatniej karcie'],
       ['game.combo-color', 'screen.game', 'ruch czyszczący linię jednego koloru przy 1 kropelce — r7.3: karta „' + S.praise_flowerbed + '” z rozbiciem zamiast dwóch dopisków i reguły Q203'],
       ['game.music-muted', 'screen.game', 'r7: gra z wyciszoną muzyką (efekty włączone)'],
       ['game.praise-great', 'screen.game', 'r7.3 (Q361): 2 linie naraz — „' + S.praise_2 + '”, potem „' + BG.dropsLabel(S, 1) + '”'],
@@ -984,13 +991,13 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.praise-amazing', 'screen.game', 'r7.3: 4 linie naraz — „' + S.praise_4 + '” / „' + BG.lineLabel(S, 4) + '”, potem karta „' + S.full_watering + '” (3 kropelki)'],
       ['game.praise-paradise', 'screen.game', 'r7.3: 5 linii naraz (kwadrat 3×3) — „' + S.praise_5 + '” / „' + BG.lineLabel(S, 5) + '”, potem karta „' + S.full_watering + '” i 1 kropelka nadmiaru'],
       ['game.flower-bed', 'screen.game', 'r7 (Q234), r7.3: linia jednego koloru — karta „' + S.praise_flowerbed + '” z „' + BG.fmt(S.card_flowerbed, { n: 720 }) + '” (r7.4: +9X)'],
-      ['game.empty-garden-level-up', 'screen.game', 'r7: święto Pustej grządki i awans w tym samym ruchu — r7.4: ruch na poziomie 3, premia max(12X, 6X × 3) = 18X = 1440, wynik 2320 → 3840, awans na poziom 5; r7.3 (Q366, Q367): bez napisu na planszy i płatków przez ekran; kolejka od razu: „' + S.card_empty_head + '” / „+N” / „… · ' + BG.fmt(S.card_empty, { n: BG.num(1440, loc) }) + '”, potem „' + S.card_level_head + '” / 5 / „' + S.motifs['garden-dusk'] + '” z przenikaniem tła (ta klatka)'],
+      ['game.empty-garden-level-up', 'screen.game', 'r7: święto Pustej grządki i awans w tym samym ruchu — r7.4: ruch na poziomie 3, premia max(12X, 6X × 3) = 18X = 1440, wynik 2320 → 3840, awans na poziom 5; r7.3 (Q366, Q367): bez napisu na planszy i płatków przez ekran; kolejka od razu: „' + S.card_empty_head + '” / „+N” / „… · ' + BG.fmt(S.card_empty, { n: BG.num(144, loc) }) + '”, potem „' + S.card_level_head + '” / 5 / „' + S.motifs['garden-dusk'] + '” z przenikaniem tła (ta klatka)'],
       ['game.watering-bud', 'screen.game', 'r7.3 (Q355): Podlewanie z 1 kropelką — pąk, jedna pełna kropla (ID stanu bez zmian; wcześniej ×4)'],
       ['game.watering-flower', 'screen.game', 'r7.3 (Q355): Podlewanie z 2 kropelkami — kwiat, dwie pełne krople'],
       ['game.queue-points', 'screen.game', 'r7.3 (Q356, Q360): kolejka jednego ruchu (3 linie, awans 3 → 4), krok 1 — „' + S.praise_3 + '”, „+720” (r7.4: 1680 → 2400), „' + BG.lineLabel(S, 3) + '”; tło i etykieta jeszcze poziomu 3'],
       ['game.queue-drops', 'screen.game', 'r7.3: ten sam ruch, krok 2 — „' + BG.dropsLabel(S, 2) + '” i „' + S.card_drops_hint + '”; kwiatek przechodzi na 2 kropelki'],
       ['game.queue-level', 'screen.game', 'r7.3: ten sam ruch, krok 4 (ostatni) — „' + S.card_level_head + '” / 4 / „' + S.motifs.hedge + '”, nowe tło i etykieta'],
-      ['game.move-card-record', 'screen.game', 'r8.5: wyzwanie dnia (było: gra klasyczna) — ruch przekracza rekord dnia sprzed podejścia (4700; 4640 → 4880), karta „' + S.new_record + '” / 4880 (Q343, Q535 b)'],
+      ['game.move-card-record', 'screen.game', 'r8.5: wyzwanie dnia (było: gra klasyczna) — ruch przekracza rekord dnia sprzed podejścia (470; 464 → 488), karta „' + S.new_record + '” / 488 (Q343, Q535 b)'],
       ['game.move-card-longest', 'screen.game', 'r8.7: karta punktów z najdłuższym rozbiciem — prostokąt 3×2 czyści 5 linii, jedna jednego koloru, plansza pusta (poziom 30): „Pusta grządka!” / „+21 600” / „5 linii naraz · Kolorowa rabata +720 · Pusta grządka +14 400” (podpis w 2 wierszach, karta 117 px)'],
       ['home.journey-level-7', 'screen.home', 'r8: mapa podróży — poziom 7, Kwietna ściana, ogród 2 z 4, 1 poziom ogrodu ukończony'],
       ['home.journey-level-21', 'screen.home', 'r8: mapa podróży — początek nowej krainy (Letni Różany Ogród, Różana brama)'],

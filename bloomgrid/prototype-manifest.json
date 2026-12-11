@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r9.4",
+  "revision_id": "r9.5",
   "id_migrations": [
     {
       "from": "element.home.new-game",
@@ -17,6 +17,14 @@
     {
       "from": "interaction.home.continue",
       "to": "interaction.home.free-garden"
+    },
+    {
+      "from": "element.game.level-win.garden",
+      "to": "element.game.level-win.subtitle"
+    },
+    {
+      "from": "game.over-classic-near-level",
+      "to": "game.over-classic"
     }
   ],
   "targets": [
@@ -235,10 +243,6 @@
     {
       "state_id": "game.over-classic.en",
       "fixture_id": "english"
-    },
-    {
-      "state_id": "game.over-classic-near-level",
-      "fixture_id": "default"
     },
     {
       "state_id": "game.over-daily",
@@ -585,6 +589,10 @@
     },
     {
       "state_id": "game.level-green-replay",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-praise",
       "fixture_id": "default"
     }
   ]

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r94">
-<script src="assets/bloomgrid-rules.js?v=r94"></script>
-<script src="assets/bloomgrid-ui.js?v=r94"></script>
-<script src="assets/bloomgrid-levels.js?v=r94"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r95">
+<script src="assets/bloomgrid-rules.js?v=r95"></script>
+<script src="assets/bloomgrid-ui.js?v=r95"></script>
+<script src="assets/bloomgrid-levels.js?v=r95"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -337,6 +337,9 @@
     /* r9: poziom z celem (sc.mode = level, sc.level = n) — plansza, teren, cel i worek z danych poziomu (BGRules.LEVELS); scenariusz może
        nadpisać planszę (board), teren (ground), postęp celu (got), położone klocki (placed), wynik i trójkę, żeby pokazać chwilę próby.
        W user_preview każda nowa próba („Jeszcze raz”, „Zacznij poziom od nowa”) ma nowe ziarno; po 2 porażkach z rzędu +1 Konewka na start (Q-N4-5). */
+    /* r9.5 poprawka (R-9.19, R-9.17, Q-N4-14): pozycja podróży Wolnej grządki — poziom bieżący (sc.levels.current, po poziomie 10 — 10),
+       stała przez całą grę; sc.freeLevel ustala ją wprost (stany game.journey-level-*: tło i kafle innych krain). */
+    var freeL = sc.freeLevel || Math.min((sc.levels && sc.levels.current) || 1, 10);
     var lvMode = sc.mode === 'level', LVN = sc.level || 0, lvKey = 'bloomgrid.prototype.level.' + LVN, lvMem = { attempts: 0, fails: sc.fails || 0 };
     if (lvMode && ctx.nav.live) { try { lvMem = JSON.parse(sessionStorage.getItem(lvKey) || 'null') || lvMem; } catch (_) {} }
     var lvStart = null;
@@ -386,14 +389,15 @@
       closeOverlay();
       ended = true;
       endMarks();
-      var L = BG.levelOf(o.score), pos = posOf(L), top = BG.levelOf(Math.max(classicBest, o.score)), again = daily ? 'game.daily-start' : startStateFor(top);
+      /* r9.5 poprawka (Q-N4-14, R-9.17): Wolna grządka bez poziomów — panel z ogrodem stałej pozycji podróży (freeL), „Zagraj ponownie” bez sceny wejścia. */
+      var pos = daily ? null : posOf(freeL), again = daily ? 'game.daily-start' : 'game.classic-start';
       overlay = BG.gameOverPanel({ elementId: 'element.game.over', prefix: 'element.game.over.', S: S, loc: loc, mode: sc.mode, score: o.score, record: o.record, recordBefore: recordBefore, newRecord: o.newRecord, dailyInfo: o.dailyInfo, row: geo.wide || geo.layout === 'landscape',
         /* r8: „Poziom n · ogród” i kraina podróży (zamiast motywu r7). */
-        level: daily ? null : L, gardenName: daily ? null : BG.gardenName(S, pos.garden), landTitle: daily ? null : BG.landTitle(S, pos.land),
+        gardenName: daily ? null : BG.gardenName(S, pos.garden), landTitle: daily ? null : BG.landTitle(S, pos.land),
         /* r7.3 (Q364, Q365): kropelki gry klasycznej przechodzą do następnej gry; wyzwanie dnia — bez przenoszenia. */
         drops: daily ? 0 : (o.drops || 0),
-        againExpected: daily ? null : 'wejście do poziomu ' + top + ' (element.game.level-entry), potem ' + again + ': nowa gra od progu najwyższego poziomu (Q418); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)',
-        onAgain: function () { if (daily) ctx.nav.go('game.daily-start'); else { closeOverlay(); playEntry(surface, top, function () { ctx.nav.go(again); }); } },
+        againExpected: daily ? null : 'navigate game.classic-start: nowa Wolna grządka w tej samej pozycji podróży (R-9.19); kropelki przechodzą (Q364), Konewki od 0 (Q470 B)',
+        onAgain: function () { ctx.nav.go(again); },
         onHome: function () { ctx.nav.go('home.with-records'); } });
       surface.append(overlay);
       /* Wyzwanie dnia: nagłówek pod panelem zgadza się z panelem — po nowym rekordzie dnia pokazuje nowy rekord (R-4.1, R-3.4);
@@ -570,9 +574,8 @@
     if (lvMode) {
       var lsv = lvStart.state;
       goalApi = BG.levelGoal({ S: S, loc: loc, progress: BGRules.goalProgress(lsv), seeds: BGRules.seedsLeft(lsv), elementId: 'element.game.level-goal' });
-      var scoreTxt = h('span', { 'class': 'bg-level-score', 'data-element-id': 'element.game.score', 'data-component-id': 'component.score-display', 'data-variant': 'level' });
-      score = { el: scoreTxt, set: function (n) { scoreTxt.textContent = S.score + ' ' + BG.num(n, loc); } };
-      score.set(lsv.score);
+      /* r9.5 (rezygnacja z punktów): poziom z celem bez wiersza wyniku — nagłówek to cel, worek i Podlewanie. */
+      score = { el: h('span', { 'class': 'bg-score is-none', hidden: true }, h('span', { 'class': 'bg-score-value' })), set: function () {} }; /* poza DOM: kod układu może pytać o wynik */
     }
     /* r8.7: w phone-merged wynik stoi po prawej od pigułki Podlewania z Konewką; cyfry 40 px maleją (do 28 px), gdy wynik nie mieści się
        w miejscu po prawej od pigułki (szerokość wiersza − pigułka − 36 px: odstęp 12 + tabliczka 2 × 12). Liczone przy każdej zmianie wyniku. */
@@ -588,7 +591,8 @@
     if (mergedLayout) { var setScore0 = score.set; score.set = function (n) { setScore0(n); fitScore(); }; }
     /* r3 (Q107): gra klasyczna to tryb domyślny — bez nazwy trybu w nagłówku; nazwa i data tylko w wyzwaniu dnia (Q108).
        r8: etykieta poziomu „Poziom n · ogród” (component.level-label). */
-    var centerEl = daily ? BG.modeLabel({ variant: 'daily', S: S, elementId: 'element.game.mode' }) : (levelApi = BG.levelLabel({ S: S, elementId: 'element.game.level', level: 1 })).el;
+    /* r9.5 poprawka (R-2.11, Q-N4-14): w Wolnej grządce ta sama etykieta w wariancie free — „Wolna grządka · ogród”. */
+    var centerEl = daily ? BG.modeLabel({ variant: 'daily', S: S, elementId: 'element.game.mode' }) : (levelApi = BG.levelLabel({ S: S, elementId: 'element.game.level', level: 1, free: !lvMode })).el;
     /* r8.5: gra klasyczna bez rekordu — para „Muzyka” / „Efekty” przechodzi w prawy róg nagłówka (to samo miejsce co na ekranie startowym),
        więc nagłówek nie ma pustego prawego rogu; wyzwanie dnia bez zmian (dźwięk po lewej, rekord dnia po prawej). */
     var head = daily
@@ -599,7 +603,7 @@
     var tray = BG.tray({ geo: geo, S: S, elementId: 'element.game.tray' });
     var strip = h('div', { 'class': 'bg-strip', style: { '--board-w': geo.boardW + 'px' } });
     var saveWrap = null, saveBox = null;
-    var scoreWrap = lvMode ? h('div', { 'class': 'bg-score-wrap is-level' }, goalApi.el, score.el) : h('div', { 'class': 'bg-score-wrap' }, score.el);
+    var scoreWrap = lvMode ? h('div', { 'class': 'bg-score-wrap is-level' }, goalApi.el) : h('div', { 'class': 'bg-score-wrap' }, score.el);
     if (sc.alert === 'save-error') {
       saveWrap = saveBox = h('div', { 'class': 'bg-save-wrap' + (geo.saveOver ? ' is-over' : '') + (geo.saveBand ? ' is-band' : '') }, BG.alert({ variant: 'save-error', S: S, line: geo.saveOver, elementId: 'element.game.save-error', interactionId: 'interaction.game.save-retry',
         onAction: function () { if (!ctx.nav.live) return; saveBox.remove(); screen.removeAttribute('data-save-band'); if (stuck && !stuck.hidden) showStuck(true, false); ctx.nav.say('Symulacja: ponowny zapis udany — komunikat znika (R-4.5)'); } }));
@@ -673,10 +677,7 @@
     var recordShown = false;
     function milestones(after, beforeScore, live) {
       var m = { score: after };
-      if (!daily && BG.levelOf(after) > BG.levelOf(beforeScore)) {
-        var n = BG.levelOf(after), pn = posOf(n), pb = posOf(BG.levelOf(beforeScore));
-        m.level = { n: n, name: BG.gardenName(S, pn.garden), garden: pn.garden.id, from: placeOf(pb), to: placeOf(pn) };
-      }
+      /* r9.5 poprawka (Q-N4-14, R-9.17): Wolna grządka nie ma poziomów — bez awansu co 80 kwiatów, karty „Nowy poziom” i sceny przejścia. */
       /* r8.5 (Q535): karta „Nowy rekord dnia!” tylko w wyzwaniu dnia, przy rekordzie dnia sprzed gry > 0 (Q352). */
       if (daily && !recordShown && recordBefore > 0 && after > recordBefore && beforeScore <= recordBefore) { m.record = true; if (live) recordShown = true; }
       return m;
@@ -692,25 +693,24 @@
       var res = BGRules.play(state, sc.move.slot, sc.move.row, sc.move.col, BGRules.rng(sc.seed), { daily: daily, cans: true, refill: true });
       moveRes = res;
       state = res.state;
-      var ms0 = milestones(state.score, sc.score, false); ms0.empty = res.move.points.empty || 0; ms0.cansAfter = state.cans;
+      var ms0 = milestones(state.score, sc.score, false); ms0.empty = res.move.points.empty || 0; ms0.cansAfter = state.cans; ms0.lv = lvMode;
       var steps0 = BG.stepsFor(res.move, ms0), want = sc.step || (steps0[0] && steps0[0].step);
-      var idx = steps0.map(function (x) { return x.step; }).indexOf(want), cur = steps0[idx];
+      /* r9.5 poprawka: stany z krokiem „level” (nieaktualne po N-4) pokazują pierwszy krok ruchu. */
+      var idx = Math.max(0, steps0.map(function (x) { return x.step; }).indexOf(want)), cur = steps0[idx];
       if (cur) {
         view.card = cur;
         var dropsIdx = steps0.map(function (x) { return x.step; }).indexOf(steps0.some(function (x) { return x.step === 'full'; }) ? 'full' : 'drops');
         view.drops = cur.step === 'full' ? 3 : (dropsIdx >= 0 && idx < dropsIdx ? res.move.points.dropsBefore : state.drops);
         if (cur.step === 'full') view.fullWatering = true;
         /* r8: tło i etykieta zmieniają się po scenie przejścia, więc w czasie karty „Nowy poziom” gra pokazuje jeszcze poprzedni poziom. */
-        var lvIdx = steps0.map(function (x) { return x.step; }).indexOf('level');
-        if (lvIdx >= idx) view.levelBefore = BG.levelOf(sc.score);
         /* Konewka w pigułce: przed krokiem „Pełne podlanie!” zapas sprzed ruchu, od tego kroku — po ruchu. */
         if (steps0.map(function (x) { return x.step; }).indexOf('full') > idx) state = Object.assign({}, state, { cans: sc.cans || 0 });
       }
     }
     if (sc.drag) view.drag = sc.drag;
-    var level = lvMode ? LVN : view.levelBefore || BG.levelOf(state.score), images = [];
+    var level = lvMode ? LVN : freeL, images = [];
     if (!daily) {
-      var p0 = showLevel(replay && !lvMode ? BG.levelOf(stateBefore.score) : level, false);
+      var p0 = showLevel(level, false);
       images.push(p0.garden.img);
     }
     function openTutorial() {
@@ -764,8 +764,8 @@
         var skipLayer = h('div', { 'class': 'bg-skip-layer', style: { position: 'absolute', inset: '0', zIndex: '29' } });
         surface.append(skipLayer);
         var run = BG.fx.seedBloom({ board: board, host: surface, from: goalApi.el.querySelector('.bg-bag'), n: n, state: s,
-          onSeed: function () { got++; score.set(sc0 + 80 * got); var bn = goalApi.el.querySelector('.bg-bag-n'); if (bn) bn.textContent = String(Math.max(0, n - got)); },
-          onEnd: function () { skipLayer.remove(); lvOpenWin(s, n, sc0 + 80 * n, true); } });
+          onSeed: function () { got++; var bn = goalApi.el.querySelector('.bg-bag-n'); if (bn) bn.textContent = String(Math.max(0, n - got)); },
+          onEnd: function () { skipLayer.remove(); lvOpenWin(s, n, null, true); } }); /* r9.5: Rozkwit nasion bez punktów */
         skipLayer.addEventListener('click', function () { run.skip(); });
       }, 800); });
     }
@@ -773,7 +773,7 @@
       /* W1: po wygranej trójka tylko przygaszona — bez znaków ⊘ kroku końca (R-3.7 dotyczy braku miejsca, nie wygranej). */
       closeOverlay(); ended = true; board.el.classList.add('is-ended'); markTray(false); tray.el.classList.add('is-dim');
       var bagSize = s.bag ? s.bag.size : 0, r = sc.rating || BGRules.rating(LVN, bagSize, n);
-      overlay = BG.levelResult({ S: S, loc: loc, kind: 'win', level: LVN, rating: r, score: finalScore, seedsLeft: n, gardenName: BG.gardenName(S, posOf(LVN).garden), row: geo.layout === 'landscape',
+      overlay = BG.levelResult({ S: S, loc: loc, kind: 'win', level: LVN, rating: r, seedsLeft: n, goalKind: (s.goal || lvStart.state.goal).kind, row: geo.layout === 'landscape',
         nextExpected: LVN < 10 ? 'scena przejścia na mapie (element.game.level-scene: miejsce rozkwita, ogrodnik idzie do poziomu ' + (LVN + 1) + '), potem karta celu poziomu ' + (LVN + 1) : 'navigate journey.level-map-complete: „Kolejne ogrody wkrótce”',
         onNext: function () {
           if (!ctx.nav.live) return;
@@ -848,8 +848,8 @@
       if (sc.levelEnd === 'win') {
         /* Stała klatka po Rozkwicie: worek pusty, wynik w nagłówku = wynik na karcie. */
         var wn = BGRules.seedsLeft(state) || 0, wb = goalApi.el.querySelector('.bg-bag-n');
-        goalApi.done(); if (wb) wb.textContent = '0'; score.set(state.score + 80 * wn);
-        lvOpenWin(state, wn, state.score + 80 * wn, false);
+        goalApi.done(); if (wb) wb.textContent = '0';
+        lvOpenWin(state, wn, null, false);
       }
       if (sc.levelEnd === 'fail') lvEnd(sc.reason || 'bag', 'panel');
       if (sc.levelEnd === 'step') lvEnd(sc.reason || 'bag', 'step');

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — ogród „Łąka o świcie” (sceny r8)</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r94">
-<script src="assets/bloomgrid-rules.js?v=r94"></script>
-<script src="assets/bloomgrid-ui.js?v=r94"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r95">
+<script src="assets/bloomgrid-rules.js?v=r95"></script>
+<script src="assets/bloomgrid-ui.js?v=r95"></script>
 <style>
 /* Szkic ogrodu (2026-11-27, nowy model postępu Q433–Q436; Q436: ogród ma 5 poziomów, kraina 4 ogrody = 20 poziomów; przeróbka: ogród 1 „Łąka o świcie” z 5 miejscami; dawniej 3 elementami
-   do odsłonięcia; poziom co 800 punktów. Przejście poziomu: na mapie ogrodu ogrodnik idzie do kolejnego elementu pod mgłą, staje, obraca się przodem,
+   do odsłonięcia; poziom podróży = ukończona próba poziomu (r9; Wolna grządka nie ma poziomów, Q-N4-14). Przejście poziomu: na mapie ogrodu ogrodnik idzie do kolejnego elementu pod mgłą, staje, obraca się przodem,
    podnosi rękę, mgła nad elementem się rozwiewa, opuszcza rękę, napis „Poziom n · ogród · element”. Tło gry za planszą (Q435): fragment mapy ogrodu
    wokół ostatnio odsłoniętego elementu, przygaszony pod planszą. Mapa: assets/lands/garden-dawn-meadow.webp, współrzędne: assets/lands/garden-dawn-meadow.json.
    Przeróbka 3: marsze 2,0–2,5 s (wolniejszy krok) i zakończenie ogrodu: brama wyjścia, wzlot kamery w mapę krainy v8, droga do Kwietnej ściany.
@@ -221,7 +221,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     board.render(R.parseBoard(['........', '.ss.....', 'pss..b..', 'pp..bbb.', 'l...ddd.', 'llsp....', 'dllpp.bs', 'ddbbl.ss']), {});
     var tray = BG.tray({ geo: geo, S: S, elementId: pre + 'tray' }); tray.el.style.width = (3 * geo.slotPx + 2 * geo.slotGap) + 'px';
     tray.render([{ shape: 't4-down', color: 'berry' }, { shape: 'square2', color: 'leaf' }, { shape: 'line3-h', color: 'drop' }], function (p, i) { return BG.piece({ piece: p, cell: geo.pc, gap: geo.pg, S: S, elementId: pre + 'piece-' + (i + 1), variant: 'static' }); });
-    var score = h('div', { 'class': 'lt-score' }, h('span', {}, S.score), h('b', {}, String(800 * ((C ? C.k : 1) - 1) + 120)));
+    var score = h('div', { 'class': 'lt-score' }, h('span', {}, S.score), h('b', {}, String(80 * ((C ? C.k : 1) - 1) + 12)));
     return phone ? h('div', { 'class': 'lt-game' }, score, board.el, tray.el) : h('div', { 'class': 'lt-game' }, board.el, h('div', { 'class': 'lt-side' }, score, tray.el));
   }
   function fogLayer(fromK) { var L = h('div', { 'class': 'lt-layer' }), list = []; EL.forEach(function (e) { if (e.n < fromK) return; e.fog.forEach(function (b, i) { var f = BG.fog(b, 'place'); L.append(f); list.push({ el: f, n: e.n, i: i, dx: b[0] - e.at[0], dy: b[1] - e.at[1] }); }); }); return { L: L, list: list }; }

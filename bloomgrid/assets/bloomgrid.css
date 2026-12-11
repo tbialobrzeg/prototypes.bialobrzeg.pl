@@ -1295,3 +1295,35 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 [data-layout=landscape] .bg-goalcard:has(.bg-goalcard-story) .bg-goalcard-ic{width:34px;height:34px;margin:2px auto 0}
 [data-layout=landscape] .bg-goalcard:has(.bg-goalcard-story) .bg-goalcard-hint{margin-top:2px}
 [data-layout=landscape] .bg-goalcard.bg-card{padding-bottom:17px} /* r9.4: „Stuknij, aby zacząć” nie chowa się pod dolną ramą karty */
+/* r9.5 (rezygnacja z punktów): podpis liczby kwiatów w panelu końca, podtytuł wygranej, liczba-tekst w karcie ruchu. */
+.bg-over-score .bg-over-score-label{display:block;font:700 14px/1.3 var(--font, inherit);color:#7A5A3A;margin-bottom:4px;letter-spacing:0}
+.bg-result-level.is-sub{font-weight:800;color:#3F7A22}
+.bg-mcard .bg-mcard-num.is-text{font-size:26px;line-height:1.08;white-space:nowrap}
+.bg-wide .bg-mcard .bg-mcard-num.is-text{font-size:34px}
+.bg-result .bg-result-level.is-sub{font-weight:800;color:#3F7A22;font-size:17px}
+/* r9.5: bukiet karty pochwały (ilustracje 2 i 3) — rośnie z liczbą rabat; obwódka karty rośnie ze szczeblem (data-rung 1–5). */
+.mcx-art .mcx-bouquet{position:absolute;left:2%;top:1%;width:96%;height:96%;overflow:visible;filter:drop-shadow(0 1.5px 1.5px rgba(60,30,0,.3))}
+.bg-mcard[data-art="2"][data-rung="1"]{--tint:#E4F5CF;--tint2:#A8D883;box-shadow:0 0 0 1.5px #8A5A1E,0 8px 20px rgba(20,12,4,.3)}
+.bg-mcard[data-art="2"][data-rung="2"]{box-shadow:0 0 0 2px #8A5A1E,0 0 14px 3px rgba(255,214,90,.55),0 8px 20px rgba(20,12,4,.35)}
+.bg-mcard[data-art="2"][data-rung="3"]{box-shadow:0 0 0 2.5px #B07A12,0 0 18px 4px rgba(255,214,90,.65),0 8px 20px rgba(20,12,4,.35)}
+.bg-mcard[data-art="2"][data-rung="4"]{box-shadow:0 0 0 3px #C2741C,0 0 24px 7px rgba(255,200,120,.75),0 8px 20px rgba(20,12,4,.4)}
+.bg-mcard[data-art="2"][data-rung="5"]{background:linear-gradient(180deg,rgba(255,250,232,.98),rgba(255,236,240,.98));box-shadow:0 0 0 3px #C2741C,0 0 30px 9px rgba(255,190,140,.8),0 8px 20px rgba(20,12,4,.4)}
+.bg-mcard[data-art="2"][data-rung="1"] .mcx-rays{display:none}
+.bg-mcard[data-art="2"][data-rung="1"] .bg-mcard-num{color:var(--green-d)}
+.bg-mcard.is-play .bq-wrap{animation:bq-wrap .35s ease-out both}
+.bg-mcard.is-play .bq-stem{stroke-dasharray:1 1;animation:bq-stem .4s ease-out both}
+.bg-mcard.is-play .bq-greens>path{animation:bq-leaf .45s .25s ease-out both;transform-box:fill-box;transform-origin:50% 100%}
+.bg-mcard.is-play .bq-head .bq-bloom{animation:bq-bloom .55s cubic-bezier(.3,1.5,.6,1) both;animation-delay:inherit}
+.bq-head .bq-bloom{transform-box:fill-box;transform-origin:center}
+@keyframes bq-wrap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bq-stem{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bq-leaf{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes bq-bloom{0%{opacity:0;transform:scale(.1) rotate(-60deg)}60%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{transform:none}}
+.mcx-tint{inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 45%,#fff 0,var(--bq-t1,#FFD6E6) 55%,var(--bq-t2,#F08CB4) 100%)}
+.mcx-tint[data-color=poppy],.mcx-glow[data-color=poppy]{--bq-t1:#FFD2C4;--bq-t2:#F29070}
+.mcx-tint[data-color=sun],.mcx-glow[data-color=sun]{--bq-t1:#FFF0B8;--bq-t2:#FFC94A}
+.mcx-tint[data-color=leaf],.mcx-glow[data-color=leaf]{--bq-t1:#E4F5CF;--bq-t2:#A8D883}
+.mcx-tint[data-color=drop],.mcx-glow[data-color=drop]{--bq-t1:#D8ECFF;--bq-t2:#86B8F2}
+.mcx-glow[data-color]{background:var(--bq-t2)}
+.bg-badge .bg-badge-bq{display:block;width:16px;height:16px;margin-top:-2px}.bg-badge .bg-badge-bq svg{width:100%;height:100%;display:block}
+.bg-wide .bg-badge .bg-badge-bq{width:20px;height:20px}

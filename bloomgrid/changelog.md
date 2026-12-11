@@ -1,5 +1,67 @@
 # Changelog
 
+## r9.5 „Kwiaty zamiast punktów” (2026-12-11)
+
+- Rewizja bazowa: `r9.4`. Rewizja docelowa: `r9.5`.
+- Wejście: Tomasz przyjął rezygnację z punktów (przekazane przez Lidera produktu).
+- **Reguła (`assets/bloomgrid-rules.js`):** wynik to liczba kwiatów, które zakwitły.
+  - 1 kwiat na każde pole wyczyszczonej linii; pole na skrzyżowaniu liczy się raz.
+  - Bez mnożników i premii: Kolorowa rabata, Pusta grządka i Pełne podlanie nie dodają kwiatów. Przykłady: 1 linia = 8, 2 krzyżujące się = 15, 2 równoległe = 16.
+  - Rozbicie z `score()` zostaje tylko do rozpoznania kart (`pts.points` = dawna suma).
+  - Wolna grządka nie ma poziomów (poprawka przed publikacją, niżej).
+- **Poziomy z celem:**
+  - Nagłówek bez wiersza „Wynik”: cel, worek, Podlewanie.
+  - Ruch z 1 linią nie pokazuje karty (sama animacja płatków).
+  - Od 2 linii karta pochwały bez liczby: szczebel („Świetnie!”, „Wspaniale!”, „Cudownie!”, „Rajski ogród!”), duży wiersz „2 rabaty zakwitły” (3, 4, 5… — liczba linii) i mały wiersz „Ziemia pod nimi ożywa”, gdy ruch ożywił ziemię.
+  - Kolorowa rabata i Pusta grządka — sam nagłówek z ilustracją.
+  - Rozkwit nasion bez punktów.
+- **Karta wygranej (założenie Lidera):**
+  - Tytuł „Poziom n ukończony!” zostaje, bo jest spójny z mapą poziomów i z panelem „Prawie!”.
+  - Podtytuł mówi, co gracz zrobił z ogrodem, zamiast nazwy ogrodu (ta jest w etykiecie poziomu nad planszą): „Ogród ożywiony!” przy celu ziemi, „Bukiet zebrany!” przy celu kolorów, „Grządka uprzątnięta!” przy Pustej grządce.
+  - Dalej 1–3 kwiaty oceny i „Rozsiane nasiona: N” (gdy w worku zostały nasiona); bez wyniku.
+- **Wolna grządka i wyzwanie dnia:**
+  - W miejscu „Wynik” licznik „Zakwitło kwiatów”.
+  - Karta: przy 1 linii „+8 kwiatów”; przy 2 liniach „Świetnie!”, „+15 kwiatów” i „2 rabaty zakwitły naraz” (itd.); przy Kolorowej rabacie i Pustej grządce ich nagłówek i liczba kwiatów bez premii.
+  - Rekord dnia w kwiatach: „Najwięcej kwiatów dnia” w nagłówku, na ekranie startowym, w karcie i w panelu końca. Panel końca: „Zakwitło kwiatów” nad liczbą, „Do rekordu dnia zabrakło kwiatów: N”.
+  - Zapisana gra na ekranie startowym: „· kwiaty: N”.
+  - Plakietka Kolorowej rabaty w podglądzie przeciągania: mały bukiet zamiast „+720”.
+- **Ilustracja karty pochwały:** zamiast złotej rozety bukiet w papierowym rożku z kokardą (ręczne SVG w stylu kafli: gradienty, połysk, ciemny obrys).
+  - Bukiet rośnie z liczbą rabat: 1, 2, 3, 4, a od 5 rabat pełny bukiet z płatkami w powietrzu.
+  - Obwódka karty rośnie ze szczeblem (`data-rung` 1–5).
+  - Kolorowa rabata (ilustracja 3): bukiet pięciu kwiatów koloru linii, w poświacie tego koloru.
+  - Pusta grządka (ilustracja 4): bez zmian — mini-grządka rozkwitająca płatkami pasuje do ogrodu.
+  - Na żywo: rożek, łodygi rosną, główki rozkwitają kolejno.
+- **Dane:**
+  - `assets/fixtures.json` przeliczony skryptem `tmp/r9/s13/to-flowers.py` regułą kwiaty = round(punkty / 10), np. rekord dnia 2980 → 298 kwiatów. Przeliczone pola: `score`, `record`, `records.*` (stany i dane katalogu), 367 liczb.
+  - 13 stanów, w których ruch przekraczał granicę poziomu, ma wynik sprzed ruchu tuż pod granicą (`tmp/r9/s13/milestones-check.cjs --fix`). Po poprawce „Wolna grządka bez poziomów” granica poziomu nic już nie zmienia; liczby zostały, bo nie szkodzą.
+- **Nowy stan:** `game.level-praise` — poziom 2, ruch domyka rząd i kolumnę naraz, ziemia ożywa (`tmp/r9/s13/add-level-praise.cjs`).
+- **Katalog:**
+  - karty ruchu z bukietami 1–5, karta poziomu z celem, Kolorowa rabata w dwóch wariantach;
+  - przykładowe liczby w kwiatach.
+  - `ogrod.html`: licznik w kwiatach.
+- **ID:**
+  - `element.game.level-win.garden` → `element.game.level-win.subtitle` (migracja w manifeście);
+  - usunięte `element.game.level-win.score` i wiersz `element.game.score` w poziomie z celem (w Wolnej grządce i wyzwaniu dnia `element.game.score` zostaje).
+- Obrazy: bez wywołań generatora.
+- Pliki: `assets/bloomgrid-rules.js`, `assets/bloomgrid-ui.js`, `assets/bloomgrid-levels.js`, `assets/bloomgrid.css`, `assets/fixtures.json`, `index.html`, `catalog.html`, `ogrod.html`, `prototype-manifest.json`, `README.md`, wersja zasobów `?v=r95`, `checksums.sha256`.
+
+
+### Poprawka przed publikacją: Wolna grządka bez poziomów (Q-N4-14, R-2.11, R-9.17, R-9.19 w HEAD 1658dff)
+
+- **Bez poziomów w Wolnej grządce:** brak awansu co 80 kwiatów, karty „Nowy poziom”, sceny przejścia poziomu i etykiety „Poziom n” (`milestones()` w `index.html` nie tworzy już kroku `level`).
+- **Wiersz nad planszą:** „Wolna grządka · nazwa ogrodu” / „Free garden · garden” — `component.level-label` w nowym wariancie `data-variant="free"` (`element.game.level` bez zmiany ID).
+  - Ogród, tło (`element.game.garden-backdrop`) i kafle krainy (`data-land`) pochodzą z pozycji podróży poziomu bieżącego (R-9.19): `sc.levels.current`, po poziomie 10 — 10, domyślnie poziom 1.
+  - Pozycja jest stała przez całą grę.
+- **Panel końca:** bez wiersza „Do poziomu n brakuje kwiatów” (usunięty `element.game.over.level-gap`). Wiersz `element.game.over.level` ma treść „Wolna grządka · ogród” (nowy tekst `over_free`), a pod nim zostaje kraina.
+  - „Zagraj ponownie” prowadzi wprost do `game.classic-start`, bez sceny wejścia do poziomu.
+- **Pauza i nagłówek:** bez zmian poza etykietą (pauza nie miała treści poziomu).
+- **Stany nieaktualne po N-4** (ID zostają, bo odwołują się do nich projekty testów w `requirements/requirements.json`, m.in. R-2.14-l, R-2.14-q, R-5.4-z, R-8.4-f i S-2.1-a):
+  - `game.level-up`, `game.level-up-praise`, `game.empty-garden-level-up`, `game.queue-level`: krok `level` już nie istnieje, więc pokazują pierwszą kartę ruchu (kwiaty albo pochwałę), bez awansu.
+  - `game.level-entry`, `game.level-transition`, `game.garden-end`, `game.land-change` w trybie klasycznym: Wolna grządka nie ma scen wejścia ani przejścia; stałe klatki scen zostają tylko jako wzór scen podróży.
+  - `game.journey-level-*` (4, 7, 21, 24, 35, 35.en, 48, 68, 75): „nowa gra od progu poziomu” (Q418) nie istnieje. Stany pokazują teraz Wolną grządkę w pozycji podróży L (nowe pole fixture `freeLevel`), czyli tło, kafle i najdłuższe nazwy ogrodów innych krain. Pozycja powyżej poziomu 10 jest dziś nieosiągalna (R-9.19). `pokaz.html` dalej używa 24, 48 i 68 jako ujęć pór roku.
+- **Usunięty z manifestu:** `game.over-classic-near-level` (pokazywał tylko drogę do poziomu; nie odwołuje się do niego żadne wymaganie). Migracja `game.over-classic-near-level` → `game.over-classic`. Manifest: 128 stanów.
+- **Katalog:** wariant free etykiety (pozycje 1, 6, 10), panel końca bez drogi do poziomu, opisy stanów zaktualizowane.
+- Reguły: `levelOf()` nie wyznacza już awansu w grze; zostaje dla stałych klatek nieaktualnych stanów sceny. Komentarz w `ogrod.html` poprawiony.
 ## r9.4 „Ożywianie zaniedbanych ogrodów” (2026-12-11)
 
 - Rewizja bazowa: `r9.3`. Rewizja docelowa: `r9.4`.

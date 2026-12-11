@@ -78,7 +78,13 @@
      = „Pełne podlanie” +6X (480), nadmiar przechodzi dalej. Pusta grządka (plansza pusta po ruchu z linią): gra klasyczna
      max(12X, 6X × poziom sprzed ruchu), wyzwanie dnia 25X (2000). Poziom = 1 + ⌊wynik / 10X⌋ (co 800 punktów). */
   var X = 80;
-  function levelOf(score) { return 1 + Math.floor(score / (10 * X)); }
+  /* r9.5 (rezygnacja z punktów, decyzja Tomasza 2026-12-11): wynik to liczba kwiatów, które zakwitły — 1 kwiat na każde pole
+     wyczyszczonej linii (pole na skrzyżowaniu raz), bez mnożników i premii (Kolorowa rabata, Pusta grządka i Pełne podlanie nie dodają
+     kwiatów). Rozbicie punktowe z score() zostaje tylko do rozpoznania kart (mono, empty, kropelki). Dane w fixtures przeliczone regułą
+     kwiaty = round(punkty / 10). Poprawka r9.5 (Q-N4-14, R-9.17): Wolna grządka nie ma poziomów — levelOf() nie wyznacza już awansu
+     w grze; zostaje tylko dla stałych klatek nieaktualnych stanów sceny (game.level-transition, -garden-end, -land-change) i progu premii. */
+  var FLOWERS_PER_LEVEL = 80;
+  function levelOf(score) { return 1 + Math.floor(score / FLOWERS_PER_LEVEL); }
   function emptyBonus(daily, levelBefore) { return X * (daily ? 25 : Math.max(12, 6 * levelBefore)); }
   function score(cellsPlaced, lines, drops, empty) {
     var k = lines.length, base = k ? X * Math.pow(3, k - 1) : 0, mono = 0;
@@ -158,6 +164,8 @@
     if (bag && bag.size && bag.placed + inTray >= bag.size) { /* worek pusty: miejsce w trójce zostaje puste */ }
     else if (opts && opts.refill) { tray[slot] = deal(next)[0]; dealtSlot = slot; } /* Q451: bez gwarancji zmieszczenia (z gwarancją gra nie miała końca) */
     else if (tray.every(function (t) { return !t; })) { tray = deal(next); dealt = true; }
+    /* r9.5: przyrost wyniku = kwiaty (pola wyczyszczonych linii, skrzyżowanie raz); pts.points zachowuje dawną sumę tylko dla zgodności. */
+    pts.points = pts.total; pts.flowers = Object.keys(cleared).length; pts.total = pts.flowers; pts.emptyBoard = isEmpty;
     var s2 = { board: board, tray: tray, score: Math.min(9999999, state.score + pts.total), drops: pts.dropsAfter, cans: cans };
     if (ground) s2.ground = ground;
     if (bag) s2.bag = bag;
@@ -232,7 +240,7 @@
   window.BGRules = {
     N: N, COLORS: COLORS, SHAPES: SHAPES, shape: function (id) { return BY_ID[id]; },
     parseBoard: parseBoard, canPlace: canPlace, fitsAnywhere: fitsAnywhere, analyze: analyze,
-    score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
+    score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, FLOWERS_PER_LEVEL: FLOWERS_PER_LEVEL, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
     LEVELS: LEVELS, levelData: levelData, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, rating: rating, isColor: isColor
   };
 })();
