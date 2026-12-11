@@ -1,5 +1,33 @@
 # Changelog
 
+## r9.4 „Ożywianie zaniedbanych ogrodów” (2026-12-11)
+
+- Rewizja bazowa: `r9.3`. Rewizja docelowa: `r9.4`.
+- Wejście: Tomasz przyjął narrację „Ożywianie zaniedbanych ogrodów” (Q-N4-23…27), przekazaną przez Lidera produktu.
+- **Pełna linia na poziomie z celem (Q-N4-24)**, `BG.fx.lineLevel` w `assets/bloomgrid-ui.js` (gra klasyczna i pokaz bez zmian):
+  - 0–450 ms: kwiaty linii zakwitają (rozkwit jak dotąd);
+  - od 250 ms: z każdego kwiatu 3 płatki w jego kolorze opadają z kołysaniem na pole pod nim (600 ms) i leżą na nim;
+  - postój 150 ms;
+  - pole ziemi ożywa: ziemia rozstępuje się od środka, wyrastają kępki mchu i kiełek (500 ms), a płatki wsiąkają z zielonym poblaskiem;
+  - na zwykłym pustym polu płatki po postoju znikają (250 ms);
+  - cegła i Kamień w linii: najpierw wrastają korzonki (450 ms, a w Kamieniu dodatkowo rysa), postój 100 ms, potem kruszenie (cegła, pęknięty Kamień) albo pęknięcie (cały Kamień);
+  - kolejne pola linii startują co 20 ms.
+- **Czas (założenie):** opadanie płatków potrzebuje miejsca między rozkwitem (450 ms) a zielenieniem (500 ms). Cały ruch pełnej linii na poziomie trwa ok. 1,5 s, a z przesunięciem pól do 1,65 s (`BG.MOTION.lineLevel` = 1700 ms). Wcześniej trwał ok. 0,9 s. Panel wygranej i krok pustego worka czekają na koniec ożywiania (1700 ms zamiast 600 ms).
+- **Ograniczenie ruchu:** reduced-motion zostaje tylko przy przezroczystości, tak jak dotąd: rozkwit i zielenienie przez zanik 150 ms, bez płatków i korzonków.
+- Teksty (pl / en), wszędzie, gdzie gracz czytał „zazieleń”:
+  - cel ziemi: „Ożyw N pól ziemi” / „Revive N soil tiles”;
+  - cel koloru: „Zbierz bukiet: 12 maków” / „Pick a bouquet: 12 poppies” (liczba nie odrywa się od nazwy kwiatu);
+  - panel porażki: „Zostały 3 pola ziemi do ożywienia” / „3 soil tiles left to revive”, „Do bukietu brakuje 5 maków” / „5 poppies short of the bouquet”;
+  - nazwa dostępna licznika celu: „Cel: ożyw jeszcze N pól ziemi” / „Goal: revive N more soil tiles”, „Cel: do bukietu jeszcze N maków” / „Goal: N more poppies for the bouquet”;
+  - nowość poziomu 6: „Kwiaty z kwitnących rabat trafiają do bukietu.” / „Flowers from blooming beds go into the bouquet.”;
+  - nowość poziomu 7 (cegła): „Korzenie kwitnącej rabaty kruszą stary gruz.” / „Roots of a blooming bed break up old rubble.”;
+  - nowość poziomu 9 (Kamień): to samo zdanie, a dalej „Kamień najpierw pęka.” / „A Stone cracks first.” (założenie Lidera: zostaje informacja, że Kamień kruszy się w dwóch krokach).
+- Karta celu poziomu 1: nowy element `element.game.level-goal-card.story` ze zdaniem „Ten ogród jest zaniedbany. Posadź kwiaty, a ziemia ożyje.” / „This garden is neglected. Plant flowers and the soil will come back to life.” Karta zamyka się sama po 3,5 s (jak karta z nowością), bo jest więcej do przeczytania.
+- Poprawka przy okazji: w poziomie „Stuknij, aby zacząć” chowało się pod dolną ramą karty celu — dolny odstęp karty 17 px.
+- `probki.html`: wybór wariantów bez zmian, opis mówi o ożywianiu. Katalog: opisy celu i pola planszy.
+- Migracje ID: brak. Nowe ID: `element.game.level-goal-card.story`. Stany bez zmian. Obrazy: bez wywołań generatora (kiełek, mech i korzonki to ręczne SVG).
+- Pliki: `assets/bloomgrid-ui.js`, `assets/bloomgrid-levels.js`, `assets/bloomgrid.css`, `assets/fixtures.json`, `index.html`, `catalog.html`, `probki.html`, `prototype-manifest.json`, `README.md`, wersja zasobów `?v=r94`, `checksums.sha256`.
+
 ## r9.3 „Czerwona cegła” (2026-12-11)
 
 - Rewizja bazowa: `r9.2`. Rewizja docelowa: `r9.3`.

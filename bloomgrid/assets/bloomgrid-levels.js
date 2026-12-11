@@ -58,18 +58,18 @@
     return box;
   };
 
-  /* Zdanie celu („Zazieleń 16 pól ziemi”, „Zbierz 8 maków i 8 chabrów”, „Pusta grządka…”). */
+  /* Zdanie celu („Ożyw 16 pól ziemi”, „Zbierz bukiet: 8 maków i 8 chabrów”, „Pusta grządka…”). */
   BG.goalText = function (S, goal) {
     if (goal.kind === 'green') return BG.fmt(S.goal_green, { n: goal.n, w: BG.plural(S, goal.n, 'field') });
     if (goal.kind === 'empty') return S.goal_empty;
-    return BG.fmt(S.goal_color, { list: Object.keys(goal.colors).map(function (c) { return goal.colors[c] + ' ' + S.colors_gen[c]; }).join(S.and) });
+    return BG.fmt(S.goal_color, { list: Object.keys(goal.colors).map(function (c) { return goal.colors[c] + '\u00a0' + S.colors_gen[c]; }).join(S.and) }); /* r9.4: liczba nie odrywa się od nazwy kwiatu */
   };
-  /* Brakująca część celu („Zostały 3 pola ziemi”, „Brakuje 3 maków”, „Na grządce zostało 5 kafli”). */
+  /* Brakująca część celu („Zostały 3 pola ziemi do ożywienia”, „Do bukietu brakuje 3 maków”, „Na grządce zostało 5 kafli”). */
   BG.missingText = function (S, pr) {
     var it0 = pr.items[0];
     if (it0.kind === 'green') return BG.fmt(S['missing_green_' + cls(it0.left)], { n: it0.left, w: BG.plural(S, it0.left, 'field') });
     if (it0.kind === 'empty') return BG.fmt(S.missing_empty, { n: it0.left, w: BG.plural(S, it0.left, 'tile') });
-    return BG.fmt(S.missing_color, { list: pr.items.filter(function (i) { return i.left > 0; }).map(function (i) { return i.left + ' ' + S.colors_gen[i.color]; }).join(S.and) });
+    return BG.fmt(S.missing_color, { list: pr.items.filter(function (i) { return i.left > 0; }).map(function (i) { return i.left + '\u00a0' + S.colors_gen[i.color]; }).join(S.and) });
   };
   BG.seedsText = function (S, n) { return n + ' ' + BG.plural(S, n, 'seed'); };
 
@@ -102,7 +102,11 @@
         nums[k].item.setAttribute('data-done', it.left === 0 ? 'true' : 'false');
         if (bump && was !== null && was !== it.left) BG.fx.play(nums[k].item, 'fx-goal-tick', 350);
       });
-      box.setAttribute('aria-label', S.goal_sr + ': ' + BG.missingText(S, pr));
+      /* r9.4 (Q-N4-25): nazwa dostępna licznika mówi językiem ożywiania i bukietu. */
+      var it0 = pr.items[0];
+      box.setAttribute('aria-label', it0.kind === 'green' ? BG.fmt(S.goal_sr_green, { n: it0.left, w: BG.plural(S, it0.left, 'field') })
+        : it0.kind === 'color' ? BG.fmt(S.goal_sr_color, { list: pr.items.filter(function (i) { return i.left > 0; }).map(function (i) { return BG.fmt(S.goal_sr_color_item, { n: i.left, c: S.colors_gen[i.color] }); }).join(S.and) })
+        : S.goal_sr + ': ' + BG.missingText(S, pr));
       if (seeds === null || seeds === undefined) bag.hidden = true;
       else {
         bag.hidden = false; bagN.textContent = String(seeds);
@@ -141,11 +145,12 @@
       h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, BG.fmt(S.level_n, { n: d.n })),
       ics,
       h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
+      d.n === 1 && S.card_story_1 ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, S.card_story_1) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
       h('div', { 'class': 'bg-goalcard-bag', 'data-element-id': p + '.bag' }, o.seeds ? [h('span', { 'class': 'bg-goal-ic', html: BAG }), h('span', {}, BG.fmt(S.card_bag, { s: BG.seedsText(S, o.seeds) }))] : S.card_no_bag),
       newRow,
       h('div', { 'class': 'bg-goalcard-hint', 'aria-hidden': 'true' }, S.card_tap));
     var scrim = h('div', { 'class': 'bg-goalcard-scrim', 'data-element-id': p + '.backdrop', 'data-interaction-id': 'interaction.game.level-goal-card', 'data-action': 'tap',
-      'data-expected-effect': 'zamyka kartę celu (bez stuknięcia po ' + (nov ? '3,5' : '2,5') + ' s); ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch' }, card);
+      'data-expected-effect': 'zamyka kartę celu (bez stuknięcia po ' + (nov || d.n === 1 ? '3,5' : '2,5') + ' s); ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch' }, card);
     var closed = false, timer = null;
     function close() {
       if (closed) return; closed = true; clearTimeout(timer);
@@ -167,7 +172,7 @@
     if (!o.still) {
       card.classList.add(BG.fx.reduced() ? 'fx-fade' : 'fx-goalcard-in');
       scrim.addEventListener('click', close);
-      timer = setTimeout(close, nov ? 3500 : 2500);
+      timer = setTimeout(close, nov || d.n === 1 ? 3500 : 2500); /* r9.4: poziom 1 ze zdaniem o ogrodzie — 3,5 s jak nowość */
     }
     return { el: scrim, close: close };
   };

@@ -1,4 +1,11 @@
-# Bloomgrid — paczka prototypu `r9.3`
+# Bloomgrid — paczka prototypu `r9.4`
+
+Rewizja r9.4 „Ożywianie zaniedbanych ogrodów” na bazie r9.3 (narracja przyjęta przez Tomasza, Q-N4-23…27).
+- Pełna linia na poziomie: kwiaty zakwitają, płatki opadają na pole, a ziemia pod nimi ożywa (mech i kiełek). Na zwykłym polu płatki znikają. Cegła i Kamień dostają najpierw korzonki, potem się kruszą albo pękają. Ruch trwa ok. 1,6 s.
+- Teksty mówią „Ożyw” i „Zbierz bukiet”.
+- Karta poziomu 1 ma zdanie o zaniedbanym ogrodzie.
+- Raport kontroli r9.4: tabela „Raport kontroli”, wiersz r9.4.
+- Nagranie ruchu: `tmp/r9/s12/anim/`.
 
 Rewizja r9.3 „Czerwona cegła” na bazie r9.2 (uwaga Tomasza 2026-12-11: „cegły się zlewają” z jasną ziemią; Kamień bez zmian): cegła ciemnoczerwona z jasnoszarą fugą i grubym ciemnym obrysem. Raport kontroli r9.3: obejrzany `game.level-7` (iphone-standard); `checksums.sha256` przeliczony.
 
@@ -172,6 +179,7 @@ Lider zrobił własną kontrolę (designer: internal). Wynik: **zielona**. Bez w
 | Wyjątek w regule „poza powierzchnią” | Miejsca poziomów w przewijanej mapie telefonu (`.bg-lmap-view.is-scroll`) leżą poza kadrem z założenia. |
 | Wcześniejsze przebiegi | 2631 (118 problemów) i 2626 (396). Ich problemy zostały naprawione: karta celu i panele końca w niskim oknie w poziomie, nagłówek poziomu na `iphone-se`, ekran startowy z błędem odczytu, kontrakt `.backdrop` karty celu, pauza nieaktywna na karcie wygranej. |
 | Poprawka przed odbiorem (ziemia, `probki.html`) | Przerysowany `soil.svg` (drobne okruchy, bez pasów) obejrzany w 1:1 i w powiększeniu na `iphone-standard` (`game.level-7`) i `mac-wide` (`game.level-4`): nie przypomina drewna (`tmp/r9/s9`, `tmp/r9/z9*.png`). `probki.html` pokazuje poziom 2 (`tmp/r9/probki2`). Szybka kontrola `tmp/r9/quick.cjs`: 38 stanów `game.level-*` × `iphone-standard`, `mac-wide` = 76 par bez problemów (przewijanie, poza powierzchnią, kontrakty, błędy). |
+| r9.4 Ożywianie zaniedbanych ogrodów (ruch pełnej linii, teksty, karta poziomu 1) | `tmp/r9/quick.cjs` na wszystkich stanach `game.level-*` × 10 targetów: 390 par, 0 problemów (receipt 2664). Po poprawce karty celu w poziomie stany kart celu ponownie: 40 par, 0 problemów (2670). Ruch pełnej linii nagrany na zegarze wirtualnym (`tmp/r9/anim.mjs`, poziom 2, `game.level-green-replay`): klatki co 150 ms i zrzuty przed i po w `tmp/r9/s12/anim/`, wideo `ruch.mp4` / `ruch.webm` / `ruch.gif`. Korzonki i pęknięcie Kamienia sprawdzone na poziomie 9 (klatki `tmp/r9/s12/anim-stone/`, rząd dopełniony tylko na potrzeby nagrania). Gra na żywo na poziomach 7 i 9 bez błędów konsoli, z wygraną L9 i przejściem do poziomu 10; tekst porażki L7 to „Zostało 1 pole ziemi do ożywienia”. Zrzuty tekstów obejrzane w `tmp/r9/s12/` dla `iphone-standard`, `mac-wide` i `phone-landscape-short`. Poprawione przy okazji: w poziomie „Stuknij, aby zacząć” chowało się pod dolną ramą karty celu (padding 17 px). |
 | Poprawki B1–B5 i N1–N5 (odbiór warunkowy Reprezentanta) | Kontrola dotkniętych stanów (`tmp/r9/quick.cjs`: wszystkie `game.level-*`, `journey.*`, `home.*`) na 10 targetach: 590 par. Jedna znaleziona usterka: karta poziomu przy 852×340 wychodziła poza ekran; po poprawce 118 par telefonu w poziomie bez problemów (receipty 2645 i następny). Zrzuty `tmp/r9/s10/` obejrzane na `iphone-standard` i `mac-wide`: `game.level-3`, `game.level-10`, `game.level-stone-cracked`, `game.level-win-1`, `game.level-fail-almost`, `game.level-fail-bag`, `journey.level-map` (ogród 2), `home.levels-complete` (5/5 kropek) i `probki.png`. Mapa na iPhonie: miejsca 6, 8 i 10 widoczne i stukane po przewinięciu (`tmp/r9/maptap.mjs`, zrzuty `map-iphone-*.png`). |
 | Poprawka W1: trójka po wygranej bez ⊘, tylko przygaszona | `tmp/r9/quick.cjs`: `game.level-win`, `game.level-win.en`, `game.level-win-1`, `game.level-goal-done`, `game.level-seed-bloom` na 10 targetach — 50 par, 0 problemów. Zrzuty `tmp/r9/s11/iphone-standard/` obejrzane: po wygranej trójka przygaszona, bez ⊘; w `goal-done` i `seed-bloom` trójka bez ⊘. Przebieg na żywo idzie tą samą funkcją `lvOpenWin`. |
 | Jawne błędy parametrów | 5/5 jawne. |

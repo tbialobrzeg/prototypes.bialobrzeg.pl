@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r93">
-<script src="assets/bloomgrid-rules.js?v=r93"></script>
-<script src="assets/bloomgrid-ui.js?v=r93"></script>
-<script src="assets/bloomgrid-levels.js?v=r93"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r94">
+<script src="assets/bloomgrid-rules.js?v=r94"></script>
+<script src="assets/bloomgrid-ui.js?v=r94"></script>
+<script src="assets/bloomgrid-levels.js?v=r94"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -749,10 +749,11 @@
     }
     /* ===== r9: koniec próby poziomu ===== */
     function whenCalm(fn) { (function wait() { if (game.busy || surface.querySelector('.bg-mcard')) { setTimeout(wait, 150); return; } fn(); })(); }
-    function lvCheck(s) {
-      var pr = BGRules.goalProgress(s);
-      if (pr.done) { ended = true; setTimeout(function () { lvWin(s); }, 600); return true; }
-      if (BGRules.seedsLeft(s) === 0) { ended = true; setTimeout(function () { whenCalm(function () { lvEnd('bag'); }); }, 600); return true; }
+    /* r9.4: po pełnej linii wynik poziomu czeka na koniec ożywiania ziemi (BG.MOTION.lineLevel), inaczej 600 ms jak dotąd. */
+    function lvCheck(s, mv) {
+      var pr = BGRules.goalProgress(s), wait = mv && mv.clearedCells.length && !BG.fx.reduced() ? BG.MOTION.lineLevel : 600;
+      if (pr.done) { ended = true; setTimeout(function () { lvWin(s); }, wait); return true; }
+      if (BGRules.seedsLeft(s) === 0) { ended = true; setTimeout(function () { whenCalm(function () { lvEnd('bag'); }); }, wait); return true; }
       return false;
     }
     /* Wygrana (Q-N4-4): „Gotowe!”, postój 800 ms, Rozkwit nasion (≤ 3 s, stuknięcie ×3), karta wygranej z oceną (kwiaty kolejno). */
@@ -817,7 +818,7 @@
       milestones: function (s, before) { if (lvMode) return { score: s.score, cansAfter: s.cans }; var m = milestones(s.score, before, true); m.cansAfter = s.cans; return m; },
       animate: ctx.nav.live, levels: !daily, levelN: lvMode ? LVN : null,
       onMove: lvMode ? function (s) { goalApi.set(BGRules.goalProgress(s), BGRules.seedsLeft(s), true); } : null,
-      onLevelCheck: lvMode ? function (s) { return lvCheck(s); } : null,
+      onLevelCheck: lvMode ? function (s, mv) { return lvCheck(s, mv); } : null,
       cans: true, refill: true,
       onHint: function (m) { hint.textContent = m; },
       /* Pierwsza Konewka: po karcie „Pełne podlanie!” samouczek na przykładowej planszy. */

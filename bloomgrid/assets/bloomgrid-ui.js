@@ -690,7 +690,19 @@
   /* r7.3 (Q360, Q366, Q367): card — czas karty komunikatu z BG.cardMs (korekta Q366: 2000–3400 ms, min. 2000; card to wartość domyślna),
      zanik 300 ms na końcu; wejście i efekt własne dla karty (CSS .bg-mcard[data-art]). emptyGarden 2500, emptyWave usunięte (bez płatków na polach). Usunięte: praise 800, levelUp 1500, wither 400,
      cardDelay, fullWatering 3000, fullGrow, skip (święto pełnego podlania i jego pominięcie). */
-  BG.MOTION = { settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300,
+  /* r9.4: kiełek i kępki mchu wyrastające przy ożyciu ziemi (ten sam kiełek co w darni C, w układzie pola 96×96). */
+  BG.SPROUT_FX = '<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="fxsl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4F07A"/><stop offset="1" stop-color="#5DA332"/></linearGradient></defs>' +
+    '<g class="fx-moss"><circle cx="22" cy="24" r="9" fill="#8FBF55"/><circle cx="72" cy="30" r="8" fill="#8FBF55"/><circle cx="30" cy="72" r="8.5" fill="#8FBF55"/><circle cx="76" cy="76" r="7.5" fill="#8FBF55"/></g>' +
+    '<g class="fx-shoot"><path d="M48 64c0-8 .5-14 1-20" stroke="#4E8A2A" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<path d="M49 47c-9 1-15-4-17-11 8-1 15 2 17 11z" fill="url(#fxsl)" stroke="#2E5A17" stroke-width="1.5"/><path d="M49.5 44c4-8 11-11 18-9-2 8-9 11-18 9z" fill="url(#fxsl)" stroke="#2E5A17" stroke-width="1.5"/></g></svg>';
+  /* r9.4: korzonki wrastające w przeszkodę od dołu (rysowane kreską), z rysą przy Kamieniu (is-crack). */
+  BG.ROOTS_FX = '<svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke-linecap="round">' +
+    '<g class="fx-root" stroke="#F3E2B8" stroke-width="3.2"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
+    '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
+    '<g class="fx-root" stroke="#7A4A22" stroke-width="1.6"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
+    '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
+    '<path class="fx-rift" pathLength="1" stroke="#2A2622" stroke-width="2.6" d="M52 6l-6 18 9 10-12 16 8 12-7 14 5 14"/></svg>';
+  BG.MOTION = { settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700,
     card: 2000, cardIn: 250, cardOut: 300, cardPraise: 350 };
   BG.fx = {
     reduced: function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); },
@@ -750,6 +762,68 @@
     /* r9: zielenienie — trawa wyrasta na polu ziemi od środka (500 ms), po rozkwicie czyszczonych pól (start 250 ms po ruchu). */
     green: function (board, indices, reduced) {
       indices.forEach(function (i, n) { BG.fx.play(board.cells[i], reduced ? 'fx-fade' : 'fx-green', 500, reduced ? 0 : 250 + (n % 8) * 18); });
+    },
+    /* r9.4 (Q-N4-24): pełna linia na poziomie z celem — sens „ożywiania”. Kolejność (bez reduced-motion):
+       0–450 ms rozkwit kwiatów linii (jak w grze klasycznej); od 250 ms płatki opadają z kołysaniem na pole pod kwiatem (600 ms) i leżą na nim;
+       postój 150 ms; potem pole ziemi ożywa — ziemia rozstępuje się od środka, wyrasta mech i kiełek (500 ms), a płatki wsiąkają;
+       na zwykłym pustym polu płatki po postoju znikają (250 ms). Cegła i Kamień w linii: 0–450 ms wrastają korzonki (Kamień pęka rysą),
+       postój 100 ms, potem kruszenie (cegła, pęknięty Kamień) albo pęknięcie (cały Kamień). Kolejne pola linii startują co 20 ms.
+       reduced-motion: tylko przezroczystość (rozkwit i zielenienie jak dotąd). Razem najwyżej BG.MOTION.lineLevel. */
+    lineLevel: function (board, mv, isColor, reduced) {
+      var M = BG.MOTION, flowers = mv.clearedCells.filter(function (i) { return isColor(mv.placedBoard[i]); }), green = {}, lineSet = {};
+      (mv.greened || []).forEach(function (i) { green[i] = true; });
+      if (reduced) {
+        if (flowers.length) BG.fx.bloom(board, flowers, function (i) { return mv.placedBoard[i]; }, true);
+        if (mv.crumbled && mv.crumbled.length) BG.fx.crumble(board, mv.crumbled, function (i) { return mv.placedBoard[i]; }, true);
+        if (mv.greened && mv.greened.length) BG.fx.green(board, mv.greened, true);
+        return;
+      }
+      var order = {}; mv.lines.forEach(function (l) { l.cells.forEach(function (i, k) { if (order[i] == null) order[i] = k; lineSet[i] = true; }); });
+      var lag = function (i) { return (order[i] || 0) * M.lineStagger; };
+      var later = function (fn, ms) { setTimeout(fn, ms); };
+      /* 1. Ziemia pod linią: kopia pola ziemi leży nad zazielenionym polem do chwili ożycia, potem rozstępuje się od środka. */
+      (mv.greened || []).forEach(function (i) {
+        var b = board.cellBox(i), t0 = M.petalStart + M.petalFall + M.petalRest + lag(i);
+        var soil = h('div', { 'class': 'bg-cell fx-tile fx-soil', 'data-variant': 'empty', 'data-ground': 'soil', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px', animationDelay: t0 + 'ms', animationDuration: M.revive + 'ms' } });
+        board.fx.append(soil);
+        var sprout = h('div', { 'class': 'fx-sprout', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', animationDelay: t0 + 'ms', animationDuration: (M.revive + 250) + 'ms', '--t0': t0 + 'ms', '--dur': M.revive + 'ms' } });
+        sprout.innerHTML = BG.SPROUT_FX;
+        board.fx.append(sprout);
+        later(function () { soil.remove(); sprout.remove(); }, t0 + M.revive + 300);
+      });
+      /* 2. Przeszkody: korzonki (i rysa Kamienia) na kopii przeszkody, potem kruszenie albo pęknięcie. */
+      var rootsOn = function (i, kind, crack) {
+        var b = board.cellBox(i), d = lag(i);
+        var tile = h('div', { 'class': 'bg-cell fx-tile fx-rooted', 'data-variant': 'obstacle', 'data-color': kind, style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px' } });
+        var svg = h('div', { 'class': 'fx-roots' + (crack ? ' is-crack' : ''), style: { '--d': d + 'ms' } }); svg.innerHTML = BG.ROOTS_FX;
+        tile.append(svg); board.fx.append(tile);
+        return { tile: tile, at: M.roots + M.rootsRest + d };
+      };
+      (mv.crumbled || []).forEach(function (i) {
+        var r = rootsOn(i, mv.placedBoard[i], mv.placedBoard[i] !== 'brick');
+        later(function () { r.tile.remove(); BG.fx.crumble(board, [i], function () { return mv.placedBoard[i]; }, false); }, r.at);
+      });
+      (mv.cracked || []).forEach(function (i) {
+        var r = rootsOn(i, 'stone', true);
+        later(function () { r.tile.classList.add('fx-crack-out'); BG.fx.play(board.cells[i], 'fx-crack', 420); }, r.at);
+        later(function () { r.tile.remove(); }, r.at + 460);
+      });
+      /* 3. Kwiaty: rozkwit, płatki opadają na pole i leżą; na ziemi wsiąkają przy ożyciu, na zwykłym polu znikają. */
+      flowers.forEach(function (i, n) {
+        var b = board.cellBox(i), col = mv.placedBoard[i], d = lag(i);
+        var tile = h('div', { 'class': 'bg-cell fx-tile fx-bloom', 'data-variant': 'filled', 'data-color': col, style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px', animationDuration: M.bloom + 'ms', animationDelay: d + 'ms' } });
+        board.fx.append(tile); later(function () { tile.remove(); }, M.bloom + d + 40);
+        var soilUnder = !!green[i], total = M.petalFall + M.petalRest + (soilUnder ? M.revive : M.petalOut);
+        for (var k = 0; k < 3; k++) {
+          var seed = (i * 37 + k * 71) % 100, size = Math.round(b.s * (0.34 + (k % 2) * 0.06));
+          var lx = Math.round(((k - 1) * 0.26 + (seed % 9 - 4) * 0.012) * b.s), ly = Math.round((0.1 + ((seed >> 2) % 5) * 0.05 - (k === 1 ? 0.12 : 0)) * b.s);
+          var pe = h('img', { 'class': 'fx-petal-land' + (soilUnder ? ' is-soil' : ''), src: 'assets/img/petal-' + col + '.webp', alt: '',
+            style: { left: (b.x + b.s / 2) + 'px', top: (b.y + b.s / 2) + 'px', width: size + 'px', height: size + 'px', animationDuration: total + 'ms', animationDelay: (M.petalStart + d + k * 40) + 'ms',
+              '--lx': lx + 'px', '--ly': ly + 'px', '--sw': Math.round(b.s * (k % 2 ? 0.18 : -0.18)) + 'px', '--up': Math.round(-b.s * 0.32) + 'px', '--rot': ((k % 2 ? 1 : -1) * (40 + seed)) + 'deg' } });
+          board.fx.append(pe);
+          (function (x, t) { later(function () { x.remove(); }, t); })(pe, M.petalStart + d + k * 40 + total + 40);
+        }
+      });
     },
     /* (4) Plakietka serii wyskakuje, 250 ms. */
     pop: function (el, reduced) { if (reduced) BG.fx.fade(el); else BG.fx.play(el, 'fx-pop', BG.MOTION.pop); },
@@ -1375,11 +1449,14 @@
         BG.fx.settle(mv.cells.filter(function (i) { return !cleared[i]; }).map(function (i) { return board.cells[i]; }), reduced);       /* (1) */
         var monoLines = mv.lines.filter(function (l) { return l.mono; });
         var flowerCells = mv.clearedCells.filter(function (i) { return R.isColor(mv.placedBoard[i]); });
+        if (o.onLevelCheck) BG.fx.lineLevel(board, mv, R.isColor, reduced); /* r9.4: poziom z celem — ożywianie ziemi (Q-N4-24) */
+        else {
         if (flowerCells.length) BG.fx.bloom(board, flowerCells, function (i) { return mv.placedBoard[i]; }, reduced, monoLines.length ? BG.MOTION.mono : BG.MOTION.bloom); /* (2) */
         /* r9: cegła i pęknięty Kamień kruszą się w okruchy, cały Kamień pęka, ziemia pod linią zielenieje (500 ms, po rozkwicie). */
         if (mv.crumbled && mv.crumbled.length) BG.fx.crumble(board, mv.crumbled, function (i) { return mv.placedBoard[i]; }, reduced);
         if (mv.cracked && mv.cracked.length) mv.cracked.forEach(function (i) { BG.fx.play(board.cells[i], reduced ? 'fx-fade' : 'fx-crack', 420); });
         if (mv.greened && mv.greened.length) BG.fx.green(board, mv.greened, reduced);
+        }
         monoLines.forEach(function (l) { BG.fx.sweep(board, l, S, reduced); });                                                   /* (3) */
         if (mv.dealt) BG.fx.deal(tray.pieces, reduced);                                                                          /* (7) */
         if (mv.dealtSlot != null) BG.fx.play(tray.pieces[mv.dealtSlot], 'fx-refill', 420);
@@ -1400,7 +1477,7 @@
       /* r9: poziom z celem — gra poziomu rozstrzyga wygraną albo pusty worek sama (o.onLevelCheck), zanim zgłosi koniec z braku miejsca. */
       if (o.onLevelCheck && o.onLevelCheck(st, mv)) { busy = true; return; }
       /* Koniec gry (Q128): krok końca zaczyna się po animacji ruchu. */
-      var wait = !anim ? 0 : reduced ? BG.MOTION.fade : !mv.clearedCells.length ? BG.MOTION.settle : mv.lines.some(function (l) { return l.mono; }) ? BG.MOTION.mono : BG.MOTION.bloom;
+      var wait = !anim ? 0 : reduced ? BG.MOTION.fade : !mv.clearedCells.length ? BG.MOTION.settle : o.onLevelCheck ? BG.MOTION.lineLevel : mv.lines.some(function (l) { return l.mono; }) ? BG.MOTION.mono : BG.MOTION.bloom;
       if (st.over && o.onOver) {
         busy = true;
         setTimeout(function () { o.onOver(st, tray); }, wait);

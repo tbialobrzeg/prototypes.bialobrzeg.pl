@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — próbki zazielenionego pola (T-4, r9)</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r93">
+<title>Bloomgrid — próbki ożywionego pola (T-4, r9)</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r94">
 <style>
 /* r9, T-4 (Q-N4-6): jak wygląda zazielenione pole. Ta sama chwila poziomu 2 (stan game.level-green-replay) w trzech wariantach trawy:
    A — trawa z kwiatkami, ciemniejsza od kafli; B — odsłonięty fragment rastrowego tła ogrodu (bez imitacji malarstwa w SVG); C — darń/mech z kiełkiem.
-   Ziemia odróżnia się fakturą grudek. „Odtwórz od zera” wczytuje ramki od nowa: po 0,7 s klocek domyka rząd, pola ziemi zielenieją (500 ms). Poza manifestem. */
+   Ziemia odróżnia się fakturą grudek. „Odtwórz od zera” wczytuje ramki od nowa: po 0,7 s klocek domyka rząd: rozkwit, płatki opadają, ziemia ożywa (r9.4, razem ok. 1,6 s). Poza manifestem. */
 body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .pb{max-width:1360px;margin:0 auto;padding:24px 24px 48px}
 .pb h1{margin:0 0 6px;font-size:28px}
@@ -27,9 +27,9 @@ iframe{width:393px;height:852px;border:0;border-radius:18px;box-shadow:0 8px 30p
 </head>
 <body>
 <main class="pb">
-  <h1>Próbki zazielenionego pola (T-4)</h1>
-  <p>Poziom 4 „Łąka o świcie”: górna część planszy jest już zazieleniona, dolna to jeszcze ziemia. Pola ziemi zielenieją, gdy linia, w której leżą, zostaje wyczyszczona. Ta sama plansza w trzech wariantach trawy.
-     Wybierz wariant albo pokaż wszystkie trzy obok siebie; „Odtwórz od zera” pokazuje ruch, który zazielenia rząd.</p>
+  <h1>Próbki ożywionego pola (T-4)</h1>
+  <p>Poziom 4 „Łąka o świcie”: górna część planszy jest już ożywiona, dolna to jeszcze zaniedbana ziemia. Pole ziemi ożywa, gdy linia, w której leży, zakwita: płatki opadają na ziemię, a ta zielenieje. Ta sama plansza w trzech wariantach trawy.
+     Wybierz wariant albo pokaż wszystkie trzy obok siebie; „Odtwórz od zera” pokazuje ruch, który ożywia rząd.</p>
   <div class="pb-tools" role="toolbar" aria-label="Wariant trawy">
     <button type="button" data-v="all" aria-pressed="true">Wszystkie</button>
     <button type="button" data-v="a" aria-pressed="false">A · trawa z kwiatkami</button>
