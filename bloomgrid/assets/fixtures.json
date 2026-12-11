@@ -3782,6 +3782,40 @@
       "row": 3,
       "col": 2
      }
+    },
+    "game.level-greened-wide": {
+     "screen": "game",
+     "mode": "level",
+     "level": 4,
+     "records": {
+      "classic": 0,
+      "daily": 2980
+     },
+     "seed": 944,
+     "cans": 0,
+     "ground": [
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "ssssgggg",
+      "ssssgggg",
+      "ssssssss",
+      "ssssssss"
+     ],
+     "board": [
+      "..p...d.",
+      "........",
+      ".ll..s..",
+      "........",
+      "s.......",
+      "ss....bb",
+      "sdp..dbb",
+      "ddp..lpp"
+     ],
+     "placed": 12,
+     "score": 1760,
+     "drops": 1
     }
    },
    "catalog": {

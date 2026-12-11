@@ -1,5 +1,15 @@
 # Changelog
 
+## r9.2 „Jasna ziemia i czytelne próbki” (2026-12-11)
+
+- Rewizja bazowa: `r9.1`. Rewizja docelowa: `r9.2`.
+- Wejście: uwaga Tomasza 2026-12-11 przy wyborze T-4: na `probki.html` trzy warianty wyglądały tak samo (po wczytaniu plansze miały tylko 2 zazielenione pola i dużo tej samej ziemi), a ziemia była podobna do pustego pola.
+- Ziemia (`assets/levels/soil.svg`): jasna, ciepła, sypka ziemia — lekko wypukły kopczyk, gęste jasne i ciemne okruchy bez pasów, kamyczki; ok. 2× jaśniejsza niż puste pole. Adres obrazu z wersją `?v=r92b` w `assets/bloomgrid.css`.
+- Nowy stan `game.level-greened-wide` (`default`): poziom 4, rzędy 1–4 i prawa połowa rzędów 5–6 zazielenione, kilka kafli na trawie i na ziemi.
+- `probki.html`: po wczytaniu stan `game.level-greened-wide` (statycznie), „Odtwórz od zera” — `game.level-green-replay` (ruch); opis strony o poziomie 4.
+- Migracje ID: brak. Obrazy: bez wywołań generatora.
+- Pliki: `assets/levels/soil.svg`, `assets/bloomgrid.css`, `assets/fixtures.json`, `prototype-manifest.json`, `probki.html`, `README.md`, wersja zasobów `?v=r92`, `checksums.sha256`.
+
 ## r9.1 „Darń z kiełkiem” (2026-12-11)
 
 - Rewizja bazowa: `r9` (przyjęta przez Reprezentanta produktu). Rewizja docelowa: `r9.1`.
