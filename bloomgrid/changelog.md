@@ -1,5 +1,80 @@
 # Changelog
 
+## r9 „Poziomy z celem” — etap 1, poziomy 1–10 (2026-12-11)
+
+- Rewizja bazowa: `r8.7.4`. Rewizja docelowa: `r9` (manifest `revision_id` `r9`).
+- Wejście: decyzje Reprezentanta produktu 2026-12-11 Q-N4-1…Q-N4-10 i tabela poziomów `tmp/product-representative/etap1-poziomy-1-10-2026-12-11.md`; decyzje Lidera: każde nasiono z worka w Rozkwicie = 1X (80), zapas Konewek (max 3) przechodzi między poziomami. Dopisane w trakcie (Reprezentant przez Lidera): karta poziomu na mapie z dopiskiem „Zapisana próba poziomu m zostanie usunięta”, bez potwierdzenia; pauza Wolnej grządki z „Zacznij od nowa” bez potwierdzenia; drugi kolor poziomu 8 to chaber; kwiat Rozkwitu może wyrosnąć także na zajętym polu.
+- Migracje ID (`id_migrations`): `element.home.new-game` i `element.home.continue` → `element.home.free-garden`; `interaction.home.new-game` i `interaction.home.continue` → `interaction.home.free-garden`. Pozostałe ID bez zmian.
+- Stany: 85 → 127 (42 nowe; scenariusze ekranu startowego dostały postęp poziomów, panel pauzy gry klasycznej ma przycisk „Zacznij od nowa”). Targety bez zmian (10). Obrazy: **bez wywołań generatora**; nowe grafiki to ręczne SVG w `assets/levels/` i istniejące rastry map ogrodów.
+
+### Nowe ID
+
+- Ekrany i komponenty: `screen.level-map`, `component.level-goal`, `component.level-goal-card`, `component.level-result`, `component.level-map`, `component.board-ground` (katalog).
+- Ekran startowy: `element.home.play` / `interaction.home.play`, `element.home.free-garden` / `interaction.home.free-garden`.
+- Gra:
+  - cel i worek: `element.game.level-goal` (z `.counter`, `.item-<rodzaj|kolor>`, `.done`), `element.game.seed-bag`;
+  - karta celu: `element.game.level-goal-card` (z `.level`, `.icon`, `.goal`, `.bag`, `.novelty`, `.backdrop`), `interaction.game.level-goal-card`;
+  - wygrana: `element.game.level-win` (z `.garden`, `.rating`, `.score`, `.seeds`, `.next`, `.again`);
+  - porażka: `element.game.level-fail` (z `.reason`, `.missing`, `.can-note`, `.again`, `.map`) z interakcjami `interaction.game.level-win.*` / `interaction.game.level-fail.*`;
+  - pauza: `element.game.pause.restart` / `interaction.game.pause.restart`.
+- Mapa poziomów:
+  - `element.journey.map`, `.title`, `.home`, `.gardens`, `.garden-1…4`, `.level-1…10`, `.soon`, `.locked`;
+  - `element.journey.level-card` (z `.rating`, `.goal`, `.saved-note`, `.play`, `.close`);
+  - `element.journey.coming-soon` (z `.art`, `.text`, `.free`, `.close`);
+  - interakcje `interaction.journey.*` odpowiadające przyciskom.
+
+### Ekran startowy (Q-N4-1)
+
+- `element.home.play` „Graj” z podpisem „Poziom n” (z zapisaną próbą „Poziom n · Kontynuuj”) — wejście do poziomu; `element.home.free-garden` „Wolna grządka” (z zapisem „Kontynuuj · wynik n”); `element.home.daily` bez zmian. Po poziomie 10 „Graj” znika, „Wolna grządka” jest przyciskiem głównym. Stuknięcie mapy podróży otwiera mapę poziomów.
+
+### Mapa poziomów (Q-N4-9) — nowy ekran `screen.level-map`, `component.level-map`
+
+- Mapa ogrodu (te same rastry co tło gry) z miejscami poziomów: ukończone złote z oceną kwiatami, bieżące zielone z ogrodnikiem, dalsze z kłódką i numerem (≥ 15 px). Zakładki `element.journey.garden-1…4`; ogrody 3–4 przygaszone, bez numerów, jedno „Wkrótce”. Ukończony poziom: karta `element.journey.level-card` (ocena, cel, „Graj”, z dopiskiem o zapisanej próbie innego poziomu); zamknięty: komunikat `element.journey.locked` „Najpierw ukończ poziom n”. Po poziomie 10: karta `element.journey.coming-soon` „Kolejne ogrody wkrótce”. Telefon w pionie: mapa na wysokość ekranu, przewijana w poziomie, kadr startowy na bieżącym miejscu.
+
+### Gra w poziomie (Q-N4-2…Q-N4-5, Q-N4-7, Q-N4-8, Q-N4-10)
+
+- Nagłówek: `component.level-goal` — licznik celu (zazielenienie, Pusta grządka, kolory) i worek nasion (`element.game.seed-bag`, ≤ 5 czerwony z pulsem; poziom 1 bez worka); wynik mniejszym wierszem. Etykieta „Poziom n · ogród”.
+- Karta celu `component.level-goal-card` (2,5 s; z wierszem nowości 3,5 s w poziomach 3, 6, 7, 9; stuknięcie zamyka, ikona leci do licznika).
+- Teren i przeszkody (`component.board-ground`): ziemia (zaorane grudki), zazielenienie po wyczyszczeniu linii (500 ms), cegła (terakota, 1 linia), Kamień (pęka po 1., kruszy się po 2. linii), plansza w kształcie (poziomy 3 i 10: pól poza kształtem nie ma, obrys w tej samej ramie).
+- Koniec próby `component.level-result`: wygrana — „Gotowe!”, postój 800 ms, Rozkwit nasion (≤ 3 s, stuknięcie ×3, +80 za nasiono), karta z oceną kwiatami i „Dalej” (scena przejścia → karta celu następnego poziomu; po 10 → mapa z „Kolejne ogrody wkrótce”). Porażka — krok 1,5 s, panel „Prawie!” (≥ 50% celu) albo z przyczyną, brakująca część celu, „Jeszcze raz” i „Mapa”, dopisek o Konewce po 2. porażce z rzędu przy zapasie < 3.
+- Pauza: `element.game.pause.restart` „Zacznij poziom od nowa” (nie liczy się jako porażka) i — decyzja dopisana — „Zacznij od nowa” w Wolnej grządce; bez potwierdzenia.
+
+### Poprawki po odbiorze warunkowym Reprezentanta (B1–B5, N1–N5)
+
+- **B1** (Q-N4-8): na planszy w kształcie (poziomy 3 i 10) rama idzie po obrysie kształtu, w tym samym pomarańczowym stylu. Prostokątnej ramy z obrazu tam nie ma (`[data-shape]`), a warstwa `BG.shapeLayer` składa obrys, listwę, wewnętrzną krawędź i ziemię skrzyni wokół istniejących pól. Listwa ma jeden gradient na całą planszę, bez szwów.
+- **B2**: nowa ziemia jest wszędzie (jeden plik `soil.svg`). Strona próbek mówi spójnie „Poziom 2”, w opisie i na ekranach.
+- **B3**: `stone.svg` i `stone-cracked.svg` przerysowane jako kamień polny na całe pole, jak cegła i kafel. Ma objętość (światło z lewej góry, cień z prawej dołu), ziarno i porost. Pęknięty ma rysę przez całe pole.
+- **B4**: kwiaty oceny. Zdobyty: złoty i błyszczący (gradient jak na kaflach, połysk płatków, błysk). Niezdobyty: wyraźnie pusty, z przygaszonym przerywanym konturem bez wypełnienia. Ten sam wzór mają miejsca mapy.
+- **B5**: tytuły kart końca mają 26 px (mac-wide 30 px, telefon w poziomie 24 px) i wagę tytułu. Działanie drugorzędne ma jeden styl: kremowy przycisk `secondary` („Jeszcze raz” na wygranej, „Mapa” na porażce).
+- **N1**: numer zamkniętego miejsca na mapie ma 17 px, kwiaty pod ukończonym miejscem 24 px.
+- **N2**: podtytuł mapy to „Poziomy 6–10”, bez nazwy ogrodu.
+- **N3**: po poziomie 10 karta mapy podróży na ekranie startowym ma 5/5 kropek.
+- **N4**: przyczyna porażki brzmi wszędzie „Worek nasion pusty” (krok końca, wiersz pod „Prawie!”, tytuł). Gdy przyczyna jest tytułem, wiersz się nie powtarza.
+- **N5**: na iPhonie miejsca 6, 8 i 10 ogrodu 2 widać i da się je stuknąć po przewinięciu mapy (`tmp/r9/maptap.mjs`). Przy krawędziach mapy są wskazówki przewijania ‹ ›.
+
+### Ziemia (poprawka przed odbiorem)
+
+- `assets/levels/soil.svg` przerysowana: wilgotna, ciemna, sypka ziemia — drobne okruchy różnej wielkości po całym polu, bez pasów (dwa rzędy dużych grudek czytały się jak drewno), delikatne ukośne bruzdy jako cień, dwa kamyczki.
+- `probki.html`: etykieta poziomu w ruchu „Odtwórz” pokazuje poziom 2 (wcześniej poziom liczony z wyniku gry klasycznej); worek 17 = worek poziomu 2 (30) minus 13 położonych klocków.
+
+### Próbki T-4
+
+- `probki.html`: ta sama chwila poziomu 2 w wariantach trawy A (trawa z kwiatkami), B (odsłonięty raster tła ogrodu), C (darń z kiełkiem), przełącznik A/B/C/wszystkie i „Odtwórz od zera” (ruch domykający rząd, pola zielenieją). Stany `game.level-greened`, `game.level-grass-b`, `game.level-grass-c`, `game.level-green-replay`.
+
+### Założenia i ograniczenia
+
+- Dźwięki nowych zdarzeń (zazielenienie, kruszenie, Rozkwit, wygrana poziomu) nie są w prototypie: synteza dźwięku istnieje tylko w pokazie (`showcase/`), którego ta rewizja nie zmienia.
+- Wolna grządka używa dotychczasowych stanów gry klasycznej (z poziomami podróży co 800 punktów); ich uporządkowanie pod nowy podział — r9.1.
+- Konewka podlewa tylko kafle kwiatów (nie przeszkody).
+- Po poziomie 10 mapa podróży na ekranie startowym pokazuje ogród 2 z czterema złotymi i jedną białą kropką (pozycja poziomu 10), nie „wszystko ukończone” — do r9.1.
+- Przejście „Dalej” i wejście do poziomu grają dotychczasowe sceny r8 (ogrodnik idzie, mgła się rozwiewa; ok. 14 s od „Dalej” do karty celu następnego poziomu w pomiarze `tmp/r9/play.mjs`) — tempo scen bez zmian w tej rewizji.
+- Liczby worków to punkty startowe Reprezentanta; prosty bot (`tmp/r9/levels-check.cjs`) wygrywa poziomy 3, 4, 5, 9, 10 rzadko — strojenie worków symulacją należy do zadania aplikacji.
+
+### Pliki
+
+- Nowe: `assets/bloomgrid-levels.js`, `assets/levels/{soil,grass-a,grass-c,brick,stone,stone-cracked}.svg`, `probki.html`.
+- Zmienione: `assets/bloomgrid-rules.js` (teren, przeszkody, kształt, worek, cel, poziomy 1–10), `assets/bloomgrid-ui.js` (pole z terenem, efekty zazielenienia i kruszenia, pauza z „Zacznij od nowa”), `assets/bloomgrid.css` (blok r9), `assets/fixtures.json`, `index.html`, `catalog.html`, `prototype-manifest.json`, `responsive-spec.md`, `README.md`, wersja zasobów `?v=r9`, `checksums.sha256`.
+
 ## r8.7.4 „Menu pod przełącznikami i krótka nazwa krainy” (2026-12-07)
 
 - Rewizja bazowa: `r8.7.3` (przyjęta przez Reprezentanta produktu). Rewizja docelowa: `r8.7.4` (manifest `revision_id` `r8.7.4`).
@@ -1317,3 +1392,8 @@ Narzędzia prototypu (poza powierzchnią): `data-prototype-tool="preview-toolbar
 
 - Usunięty `game.dragging-blocked` (Q24: nad miejscem bez zmieszczenia nic nie jest podświetlone).
 - Planowane dodatkowo: `game.classic-resumed`, `game.daily-start`, `game.dragging-line-preview`, `game.daily-exit-confirm`, `game.over-classic-new-record`, `game.over-daily-new-day`. Pełny plan: `catalog.html#states-plan`.
+
+### Poprawka W1 — trójka po wygranej
+
+- Po wygranej (`game.level-win`, `game.level-win-1` i przebieg na żywo) trójka pod kartą nie ma już znaków ⊘ „nie mieści się” (R-3.7 dotyczy braku miejsca, nie wygranej). Jest tylko przygaszona (`is-dim`); ewentualne wcześniejsze oznaczenia zdejmuje `markTray(false)`.
+- `game.level-goal-done` i `game.level-seed-bloom` bez ⊘ (sprawdzone zrzutem). Kontrola 5 stanów × 10 targetów: 50 par, 0 problemów.

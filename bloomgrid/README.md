@@ -1,4 +1,6 @@
-# Bloomgrid — paczka prototypu `r8.7.4`
+# Bloomgrid — paczka prototypu `r9`
+
+Rewizja r9 „Poziomy z celem” (etap 1, poziomy 1–10) na bazie r8.7.4 (Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10). Ekran startowy ma „Graj · Poziom n”, „Wolna grządka” i „Wyzwanie dnia”. Doszła mapa poziomów (`screen.level-map`). Gra w poziomie ma licznik celu i worek nasion, kartę celu z nowością, ziemię zieleniejącą po wyczyszczeniu linii, cegłę i Kamień oraz planszę w kształcie. Koniec próby: Rozkwit nasion i karta z oceną kwiatami albo „Prawie!”. Pauza ma „Zacznij od nowa”. Próbki trawy A/B/C (T-4) są na `probki.html`. Szczegóły i ID: `changelog.md`. Mapa poziomów na telefonie: http://127.0.0.1:8741/index.html?mode=user_preview&state=journey.level-map&target=iphone-standard.
 
 Rewizja r8.7.4 „Menu pod przełącznikami i krótka nazwa krainy” na bazie r8.7.3 (Reprezentant produktu 2026-12-07, runda BLG-85): na ekranie startowym w poziomie menu nie wyżej niż 8 px pod przełącznikami dźwięku; w karcie mapy krótkie nazwy krain, gdy najdłuższy tytuł nie mieści się obok kropek krain.
 
@@ -74,6 +76,11 @@ Nie otwieraj plików przez `file://`. Manifest i fixture ładują się przez HTT
 
 ## Zawartość
 
+- r9: 127 stanów na 10 targetach (1270 par). Nowe pliki:
+  - `assets/bloomgrid-levels.js`: komponenty poziomów (`component.level-goal`, `component.level-goal-card`, `component.level-result`, `component.level-map`, Rozkwit nasion).
+  - `assets/levels/*.svg`: ręczne rysunki ziemi, trawy A i C, cegły, Kamienia i pękniętego Kamienia.
+  - `probki.html`: próbki T-4, poza manifestem.
+- r9: reguły poziomów w `assets/bloomgrid-rules.js` (`BGRules.LEVELS`, `levelStart`, `goalProgress`, `seedsLeft`, `rating`). Teren pod polem: `data-ground`. Przeszkody: `data-variant="obstacle"`. Pola poza kształtem: `data-variant="void"`.
 - r7.3 po Q355–Q362: 51 stanów (401 par), pole fixture `step` wybiera krok kolejki pokazany w klatce, `drops` zastępuje `combo`/`dry`; obrazy ładowane przez grę: 47 WebP (usunięte `plant-2`, `plant-5`, `plant-wilt`). Wcześniej w r7.3: `index.html` renderuje 49 stanów (385 par; `game.dragging-under-card` tylko na `iphone-se`). `assets/fixtures.json`: `default` 44 scenariusze (5 nowych), teksty karty i święta. `assets/bloomgrid-ui.js`: `BG.moveCard`, `BG.cardFor`, `BG.fullWatering`, `BG.fx.card`, `BG.fx.fullWatering`. Obrazy ładowane przez grę: 50 WebP (nowe `plant-3…5-big.webp` — ostry obraz powiększonego kwiatka wskaźnika w święcie, ponownie wycięte `plant-*.webp` 132×144).
 - r7: `index.html` renderuje 44 stany na 8 targetach (352 pary). `assets/fixtures.json`: `default` 39 scenariuszy, `english` 5, nowe teksty („Muzyka”, „Efekty”, pochwały, Podlewanie, Kolorowa rabata). `assets/bloomgrid-ui.js`: `BG.soundToggle` z `kind` music/effects, `BG.plantSVG`, `BG.comboBadge` (Podlewanie), `BG.praiseRung`, `BG.praiseFor`, `BG.petalBurst`, `BG.screenPetals`, `BG.fx.grow`, `BG.fx.wither`, `BG.fx.emptyGarden`, odtwarzanie ruchu stanu. `assets/bloomgrid-rules.js`: premia +500 za linię jednego koloru w modelu punktów prototypu. Obrazy: 47 WebP ładowanych przez grę, 1,85 MB (nowe `plant-1…5.webp` i `plant-wilt.webp`; oryginały i pochodzenie w `assets/generated/plant-*`, prompty w `assets/prompts/plant-*.txt`).
 - r6: `index.html` renderuje 34 stany na 8 targetach (272 pary stan × target); `catalog.html` ma 20 komponentów i podstaw (nowe: `component.level-label`, `component.level-up-badge`; pusta grządka jako wariant pochwały w `foundation.motion`; tabela responsywności z pomiarami wysokości); `assets/fixtures.json`: `default` 29 scenariuszy (6 nowych), `english` 5, nowe teksty poziomów, pochwały pustej grządki i krótkiego komunikatu zapisu; `assets/img/`: 41 WebP (r6: tła `bg-lily-pond-*`, `bg-dawn-meadow-*`, `bg-firefly-night-*`), razem 1,83 MB; `assets/generated/`: 6 nowych oryginałów z pochodzeniem; `assets/prompts/`: 5 nowych promptów. Poniższe punkty opisują stan z r3–r5.
@@ -148,6 +155,27 @@ r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r9
+
+Lider zrobił własną kontrolę (designer: internal). Wynik: **zielona**. Bez wywołań generatora obrazów; nic nie zostało opublikowane ani zacommitowane.
+
+| Kontrola | Wynik |
+|---|---|
+| Pełna kontrola `tmp/r9/check.cjs` (receipt `tmp/project/commands/2637`) | 1261 par (127 stanów × 10 targetów, z ograniczeniami `target_ids`), `problems: []`. Sprawdzone: anchor `element.product-work-surface` raz i w rozmiarze targetu, gotowość, DOM stały 250 ms, 0 błędów konsoli, 0 żądań poza originem, kontrakty interakcji, brak duplikatów ID, brak przewijania, żaden widoczny element z ID poza powierzchnią, pauza nieaktywna w kroku i panelu końca. |
+| Wyjątek w regule „poza powierzchnią” | Miejsca poziomów w przewijanej mapie telefonu (`.bg-lmap-view.is-scroll`) leżą poza kadrem z założenia. |
+| Wcześniejsze przebiegi | 2631 (118 problemów) i 2626 (396). Ich problemy zostały naprawione: karta celu i panele końca w niskim oknie w poziomie, nagłówek poziomu na `iphone-se`, ekran startowy z błędem odczytu, kontrakt `.backdrop` karty celu, pauza nieaktywna na karcie wygranej. |
+| Poprawka przed odbiorem (ziemia, `probki.html`) | Przerysowany `soil.svg` (drobne okruchy, bez pasów) obejrzany w 1:1 i w powiększeniu na `iphone-standard` (`game.level-7`) i `mac-wide` (`game.level-4`): nie przypomina drewna (`tmp/r9/s9`, `tmp/r9/z9*.png`). `probki.html` pokazuje poziom 2 (`tmp/r9/probki2`). Szybka kontrola `tmp/r9/quick.cjs`: 38 stanów `game.level-*` × `iphone-standard`, `mac-wide` = 76 par bez problemów (przewijanie, poza powierzchnią, kontrakty, błędy). |
+| Poprawki B1–B5 i N1–N5 (odbiór warunkowy Reprezentanta) | Kontrola dotkniętych stanów (`tmp/r9/quick.cjs`: wszystkie `game.level-*`, `journey.*`, `home.*`) na 10 targetach: 590 par. Jedna znaleziona usterka: karta poziomu przy 852×340 wychodziła poza ekran; po poprawce 118 par telefonu w poziomie bez problemów (receipty 2645 i następny). Zrzuty `tmp/r9/s10/` obejrzane na `iphone-standard` i `mac-wide`: `game.level-3`, `game.level-10`, `game.level-stone-cracked`, `game.level-win-1`, `game.level-fail-almost`, `game.level-fail-bag`, `journey.level-map` (ogród 2), `home.levels-complete` (5/5 kropek) i `probki.png`. Mapa na iPhonie: miejsca 6, 8 i 10 widoczne i stukane po przewinięciu (`tmp/r9/maptap.mjs`, zrzuty `map-iphone-*.png`). |
+| Poprawka W1: trójka po wygranej bez ⊘, tylko przygaszona | `tmp/r9/quick.cjs`: `game.level-win`, `game.level-win.en`, `game.level-win-1`, `game.level-goal-done`, `game.level-seed-bloom` na 10 targetach — 50 par, 0 problemów. Zrzuty `tmp/r9/s11/iphone-standard/` obejrzane: po wygranej trójka przygaszona, bez ⊘; w `goal-done` i `seed-bloom` trójka bez ⊘. Przebieg na żywo idzie tą samą funkcją `lvOpenWin`. |
+| Jawne błędy parametrów | 5/5 jawne. |
+| Katalog | Sprawdzony na `mac-wide`, `mobile-compact` i `phone-short`, w obu fixture. Ma 39 sekcji (5 nowych), bez braków kontraktu, bez „undefined”, bez błędów. |
+| Strony poza manifestem | `ogrod.html`, `podroz.html`, `pokaz.html` i `probki.html` działają bez błędów. |
+| Manifest | `schema_version` 3, `revision_id` `r9`, 10 targetów, 127 stanów. `id_migrations`: `element.home.new-game`, `element.home.continue` → `element.home.free-garden`; `interaction.home.new-game`, `interaction.home.continue` → `interaction.home.free-garden`. |
+| Gra do przejścia (`tmp/r9/play.mjs`, bot w `user_preview` przez `window.__bgGame.play`) | Poziom 1 wygrany (35 ruchów), potem „Dalej”, scena i `game.level-2` z kartą celu. Poziom 7: próba 1 kończy się porażką „Prawie!” (pusty worek), próba 2 wygraną (30 ruchów, ocena 1), potem „Dalej” i `game.level-8`. Wcześniej panele porażki i dopisek o Konewce po 2. porażce z rzędu. 0 błędów konsoli. |
+| Przebiegi klikane (`tmp/r9/flows.mjs`) | Działają: „Graj”, „Graj · Kontynuuj”, „Wolna grządka”, pauza → „Zacznij od nowa” (poziom i Wolna grządka), mapa (zamknięty → komunikat, bieżący → wejście, ukończony → karta → „Graj”), „Mapa” z porażki i mapa podróży po poziomie 10. |
+| Obejrzane zrzuty | `iphone-standard` i `mac-wide`: wszystkie nowe stany (`tmp/r9/s1`, `s3`, `s4`, `full`). Niskie okna: `iphone-se`, `phone-short`, `phone-landscape(-short)` (`s5`–`s8`). Katalog: `tmp/r9/cat`. Próbki: `tmp/r9/probki`. |
+| Struktura i zasoby | Nowe pliki: `assets/bloomgrid-levels.js`, 6 × `assets/levels/*.svg` i `probki.html`. `checksums.sha256` przeliczony (340 plików, bez `showcase/`; `shasum -c` bez różnic). Wersja zasobów `?v=r9` w `index.html`, `catalog.html`, `ogrod.html` i `podroz.html`. |
 
 ### r8.7.4
 

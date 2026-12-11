@@ -1,4 +1,14 @@
-# Bloomgrid r8.7.2 — specyfikacja responsywności i ruchu
+# Bloomgrid r9 — specyfikacja responsywności i ruchu
+
+## r9 „Poziomy z celem” (Q-N4-1…Q-N4-10)
+
+- **Nagłówek gry w poziomie** (`component.level-goal`): na telefonach w pionie licznik celu i worek w miejscu dużego wyniku (dwie pigułki, ikona celu 38 px, liczby 30 px), wynik mniejszym wierszem pod nimi; mac-wide — w kolumnie po prawej planszy, nad pigułką Podlewania (ikona 48 px, liczby 40 px); phone-merged i telefon w poziomie — ikona 30 px, liczby 24 px. Cel z kolorami (poziom 8): pozycje obok siebie z kreską między nimi.
+- **Karta celu**: karta `component.panel` na środku ekranu, do 340 px (mac-wide 420 px), zasłona tylko nad planszą i trójką. Ruch: wejście 300 ms, postój 2,5 s / 3,5 s, wyjście 300 ms i lot ikony 550 ms do licznika.
+- **Plansza w kształcie**: pola `void` przezroczyste, pod nimi warstwa drewna i ziemi skrzyni tylko pod istniejącymi polami (`BG.shapeLayer`), rama ta sama. Rozmiar pola bez zmian.
+- **Zazielenienie**: 500 ms od 250 ms po wyczyszczeniu linii, kolejno wzdłuż linii (+18 ms na pole); kruszenie cegły 450 ms z odłamkami; pęknięcie Kamienia 300 ms.
+- **Rozkwit nasion**: ≤ 3 s łącznie (odstęp między nasionami = min(260 ms, 2600 / n), lot nasiona 380 ms, +700 ms do karty); stuknięcie przyspiesza ×3; licznik worka maleje, wynik rośnie o 80.
+- **Karta wygranej / panel porażki**: karta `component.panel` (do 380 px, mac-wide 460 px); kwiaty oceny 64 px (środkowy 80 px) pojawiają się co 450 ms.
+- **Mapa poziomów**: mac-wide i tablet — cała mapa ogrodu w widoku (kadr dopasowany do miejsc poziomów, reszta tła rozmyta); telefon w pionie — mapa na pełną wysokość widoku, przewijana palcem w poziomie, kadr startowy na bieżącym miejscu; telefon w poziomie — jak mac-wide. Miejsca 54 px (numer ≥ 15 px niezależnie od skali mapy, `--inv`). Tytuł na telefonie: krótka nazwa krainy.
 
 ## r8.7.2 „Wynik i Konewka przy błędzie zapisu” (Q201, R-4.5, R-7.5, R-7.6; decyzje Reprezentanta produktu 2026-12-04)
 

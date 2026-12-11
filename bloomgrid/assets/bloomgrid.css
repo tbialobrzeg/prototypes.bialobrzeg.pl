@@ -1037,3 +1037,220 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-surface[data-panel=tight] .bg-actions{margin-top:2px}
 /* Wiersz wyniku phone-merged ma stałą wysokość (58 px + odstęp), więc mniejsze cyfry dużego wyniku nie przesuwają planszy. */
 .bg-surface[data-layout=phone-merged] .bg-play{grid-template-rows:calc(58px + var(--score-gap,4px)) auto}
+
+/* ===================== r9: poziomy z celem, etap 1 (Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10) ===================== */
+/* component.board-cell — teren poziomu. Ziemia (data-ground=soil): ciepły brąz z bruzdami; zazielenione pole (grass): próbka T-4
+   wybrana na powierzchni (data-grass a | b | c; domyślnie a). Kafel i przeszkoda zakrywają teren. */
+.bg-surface,[data-grass=a]{--grass:url(levels/grass-a.svg)}
+.bg-surface[data-grass=c],[data-grass=c]{--grass:url(levels/grass-c.svg)}
+.bg-cell[data-ground=soil][data-variant=empty]{background:url(levels/soil.svg) center/100% 100% no-repeat}
+.bg-cell[data-ground=grass][data-variant=empty]{background:var(--grass) center/100% 100% no-repeat}
+/* Próbka B: zazielenione pole odsłania fragment malowanej mapy ogrodu (raster istniejącej mapy), jedno wspólne płótno pod całą planszą. */
+.bg-surface[data-grass=b] .bg-cell[data-ground=grass][data-variant=empty]{
+  background-image:linear-gradient(rgba(20,40,10,.10),rgba(20,40,10,.10)),var(--reveal,url(lands/garden-dawn-meadow.webp));
+  background-size:100% 100%,auto calc(8 * (var(--cell) + var(--gap)));
+  background-position:0 0,calc(var(--cx) * -1 * (var(--cell) + var(--gap)) - var(--reveal-x,180px)) calc(var(--cy) * -1 * (var(--cell) + var(--gap)));
+  background-repeat:no-repeat;box-shadow:inset 0 0 0 1.5px rgba(16,36,8,.55),inset 0 2px 4px rgba(255,255,220,.25)}
+.bg-cell[data-variant=obstacle]{background:var(--obst) center/100% 100% no-repeat;border-radius:0}
+.bg-cell[data-color=brick]{--obst:url(levels/brick.svg)}
+.bg-cell[data-color=stone]{--obst:url(levels/stone.svg)}
+.bg-cell[data-color=stone-cracked]{--obst:url(levels/stone-cracked.svg)}
+.bg-cell[data-variant=void]{background:none;box-shadow:none;visibility:hidden}
+/* Kształt planszy (Q-N4-8): pól spoza kształtu nie ma — w ramie widać tło ogrodu, a kształt ma własną listwę (warstwa .bg-shape pod polami). */
+.bg-board[data-shape] .bg-grid{background:transparent;box-shadow:none;position:relative}
+.bg-shape{position:absolute;inset:0;pointer-events:none}
+/* r9.1 (B1): rama po obrysie kształtu — bez prostokątnej ramy z obrazu; warstwy .bg-shape-o/b/u/i (obrys, listwa, krawędź, ziemia). */
+.bg-board[data-shape]{border-image:none}
+.bg-shape b,.bg-shape i{position:absolute;display:block}
+.bg-shape .bg-shape-o{background:#6E3A12}
+.bg-shape .bg-shape-b{background-color:#E9963A;background-image:repeating-linear-gradient(90deg,rgba(255,236,190,.0) 0 7px,rgba(255,236,190,.16) 7px 9px,rgba(120,60,10,.0) 9px 15px,rgba(120,60,10,.12) 15px 16px),linear-gradient(180deg,#FFC76A 0%,#F2A243 40%,#D98128 75%,#B8641A 100%)}
+.bg-shape .bg-shape-u{background:#7A4316;box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.bg-shape .bg-shape-i{background:var(--soil)}
+.bg-shape::after{content:"";position:absolute;inset:0}
+/* Zielenienie (500 ms): trawa wyrasta od środka pola; okruchy cegły i Kamienia; pęknięcie Kamienia (drgnięcie). */
+.fx-green{animation:fx-green .5s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes fx-green{0%{clip-path:circle(0% at 50% 62%);filter:brightness(1.5) saturate(1.3)}70%{filter:brightness(1.2)}100%{clip-path:circle(75% at 50% 50%);filter:none}}
+.fx-tile.fx-crumble{animation:fx-crumble ease-in forwards}
+@keyframes fx-crumble{0%{transform:scale(1)}25%{transform:scale(1.06) rotate(-2deg)}100%{transform:scale(.55) translateY(22%);opacity:0}}
+.fx-shard{position:absolute;margin:-4px 0 0 -4px;border-radius:2px;animation:fx-shard ease-in forwards;pointer-events:none}
+.fx-shard.is-brick{background:#C25E33;box-shadow:inset 0 -2px 0 #7A3217}
+.fx-shard.is-stone{background:#A29C91;box-shadow:inset 0 -2px 0 #5E5951;border-radius:40%}
+@keyframes fx-shard{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+.fx-crack{animation:fx-crack .42s ease-out}
+@keyframes fx-crack{0%{transform:scale(1)}20%{transform:translateX(-3%) scale(1.05)}40%{transform:translateX(3%)}60%{transform:translateX(-2%)}100%{transform:none}}
+
+/* component.level-goal — licznik celu i worek nasion w miejscu wyniku (Q-N4-2). Ikona celu z liczbą pól/kafli, które zostały; przy dwóch
+   kolorach dwie ikony; worek nasion z liczbą klocków; ≤ 5 nasion — ostrzeżenie (czerwony licznik i puls); wynik niżej, mniejszy. */
+.bg-goal{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap}
+.bg-goal-box{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:18px;background:linear-gradient(#FFF8EA,#F3E2C2);
+  box-shadow:0 0 0 2px #6B3F1E,0 4px 10px rgba(30,14,2,.35),inset 0 2px 0 #fff;color:#3A1F0C}
+.bg-goal-item{display:flex;align-items:center;gap:6px}
+.bg-goal-ic{width:var(--gi,38px);height:var(--gi,38px);flex:none;display:block}
+.bg-goal-ic img,.bg-goal-ic svg{width:100%;height:100%;display:block}
+.bg-goal-n{font:800 var(--gn,30px)/1 var(--font, inherit);font-variant-numeric:tabular-nums;min-width:1.2em;text-align:left}
+.bg-goal-item[data-done=true] .bg-goal-n{color:#2E7D32}
+.bg-goal-sep{width:2px;align-self:stretch;margin:2px 2px;background:#D9BE92;border-radius:1px}
+.bg-goal-done{font:800 var(--gn,30px)/1 var(--font, inherit);color:#2E7D32;letter-spacing:.01em}
+.bg-bag{display:flex;align-items:center;gap:4px;padding:6px 12px 6px 6px;border-radius:18px;background:linear-gradient(#FFF3DC,#EBD3A6);box-shadow:0 0 0 2px #6B3F1E,0 4px 10px rgba(30,14,2,.35),inset 0 2px 0 #fff;color:#3A1F0C}
+.bg-bag .bg-goal-ic{width:var(--bi,34px);height:var(--bi,34px)}
+.bg-bag-n{font:800 var(--bn,24px)/1 var(--font, inherit);font-variant-numeric:tabular-nums}
+.bg-bag[data-variant=low]{background:linear-gradient(#FFE6DD,#F6C3B1);box-shadow:0 0 0 2px #A0281A,0 4px 10px rgba(30,14,2,.35),inset 0 2px 0 #fff}
+.bg-bag[data-variant=low] .bg-bag-n{color:#B3261E}
+.bg-anim .bg-bag[data-variant=low]{animation:bagPulse 1.1s ease-in-out infinite}
+@keyframes bagPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.bg-level-score{display:block;text-align:center;font:700 14px/1.2 var(--font, inherit);color:#FFF8EA;text-shadow:0 1px 2px rgba(0,0,0,.7);margin-top:4px}
+.bg-wide .bg-goal-box{--gi:48px;--gn:40px;padding:8px 18px 8px 10px}
+.bg-wide .bg-bag{--bi:42px;--bn:30px}
+.bg-wide .bg-level-score{font-size:16px}
+[data-layout=phone-merged] .bg-goal-box,[data-layout=landscape] .bg-goal-box{--gi:30px;--gn:24px;padding:4px 10px 4px 6px}
+[data-layout=phone-merged] .bg-bag,[data-layout=landscape] .bg-bag{--bi:28px;--bn:20px;padding:4px 10px 4px 4px}
+.fx-goal-tick{animation:goalTick .35s ease-out}
+@keyframes goalTick{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* component.level-goal-card — karta celu na starcie poziomu (Q-N4-3): ikona, zdanie celu, worek; na poziomie z nowością drugi wiersz z
+   obrazkiem elementu. Plansza widoczna pod kartą (lekka zasłona). */
+.bg-goalcard-scrim{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(20,10,2,.28);cursor:pointer}
+.bg-goalcard{text-align:center;color:#3A1F0C}
+.bg-goalcard-level{font:700 15px/1.2 var(--font, inherit);color:#7A4A22;letter-spacing:.02em}
+.bg-goalcard-ic{width:84px;height:84px;margin:10px auto 6px}
+.bg-goalcard-ic img,.bg-goalcard-ic svg{width:100%;height:100%;display:block}
+.bg-goalcard-ics{display:flex;justify-content:center;gap:14px}
+.bg-goalcard-ics .bg-goalcard-ic{width:64px;height:64px;margin:10px 0 6px}
+.bg-goalcard h2{margin:2px 0 6px;font:800 24px/1.15 var(--font, inherit)}
+.bg-goalcard-bag{display:inline-flex;align-items:center;gap:6px;font:700 16px/1 var(--font, inherit);color:#5A3414}
+.bg-goalcard-bag .bg-goal-ic{width:30px;height:30px}
+.bg-goalcard-new{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:16px;background:#FFF;box-shadow:inset 0 0 0 2px #E2C690;text-align:left}
+.bg-goalcard-new .bg-goalcard-newimg{width:52px;height:52px;flex:none;border-radius:10px;overflow:hidden}
+.bg-goalcard-new .bg-goalcard-newimg>*{width:100%;height:100%;display:block}
+.bg-goalcard-new b{display:block;font:800 15px/1.2 var(--font, inherit);color:#B5552F;text-transform:uppercase;letter-spacing:.04em}
+.bg-goalcard-new span{display:block;font:600 15px/1.3 var(--font, inherit)}
+.bg-goalcard-hint{margin-top:10px;font:600 13px/1 var(--font, inherit);color:#8A6A48}
+.bg-wide .bg-goalcard.bg-card{width:420px}
+.bg-wide .bg-goalcard h2{font-size:30px}
+.bg-wide .bg-goalcard-ic{width:110px;height:110px}
+.fx-goalcard-in{animation:goalcardIn .45s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes goalcardIn{0%{transform:translateY(18px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.fx-goalcard-out{animation:goalcardOut .3s ease-in forwards}
+@keyframes goalcardOut{to{opacity:0;transform:scale(.96)}}
+.bg-goal-fly{position:absolute;z-index:45;pointer-events:none;transition:transform .55s cubic-bezier(.5,0,.3,1),opacity .55s}
+
+/* Rozkwit nasion (Q-N4-4): nasiona z worka wylatują na planszę i rozkwitają kwiatami; każde +80; całość ≤ 3 s, stuknięcie ×3. */
+.fx-seed{position:absolute;z-index:30;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50% 50% 50% 0;background:radial-gradient(circle at 35% 35%,#FFF2B8,#D9A23A 70%);box-shadow:0 0 6px rgba(255,220,120,.9);pointer-events:none}
+.fx-seedflower{position:absolute;z-index:31;pointer-events:none;animation:seedFlower .7s cubic-bezier(.2,.9,.3,1.3) forwards}
+.fx-seedflower img{width:100%;height:100%;display:block}
+@keyframes seedFlower{0%{transform:scale(0) rotate(-40deg);opacity:0}50%{transform:scale(1.15) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.fx-seedplus{position:absolute;z-index:32;pointer-events:none;font:800 16px/1 var(--font, inherit);color:#FFF6C8;text-shadow:0 1px 0 #6B3F1E,0 0 6px rgba(0,0,0,.6);animation:seedPlus .9s ease-out forwards}
+@keyframes seedPlus{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+.bg-goal[data-state=done] .bg-goal-box{animation:goalDone .6s ease-out}
+@keyframes goalDone{0%{transform:scale(1)}35%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* component.level-result-panel — karta wygranej (1–3 kwiaty oceny, wynik, „Dalej”, „Jeszcze raz”) i porażki („Prawie!” albo przyczyna,
+   brakująca część celu, „Jeszcze raz”, „Mapa”, dopisek o Konewce). Okno: component.panel. */
+.bg-result .bg-result-level{font:700 15px/1.2 var(--font, inherit);color:#7A4A22;margin:-2px 0 6px}
+.bg-rating{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:8px 0 10px}
+.bg-rating-flower{width:64px;height:64px;position:relative}
+.bg-rating-flower:nth-child(2){width:80px;height:80px;margin-bottom:10px}
+.bg-rating-flower svg{width:100%;height:100%;display:block}
+.bg-rating-flower[data-on=false] svg{opacity:.9}
+.bg-rating-flower[data-on=true] svg{filter:drop-shadow(0 2px 3px rgba(150,80,0,.45))}
+.bg-anim .bg-rating-flower[data-on=true]{animation:ratingIn .5s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes ratingIn{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.18) rotate(6deg)}100%{transform:none}}
+.bg-result-score{font:800 34px/1 var(--font, inherit);color:#3A1F0C}
+.bg-result-score small{display:block;font:700 14px/1.3 var(--font, inherit);color:#7A5A3A;margin-bottom:2px}
+.bg-result-seeds{margin-top:6px;font:600 15px/1.3 var(--font, inherit);color:#5A3414}
+.bg-result-missing{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:#FFF;box-shadow:inset 0 0 0 2px #E2C690;font:700 17px/1.25 var(--font, inherit);color:#3A1F0C}
+.bg-result-missing .bg-goal-ic{width:40px;height:40px}
+.bg-result-reason{display:flex;align-items:center;justify-content:center;gap:6px;font:600 15px/1.3 var(--font, inherit);color:#7A4A22;margin:0 0 4px}
+.bg-result-can{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:14px;background:#E8F4FF;box-shadow:inset 0 0 0 2px #9CCBF2;font:600 15px/1.3 var(--font, inherit);color:#1F4A70;text-align:left}
+.bg-result-can .bg-can-ic{width:34px;height:34px;flex:none}
+.bg-result .bg-actions .bg-btn[data-variant=link]{background:none;box-shadow:none;color:#7A4A22;text-decoration:underline;min-height:44px}
+
+/* screen.level-map — mapa poziomów (Q-N4-9): mapa ogrodu z miejscami-przyciskami 1–5 ogrodu; zakładki ogrodów; ogrody 3–4 „Wkrótce”. */
+.bg-lmap{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#20331A}
+.bg-lmap-head{position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(var(--pad-t,59px) - 8px) 16px 10px;background:linear-gradient(rgba(30,16,4,.75),rgba(30,16,4,0))}
+.bg-wide .bg-lmap-head{padding:24px 40px 14px}
+.bg-lmap-title{flex:1;min-width:0;color:#FFF8EA;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.bg-lmap-title b{display:block;font:800 20px/1.15 var(--font, inherit)}
+.bg-lmap-title span{display:block;font:600 14px/1.3 var(--font, inherit);opacity:.95}
+.bg-wide .bg-lmap-title b{font-size:28px}
+.bg-lmap-tabs{position:relative;z-index:3;display:flex;gap:6px;padding:0 12px 8px;justify-content:center;flex-wrap:nowrap}
+.bg-lmap-tab{flex:1 1 0;min-width:0;max-width:200px;min-height:44px;padding:4px 6px;border:0;border-radius:14px;background:rgba(255,248,234,.82);color:#3A1F0C;font:700 13px/1.15 var(--font, inherit);box-shadow:0 0 0 2px #6B3F1E;cursor:pointer}
+.bg-lmap-tab small{display:block;font:600 11px/1.2 var(--font, inherit);color:#7A5A3A}
+.bg-lmap-tab[aria-selected=true]{background:linear-gradient(#FFE58A,#F2B93A);box-shadow:0 0 0 2px #6B3F1E,0 3px 8px rgba(0,0,0,.35)}
+.bg-lmap-tab[data-soon=true]{background:rgba(220,214,200,.7);color:#6E6458}
+.bg-lmap-view{position:relative;flex:1;min-height:0;overflow:hidden}
+.bg-lmap-cam{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%}
+.bg-lmap-cam[data-soon=true]{filter:saturate(.45) brightness(.7)}
+.bg-lpin{position:absolute;z-index:2;width:calc(54px * var(--inv,1));height:calc(54px * var(--inv,1));margin:calc(-27px * var(--inv,1)) 0 0 calc(-27px * var(--inv,1));border:0;padding:0;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font:800 calc(22px * var(--inv,1))/1 var(--font, inherit);color:#3A1F0C;
+  background:radial-gradient(circle at 40% 35%,#FFFDF4,#F1DDB0);box-shadow:0 0 0 calc(3px * var(--inv,1)) #6B3F1E,0 calc(4px * var(--inv,1)) calc(10px * var(--inv,1)) rgba(0,0,0,.5)}
+.bg-lpin[data-variant=done]{background:radial-gradient(circle at 40% 35%,#FFF4B0,#E8B330);color:#4A2A06}
+.bg-lpin[data-variant=current]{background:radial-gradient(circle at 40% 35%,#E9FFD8,#6DBE45);color:#16380B}
+.bg-anim .bg-lpin[data-variant=current]{animation:pinPulse 1.6s ease-in-out infinite}
+@keyframes pinPulse{0%,100%{box-shadow:0 0 0 calc(3px * var(--inv,1)) #6B3F1E,0 0 0 calc(3px * var(--inv,1)) rgba(255,255,255,.0)}50%{box-shadow:0 0 0 calc(3px * var(--inv,1)) #6B3F1E,0 0 0 calc(12px * var(--inv,1)) rgba(255,255,255,.55)}}
+.bg-lpin[data-variant=locked]{background:radial-gradient(circle at 40% 35%,#EDEAE3,#B7B0A2);color:#4E473D}
+.bg-lpin[data-variant=locked] .bg-lpin-n{position:absolute;bottom:calc(-2px * var(--inv,1));right:calc(-4px * var(--inv,1));min-width:calc(22px * var(--inv,1));height:calc(22px * var(--inv,1));border-radius:calc(11px * var(--inv,1));background:#4E473D;color:#fff;font-size:calc(17px * var(--inv,1));font-weight:900;display:flex;align-items:center;justify-content:center}
+.bg-lpin[data-variant=locked] svg{width:58%;height:58%}
+.bg-lpin[data-variant=soon]{width:calc(30px * var(--inv,1));height:calc(30px * var(--inv,1));margin:calc(-15px * var(--inv,1)) 0 0 calc(-15px * var(--inv,1));background:rgba(230,226,216,.75);box-shadow:0 0 0 calc(2px * var(--inv,1)) rgba(80,70,60,.8);cursor:default}
+.bg-lpin-stars{position:absolute;left:50%;top:100%;transform:translateX(-50%);display:flex;gap:calc(1px * var(--inv,1));margin-top:calc(2px * var(--inv,1))}
+.bg-lpin-stars svg{width:calc(24px * var(--inv,1));height:calc(24px * var(--inv,1));display:block} /* r9.1 (N1) */
+.bg-lpin-soon{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 22px * var(--inv,1)));padding:calc(6px * var(--inv,1)) calc(12px * var(--inv,1));border-radius:calc(12px * var(--inv,1));background:#FFF8EA;color:#3A1F0C;font:800 calc(16px * var(--inv,1))/1 var(--font, inherit);box-shadow:0 0 0 calc(2px * var(--inv,1)) #6B3F1E,0 4px 10px rgba(0,0,0,.4);white-space:nowrap}
+.bg-lmap-gardener{position:absolute;z-index:1;transform:translate(-50%,-100%) translate(calc(30px * var(--inv,1)),calc(6px * var(--inv,1))) scale(var(--inv,1));transform-origin:50% 100%}
+.bg-lmap-toast{position:absolute;z-index:6;left:50%;bottom:calc(var(--pad-b,34px) + 16px);transform:translateX(-50%);padding:12px 18px;border-radius:16px;background:rgba(30,16,4,.9);color:#FFF8EA;font:700 16px/1.25 var(--font, inherit);box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap}
+.bg-lmap .bg-scrim{z-index:8}
+.bg-lmap .bg-head-left{display:flex;gap:8px}
+.bg-lmap-blur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(18px) saturate(.9) brightness(.75)}
+.bg-lmap-cam{box-shadow:0 0 40px rgba(0,0,0,.45)}
+.fx-green-still{box-shadow:0 0 0 2px #D8F7A6,0 0 14px 2px rgba(190,255,120,.75);z-index:1}
+.bg-score-wrap.is-level{display:flex;flex-direction:column;align-items:center}
+.bg-result-can.is-warn{background:#FFF1DC;box-shadow:inset 0 0 0 2px #E2A85A;color:#6B3A08}
+.bg-lmap-track{position:absolute;inset:0}
+.bg-lmap-view.is-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bg-lmap-view.is-scroll .bg-lmap-track{position:relative;inset:auto}
+.bg-lmap-view.is-scroll .bg-lmap-blur{display:none}
+.bg-lmap-title b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-lmap-title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-result-can .bg-can-ic svg{width:34px;height:34px;display:block}
+/* Karta celu: okno component.panel (ta sama karta co pauza i panele), środek treści własny. */
+.bg-goalcard.bg-card{width:min(340px,calc(100% - 32px))}
+.bg-goalcard-ic .bg-goal-ic{width:100%;height:100%}
+.bg-card h2.bg-result-title{font-size:26px;font-weight:900;color:var(--ink);line-height:1.15}.bg-wide .bg-card h2.bg-result-title{font-size:30px}[data-layout=landscape] .bg-card h2.bg-result-title{font-size:24px}
+.bg-goalcard-bag,.bg-goalcard-hint,.bg-goalcard-level{align-self:center}.bg-goalcard h2{text-align:center}
+/* r9: karta celu w niskich oknach w poziomie (phone-landscape, phone-landscape-short) — mniejsza ikona, ciaśniej, karta szersza. */
+[data-layout=landscape] .bg-goalcard.bg-card{width:min(440px,calc(100% - 32px));padding-top:12px;padding-bottom:10px}
+[data-layout=landscape] .bg-goalcard-ic{width:48px;height:48px;margin:4px auto 2px}
+[data-layout=landscape] .bg-goalcard-ics .bg-goalcard-ic{width:44px;height:44px;margin:4px 0 2px}
+[data-layout=landscape] .bg-goalcard h2{font-size:20px;margin:0 0 4px}
+[data-layout=landscape] .bg-goalcard-new{margin-top:6px;padding:6px 10px}
+[data-layout=landscape] .bg-goalcard-new .bg-goalcard-newimg{width:40px;height:40px}
+[data-layout=landscape] .bg-goalcard-new span{font-size:14px}
+[data-layout=landscape] .bg-goalcard-hint{margin-top:6px}
+/* r9: ekran startowy z komunikatem błędu odczytu i trzema przyciskami (Graj, Wolna grządka, Wyzwanie dnia) — ciaśniej, żeby nie przewijać. */
+.bg-home-actions.is-tight{gap:8px}
+.bg-home-actions.is-tight .bg-menu-btn{min-height:58px;padding-top:7px;padding-bottom:7px}
+.bg-land .bg-home .bg-home-actions.is-tight::before{min-height:10px}
+.bg-land .bg-home .bg-home-actions.is-tight .bg-menu-btn{min-height:50px;padding-top:4px;padding-bottom:4px}
+/* r9: karta poziomu i „Kolejne ogrody wkrótce” na mapie w niskim oknie w poziomie — mniejsze kwiaty oceny, przyciski obok siebie. */
+[data-layout=landscape] .bg-result .bg-rating-flower{width:40px;height:40px}
+[data-layout=landscape] .bg-result .bg-rating-flower:nth-child(2){width:50px;height:50px;margin-bottom:6px}
+[data-layout=landscape] .bg-result.bg-card{padding-top:10px;padding-bottom:10px}
+[data-layout=landscape] .bg-result .bg-result-missing,[data-layout=landscape] .bg-result .bg-result-can{margin-top:4px;margin-bottom:4px}
+/* r9: niski telefon w pionie (iphone-se 375×667) — mniejsze pigułki celu i worka, żeby trójka mieściła się bez przewijania. */
+@media (max-height:700px) and (orientation:portrait){
+  .bg-phone .bg-goal-box{--gi:30px;--gn:24px;padding:3px 10px 3px 6px}
+  .bg-phone .bg-level-score{font-size:12px;line-height:1.1}
+  .bg-phone .bg-goal{padding:0;margin:0}
+  .bg-phone .bg-score-wrap.is-level{height:58px;justify-content:center;gap:2px}
+}
+/* r9.1 (N5): wskazówki przewijania mapy poziomów na telefonie w pionie. */
+.bg-lmap-hint{position:absolute;top:58%;z-index:5;width:34px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(255,248,234,.88);box-shadow:0 2px 8px rgba(20,10,2,.4);color:#3A1F0C;font:900 34px/1 var(--font, inherit);pointer-events:none}
+.bg-lmap-hint.is-l{left:6px}.bg-lmap-hint.is-r{right:6px}
+.bg-lmap-hint[hidden]{display:none}
+/* r9.1: karta poziomu z dopiskiem o zapisanej próbie przy 852×340 — niższe kwiaty i odstępy. */
+@media (max-height:360px){
+  [data-layout=landscape] .bg-result .bg-rating-flower{width:32px;height:32px}
+  [data-layout=landscape] .bg-result .bg-rating-flower:nth-child(2){width:40px;height:40px;margin-bottom:4px}
+  [data-layout=landscape] .bg-result .bg-result-level{margin:0}
+  [data-layout=landscape] .bg-card h2.bg-result-title{line-height:1.05}
+}
+.bg-tray.is-dim,[data-element-id="element.game.tray"].is-dim{filter:saturate(.5) brightness(.8);opacity:.75}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Bloomgrid — próbki zazielenionego pola (T-4, r9)</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9">
+<style>
+/* r9, T-4 (Q-N4-6): jak wygląda zazielenione pole. Ta sama chwila poziomu 2 (stan game.level-green-replay) w trzech wariantach trawy:
+   A — trawa z kwiatkami, ciemniejsza od kafli; B — odsłonięty fragment rastrowego tła ogrodu (bez imitacji malarstwa w SVG); C — darń/mech z kiełkiem.
+   Ziemia odróżnia się fakturą grudek. „Odtwórz od zera” wczytuje ramki od nowa: po 0,7 s klocek domyka rząd, pola ziemi zielenieją (500 ms). Poza manifestem. */
+body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
+.pb{max-width:1360px;margin:0 auto;padding:24px 24px 48px}
+.pb h1{margin:0 0 6px;font-size:28px}
+.pb p{margin:0 0 14px;max-width:100ch;color:var(--ink-2);font-size:15px;line-height:1.45}
+.pb-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.pb-tools button{font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid #C9BB9A;background:#FFF8E8;color:var(--ink);cursor:pointer}
+.pb-tools button[aria-pressed=true],.pb-tools .is-primary{background:#2F6B2A;border-color:#2F6B2A;color:#fff}
+.pb-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.pb-cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.pb-cell b{font-size:18px}
+.pb-cell span{font-size:13px;color:var(--ink-2);max-width:393px;text-align:center}
+.pb-cell[hidden]{display:none}
+iframe{width:393px;height:852px;border:0;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.3);background:#000}
+</style>
+</head>
+<body>
+<main class="pb">
+  <h1>Próbki zazielenionego pola (T-4)</h1>
+  <p>Poziom 2 „Łąka o świcie”: pola ziemi zielenieją, gdy linia, w której leżą, zostaje wyczyszczona. Ta sama plansza w trzech wariantach trawy.
+     Wybierz wariant albo pokaż wszystkie trzy obok siebie; „Odtwórz od zera” pokazuje ruch, który zazielenia rząd.</p>
+  <div class="pb-tools" role="toolbar" aria-label="Wariant trawy">
+    <button type="button" data-v="all" aria-pressed="true">Wszystkie</button>
+    <button type="button" data-v="a" aria-pressed="false">A · trawa z kwiatkami</button>
+    <button type="button" data-v="b" aria-pressed="false">B · tło ogrodu</button>
+    <button type="button" data-v="c" aria-pressed="false">C · darń z kiełkiem</button>
+    <button type="button" class="is-primary" id="replay">↻ Odtwórz od zera</button>
+  </div>
+  <div class="pb-row">
+    <div class="pb-cell" data-v="a"><b>A</b><span>Trawa z drobnymi kwiatkami, ciemniejsza od kafli kwiatów.</span><iframe title="Wariant A" data-v="a"></iframe></div>
+    <div class="pb-cell" data-v="b"><b>B</b><span>Odsłonięty fragment malowanego tła ogrodu (ten sam raster co mapa).</span><iframe title="Wariant B" data-v="b"></iframe></div>
+    <div class="pb-cell" data-v="c"><b>C</b><span>Darń i mech z kiełkiem pośrodku pola.</span><iframe title="Wariant C" data-v="c"></iframe></div>
+  </div>
+</main>
+<script>
+(function () {
+  var frames = [].slice.call(document.querySelectorAll('iframe'));
+  /* Wariant trawy ustawia ta strona na powierzchni prototypu (data-grass), od razu po wczytaniu ramki; narzędzia podglądu ukryte jak w pokaz.html. */
+  frames.forEach(function (f) {
+    f.addEventListener('load', function () {
+      var d = f.contentDocument, w = f.contentWindow; if (!d) return;
+      var css = d.createElement('style'); css.textContent = '[data-prototype-tool]{display:none!important} body{padding-bottom:0!important}'; d.head.append(css);
+      (function set() { var s = d.querySelector('[data-element-id="element.product-work-surface"]'); if (!s) { setTimeout(set, 20); return; } s.setAttribute('data-grass', f.dataset.v); w.dispatchEvent(new w.Event('resize')); })();
+    });
+  });
+  function load() { frames.forEach(function (f) { f.src = 'index.html?mode=user_preview&state=game.level-green-replay&target=iphone-standard'; }); }
+  document.querySelectorAll('[data-v][aria-pressed]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[aria-pressed]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelectorAll('.pb-cell').forEach(function (c) { c.hidden = b.dataset.v !== 'all' && c.dataset.v !== b.dataset.v; });
+      load();
+    });
+  });
+  document.getElementById('replay').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

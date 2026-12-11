@@ -30,7 +30,11 @@
   var BY_ID = {};
   SHAPES.forEach(function (s) { BY_ID[s.id] = s; });
 
-  var CODE = { '.': null, p: 'poppy', s: 'sun', l: 'leaf', d: 'drop', b: 'berry' };
+  /* r9: przeszkody poziomów — cegła (B), Kamień (K) i pęknięty Kamień (C) zajmują pole i liczą się do linii; pole spoza kształtu planszy (x)
+     nie istnieje: nie przyjmuje klocka, nie należy do żadnej linii i nie jest „zajętym polem”. */
+  var CODE = { '.': null, p: 'poppy', s: 'sun', l: 'leaf', d: 'drop', b: 'berry', B: 'brick', K: 'stone', C: 'stone-cracked', x: 'void' };
+  var OBST = { brick: 1, stone: 1, 'stone-cracked': 1 };
+  function isColor(v) { return COLORS.indexOf(v) >= 0; }
   function parseBoard(rows) {
     var b = []; for (var i = 0; i < N * N; i++) b.push(null);
     (rows || []).forEach(function (r, y) { for (var x = 0; x < N; x++) b[y * N + x] = CODE[r[x] || '.']; });
@@ -52,15 +56,19 @@
     var next = board.slice();
     var cells = sh.cells.map(function (p) { var i = (r + p[0]) * N + c + p[1]; next[i] = color; return i; });
     var lines = [], x, y;
+    /* r9: linia to istniejące pola rzędu albo kolumny (pola „void” spoza kształtu pomijane); linia jest pełna, gdy wszystkie jej pola są zajęte. */
+    var real = function (i) { return next[i] !== 'void'; };
     for (y = 0; y < N; y++) {
       var row = []; for (x = 0; x < N; x++) row.push(y * N + x);
-      if (row.every(function (i) { return next[i] !== null; })) lines.push({ kind: 'row', index: y, cells: row });
+      row = row.filter(real);
+      if (row.length && row.every(function (i) { return next[i] !== null; })) lines.push({ kind: 'row', index: y, cells: row });
     }
     for (x = 0; x < N; x++) {
       var col = []; for (y = 0; y < N; y++) col.push(y * N + x);
-      if (col.every(function (i) { return next[i] !== null; })) lines.push({ kind: 'col', index: x, cells: col });
+      col = col.filter(real);
+      if (col.length && col.every(function (i) { return next[i] !== null; })) lines.push({ kind: 'col', index: x, cells: col });
     }
-    lines.forEach(function (l) { l.mono = l.cells.every(function (i) { return next[i] === next[l.cells[0]]; }); });
+    lines.forEach(function (l) { l.mono = isColor(next[l.cells[0]]) && l.cells.every(function (i) { return next[i] === next[l.cells[0]]; }); });
     return { cells: cells, lines: lines, next: next };
   }
 
@@ -105,7 +113,7 @@
   /* r8, Konewka (Q425, korekta Tomasza 2026-11-28): jedna Konewka czyści jedno wybrane zajęte pole; bez punktów i kropelek. */
   var CANS_MAX = 3, CAN_CELLS = 1;
   function waterCell(state, i) {
-    if (state.board[i] === null) return null;
+    if (state.board[i] === null || !isColor(state.board[i])) return null; /* r9: Konewka podlewa tylko kafel kwiatu (nie cegłę ani Kamień) */
     var board = state.board.slice(), color = board[i]; board[i] = null;
     var s2 = Object.assign({}, state, { board: board });
     s2.over = isOver(board, state.tray) && !(state.cans > 0);
@@ -113,6 +121,7 @@
   }
 
   function isOver(board, tray) {
+    if (!tray.some(function (p) { return p; })) return false;
     var left = tray.filter(function (p) { return p; });
     return left.length > 0 && !left.some(function (p) { return fitsAnywhere(board, BY_ID[p.shape]); });
   }
@@ -126,20 +135,90 @@
     if (!a) return null;
     var board = a.next.slice(), cleared = {};
     a.lines.forEach(function (l) { l.cells.forEach(function (i) { cleared[i] = true; }); });
-    Object.keys(cleared).forEach(function (i) { board[i] = null; });
-    var isEmpty = a.lines.length > 0 && board.every(function (x) { return x === null; });
-    var pts = score(sh.cells.length, a.lines, state.drops, isEmpty ? emptyBonus(!!(opts && opts.daily), levelOf(state.score)) : 0);
+    /* r9: wyczyszczona linia kruszy cegłę i pęknięty Kamień (pole wolne), cały Kamień pęka (pole dalej zajęte); ziemia pod każdym polem linii
+       zielenieje na stałe; kafle kwiatów liczą się do celu koloru. */
+    var crumbled = [], cracked = [], greened = [], colorCount = {};
+    Object.keys(cleared).forEach(function (k) {
+      var i = +k, v = board[i];
+      if (v === 'stone') { board[i] = 'stone-cracked'; cracked.push(i); }
+      else { if (OBST[v]) crumbled.push(i); if (isColor(v)) colorCount[v] = (colorCount[v] || 0) + 1; board[i] = null; }
+    });
+    var ground = state.ground ? state.ground.slice() : null;
+    if (ground) Object.keys(cleared).forEach(function (k) { if (ground[+k] === 'soil') { ground[+k] = 'grass'; greened.push(+k); } });
+    var isEmpty = a.lines.length > 0 && board.every(function (x) { return x === null || x === 'void'; });
+    var pts = score(sh.cells.length, a.lines, state.drops, isEmpty ? (opts && opts.levelN ? emptyBonus(false, opts.levelN) : emptyBonus(!!(opts && opts.daily), levelOf(state.score))) : 0);
     var tray = state.tray.slice(); tray[slot] = null;
     var dealt = false, dealtSlot = null;
     /* r8 (Q425, korekta Tomasza 2026-11-28): Pełne podlanie daje Konewkę zamiast +6X; zapas najwyżej CANS_MAX. */
     var cans = state.cans || 0, cansGain = 0;
     if (opts && opts.cans) { pts.total -= pts.full; pts.full = 0; cansGain = Math.min(pts.fullCount, CANS_MAX - cans); cans += cansGain; }
-    if (opts && opts.refill) { tray[slot] = deal(next)[0]; dealtSlot = slot; } /* Q451: bez gwarancji zmieszczenia (z gwarancją gra nie miała końca) */
+    /* r9: worek nasion (state.bag = { size, placed }) — klocek ze slotu wraca do trójki tylko, gdy w worku zostało nasiono poza trójką. */
+    var bag = state.bag ? { size: state.bag.size, placed: state.bag.placed + 1 } : null;
+    var inTray = tray.filter(function (t) { return t; }).length;
+    if (bag && bag.size && bag.placed + inTray >= bag.size) { /* worek pusty: miejsce w trójce zostaje puste */ }
+    else if (opts && opts.refill) { tray[slot] = deal(next)[0]; dealtSlot = slot; } /* Q451: bez gwarancji zmieszczenia (z gwarancją gra nie miała końca) */
     else if (tray.every(function (t) { return !t; })) { tray = deal(next); dealt = true; }
     var s2 = { board: board, tray: tray, score: Math.min(9999999, state.score + pts.total), drops: pts.dropsAfter, cans: cans };
+    if (ground) s2.ground = ground;
+    if (bag) s2.bag = bag;
+    if (state.goal) { s2.goal = state.goal; s2.got = addGot(state.got, greened.length, colorCount); }
     s2.over = isOver(board, tray) && !(opts && opts.cans && cans > 0);
     pts.cansGain = cansGain;
-    return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, dealtSlot: dealtSlot, placedBoard: a.next } };
+    return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, dealtSlot: dealtSlot, placedBoard: a.next, crumbled: crumbled, cracked: cracked, greened: greened } };
+  }
+
+  /* ===== r9: poziomy z celem, etap 1 (poziomy 1–10; Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10) =====
+     Cel: green (zazieleń n pól ziemi), color (zbierz n kafli koloru; kilka kolorów naraz), empty (Pusta grządka: zdejmij wszystkie kafle).
+     Plansza poziomu jest stała; klocki losowe przy każdej próbie (ziarno próby). Worek nasion = liczba klocków próby (z pierwszą trójką);
+     poziom 1 bez worka. Ocena 1–3 kwiaty z nasion, które zostały w worku: 3 przy ≥ 40% worka, 2 przy ≥ 20%, inaczej 1; poziom 1 zawsze 3. */
+  function addGot(got, green, colors) {
+    var g = { green: ((got && got.green) || 0) + green, colors: {} };
+    COLORS.forEach(function (c) { var v = ((got && got.colors && got.colors[c]) || 0) + (colors[c] || 0); if (v) g.colors[c] = v; });
+    return g;
+  }
+  function lv(n, role, goal, bag, ground, board, extra) { return Object.assign({ n: n, role: role, goal: goal, bag: bag, ground: ground, board: board }, extra || {}); }
+  var E8 = ['........', '........', '........', '........', '........', '........', '........', '........'];
+  var FLOWER_VOID = ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'];
+  var HEART = ['x..xx..x', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx', 'xxxxxxxx'];
+  var LEVELS = [
+    lv(1, 'intro', { kind: 'green', n: 16 }, 0, ['........', '........', '........', 'ssssssss', 'ssssssss', '........', '........', '........'], E8,
+      { firstTray: [{ shape: 'line4-h', color: 'leaf' }, { shape: 'line4-h', color: 'sun' }, { shape: 'line4-h', color: 'poppy' }] }),
+    lv(2, 'develop', { kind: 'green', n: 24 }, 30, ['.s....s.', '.s....s.', '.s....s.', '.ssssss.', '.ssssss.', '.s....s.', '.s....s.', '.s....s.'], E8),
+    lv(3, 'twist', { kind: 'green', n: 20 }, 30, ['xx.s..xx', 'x......x', '..ssss..', 's.ssss..', '..ssss.s', '..ssss..', 'x......x', 'xx..s.xx'], FLOWER_VOID, { novelty: 'shape' }),
+    lv(4, 'trial', { kind: 'green', n: 64 }, 40, ['ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], E8),
+    lv(5, 'feast', { kind: 'empty' }, 20, E8, ['........', '........', '........', 'p......d', 'llb.dsps', 'sdp.lbdl', 'bpsdl.pb', 'dlbps.sl']),
+    lv(6, 'intro', { kind: 'color', colors: { poppy: 12 } }, 30, E8, E8, { novelty: 'color' }),
+    lv(7, 'develop', { kind: 'green', n: 20 }, 30, ['.s....s.', 's.s..s.s', '.s.s....', '..s..s..', '..s..s..', '....s.s.', 's.s..s.s', '.s....s.'], ['........', '.B....B.', '..B.....', '........', '........', '.....B..', '.B....B.', '........'], { novelty: 'brick' }),
+    lv(8, 'twist', { kind: 'color', colors: { poppy: 8, drop: 8 } }, 32, E8, ['........', '........', '........', '...BBB..', '...B.B..', '...BBB..', '........', '........']),
+    lv(9, 'trial', { kind: 'green', n: 28 }, 34, ['ssssssss', 'ssssssss', '........', '........', '........', '........', '..ssssss', '..ssssss'], ['........', '........', '........', '...KK...', '...KK...', '........', '........', '........'], { novelty: 'stone' }),
+    lv(10, 'feast', { kind: 'green', n: 30 }, 36, HEART.map(function (r, y) { return r.split('').map(function (c, x) { return c === 'x' ? 'x' : (y === 0 || (y === 6) || (y === 1 && (x === 3 || x === 4)) || (y === 3 && (x === 1 || x === 6))) ? '.' : 's'; }).join(''); }),
+      ['x..xx..x', '...BB...', '........', '.B....B.', 'x......x', 'xx....xx', 'xxx..xxx', 'xxxxxxxx'], { novelty: null })
+  ];
+  /* Ziemia: 's'; pole spoza kształtu: 'x' w warstwie terenu i planszy. */
+  function parseGround(rows) {
+    var g = []; for (var i = 0; i < N * N; i++) { var c = (rows[Math.floor(i / N)] || '')[i % N]; g.push(c === 's' ? 'soil' : c === 'g' ? 'grass' : null); }
+    return g;
+  }
+  function levelData(n) { return LEVELS[n - 1] || null; }
+  function goalTotal(goal) { if (goal.kind === 'green') return goal.n; if (goal.kind === 'color') return Object.keys(goal.colors).reduce(function (a, c) { return a + goal.colors[c]; }, 0); return goal.tiles || 0; }
+  /* Postęp celu: { items: [{ kind, color?, left, total }], done, ratio }. Pusta grządka liczy kafle i przeszkody, które zostały na planszy. */
+  function goalProgress(s) {
+    var goal = s.goal, items = [];
+    if (goal.kind === 'green') items.push({ kind: 'green', total: goal.n, left: Math.max(0, goal.n - ((s.got && s.got.green) || 0)) });
+    else if (goal.kind === 'color') Object.keys(goal.colors).forEach(function (c) { items.push({ kind: 'color', color: c, total: goal.colors[c], left: Math.max(0, goal.colors[c] - ((s.got && s.got.colors && s.got.colors[c]) || 0)) }); });
+    else { var left = s.board.filter(function (v) { return v !== null && v !== 'void'; }).length; items.push({ kind: 'empty', total: goal.tiles, left: left }); }
+    var tot = items.reduce(function (a, it) { return a + it.total; }, 0), left = items.reduce(function (a, it) { return a + it.left; }, 0);
+    return { items: items, done: left === 0, ratio: tot ? (tot - left) / tot : 1 };
+  }
+  function seedsLeft(s) { return s.bag && s.bag.size ? Math.max(0, s.bag.size - s.bag.placed) : null; }
+  function rating(n, size, left) { if (n === 1 || !size) return 3; return left >= 0.4 * size ? 3 : left >= 0.2 * size ? 2 : 1; }
+  /* Start próby poziomu n: plansza i teren z danych, trójka — poziom 1 stała, inaczej z ziarna próby; Konewki z zapasu podróży (T-5). */
+  function levelStart(n, seed, cans) {
+    var d = levelData(n), next = rng(seed), board = parseBoard(d.board);
+    var tray = d.firstTray ? d.firstTray.slice() : deal(next);
+    var goal = Object.assign({}, d.goal);
+    if (goal.kind === 'empty') goal.tiles = board.filter(function (v) { return v !== null && v !== 'void'; }).length;
+    return { state: { board: board, ground: parseGround(d.ground), tray: tray, score: 0, drops: 0, cans: cans || 0, bag: { size: d.bag, placed: 0 }, goal: goal, got: { green: 0, colors: {} } }, next: next, data: d };
   }
 
   /* R-2.5 (Q54): grupowanie cyfr jak Intl.NumberFormat — pl od 10 000 (twarda spacja, „1234”, „12 345”), en przecinek od 1 000 („1,234”).
@@ -153,6 +232,7 @@
   window.BGRules = {
     N: N, COLORS: COLORS, SHAPES: SHAPES, shape: function (id) { return BY_ID[id]; },
     parseBoard: parseBoard, canPlace: canPlace, fitsAnywhere: fitsAnywhere, analyze: analyze,
-    score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber
+    score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
+    LEVELS: LEVELS, levelData: levelData, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, rating: rating, isColor: isColor
   };
 })();

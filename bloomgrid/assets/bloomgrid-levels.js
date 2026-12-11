@@ -1,0 +1,338 @@
+/* Bloomgrid r9 — poziomy z celem, etap 1 (poziomy 1–10; Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10).
+   Komponenty: component.level-goal (licznik celu i worek nasion), component.level-goal-card, component.level-result (wygrana, porażka),
+   component.level-map (mapa poziomów z miejscami-przyciskami), efekt Rozkwitu nasion i warstwa kształtu planszy. Reguły: BGRules (bloomgrid-rules.js). */
+(function () {
+  'use strict';
+  var BG = window.BG, R = window.BGRules, h = BG.h;
+
+  /* Odmiana polska: 1 — one, 2–4 (bez 12–14) — few, reszta — many; angielska: 1 — one, reszta — many. */
+  BG.plural = function (S, n, base) {
+    var one = S[base + '_1'], few = S[base + '_few'], many = S[base + '_many'];
+    if (n === 1) return one;
+    if (few && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) return few;
+    return many;
+  };
+  function cls(n) { return n === 1 ? 'one' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'few' : 'many'; }
+
+  /* ===== Ikony (SVG ręczne, w stylu kafli: gradient, połysk, ciemny obrys) ===== */
+  var SPROUT = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="gs-s" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#A46A3C"/><stop offset="1" stop-color="#5F3519"/></radialGradient>' +
+    '<linearGradient id="gs-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B6E36E"/><stop offset="1" stop-color="#4E9A2A"/></linearGradient></defs>' +
+    '<ellipse cx="24" cy="36" rx="20" ry="9" fill="url(#gs-s)" stroke="#3A1F0C" stroke-width="2"/><path d="M8 35c6-2 12 1 18-1s10-2 14 0" stroke="#3E2210" stroke-width="2" fill="none" opacity=".6"/>' +
+    '<path d="M24 35c0-7 .4-12 1-17" stroke="#3E7A20" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<path d="M25 21c-8 1-13-3-15-9 7-1 13 2 15 9z" fill="url(#gs-l)" stroke="#264F12" stroke-width="1.6"/><path d="M25.4 18c3.5-7 9.5-9.5 15.5-8-1.8 7-8 9.5-15.5 8z" fill="url(#gs-l)" stroke="#264F12" stroke-width="1.6"/>' +
+    '<path d="M14 13c3 0 6 2 8 5" stroke="#E6F7C2" stroke-width="1.4" fill="none" opacity=".8"/></svg>';
+  var EMPTY = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="34" rx="8" fill="#4A2412" stroke="#2A1206" stroke-width="2.4"/><rect x="11" y="13" width="26" height="26" rx="6" fill="#2F140B"/>' +
+    '<path d="M24 2l2.2 5.4L32 9l-5.8 1.6L24 16l-2.2-5.4L16 9l5.8-1.6z" fill="#FFE070" stroke="#B5730E" stroke-width="1.2" stroke-linejoin="round"/><path d="M40 20l1.3 3 3.2.9-3.2.9L40 28l-1.3-3.2-3.2-.9 3.2-.9z" fill="#FFF3B0"/></svg>';
+  var BAG = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gb-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DDB2"/><stop offset="1" stop-color="#C79E62"/></linearGradient></defs>' +
+    '<path d="M16 15c-7 6-10 13-9 20 1 7 8 10 17 10s16-3 17-10c1-7-2-14-9-20z" fill="url(#gb-b)" stroke="#5A3414" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M15 15c3 2 15 2 18 0" stroke="#5A3414" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 14c-2-4-1-8 2-9 2 2 1 5 4 6 3-1 2-4 4-6 3 1 4 5 2 9" fill="#E9CC93" stroke="#5A3414" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M30 15l6-4" stroke="#B5552F" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<g fill="#D9A23A" stroke="#7A4A10" stroke-width="1"><ellipse cx="19" cy="31" rx="2.4" ry="3.4" transform="rotate(-25 19 31)"/><ellipse cx="27" cy="34" rx="2.4" ry="3.4" transform="rotate(20 27 34)"/><ellipse cx="23" cy="26" rx="2.2" ry="3.1"/></g>' +
+    '<path d="M12 28c0-5 3-9 6-11" stroke="#fff" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/></svg>';
+  var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="#6E655A" stroke="#3A332B" stroke-width="1.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="#3A332B" stroke-width="2.2"/><circle cx="12" cy="15" r="1.8" fill="#EDEAE3"/></svg>';
+  var fid = 0;
+  /* Kwiat oceny (1–3 na karcie wygranej i przy miejscu mapy) — złota stokrotka; wyłączony: szary. */
+  /* r9.1 (B4): zdobyty kwiat oceny — złoty i błyszczący jak kafle (gradient, połysk, błysk); niezdobyty — wyraźnie pusty: przygaszony kontur bez wypełnienia. */
+  BG.ratingFlowerSVG = function (off) {
+    var k = 'rf' + (++fid), petals = '';
+    if (off) {
+      for (var j = 0; j < 8; j++) petals += '<ellipse cx="24" cy="11" rx="5.6" ry="10" transform="rotate(' + (j * 45) + ' 24 24)" fill="rgba(255,250,240,.35)" stroke="#B6A587" stroke-width="1.5" stroke-dasharray="3 2.2"/>';
+      return '<svg viewBox="0 0 48 48" aria-hidden="true">' + petals + '<circle cx="24" cy="24" r="7.5" fill="rgba(255,250,240,.5)" stroke="#B6A587" stroke-width="1.6"/></svg>';
+    }
+    for (var i = 0; i < 8; i++) petals += '<g transform="rotate(' + (i * 45) + ' 24 24)"><ellipse cx="24" cy="11" rx="5.8" ry="10.2" fill="url(#' + k + 'p)" stroke="#9A5A00" stroke-width="1.3"/><ellipse cx="22.6" cy="7.5" rx="1.6" ry="3.6" fill="#FFFDF0" opacity=".85"/></g>';
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="' + k + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A8"/><stop offset=".5" stop-color="#FFC81E"/><stop offset="1" stop-color="#E38B00"/></linearGradient>' +
+      '<radialGradient id="' + k + 'c" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#FFB24A"/><stop offset=".7" stop-color="#D2640E"/><stop offset="1" stop-color="#8E3A05"/></radialGradient></defs>' + petals +
+      '<circle cx="24" cy="24" r="8.2" fill="url(#' + k + 'c)" stroke="#6E2A04" stroke-width="1.4"/><circle cx="21.2" cy="21.2" r="2.6" fill="#FFF0C8" opacity=".9"/>' +
+      '<path d="M40 5l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#FFFDE8"/></svg>';
+  };
+
+  BG.seedBagSVG = function () { return BAG; };
+  BG.lockSVG = function () { return LOCK; };
+
+  /* Ikona celu: green — kiełek na ziemi; color — mały kafel koloru (paleta krainy z data-land); empty — puste pole z iskrą. */
+  BG.goalIcon = function (it, size) {
+    var box = h('span', { 'class': 'bg-goal-ic', 'aria-hidden': 'true', style: size ? { width: size + 'px', height: size + 'px' } : null });
+    if (it.kind === 'green') box.innerHTML = SPROUT;
+    else if (it.kind === 'empty') box.innerHTML = EMPTY;
+    else box.append(h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': it.color, style: { '--cell': '100%', width: '100%', height: '100%', display: 'block', borderRadius: '18%' } }));
+    return box;
+  };
+
+  /* Zdanie celu („Zazieleń 16 pól ziemi”, „Zbierz 8 maków i 8 chabrów”, „Pusta grządka…”). */
+  BG.goalText = function (S, goal) {
+    if (goal.kind === 'green') return BG.fmt(S.goal_green, { n: goal.n, w: BG.plural(S, goal.n, 'field') });
+    if (goal.kind === 'empty') return S.goal_empty;
+    return BG.fmt(S.goal_color, { list: Object.keys(goal.colors).map(function (c) { return goal.colors[c] + ' ' + S.colors_gen[c]; }).join(S.and) });
+  };
+  /* Brakująca część celu („Zostały 3 pola ziemi”, „Brakuje 3 maków”, „Na grządce zostało 5 kafli”). */
+  BG.missingText = function (S, pr) {
+    var it0 = pr.items[0];
+    if (it0.kind === 'green') return BG.fmt(S['missing_green_' + cls(it0.left)], { n: it0.left, w: BG.plural(S, it0.left, 'field') });
+    if (it0.kind === 'empty') return BG.fmt(S.missing_empty, { n: it0.left, w: BG.plural(S, it0.left, 'tile') });
+    return BG.fmt(S.missing_color, { list: pr.items.filter(function (i) { return i.left > 0; }).map(function (i) { return i.left + ' ' + S.colors_gen[i.color]; }).join(S.and) });
+  };
+  BG.seedsText = function (S, n) { return n + ' ' + BG.plural(S, n, 'seed'); };
+
+  /* ===== component.level-goal — licznik celu i worek nasion (Q-N4-2) =====
+     o: { S, loc, progress (R.goalProgress), seeds (null = poziom bez worka), elementId } → { el, set(progress, seeds), done() } */
+  BG.levelGoal = function (o) {
+    var S = o.S, p = o.elementId;
+    var box = h('div', { 'class': 'bg-goal-box', 'data-element-id': p + '.counter', role: 'status', 'aria-live': 'polite' });
+    var bag = h('div', { 'class': 'bg-bag', 'data-element-id': 'element.game.seed-bag' });
+    var bagN = h('span', { 'class': 'bg-bag-n' });
+    var bagIc = h('span', { 'class': 'bg-goal-ic', 'aria-hidden': 'true', html: BAG });
+    bag.append(bagIc, bagN);
+    var el = h('div', { 'class': 'bg-goal', 'data-component-id': 'component.level-goal', 'data-element-id': p }, box, bag);
+    var nums = [];
+    function build(pr) {
+      box.replaceChildren(); nums = [];
+      pr.items.forEach(function (it, k) {
+        if (k) box.append(h('span', { 'class': 'bg-goal-sep', 'aria-hidden': 'true' }));
+        var n = h('span', { 'class': 'bg-goal-n' });
+        var item = h('span', { 'class': 'bg-goal-item', 'data-element-id': p + '.item-' + (it.kind === 'color' ? it.color : it.kind) }, BG.goalIcon(it), n);
+        nums.push({ n: n, item: item }); box.append(item);
+      });
+    }
+    var api = { el: el, last: null };
+    api.set = function (pr, seeds, bump) {
+      if (!api.last || api.last.items.length !== pr.items.length) build(pr);
+      pr.items.forEach(function (it, k) {
+        var was = api.last && api.last.items[k] ? api.last.items[k].left : null;
+        nums[k].n.textContent = String(it.left);
+        nums[k].item.setAttribute('data-done', it.left === 0 ? 'true' : 'false');
+        if (bump && was !== null && was !== it.left) BG.fx.play(nums[k].item, 'fx-goal-tick', 350);
+      });
+      box.setAttribute('aria-label', S.goal_sr + ': ' + BG.missingText(S, pr));
+      if (seeds === null || seeds === undefined) bag.hidden = true;
+      else {
+        bag.hidden = false; bagN.textContent = String(seeds);
+        bag.setAttribute('data-variant', seeds <= 5 ? 'low' : 'normal');
+        bag.setAttribute('aria-label', BG.fmt(S.bag_sr, { n: seeds, w: BG.plural(S, seeds, 'seed') }));
+      }
+      api.last = pr;
+    };
+    /* Cel spełniony: licznik zmienia się w „Gotowe!” (Q-N4-4). */
+    api.done = function () {
+      box.replaceChildren(h('span', { 'class': 'bg-goal-item', 'data-done': 'true' }, BG.goalIcon(api.last.items[0]), h('span', { 'class': 'bg-goal-done', 'data-element-id': p + '.done' }, S.goal_done)));
+      el.setAttribute('data-state', 'done');
+    };
+    api.set(o.progress, o.seeds, false);
+    return api;
+  };
+
+  /* ===== component.level-goal-card — karta celu na starcie poziomu (Q-N4-3) =====
+     2,5 s (3,5 s z wierszem nowości) albo do stuknięcia; ikona celu przelatuje do licznika w nagłówku. o: { S, level, data, goal, seeds, still, onClose, flyTo } */
+  BG.NOVELTY_ART = { shape: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2F140B"/><path d="M14 4h20v10h10v20H34v10H14V34H4V14h10z" fill="#5E321B" stroke="#E9C98E" stroke-width="2"/></svg>',
+    brick: '<img src="assets/levels/brick.svg" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">' };
+  BG.levelGoalCard = function (o) {
+    var S = o.S, d = o.data, goal = o.goal, p = 'element.game.level-goal-card';
+    var items = goal.kind === 'color' ? Object.keys(goal.colors).map(function (c) { return { kind: 'color', color: c }; }) : [{ kind: goal.kind }];
+    var ics = items.length > 1 ? h('div', { 'class': 'bg-goalcard-ics' }, items.map(function (it) { return h('div', { 'class': 'bg-goalcard-ic' }, BG.goalIcon(it, null)); }))
+      : h('div', { 'class': 'bg-goalcard-ic', 'data-element-id': p + '.icon' }, BG.goalIcon(items[0], null));
+    var nov = d.novelty || (goal.kind === 'color' && d.n === 6 ? 'color' : null);
+    var newRow = null;
+    if (nov) {
+      var art = h('div', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true' });
+      if (nov === 'color') art.append(h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': Object.keys(goal.colors)[0], style: { '--cell': '52px' } }));
+      else art.innerHTML = BG.NOVELTY_ART[nov];
+      newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, art, h('div', {}, h('b', {}, S.novelty_head + ': ' + S['novelty_' + nov + '_name']), h('span', {}, S['novelty_' + nov])));
+    }
+    var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov ? 'novelty' : 'plain', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': p + '.title' },
+      h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, BG.fmt(S.level_n, { n: d.n })),
+      ics,
+      h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
+      h('div', { 'class': 'bg-goalcard-bag', 'data-element-id': p + '.bag' }, o.seeds ? [h('span', { 'class': 'bg-goal-ic', html: BAG }), h('span', {}, BG.fmt(S.card_bag, { s: BG.seedsText(S, o.seeds) }))] : S.card_no_bag),
+      newRow,
+      h('div', { 'class': 'bg-goalcard-hint', 'aria-hidden': 'true' }, S.card_tap));
+    var scrim = h('div', { 'class': 'bg-goalcard-scrim', 'data-element-id': p + '.backdrop', 'data-interaction-id': 'interaction.game.level-goal-card', 'data-action': 'tap',
+      'data-expected-effect': 'zamyka kartę celu (bez stuknięcia po ' + (nov ? '3,5' : '2,5') + ' s); ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch' }, card);
+    var closed = false, timer = null;
+    function close() {
+      if (closed) return; closed = true; clearTimeout(timer);
+      var reduced = BG.fx.reduced();
+      if (!reduced && o.flyTo) {
+        var src = card.querySelector('.bg-goalcard-ic'), dst = o.flyTo();
+        if (src && dst) {
+          var host = scrim.parentNode, hr = host.getBoundingClientRect(), k = hr.width / host.offsetWidth || 1, a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
+          var fly = src.cloneNode(true); fly.className = 'bg-goal-fly';
+          fly.style.left = (a.left - hr.left) / k + 'px'; fly.style.top = (a.top - hr.top) / k + 'px'; fly.style.width = a.width / k + 'px'; fly.style.height = a.height / k + 'px';
+          host.append(fly);
+          requestAnimationFrame(function () { fly.style.transform = 'translate(' + ((b.left - a.left) / k) + 'px,' + ((b.top - a.top) / k) + 'px) scale(' + (b.width / a.width) + ')'; fly.style.opacity = '.3'; });
+          setTimeout(function () { fly.remove(); }, 600);
+        }
+      }
+      card.classList.add(reduced ? 'fx-fadeout' : 'fx-goalcard-out');
+      setTimeout(function () { scrim.remove(); if (o.onClose) o.onClose(); }, reduced ? 150 : 300);
+    }
+    if (!o.still) {
+      card.classList.add(BG.fx.reduced() ? 'fx-fade' : 'fx-goalcard-in');
+      scrim.addEventListener('click', close);
+      timer = setTimeout(close, nov ? 3500 : 2500);
+    }
+    return { el: scrim, close: close };
+  };
+
+  /* ===== Rozkwit nasion (Q-N4-4) — nasiona z worka lecą kolejno na wolne pola planszy (najpierw zazielenione), rozkwitają kwiatem
+     koloru kafla i dają po 80 punktów. Odstęp między nasionami tak, żeby całość trwała najwyżej 3 s; stuknięcie przyspiesza ×3.
+     o: { board, host (powierzchnia), from (element worka), n, onSeed(i), onEnd(), still (stała klatka: k kwiatów) } */
+  BG.fx.seedBloom = function (o) {
+    var board = o.board, host = o.host, n = o.n, cells = [];
+    var st = o.state;
+    /* Decyzja Reprezentanta (2026-12-11): kwiat może wyrosnąć także na zajętym polu — najpierw wolne pola (zazielenione przodem), potem zajęte. */
+    for (var i = 0; i < 64; i++) if (st.board[i] !== 'void') cells.push(i);
+    var rank = function (i) { return st.board[i] === null ? (st.ground && st.ground[i] === 'grass' ? 0 : 1) : 2; };
+    cells.sort(function (a, b) { return rank(a) - rank(b) || ((a * 37) % 64) - ((b * 37) % 64); });
+    var colors = R.COLORS, gap = n ? Math.min(260, 2600 / n) : 0, speed = 1, idx = 0, timers = [], ended = false;
+    function flower(i, k, still) {
+      var b = board.cellBox(i), col = colors[(i + k) % colors.length];
+      var f = h('div', { 'class': still ? 'fx-seedflower is-still' : 'fx-seedflower', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', animationDuration: still ? '0s' : null } },
+        h('img', { src: 'assets/img/petal-' + col + '.webp', alt: '', style: { transform: 'scale(1.15)' } }));
+      board.fx.append(f);
+      if (!still) { var plus = h('div', { 'class': 'fx-seedplus', style: { left: (b.x + b.s * 0.2) + 'px', top: b.y + 'px' } }, '+80'); board.fx.append(plus); setTimeout(function () { plus.remove(); }, 950); }
+      return f;
+    }
+    if (o.still) { for (var s = 0; s < Math.min(o.still, cells.length); s++) flower(cells[s], s, true); return { skip: function () {} }; }
+    function shoot() {
+      if (ended) return;
+      if (idx >= n || !cells.length) { ended = true; timers.push(setTimeout(function () { if (o.onEnd) o.onEnd(); }, 700 / speed)); return; }
+      var i = cells[idx % cells.length], k = idx; idx++;
+      if (!BG.fx.reduced() && o.from) {
+        var hr = host.getBoundingClientRect(), kk = hr.width / host.offsetWidth || 1, a = o.from.getBoundingClientRect(), gr = board.grid.getBoundingClientRect(), b = board.cellBox(i);
+        var seed = h('span', { 'class': 'fx-seed', style: { left: ((a.left + a.width / 2 - hr.left) / kk) + 'px', top: ((a.top + a.height / 2 - hr.top) / kk) + 'px', transition: 'transform ' + Math.round(380 / speed) + 'ms cubic-bezier(.3,0,.4,1)' } });
+        host.append(seed);
+        var dx = (gr.left - hr.left) / kk - board.geo.gap + b.x + b.s / 2 - (a.left + a.width / 2 - hr.left) / kk, dy = (gr.top - hr.top) / kk - board.geo.gap + b.y + b.s / 2 - (a.top + a.height / 2 - hr.top) / kk;
+        requestAnimationFrame(function () { seed.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(200deg)'; });
+        timers.push(setTimeout(function () { seed.remove(); flower(i, k); if (o.onSeed) o.onSeed(k); }, 380 / speed));
+      } else { flower(i, k); if (o.onSeed) o.onSeed(k); }
+      timers.push(setTimeout(shoot, gap / speed));
+    }
+    shoot();
+    return { skip: function () { speed = 3; } };
+  };
+
+  /* ===== component.level-result — wygrana i porażka (Q-N4-4, Q-N4-5) ===== */
+  BG.ratingRow = function (r, elementId) {
+    return h('div', { 'class': 'bg-rating', 'data-element-id': elementId, role: 'img', 'aria-label': null }, [0, 1, 2].map(function (k) {
+      return h('span', { 'class': 'bg-rating-flower', 'data-on': k < r ? 'true' : 'false', html: BG.ratingFlowerSVG(k >= r), style: { animationDelay: (k * 450) + 'ms' } }); }));
+  };
+  /* o: { S, loc, kind: 'win' | 'fail', level, rating, score, seedsLeft, progress, reason: 'bag' | 'space', canNote, row, onNext, onAgain, onMap } */
+  BG.levelResult = function (o) {
+    var S = o.S, loc = o.loc, win = o.kind === 'win', p = win ? 'element.game.level-win' : 'element.game.level-fail', ip = p.replace('element.', 'interaction.');
+    var body = [], actions;
+    if (win) {
+      var rr = BG.ratingRow(o.rating, p + '.rating'); rr.setAttribute('aria-label', BG.fmt(S.rating_sr, { r: o.rating }));
+      body.push(h('div', { 'class': 'bg-result-level', 'data-element-id': p + '.garden' }, o.gardenName), rr,
+        h('div', { 'class': 'bg-result-score', 'data-element-id': p + '.score' }, h('small', {}, S.score), BG.num(o.score, loc)),
+        o.seedsLeft ? h('div', { 'class': 'bg-result-seeds', 'data-element-id': p + '.seeds' }, BG.fmt(S.win_seeds, { n: o.seedsLeft })) : null);
+      actions = [BG.button({ elementId: p + '.next', variant: 'primary', label: S.next, interactionId: ip + '.next', action: 'tap', expected: o.nextExpected || 'scena przejścia na mapie, potem karta celu następnego poziomu (po poziomie 10: mapa z „Kolejne ogrody wkrótce”)', onClick: o.onNext }),
+        BG.button({ elementId: p + '.again', variant: 'secondary', label: S.again, interactionId: ip + '.again', action: 'tap', expected: 'nowa próba tego samego poziomu: ta sama plansza, nowe losowe klocki; karta celu; ocena zostaje najlepsza z prób', onClick: o.onAgain })];
+    } else {
+      var almost = o.progress.ratio >= 0.5;
+      /* N4: przyczyna jednym brzmieniem — przy „Prawie!” wiersz pod tytułem, inaczej sama jest tytułem (bez powtórzenia). */
+      body.push(almost ? h('p', { 'class': 'bg-result-reason', 'data-element-id': p + '.reason', id: p + '.reason' }, o.reason === 'bag' ? S.fail_bag : S.fail_space) : null,
+        h('div', { 'class': 'bg-result-missing', 'data-element-id': p + '.missing', id: p + '.missing' }, BG.goalIcon(o.progress.items.filter(function (i) { return i.left > 0; })[0] || o.progress.items[0]), h('span', {}, BG.missingText(S, o.progress))),
+        o.canNote ? h('div', { 'class': 'bg-result-can', 'data-element-id': p + '.can-note' }, h('span', { 'class': 'bg-can-ic', 'aria-hidden': 'true', html: BG.canIcon({ plus: '+1' }) }), h('span', {}, S.can_note)) : null);
+      actions = [BG.button({ elementId: p + '.again', variant: 'primary', label: S.again, interactionId: ip + '.again', action: 'tap', expected: 'nowa próba tego samego poziomu od razu (ta sama plansza, nowe losowe klocki, karta celu)' + (o.canNote ? '; próba zaczyna się z +1 Konewką' : '') + '; bez żyć i czekania', onClick: o.onAgain }),
+        BG.button({ elementId: p + '.map', variant: 'secondary', label: S.map, interactionId: ip + '.map', action: 'tap', expected: 'navigate journey.level-map (mapa poziomów)', onClick: o.onMap })];
+    }
+    var title = win ? BG.fmt(S.win_title, { n: o.level }) : (o.progress.ratio >= 0.5 ? S.fail_almost : (o.reason === 'bag' ? S.fail_bag : S.fail_space));
+    return BG.panel({ componentId: 'component.level-result', elementId: p, variant: win ? 'win' : (o.progress.ratio >= 0.5 ? 'almost' : 'fail'), cls: 'bg-result bg-over', row: o.row, title: title, titleCls: 'bg-result-title', describedBy: win ? null : (o.progress.ratio >= 0.5 ? p + '.reason' : p + '.missing'), body: body, actions: actions });
+  };
+
+  /* ===== Kształt planszy (Q-N4-8): listwa i ziemia pod istniejącymi polami (warstwa pod polami), gdy plansza ma pola „void” ===== */
+  /* r9.1 (B1, Q-N4-8): rama planszy w kształcie idzie po obrysie kształtu — prostokątna rama z obrazu znika (CSS [data-shape]), a warstwa
+     .bg-shape składa ramę z prostokątów wokół istniejących pól: obrys (ciemny brąz), listwa (pomarańczowe drewno, jeden gradient na całą
+     planszę, bez szwów), wewnętrzna krawędź i ziemia skrzyni pod polami. Szerokość listwy = odstęp + --pad + --frame-out, jak rama prostokątna. */
+  BG.shapeLayer = function (board, cells) {
+    var g = board.geo, pitch = g.cell + g.gap, any = cells.some(function (v) { return v === 'void'; });
+    var old = board.grid.querySelector('.bg-shape'); if (old) old.remove();
+    if (!any) { board.el.removeAttribute('data-shape'); return; }
+    board.el.setAttribute('data-shape', '');
+    var fo = board.el.closest('.bg-wide') ? 10 : 8, pad = g.pad, gw = 8 * pitch + g.gap;
+    var lay = h('div', { 'class': 'bg-shape', 'aria-hidden': 'true' }), layers = { o: [], b: [], u: [], i: [] };
+    var ext = { o: g.gap + pad + fo + 1.5, b: g.gap + pad + fo - 1, u: g.gap + pad * 0.45, i: g.gap };
+    var rad = { o: 12, b: 11, u: 7, i: 4 };
+    cells.forEach(function (v, n) {
+      if (v === 'void') return;
+      var x = g.gap + (n % 8) * pitch, y = g.gap + Math.floor(n / 8) * pitch;
+      Object.keys(layers).forEach(function (k) {
+        var e = ext[k], l = x - e, t = y - e;
+        layers[k].push(h(k === 'i' ? 'i' : 'b', { 'class': 'bg-shape-' + k, style: { left: l + 'px', top: t + 'px', width: (g.cell + 2 * e) + 'px', height: (g.cell + 2 * e) + 'px', borderRadius: rad[k] + 'px',
+          backgroundSize: (gw + 2 * e) + 'px ' + (gw + 2 * e) + 'px', backgroundPosition: (-(l + e)) + 'px ' + (-(t + e)) + 'px' } }));
+      });
+    });
+    ['o', 'b', 'u', 'i'].forEach(function (k) { layers[k].forEach(function (e) { lay.append(e); }); });
+    board.grid.insertBefore(lay, board.grid.firstChild);
+  };
+
+
+  /* ===== component.level-map — mapa poziomów (Q-N4-9) =====
+     Widok mapy jednego ogrodu (obraz mapy ogrodu z prototypu r8) z pięcioma miejscami-przyciskami: ukończone (złote, 1–3 kwiaty), bieżące
+     (zielone, pulsuje, ogrodnik obok), zamknięte (kłódka i numer). Ogrody 3–4 krainy: przygaszone miejsca bez numerów, „Wkrótce” przy miejscu 11.
+     o: { S, world, GM, gardenIndex, progress: { current, ratings: {n: r} }, onPin(n, kind), elementId } */
+  BG.levelMapView = function (o) {
+    var S = o.S, land = o.world.lands[0], g = land.gardens[o.gardenIndex], gm = o.GM[g.id], W = 1376, H = 768;
+    var soon = o.gardenIndex >= 2, base = o.gardenIndex * 5;
+    var cam = h('div', { 'class': 'bg-lmap-cam', 'data-soon': soon ? 'true' : null, style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + g.img + ')' } });
+    var blur = h('div', { 'class': 'bg-lmap-blur', 'aria-hidden': 'true', style: { backgroundImage: 'url(' + g.img + ')' } });
+    var track = h('div', { 'class': 'bg-lmap-track' }, cam);
+    var view = h('div', { 'class': 'bg-lmap-view', 'data-element-id': o.elementId, 'data-component-id': 'component.level-map', 'data-garden': g.id }, blur, track);
+    var pins = [];
+    gm.elements.slice(0, 5).forEach(function (e, k) {
+      var n = base + k + 1, at = e.at, kind = soon ? 'soon' : n < o.progress.current ? 'done' : n === o.progress.current ? 'current' : 'locked';
+      if (o.progress.current > 10 && !soon) kind = 'done';
+      var r = o.progress.ratings[n] || 0;
+      var lab = kind === 'done' ? BG.fmt(S.pin_done_sr, { n: n, r: r }) : kind === 'current' ? BG.fmt(S.pin_current_sr, { n: n }) : kind === 'locked' ? BG.fmt(S.pin_locked_sr, { n: n }) : S.soon;
+      var pin = h('button', { type: 'button', 'class': 'bg-lpin', 'data-variant': kind, 'data-element-id': soon ? null : 'element.journey.level-' + n, 'aria-label': lab, 'aria-disabled': kind === 'soon' ? 'true' : null,
+        'data-interaction-id': soon ? null : 'interaction.journey.level-' + n, 'data-action': soon ? null : 'tap',
+        'data-expected-effect': soon ? null : kind === 'done' ? 'otwiera kartę poziomu ' + n + ' (element.journey.level-card): ocena ' + r + ' z 3, „' + S.play + '”' : kind === 'current' ? 'wejście do poziomu ' + n + ' (element.game.level-entry), potem karta celu' : 'komunikat „' + BG.fmt(S.locked, { n: o.progress.current }) + '” (element.journey.locked)',
+        style: { left: at[0] + 'px', top: at[1] + 'px' } });
+      if (kind === 'done' || kind === 'current') pin.append(h('span', {}, String(n)));
+      if (kind === 'locked') { pin.innerHTML = LOCK; pin.append(h('span', { 'class': 'bg-lpin-n' }, String(n))); }
+      if (kind === 'done') pin.append(h('span', { 'class': 'bg-lpin-stars', 'aria-hidden': 'true' }, [0, 1, 2].map(function (q) { return h('span', { html: BG.ratingFlowerSVG(q >= r) , style: { opacity: q < r ? 1 : 0.0 } }); })));
+      if (!soon && o.onPin) pin.addEventListener('click', function () { o.onPin(n, kind); });
+      cam.append(pin); pins.push(pin);
+      if (kind === 'current') { var gd = h('span', { 'class': 'bg-lmap-gardener', style: { left: at[0] + 'px', top: at[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
+      if (soon && k === 0) cam.append(h('span', { 'class': 'bg-lpin-soon', 'data-element-id': 'element.journey.soon', style: { left: at[0] + 'px', top: at[1] + 'px' } }, S.soon));
+    });
+    return {
+      el: view, img: g.img, garden: g,
+      layout: function () {
+        var vw = view.clientWidth, vh = view.clientHeight; if (!vw) return;
+        /* Kadr: mapa wypełnia widok (cover), chyba że wtedy miejsca 1–5 nie mieszczą się z marginesem 70 px — wtedy mapa maleje tak, żeby
+           wszystkie miejsca były widoczne, a resztę widoku wypełnia rozmyta mapa (jak tło powitania, R-3.9). */
+        var pts = gm.elements.slice(0, 5).map(function (e) { return e.at; });
+        var x0 = Math.min.apply(null, pts.map(function (p) { return p[0]; })), x1 = Math.max.apply(null, pts.map(function (p) { return p[0]; }));
+        var y0 = Math.min.apply(null, pts.map(function (p) { return p[1]; })), y1 = Math.max.apply(null, pts.map(function (p) { return p[1]; }));
+        var kCover = Math.max(vw / W, vh / H), kFit = Math.min((vw - 140) / Math.max(1, x1 - x0), (vh - 150) / Math.max(1, y1 - y0));
+        var k = Math.min(kCover, kFit);
+        var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+        /* Telefon w pionie: mapa na całą wysokość widoku, przewijana w poziomie (palcem), kadr startowy na bieżącym miejscu. */
+        if (vh > vw * 1.1) {
+          k = vh / H;
+          var cur = gm.elements[Math.max(0, Math.min(4, (o.progress.current - 1) - base))] || gm.elements[0];
+          var focus = soon ? gm.elements[0].at[0] : cur.at[0];
+          track.style.width = Math.round(W * k) + 'px'; track.style.height = vh + 'px';
+          cam.style.transform = 'scale(' + k + ')'; cam.style.setProperty('--inv', String(1 / k));
+          view.classList.add('is-scroll');
+          view.scrollLeft = Math.max(0, Math.min(W * k - vw, focus * k - vw / 2));
+          /* r9.1 (N5): wskazówki przewijania — strzałki przy krawędzi, gdy w tę stronę są dalsze miejsca (dekoracja, aria-hidden). */
+          if (!view.__hint) {
+            view.__hint = true;
+            var hl = h('span', { 'class': 'bg-lmap-hint is-l', 'aria-hidden': 'true' }, '‹'), hr = h('span', { 'class': 'bg-lmap-hint is-r', 'aria-hidden': 'true' }, '›');
+            view.parentNode && view.parentNode.append(hl, hr);
+            var upd = function () { hl.hidden = view.scrollLeft < 8; hr.hidden = view.scrollLeft > view.scrollWidth - view.clientWidth - 8; };
+            view.addEventListener('scroll', upd, { passive: true }); view.__upd = upd;
+          }
+          if (view.__upd) view.__upd();
+          return;
+        }
+        view.classList.remove('is-scroll'); track.style.width = ''; track.style.height = '';
+        var x = W * k <= vw ? (vw - W * k) / 2 : Math.min(0, Math.max(vw - W * k, vw / 2 - cx * k));
+        var y = H * k <= vh ? (vh - H * k) / 2 : Math.min(0, Math.max(vh - H * k, vh / 2 - cy * k));
+        cam.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')';
+        cam.style.setProperty('--inv', String(1 / k));
+      }
+    };
+  };
+})();

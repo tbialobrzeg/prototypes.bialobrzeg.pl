@@ -190,9 +190,13 @@
   BG.cell = function (o) {
     return h('div', { 'class': 'bg-cell', 'data-component-id': 'component.board-cell', 'data-element-id': o.elementId, 'data-variant': o.color ? 'filled' : 'empty', 'data-color': o.color || null, 'data-preview': o.preview || null, 'data-line': o.line || null, 'data-clearing': o.clearing ? 'true' : null });
   };
+  /* r9: wariant pola — void (poza kształtem planszy: pola nie ma), obstacle (cegła, Kamień, pęknięty Kamień w data-color), filled, empty;
+     data-ground soil | grass — ziemia albo zazielenione pole pod kaflem (widać na wolnym polu). */
+  var OBSTACLES = { brick: 1, stone: 1, 'stone-cracked': 1 };
   function paintCell(el, s) {
-    el.setAttribute('data-variant', s.color ? 'filled' : 'empty');
-    var col = s.color || s.previewColor;
+    el.setAttribute('data-variant', s.color === 'void' ? 'void' : OBSTACLES[s.color] ? 'obstacle' : s.color ? 'filled' : 'empty');
+    if (s.ground && s.color !== 'void') el.setAttribute('data-ground', s.ground); else el.removeAttribute('data-ground');
+    var col = s.color === 'void' ? null : (s.color || s.previewColor);
     if (col) el.setAttribute('data-color', col); else el.removeAttribute('data-color');
     if (s.preview) el.setAttribute('data-preview', s.preview); else el.removeAttribute('data-preview');
     if (s.line) el.setAttribute('data-line', s.line); else el.removeAttribute('data-line');
@@ -210,6 +214,7 @@
     var cells = [];
     for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) {
       var ce = BG.cell({ elementId: prefix + 'cell-r' + (r + 1) + '-c' + (c + 1) });
+      ce.style.setProperty('--cx', c); ce.style.setProperty('--cy', r);
       cells.push(ce); grid.append(ce);
     }
     var api = { el: el, grid: grid, cells: cells, fx: fx, geo: g };
@@ -227,8 +232,9 @@
         view.preview.lines.forEach(function (l) { l.cells.forEach(function (i) { if (line[i] !== 'bonus') line[i] = l.mono ? 'bonus' : 'clear'; }); });
       }
       (view.clearing || []).forEach(function (i) { clearing[i] = true; });
+      var ground = view.ground || (api.groundRef ? api.groundRef() : null);
       cells.forEach(function (ce, i) {
-        paintCell(ce, { color: place[i] ? null : board[i], previewColor: place[i] ? view.previewColor : null, preview: place[i] ? 'place' : null, line: line[i], clearing: clearing[i] });
+        paintCell(ce, { color: place[i] ? null : board[i], previewColor: place[i] ? view.previewColor : null, preview: place[i] ? 'place' : null, line: line[i], clearing: clearing[i], ground: ground ? ground[i] : null });
       });
       badges.replaceChildren();
       /* Korekta Q366 (Lider): plakietka „+500” tylko w podglądzie przeciągania (R-1.4); po ruchu premię pokazuje karta 3, nie plansza. */
@@ -239,7 +245,7 @@
         var bp = api.badgePos(l);
         badges.append(h('span', { 'class': 'bg-badge is-' + l.kind, style: { left: bp.x + 'px', top: bp.y + 'px' } }, h('span', { 'aria-hidden': 'true' }, S.bonus_badge), h('span', { 'class': 'bg-sr' }, S.bonus_sr)));
       });
-      var filled = board.filter(function (x) { return x; }).length;
+      var filled = board.filter(function (x) { return x && x !== 'void'; }).length;
       el.setAttribute('aria-label', BG.fmt(S.board_sr, { n: filled }));
     };
     return api;
@@ -513,7 +519,7 @@
   BG.noMovesStep = function (o) {
     var cans = o.variant === 'with-cans';
     var msg = h('div', { 'class': 'bg-nomoves-msg', 'data-element-id': o.elementId + '.message', role: 'status', 'aria-live': cans ? 'polite' : 'assertive' },
-      cans ? h('span', { 'class': 'bg-nomoves-text' }, o.S.no_fit_cans + '\u00a0', h('span', { 'class': 'bg-nomoves-can', 'aria-hidden': 'true', html: BG.canIcon() })) : o.S.no_moves);
+      cans ? h('span', { 'class': 'bg-nomoves-text' }, o.S.no_fit_cans + '\u00a0', h('span', { 'class': 'bg-nomoves-can', 'aria-hidden': 'true', html: BG.canIcon() })) : (o.text || o.S.no_moves));
     var el = h('div', merge({ 'class': 'bg-nomoves' + (cans ? ' is-cans' : ''), 'data-component-id': 'component.no-moves-step', 'data-element-id': o.elementId, 'data-variant': cans ? 'with-cans' : null }, ia(o)), msg);
     el._msg = msg;
     return el;
@@ -726,6 +732,25 @@
         board.fx.append(sw); setTimeout(function () { sw.remove(); }, BG.MOTION.mono + 40);
       }
     },
+    /* r9: kruszenie cegły i pękniętego Kamienia — kopia przeszkody zapada się, 7 okruchów w jej kolorze opada; 520 ms (reduced: zanik 150 ms). */
+    crumble: function (board, indices, kindOf, reduced) {
+      indices.forEach(function (i) {
+        var b = board.cellBox(i), kind = kindOf(i), ms = reduced ? BG.MOTION.fade : 520;
+        var tile = h('div', { 'class': 'bg-cell fx-tile ' + (reduced ? 'fx-fadeout' : 'fx-crumble'), 'data-variant': 'obstacle', 'data-color': kind, style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px', animationDuration: ms + 'ms' } });
+        board.fx.append(tile); setTimeout(function () { tile.remove(); }, ms + 40);
+        if (reduced) return;
+        for (var k = 0; k < 7; k++) {
+          var a = ((i * 53 + k * 51) % 360) * Math.PI / 180, sz = Math.round(b.s * (0.14 + (k % 3) * 0.06));
+          var bit = h('span', { 'class': 'fx-shard is-' + (kind === 'brick' ? 'brick' : 'stone'), style: { left: (b.x + b.s / 2) + 'px', top: (b.y + b.s / 2) + 'px', width: sz + 'px', height: sz + 'px',
+            '--dx': Math.round(Math.cos(a) * b.s * 0.6) + 'px', '--dy': Math.round(Math.abs(Math.sin(a)) * b.s * 0.5 + b.s * 0.7) + 'px', '--rot': ((k % 2 ? 1 : -1) * (120 + k * 37)) + 'deg', animationDuration: '620ms' } });
+          board.fx.append(bit); (function (x) { setTimeout(function () { x.remove(); }, 680); })(bit);
+        }
+      });
+    },
+    /* r9: zielenienie — trawa wyrasta na polu ziemi od środka (500 ms), po rozkwicie czyszczonych pól (start 250 ms po ruchu). */
+    green: function (board, indices, reduced) {
+      indices.forEach(function (i, n) { BG.fx.play(board.cells[i], reduced ? 'fx-fade' : 'fx-green', 500, reduced ? 0 : 250 + (n % 8) * 18); });
+    },
     /* (4) Plakietka serii wyskakuje, 250 ms. */
     pop: function (el, reduced) { if (reduced) BG.fx.fade(el); else BG.fx.play(el, 'fx-pop', BG.MOTION.pop); },
     /* (6) Wynik dolicza się do nowej wartości (ease-out), najwyżej 400 ms. */
@@ -888,7 +913,7 @@
     (land.decorFog || []).forEach(function (b) { map.append(BG.fog(b, 'land')); });
     map.append(h('span', { 'class': 'bg-jmap-gardener', style: { left: pos.garden.stop[0] + 'px', top: pos.garden.stop[1] + 'px' } }, BG.gardener({ frame: 3, label: false })));
     view.append(map);
-    var dots = h('span', { 'class': 'bg-jmap-places', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function (k) { return h('span', { 'class': 'bg-jmap-place' + (k < pos.places ? ' is-on' : k === pos.places ? ' is-next' : '') }); }));
+    var dots = h('span', { 'class': 'bg-jmap-places', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function (k) { return h('span', { 'class': 'bg-jmap-place' + (k < pos.places || o.gardenDone ? ' is-on' : k === pos.places ? ' is-next' : '') }); })); /* r9.1 (N3): o.gardenDone — ogród ukończony (po poziomie 10: 5/5 kropek) */
     var lands = h('span', { 'class': 'bg-jmap-lands', 'aria-hidden': 'true' }, o.world.lands.map(function (l, k) {
       return h('span', { 'class': 'bg-jmap-land is-' + l.id + (k < pos.landIndex ? ' is-done' : k === pos.landIndex ? ' is-current' : ''), title: BG.landName(S, l) }); }));
     var info = h('span', { 'class': 'bg-jmap-info' },
@@ -981,8 +1006,12 @@
     var resume = BG.button({ elementId: p + 'resume', variant: 'primary', label: S.pause_resume, interactionId: 'interaction.game.pause.resume', action: 'tap / Escape', expected: 'zamyka panel pauzy; gra trwa bez zmian', onClick: o.onResume });
     var home = BG.button({ elementId: p + 'home', variant: 'secondary', label: S.pause_home, interactionId: 'interaction.game.pause.home', action: 'tap',
       expected: o.daily ? 'navigate home.daily-in-progress bez pytania: podejście wyzwania zapisane do powrotu tego samego dnia (r8.1, Q544)' : 'navigate home.resume-available: gra zapisana do „' + S.continue + '”', onClick: o.onHome });
-    var el = BG.panel({ elementId: 'element.game.pause-panel', variant: o.daily ? 'daily' : 'classic', title: S.pause_title, describedBy: p + 'text', cls: 'bg-pause', row: o.row, scrim: o.scrim,
-      body: [h('p', { id: p + 'text', 'data-element-id': p + 'text' }, o.daily ? S.pause_text_daily : S.pause_text)], actions: [resume, home] });
+    /* r9 (Q-N4-10): w poziomie z celem tekst o zapisanej próbie i „Zacznij poziom od nowa” — nowa próba od razu, bez potwierdzenia, nie liczy się jako porażka. */
+    /* Decyzja Reprezentanta (2026-12-11): Wolna grządka ma ten sam przycisk „Zacznij od nowa” (nowa gra od razu, bez potwierdzenia). */
+    var restart = o.restart ? BG.button({ elementId: p + 'restart', variant: 'secondary', label: o.level ? S.pause_restart : S.pause_restart_free, interactionId: 'interaction.game.pause.restart', action: 'tap',
+      expected: o.level ? 'nowa próba tego samego poziomu od razu, bez potwierdzenia (ta sama plansza, nowe losowe klocki, karta celu); nie liczy się jako porażka' : 'nowa gra Wolnej grządki od razu, bez potwierdzenia (game.classic-start); zapisana gra przepada', onClick: o.onRestart }) : null;
+    var el = BG.panel({ elementId: 'element.game.pause-panel', variant: o.daily ? 'daily' : o.level ? 'level' : 'classic', title: S.pause_title, describedBy: p + 'text', cls: 'bg-pause', row: o.row && !restart, scrim: o.scrim,
+      body: [h('p', { id: p + 'text', 'data-element-id': p + 'text' }, o.daily ? S.pause_text_daily : o.level ? S.pause_text_level : S.pause_text)], actions: restart ? [resume, restart, home] : [resume, home] });
     el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.onResume) { e.preventDefault(); o.onResume(); } });
     return el;
   };
@@ -1058,6 +1087,8 @@
   BG.play = function (o) {
     var g = o.geo, S = o.S, loc = o.loc, st = o.state, next = R.rng(o.seed), surface = o.surface, ids = o.ids;
     var board = o.board, tray = o.tray, scoreApi = o.score, strip = o.strip;
+    /* r9: teren poziomu (ziemia, trawa) czytany przy każdym renderze planszy ze stanu gry. */
+    board.groundRef = function () { return st.ground || null; };
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var busy = false, drag = null;
     /* r8.6: emptyHold — pauza Pustej grządki trwa; razem z kolejką kart i krokiem końca daje game.locked (pauza nieaktywna).
@@ -1318,7 +1349,7 @@
       if (!drag || e.pointerId !== drag.id) return;
       var d = end();
       if (!d.hit) { d.pe.setAttribute('data-variant', 'tray'); board.render(st.board, {}); reportStuck(); return; } /* R-1.5 */
-      var res = R.play(st, d.i, d.hit.row, d.hit.col, next, { daily: !o.levels, cans: !!o.cans, refill: !!o.refill });
+      var res = R.play(st, d.i, d.hit.row, d.hit.col, next, { daily: !o.levels, cans: !!o.cans, refill: !!o.refill, levelN: o.levelN });
       if (o.cans) { res.state.pours = st.pours || 0; if (res.state.pours) res.state.over = false; }
       commit(res);
     }
@@ -1343,7 +1374,12 @@
         var cleared = {}; mv.clearedCells.forEach(function (i) { cleared[i] = true; });
         BG.fx.settle(mv.cells.filter(function (i) { return !cleared[i]; }).map(function (i) { return board.cells[i]; }), reduced);       /* (1) */
         var monoLines = mv.lines.filter(function (l) { return l.mono; });
-        if (mv.clearedCells.length) BG.fx.bloom(board, mv.clearedCells, function (i) { return mv.placedBoard[i]; }, reduced, monoLines.length ? BG.MOTION.mono : BG.MOTION.bloom); /* (2) */
+        var flowerCells = mv.clearedCells.filter(function (i) { return R.isColor(mv.placedBoard[i]); });
+        if (flowerCells.length) BG.fx.bloom(board, flowerCells, function (i) { return mv.placedBoard[i]; }, reduced, monoLines.length ? BG.MOTION.mono : BG.MOTION.bloom); /* (2) */
+        /* r9: cegła i pęknięty Kamień kruszą się w okruchy, cały Kamień pęka, ziemia pod linią zielenieje (500 ms, po rozkwicie). */
+        if (mv.crumbled && mv.crumbled.length) BG.fx.crumble(board, mv.crumbled, function (i) { return mv.placedBoard[i]; }, reduced);
+        if (mv.cracked && mv.cracked.length) mv.cracked.forEach(function (i) { BG.fx.play(board.cells[i], reduced ? 'fx-fade' : 'fx-crack', 420); });
+        if (mv.greened && mv.greened.length) BG.fx.green(board, mv.greened, reduced);
         monoLines.forEach(function (l) { BG.fx.sweep(board, l, S, reduced); });                                                   /* (3) */
         if (mv.dealt) BG.fx.deal(tray.pieces, reduced);                                                                          /* (7) */
         if (mv.dealtSlot != null) BG.fx.play(tray.pieces[mv.dealtSlot], 'fx-refill', 420);
@@ -1360,7 +1396,9 @@
         paintCombo(st.drops || 0, false); paintCan(st.cans || 0, false);
         if (ms.level && o.onLevelStep) o.onLevelStep(ms.level.n);
       }
-      if (o.onMove) o.onMove(st, before, x);
+      if (o.onMove) o.onMove(st, before, x, mv);
+      /* r9: poziom z celem — gra poziomu rozstrzyga wygraną albo pusty worek sama (o.onLevelCheck), zanim zgłosi koniec z braku miejsca. */
+      if (o.onLevelCheck && o.onLevelCheck(st, mv)) { busy = true; return; }
       /* Koniec gry (Q128): krok końca zaczyna się po animacji ruchu. */
       var wait = !anim ? 0 : reduced ? BG.MOTION.fade : !mv.clearedCells.length ? BG.MOTION.settle : mv.lines.some(function (l) { return l.mono; }) ? BG.MOTION.mono : BG.MOTION.bloom;
       if (st.over && o.onOver) {
@@ -1376,7 +1414,7 @@
     function playMove(m, x) {
       x = x || {};
       clearStatic();
-      var res = R.play(st, m.slot, m.row, m.col, next, { daily: !o.levels, cans: !!o.cans, refill: !!o.refill });
+      var res = R.play(st, m.slot, m.row, m.col, next, { daily: !o.levels, cans: !!o.cans, refill: !!o.refill, levelN: o.levelN });
       if (o.cans) { res.state.pours = st.pours || 0; if (res.state.pours) res.state.over = false; }
       commit(res, x);
     }

@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — prototyp r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r874">
-<script src="assets/bloomgrid-rules.js?v=r874"></script>
-<script src="assets/bloomgrid-ui.js?v=r874"></script>
+<title>Bloomgrid — prototyp r9</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9">
+<script src="assets/bloomgrid-rules.js?v=r9"></script>
+<script src="assets/bloomgrid-ui.js?v=r9"></script>
+<script src="assets/bloomgrid-levels.js?v=r9"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -16,7 +17,7 @@
   'use strict';
   var h = BG.h, app = document.getElementById('app');
   /* Stan = ekran + scenariusz z fixture (klucz: state_id bez sufiksu „.en”). Plansza, trójka, wynik, rekordy, poziom podróży i teksty pochodzą z fixture. */
-  var SCREEN = { home: 'screen.home', game: 'screen.game' };
+  var SCREEN = { home: 'screen.home', game: 'screen.game', map: 'screen.level-map' };
   var ALLOWED = ['mode', 'state', 'target', 'capture_scenario'];
   var CAPTURE_SCENARIOS = {};
 
@@ -68,7 +69,7 @@
   document.documentElement.lang = fx.locale;
 
   var geo = BG.geometry(tg);
-  var classic = sc.screen === 'game' && sc.mode === 'classic';
+  var classic = (sc.screen === 'game' && (sc.mode === 'classic' || sc.mode === 'level')) || sc.screen === 'map';
   /* Tło sceny: ekran startowy — stałe (R-5.4); wyzwanie dnia — z daty ciągu (fixture daily_date_iso), jak w r7.4.
      r8: gra klasyczna nie ma tła z kręgu motywów — ma mapę bieżącego ogrodu podróży (component.garden-backdrop). */
   var background = sc.screen === 'home' ? BG.HOME_BACKGROUND : sc.mode === 'daily' ? BG.dailyBackground(fx.daily_date_iso) : null;
@@ -80,6 +81,8 @@
     /* r8.7: telefon w poziomie niższy niż 352 px (phone-landscape-short) — panele w wariancie ciasnym (responsive-spec, „Niskie okna (r8.7)”). */
     'data-panel': geo.panelTight ? 'tight' : null,
     'data-game-mode': sc.screen === 'game' ? sc.mode : null,
+    /* r9: próbka wyglądu zazielenionego pola (T-4): a — trawa z kwiatkami, b — odsłonięta mapa ogrodu, c — darń z kiełkiem. */
+    'data-grass': sc.grass || 'a',
     'data-element-id': 'element.product-work-surface',
     'data-screen-id': SCREEN[sc.screen],
     'data-state-id': stateId,
@@ -175,7 +178,7 @@
   surface.append(scroller);
   var ctx = { fx: fx, sc: sc, S: fx.strings, loc: fx.locale, geo: geo, nav: nav, surface: surface, root: scroller };
   var pending = [];
-  var view = sc.screen === 'home' ? renderHome(surface, ctx) : renderGame(surface, ctx);
+  var view = sc.screen === 'home' ? renderHome(surface, ctx) : sc.screen === 'map' ? renderMap(surface, ctx) : renderGame(surface, ctx);
 
   if (mode === 'capture') {
     document.body.className = 'bg-capture';
@@ -217,42 +220,102 @@
   if (mode === 'user_preview' && view && view.focus) view.focus();
   if (mode === 'user_preview' && view && view.start) view.start();
 
-  /* screen.home (R-3.1, R-4.6); r8: mapa podróży zamiast obrazka (component.journey-map). */
+  /* screen.home (R-3.1, R-4.6); r8: mapa podróży zamiast obrazka (component.journey-map).
+     r9 (Q-N4-1): „Graj · Poziom n” (z zapisaną próbą „Poziom n · Kontynuuj”) wchodzi sceną wejścia do bieżącego poziomu z celem; „Wolna grządka”
+     to dawna gra bez końca (z „Kontynuuj”, gdy jest zapis); po ukończeniu poziomu 10 głównym przyciskiem jest „Wolna grządka”, a „Graj” znika.
+     Stuknięcie mapy podróży otwiera mapę poziomów (journey.level-map). */
   function renderHome(surface, ctx) {
     var S = ctx.S, loc = ctx.loc, sc = ctx.sc, wide = ctx.geo.wide;
     var screen = h('div', { 'class': 'bg-screen bg-home' });
-    var rec = sc.records, L = sc.classicLevel || 1, savedL = sc.saved ? BG.levelOf(sc.saved.score) : null;
-    /* r8.5 (Q535 a): gra klasyczna nie ma rekordu — wiersz informacji „Nowa gra” mówi, od którego poziomu zacznie się nowa gra (Q418: próg najwyższego poziomu). */
-    var metaNew = BG.fmt(S.meta_new_level, { n: String(L) });
+    var rec = sc.records, lv = sc.levels || { current: 1, ratings: {} }, allDone = lv.current > 10, L = Math.min(lv.current, 10);
     var metaDaily = BG.fmt(S.meta_daily, { date: S.daily_date, n: BG.num(rec.daily, loc) });
-    var newState = startStateFor(L);
-    /* Kontynuuj: stan gry zapisanej na poziomie savedL — game.classic-resumed (poziom 4 z r7.4) albo stan podróży tego poziomu. */
-    var resumeState = savedL && savedL > 4 ? startStateFor(savedL) : 'game.classic-resumed';
-    /* Wejście do poziomu z ekranu startowego: końcówka przejścia (playEntry) nad ekranem startowym, potem stan gry. */
     function enter(level, target) {
       if (!ctx.nav.live) return;
       if (surface.querySelector('.bg-scene')) return;
       playEntry(surface, level, function () { ctx.nav.go(target); });
     }
-    var jmap = BG.journeyMap({ world: world, level: L, S: S, elementId: 'element.home.journey-map', interactionId: 'interaction.home.journey-map',
-      expected: sc.saved ? 'jak „' + S.continue + '”: wejście do poziomu ' + savedL + ' (element.game.level-entry), potem game.classic-resumed' : 'jak „' + S.new_game + '”: wejście do poziomu ' + L + ' (element.game.level-entry), potem ' + newState,
-      onClick: function () { if (sc.saved) enter(savedL, resumeState); else enter(L, newState); } });
+    var playTarget = 'game.level-' + L + (lv.attempt ? '-resumed' : '');
+    if (known.indexOf(playTarget) < 0) playTarget = 'game.level-' + L;
+    var jmap = BG.journeyMap({ world: world, level: L, gardenDone: allDone, S: S, elementId: 'element.home.journey-map', interactionId: 'interaction.home.journey-map',
+      expected: 'navigate journey.level-map: mapa poziomów (miejsca 1–10 jako przyciski, ukończone z oceną, bieżące, zamknięte)',
+      onClick: function () { ctx.nav.go(allDone ? 'journey.level-map-complete' : 'journey.level-map'); } });
     screen.append(h('div', { 'class': 'bg-home-top has-jmap' },
       BG.wordmark({ elementId: 'element.home.wordmark', S: S, style: wide ? { '--wm-fs': '48px', '--mark': '60px' } : null }), jmap));
     var actions = h('div', { 'class': 'bg-home-actions' });
-    if (sc.notice === 'read-error') actions.append(BG.alert({ variant: 'read-error', S: S, elementId: 'element.home.read-error' }));
-    if (sc.saved) actions.append(BG.menuButton({ elementId: 'element.home.continue', variant: 'primary', icon: 'resume', label: S.continue, meta: BG.fmt(S.meta_saved, { n: BG.num(sc.saved.score, loc) }),
-      interactionId: 'interaction.home.continue', action: 'tap', expected: 'wejście do poziomu ' + savedL + ' zapisanej gry (element.game.level-entry), potem game.classic-resumed: zapisana gra klasyczna (plansza, trójka, wynik, kropelki, Konewki, dalszy ciąg klocków; R-4.2)', onClick: function () { enter(savedL, resumeState); } }));
-    actions.append(BG.menuButton({ elementId: 'element.home.new-game', variant: sc.saved ? 'secondary' : 'primary', icon: 'play', label: S.new_game, meta: metaNew,
-      interactionId: 'interaction.home.new-game', action: 'tap', expected: 'wejście do poziomu ' + L + ' (element.game.level-entry), potem ' + newState + ': nowa gra od progu najwyższego poziomu (Q418)' + (sc.saved ? '; usuwa zapisaną grę bez potwierdzenia, rekord bez zmian (R-4.4)' : ''), onClick: function () { enter(L, newState); } }));
+    if (sc.notice === 'read-error') { actions.classList.add('is-tight'); actions.append(BG.alert({ variant: 'read-error', S: S, elementId: 'element.home.read-error' })); }
+    if (!allDone) actions.append(BG.menuButton({ elementId: 'element.home.play', variant: 'primary', icon: lv.attempt ? 'resume' : 'play', label: S.home_play,
+      meta: BG.fmt(lv.attempt ? S.meta_play_saved : S.meta_play, { n: L }),
+      interactionId: 'interaction.home.play', action: 'tap', expected: 'wejście do poziomu ' + L + ' (element.game.level-entry), potem ' + (lv.attempt ? 'zapisana próba poziomu (game.level-' + L + '-resumed)' : 'karta celu poziomu ' + L + ' (element.game.level-goal-card)'), onClick: function () { enter(L, playTarget); } }));
+    var freeTarget = sc.saved ? 'game.classic-resumed' : 'game.classic-start';
+    actions.append(BG.menuButton({ elementId: 'element.home.free-garden', variant: allDone ? 'primary' : 'secondary', icon: sc.saved ? 'resume' : 'play', label: S.home_free,
+      meta: sc.saved ? BG.fmt(S.meta_free_saved, { n: BG.num(sc.saved.score, loc) }) : S.meta_free,
+      interactionId: 'interaction.home.free-garden', action: 'tap', expected: sc.saved ? 'navigate game.classic-resumed: zapisana gra Wolnej grządki (gra bez końca na punkty)' : 'navigate game.classic-start: nowa gra Wolnej grządki (gra bez końca na punkty)',
+      onClick: function () { ctx.nav.go(freeTarget); } }));
     if (sc.dailySaved) metaDaily = BG.fmt(S.meta_daily_saved, { n: BG.num(sc.dailySaved.score, loc) });
     actions.append(BG.menuButton({ elementId: 'element.home.daily', variant: 'secondary', icon: 'calendar', label: S.daily, meta: metaDaily,
       interactionId: 'interaction.home.daily', action: 'tap', expected: 'navigate game.daily-start: od pierwszej trójki ciągu bieżącej daty (R-3.2, R-3.3); bez podróży', onClick: function () { ctx.nav.go('game.daily-start'); } }));
     screen.append(wide ? h('div', { 'class': 'bg-home-mid' }, actions) : actions);
-    /* r5 (Q143): przełącznik dźwięku w prawym górnym rogu ekranu startowego. */
     screen.append(h('div', { 'class': 'bg-home-sound' }, soundToggles(ctx, 'home')));
     ctx.root.append(screen);
     return { layout: function () { jmap.layout(); }, images: [jmap.pos.land.map.img] };
+  }
+
+  /* screen.level-map (r9, Q-N4-9): mapa poziomów — nagłówek z powrotem do ekranu startowego, zakładki ogrodów krainy (1–2 grywalne, 3–4 „Wkrótce”),
+     mapa ogrodu z miejscami-przyciskami. Stuknięcie: ukończone — karta poziomu z oceną i „Graj”; bieżące — wejście do poziomu; zamknięte —
+     „Najpierw ukończ poziom n”. Po poziomie 10 karta „Kolejne ogrody wkrótce” z przyciskiem Wolnej grządki. */
+  function renderMap(surface, ctx) {
+    var S = ctx.S, sc = ctx.sc, lv = sc.levels || { current: 1, ratings: {} }, land = world.lands[0];
+    var gi = sc.gardenIndex != null ? sc.gardenIndex : Math.min(1, Math.floor((Math.min(lv.current, 10) - 1) / 5));
+    var wrap = h('div', { 'class': 'bg-lmap' });
+    var back = BG.iconButton({ elementId: 'element.journey.home', label: S.to_home, icon: 'home', interactionId: 'interaction.journey.home', action: 'tap', expected: 'navigate screen.home (home.levels-progress)', onClick: function () { ctx.nav.go(lv.current > 10 ? 'home.levels-complete' : lv.current === 1 ? 'home.first-run' : 'home.levels-progress'); } });
+    var g = land.gardens[gi];
+    var head = h('div', { 'class': 'bg-lmap-head' }, back,
+      h('div', { 'class': 'bg-lmap-title', 'data-element-id': 'element.journey.title' }, h('b', {}, ctx.geo.wide ? BG.landTitle(S, land) : BG.landName(S, land)),
+        h('span', {}, gi >= 2 ? BG.gardenName(S, g) + ' · ' + S.soon : BG.fmt(S.lmap_sub, { a: gi * 5 + 1, b: gi * 5 + 5, garden: BG.gardenName(S, g) }))),
+      h('div', { 'class': 'bg-head-right' }, soundToggles(ctx, 'map')));
+    var tabs = h('div', { 'class': 'bg-lmap-tabs', role: 'tablist', 'data-element-id': 'element.journey.gardens' }, land.gardens.map(function (gg, k) {
+      var soon = k >= 2;
+      return h('button', { type: 'button', role: 'tab', 'class': 'bg-lmap-tab', 'aria-selected': k === gi ? 'true' : 'false', 'data-soon': soon ? 'true' : null, 'data-element-id': 'element.journey.garden-' + (k + 1),
+        'data-interaction-id': 'interaction.journey.garden-' + (k + 1), 'data-action': 'tap', 'data-expected-effect': 'pokazuje mapę ogrodu ' + (k + 1) + (soon ? ' (przygaszone miejsca, „' + S.soon + '”)' : ' z miejscami poziomów ' + (k * 5 + 1) + '–' + (k * 5 + 5)),
+        onclick: function () { var t = ['journey.level-map-garden-1', 'journey.level-map', 'journey.level-map-soon', 'journey.level-map-soon'][k]; if (lv.current > 10 && k < 2) t = 'journey.level-map-complete'; ctx.nav.go(t); } },
+        h('span', {}, BG.fmt(S.lmap_garden, { n: k + 1 })), h('small', {}, soon ? S.soon : BG.gardenName(S, gg)));
+    }));
+    function toast(msg) {
+      var old = wrap.querySelector('.bg-lmap-toast'); if (old) old.remove();
+      var t = h('div', { 'class': 'bg-lmap-toast', role: 'status', 'aria-live': 'polite', 'data-element-id': 'element.journey.locked' }, msg);
+      wrap.append(t); if (ctx.nav.live) setTimeout(function () { t.remove(); }, 2400);
+    }
+    function levelCard(n) {
+      var old = wrap.querySelector('.bg-scrim'); if (old) old.remove();
+      var d = BGRules.levelData(n), r = lv.ratings[n] || 1;
+      var rr = BG.ratingRow(r, 'element.journey.level-card.rating'); rr.setAttribute('aria-label', BG.fmt(S.rating_sr, { r: r }));
+      var card = BG.panel({ componentId: 'component.panel', elementId: 'element.journey.level-card', variant: 'level-card', cls: 'bg-result bg-over', row: ctx.geo.layout === 'landscape', title: BG.fmt(S.level_n, { n: n }), titleCls: 'bg-result-title',
+        body: [h('div', { 'class': 'bg-result-level' }, BG.gardenName(S, land.gardens[Math.floor((n - 1) / 5)])), rr,
+          /* Decyzja Reprezentanta (2026-12-11): zapisana próba innego poziomu przepada bez potwierdzenia — karta o tym mówi. */
+          lv.attemptLevel && lv.attemptLevel !== n ? h('div', { 'class': 'bg-result-can is-warn', 'data-element-id': 'element.journey.level-card.saved-note' }, h('span', {}, BG.fmt(S.saved_attempt_note, { m: lv.attemptLevel }))) : null,
+          h('div', { 'class': 'bg-result-missing', 'data-element-id': 'element.journey.level-card.goal' }, BG.goalIcon(d.goal.kind === 'color' ? { kind: 'color', color: Object.keys(d.goal.colors)[0] } : { kind: d.goal.kind }), h('span', {}, BG.goalText(S, d.goal)))],
+        actions: [BG.button({ elementId: 'element.journey.level-card.play', variant: 'primary', label: S.play, interactionId: 'interaction.journey.level-card.play', action: 'tap', expected: 'wejście do poziomu ' + n + ' (powtórka; ocena zostaje najlepsza z prób)' + (lv.attemptLevel && lv.attemptLevel !== n ? '; zapisana próba poziomu ' + lv.attemptLevel + ' zostaje usunięta bez potwierdzenia' : ''), onClick: function () { playEntry(surface, n, function () { ctx.nav.go('game.level-' + n); }); } }),
+          BG.button({ elementId: 'element.journey.level-card.close', variant: 'secondary', label: S.close, interactionId: 'interaction.journey.level-card.close', action: 'tap', expected: 'zamyka kartę poziomu', onClick: function () { card.remove(); } })] });
+      wrap.append(card);
+    }
+    var mv = BG.levelMapView({ S: S, world: world, GM: GM, gardenIndex: gi, progress: lv, elementId: 'element.journey.map',
+      onPin: function (n, kind) {
+        if (!ctx.nav.live) return;
+        if (kind === 'done') levelCard(n);
+        else if (kind === 'current') playEntry(surface, n, function () { ctx.nav.go('game.level-' + n); });
+        else toast(BG.fmt(S.locked, { n: lv.current }));
+      } });
+    wrap.append(head, tabs, mv.el);
+    if (sc.mapCard) levelCard(sc.mapCard);
+    if (sc.mapToast) toast(BG.fmt(S.locked, { n: lv.current }));
+    if (lv.current > 10) {
+      wrap.append(BG.panel({ componentId: 'component.panel', elementId: 'element.journey.coming-soon', variant: 'coming-soon', cls: 'bg-result bg-over', row: ctx.geo.layout === 'landscape' || ctx.geo.wide, title: S.coming_title, titleCls: 'bg-result-title',
+        body: [BG.ratingRow(3, 'element.journey.coming-soon.art'), h('p', { 'class': 'bg-result-seeds', 'data-element-id': 'element.journey.coming-soon.text' }, S.coming_text)],
+        actions: [BG.button({ elementId: 'element.journey.coming-soon.free', variant: 'primary', label: S.home_free, interactionId: 'interaction.journey.coming-soon.free', action: 'tap', expected: 'navigate game.classic-start: Wolna grządka', onClick: function () { ctx.nav.go('game.classic-start'); } }),
+          BG.button({ elementId: 'element.journey.coming-soon.close', variant: 'secondary', label: S.close, interactionId: 'interaction.journey.coming-soon.close', action: 'tap', expected: 'zamyka kartę; mapa z ukończonymi poziomami 1–10', onClick: function (e) { e.target.closest('.bg-scrim').remove(); } })] }));
+    }
+    surface.append(wrap);
+    return { layout: function () { mv.layout(); }, images: [mv.img] };
   }
 
   /* component.sound-toggle: dwa przełączniki obok siebie — „Muzyka” (element.<ekran>.music) i „Efekty” (element.<ekran>.sound); stan z fixture. */
@@ -271,7 +334,35 @@
   /* screen.game */
   function renderGame(surface, ctx) {
     var S = ctx.S, loc = ctx.loc, geo = ctx.geo, sc = ctx.sc, daily = sc.mode === 'daily';
-    var screen = h('div', { 'class': 'bg-screen' });
+    /* r9: poziom z celem (sc.mode = level, sc.level = n) — plansza, teren, cel i worek z danych poziomu (BGRules.LEVELS); scenariusz może
+       nadpisać planszę (board), teren (ground), postęp celu (got), położone klocki (placed), wynik i trójkę, żeby pokazać chwilę próby.
+       W user_preview każda nowa próba („Jeszcze raz”, „Zacznij poziom od nowa”) ma nowe ziarno; po 2 porażkach z rzędu +1 Konewka na start (Q-N4-5). */
+    var lvMode = sc.mode === 'level', LVN = sc.level || 0, lvKey = 'bloomgrid.prototype.level.' + LVN, lvMem = { attempts: 0, fails: sc.fails || 0 };
+    if (lvMode && ctx.nav.live) { try { lvMem = JSON.parse(sessionStorage.getItem(lvKey) || 'null') || lvMem; } catch (_) {} }
+    var lvStart = null;
+    if (lvMode) {
+      var cans0 = Math.min(BGRules.CANS_MAX, (sc.cans || 0) + (lvMem.fails >= 2 ? 1 : 0));
+      lvStart = BGRules.levelStart(LVN, (sc.seed || 1) + lvMem.attempts * 7919, cans0);
+      var ls = lvStart.state;
+      if (sc.board) { var ob = BGRules.parseBoard(sc.board); ls.board = ob.map(function (v, i) { return ls.board[i] === 'void' ? 'void' : v; }); }
+      if (sc.ground) { ls.ground = BGRules.parseGround(sc.ground); ls.got.green = ls.ground.filter(function (g) { return g === 'grass'; }).length; }
+      if (sc.got) ls.got = Object.assign({ green: ls.got.green, colors: {} }, sc.got);
+      if (sc.placed) ls.bag.placed = sc.placed;
+      if (sc.tray) ls.tray = sc.tray.slice();
+      if (sc.score) ls.score = sc.score;
+      if (sc.drops) ls.drops = sc.drops;
+      if (ls.goal.kind === 'empty' && sc.emptyTotal) ls.goal.tiles = sc.emptyTotal;
+      /* Worek: w trójce najwyżej tyle klocków, ile nasion zostało (pusty worek — pusta trójka). */
+      if (ls.bag.size) { var leftN = ls.bag.size - ls.bag.placed; ls.tray = ls.tray.map(function (t, i) { return i < leftN ? t : null; }); }
+    }
+    function lvSave(m) { try { sessionStorage.setItem(lvKey, JSON.stringify(m)); } catch (_) {} }
+    /* Nowa próba (porażka — failed = true — liczy się do pomocy Konewką; restart z pauzy i powtórka po wygranej — nie). */
+    function lvRestart(failed) {
+      if (!ctx.nav.live) return;
+      lvSave({ attempts: lvMem.attempts + 1, fails: failed ? lvMem.fails + 1 : lvMem.fails });
+      ctx.nav.go('game.level-' + LVN);
+    }
+    var screen = h('div', { 'class': 'bg-screen' + (lvMode ? ' bg-levelplay' : '') });
     var overlay = null, crash = null, levelApi = null, scene = null;
     /* r8.6: ended — od ruchu kończącego grę (krok końca, panel końca) pauza zostaje nieaktywna. */
     var ended = false;
@@ -280,7 +371,8 @@
        (r8.1; r8.5, Q544: dialog „Zakończyć podejście?” usunięty z produktu). */
     function openPause(focus, live) {
       closeOverlay();
-      overlay = BG.pausePanel({ S: S, daily: daily, row: geo.wide || geo.layout === 'landscape',
+      overlay = BG.pausePanel({ S: S, daily: daily, level: lvMode, restart: !daily, row: geo.wide || geo.layout === 'landscape',
+        onRestart: function () { if (lvMode) lvRestart(false); else ctx.nav.go('game.classic-start'); },
         onResume: function () { closeOverlay(); },
         onHome: function () { ctx.nav.go(daily ? 'home.daily-in-progress' : 'home.resume-available'); } });
       surface.append(overlay);
@@ -473,6 +565,15 @@
     var record = daily ? BG.scoreDisplay({ variant: 'record', label: S.record_daily, value: sc.records.daily, loc: loc, elementId: 'element.game.record' }) : null;
     var score = BG.scoreDisplay({ variant: 'score', label: S.score, value: sc.score, loc: loc, elementId: 'element.game.score' });
     score.el.style.setProperty('--score-fs', geo.wide ? '60px' : '40px');
+    /* r9 (Q-N4-2): w poziomie z celem w miejscu wyniku licznik celu i worek nasion (component.level-goal); wynik — mniejszy wiersz pod nimi. */
+    var goalApi = null;
+    if (lvMode) {
+      var lsv = lvStart.state;
+      goalApi = BG.levelGoal({ S: S, loc: loc, progress: BGRules.goalProgress(lsv), seeds: BGRules.seedsLeft(lsv), elementId: 'element.game.level-goal' });
+      var scoreTxt = h('span', { 'class': 'bg-level-score', 'data-element-id': 'element.game.score', 'data-component-id': 'component.score-display', 'data-variant': 'level' });
+      score = { el: scoreTxt, set: function (n) { scoreTxt.textContent = S.score + ' ' + BG.num(n, loc); } };
+      score.set(lsv.score);
+    }
     /* r8.7: w phone-merged wynik stoi po prawej od pigułki Podlewania z Konewką; cyfry 40 px maleją (do 28 px), gdy wynik nie mieści się
        w miejscu po prawej od pigułki (szerokość wiersza − pigułka − 36 px: odstęp 12 + tabliczka 2 × 12). Liczone przy każdej zmianie wyniku. */
     var mergedLayout = geo.layout === 'phone-merged';
@@ -498,7 +599,7 @@
     var tray = BG.tray({ geo: geo, S: S, elementId: 'element.game.tray' });
     var strip = h('div', { 'class': 'bg-strip', style: { '--board-w': geo.boardW + 'px' } });
     var saveWrap = null, saveBox = null;
-    var scoreWrap = h('div', { 'class': 'bg-score-wrap' }, score.el);
+    var scoreWrap = lvMode ? h('div', { 'class': 'bg-score-wrap is-level' }, goalApi.el, score.el) : h('div', { 'class': 'bg-score-wrap' }, score.el);
     if (sc.alert === 'save-error') {
       saveWrap = saveBox = h('div', { 'class': 'bg-save-wrap' + (geo.saveOver ? ' is-over' : '') + (geo.saveBand ? ' is-band' : '') }, BG.alert({ variant: 'save-error', S: S, line: geo.saveOver, elementId: 'element.game.save-error', interactionId: 'interaction.game.save-retry',
         onAction: function () { if (!ctx.nav.live) return; saveBox.remove(); screen.removeAttribute('data-save-band'); if (stuck && !stuck.hidden) showStuck(true, false); ctx.nav.say('Symulacja: ponowny zapis udany — komunikat znika (R-4.5)'); } }));
@@ -584,7 +685,7 @@
     /* Stan gry z fixture; klatka ruchu (move) liczona regułami z położenia przed ruchem. r8: Konewki (cans) i trójka uzupełniana od razu
        w obu trybach (Q425, Q429); kropelki i Konewki wyzwania dnia osobne od gry klasycznej (Q365). r8.4 (Q470 B): Konewki od 0 w każdej grze —
        nowa gra (stany game.classic-start, game.journey-level-*) zaczyna bez Konewek; kropelki gry klasycznej przechodzą (Q364). */
-    var state = { board: BGRules.parseBoard(sc.board), tray: sc.tray.slice(), score: sc.score, drops: sc.drops || 0, cans: sc.cans || 0 };
+    var state = lvMode ? lvStart.state : { board: BGRules.parseBoard(sc.board), tray: sc.tray.slice(), score: sc.score, drops: sc.drops || 0, cans: sc.cans || 0 };
     var view = {}, moveRes = null;
     var replay = !!(ctx.nav.live && sc.replay && sc.move), stateBefore = state;
     if (sc.move) {
@@ -607,9 +708,9 @@
       }
     }
     if (sc.drag) view.drag = sc.drag;
-    var level = view.levelBefore || BG.levelOf(state.score), images = [];
+    var level = lvMode ? LVN : view.levelBefore || BG.levelOf(state.score), images = [];
     if (!daily) {
-      var p0 = showLevel(replay ? BG.levelOf(stateBefore.score) : level, false);
+      var p0 = showLevel(replay && !lvMode ? BG.levelOf(stateBefore.score) : level, false);
       images.push(p0.garden.img);
     }
     function openTutorial() {
@@ -646,14 +747,77 @@
         var sEl = scene; setTimeout(function () { sEl.remove(); if (scene === sEl) scene = null; next(); }, 500);
       }
     }
-    var game = BG.play({
+    /* ===== r9: koniec próby poziomu ===== */
+    function whenCalm(fn) { (function wait() { if (game.busy || surface.querySelector('.bg-mcard')) { setTimeout(wait, 150); return; } fn(); })(); }
+    function lvCheck(s) {
+      var pr = BGRules.goalProgress(s);
+      if (pr.done) { ended = true; setTimeout(function () { lvWin(s); }, 600); return true; }
+      if (BGRules.seedsLeft(s) === 0) { ended = true; setTimeout(function () { whenCalm(function () { lvEnd('bag'); }); }, 600); return true; }
+      return false;
+    }
+    /* Wygrana (Q-N4-4): „Gotowe!”, postój 800 ms, Rozkwit nasion (≤ 3 s, stuknięcie ×3), karta wygranej z oceną (kwiaty kolejno). */
+    function lvWin(s) {
+      goalApi.done();
+      whenCalm(function () { setTimeout(function () {
+        var n = BGRules.seedsLeft(s) || 0, sc0 = s.score, got = 0;
+        var skipLayer = h('div', { 'class': 'bg-skip-layer', style: { position: 'absolute', inset: '0', zIndex: '29' } });
+        surface.append(skipLayer);
+        var run = BG.fx.seedBloom({ board: board, host: surface, from: goalApi.el.querySelector('.bg-bag'), n: n, state: s,
+          onSeed: function () { got++; score.set(sc0 + 80 * got); var bn = goalApi.el.querySelector('.bg-bag-n'); if (bn) bn.textContent = String(Math.max(0, n - got)); },
+          onEnd: function () { skipLayer.remove(); lvOpenWin(s, n, sc0 + 80 * n, true); } });
+        skipLayer.addEventListener('click', function () { run.skip(); });
+      }, 800); });
+    }
+    function lvOpenWin(s, n, finalScore, live) {
+      /* W1: po wygranej trójka tylko przygaszona — bez znaków ⊘ kroku końca (R-3.7 dotyczy braku miejsca, nie wygranej). */
+      closeOverlay(); ended = true; board.el.classList.add('is-ended'); markTray(false); tray.el.classList.add('is-dim');
+      var bagSize = s.bag ? s.bag.size : 0, r = sc.rating || BGRules.rating(LVN, bagSize, n);
+      overlay = BG.levelResult({ S: S, loc: loc, kind: 'win', level: LVN, rating: r, score: finalScore, seedsLeft: n, gardenName: BG.gardenName(S, posOf(LVN).garden), row: geo.layout === 'landscape',
+        nextExpected: LVN < 10 ? 'scena przejścia na mapie (element.game.level-scene: miejsce rozkwita, ogrodnik idzie do poziomu ' + (LVN + 1) + '), potem karta celu poziomu ' + (LVN + 1) : 'navigate journey.level-map-complete: „Kolejne ogrody wkrótce”',
+        onNext: function () {
+          if (!ctx.nav.live) return;
+          lvSave({ attempts: 0, fails: 0 });
+          closeOverlay();
+          if (LVN >= 10) { ctx.nav.go('journey.level-map-complete'); return; }
+          playLevelScene({ n: LVN + 1 }, function () { ctx.nav.go('game.level-' + (LVN + 1)); });
+        },
+        onAgain: function () { lvSave({ attempts: lvMem.attempts + 1, fails: 0 }); ctx.nav.go('game.level-' + LVN); } });
+      surface.append(overlay);
+      if (live) BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250);
+    }
+    /* Porażka (Q-N4-5): krok 1,5 s („Worek nasion jest pusty” albo „Nie ma już miejsca na żaden klocek”), potem panel „Prawie!” albo z przyczyną. */
+    function lvEnd(reason, still) {
+      ended = true; endMarks();
+      var s = game ? game.state : state;
+      var open = function () {
+        closeOverlay();
+        var pr = BGRules.goalProgress(s), canNote = (lvMem.fails + 1) >= 2 && (s.cans || 0) < BGRules.CANS_MAX;
+        if (sc.canNote != null) canNote = sc.canNote;
+        overlay = BG.levelResult({ S: S, loc: loc, kind: 'fail', level: LVN, progress: pr, reason: reason, canNote: canNote, row: geo.layout === 'landscape',
+          onAgain: function () { lvRestart(true); }, onMap: function () { lvSave({ attempts: lvMem.attempts + 1, fails: lvMem.fails + 1 }); ctx.nav.go('journey.level-map'); } });
+        surface.append(overlay);
+        if (!still) BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250);
+      };
+      if (still === 'panel') { open(); return; }
+      main.classList.add('is-ending');
+      step = BG.noMovesStep({ elementId: 'element.game.no-moves', S: S, text: reason === 'bag' ? S.step_bag : null, interactionId: 'interaction.game.no-moves-skip', action: 'tap / klik / Escape', expected: 'pokazuje panel porażki poziomu od razu (bez czekania 1,5 s)' });
+      screen.append(step); placeStep();
+      if (still) return;
+      var done = false, timer, show = function (e) { if (done) return; done = true; if (e) { e.preventDefault(); e.stopPropagation(); } clearTimeout(timer); step.remove(); step = null; main.classList.remove('is-ending'); open(); };
+      step.addEventListener('click', show);
+      timer = setTimeout(function () { show(null); }, BG.MOTION.step);
+    }
+    var game = null;
+    game = BG.play({
       geo: geo, S: S, loc: loc, state: replay ? stateBefore : state, seed: sc.seed, surface: screen, interactive: true, view: replay ? {} : view,
       board: board, tray: tray, score: score, strip: strip,
       ids: { piece: 'element.game.piece-', drag: 'interaction.game.drag-piece-', combo: 'element.game.combo', points: 'element.game.move-points', praise: 'element.game.praise',
         card: 'element.game.move-card', level: 'element.game.level-up', record: 'element.game.new-record' },
       card: { host: cardSlot || cardLayer, place: placeCard },
-      milestones: function (s, before) { var m = milestones(s.score, before, true); m.cansAfter = s.cans; return m; },
-      animate: ctx.nav.live, levels: !daily,
+      milestones: function (s, before) { if (lvMode) return { score: s.score, cansAfter: s.cans }; var m = milestones(s.score, before, true); m.cansAfter = s.cans; return m; },
+      animate: ctx.nav.live, levels: !daily, levelN: lvMode ? LVN : null,
+      onMove: lvMode ? function (s) { goalApi.set(BGRules.goalProgress(s), BGRules.seedsLeft(s), true); } : null,
+      onLevelCheck: lvMode ? function (s) { return lvCheck(s); } : null,
       cans: true, refill: true,
       onHint: function (m) { hint.textContent = m; },
       /* Pierwsza Konewka: po karcie „Pełne podlanie!” samouczek na przykładowej planszy. */
@@ -667,11 +831,34 @@
       onLevelEnd: daily ? null : function (lv, next) { playLevelScene(lv, next); },
       onStuck: onStuck,
       onOver: function (s) {
+        if (lvMode) { lvEnd('space'); return; }
         openNoMoves({ score: s.score, record: Math.max(recordBefore, s.score), newRecord: daily && s.score > recordBefore, dailyInfo: 'until-midnight', drops: s.drops || 0 }, true);
       }
     });
     /* Pokaz całości (pokaz.html): narzędzie prototypu — stan gry, ruch jak gracza i blokada (panel, scena, samouczek); tylko user_preview. */
     if (ctx.nav.live) window.__bgGame = { state: function () { return game.state; }, busy: function () { return game.busy; }, play: function (m) { if (!blocked()) game.playMove(m); }, blocked: blocked };
+    /* r9: stałe klatki poziomu (capture) i karta celu na starcie próby. */
+    if (lvMode) {
+      BG.shapeLayer(board, state.board);
+      board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(LVN).garden.img, location.href).href + '")');
+      if (sc.greened) sc.greened.forEach(function (rc) { BG.fx.play(board.cells[rc[0] * 8 + rc[1]], 'fx-green-still', 99999); });
+      if (sc.levelEnd === 'done') goalApi.done();
+      if (sc.levelEnd === 'bloom') { goalApi.done(); BG.fx.seedBloom({ board: board, host: surface, n: sc.bloomShown, state: state, still: sc.bloomShown }); var nb = goalApi.el.querySelector('.bg-bag-n'); if (nb) nb.textContent = String(BGRules.seedsLeft(state) - sc.bloomShown); score.set(state.score + 80 * sc.bloomShown); }
+      if (sc.levelEnd === 'win') {
+        /* Stała klatka po Rozkwicie: worek pusty, wynik w nagłówku = wynik na karcie. */
+        var wn = BGRules.seedsLeft(state) || 0, wb = goalApi.el.querySelector('.bg-bag-n');
+        goalApi.done(); if (wb) wb.textContent = '0'; score.set(state.score + 80 * wn);
+        lvOpenWin(state, wn, state.score + 80 * wn, false);
+      }
+      if (sc.levelEnd === 'fail') lvEnd(sc.reason || 'bag', 'panel');
+      if (sc.levelEnd === 'step') lvEnd(sc.reason || 'bag', 'step');
+      var wantCard = sc.goalCard || (ctx.nav.live && !sc.levelEnd && !sc.resumed && !sc.overlay && !sc.replay);
+      if (wantCard) {
+        var gc = BG.levelGoalCard({ S: S, data: BGRules.levelData(LVN), goal: state.goal, seeds: state.bag && state.bag.size ? state.bag.size : 0, still: !ctx.nav.live,
+          flyTo: function () { return goalApi.el.querySelector('.bg-goal-ic'); }, onClose: function () { if (overlay === gc.el) overlay = null; } });
+        surface.append(gc.el); overlay = gc.el;
+      }
+    }
     if (sc.aiming) game.aim(true);
     if (sc.overlay === 'pause') openPause(false, false);
     if (sc.tutorial) { tutApi = BG.canTutorial({ S: S, host: surface, still: !ctx.nav.live, onClose: function () { overlay = null; } }); overlay = tutApi.el; }
