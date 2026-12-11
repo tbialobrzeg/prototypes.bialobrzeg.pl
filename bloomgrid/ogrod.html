@@ -184,13 +184,18 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
      klatki chodu nadal z przebytej drogi: pełny cykl 6 klatek co 80 px (było 125 px), czyli ok. 1,1 s na cykl, bez ślizgania stóp. */
   var TURN = [[110, 1, 0], [120, 0, 0], [180, 2, 0], [120, 0, 1], [110, 1, 1]], TURN_MS = 640, V = 0.075, RAMP = 300, W0 = 1600, CYC = 80;
   /* Ogród 2: trasa dłuższa niż ok. 500 px idzie trochę szybciej (marsz najwyżej ok. 7 s), krok dłuższy (√ prędkości), żeby rytm nóg został spokojny; Łąka bez zmian (trasy ≤ 477 px). */
-  function walkPlan(pe, LEN, w0, maxMs) {
+  /* r9.6 (Q-N4-34, Tomasz: „jak jest dłuższa droga to ogrodnik może iść szybciej, reszty bym nie skracał”): marsz do miejsca poziomu
+     (trasy GM.walk) trwa najwyżej PLACE_WALK_MS — sam ruch z rozbiegiem i hamowaniem; obroty przez klatkę „przodem” (TURN_MS) dochodzą
+     do tego bez zmian. Do ok. 200 px (3 s przy 75 px/s) prędkość jak dotąd, dłuższa trasa — szybszy krok; krótka trasa nigdy szybsza niż w r9.5.
+     Marsz do bramy wyjścia i marsze na mapie krainy bez zmian (fazy bramy i wejścia). */
+  var PLACE_WALK_MS = 3000;
+  function walkPlan(pe, LEN, w0, maxMs, moveMs) {
     var W0 = w0 || 1600, V = 0.075, cyc = CYC;
     var HYST = 20, cuts = [], face0 = 0, dir = 0, x0 = pe.getPointAtLength(0).x, ext = x0, extL = 0;
     for (var L = 0; L <= LEN; L += 2) { var x = pe.getPointAtLength(L).x;
       if (!dir) { if (Math.abs(x - x0) > HYST) { dir = face0 = x > x0 ? 1 : -1; ext = x; extL = L; } continue; }
       if ((x - ext) * dir > 0) { ext = x; extL = L; } else if ((ext - x) * dir > HYST) { cuts.push(extL); dir = -dir; ext = x; extL = L; } }
-    V = Math.max(0.075, LEN / ((maxMs || 7000) - (cuts.length + 1) * RAMP - cuts.length * TURN_MS)); cyc = CYC * Math.sqrt(V / 0.075); /* cały marsz z obrotami najwyżej ok. 7 s */
+    V = Math.max(0.075, moveMs ? LEN / (moveMs - (cuts.length + 1) * RAMP) : LEN / ((maxMs || 7000) - (cuts.length + 1) * RAMP - cuts.length * TURN_MS)); cyc = CYC * Math.sqrt(V / 0.075); /* cały marsz z obrotami najwyżej ok. 7 s; r9.6: marsz do miejsca — sam ruch najwyżej PLACE_WALK_MS */
     var bounds = [0].concat(cuts, [LEN]), segs = [], t = W0, face = face0 || 1;
     for (var i = 0; i < bounds.length - 1; i++) { var Ls = bounds[i + 1] - bounds[i], d = Math.round((Ls / V + RAMP) / 10) * 10; segs.push({ t0: t, t1: t + d, L0: bounds[i], L1: bounds[i + 1], face: face }); t += d; if (i < bounds.length - 2) { segs.push({ t0: t, t1: t + TURN_MS, turn: true, from: face, to: -face, L: bounds[i + 1] }); t += TURN_MS; face = -face; } }
     var trap = function (u, T, Ls) { var v = Ls / (T - RAMP); return u < RAMP ? v * u * u / (2 * RAMP) : u < T - RAMP ? v * RAMP / 2 + v * (u - RAMP) : Ls - v * (T - u) * (T - u) / (2 * RAMP); };
@@ -204,7 +209,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   function setup(k) {
     if (k === N + 1) return P2.cross && NEXTLAND ? setupCross() : setupEnd();
     if (k === 1 && CFG.entry) return setupEntry();
-    var key = KEYS[k - 1], sg = SEG[key], plan = walkPlan(sg.el, sg.len), ARR = plan.tArr, c = { k: k, key: key, pe: sg.el, len: sg.len, plan: plan, ARR: ARR, el: EL[k - 1], last: false };
+    var key = KEYS[k - 1], sg = SEG[key], plan = walkPlan(sg.el, sg.len, 0, 0, PLACE_WALK_MS), ARR = plan.tArr, c = { k: k, key: key, pe: sg.el, len: sg.len, plan: plan, ARR: ARR, el: EL[k - 1], last: false };
     c.CAM = ARR - 500; c.TURN_AT = ARR + 150; c.HAND_UP = ARR + 450; c.LIFT = ARR + 650; c.LIFT_MS = 1500; c.GONE = c.LIFT + c.LIFT_MS; c.HAND_DOWN = c.GONE + 100;
     c.PILL = c.GONE + 200; c.TITLE = c.GONE + 400; c.FADE = c.TITLE + 1500;
     if (c.last) { c.NEXT = c.FADE; c.DUR = c.NEXT + 2600; }
@@ -585,7 +590,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     var c = { k: 1, entry: true, el: EL[0], key: KEYS[0] };
     c.lplan = walkPlan(ENTRYP.el, ENTRYP.len, 1100); c.L_ARR = c.lplan.tArr; c.DOOR_FADE = c.lplan.timeAt(ENTRYP.len - 18);
     c.DESC = c.L_ARR - 250; c.DESC_MS = 3000; c.DESC_END = c.DESC + c.DESC_MS; c.G_IN = c.DESC + 2000; c.G_W0 = c.DESC_END + 200;
-    var sg = SEG[KEYS[0]]; c.pe = sg.el; c.len = sg.len; c.plan = walkPlan(sg.el, sg.len, c.G_W0); c.ARR = c.plan.tArr;
+    var sg = SEG[KEYS[0]]; c.pe = sg.el; c.len = sg.len; c.plan = walkPlan(sg.el, sg.len, c.G_W0, 0, PLACE_WALK_MS); c.ARR = c.plan.tArr;
     c.CAM = c.ARR - 500; c.TURN_AT = c.ARR + 150; c.HAND_UP = c.ARR + 450; c.LIFT = c.ARR + 650; c.LIFT_MS = 1500; c.GONE = c.LIFT + c.LIFT_MS; c.HAND_DOWN = c.GONE + 100;
     c.PILL = c.GONE + 200; c.TITLE = c.GONE + 400; c.FADE = c.TITLE + 1500; c.BACK = c.FADE + 200; c.DUR = c.BACK + 900;
     C = c; DUR = c.DUR; document.getElementById('scrub').max = DUR;
@@ -1046,6 +1051,9 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   window.__ogT = function () { return master ? (master.currentTime || 0) : null; };
   window.__ogSteps = N + 1;
   window.__ogC = function () { var o = {}; Object.keys(C).forEach(function (k) { if (typeof C[k] === 'number' || typeof C[k] === 'boolean') o[k] = C[k]; }); o.DUR = DUR; return o; }; /* czasy bieżącej sceny (sprawdzenia) */
+  /* r9.6: marsze ogrodu (sprawdzenia, tmp/r9/s14): długość trasy, liczba obrotów, czas marszu (od startu do postoju) i prędkość; moveMs — próba innego limitu (0 — bez limitu r9.6, jak r9.5). */
+  window.__ogWalkInfo = function (moveMs) { var one = function (name, pe, len, mx, mv) { var pl = walkPlan(pe, len, 0, mx, mv); return { name: name, len: Math.round(len), turns: pl.segs.filter(function (g) { return g.turn; }).length, ms: pl.tArr - pl.w0, v: +pl.v.toFixed(3) }; };
+    return KEYS.map(function (k) { return one('miejsce ' + k, SEG[k].el, SEG[k].len, 0, moveMs === undefined ? PLACE_WALK_MS : moveMs); }).concat([one('wyjście do bramy', EXIT.el, EXIT.len, 7000)]); };
   window.__ogFeet = function (t) { var p = C.pe.getPointAtLength(C.plan.dist(t)); return [+p.x.toFixed(1), +(p.y + 4).toFixed(1)]; };
   document.documentElement.setAttribute('data-prototype-ready', 'true');
 })();

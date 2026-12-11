@@ -1,5 +1,31 @@
 # Changelog
 
+## r9.6 „Szybszy marsz na dłuższej drodze” (2026-12-11)
+
+- Rewizja bazowa: `r9.5` (HEAD 03bdcc6). Rewizja docelowa: `r9.6`.
+- Wejście: decyzja Tomasza Q-N4-34 — przejście po „Dalej” z karty wygranej trwało 13,5 s do karty celu; „skrócić można chodzenie po ogrodzie w sensie że jak jest dłuższa droga to ogrodnik może iść szybciej, reszty bym nie skracał”.
+- **Pomiar przed zmianą** (`tmp/r9/s14/phases.mjs`, poziom 2 → 3, Łąka o świcie, krok 3, trasa 479 px, `iphone-standard`, zegar rzeczywisty):
+  - 0–0,35 s: ładowanie ramki sceny (ekran przyciemniony, karta wygranej zamknięta);
+  - 0,35–1,95 s: wejście sceny przed marszem (1,6 s: przyciemnienie gry i najazd kamery na ogród);
+  - 1,95–8,64 s: marsz ogrodnika do miejsca (6,69 s);
+  - 8,64–10,79 s: postój, obrót, ręka w górze, mgła się rozwiewa (2,15 s);
+  - 10,79–12,89 s: pigułka i napis miejsca, powrót (2,1 s);
+  - 12,89–13,43 s: wygaszenie sceny (0,5 s), karta celu poziomu 3 po **13,43 s**.
+- **Zmiana (`ogrod.html`, `walkPlan`):** marsz do miejsca poziomu (trasy `GM.walk`) ma limit `PLACE_WALK_MS` = 3000 ms na sam ruch (z rozbiegiem i hamowaniem 300 ms).
+  - Do ok. 200 px prędkość jak dotąd (75 px mapy na sekundę), więc krótka droga nie jest szybsza niż w r9.5 (np. 155 px: 2,37 s, 200 px: 2,96 s — bez zmian).
+  - Dłuższa droga: stały czas 3 s, większa prędkość (479 px: 177 px/s zamiast 75; najdłuższa trasa 882 px: ok. 370 px/s). Krok wydłuża się jak dotąd (√ prędkości), żeby nogi nie migały.
+  - Obroty przez klatkę „przodem” (640 ms każdy) dochodzą bez zmian: trasa z 1 obrotem trwa 3,64 s, z 2 obrotami 4,28 s.
+  - Czasy marszów we wszystkich 16 ogrodach przed i po: `tmp/r9/s14/walks-0.txt` (r9.5) i `tmp/r9/s14/walks-r96.txt` (r9.6): dziś 2,37–7,0 s, po zmianie 2,37–4,28 s.
+- **Bez zmian:** przyciemnienie i najazd przed marszem, postój z ręką i mgłą, napis, wygaszenie, karta celu, kolejność i wygląd scen. Wszystkie te czasy liczą się od chwili dojścia, więc przesuwają się w całości.
+- **Pomiar po zmianie:** marsz 1,94–4,94 s (3,0 s), postój i mgła 4,94–7,09 s, napis 7,09–9,19 s, karta celu po **9,76 s** (nagranie `tmp/r9/s14/dalej-r96.mp4` tym samym skryptem `next-video.mjs`: karta celu po 9,8 s).
+- **Inne sceny z tym samym marszem:**
+  - Wejście do nowego ogrodu (pierwszy poziom ogrodu, scena po końcu poprzedniego ogrodu): marsz od furtki do pierwszego miejsca też ma limit 3 s (np. Kwietna ściana: 598 px, 7,0 s → 3,0 s, scena wejścia 16,2 s → 12,2 s). Zejście z mapy krainy do furtki bez zmian.
+  - Koniec ogrodu i zmiana krainy: marsz do bramy wyjścia i marsze na mapie krainy bez zmian (fazy bramy i wejścia; scena końca Łąki 18,63 s jak w r9.5).
+  - Wejście do poziomu z mapy podróży (`element.game.level-entry`) pokazuje tylko końcówkę sceny od postoju, bez marszu — bez zmian. Wolna grządka nie ma scen (r9.5).
+  - `pokaz.html` liczy dźwięki sceny z `__ogC()`, więc idzie za nowymi czasami bez zmian w kodzie.
+- Diagnostyka: `window.__ogWalkInfo(moveMs)` w `ogrod.html` podaje trasy, obroty i czasy marszów (0 = reguła r9.5).
+- Manifest: `revision_id` r9.6, stany bez zmian (128).
+
 ## r9.5 „Kwiaty zamiast punktów” (2026-12-11)
 
 - Rewizja bazowa: `r9.4`. Rewizja docelowa: `r9.5`.
