@@ -1,6 +1,78 @@
-# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3
+# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC2` · **Status:** kandydat do odbioru, niezaakceptowany.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` (zaakceptowana) · **Status:** kandydat do odbioru, niezaakceptowany.
+- **Brief:** `VT-DESIGNER-BRIEF-015` (wybór języka interfejsu i teksty tutorów). Bramka pytań: brak pytań o decyzje produktu.
+
+## R13-RC1 (względem R12-RC3) - język interfejsu i teksty tutorów
+
+### Dodane stany (manifest, fixture)
+
+| `state_id` | `screen_id` | `fixture_id` | Co pokazuje |
+| --- | --- | --- | --- |
+| `ui-language-select` | `ui-language` | `fx-ui-language-select` | Pierwszy ekran pierwszego uruchomienia: język interfejsu, wstępnie wybrany Polski (język z ustawień systemu). |
+| `ui-language-select-de` | `ui-language` | `fx-ui-language-select-de` | Ten sam ekran po wyborze Deutsch: wszystkie teksty ekranu po niemiecku, `lang="de"`. |
+| `ui-language-menu-open` | `ui-language-menu-open` | `fx-ui-language-menu-open` | Rozmowa (`chat-idle`) z otwartą listą 31 języków, bieżący Polski zaznaczony. |
+
+Pasek zamknięty z nowym wyborem pokazują istniejące stany z wierszem pigułek (`chat-*`, `training-*`, `characters-returning`, `variant-popover-open`, `chat-variant-switched` …). Lista podglądu otwiera się teraz na `ui-language-select` (pierwszy ekran aplikacji; wcześniej `welcome`).
+
+### Dodane ID
+
+- **Komponenty (2):** `ui-language-picker`, `ui-language-menu` (katalog §13, 51 → 53 `component_id`).
+- **Ekran startowy:** `ui-language-screen`, `ui-language-eyebrow`, `ui-language-title`, `ui-language-body`, `ui-language-learning-note`, `ui-language-picker`, `ui-language-suggested-label`, `ui-language-all-label`, `ui-language-choice-{slug}` (31), `ui-language-continue` (`primary-cta`).
+- **Pasek rozmowy:** `ui-language-pill`, `ui-language-pill-label`, `ui-language-popover`, `ui-language-popover-title`, `ui-language-popover-hint`, `ui-language-option-{slug}` (31).
+- **`{slug}`** = tag pliku ARB małymi literami, „_” → „-”: `cs da de el en es fi fr hi hr hu id it ja ko ms nb nl pl pt pt-pt ro ru sk sv th tr uk vi zh zh-hant`.
+- **Interakcje (`data-interaction-id` w DOM, opis w katalogu):** `ui-language-choice-select`, `ui-language-continue-press`, `ui-language-menu-toggle`, `ui-language-option-select`.
+
+### Zmienione ID i usunięte ID
+
+- Brak zmienionych i usuniętych ID (`id_migrations: []`). Wiersz pigułek `top-header` dostał `data-part="pill-row"` i `flex-wrap: wrap` (zgodnie z §5.1 spec, który już przewidywał zawijanie); bez nowego ID.
+
+### Teksty tutorów (brief §3.4)
+
+Opisy perspektyw i etykiety stylów 12 tutorów dosłownie z `app_pl.arb` (`tutorPerspective*`, `tutorStyle*`): kafle `characters` / `characters-returning`, karty strony WWW `landing-default`, przykłady w katalogu. Ten sam opis jest metą nagłówka rozmowy (VT-CHAT-HEADER-PERSPECTIVE-001), więc w stanach rozmowy nagłówek Marii pokazuje „Oddziela fakty od obaw - pyta, co naprawdę wiesz, a co tylko zakładasz, i jak to sprawdzić.” (2 linie z wielokropkiem na mac-wide, jak dotąd). `tutorPerspectiveDefault` nie ma odpowiednika w prototypie. Wygląd kart bez zmian.
+
+| Tutor | Styl (było → jest) |
+| --- | --- |
+| Leonardo da Vinci | Kreatywne odkrywanie → Wynalazca |
+| Maria Skłodowska-Curie | Dokładne wyjaśnienia → Badaczka |
+| Sherlock Holmes | Logiczne myślenie → Detektyw |
+| Kleopatra | Pewne rozmowy → Władczyni-strateg |
+| Mikołaj Kopernik | Rozmowy oparte na pytaniach → Inna perspektywa |
+| Ada Lovelace | Logiczne rozmowy → Dwa głosy |
+| Konfucjusz | Rozmowy pełne refleksji → Nauczyciel charakteru |
+| Jane Austen | Rozmowy o życiu → Obserwatorka |
+| William Shakespeare | Kreatywne opowieści → Namiętności |
+| Amelia Earhart | Odkrywczyni (bez zmian; opis bez zmian) |
+| Robin Hood | Przygodowe rozmowy → Banita-obrońca |
+| Dorotka z Krainy Oz | Codzienne rozmowy → Zdrowy rozsądek |
+
+### Decyzje wizualne i uzasadnienie
+
+1. **Ekran startowy na mac-wide w dwóch kolumnach (opis | wybór).** Wszystkie 31 języków, wyjaśnienie i „Dalej” mieszczą się na 900 px bez przewijania; uczeń czyta, czego dotyczy wybór, i od razu widzi swój język (wzorzec Asystenta ustawień macOS).
+2. **Sekcja „Z ustawień systemu” nad „Wszystkimi językami”.** Pokazuje, skąd wziął się wstępny wybór, i daje jedno kliknięcie dla najczęstszego przypadku, a uczeń z Makiem w innym języku od razu wie, że wybór można zmienić (wzorzec Airbnb „Sugerowane języki”, Apple „Preferowane języki”).
+3. **Nazwy we własnym języku i atrybut `lang` przy każdej pozycji.** Uczeń szuka swojego języka po jego nazwie, nie po nazwie w obcym języku; `lang` daje poprawną wymowę czytnika ekranu i właściwy krój dla 8 pism. Autonimy jak w macOS (`简体中文`, `繁體中文`, `Português (Brasil)` / `(Portugal)`).
+4. **Karta „Język nauki” z flagami US/UK, w przerywanej ramce.** Najważniejsze rozróżnienie briefu jest widoczne na pierwszym ekranie, a inna oprawa (informacja, nie opcja) nie pozwala pomylić jej z wyborem języka.
+5. **Natychmiastowa zmiana tekstów ekranu.** Wybór Deutsch od razu przepisuje tytuł, opis, kartę, etykiety i przycisk; uczeń widzi skutek, zanim naciśnie „Dalej”.
+6. **Telefony: jedna kolumna, „Dalej” w przyklejonej stopce z rozmyciem tła.** Lista 2 × 48 px przewija się pionowo, a główna akcja jest zawsze w zasięgu kciuka.
+7. **W pasku rozmowy jasna karta z globem obok beżowych pigułek nauki.** Dwa elementy różnią się materiałem (karton vs beż), ikoną (glob vs flaga/fala) i treścią (`Polski` vs `English US`), więc „język aplikacji” nie miesza się z „językiem nauki” nawet na 360 px. Glob zamiast ikony „Przetłumacz”, żeby wybór języka nie wyglądał jak akcja tłumaczenia.
+8. **Lista jako popover, także na telefonie (bez arkusza).** Zgodnie z regułą R7-RC2 (§5.4) wszystkie menu VirtualTutor otwierają się pod wyzwalaczem; na telefonie lista ma szerokość kolumny i przewija się pionowo wewnątrz.
+9. **Pozycja listy = `menuitem` + `aria-current`.** Wybór jest jednorazową akcją (brief §3.3): lista zamyka się, fokus wraca do wyzwalacza; zaznaczenie bieżącego to informacja, nie przełącznik.
+10. **Ruch:** tła i ramki 150 ms, chevron 180 ms `cubic-bezier(.2,.8,.2,1)`; `prefers-reduced-motion` wyłącza przejścia; `mode=capture` jest statyczny.
+
+### Ograniczenia prototypu (nie zmieniają kontraktu)
+
+- Teksty ekranu startowego są w prototypie dla pl i de. Inny wybór zaznacza pozycję, teksty zostają w ostatnim przygotowanym języku. Aplikacja używa ARB wybranego języka.
+- Wybór w pasku rozmowy zmienia w prototypie tylko etykietę wyzwalacza; ekrany prototypu zostają po polsku (brief §3, poza zakresem). „Dalej” prowadzi do polskiego `welcome`.
+- Zapis systemowym językiem aplikacji macOS i menu systemowe po ponownym uruchomieniu nie mają odpowiednika w UI (brief §2).
+
+### Etykiety rewizji
+
+`revision_id` w manifeście, komentarz rewizji w `index.html`, nagłówek katalogu, `responsive-spec.md`, README.
+
+
+## Poprzednia rewizja: R12-RC3
+
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC2` · **Status:** zaakceptowana.
 - **Brief:** `VT-DESIGNER-BRIEF-014` (szybkie pierwsze otwarcie). Bramka pytań: „Brak pytań”.
 
 ## R12-RC3 (względem R12-RC2) - sposób ładowania i noindex

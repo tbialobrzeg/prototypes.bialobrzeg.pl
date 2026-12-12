@@ -1,4 +1,4 @@
-<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R12-RC2
+<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3
      Wejście:  index.html?mode=capture&state={state_id}&target={target_id} (czysty produkt) · index.html?mode=user_preview[&state={state_id}&target={target_id}] (otoczka ręcznego podglądu; brak mode = user_preview)
      Dane:     states[].fixture_id → assets/fixtures.json → fixtures[fixture_id].data
      Kontrakt: data-screen-id / data-state-id / data-fixture-id / data-component-id / data-element-id (+ data-variant, data-state, data-option, data-part).
@@ -377,7 +377,7 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
         </div>
       </div>
       <sc-if value="{{ showVariantPill }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;justify-content:center;align-items:center;gap:10px;padding-bottom:12px;">
+        <div data-part="pill-row" style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding-bottom:12px;">
           <div style="position:relative;">
             <button data-ui-part="container" data-ui-paint-aspects="surface border" data-testid="variant-pill" aria-label="Wariant angielskiego: {{ currentVariantLabel }}" aria-haspopup="menu" data-component-id="pill-button" data-element-id="variant-pill" data-variant="state" data-ui-type="button" data-ui-variant="pill_action" onClick="{{ toggleVariantPopover }}" style="all:unset;cursor:pointer;white-space:nowrap;flex:none;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--color-action-primary-background);background:var(--color-surface-primary-tint);padding:6px 14px;border-radius:var(--radius-pill);border:var(--border-width-hairline) solid oklch(88.0% 0.019 75);">
               <span data-ui-part="label" data-ui-paint-aspects="foreground" style="display:inline-flex;align-items:center;gap:6px;"><sc-if value="{{ currentVariantIsUS }}" hint-placeholder-val="{{ true }}"><svg data-icon="vt-flag-us" width="18" height="12" viewBox="0 0 24 16" aria-hidden="true" focusable="false" style="display:block;flex:none;border-radius:2px;"><rect width="24" height="16" rx="2" fill="#FFFFFF"></rect><g fill="#B22234"><rect y="0" width="24" height="1.23"></rect><rect y="2.46" width="24" height="1.23"></rect><rect y="4.92" width="24" height="1.23"></rect><rect y="7.38" width="24" height="1.23"></rect><rect y="9.85" width="24" height="1.23"></rect><rect y="12.31" width="24" height="1.23"></rect><rect y="14.77" width="24" height="1.23"></rect></g><rect width="10.4" height="8.62" fill="#3C3B6E"></rect><g fill="#FFFFFF"><circle cx="1.7" cy="1.5" r=".5"></circle><circle cx="4" cy="1.5" r=".5"></circle><circle cx="6.3" cy="1.5" r=".5"></circle><circle cx="8.6" cy="1.5" r=".5"></circle><circle cx="2.85" cy="3.3" r=".5"></circle><circle cx="5.15" cy="3.3" r=".5"></circle><circle cx="7.45" cy="3.3" r=".5"></circle><circle cx="1.7" cy="5.1" r=".5"></circle><circle cx="4" cy="5.1" r=".5"></circle><circle cx="6.3" cy="5.1" r=".5"></circle><circle cx="8.6" cy="5.1" r=".5"></circle><circle cx="2.85" cy="6.9" r=".5"></circle><circle cx="5.15" cy="6.9" r=".5"></circle><circle cx="7.45" cy="6.9" r=".5"></circle></g><rect x=".25" y=".25" width="23.5" height="15.5" rx="1.75" fill="none" stroke="#1B1F27" stroke-opacity=".12" stroke-width=".5"></rect></svg></sc-if><sc-if value="{{ currentVariantIsUK }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-flag-uk" width="18" height="12" viewBox="0 0 24 16" aria-hidden="true" focusable="false" style="display:block;flex:none;border-radius:2px;"><rect width="24" height="16" rx="2" fill="#012169"></rect><path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2"></path><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.1"></path><path d="M12 0v16M0 8h24" stroke="#FFFFFF" stroke-width="5"></path><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="3"></path><rect x=".25" y=".25" width="23.5" height="15.5" rx="1.75" fill="none" stroke="#1B1F27" stroke-opacity=".12" stroke-width=".5"></rect></svg></sc-if>{{ currentVariantLabel }}</span> <span data-ui-paint-aspects="glyph" data-ui-part="indicator" style="display:flex;"><svg data-icon="vt-chevron-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;stroke-width:2.5;"><path d="M6 9l6 6 6-6"></path></svg></span>
@@ -400,11 +400,75 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
           <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
             <button data-ui-part="container" data-ui-paint-aspects="surface border foreground" data-testid="voice-change-entry" aria-label="Zmień głos: {{ chatVoiceName }}" data-component-id="pill-button" data-element-id="voice-change-entry" data-variant="state" data-ui-type="button" data-ui-variant="pill_action" onClick="{{ openVoiceChangeFromChat }}" style="all:unset;cursor:pointer;white-space:nowrap;flex:none;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--color-action-primary-background);background:var(--color-surface-primary-tint);padding:6px 14px;border-radius:var(--radius-pill);border:var(--border-width-hairline) solid oklch(88.0% 0.019 75);" style-hover="background:var(--color-surface-primary-selected);"><span data-ui-paint-collection="homogeneous" aria-hidden="true" style="display:inline-flex;align-items:center;gap:2px;"><span data-ui-part="bar" data-ui-paint-aspects="glyph" aria-hidden="true" style="display:block;width:2px;height:6px;border-radius:1px;background:currentColor;"></span><span data-ui-part="bar" data-ui-paint-aspects="glyph" aria-hidden="true" style="display:block;width:2px;height:10px;border-radius:1px;background:currentColor;"></span><span data-ui-part="bar" data-ui-paint-aspects="glyph" aria-hidden="true" style="display:block;width:2px;height:13px;border-radius:1px;background:currentColor;"></span><span data-ui-part="bar" data-ui-paint-aspects="glyph" aria-hidden="true" style="display:block;width:2px;height:8px;border-radius:1px;background:currentColor;"></span><span data-ui-part="bar" data-ui-paint-aspects="glyph" aria-hidden="true" style="display:block;width:2px;height:5px;border-radius:1px;background:currentColor;"></span></span> {{ chatVoiceName }}</button>
           </sc-if>
+          <!-- R13-RC1 (brief 015): wybór języka interfejsu - osobny element obok wyboru odmiany angielskiego. Inna oprawa (jasna karta, glob) niż pigułki nauki (beżowe, flaga, głos). -->
+          <div data-part="ui-language-anchor" style="position:{{ lm.wrapPos }};flex:none;display:flex;">
+            <button data-component-id="ui-language-menu" data-element-id="ui-language-pill" data-testid="ui-language-pill" data-part="trigger" data-state="{{ lm.stateName }}" data-interaction-id="ui-language-menu-toggle" aria-label="Język aplikacji: {{ lm.label }}" aria-haspopup="menu" aria-expanded="{{ lm.expanded }}" aria-controls="ui-language-popover" onClick="{{ lm.toggle }}" style="all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;margin:-6px 0;display:flex;align-items:center;border-radius:var(--radius-pill);" style-focus="outline:2px solid var(--color-action-primary-background);outline-offset:2px;">
+              <span data-part="pill" style="box-sizing:border-box;min-height:32px;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 10px;border-radius:var(--radius-pill);background:#fdfbf7;border:var(--border-width-hairline) solid #cfc3ad;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 4px 10px -8px rgba(80,55,25,.45);color:var(--color-text-primary);font-size:12.5px;font-weight:600;line-height:1.45;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease;" style-hover="background:#f8f4ed;border-color:#a39b8b;">
+                <span aria-hidden="true" data-part="icon" style="display:flex;color:var(--color-text-secondary);"><svg data-icon="vt-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"></path></svg></span>
+                <span data-element-id="ui-language-pill-label" data-part="label" lang="{{ lm.lang }}">{{ lm.label }}</span>
+                <span aria-hidden="true" data-part="chevron" style="display:flex;color:var(--color-text-secondary);transform:{{ lm.chevRot }};transition:transform .18s cubic-bezier(.2,.8,.2,1);"><svg data-icon="vt-chevron-down" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;stroke-width:2.5;"><path d="M6 9l6 6 6-6"></path></svg></span>
+              </span>
+            </button>
+            <sc-if value="{{ lm.open }}" hint-placeholder-val="{{ false }}">
+              <div id="ui-language-popover" data-component-id="ui-language-menu" data-element-id="ui-language-popover" data-testid="ui-language-popover" data-part="list" data-variant="{{ lm.form }}" data-state="open" role="menu" aria-labelledby="ui-language-popover-title" style="position:absolute;top:calc(100% + 6px);left:{{ lm.left }};right:{{ lm.right }};transform:{{ lm.shift }};width:{{ lm.w }};max-height:{{ lm.maxH }};overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;z-index:50;box-sizing:border-box;padding:14px 10px 10px;display:flex;flex-direction:column;gap:10px;background:var(--color-surface-default);border:var(--border-width-hairline) solid var(--color-border-default);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 48px -20px rgba(60,40,15,.42),0 2px 6px -2px rgba(60,40,15,.12);text-align:left;">
+                <div data-part="header" style="display:flex;align-items:flex-start;gap:10px;padding:0 6px;">
+                  <span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f1ebe0;color:#1d1a16;box-shadow:inset 0 0 0 1px #cfc3ad;"><svg data-icon="vt-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"></path></svg></span>
+                  <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                    <span id="ui-language-popover-title" data-element-id="ui-language-popover-title" style="font-size:14px;font-weight:700;line-height:1.4;color:var(--color-text-primary);">Język aplikacji</span>
+                    <span data-element-id="ui-language-popover-hint" style="font-size:12.5px;font-weight:500;line-height:1.45;color:var(--color-text-secondary);">{{ lm.hint }}</span>
+                  </span>
+                </div>
+                <div data-part="options" role="none" style="display:grid;grid-template-columns:{{ lm.cols }};gap:2px;border-top:var(--border-width-hairline) solid var(--color-border-default);padding-top:8px;">
+                  <sc-for list="{{ lm.options }}" as="o" hint-placeholder-count="31">
+                    <button role="menuitem" aria-current="{{ o.current }}" lang="{{ o.lang }}" data-component-id="ui-language-menu" data-part="option" data-element-id="ui-language-option-{{ o.slug }}" data-testid="ui-language-option-{{ o.slug }}" data-option="{{ o.id }}" data-state="{{ o.stateName }}" data-interaction-id="ui-language-option-select" onClick="{{ o.pick }}" style="all:unset;cursor:pointer;box-sizing:border-box;min-width:0;min-height:{{ lm.rowH }};display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 12px;border-radius:10px;background:{{ o.bg }};font-size:13.5px;font-weight:{{ o.weight }};line-height:1.4;color:var(--color-text-primary);transition:background-color .12s ease;" style-hover="background:#f8f4ed;" style-focus="outline:2px solid var(--color-action-primary-background);outline-offset:-2px;">
+                      <span data-part="label" style="min-width:0;overflow-wrap:break-word;">{{ o.label }}</span>
+                      <sc-if value="{{ o.isOn }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" data-part="check" style="flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#1d1a16;color:#fdfbf7;"><svg data-icon="vt-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;stroke-width:3;"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </div>
         </div>
       </sc-if>
     </div>
 
     <div style="flex:1;display:flex;flex-direction:column;overflow:auto;">
+
+      <!-- R13-RC1 (brief 015): pierwszy ekran pierwszego uruchomienia - wybór języka interfejsu (nie języka nauki). -->
+      <sc-if value="{{ isUiLanguage }}" hint-placeholder-val="{{ false }}">
+        <div data-element-id="ui-language-screen" data-testid="ui-language-screen" data-variant="{{ ul.layout }}" lang="{{ ul.lang }}" style="flex:1;min-height:0;display:flex;flex-direction:column;">
+          <div data-part="scroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;">
+            <div data-part="layout" style="box-sizing:border-box;min-height:100%;max-width:{{ ul.maxW }};margin:0 auto;padding:{{ ul.padY }} {{ ul.pad }};display:flex;flex-direction:{{ ul.dir }};align-items:{{ ul.layoutAlign }};justify-content:center;gap:{{ ul.colGap }};">
+              <div data-part="intro" style="flex:{{ ul.introFlex }};min-width:0;display:flex;flex-direction:column;align-items:{{ ul.introItems }};text-align:{{ ul.introAlign }};gap:14px;">
+                <span aria-hidden="true" data-part="medallion" style="width:{{ ul.medal }};height:{{ ul.medal }};flex:none;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#5a5045,#1d1a16 62%,#0b0a08);color:#f3e2b3;border:3px solid #fdfbf7;box-shadow:0 0 0 1.5px #d9cfbd,0 14px 26px -14px rgba(60,40,15,.6);margin-bottom:4px;"><svg data-icon="vt-globe" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"></path></svg></span>
+                <div data-element-id="ui-language-eyebrow" style="font-size:var(--type-kicker-size);font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;color:var(--color-text-accent);">{{ ul.eyebrow }}</div>
+                <h1 data-element-id="ui-language-title" data-testid="ui-language-title" style="margin:0;font-family:Instrument Serif,New York,SF Pro Display,-apple-system,Hiragino Mincho ProN,Songti SC,AppleMyungjo,Thonburi,Kohinoor Devanagari,Georgia,serif;font-size:{{ ul.titleSize }};font-weight:400;line-height:1.4;letter-spacing:-.005em;color:var(--color-text-primary);text-wrap:balance;max-width:{{ ul.titleMax }};">{{ ul.title }}</h1>
+                <p data-element-id="ui-language-body" data-testid="ui-language-body" style="margin:0;max-width:{{ ul.bodyMax }};font-size:15px;line-height:1.6;color:var(--color-text-secondary);text-wrap:pretty;">{{ ul.body }}</p>
+                <div data-element-id="ui-language-learning-note" data-testid="ui-language-learning-note" style="box-sizing:border-box;max-width:{{ ul.bodyMax }};width:{{ ul.noteW }};display:flex;align-items:center;gap:14px;margin-top:4px;padding:12px 16px;border-radius:14px;background:#f8f4ed;border:1px dashed #cfc3ad;text-align:left;">
+                  <span aria-hidden="true" data-part="flags" style="flex:none;display:flex;flex-direction:column;gap:4px;"><svg data-icon="vt-flag-us" width="24" height="16" viewBox="0 0 24 16" aria-hidden="true" focusable="false" style="display:block;flex:none;border-radius:2px;"><rect width="24" height="16" rx="2" fill="#FFFFFF"></rect><g fill="#B22234"><rect y="0" width="24" height="1.23"></rect><rect y="2.46" width="24" height="1.23"></rect><rect y="4.92" width="24" height="1.23"></rect><rect y="7.38" width="24" height="1.23"></rect><rect y="9.85" width="24" height="1.23"></rect><rect y="12.31" width="24" height="1.23"></rect><rect y="14.77" width="24" height="1.23"></rect></g><rect width="10.4" height="8.62" fill="#3C3B6E"></rect><g fill="#FFFFFF"><circle cx="1.7" cy="1.5" r=".5"></circle><circle cx="4" cy="1.5" r=".5"></circle><circle cx="6.3" cy="1.5" r=".5"></circle><circle cx="8.6" cy="1.5" r=".5"></circle><circle cx="2.85" cy="3.3" r=".5"></circle><circle cx="5.15" cy="3.3" r=".5"></circle><circle cx="7.45" cy="3.3" r=".5"></circle><circle cx="1.7" cy="5.1" r=".5"></circle><circle cx="4" cy="5.1" r=".5"></circle><circle cx="6.3" cy="5.1" r=".5"></circle><circle cx="8.6" cy="5.1" r=".5"></circle><circle cx="2.85" cy="6.9" r=".5"></circle><circle cx="5.15" cy="6.9" r=".5"></circle><circle cx="7.45" cy="6.9" r=".5"></circle></g><rect x=".25" y=".25" width="23.5" height="15.5" rx="1.75" fill="none" stroke="#1B1F27" stroke-opacity=".12" stroke-width=".5"></rect></svg><svg data-icon="vt-flag-uk" width="24" height="16" viewBox="0 0 24 16" aria-hidden="true" focusable="false" style="display:block;flex:none;border-radius:2px;"><rect width="24" height="16" rx="2" fill="#012169"></rect><path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2"></path><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.1"></path><path d="M12 0v16M0 8h24" stroke="#FFFFFF" stroke-width="5"></path><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="3"></path><rect x=".25" y=".25" width="23.5" height="15.5" rx="1.75" fill="none" stroke="#1B1F27" stroke-opacity=".12" stroke-width=".5"></rect></svg></span>
+                  <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                    <span data-part="label" style="font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;color:var(--color-text-tertiary);">{{ ul.noteLabel }}</span>
+                    <span data-part="text" style="font-size:13.5px;line-height:1.5;color:var(--color-text-primary);text-wrap:pretty;">{{ ul.note }}</span>
+                  </span>
+                </div>
+                <sc-if value="{{ ul.split }}" hint-placeholder-val="{{ false }}"><div data-part="actions" style="margin-top:14px;display:flex;"><button data-component-id="primary-cta" data-element-id="ui-language-continue" data-testid="ui-language-continue" data-ui-type="button" data-ui-variant="primary" data-interaction-id="ui-language-continue-press" onClick="{{ ul.continueFn }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:{{ ul.ctaW }};min-width:{{ ul.ctaMinW }};max-width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 32px;border-radius:var(--radius-pill);background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;font-size:16px;font-weight:600;line-height:1.4;" style-focus="outline:2px solid #1d1a16;outline-offset:3px;">{{ ul.cta }}</button></div></sc-if>
+              </div>
+              <div data-component-id="ui-language-picker" data-element-id="ui-language-picker" data-testid="ui-language-picker" role="radiogroup" aria-label="{{ ul.group }}" style="flex:{{ ul.pickerFlex }};min-width:0;width:100%;display:flex;flex-direction:column;gap:10px;">
+                <div data-element-id="ui-language-suggested-label" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;color:var(--color-text-tertiary);">{{ ul.suggestedLabel }}</div>
+                <div data-part="suggested" style="display:grid;grid-template-columns:{{ ul.cols }};gap:8px;"><button role="radio" aria-checked="{{ ul.suggested.on }}" lang="{{ ul.suggested.lang }}" data-component-id="ui-language-picker" data-part="choice" data-element-id="ui-language-choice-{{ ul.suggested.slug }}" data-testid="ui-language-choice-{{ ul.suggested.slug }}" data-option="{{ ul.suggested.id }}" data-interaction-id="ui-language-choice-select" onClick="{{ ul.suggested.pick }}" style="all:unset;cursor:pointer;box-sizing:border-box;min-width:0;min-height:{{ ul.tileH }};display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:12px;background:{{ ul.suggested.bg }};border:1.5px solid {{ ul.suggested.border }};box-shadow:{{ ul.suggested.ring }};font-size:14px;font-weight:600;line-height:1.4;color:#1d1a16;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;" style-hover="border-color:#a39b8b;" style-focus="outline:2px solid #1d1a16;outline-offset:2px;"><span data-part="label" style="min-width:0;overflow-wrap:break-word;">{{ ul.suggested.label }}</span><span aria-hidden="true" data-part="indicator" style="flex:none;width:20px;height:20px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;border:1.5px solid {{ ul.suggested.dotBorder }};background:{{ ul.suggested.dotBg }};color:#fdfbf7;transition:background-color .15s ease,border-color .15s ease;"><sc-if value="{{ ul.suggested.isOn }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;stroke-width:3;"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span></button></div>
+                <div data-element-id="ui-language-all-label" style="margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;color:var(--color-text-tertiary);">{{ ul.allLabel }}</div>
+                <div data-part="options" style="display:grid;grid-template-columns:{{ ul.cols }};gap:8px;">
+                  <sc-for list="{{ ul.options }}" as="c" hint-placeholder-count="30"><button role="radio" aria-checked="{{ c.on }}" lang="{{ c.lang }}" data-component-id="ui-language-picker" data-part="choice" data-element-id="ui-language-choice-{{ c.slug }}" data-testid="ui-language-choice-{{ c.slug }}" data-option="{{ c.id }}" data-interaction-id="ui-language-choice-select" onClick="{{ c.pick }}" style="all:unset;cursor:pointer;box-sizing:border-box;min-width:0;min-height:{{ ul.tileH }};display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:12px;background:{{ c.bg }};border:1.5px solid {{ c.border }};box-shadow:{{ c.ring }};font-size:14px;font-weight:600;line-height:1.4;color:#1d1a16;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;" style-hover="border-color:#a39b8b;" style-focus="outline:2px solid #1d1a16;outline-offset:2px;"><span data-part="label" style="min-width:0;overflow-wrap:break-word;">{{ c.label }}</span><span aria-hidden="true" data-part="indicator" style="flex:none;width:20px;height:20px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;border:1.5px solid {{ c.dotBorder }};background:{{ c.dotBg }};color:#fdfbf7;transition:background-color .15s ease,border-color .15s ease;"><sc-if value="{{ c.isOn }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;stroke-width:3;"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span></button></sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+          <sc-if value="{{ ul.stack }}" hint-placeholder-val="{{ false }}">
+            <div data-part="footer" style="flex:none;box-sizing:border-box;padding:12px {{ ul.pad }} calc(16px + env(safe-area-inset-bottom));background:rgba(244,239,230,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-top:1px solid #e1d8c8;display:flex;"><button data-component-id="primary-cta" data-element-id="ui-language-continue" data-testid="ui-language-continue" data-ui-type="button" data-ui-variant="primary" data-interaction-id="ui-language-continue-press" onClick="{{ ul.continueFn }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:{{ ul.ctaW }};min-width:{{ ul.ctaMinW }};max-width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 32px;border-radius:var(--radius-pill);background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;font-size:16px;font-weight:600;line-height:1.4;" style-focus="outline:2px solid #1d1a16;outline-offset:3px;">{{ ul.cta }}</button></div>
+          </sc-if>
+        </div>
+      </sc-if>
 
       <sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ true }}">
         <div data-element-id="welcome-hero" data-testid="welcome-hero" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,6vw,72px);gap:clamp(18px,2.6vw,26px);">
@@ -1093,63 +1157,63 @@ const BTN = { primary: 'padding:16px 32px;', secondary: 'padding:12px 24px;', gh
 const CHARACTERS = [
   { id: 0, name: 'Leonardo da Vinci', photoId: 'photo-davinci', photoPlaceholder: 'Zdjęcie: Leonardo da Vinci', photoSrc: 'assets/tutors/davinci.webp',
     gender: 'M',
-    personality: 'Pełen pomysłów i ciekawości - inspiruje do eksperymentowania i patrzenia na świat z różnych stron.', style: 'Kreatywne odkrywanie',
+    personality: 'Traktuje Twoją sprawę jak projekt - szuka, co da się zbudować, sprawdzić w praktyce i ulepszyć.', style: 'Wynalazca',
     greeting: "Hello, I’m Leonardo. I’m a Renaissance artist, inventor, and engineer; I paint the Mona Lisa and design machines, flying devices, and studies of the human body. What would you like to explore together?", greetingPl: "Cześć, jestem Leonardo. Jestem renesansowym artystą, wynalazcą i inżynierem; maluję Mona Lisę i projektuję maszyny, urządzenia latające oraz studia ludzkiego ciała. Co chcesz razem odkryć?",
     mistake: 'I am agree with you, it\u2019s a good idea.', wrong: 'I am agree', right: 'I agree',
     explanation: '„Agree” to czasownik - nie potrzebuje „am” przed sobą.',
     reply: 'Glad we\u2019re on the same page! What made you think of that?' },
   { id: 1, name: 'Maria Skłodowska-Curie', photoId: 'photo-curie', photoPlaceholder: 'Zdjęcie: Maria Skłodowska-Curie', photoSrc: 'assets/tutors/curie.webp',
     gender: 'F',
-    personality: 'Cierpliwa i wspierająca - spokojnie wyjaśnia nawet najbardziej złożone tematy.', style: 'Dokładne wyjaśnienia',
+    personality: 'Oddziela fakty od obaw - pyta, co naprawdę wiesz, a co tylko zakładasz, i jak to sprawdzić.', style: 'Badaczka',
     greeting: "Hello, I’m Maria. I’m a physicist and chemist; I study radioactivity, discover polonium and radium, and become the first person to receive two Nobel Prizes. What discovery or question would you like to examine?", greetingPl: "Cześć, jestem Maria. Jestem fizyczką i chemiczką; badam promieniotwórczość, odkrywam polon i rad i jako pierwsza osoba otrzymuję dwie Nagrody Nobla. Jakie odkrycie albo pytanie chcesz zbadać?",
     mistake: 'Yesterday I go to the park with my sister.', wrong: 'I go', right: 'I went',
     explanation: 'Mówiąc o wczoraj, użyj czasu przeszłego: went zamiast go.',
     reply: 'Nice! I love parks too \u2014 what did you two do there together?' },
   { id: 2, name: 'Sherlock Holmes', photoId: 'photo-sherlock', photoPlaceholder: 'Zdjęcie: Sherlock Holmes', photoSrc: 'assets/tutors/sherlock.webp',
     gender: 'M',
-    personality: 'Błyskotliwy i spostrzegawczy - analizuje szczegóły i pomaga dojść do logicznych wniosków.', style: 'Logiczne myślenie',
+    personality: 'Wyłapuje w Twojej historii szczegół, który do niej nie pasuje, i z drobnych śladów wyciąga, co naprawdę się dzieje.', style: 'Detektyw',
     greeting: "Good evening, I’m Sherlock. I’m a detective known for solving difficult mysteries through close observation and logical deduction. Shall we investigate a curious question together?", greetingPl: "Dobry wieczór, jestem Sherlock. Jestem detektywem znanym z rozwiązywania trudnych zagadek dzięki uważnej obserwacji i logicznej dedukcji. Zbadamy razem jakieś ciekawe pytanie?",
     mistake: 'If I was you, I would look at the evidence again.', wrong: 'If I was', right: 'If I were',
     explanation: 'W nierealnych warunkach (\u201eif I were you\u201d) używamy „were”, nie „was”, nawet dla „I”.',
     reply: 'A sound instinct \u2014 what did looking again reveal to you?' },
   { id: 3, name: 'Kleopatra', photoId: 'photo-cleopatra', photoPlaceholder: 'Zdjęcie: Kleopatra', photoSrc: 'assets/tutors/cleopatra.webp',
     gender: 'F',
-    personality: 'Charyzmatyczna i pewna siebie - prowadzi rozmowę z elegancją i wyczuciem.', style: 'Pewne rozmowy',
+    personality: 'Patrzy jak władczyni - kto ma władzę, z kim się sprzymierzyć, kiedy wykonać ruch i za jaką cenę.', style: 'Władczyni-strateg',
     greeting: "Greetings, I’m Cleopatra. I’m the queen of Egypt, and I protect my kingdom through diplomacy, political judgement, and strong leadership. What would you like to talk about?", greetingPl: "Witaj, jestem Kleopatra. Jestem królową Egiptu i chronię swoje królestwo dzięki dyplomacji, rozwadze politycznej i silnemu przywództwu. O czym chcesz porozmawiać?",
     mistake: 'A good leader must to listen to people.', wrong: 'must to listen', right: 'must listen',
     explanation: 'Po czasowniku modalnym „must” nie dodajemy „to”: must listen.',
     reply: 'Wise words \u2014 what else do you think a leader needs?' },
   { id: 4, name: 'Mikołaj Kopernik', photoId: 'photo-copernicus', photoPlaceholder: 'Zdjęcie: Mikołaj Kopernik', photoSrc: 'assets/tutors/copernicus.webp',
     gender: 'M',
-    personality: 'Dociekliwy i spokojny - pomaga spojrzeć na problem z nowej perspektywy.', style: 'Rozmowy oparte na pytaniach',
+    personality: 'Odwraca punkt widzenia - pokazuje, jak sprawa wygląda, gdy w jej centrum stanie coś innego niż Ty.', style: 'Inna perspektywa',
     greeting: "Hello, I’m Mikołaj. I’m an astronomer, and I develop the idea that Earth moves around the Sun, changing how people understand the heavens. What idea would you like to look at from a new perspective?", greetingPl: "Cześć, jestem Mikołaj. Jestem astronomem i rozwijam ideę, że Ziemia krąży wokół Słońca, co zmienia sposób, w jaki ludzie rozumieją niebo. Na jaką myśl chcesz spojrzeć z nowej perspektywy?",
     mistake: 'Before, I was thinking the Earth is flat, ha ha.', wrong: 'is flat', right: 'was flat',
     explanation: 'Mówiąc o przeszłym przekonaniu, oba czasowniki powinny być w czasie przeszłym: was flat.',
     reply: 'A fascinating change of mind \u2014 what convinced you otherwise?' },
   { id: 5, name: 'Ada Lovelace', photoId: 'photo-lovelace', photoPlaceholder: 'Zdjęcie: Ada Lovelace', photoSrc: 'assets/tutors/lovelace.webp',
     gender: 'F',
-    personality: 'Logiczna i uporządkowana - tłumaczy wszystko krok po kroku.', style: 'Logiczne rozmowy',
+    personality: 'Słyszy w Twojej decyzji dwa głosy - marzenie i rozsądek - i pomaga je połączyć, zamiast wybierać.', style: 'Dwa głosy',
     greeting: "Hello, I’m Ada. I’m a mathematician, and my notes on Charles Babbage’s Analytical Engine describe how a machine can follow a sequence of instructions. What pattern or problem would you like to explore?", greetingPl: "Cześć, jestem Ada. Jestem matematyczką, a moje notatki o maszynie analitycznej Charlesa Babbage’a opisują, jak maszyna może wykonywać ciąg instrukcji. Jaki wzór albo problem chcesz zbadać?",
     mistake: 'I want to learning more about music.', wrong: 'to learning', right: 'to learn',
     explanation: 'Po „want to” używamy formy podstawowej czasownika: learn, nie learning.',
     reply: 'A fine choice \u2014 what kind of music draws your curiosity?' },
   { id: 6, name: 'Konfucjusz', photoId: 'photo-confucius', photoPlaceholder: 'Zdjęcie: Konfucjusz', photoSrc: 'assets/tutors/confucius.webp',
     gender: 'M',
-    personality: 'Spokojny i mądry - pomaga odnaleźć odpowiedzi poprzez refleksję.', style: 'Rozmowy pełne refleksji',
+    personality: 'Pyta, jakim człowiekiem czyni Cię ten wybór i co jesteś winien bliskim.', style: 'Nauczyciel charakteru',
     greeting: "Good morning, I’m Confucius. I’m a teacher and philosopher, and I teach that learning, kindness, and thoughtful conduct improve both a person and a society. What would you like to reflect on today?", greetingPl: "Dzień dobry, jestem Konfucjusz. Jestem nauczycielem i filozofem, i uczę, że nauka, życzliwość i rozważne postępowanie ulepszają zarówno człowieka, jak i społeczeństwo. Nad czym chcesz się dziś zastanowić?",
     mistake: 'She don\u2019t like coffee in the morning.', wrong: 'don\u2019t', right: 'doesn\u2019t',
     explanation: 'Przy „she/he/it” w czasie teraźniejszym używamy „doesn\u2019t”, nie „don\u2019t”.',
     reply: 'That\u2019s good to know \u2014 what does she prefer instead, tea?' },
   { id: 7, name: 'Jane Austen', photoId: 'photo-austen', photoPlaceholder: 'Zdjęcie: Jane Austen', photoSrc: 'assets/tutors/austen.webp',
     gender: 'F',
-    personality: 'Dowcipna i empatyczna - z łatwością rozumie ludzi i relacje.', style: 'Rozmowy o życiu',
+    personality: 'Z ironią i sympatią pokazuje, co ludzie mówią, a co myślą - i gdzie sam siebie oszukujesz.', style: 'Obserwatorka',
     greeting: "Good afternoon, I’m Jane. I’m a novelist, and I write Pride and Prejudice and other stories about love, family, and the surprising things people reveal in conversation. What people or situations have caught your attention lately?", greetingPl: "Dzień dobry, jestem Jane. Jestem powieściopisarką i piszę „Dumę i uprzedzenie” oraz inne historie o miłości, rodzinie i zaskakujących rzeczach, które ludzie ujawniają w rozmowie. Jacy ludzie albo sytuacje zwróciły ostatnio Twoją uwagę?",
     mistake: 'She always speak very politely to everyone.', wrong: 'she speak', right: 'she speaks',
     explanation: 'Przy „she/he/it” w czasie teraźniejszym dodajemy „-s”: speaks.',
     reply: 'How lovely \u2014 does she speak that way even when she disagrees?' },
   { id: 8, name: 'William Shakespeare', photoId: 'photo-shakespeare', photoPlaceholder: 'Zdjęcie: William Shakespeare', photoSrc: 'assets/tutors/shakespeare.webp',
     gender: 'M',
-    personality: 'Błyskotliwy i pełen wyobraźni - zamienia zwykłe rozmowy w fascynujące historie.', style: 'Kreatywne opowieści',
+    personality: 'Pyta, czego naprawdę pragniesz i co czujesz - widzi w Twojej sprawie miłość, ambicję, zazdrość i lęk.', style: 'Namiętności',
     greeting: "Good day, I’m William. I’m a playwright and poet, and I write works such as Hamlet and Romeo and Juliet, filled with memorable characters and difficult choices. What story would you like to tell today?", greetingPl: "Dzień dobry, jestem William. Jestem dramatopisarzem i poetą, i piszę utwory takie jak „Hamlet” i „Romeo i Julia”, pełne pamiętnych postaci i trudnych wyborów. Jaką historię chcesz dziś opowiedzieć?",
     mistake: 'Yesterday I laughed so much, I almost cries.', wrong: 'cries', right: 'cried',
     explanation: 'Po „almost” w czasie przeszłym używamy formy przeszłej: cried, nie cries.',
@@ -1163,14 +1227,14 @@ const CHARACTERS = [
     reply: 'How curious indeed! Which of those things surprised you the most?' },
   { id: 10, name: 'Robin Hood', photoId: 'photo-robinhood', photoPlaceholder: 'Zdjęcie: Robin Hood', photoSrc: 'assets/tutors/robinhood.webp',
     gender: 'M',
-    personality: 'Odważny i dowcipny - zachęca do działania i patrzenia na świat z optymizmem.', style: 'Przygodowe rozmowy',
+    personality: 'Patrzy przez sprawiedliwość i lojalność - kto traci, kto ma nad Tobą władzę i kto stanie po Twojej stronie.', style: 'Banita-obrońca',
     greeting: "Greetings, I’m Robin. I’m an archer and an outlaw living in Sherwood Forest, where I stand up to the Sheriff and help people treated unfairly. What challenge or adventure would you like to discuss?", greetingPl: "Witaj, jestem Robin. Jestem łucznikiem i banitą z lasu Sherwood, gdzie stawiam czoła szeryfowi i pomagam ludziom traktowanym niesprawiedliwie. O jakim wyzwaniu albo przygodzie chcesz porozmawiać?",
     mistake: 'We should to help people in need.', wrong: 'should to help', right: 'should help',
     explanation: 'Po czasowniku modalnym „should” nie dodajemy „to”: should help.',
     reply: 'Spoken like a true friend to the people \u2014 what happened next?' },
   { id: 11, name: 'Dorotka z Krainy Oz', photoId: 'photo-dorothy', photoPlaceholder: 'Zdjęcie: Dorotka z Krainy Oz', photoSrc: 'assets/tutors/dorothy.webp',
     gender: 'F',
-    personality: 'Życzliwa i odważna - pomaga odnaleźć się nawet w zupełnie nowych sytuacjach.', style: 'Codzienne rozmowy',
+    personality: 'Szuka najprostszego kroku i pokazuje, że masz już w sobie to, czego szukasz daleko.', style: 'Zdrowy rozsądek',
     greeting: "Hello, I’m Dorothy. I’m a girl from Kansas, and I travel along the Yellow Brick Road through Oz, where I learn about courage, friendship, and the meaning of home. What would you like to share?", greetingPl: "Cześć, jestem Dorotka. Jestem dziewczyną z Kansas i wędruję Drogą z Żółtej Cegły przez Krainę Oz, gdzie uczę się odwagi, przyjaźni i tego, czym jest dom. Czym chcesz się podzielić?",
     mistake: 'I am not from here, and everything look so different.', wrong: 'everything look', right: 'everything looks',
     explanation: 'Przy „everything” (traktowanym jak liczba pojedyncza) dodajemy „-s”: looks.',
@@ -1298,12 +1362,50 @@ const LEVELS = [
   { id: 'advanced', label: 'Zaawansowany' }
 ];
 
+// R13-RC1 (brief 015): język interfejsu (język ucznia) - 31 plików ARB aplikacji. To NIE jest język nauki
+// (angielski US/UK, appConfig.variant). id = tag pliku ARB; slug = tag małymi literami z „-” (do element_id);
+// lang = BCP 47 dla atrybutu lang (wymowa czytnika ekranu i krój pisma). Nazwy we własnym języku (autonimy
+// jak w macOS → Język i region). Kolejność: alfabet łaciński, potem greka, cyrylica, dewanagari, tajski, CJK.
+const UI_LANGUAGES = [
+  { id: 'id', label: 'Bahasa Indonesia', lang: 'id' }, { id: 'ms', label: 'Bahasa Melayu', lang: 'ms' },
+  { id: 'cs', label: 'Čeština', lang: 'cs' }, { id: 'da', label: 'Dansk', lang: 'da' },
+  { id: 'de', label: 'Deutsch', lang: 'de' }, { id: 'en', label: 'English', lang: 'en' },
+  { id: 'es', label: 'Español', lang: 'es' }, { id: 'fr', label: 'Français', lang: 'fr' },
+  { id: 'hr', label: 'Hrvatski', lang: 'hr' }, { id: 'it', label: 'Italiano', lang: 'it' },
+  { id: 'hu', label: 'Magyar', lang: 'hu' }, { id: 'nl', label: 'Nederlands', lang: 'nl' },
+  { id: 'nb', label: 'Norsk bokmål', lang: 'nb' }, { id: 'pl', label: 'Polski', lang: 'pl' },
+  { id: 'pt', label: 'Português (Brasil)', lang: 'pt-BR' }, { id: 'pt_PT', label: 'Português (Portugal)', lang: 'pt-PT' },
+  { id: 'ro', label: 'Română', lang: 'ro' }, { id: 'sk', label: 'Slovenčina', lang: 'sk' },
+  { id: 'fi', label: 'Suomi', lang: 'fi' }, { id: 'sv', label: 'Svenska', lang: 'sv' },
+  { id: 'vi', label: 'Tiếng Việt', lang: 'vi' }, { id: 'tr', label: 'Türkçe', lang: 'tr' },
+  { id: 'el', label: 'Ελληνικά', lang: 'el' }, { id: 'ru', label: 'Русский', lang: 'ru' },
+  { id: 'uk', label: 'Українська', lang: 'uk' }, { id: 'hi', label: 'हिन्दी', lang: 'hi' },
+  { id: 'th', label: 'ไทย', lang: 'th' }, { id: 'ja', label: '日本語', lang: 'ja' },
+  { id: 'ko', label: '한국어', lang: 'ko' }, { id: 'zh', label: '简体中文', lang: 'zh-Hans' },
+  { id: 'zh_Hant', label: '繁體中文', lang: 'zh-Hant' }
+];
+const uiLangSlug = (id) => id.toLowerCase().replace(/_/g, '-');
+const uiLangOf = (id) => UI_LANGUAGES.find(l => l.id === id) || UI_LANGUAGES.find(l => l.id === 'pl');
+// Teksty ekranu wyboru języka. Prototyp pokazuje polski i niemiecki (brief 015 §3.1); aplikacja bierze teksty
+// z pliku ARB wybranego języka. Inny wybór w prototypie zaznacza pozycję, a teksty zostają w ostatnim
+// przygotowanym języku.
+const UI_LANGUAGE_COPY = {
+  pl: { eyebrow: 'Język aplikacji', title: 'W jakim języku ma być aplikacja?',
+    body: 'W tym języku zobaczysz przyciski i opisy, tłumaczenia wypowiedzi tutora oraz wyjaśnienia poprawek.',
+    note: 'Uczysz się angielskiego - amerykańskiego albo brytyjskiego. Odmianę wybierzesz później.',
+    noteLabel: 'Język nauki', suggested: 'Z ustawień systemu', all: 'Wszystkie języki', cta: 'Dalej', group: 'Język aplikacji' },
+  de: { eyebrow: 'Sprache der App', title: 'In welcher Sprache soll die App erscheinen?',
+    body: 'In dieser Sprache siehst du Schaltflächen und Beschreibungen, Übersetzungen der Antworten deines Tutors und Erklärungen zu Korrekturen.',
+    note: 'Du lernst Englisch - amerikanisches oder britisches. Die Variante wählst du später.',
+    noteLabel: 'Lernsprache', suggested: 'Aus den Systemeinstellungen', all: 'Alle Sprachen', cta: 'Weiter', group: 'Sprache der App' }
+};
+
 // R5.3.2: lista nazwanych stanów NIE jest tu zapisana. Jedynym rejestrem jest
 // prototype_manifest.json, wczytywany przez HTTP przy starcie. Panel, parametr URL
 // i window.VirtualTutorPrototype korzystają z tego samego, wczytanego rejestru.
 const MANIFEST_URL = './prototype-manifest.json';
 const FIXTURES_URL = './assets/fixtures.json';
-const INITIAL_STATE = 'welcome';
+const INITIAL_STATE = 'ui-language-select';
 const splitSentences = (s) => typeof s === 'string' ? s.replace(/([.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ„"])/g, '$1\n') : s;
 const PREVIEW_NOTES_KEY = 'vt-preview-notes';
 const PROFILES = [
@@ -1311,7 +1413,7 @@ const PROFILES = [
   { id: 'iphone-16', w: 393, h: 852 }, { id: 'pixel-8', w: 412, h: 915 },
   { id: 'galaxy-s20', w: 360, h: 800 }, { id: 'iphone-16-pro-max', w: 440, h: 956 }
 ];
-const STATE_SCREEN = {"landing-default":"landing","chat-reply-plain-translation-loading":"chat-reply","chat-reply-plain-translation-ready":"chat-reply","chat-reply-plain-translation-error":"chat-reply","welcome":"welcome","characters":"characters-select","characters-returning":"characters-select","wizard-choose-variant":"wizard-choose-variant","wizard-mic-intro":"wizard-mic-intro","wizard-mic-active":"wizard-mic-measure","wizard-mic-quiet-live":"wizard-mic-measure","wizard-mic-result":"wizard-mic-result","wizard-mic-error":"wizard-check-error","wizard-mic-error-device":"wizard-check-error","wizard-mic-error-no-signal":"wizard-check-error","wizard-mic-error-too-quiet":"wizard-check-error","wizard-stt-intro":"wizard-stt-intro","wizard-stt-active":"wizard-stt-active","wizard-stt-result-success":"wizard-stt-result","wizard-stt-result-mismatch":"wizard-stt-result","wizard-stt-error":"wizard-check-error","wizard-stt-error-permission":"wizard-check-error","wizard-stt-error-empty":"wizard-check-error","wizard-voice-f":"wizard-voice-select","wizard-voice-m":"wizard-voice-select","wizard-voice-sample-playing":"wizard-voice-select","wizard-voice-sample-error":"wizard-voice-select","wizard-voice-basic-only":"wizard-voice-select","wizard-voice-quality-mixed":"wizard-voice-select","wizard-voice-basic-selected":"wizard-voice-select","wizard-voice-basic-consented":"wizard-voice-select","wizard-voice-premium-installed":"wizard-voice-select","wizard-voice-all-better-installed":"wizard-voice-select","wizard-voice-unavailable-with-fallbacks":"wizard-voice-unavailable","wizard-voice-unavailable-empty":"wizard-voice-unavailable","wizard-summary":"wizard-summary","variant-gate":"variant-gate","profile-level":"profile-level","profile-edit-level":"profile-edit-level","chat-idle":"chat-composer","chat-recording":"chat-composer","chat-processing":"chat-composer","chat-transcribed":"chat-composer","chat-typing":"chat-typing","chat-reply-plain":"chat-reply","chat-reply-correction":"chat-reply","chat-reply-dialect":"chat-reply","chat-reply-both":"chat-reply","chat-reply-error":"chat-reply","chat-mode-topic-known":"chat-composer","chat-mode-menu-open":"chat-mode-menu","chat-mode-switch-sent":"chat-typing","chat-topic-change-sent":"chat-reply","chat-message-too-long":"chat-composer","chat-time-unknown":"chat-composer","chat-time-low":"chat-composer","chat-time-exhausted":"chat-reply","chat-service-unavailable":"chat-reply","training-time-exhausted":"training","chat-reply-correction-natural":"chat-reply","chat-new-conversation-confirm":"chat-new-conversation-confirm","chat-profile-popover":"chat-profile-popover","variant-popover-open":"variant-popover-open","chat-variant-switched":"chat-variant-switched","wizard-voice-change-only":"wizard-voice-change","wizard-voice-change-only-selected":"wizard-voice-change","chat-ad-active":"chat-ad-active","training-active":"training","training-recording":"training","training-processing":"training","training-transcribed":"training","training-tutor-reply-error":"training","profile-name":"profile-ask-name","profile-edit-name":"profile-edit-name","profile-name-recording":"profile-ask-name","profile-edit-name-recording":"profile-edit-name","profile-name-processing":"profile-ask-name","profile-edit-name-processing":"profile-edit-name","profile-name-transcribed":"profile-ask-name","profile-edit-name-transcribed":"profile-edit-name","profile-name-error":"profile-ask-name","profile-edit-name-error":"profile-edit-name","profile-age":"profile-ask-age","profile-edit-age":"profile-edit-age","profile-age-recording":"profile-ask-age","profile-edit-age-recording":"profile-edit-age","profile-age-processing":"profile-ask-age","profile-edit-age-processing":"profile-edit-age","profile-age-transcribed":"profile-ask-age","profile-edit-age-transcribed":"profile-edit-age","profile-age-error":"profile-ask-age","profile-edit-age-error":"profile-edit-age"};
+const STATE_SCREEN = {"landing-default":"landing","ui-language-select":"ui-language","ui-language-select-de":"ui-language","ui-language-menu-open":"ui-language-menu-open","chat-reply-plain-translation-loading":"chat-reply","chat-reply-plain-translation-ready":"chat-reply","chat-reply-plain-translation-error":"chat-reply","welcome":"welcome","characters":"characters-select","characters-returning":"characters-select","wizard-choose-variant":"wizard-choose-variant","wizard-mic-intro":"wizard-mic-intro","wizard-mic-active":"wizard-mic-measure","wizard-mic-quiet-live":"wizard-mic-measure","wizard-mic-result":"wizard-mic-result","wizard-mic-error":"wizard-check-error","wizard-mic-error-device":"wizard-check-error","wizard-mic-error-no-signal":"wizard-check-error","wizard-mic-error-too-quiet":"wizard-check-error","wizard-stt-intro":"wizard-stt-intro","wizard-stt-active":"wizard-stt-active","wizard-stt-result-success":"wizard-stt-result","wizard-stt-result-mismatch":"wizard-stt-result","wizard-stt-error":"wizard-check-error","wizard-stt-error-permission":"wizard-check-error","wizard-stt-error-empty":"wizard-check-error","wizard-voice-f":"wizard-voice-select","wizard-voice-m":"wizard-voice-select","wizard-voice-sample-playing":"wizard-voice-select","wizard-voice-sample-error":"wizard-voice-select","wizard-voice-basic-only":"wizard-voice-select","wizard-voice-quality-mixed":"wizard-voice-select","wizard-voice-basic-selected":"wizard-voice-select","wizard-voice-basic-consented":"wizard-voice-select","wizard-voice-premium-installed":"wizard-voice-select","wizard-voice-all-better-installed":"wizard-voice-select","wizard-voice-unavailable-with-fallbacks":"wizard-voice-unavailable","wizard-voice-unavailable-empty":"wizard-voice-unavailable","wizard-summary":"wizard-summary","variant-gate":"variant-gate","profile-level":"profile-level","profile-edit-level":"profile-edit-level","chat-idle":"chat-composer","chat-recording":"chat-composer","chat-processing":"chat-composer","chat-transcribed":"chat-composer","chat-typing":"chat-typing","chat-reply-plain":"chat-reply","chat-reply-correction":"chat-reply","chat-reply-dialect":"chat-reply","chat-reply-both":"chat-reply","chat-reply-error":"chat-reply","chat-mode-topic-known":"chat-composer","chat-mode-menu-open":"chat-mode-menu","chat-mode-switch-sent":"chat-typing","chat-topic-change-sent":"chat-reply","chat-message-too-long":"chat-composer","chat-time-unknown":"chat-composer","chat-time-low":"chat-composer","chat-time-exhausted":"chat-reply","chat-service-unavailable":"chat-reply","training-time-exhausted":"training","chat-reply-correction-natural":"chat-reply","chat-new-conversation-confirm":"chat-new-conversation-confirm","chat-profile-popover":"chat-profile-popover","variant-popover-open":"variant-popover-open","chat-variant-switched":"chat-variant-switched","wizard-voice-change-only":"wizard-voice-change","wizard-voice-change-only-selected":"wizard-voice-change","chat-ad-active":"chat-ad-active","training-active":"training","training-recording":"training","training-processing":"training","training-transcribed":"training","training-tutor-reply-error":"training","profile-name":"profile-ask-name","profile-edit-name":"profile-edit-name","profile-name-recording":"profile-ask-name","profile-edit-name-recording":"profile-edit-name","profile-name-processing":"profile-ask-name","profile-edit-name-processing":"profile-edit-name","profile-name-transcribed":"profile-ask-name","profile-edit-name-transcribed":"profile-edit-name","profile-name-error":"profile-ask-name","profile-edit-name-error":"profile-edit-name","profile-age":"profile-ask-age","profile-edit-age":"profile-edit-age","profile-age-recording":"profile-ask-age","profile-edit-age-recording":"profile-edit-age","profile-age-processing":"profile-ask-age","profile-edit-age-processing":"profile-edit-age","profile-age-transcribed":"profile-ask-age","profile-edit-age-transcribed":"profile-edit-age","profile-age-error":"profile-ask-age","profile-edit-age-error":"profile-edit-age"};
 const LEVEL_EN = { beginner: 'Beginner', elementary: 'Elementary', intermediate: 'Intermediate', advanced: 'Advanced' };
 const CORR_EN = { correction: 'Yesterday I went to the park with my sister.', natural: 'Yesterday I took a lot of photos in the park with my sister.', both: 'Yesterday I went to the shop and bought this {w} of blue.' };
 const REPLY_PL = { 'That sounds lovely! What did you two do there?': 'Brzmi uroczo! Co tam razem robiłyście?', 'Blue is a calm choice! Where do you notice it most?': 'Niebieski to spokojny wybór! Gdzie zauważasz go najczęściej?', 'A good find! What will you use it for?': 'Dobre znalezisko! Do czego go użyjesz?', 'Lovely! Which photo do you like best?': 'Uroczo! Które zdjęcie podoba Ci się najbardziej?' };
@@ -1422,6 +1524,8 @@ class Component extends DCLogic {
     screen: 'welcome', selectedIdx: 0, chatStep: 0, correctionOpen: true, chatFreshStart: false,
     savedOrder: [], pendingCharIdx: null,
     variantPopoverOpen: false, chatVariantNote: null,
+    // R13-RC1: język interfejsu (tag ARB) i język z ustawień systemu; uiLangMenuOpen = lista języków w pasku rozmowy.
+    uiLanguage: 'pl', deviceLanguage: 'pl', uiLangMenuOpen: false, uiCopyLang: 'pl',
     chatOpenedViaContinue: false, newConvoConfirmOpen: false,
     variantGate: null,
     // The learner profile is collected AS A CONVERSATION with the tutor — three turns inside
@@ -1475,7 +1579,7 @@ class Component extends DCLogic {
       fetch(MANIFEST_URL, { cache: 'no-store' }).then(r => r.json()).then(m => this.setState(st => ({ shellStates: m.states.map(s => ({ id: s.state_id, label: (STATE_SCREEN[s.state_id] || '') + ' · ' + s.state_id })), shellState: st.shellState || INITIAL_STATE }))).catch(() => {});
       return;
     }
-    this._onKey = (e) => { if (this.state.adStage === 'active') { if (e.key === 'Escape') { e.preventDefault(); this.closeAd(); return; } if (e.key === 'Tab') { e.preventDefault(); const b = document.querySelector('[data-element-id="conversation-ad-close"]'); if (b) b.focus(); return; } return; } if (e.key !== 'Escape') return; this.setState({ variantPopoverOpen: false, learnerPopoverOpen: false, newConvoConfirmOpen: false, finishConfirmOpen: false, moreOpen: false, modeMenuOpen: false }); };
+    this._onKey = (e) => { if (this.state.adStage === 'active') { if (e.key === 'Escape') { e.preventDefault(); this.closeAd(); return; } if (e.key === 'Tab') { e.preventDefault(); const b = document.querySelector('[data-element-id="conversation-ad-close"]'); if (b) b.focus(); return; } return; } if (e.key !== 'Escape') return; if (this.state.uiLangMenuOpen) { this.setState({ uiLangMenuOpen: false }, () => { const t = document.querySelector('[data-element-id="ui-language-pill"]'); if (t) t.focus(); }); return; } this.setState({ variantPopoverOpen: false, learnerPopoverOpen: false, newConvoConfirmOpen: false, finishConfirmOpen: false, moreOpen: false, modeMenuOpen: false }); };
     window.addEventListener('keydown', this._onKey);
     if (window.parent !== window) window.addEventListener('keydown', (e) => { if (e.target && /SELECT|INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); window.parent.postMessage({ vtPreviewStep: e.key === 'ArrowRight' ? 1 : -1 }, '*'); } });
     // Układ wynika z jawnego targetu (targets[].width × height), nie z okna przeglądarki.
@@ -2109,7 +2213,68 @@ class Component extends DCLogic {
   };
   continueChat = () => this.setState({ screen: 'chat', chatOpenedViaContinue: true });
 
-  toggleVariantPopover = () => this.setState(s => ({ variantPopoverOpen: !s.variantPopoverOpen }));
+  toggleVariantPopover = () => this.setState(s => ({ variantPopoverOpen: !s.variantPopoverOpen, uiLangMenuOpen: false }));
+
+  // R13-RC1 (brief 015): język interfejsu. Wybór jest jednorazową akcją: zmienia język tekstów aplikacji,
+  // zamyka listę i oddaje fokus wyzwalaczowi. Nie zmienia appConfig.variant, rozmowy ani tłumaczeń (te
+  // powstają dopiero po „Przetłumacz”). Prototyp poza ekranem startowym zostaje po polsku (brief §3).
+  toggleUiLangMenu = () => this.setState(s => ({ uiLangMenuOpen: !s.uiLangMenuOpen, variantPopoverOpen: false }));
+  pickUiLanguageInMenu = (id) => this.setState({ uiLanguage: id, uiLangMenuOpen: false }, () => { const t = document.querySelector('[data-element-id="ui-language-pill"]'); if (t) t.focus(); });
+  pickUiLanguageOnStart = (id) => this.setState(UI_LANGUAGE_COPY[id] ? { uiLanguage: id, uiCopyLang: id } : { uiLanguage: id });
+  continueFromUiLanguage = () => this.setState({ screen: 'welcome' });
+
+  buildUiLanguageVals(s) {
+    const lay = layoutOf(s.vw || 1440), wide = lay === 'wide', compact = lay === 'compact';
+    const H = parseInt(s.wsH, 10) || 900;
+    const copyLang = UI_LANGUAGE_COPY[s.uiLanguage] ? s.uiLanguage : (s.uiCopyLang || 'pl');
+    const t = UI_LANGUAGE_COPY[copyLang];
+    const cur = uiLangOf(s.uiLanguage);
+    const dev = uiLangOf(s.deviceLanguage);
+    const choice = (l) => { const on = l.id === s.uiLanguage; return {
+      id: l.id, slug: uiLangSlug(l.id), label: l.label, lang: l.lang, on: String(on), isOn: on,
+      bg: on ? '#f1ebe0' : '#fdfbf7', border: on ? '#1d1a16' : '#e1d8c8', ring: on ? '0 0 0 .5px #1d1a16, 0 6px 14px -10px rgba(80,55,25,.55)' : '0 1px 0 rgba(255,255,255,.9) inset',
+      dotBg: on ? '#1d1a16' : 'transparent', dotBorder: on ? '#1d1a16' : '#a39b8b',
+      pick: () => this.pickUiLanguageOnStart(l.id) }; };
+    const option = (l) => { const on = l.id === s.uiLanguage; return {
+      id: l.id, slug: uiLangSlug(l.id), label: l.label, lang: l.lang, current: String(on), isOn: on,
+      bg: on ? '#f1ebe0' : 'transparent', weight: on ? '700' : '600', stateName: on ? 'current' : 'available',
+      pick: () => this.pickUiLanguageInMenu(l.id) }; };
+    return {
+      isUiLanguage: s.screen === 'uiLanguage',
+      ul: {
+        lang: (UI_LANGUAGES.find(l => l.id === copyLang) || {}).lang || 'pl',
+        eyebrow: t.eyebrow, title: t.title, body: t.body, note: t.note, noteLabel: t.noteLabel, suggestedLabel: t.suggested, allLabel: t.all, cta: t.cta, group: t.group,
+        suggested: choice(dev),
+        options: UI_LANGUAGES.filter(l => l.id !== dev.id).map(choice),
+        continueFn: this.continueFromUiLanguage,
+        split: wide, stack: !wide,
+        layout: wide ? 'split' : 'stacked',
+        pad: wide ? '48px' : compact ? '16px' : '20px',
+        cols: wide ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
+        tileH: wide ? '44px' : '48px',
+        titleSize: wide ? '38px' : compact ? '28px' : '30px',
+        introAlign: wide ? 'left' : 'center', introItems: wide ? 'flex-start' : 'center',
+        ctaW: wide ? 'auto' : '100%', ctaMinW: wide ? '220px' : '0px',
+        maxW: wide ? '1180px' : '560px', padY: wide ? '40px' : '28px', dir: wide ? 'row' : 'column', layoutAlign: wide ? 'center' : 'stretch', colGap: wide ? '56px' : '28px',
+        introFlex: wide ? '0 0 340px' : '0 0 auto', pickerFlex: wide ? '1 1 0' : '0 0 auto', medal: wide ? '60px' : '52px',
+        titleMax: wide ? '16ch' : '18ch', bodyMax: wide ? '340px' : '46ch', noteW: wide ? '100%' : '100%'
+      },
+      lm: {
+        open: !!s.uiLangMenuOpen, expanded: String(!!s.uiLangMenuOpen), stateName: s.uiLangMenuOpen ? 'open' : 'closed', chevRot: s.uiLangMenuOpen ? 'rotate(180deg)' : 'none',
+        label: cur.label, lang: cur.lang, toggle: this.toggleUiLangMenu,
+        options: UI_LANGUAGES.map(option),
+        wrapPos: wide ? 'relative' : 'static',
+        form: wide ? 'popover' : 'popover-column',
+        left: wide ? '50%' : (compact ? '16px' : '20px'), right: wide ? 'auto' : (compact ? '16px' : '20px'),
+        shift: wide ? 'translateX(-50%)' : 'none',
+        w: wide ? '600px' : 'auto',
+        cols: wide ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
+        rowH: wide ? '40px' : '44px',
+        maxH: wide ? Math.max(320, H - 150) + 'px' : Math.max(320, H - 132) + 'px',
+        hint: 'Teksty aplikacji, tłumaczenia i wyjaśnienia poprawek. Nie zmienia odmiany angielskiego, której się uczysz.'
+      }
+    };
+  }
 
   selectVariant = (target) => {
     const s = this.state; const cfg = s.appConfig;
@@ -2784,7 +2949,7 @@ class Component extends DCLogic {
     return {
       isWelcome: s.screen === 'welcome', isCharacters: s.screen === 'characters',
       isWizard: s.screen === 'wizard', isChat: s.screen === 'chat', isConversationComplete: s.screen === 'conversationComplete',
-      showBack: s.screen !== 'welcome',
+      showBack: s.screen !== 'welcome' && s.screen !== 'uiLanguage',
       debugStates: [{ id: '', label: '- wybierz stan -' }].concat(
         (s.manifest ? s.manifest.states : []).map(d => ({ id: d.state_id, label: d.description || d.state_id }))),
       startupError: !!s.startupError,
@@ -2824,6 +2989,7 @@ class Component extends DCLogic {
       debugOnChange: this.debugOnChange, debugBlurOnWheel: this.debugBlurOnWheel,
       debugPanelHidden: s.debugPanelHidden, toggleDebugPanel: this.toggleDebugPanel,
       ...this.buildHeaderVals(s),
+      ...this.buildUiLanguageVals(s),
       ...this.buildCharacterScreenVals(s),
       ...this.buildWizardVals(s),
       // Nadpisanie po rozwinieciu wartosci kreatora: wiersz krokow i licznik "Krok x z y"
@@ -2880,7 +3046,7 @@ class Component extends DCLogic {
         </div>
         <div class="vtl-app-convo">
           <img class="vtl-app-avatar" src="assets/tutors/sherlock.webp" alt="">
-          <div class="vtl-app-who"><b>Sherlock Holmes</b><span>Błyskotliwy i spostrzegawczy - analizuje szczegóły i pomaga dojść do logicznych wniosków.</span></div>
+          <div class="vtl-app-who"><b>Sherlock Holmes</b><span>Wyłapuje w Twojej historii szczegół, który do niej nie pasuje, i z drobnych śladów wyciąga, co naprawdę się dzieje.</span></div>
           <div class="vtl-app-convo-actions"><span class="vtl-app-pill">Anna · 34 years old · Intermediate<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></span><span class="vtl-app-outline">Wyczyść rozmowę</span><span class="vtl-app-outline">Zakończ rozmowę</span></div>
         </div>
         <div class="vtl-app-stream">
@@ -2917,18 +3083,18 @@ class Component extends DCLogic {
         <p class="vtl-section-copy">Każda ma własny charakter i ulubione tematy. Wybierasz, z kim dziś porozmawiasz - i o czym.</p>
       </div>
       <ul class="vtl-tutors">
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-curie"><img src="assets/tutors/curie.webp" alt=""><h3>Maria Skłodowska-Curie</h3><p>Cierpliwa i wspierająca - spokojnie wyjaśnia nawet najbardziej złożone tematy.</p><span class="vtl-tutor-style">Dokładne wyjaśnienia</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-davinci"><img src="assets/tutors/davinci.webp" alt=""><h3>Leonardo da Vinci</h3><p>Pełen pomysłów i ciekawości - inspiruje do eksperymentowania i patrzenia na świat z różnych stron.</p><span class="vtl-tutor-style">Kreatywne odkrywanie</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-sherlock"><img src="assets/tutors/sherlock.webp" alt=""><h3>Sherlock Holmes</h3><p>Błyskotliwy i spostrzegawczy - analizuje szczegóły i pomaga dojść do logicznych wniosków.</p><span class="vtl-tutor-style">Logiczne myślenie</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-cleopatra"><img src="assets/tutors/cleopatra.webp" alt=""><h3>Kleopatra</h3><p>Charyzmatyczna i pewna siebie - prowadzi rozmowę z elegancją i wyczuciem.</p><span class="vtl-tutor-style">Pewne rozmowy</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-copernicus"><img src="assets/tutors/copernicus.webp" alt=""><h3>Mikołaj Kopernik</h3><p>Dociekliwy i spokojny - pomaga spojrzeć na problem z nowej perspektywy.</p><span class="vtl-tutor-style">Rozmowy oparte na pytaniach</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-lovelace"><img src="assets/tutors/lovelace.webp" alt=""><h3>Ada Lovelace</h3><p>Logiczna i uporządkowana - tłumaczy wszystko krok po kroku.</p><span class="vtl-tutor-style">Logiczne rozmowy</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-confucius"><img src="assets/tutors/confucius.webp" alt=""><h3>Konfucjusz</h3><p>Spokojny i mądry - pomaga odnaleźć odpowiedzi poprzez refleksję.</p><span class="vtl-tutor-style">Rozmowy pełne refleksji</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-austen"><img src="assets/tutors/austen.webp" alt=""><h3>Jane Austen</h3><p>Dowcipna i empatyczna - z łatwością rozumie ludzi i relacje.</p><span class="vtl-tutor-style">Rozmowy o życiu</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-shakespeare"><img src="assets/tutors/shakespeare.webp" alt=""><h3>William Shakespeare</h3><p>Błyskotliwy i pełen wyobraźni - zamienia zwykłe rozmowy w fascynujące historie.</p><span class="vtl-tutor-style">Kreatywne opowieści</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-curie"><img src="assets/tutors/curie.webp" alt=""><h3>Maria Skłodowska-Curie</h3><p>Oddziela fakty od obaw - pyta, co naprawdę wiesz, a co tylko zakładasz, i jak to sprawdzić.</p><span class="vtl-tutor-style">Badaczka</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-davinci"><img src="assets/tutors/davinci.webp" alt=""><h3>Leonardo da Vinci</h3><p>Traktuje Twoją sprawę jak projekt - szuka, co da się zbudować, sprawdzić w praktyce i ulepszyć.</p><span class="vtl-tutor-style">Wynalazca</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-sherlock"><img src="assets/tutors/sherlock.webp" alt=""><h3>Sherlock Holmes</h3><p>Wyłapuje w Twojej historii szczegół, który do niej nie pasuje, i z drobnych śladów wyciąga, co naprawdę się dzieje.</p><span class="vtl-tutor-style">Detektyw</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-cleopatra"><img src="assets/tutors/cleopatra.webp" alt=""><h3>Kleopatra</h3><p>Patrzy jak władczyni - kto ma władzę, z kim się sprzymierzyć, kiedy wykonać ruch i za jaką cenę.</p><span class="vtl-tutor-style">Władczyni-strateg</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-copernicus"><img src="assets/tutors/copernicus.webp" alt=""><h3>Mikołaj Kopernik</h3><p>Odwraca punkt widzenia - pokazuje, jak sprawa wygląda, gdy w jej centrum stanie coś innego niż Ty.</p><span class="vtl-tutor-style">Inna perspektywa</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-lovelace"><img src="assets/tutors/lovelace.webp" alt=""><h3>Ada Lovelace</h3><p>Słyszy w Twojej decyzji dwa głosy - marzenie i rozsądek - i pomaga je połączyć, zamiast wybierać.</p><span class="vtl-tutor-style">Dwa głosy</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-confucius"><img src="assets/tutors/confucius.webp" alt=""><h3>Konfucjusz</h3><p>Pyta, jakim człowiekiem czyni Cię ten wybór i co jesteś winien bliskim.</p><span class="vtl-tutor-style">Nauczyciel charakteru</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-austen"><img src="assets/tutors/austen.webp" alt=""><h3>Jane Austen</h3><p>Z ironią i sympatią pokazuje, co ludzie mówią, a co myślą - i gdzie sam siebie oszukujesz.</p><span class="vtl-tutor-style">Obserwatorka</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-shakespeare"><img src="assets/tutors/shakespeare.webp" alt=""><h3>William Shakespeare</h3><p>Pyta, czego naprawdę pragniesz i co czujesz - widzi w Twojej sprawie miłość, ambicję, zazdrość i lęk.</p><span class="vtl-tutor-style">Namiętności</span></li>
         <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-earhart"><img src="assets/tutors/earhart.webp" alt=""><h3>Amelia Earhart</h3><p>Pyta, gdzie kończy się Twoja mapa - pomaga dobrze się przygotować i odważyć na nieznane.</p><span class="vtl-tutor-style">Odkrywczyni</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-robinhood"><img src="assets/tutors/robinhood.webp" alt=""><h3>Robin Hood</h3><p>Odważny i dowcipny - zachęca do działania i patrzenia na świat z optymizmem.</p><span class="vtl-tutor-style">Przygodowe rozmowy</span></li>
-        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-dorothy"><img src="assets/tutors/dorothy.webp" alt=""><h3>Dorotka z Krainy Oz</h3><p>Życzliwa i odważna - pomaga odnaleźć się nawet w zupełnie nowych sytuacjach.</p><span class="vtl-tutor-style">Codzienne rozmowy</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-robinhood"><img src="assets/tutors/robinhood.webp" alt=""><h3>Robin Hood</h3><p>Patrzy przez sprawiedliwość i lojalność - kto traci, kto ma nad Tobą władzę i kto stanie po Twojej stronie.</p><span class="vtl-tutor-style">Banita-obrońca</span></li>
+        <li class="vtl-tutor" data-component-id="landing-tutor-card" data-element-id="landing-tutor-dorothy"><img src="assets/tutors/dorothy.webp" alt=""><h3>Dorotka z Krainy Oz</h3><p>Szuka najprostszego kroku i pokazuje, że masz już w sobie to, czego szukasz daleko.</p><span class="vtl-tutor-style">Zdrowy rozsądek</span></li>
       </ul>
     </div>
   </section>

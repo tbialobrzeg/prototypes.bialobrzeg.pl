@@ -1,19 +1,52 @@
-# VirtualTutor V4 - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3
+# VirtualTutor V4 - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
-- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC2` (zaakceptowana, opublikowana).
-- **Brief:** `VT-DESIGNER-BRIEF-014` - szybkie pierwsze otwarcie (bramka pytań: „Brak pytań”). Wcześniej: `VT-DESIGNER-BRIEF-013`, `VT-DESIGNER-BRIEF-012`.
-- **Standard:** manifest v3; paczka: 8 plików standardu + katalog `assets/` (`fixtures.json`, `voice_help/*.png`, nowy `tutors/*.webp`), razem 22 pliki.
-- **Status:** kandydat do odbioru, niezaakceptowany (R12-RC2 zaakceptowana i opublikowana).
-- **Zakres R12-RC3:** wyłącznie sposób ładowania i `noindex`: zdjęcia tutorów raz w `assets/tutors/*.webp` (296 px), ramka podglądu otwiera ten sam adres co strona (parametry po `#`), runtime nie pobiera ponownie własnego `index.html`, `<meta name="robots" content="noindex">` w `index.html` i `catalog.html`. Brak dodanych, zmienionych i usuniętych ID (`id_migrations: []`). Szczegóły: `changelog.md`.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
+- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` (zaakceptowana).
+- **Brief:** `VT-DESIGNER-BRIEF-015` - wybór języka interfejsu i teksty tutorów.
+- **Standard:** minimalny manifest v3; paczka: 8 plików standardu + `assets/` (`fixtures.json`, `voice_help/*.png`, `tutors/*.webp`), razem 22 pliki.
+- **Status:** kandydat do odbioru, niezaakceptowany.
+- **Zakres R13-RC1:** nowy pierwszy ekran `ui-language` (stany `ui-language-select`, `ui-language-select-de`), wybór języka interfejsu w wierszu pigułek rozmowy obok `variant-pill` (stan `ui-language-menu-open`), komponenty `ui-language-picker` i `ui-language-menu` w katalogu (§13), teksty perspektyw i stylów tutorów z `app_pl.arb`. `id_migrations: []`. Szczegóły i uzasadnienia: `changelog.md`; układ: `responsive-spec.md` §5.22, §5.23.
+
+## Uruchomienie podglądu
+
+`python3 -m http.server 8765 --bind 127.0.0.1` w katalogu `prototype/`, potem `http://127.0.0.1:8765/index.html` (podgląd otwiera się na `ui-language-select`). Nie przez `file://`.
 
 ## Otwarte
 
-- **Teksty Amelii Earhart:** napisane przez projektanta, do akceptacji.
-- **Pisma 31 języków:** osadzone kroje Instrument Serif / Instrument Sans mają łacinę (bez wietnamskich liter z tonami); cyrylica: Onest (osadzony). Greka, wietnamski, japoński, chiński (SC/TC), koreański, tajski i dewanagari używają krojów systemowych macOS przez reguły `[lang|=…]` - łańcuch i wagi w `responsive-spec.md`. Nie osadzono nowych krojów.
-- **Wygląd:** jasna Porcelana, jeden wariant.
+- **Nazwy języków we własnym języku:** brief podaje, że istnieją w aplikacji; w repozytorium aplikacji jest tylko `LearnerLanguageNames` z nazwami angielskimi (dla modelu). Prototyp używa autonimów jak w macOS (lista w `index.html`, `UI_LANGUAGES`, i w katalogu §13). Aplikacja potrzebuje tej listy jako jednego źródła.
+- **Teksty ekranu `ui-language` po polsku i niemiecku** są propozycją projektanta do akceptacji (aplikacja weźmie je z ARB).
+- Poprzednie otwarte punkty R12 (teksty Amelii Earhart zgodne teraz z ARB, kroje 31 pism, jeden wariant wyglądu) bez zmian.
 
-## Raport kontroli R12-RC3 (2026-11-16)
+## Raport kontroli R13-RC1 (2026-12-12)
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki (8 plików standardu + `assets/fixtures.json`, `assets/voice_help/*.png` ×2, `assets/tutors/*.webp` ×12); `checksums.sha256` (21 plików) zgodne po rozpakowaniu | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1`, `id_migrations: []`, 5 targetów, 96 wpisów `states[]` (95 + `catalog`), każdy `fixture_id` istnieje w `assets/fixtures.json` (95 kluczy) | OK |
+| Zasoby z innych hostów (`http(s)://` w `src`/`href`/`url()` poza `data:` i przestrzeniami nazw SVG) | 0 |
+| Macierz capture: 95 stanów × 5 targetów, świeże otwarcie `index.html?mode=capture&state=…&target=…`: jeden `element.product-work-surface`, `data-prototype-ready="true"`, rozmiar = target, zgodny `data-state-id`, brak przewijania dokumentu w bok, 0 błędów konsoli, brak „—” w tekście, wszystkie widoczne obrazy wczytane, interlinia ≥ 1,4 w nowych elementach | **475/475**, 0 błędów |
+| Chronione stany względem R12-RC3 (DOM `product-surface` na mac-wide po usunięciu artefaktów runtime: numery szablonów, generowane klasy, białe znaki) | 92/92 wyjaśnione: **33 identyczne**; 6 (`training-*`) różni się tylko nowym wyborem języka w wierszu pigułek; 53 różni się tylko tekstami tutorów z ARB (i, w rozmowie, wyborem języka) |
+| Teksty tutorów vs `app_pl.arb` (`characters`, `landing-default`): 12 perspektyw + 12 stylów obecnych dosłownie; karty strony WWW (imię → opis, styl) | **24/24** w obu stanach; karty WWW **12/12** dokładnie |
+| Interakcje (`mode=capture`, mac-wide): wybór Deutsch zmienia tytuł i `lang` ekranu, przenosi `aria-checked`; wybór języka bez tekstów (fr) zostawia ostatnie teksty; „Dalej” → `welcome`; wyzwalacz w rozmowie: `aria-expanded`, 31 pozycji, 1 z `aria-current="true"`; wybór 日本語 zamyka listę, zmienia nazwę wyzwalacza, `variant-pill` bez zmian, fokus na wyzwalaczu; otwarcie listy zamyka listę odmiany i odwrotnie; `Esc` zamyka i oddaje fokus | 11/11 |
+| Wiersz pigułek galaxy-s20 (360 px): `variant-pill` 135 + `voice-change-entry` 76 + `ui-language-pill` 100 px + 2 × 10 | jeden wiersz; po wyborze „Português (Portugal)” wyzwalacz przechodzi do 2. wiersza, `scrollWidth` 360 (bez przewijania w bok) |
+| `catalog.html`: wczytuje się, 0 błędów konsoli, brak przewijania w bok na 1440 i 360 px, sekcja §13 z 2 komponentami | OK |
+| Pierwsze otwarcie podglądu (`index.html` bez parametrów): pobrania `index.html` z serwera (log serwera HTTP) | **1** (ramka: ten sam adres po `#`, z pamięci podręcznej) |
+| Łączny transfer pierwszego otwarcia (po gzip, jak na GitHub Pages) | **≈ 0,60 MB** (`index.html` 0,345 MB z 0,99 MB, zdjęcia i `voice_help` 0,242 MB, fixture 0,007 MB, manifest 2 × 0,001 MB); limit 3 MB |
+| Czas pierwszego otwarcia przy 0,8 MB/s | **≈ 0,75 s** transferu (obliczony z rozmiarów po gzip) |
+| Przełączanie w podglądzie: 20 przełączeń, 12 różnych stanów (w tym 3 nowe), listą (9), strzałkami (6), zmianą profilu na 5 targetów (5) | w tym samym dokumencie, **0 nowych żądań do serwera**, 25-90 ms (najdłuższy 90 ms) |
+| `<meta name="robots" content="noindex">` w `index.html` i `catalog.html` | OK |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `ui-language-select`, mac-wide: dwie kolumny bez przewijania, wszystkie 31 nazw w jednym wierszu, Polski zaznaczony w sekcji systemowej, „Dalej” pod kartą „Język nauki”.
+- `ui-language-select-de`, mac-wide i galaxy-s20: wszystkie teksty ekranu po niemiecku, Deutsch zaznaczony, Polski w sekcji systemowej odznaczony, tytuł bez obcinania.
+- `ui-language-select`, galaxy-s20 i iphone-16-pro-max: opis wyśrodkowany, siatka 2 kolumn zawija „Bahasa Indonesia” na granicy słowa, stopka z „Dalej” przyklejona nad treścią.
+- `ui-language-menu-open`, mac-wide: popover 600 px pod wyzwalaczem, 3 kolumny, bez przewijania, Polski z ptaszkiem; galaxy-s20 i iphone-16: lista na szerokość kolumny, 2 kolumny, przewijanie pionowe wewnątrz.
+- `chat-idle`, `variant-popover-open`, `characters-returning`, galaxy-s20: wybór języka (jasna karta z globem) i odmiana (beżowa z flagą) w jednym wierszu, wyraźnie różne; lista odmiany otwiera się jak w R12-RC3.
+- `characters`, mac-wide: nowe opisy i style tutorów, kafle i plakietki bez zmian wyglądu.
+
+**Nie sprawdzono:** podgląd na macOS z systemowymi krojami SF / Hiragino / Thonburi / Kohinoor (środowisko projektowe użyło krojów przeglądarki); czas przy 0,8 MB/s jest obliczony, nie zmierzony z ograniczeniem łącza; pomiar na GitHub Pages - po publikacji.
+
+## Raport kontroli R12-RC3 (2026-11-16, poprzednia rewizja)
 
 | Kontrola | Wynik |
 | --- | --- |
@@ -75,11 +108,11 @@ Pisma: nagłówek powitania, karta korekty i dock sprawdzone z tymczasowo wstawi
 
 | Plik | Rola |
 | --- | --- |
-| `index.html` | Produkt: 92 stany (91 aplikacji + `landing-default`), tryby `capture` i `user_preview`; zawiera kod strony WWW do publikacji (wygląd Porcelana, treść jak w RC11 poza Amelią Earhart) |
-| `catalog.html` | Katalog komponentów (51 `component_id`); nowy wpis „Jakość głosu, głosy do pobrania i zgoda” w sekcji wyboru głosu |
-| `prototype-manifest.json` | Manifest v3; 93 wpisy `states[]` (z `catalog`) |
+| `index.html` | Produkt (R13-RC1): 95 stanów (94 aplikacji + `landing-default`), tryby `capture` i `user_preview`; zawiera kod strony WWW do publikacji (wygląd Porcelana, treść jak w RC11 poza Amelią Earhart) |
+| `catalog.html` | Katalog komponentów (R13-RC1: 53 `component_id`, nowa sekcja §13 Język aplikacji); nowy wpis „Jakość głosu, głosy do pobrania i zgoda” w sekcji wyboru głosu |
+| `prototype-manifest.json` | Manifest v3; 96 wpisów `states[]` (z `catalog`) |
 | `responsive-spec.md` | Specyfikacja responsywności (nowy §5.21) |
-| `assets/fixtures.json` | 92 wpisy; 6 nowych `fx-wizard-voice-*` |
+| `assets/fixtures.json` | 95 wpisów; R13-RC1: 3 nowe `fx-ui-language-*` |
 | `assets/voice_help/*.png` | bez zmian |
 | `changelog.md` | Zmiany R12-RC1 (wygląd Porcelana, tabela B, poprawki po uwagach Lidera 2026-11-15), historia |
 | `checksums.sha256` | SHA-256 pozostałych 9 plików |

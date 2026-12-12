@@ -1,5 +1,177 @@
 {
   "fixtures": {
+    "fx-ui-language-select": {
+      "data": {
+        "variantPopoverOpen": false,
+        "newConvoConfirmOpen": false,
+        "adStage": null,
+        "profileError": null,
+        "composerMode": "idle",
+        "composerText": "",
+        "sampleVoiceId": null,
+        "sampleFailedId": null,
+        "ttsPlaying": null,
+        "variantGate": null,
+        "chatVariantNote": null,
+        "correctionOpen": true,
+        "chatFlow": "happy",
+        "pendingCharIdx": null,
+        "learnerPopoverOpen": false,
+        "profileEdit": false,
+        "learnerBeforeEdit": null,
+        "feedbackKind": "correction",
+        "sentText": null,
+        "turnsDone": 0,
+        "profileEditField": null,
+        "levelDraft": null,
+        "tr": {},
+        "finishConfirmOpen": false,
+        "moreOpen": false,
+        "training": null,
+        "trainingReturn": null,
+        "addVoicesOpen": null,
+        "screen": "uiLanguage",
+        "appConfig": {
+          "variant": null,
+          "micDone": false,
+          "sttDone": {
+            "US": false,
+            "UK": false
+          },
+          "voices": {
+            "US_F": null,
+            "US_M": null,
+            "UK_F": null,
+            "UK_M": null
+          }
+        },
+        "uiLanguage": "pl",
+        "deviceLanguage": "pl",
+        "uiLangMenuOpen": false
+      }
+    },
+    "fx-ui-language-select-de": {
+      "data": {
+        "variantPopoverOpen": false,
+        "newConvoConfirmOpen": false,
+        "adStage": null,
+        "profileError": null,
+        "composerMode": "idle",
+        "composerText": "",
+        "sampleVoiceId": null,
+        "sampleFailedId": null,
+        "ttsPlaying": null,
+        "variantGate": null,
+        "chatVariantNote": null,
+        "correctionOpen": true,
+        "chatFlow": "happy",
+        "pendingCharIdx": null,
+        "learnerPopoverOpen": false,
+        "profileEdit": false,
+        "learnerBeforeEdit": null,
+        "feedbackKind": "correction",
+        "sentText": null,
+        "turnsDone": 0,
+        "profileEditField": null,
+        "levelDraft": null,
+        "tr": {},
+        "finishConfirmOpen": false,
+        "moreOpen": false,
+        "training": null,
+        "trainingReturn": null,
+        "addVoicesOpen": null,
+        "screen": "uiLanguage",
+        "appConfig": {
+          "variant": null,
+          "micDone": false,
+          "sttDone": {
+            "US": false,
+            "UK": false
+          },
+          "voices": {
+            "US_F": null,
+            "US_M": null,
+            "UK_F": null,
+            "UK_M": null
+          }
+        },
+        "uiLanguage": "de",
+        "deviceLanguage": "pl",
+        "uiLangMenuOpen": false
+      }
+    },
+    "fx-ui-language-menu-open": {
+      "data": {
+        "variantPopoverOpen": false,
+        "newConvoConfirmOpen": false,
+        "adStage": null,
+        "profileError": null,
+        "composerMode": "idle",
+        "composerText": "",
+        "sampleVoiceId": null,
+        "sampleFailedId": null,
+        "ttsPlaying": null,
+        "variantGate": null,
+        "chatVariantNote": null,
+        "correctionOpen": true,
+        "chatFlow": "happy",
+        "pendingCharIdx": null,
+        "learnerPopoverOpen": false,
+        "profileEdit": false,
+        "learnerBeforeEdit": null,
+        "feedbackKind": "correction",
+        "sentText": null,
+        "turnsDone": 0,
+        "profileEditField": null,
+        "levelDraft": null,
+        "tr": {},
+        "finishConfirmOpen": false,
+        "moreOpen": false,
+        "training": null,
+        "trainingReturn": null,
+        "addVoicesOpen": null,
+        "screen": "chat",
+        "appConfig": {
+          "variant": "US",
+          "micDone": true,
+          "sttDone": {
+            "US": true,
+            "UK": false
+          },
+          "voices": {
+            "US_F": {
+              "id": "us-f-ava",
+              "name": "Ava",
+              "q": "enhanced"
+            },
+            "US_M": {
+              "id": "us-m-evan",
+              "name": "Evan",
+              "q": "enhanced"
+            },
+            "UK_F": null,
+            "UK_M": null
+          }
+        },
+        "selectedIdx": 1,
+        "learner": {
+          "name": "Anna",
+          "age": 34,
+          "level": "intermediate"
+        },
+        "profileStep": null,
+        "chatStep": 0,
+        "chatOpenedViaContinue": false,
+        "chatFreshStart": false,
+        "timeLeft": {
+          "status": "known",
+          "min": 112
+        },
+        "uiLanguage": "pl",
+        "deviceLanguage": "pl",
+        "uiLangMenuOpen": true
+      }
+    },
     "fx-welcome": {
       "data": {
         "variantPopoverOpen": false,

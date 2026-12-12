@@ -1,6 +1,6 @@
-# VirtualTutor V4 - responsive-spec R10 (R12-RC3)
+# VirtualTutor V4 - responsive-spec R10 (R13-RC1)
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC2` (R12-RC3 zmienia wyłącznie sposób ładowania: zdjęcia w `assets/tutors/`, jedno pobranie `index.html`; układ i wygląd jak w R12-RC2) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` (R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
 - **Target (R10):** `target_id` = `targets[].target_id`. W `mode=capture` klasa układu (§2) wynika z `targets[].width` jawnego targetu, nie z okna przeglądarki; środowisko capture ustawia viewport na `targets[].width × height` targetu.
 - **Zakres R9:** (1) `advertisement-screen` pełnoekranowy (§5.13); (2) komponenty dynamiczne z regułami ruchu i klatką capture (§5.16); (3) własne ikony SVG zamiast znaków Unicode/emoji (§5.17); (4) usunięte wejście ekranu (fade 0,4–0,5 s). Pozostała geometria, kolejność, widoczność i minima bez zmian względem R8-RC2. `capture_surface` bez zmian (§1.1).
 - **Targety:** `targets[]` manifestu zawiera pięć targetów produktu (`target_id`, `width`, `height`).
@@ -34,7 +34,7 @@ Przedmiotem porównania aplikacji z prototypem jest powierzchnia robocza produkt
 | `galaxy-s20` | `compact` | **360 × 800** | Cały ekran aplikacji; `product-surface` = 360 × 800. |
 | `iphone-16-pro-max` | `mobile` | **440 × 956** | Cały ekran aplikacji; `product-surface` = 440 × 956 (kolumna treści 440 px, poniżej progu 560 px). |
 
-- **Anchor:** `element.product-work-surface`, selektor `[data-element-id="element.product-work-surface"]`. W każdym z 85 stanów (`index.html?mode=capture&state={state_id}&target={target_id}`) jest dokładnie jeden. Ma `position: fixed; top: 0; left: 0` i szerokość oraz wysokość ustawione z `targets[].width × height` targetu. Jest przezroczysty, bez ramki, z `pointer-events: none` i `aria-hidden="true"`. Po zakończeniu renderu ma `data-prototype-ready="true"`. Nie przyjmuje fokusu i nie ma treści ani akcji. Nie jest komponentem ani elementem UI produktu, więc nie ma go w katalogu komponentów. Jego rozmiar wynika z `targets[]` manifestu v3.
+- **Anchor:** `element.product-work-surface`, selektor `[data-element-id="element.product-work-surface"]`. W każdym stanie produktu (R13-RC1: 95) (`index.html?mode=capture&state={state_id}&target={target_id}`) jest dokładnie jeden. Ma `position: fixed; top: 0; left: 0` i szerokość oraz wysokość ustawione z `targets[].width × height` targetu. Jest przezroczysty, bez ramki, z `pointer-events: none` i `aria-hidden="true"`. Po zakończeniu renderu ma `data-prototype-ready="true"`. Nie przyjmuje fokusu i nie ma treści ani akcji. Nie jest komponentem ani elementem UI produktu, więc nie ma go w katalogu komponentów. Jego rozmiar wynika z `targets[]` manifestu v3.
 - Anchor nie zmienia układu ani wyglądu (jest poza przepływem, bez tła). `product-surface` pozostaje selektorem stanu (`data-screen-id`, `data-state-id`, `data-fixture-id`).
 - W `mode=user_preview` anchor jest wewnątrz ramki produktu (`mode=capture`) o rozmiarze targetu. `preview-profile` i pasek wyboru stanu leżą poza nim.
 
@@ -238,6 +238,31 @@ Wysokość strony (sprawdzona, z przykładami chromu): 1440 → 6392 px; 393 →
 - **`voice-basic-consent`:** pod listą i podpowiedzią przewijania, nad `voice-listen-note`; szerokość jak lista (`max-width: 560px`). Padding 12/16/4, promień `--radius-container-sm`, tło `#fbf6ef`, obramowanie `#e3d6c4`. Wiersz akcji `flex-wrap` (gap 0/20): pole `role="checkbox"` i link, oba min. 44 px. Widoczny tylko przy zaznaczonym głosie Podstawowym.
 - **`voice-confirm` zablokowany:** `aria-disabled="true"`, krycie 0,45, kursor domyślny; geometria bez zmian.
 - **Kontrast:** plakietki Premium `#2f6b45`/`#dcefe2` 5,3:1, Rozszerzony `#1f5053`/`#e0f3f4` 7,9:1, Podstawowy `#50565e` na tle wiersza `#fefbf8` 7,2:1; tekst zgody `#1b1f27`/`#fbf6ef` 15,4:1, link `#286265`/`#fbf6ef` 6,5:1; ramka pola wyboru `#8a8f96` 3,2:1 (element interfejsu).
+
+### 5.22 `ui-language-picker` - ekran `ui-language`, stany `ui-language-select`, `ui-language-select-de` (R13-RC1, brief 015)
+Pierwszy ekran pierwszego uruchomienia, przed `welcome`. `top-header` tylko ze znakiem VIRTUALTUTOR (bez `Wstecz`, bez wiersza pigułek).
+
+| Oś | `wide` | `mobile` | `compact` |
+| --- | --- | --- | --- |
+| Kolumny | Kolumna 1180 px, margines 48 px. Dwie kolumny ekranu: opis 340 px \| odstęp 56 px \| wybór (reszta, ok. 688 px). Siatka wyboru 3 × `minmax(0,1fr)`, gap 8. | Jedna kolumna `min(100%, 560px)`, margines 20 px. Siatka 2 × `minmax(0,1fr)`, gap 8. | jw., margines 16 px. |
+| Kolejność | Opis: medalion 60 px → kicker → tytuł (Instrument Serif 38 px) → akapit → karta „Język nauki” → `Dalej`. Wybór: „Z ustawień systemu” (1 pozycja) → „Wszystkie języki” (30 pozycji). Obie kolumny wyśrodkowane w pionie. | Opis wyśrodkowany (medalion 52 px, tytuł 30 px) → karta „Język nauki” → obie sekcje wyboru → `Dalej` w stopce. | jw., tytuł 28 px. |
+| Widoczność | Wszystkie elementy widoczne bez przewijania (900 px). | jw. | jw. |
+| Scroll | Brak. | Jeden pionowy obszar przewijania (opis + siatka). Stopka z `Dalej` przyklejona do dołu: tło `rgba(244,239,230,.92)` z rozmyciem 10 px, linia `#e1d8c8`, padding 12/20/16 + safe area. Brak przewijania w bok. | jw., padding boczny 16. |
+| Minima | Pozycja 44 px, `Dalej` 52 px (min. 220 px szer.). Nazwa języka zawija się tylko na granicy słowa (bez obcinania). | Pozycja 48 px, `Dalej` 100% szer., 52 px. | jw. |
+
+- **Pozycja:** tło `#fdfbf7`, ramka 1,5 px `#e1d8c8`, promień 12, nazwa 14/600, krążek 20 px (ramka `#a39b8b`). Zaznaczona: tło `#f1ebe0`, ramka i krążek `#1d1a16`, ptaszek `#fdfbf7`. Każda nazwa ma swój `lang` (kroje z §6 / R12 dla pism niełacińskich).
+- **Język tekstów ekranu** = wybrany język (`lang` na `ui-language-screen`). Prototyp ma teksty pl i de; inny wybór zaznacza pozycję, a teksty zostają w ostatnim przygotowanym języku. Aplikacja używa ARB wybranego języka.
+- **Wstępny wybór** = język z ustawień systemu (fixture: `deviceLanguage: "pl"`). Pozycja systemowa jest tylko w sekcji „Z ustawień systemu”, nie powtarza się w siatce.
+
+### 5.23 `ui-language-menu` - wybór języka w pasku rozmowy, stan `ui-language-menu-open` (R13-RC1, brief 015)
+Wyzwalacz `ui-language-pill` jest w wierszu pigułek `top-header` zawsze wtedy, gdy jest `variant-pill` (rozmowa, zakończona rozmowa, wybór tutora po onboardingu). Kolejność: `variant-pill` → `voice-change-entry` (tylko rozmowa) → `ui-language-pill`.
+
+| Oś | `wide` | `mobile` / `compact` |
+| --- | --- | --- |
+| Wiersz pigułek | Jeden wiersz wyśrodkowany, gap 10. | Jeden wiersz na wszystkich 4 profilach telefonu przy nazwie „Polski” (galaxy-s20: 135 + 76 + 100 px + 2 × 10 = 331 px przy szerokości 360 px; wiersz nie ma marginesów bocznych). Dłuższa nazwa (np. „Português (Portugal)”) przenosi wyzwalacz do drugiego wiersza (`flex-wrap`, gap 10), wyśrodkowanego. Bez obcinania i bez przewijania w bok. |
+| Wyzwalacz | Wysokość 32 px, padding 5/12/5/10, glob 15 px, nazwa 12,5/600, chevron 12 px; tło `#fdfbf7`, ramka `#cfc3ad`. Odróżnienie od odmiany: jasna karta + glob (język aplikacji) wobec beżowej pigułki z flagą (język nauki). | jw.; obszar trafienia 44 px (ujemny margines pionowy 6 px, układ wiersza bez zmian). |
+| Lista | Popover 6 px pod wyzwalaczem, wyśrodkowany względem niego, szerokość 600 px; nagłówek (glob 28 px, „Język aplikacji”, objaśnienie) + linia + siatka 3 kolumn; wiersze 40 px. Wysokość z treści (ok. 560 px), maks. wysokość targetu − 150 px; na mac-wide bez przewijania. | Popover 6 px pod wierszem pigułek, na szerokość kolumny (lewo/prawo 20 px, compact 16 px); siatka 2 kolumn, wiersze 44 px. Maks. wysokość = wysokość targetu − 132 px (galaxy-s20: 668 px), przewijanie pionowe wewnątrz listy (`overscroll-behavior: contain`). Bez arkusza i przyciemnienia (jak §5.4). |
+| Zamykanie | Wybór pozycji, ponowny klik wyzwalacza, `Esc`; fokus wraca do wyzwalacza. Otwarcie listy zamyka `variant-popover` i odwrotnie. | jw. |
 
 ## 6. Typografia zmieniana responsywnie
 

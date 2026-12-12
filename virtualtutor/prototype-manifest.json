@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3",
+  "revision_id": "VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1",
   "id_migrations": [],
   "targets": [
     {
@@ -35,6 +35,14 @@
       "fixture_id": "fx-welcome",
       "capture_document": "catalog.html",
       "capture_mode": "catalog-document"
+    },
+    {
+      "state_id": "ui-language-select",
+      "fixture_id": "fx-ui-language-select"
+    },
+    {
+      "state_id": "ui-language-select-de",
+      "fixture_id": "fx-ui-language-select-de"
     },
     {
       "state_id": "welcome",
@@ -363,6 +371,10 @@
     {
       "state_id": "variant-popover-open",
       "fixture_id": "fx-variant-popover-open"
+    },
+    {
+      "state_id": "ui-language-menu-open",
+      "fixture_id": "fx-ui-language-menu-open"
     },
     {
       "state_id": "wizard-voice-change-only",
