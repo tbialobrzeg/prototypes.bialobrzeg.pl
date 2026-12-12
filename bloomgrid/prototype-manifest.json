@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r9.7",
+  "revision_id": "r9.8",
   "id_migrations": [
     {
       "from": "element.home.new-game",

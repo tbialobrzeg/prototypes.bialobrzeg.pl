@@ -1039,19 +1039,20 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-surface[data-layout=phone-merged] .bg-play{grid-template-rows:calc(58px + var(--score-gap,4px)) auto}
 
 /* ===================== r9: poziomy z celem, etap 1 (Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10) ===================== */
-/* component.board-cell — teren poziomu. Ziemia (data-ground=soil): ciepły brąz z bruzdami; zazielenione pole (grass): próbka T-4
+/* component.board-cell — teren poziomu. r9.8: ziemia i darń leżą w dołku pustego pola (obręcz z cell-empty.webp pod spodem). Ziemia (data-ground=soil): sucha szarobrązowa z siatką spękań (T-5 wariant B); zazielenione pole (grass): próbka T-4
    wybrana na powierzchni (data-grass a | b | c; domyślnie c — wybór Tomasza T-4, 2026-12-11). Kafel i przeszkoda zakrywają teren. */
-.bg-surface,.bg-surface[data-grass=c],[data-grass=c]{--grass:url(levels/grass-c.svg)}
+.bg-surface,.bg-surface[data-grass=c],[data-grass=c]{--grass:url(levels/grass-c.svg?v=r98)}
 .bg-surface[data-grass=a],[data-grass=a]{--grass:url(levels/grass-a.svg)}
-.bg-cell[data-ground=soil][data-variant=empty]{background:url(levels/soil.svg?v=r92b) center/100% 100% no-repeat}
-.bg-cell[data-ground=grass][data-variant=empty]{background:var(--grass) center/100% 100% no-repeat}
+.bg-cell[data-ground=soil][data-variant=empty]{background:url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
+.bg-cell[data-ground=grass][data-variant=empty]{background:var(--grass) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
 /* Próbka B: zazielenione pole odsłania fragment malowanej mapy ogrodu (raster istniejącej mapy), jedno wspólne płótno pod całą planszą. */
 .bg-surface[data-grass=b] .bg-cell[data-ground=grass][data-variant=empty]{
   background-image:linear-gradient(rgba(20,40,10,.10),rgba(20,40,10,.10)),var(--reveal,url(lands/garden-dawn-meadow.webp));
   background-size:100% 100%,auto calc(8 * (var(--cell) + var(--gap)));
   background-position:0 0,calc(var(--cx) * -1 * (var(--cell) + var(--gap)) - var(--reveal-x,180px)) calc(var(--cy) * -1 * (var(--cell) + var(--gap)));
   background-repeat:no-repeat;box-shadow:inset 0 0 0 1.5px rgba(16,36,8,.55),inset 0 2px 4px rgba(255,255,220,.25)}
-.bg-cell[data-variant=obstacle]{background:var(--obst) center/100% 100% no-repeat;border-radius:0}
+/* r9.8: przeszkoda stoi na planszy jak klocek — cień rzucony (ten sam co kafel w próbkach T-5). */
+.bg-cell[data-variant=obstacle]{background:var(--obst) center/100% 100% no-repeat;border-radius:0;filter:drop-shadow(0 2px 1.5px rgba(10,4,0,.55)) drop-shadow(0 0 1px rgba(10,4,0,.5))}
 .bg-cell[data-color=brick]{--obst:url(levels/brick.svg?v=r93)}
 .bg-cell[data-color=stone]{--obst:url(levels/stone.svg)}
 .bg-cell[data-color=stone-cracked]{--obst:url(levels/stone-cracked.svg)}
@@ -1342,3 +1343,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 [data-layout=landscape] .bg-lmap-play{bottom:10px}
 .bg-lmap-play .bg-btn{min-width:230px;white-space:nowrap;box-shadow:0 6px 16px rgba(10,6,2,.45)}
 [data-layout=landscape] .bg-lmap-play .bg-btn{min-height:44px;padding-top:6px;padding-bottom:6px}
+
+/* r9.8: ilustracje przeszkód na karcie nowości z tym samym cieniem co przeszkoda na planszy. */
+.bg-goalcard-new img{filter:drop-shadow(0 2px 1.5px rgba(10,4,0,.55)) drop-shadow(0 0 1px rgba(10,4,0,.5))}

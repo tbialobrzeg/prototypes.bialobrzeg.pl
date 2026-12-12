@@ -1,5 +1,21 @@
 # Changelog
 
+## r9.8 „Sucha ziemia w dołku” (2026-12-12)
+
+- Rewizja bazowa: `r9.7` (HEAD d125ba6). Rewizja docelowa: `r9.8`.
+- Wejście: Tomasz 2026-12-12 wybrał wariant B ziemi (T-5, próbki `tmp/r9/s17/probki-ziemi.png`); darń ożywionego pola zostaje wariantem C (T-4).
+- **Ziemia** (`assets/levels/soil.svg`): sucha szarobrązowa ziemia z siatką spękań (próbka B, skrypt z ziarnem 3) na dnie dołka pustego pola.
+  - Dno 82×80, rx 16, ta sama obręcz z `img/cell-empty.webp` pod spodem (druga warstwa tła w CSS).
+  - Cień wewnętrzny u góry i po bokach oraz cienki ciemny kontur: pole jest wklęsłe, nie wypukłe jak dawny kopczyk r9.2.
+- **Ożywione pole** (`assets/levels/grass-c.svg`): darń i mech z kiełkiem pośrodku, wygląd bez zmian. Leży w tym samym dołku: obręcz, głębokość, cień wewnętrzny i kontur jak w polu ziemi. Warianty A i B trawy (tylko `probki.html`) bez zmian.
+- **Przeszkody** (cegła, Kamień, pęknięty Kamień, `.bg-cell[data-variant=obstacle]`): cień rzucony jak pod klockiem (`filter: drop-shadow(...)`). Ten sam cień mają ilustracje cegły i Kamienia na karcie nowości (`.bg-goalcard-new img`).
+- **Legendy i ilustracje:**
+  - ikona celu „Ożyw pola ziemi” (`SPROUT`, karta celu i licznik): kopczyk w barwie nowej ziemi ze spękaniami;
+  - ilustracja nowości „kształt planszy” (`BG.NOVELTY_ART.shape`): pole w barwie nowej ziemi;
+  - opisy w `catalog.html` (component.board-ground) i `probki.html`.
+- Bez zmian: ID, stany, manifest poza `revision_id`; `--soil` (listwa i szczeliny planszy) zostaje. Pamięć podręczna zasobów: `?v=r98`.
+- Kontrola: `tmp/r9/s13/quick2.cjs` na wszystkich stanach `game.level-*` × 10 targetów: 400 par, 0 problemów (receipt 2719). Zrzuty fragmentów planszy poziomów 7 i 9 (1:1 i 2×): `tmp/r9/s18/poziom-{7,9}-{1,2}x.png`. Skrypt `tmp/r9/s18/fragmenty.mjs` dokłada w przeglądarce 2 pola ożywione i 2 klocki z makiem, a w poziomie 9 jeden pęknięty Kamień, żeby na jednym kadrze były wszystkie tereny.
+
 ## r9.7 „Wyjaśnienie czeka na Dalej, mapa do oglądania” (2026-12-12)
 
 - Rewizja bazowa: `r9.6` (HEAD dc5e8ba). Rewizja docelowa: `r9.7`.

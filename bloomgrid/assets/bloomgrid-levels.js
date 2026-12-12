@@ -15,9 +15,10 @@
   function cls(n) { return n === 1 ? 'one' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'few' : 'many'; }
 
   /* ===== Ikony (SVG ręczne, w stylu kafli: gradient, połysk, ciemny obrys) ===== */
-  var SPROUT = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="gs-s" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#A46A3C"/><stop offset="1" stop-color="#5F3519"/></radialGradient>' +
+  /* r9.8: kopczyk ikony ożywiania w barwie ziemi T-5 B (sucha szarobrązowa ze spękaniami). */
+  var SPROUT = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="gs-s" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#8A7560"/><stop offset="1" stop-color="#5E4C3C"/></radialGradient>' +
     '<linearGradient id="gs-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B6E36E"/><stop offset="1" stop-color="#4E9A2A"/></linearGradient></defs>' +
-    '<ellipse cx="24" cy="36" rx="20" ry="9" fill="url(#gs-s)" stroke="#3A1F0C" stroke-width="2"/><path d="M8 35c6-2 12 1 18-1s10-2 14 0" stroke="#3E2210" stroke-width="2" fill="none" opacity=".6"/>' +
+    '<ellipse cx="24" cy="36" rx="20" ry="9" fill="url(#gs-s)" stroke="#2A1C10" stroke-width="2"/><path d="M10 37l5-2 3 3M30 33l4 3 5-1M20 41l4-2" stroke="#3A2C20" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>' +
     '<path d="M24 35c0-7 .4-12 1-17" stroke="#3E7A20" stroke-width="3" fill="none" stroke-linecap="round"/>' +
     '<path d="M25 21c-8 1-13-3-15-9 7-1 13 2 15 9z" fill="url(#gs-l)" stroke="#264F12" stroke-width="1.6"/><path d="M25.4 18c3.5-7 9.5-9.5 15.5-8-1.8 7-8 9.5-15.5 8z" fill="url(#gs-l)" stroke="#264F12" stroke-width="1.6"/>' +
     '<path d="M14 13c3 0 6 2 8 5" stroke="#E6F7C2" stroke-width="1.4" fill="none" opacity=".8"/></svg>';
@@ -129,7 +130,7 @@
      r9.7 (Q-N4-35, Tomasz: „ekran wyjaśniający coś nie może znikać […], musi być button dalej”): karta z drugim wierszem — historią (poziom 1)
      albo nowością (3, 6, 7, 9) — nie zamyka się sama ani stuknięciem w tło, tylko przyciskiem „Dalej” (element.game.level-goal-card.next,
      fokus po pokazaniu, Enter i spacja); bez wskazówki „Stuknij, aby zacząć”. Zamknięcie przyciskiem — ten sam przelot ikony do licznika. */
-  BG.NOVELTY_ART = { shape: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2F140B"/><path d="M14 4h20v10h10v20H34v10H14V34H4V14h10z" fill="#5E321B" stroke="#E9C98E" stroke-width="2"/></svg>',
+  BG.NOVELTY_ART = { shape: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2F140B"/><path d="M14 4h20v10h10v20H34v10H14V34H4V14h10z" fill="#6B5846" stroke="#E9C98E" stroke-width="2"/><path d="M14 20l4 3 1 5M30 26l4-2 2 4M22 36l3-2" stroke="#3A2C20" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
     brick: '<img src="assets/levels/brick.svg?v=r93" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">' };
   BG.levelGoalCard = function (o) {
     var S = o.S, d = o.data, goal = o.goal, p = 'element.game.level-goal-card';

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — katalog komponentów r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r97">
-<script src="assets/bloomgrid-rules.js?v=r97"></script>
-<script src="assets/bloomgrid-ui.js?v=r97"></script>
-<script src="assets/bloomgrid-levels.js?v=r97"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r98">
+<script src="assets/bloomgrid-rules.js?v=r98"></script>
+<script src="assets/bloomgrid-ui.js?v=r98"></script>
+<script src="assets/bloomgrid-levels.js?v=r98"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -200,8 +200,8 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       var cell = function (o, label, note) { return spm(label, note, h('div', { style: { '--cell': '64px', position: 'relative', width: '64px', height: '64px' } }, (function () { var c = BG.cell({}); c.setAttribute('data-variant', o.v); if (o.g) c.setAttribute('data-ground', o.g); if (o.c) c.setAttribute('data-color', o.c); return c; })())); };
       var grass = function (v) { return h('div', { 'data-grass': v, style: { display: 'flex', gap: '8px' } }, cell({ v: 'empty', g: 'grass' }, 'trawa ' + v.toUpperCase(), ''), null); };
       root.append(section('component.board-ground', 'Teren i przeszkody planszy (r9, Q-N4-6, Q-N4-7, Q-N4-8)',
-        'Pole ma teren (<code>data-ground</code>): ziemia (zaorane grudki — faktura, nie tylko kolor) albo darń po ożyciu (r9.4: po pełnej linii płatki opadają na ziemię, ziemia ożywa z mchem i kiełkiem; razem ok. 1,6 s). Przeszkody (<code>data-variant="obstacle"</code>): cegła (terakota, kruszy ją 1 linia), Kamień (pęka po 1., kruszy się po 2. linii). Pola poza kształtem planszy (<code>void</code>) nie istnieją: bez podglądu i podświetlenia, obrys w tej samej ramie.',
-        [['Trawa — próbki', 'A: trawa z kwiatkami, ciemniejsza od kafli; B: odsłonięty fragment malowanego tła ogrodu; C: darń z kiełkiem. Do wyboru przez Tomasza na <a href="probki.html">probki.html</a>.'],
+        'Pole ma teren (<code>data-ground</code>): ziemia (r9.8, wybór Tomasza T-5 B: sucha szarobrązowa z siatką spękań na dnie dołka pustego pola — ta sama obręcz, głębokość i cień wewnętrzny) albo darń po ożyciu (T-4 C: darń i mech z kiełkiem pośrodku, osadzona w tym samym dołku) (r9.4: po pełnej linii płatki opadają na ziemię, ziemia ożywa z mchem i kiełkiem; razem ok. 1,6 s). Przeszkody (<code>data-variant="obstacle"</code>, r9.8: z cieniem rzuconym jak klocek): cegła (terakota, kruszy ją 1 linia), Kamień (pęka po 1., kruszy się po 2. linii). Pola poza kształtem planszy (<code>void</code>) nie istnieją: bez podglądu i podświetlenia, obrys w tej samej ramie.',
+        [['Trawa — próbki', 'A: trawa z kwiatkami, ciemniejsza od kafli; B: odsłonięty fragment malowanego tła ogrodu; C: darń z kiełkiem — wybrana (T-4, domyślna; r9.8 w dołku). Porównanie na <a href="probki.html">probki.html</a>.'],
          ['Linia', 'Przeszkoda zajmuje pole i liczy się do pełnej linii. Pola void nie należą do linii.'],
          ['Stany', '<code>game.level-progress</code>, <code>game.level-greened</code>, <code>game.level-grass-b</code>, <code>game.level-grass-c</code>, <code>game.level-stone-cracked</code>, <code>game.level-3</code>, <code>game.level-10</code>.']],
         [cell({ v: 'empty', g: 'soil' }, 'ziemia', ''), h('div', { 'data-grass': 'a' }, cell({ v: 'empty', g: 'grass' }, 'trawa A', '')), h('div', { 'data-grass': 'c' }, cell({ v: 'empty', g: 'grass' }, 'trawa C', '')),
