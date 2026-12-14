@@ -187,20 +187,20 @@
   function lv(n, role, goal, bag, ground, board, extra) { return Object.assign({ n: n, role: role, goal: goal, bag: bag, ground: ground, board: board }, extra || {}); }
   var E8 = ['........', '........', '........', '........', '........', '........', '........', '........'];
   var FLOWER_VOID = ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'];
-  var HEART = ['x..xx..x', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx', 'xxxxxxxx'];
   var LEVELS = [
-    lv(1, 'intro', { kind: 'green', n: 16 }, 0, ['........', '........', '........', 'ssssssss', 'ssssssss', '........', '........', '........'], E8,
+    lv(1, 'intro', { kind: 'green', n: 16 }, 0, ['........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', '........'], E8, /* r9.9 (Q-BLG136-1 A): ziemia w rzędach 3–6 */
       { firstTray: [{ shape: 'line4-h', color: 'leaf' }, { shape: 'line4-h', color: 'sun' }, { shape: 'line4-h', color: 'poppy' }] }),
     lv(2, 'develop', { kind: 'green', n: 24 }, 30, ['.s....s.', '.s....s.', '.s....s.', '.ssssss.', '.ssssss.', '.s....s.', '.s....s.', '.s....s.'], E8),
-    lv(3, 'twist', { kind: 'green', n: 20 }, 30, ['xx.s..xx', 'x......x', '..ssss..', 's.ssss..', '..ssss.s', '..ssss..', 'x......x', 'xx..s.xx'], FLOWER_VOID, { novelty: 'shape' }),
+    lv(3, 'twist', { kind: 'green', n: 12 }, 22, /* r9.9 (Q-BLG136-2 B, Q-BLG136-5): cel 12 z 20 pól ziemi, worek 22 */ ['xx.s..xx', 'x......x', '..ssss..', 's.ssss..', '..ssss.s', '..ssss..', 'x......x', 'xx..s.xx'], FLOWER_VOID, { novelty: 'shape' }),
     lv(4, 'trial', { kind: 'green', n: 64 }, 40, ['ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], E8),
-    lv(5, 'feast', { kind: 'empty' }, 20, E8, ['........', '........', '........', 'p......d', 'llb.dsps', 'sdp.lbdl', 'bpsdl.pb', 'dlbps.sl']),
+    lv(5, 'feast', { kind: 'green', n: 24 }, 10, ['........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', /* r9.9 (Q-BLG136-3 A, Q-BLG136-5): ziemia pod kaflami w rzędach 4–7, cel „Ożyw 24 pola”, worek 10; Pusta grządka zostaje w Wolnej grządce i wyzwaniu */ '........', '........', 'p......d', 'llb.dsps', 'sdp.lbdl', 'bpsdl.pb', 'dlbps.sl']),
     lv(6, 'intro', { kind: 'color', colors: { poppy: 12 } }, 30, E8, E8, { novelty: 'color' }),
     lv(7, 'develop', { kind: 'green', n: 20 }, 30, ['.s....s.', 's.s..s.s', '.s.s....', '..s..s..', '..s..s..', '....s.s.', 's.s..s.s', '.s....s.'], ['........', '.B....B.', '..B.....', '........', '........', '.....B..', '.B....B.', '........'], { novelty: 'brick' }),
     lv(8, 'twist', { kind: 'color', colors: { poppy: 8, drop: 8 } }, 32, E8, ['........', '........', '........', '...BBB..', '...B.B..', '...BBB..', '........', '........']),
     lv(9, 'trial', { kind: 'green', n: 28 }, 34, ['ssssssss', 'ssssssss', '........', '........', '........', '........', '..ssssss', '..ssssss'], ['........', '........', '........', '...KK...', '...KK...', '........', '........', '........'], { novelty: 'stone' }),
-    lv(10, 'feast', { kind: 'green', n: 30 }, 36, HEART.map(function (r, y) { return r.split('').map(function (c, x) { return c === 'x' ? 'x' : (y === 0 || (y === 6) || (y === 1 && (x === 3 || x === 4)) || (y === 3 && (x === 1 || x === 6))) ? '.' : 's'; }).join(''); }),
-      ['x..xx..x', '...BB...', '........', '.B....B.', 'x......x', 'xx....xx', 'xxx..xxx', 'xxxxxxxx'], { novelty: null })
+    /* r9.9 (Q-BLG136-4 A, Q-BLG136-5): serce szersze o rząd (48 pól, 38 ziemi), cel 16, worek 13 */
+    lv(10, 'feast', { kind: 'green', n: 16 }, 13, ['x..xx..x', 'sss..sss', 'ssssssss', 's.ssss.s', 'ssssssss', 'xssssssx', 'xxssssxx', 'xxx..xxx'],
+      ['x..xx..x', '...BB...', '........', '.B....B.', '........', 'x......x', 'xx....xx', 'xxx..xxx'], { novelty: null })
   ];
   /* Ziemia: 's'; pole spoza kształtu: 'x' w warstwie terenu i planszy. */
   function parseGround(rows) {

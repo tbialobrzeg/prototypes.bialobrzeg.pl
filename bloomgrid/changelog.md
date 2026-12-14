@@ -1,5 +1,26 @@
 # Changelog
 
+## r9.9.1 „Tabliczka pod całym licznikiem kwiatów” (2026-12-14)
+
+- Rewizja bazowa: `r9.9`. Rewizja docelowa: `r9.9.1`.
+- Wejście: zgłoszenie Tomasza 2026-12-14 („nie zakrywa napisu”) i decyzja Reprezentanta produktu 2026-12-14 („Błąd licznika kwiatów”).
+- **Licznik kwiatów** (`component.score-display`, wariant `score`, układ szeroki): tabliczka leżała tylko pod cyframi i po zmianie etykiety na „Zakwitło kwiatów” / „Flowers bloomed” (r9.5) była węższa od etykiety (65 px wobec 114 px przy wyniku 0). Teraz wynik ma szerokość treści i jest wyśrodkowany w kolumnie, a tabliczka z reguły wspólnej (`inset: -4px -12px`) leży pod etykietą i cyframi z marginesem 12 px od szerszego z nich. Etykiety nie zmniejszamy, nie ucinamy i nie łamiemy.
+- Bez zmian: ID, stany, wariant `record`, układy telefonu (tam tabliczka już obejmowała całość). Pamięć podręczna zasobów: `?v=r991`.
+- Kontrola: `tmp/r9/s19/plaque.cjs` — stany `game.*` Wolnej grządki i wyzwania × mac-wide, iphone-standard i tablet-narrow, wynik ze stanu i 12 345: 254 pomiary, margines ≥ 12 px z obu stron (wynik w `tmp/r9/s19/plaque.txt`).
+
+## r9.9 „Grywalne poziomy 1, 3, 5 i 10” (2026-12-14)
+
+- Rewizja bazowa: `r9.8`. Rewizja docelowa: `r9.9`.
+- Wejście: pomiar grywalności BLG-136 (poziomy 1, 3, 5 i 10 poza progami) i decyzje Reprezentanta produktu Q-BLG136-1…5 (`tmp/tasks/BLG-136/specification.md`).
+- **Dane poziomów** (`LEVELS` w `assets/bloomgrid-rules.js`), te same co w aplikacji po BLG-136:
+  - poziom 1: ziemia w rzędach 3–6 (32 pola), cel bez zmian „Ożyw 16 pól ziemi”, bez worka;
+  - poziom 3: cel 12 z 20 pól ziemi, worek 22 (było 20 i 30);
+  - poziom 5: ziemia pod kaflami w rzędach 4–7, cel „Ożyw 24 pola ziemi”, worek 10 (było: Pusta grządka, worek 20). Pusta grządka zostaje w Wolnej grządce i wyzwaniu dnia; w etapie 1 żaden poziom jej nie ma;
+  - poziom 10: serce szersze o rząd (48 pól, 38 ziemi), cel 16, worek 13 (było 30 i 36).
+- **Katalog** (`catalog.html`, component.level-goal): okaz Pustej grządki jako wariant celu na planszy poziomu 5 i okaz poziomu 5 z nowym celem.
+- Bez zmian: ID, stany, komponenty i wygląd; zmieniają się tylko dane planszy, celu i worka. Pamięć podręczna zasobów: `?v=r99`.
+- Zrzuty przed i po (iphone-standard, mac-wide): `tmp/tasks/BLG-136/prototype-r9.9/`.
+
 ## r9.8 „Sucha ziemia w dołku” (2026-12-12)
 
 - Rewizja bazowa: `r9.7` (HEAD d125ba6). Rewizja docelowa: `r9.8`.

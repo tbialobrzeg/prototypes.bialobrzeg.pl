@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — katalog komponentów r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r98">
-<script src="assets/bloomgrid-rules.js?v=r98"></script>
-<script src="assets/bloomgrid-ui.js?v=r98"></script>
-<script src="assets/bloomgrid-levels.js?v=r98"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r991">
+<script src="assets/bloomgrid-rules.js?v=r991"></script>
+<script src="assets/bloomgrid-ui.js?v=r991"></script>
+<script src="assets/bloomgrid-levels.js?v=r991"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -167,11 +167,11 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       };
       root.append(section('component.level-goal', 'Licznik celu i worek nasion (r9, Q-N4-2)',
         'W poziomie z celem zastępuje duży wynik w nagłówku gry: ikona celu z liczbą tego, co zostało, i worek nasion z liczbą nasion. Wynik — mniejszy wiersz pod nimi (<code>element.game.score</code>, wariant <code>level</code>).',
-        [['Warianty celu', 'ożywienie ziemi — „Ożyw N pól ziemi” (kiełek w ziemi, liczba pól ziemi), Pusta grządka (pusta grządka, liczba kafli), kolory (mini-kafel koloru, liczba na kolor; poziom 8: mak i chaber). Spełniony cel: „' + S.goal_done + '” (<code>element.game.level-goal.done</code>).'],
+        [['Warianty celu', 'ożywienie ziemi — „Ożyw N pól ziemi” (kiełek w ziemi, liczba pól ziemi), Pusta grządka (pusta grządka, liczba kafli; r9.9: w etapie 1 żaden poziom jej nie ma, Q-BLG136-3), kolory (mini-kafel koloru, liczba na kolor; poziom 8: mak i chaber). Spełniony cel: „' + S.goal_done + '” (<code>element.game.level-goal.done</code>).'],
          ['Worek', '<code>element.game.seed-bag</code>: liczba nasion = klocki, które jeszcze przyjdą (z trójką). Przy ≤ 5 wariant <code>low</code>: czerwień i puls (w capture bez pulsu). Poziom 1 bez worka.'],
          ['Rola', 'Grupa z nazwą „' + S.goal_sr + '”; worek <code>aria-label</code> „' + BG.fmt(S.bag_sr, { n: 30, w: BG.plural(S, 30, 'seed') }) + '”. Zmiana licznika: krótki podskok liczby (bez dźwięku w prototypie).'],
          ['Stany', '<code>game.level-1</code>…<code>game.level-10</code>, <code>game.level-bag-low</code>, <code>game.level-goal-done</code>.']],
-        [goal(1, null, 'poziom 1', 'bez worka'), goal(2, null, 'poziom 2', 'ożywienie ziemi, worek 30'), goal(5, null, 'poziom 5', 'Pusta grządka'), goal(8, null, 'poziom 8', 'mak i chaber'), goal(7, function (st) { st.bag.placed = 26; }, 'worek ≤ 5', 'wariant low')]));
+        [goal(1, null, 'poziom 1', 'bez worka'), goal(2, null, 'poziom 2', 'ożywienie ziemi, worek 30'), goal(5, function (st) { st.goal = { kind: 'empty', tiles: st.board.filter(function (v) { return v !== null && v !== 'void'; }).length }; }, 'Pusta grządka', 'wariant celu; r9.9: w etapie 1 bez poziomu (Q-BLG136-3)'), goal(5, null, 'poziom 5', 'ożywienie ziemi pod kaflami, worek 10'), goal(8, null, 'poziom 8', 'mak i chaber'), goal(7, function (st) { st.bag.placed = 26; }, 'worek ≤ 5', 'wariant low')]));
       var card = function (n) { var st = lstate(n); var gc = BG.levelGoalCard({ S: S, data: BGRules.levelData(n), goal: st.goal, seeds: st.bag.size, still: true }); return box(gc.el, 360, 440); };
       root.append(section('component.level-goal-card', 'Karta celu (r9, Q-N4-3)',
         'Na początku każdej próby nad planszą: „Poziom n”, ikona i tekst celu, worek nasion, w poziomach 3, 6, 7 i 9 wiersz „' + S.novelty_head + '” (kształt, kolor, cegła, Kamień). Karta okna <a href="#component.panel">component.panel</a>.',
