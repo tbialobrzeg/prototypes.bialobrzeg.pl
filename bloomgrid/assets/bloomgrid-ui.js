@@ -1041,14 +1041,14 @@
 
   /* component.journey-map (r8; szkic mapy podróży 2026-11-28): ekran startowy — kraina, w której gracz jest, z jej mapy; ogrody przebyte (złoty znak
      z kwiatem), bieżący (pulsujący znak, ogrodnik na postoju — component.gardener), przyszłe pod mgłą krainy (component.place-fog land, te same
-     obłoki co w scenach) ze znakiem „?”. Pozycja z najwyższego osiągniętego poziomu (classicLevel). Pod mapą nazwa krainy, „Ogród n z 4 · nazwa”,
-     5 kropek poziomów ogrodu (ukończone, bieżący) i 4 kółka krain. Stuknięcie mapy = wejście do poziomu (jak „Kontynuuj” albo „Nowa gra”). */
+     obłoki co w scenach) ze znakiem „?”. Pozycja z najwyższego osiągniętego poziomu (classicLevel). Pod mapą nazwa krainy
+     i 4 kółka krain (r9.9.2: bez wiersza ogrodu i kropek — mapa pokazuje całą krainę, Reprezentant 2026-12-14). Stuknięcie mapy = mapa poziomów. */
   BG.journeyMap = function (o) {
     var S = o.S, pos = BG.journeyPos(o.world, o.level), land = pos.land, W = 1376, H = 768;
-    var gName = BG.gardenName(S, pos.garden), nG = o.world.lands.reduce(function (a, l) { return a + l.gardens.length; }, 0);
+    var nG = o.world.lands.reduce(function (a, l) { return a + l.gardens.length; }, 0);
     var el = h('button', { type: 'button', 'class': 'bg-jmap', 'data-element-id': o.elementId, 'data-component-id': 'component.journey-map', 'data-land': land.id, 'data-garden': pos.garden.id, 'data-level': String(o.level),
       'data-interaction-id': o.interactionId || null, 'data-action': o.interactionId ? 'tap' : null, 'data-expected-effect': o.expected || null,
-      'aria-label': BG.fmt(S.journey_sr, { land: BG.landTitle(S, land), n: pos.gardenIndex + 1, m: land.gardens.length, garden: gName }) });
+      'aria-label': BG.fmt(S.journey_sr, { land: BG.landTitle(S, land) }) });
     var view = h('div', { 'class': 'bg-jmap-view' });
     var map = h('div', { 'class': 'bg-jmap-world', style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + land.map.img + ')' } });
     land.gardens.forEach(function (g, k) {
@@ -1063,12 +1063,10 @@
     (land.decorFog || []).forEach(function (b) { map.append(BG.fog(b, 'land')); });
     map.append(h('span', { 'class': 'bg-jmap-gardener', style: { left: pos.garden.stop[0] + 'px', top: pos.garden.stop[1] + 'px' } }, BG.gardener({ frame: 3, label: false })));
     view.append(map);
-    var dots = h('span', { 'class': 'bg-jmap-places', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function (k) { return h('span', { 'class': 'bg-jmap-place' + (k < pos.places || o.gardenDone ? ' is-on' : k === pos.places ? ' is-next' : '') }); })); /* r9.1 (N3): o.gardenDone — ogród ukończony (po poziomie 10: 5/5 kropek) */
     var lands = h('span', { 'class': 'bg-jmap-lands', 'aria-hidden': 'true' }, o.world.lands.map(function (l, k) {
       return h('span', { 'class': 'bg-jmap-land is-' + l.id + (k < pos.landIndex ? ' is-done' : k === pos.landIndex ? ' is-current' : ''), title: BG.landName(S, l) }); }));
     var info = h('span', { 'class': 'bg-jmap-info' },
-      h('span', { 'class': 'bg-jmap-l1' }, h('span', { 'class': 'bg-jmap-land-name', 'data-element-id': o.elementId + '.land' }, BG.landTitle(S, land)), lands),
-      h('span', { 'class': 'bg-jmap-l2' }, h('span', { 'data-element-id': o.elementId + '.garden' }, BG.fmt(S.journey_garden, { n: pos.gardenIndex + 1, m: land.gardens.length, garden: gName })), dots));
+      h('span', { 'class': 'bg-jmap-l1' }, h('span', { 'class': 'bg-jmap-land-name', 'data-element-id': o.elementId + '.land' }, BG.landTitle(S, land)), lands));
     var head = h('span', { 'class': 'bg-jmap-head', 'data-element-id': o.elementId + '.head' }, BG.fmt(S.journey_head, { l: o.world.lands.length, g: nG }));
     el.append(head, view, info);
     /* Kadr: cała mapa krainy (widok ma jej proporcje), znaczniki i ogrodnik w stałym rozmiarze ekranowym (--inv). */
@@ -1079,7 +1077,6 @@
       var landEl = el.querySelector('.bg-jmap-land-name');
       var short = o.world.lands.some(function (l) { landEl.textContent = BG.landTitle(S, l); return !BG.fitLine(landEl, 13); });
       landEl.textContent = short ? BG.landName(S, land) : BG.landTitle(S, land); BG.fitLine(landEl, 13);
-      BG.fitLine(el.querySelector('.bg-jmap-l2 > span'), 11);
       var vw = view.clientWidth, vh = view.clientHeight; if (!vw) return;
       var k = Math.max(vw / W, vh / H);
       var cx = (pos.garden.at[0] + pos.garden.stop[0]) / 2, cy = (pos.garden.at[1] + pos.garden.stop[1]) / 2;

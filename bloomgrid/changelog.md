@@ -1,5 +1,16 @@
 # Changelog
 
+## r9.9.2 „Pod mapą krainy tylko kraina” (2026-12-14)
+
+- Rewizja bazowa: `r9.9.1`. Rewizja docelowa: `r9.9.2`.
+- Wejście: zgłoszenie Tomasza 2026-12-14 („na ekranie startowym krainy po pierwszym uruchomieniu nie ma sensu dawac opisu ogrodu 1 bo to planasza calej gry”) i decyzja Reprezentanta produktu 2026-12-14 („Podpis mapy ekranu startowego R-8.5”, wariant c).
+- **Mapa podróży ekranu startowego** (`component.journey-map`, `element.home.journey-map`): pod oknem z całą mapą krainy zostaje tytuł krainy i 4 kółka krain. Usunięty wiersz „Ogród k z 4 · <nazwa ogrodu>” i 5 kropek miejsc ogrodu, w każdym stanie. Gdzie jest gracz, pokazują znaki ogrodów i ogrodnik na mapie, a poziom — przycisk „Graj · Poziom n”; nazwa ogrodu i miejsca poziomów są na mapie poziomów (`journey.level-map`).
+- Nazwa dostępna mapy: „Podróż: <tytuł krainy>. Mapa poziomów.” / „Journey: <land title>. Level map.” (`journey_sr` w `assets/fixtures.json`).
+- **Usunięte ID:** `element.home.journey-map.garden` (wiersz ogrodu). Usunięte klasy `.bg-jmap-l2`, `.bg-jmap-places`, `.bg-jmap-place`.
+- Bez zmian: pozostałe ID, stany, okno mapy, nagłówek „Odkrywaj 4 krainy i 16 ogrodów”, reguła krótkiej nazwy krainy. Pamięć podręczna zasobów: `?v=r992`.
+- Fakt sprawdzony przy decyzji: obraz z domkiem w `home.first-run.en` (mac-wide) był chwilowy — w pierwszych ~2 s capture mapa stoi przed `layout()`; po ułożeniu okno pokazuje całą krainę (skala 0,4076, okno 560×312,6). Bez poprawki.
+- Kontrola: `tmp/r9/s13/quick2.cjs` na 13 stanach `home.*` × 10 targetów: 130 par, 0 problemów (receipt 2751). `tmp/r9/s20/shots.cjs`: zrzuty `home.first-run`, `home.first-run.en`, `home.journey-level-7`, `home.journey-level-21` × mac-wide i iphone-standard, nazwa dostępna i brak wiersza ogrodu sprawdzone w każdym.
+
 ## r9.9.1 „Tabliczka pod całym licznikiem kwiatów” (2026-12-14)
 
 - Rewizja bazowa: `r9.9`. Rewizja docelowa: `r9.9.1`.
