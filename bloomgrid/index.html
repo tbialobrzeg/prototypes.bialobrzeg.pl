@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r995">
-<script src="assets/bloomgrid-rules.js?v=r995"></script>
-<script src="assets/bloomgrid-ui.js?v=r995"></script>
-<script src="assets/bloomgrid-levels.js?v=r995"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r996">
+<script src="assets/bloomgrid-rules.js?v=r996"></script>
+<script src="assets/bloomgrid-ui.js?v=r996"></script>
+<script src="assets/bloomgrid-levels.js?v=r996"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -545,11 +545,14 @@
       saveBox.style.width = lr.width / k + 'px';
     }
     function blocked() { return !ctx.nav.live || !!overlay || !!crash || !!scene; }
+    var goalCardEl = null; /* r9.9.6: karta celu na ekranie (dom działa nad jej zasłoną) */
     var exit = BG.iconButton({
       elementId: 'element.game.exit', label: S.exit_label, icon: 'home', interactionId: 'interaction.game.exit', action: 'tap',
       /* Tomasz 2026-11-28: wyjście z wyzwania dnia nie kasuje podejścia — zapis jak w grze klasycznej, powrót tego samego dnia. */
-      expected: daily ? 'navigate home.daily-in-progress bez pytania; podejście wyzwania zapisane do powrotu tego samego dnia' : 'navigate home.resume-available bez pytania; gra zachowana do „' + S.continue + '” (R-3.5)',
-      onClick: function () { if (blocked()) return; ctx.nav.go(daily ? 'home.daily-in-progress' : 'home.resume-available'); }
+      expected: (daily ? 'navigate home.daily-in-progress bez pytania; podejście wyzwania zapisane do powrotu tego samego dnia' : 'navigate home.resume-available bez pytania; gra zachowana do „' + S.continue + '” (R-3.5)') +
+        (lvMode ? '; r9.9.6 (Q563, BLG-119 Q5): działa także w czasie karty celu (dom nad zasłoną karty), próba zapisana' : ''),
+      /* r9.9.6 (Reprezentant 2026-12-15, BLG-119 Q5, Q563): dom zawsze aktywny — także w czasie karty celu (karta z „Dalej” i bez); blokują go tylko awaria i scena. */
+      onClick: function () { if (!ctx.nav.live || !!crash || !!scene || (overlay && overlay !== goalCardEl)) return; ctx.nav.go(daily ? 'home.daily-in-progress' : 'home.resume-available'); }
     });
     /* r8: pauza (szkic Tomasza 2026-11-28) — pomarańczowa pigułka „Pauza” obok domu, w grze klasycznej i w wyzwaniu dnia. */
     var pauseBtn = BG.iconButton({ elementId: 'element.game.pause', variant: 'pause', icon: 'pause', label: S.pause_label, text: S.pause_label, interactionId: 'interaction.game.pause', action: 'tap',
@@ -846,8 +849,8 @@
       var wantCard = sc.goalCard || (ctx.nav.live && !sc.levelEnd && !sc.resumed && !sc.overlay && !sc.replay);
       if (wantCard) {
         var gc = BG.levelGoalCard({ S: S, data: BGRules.levelData(LVN), goal: state.goal, seeds: state.bag && state.bag.size ? state.bag.size : 0, still: !ctx.nav.live,
-          flyTo: function () { return goalApi.el.querySelector('.bg-goal-ic'); }, onClose: function () { if (overlay === gc.el) overlay = null; } });
-        surface.append(gc.el); overlay = gc.el;
+          flyTo: function () { return goalApi.el.querySelector('.bg-goal-ic'); }, onClose: function () { if (overlay === gc.el) overlay = null; goalCardEl = null; screen.classList.remove('is-goalcard'); } });
+        surface.append(gc.el); overlay = gc.el; goalCardEl = gc.el; screen.classList.add('is-goalcard');
       }
     }
     if (sc.aiming) game.aim(true);

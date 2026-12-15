@@ -1,5 +1,20 @@
 # Changelog
 
+## r9.9.6 „Worki aplikacji i dom nad kartą celu” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.5`. Rewizja docelowa: `r9.9.6`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-15 („BLG-119 »Karta celu«”, Q3 = A z poprawką, Q5 = A z warunkiem) i błąd prototypu znaleziony przy odbiorze BLG-117.
+- **Worki poziomów równe aplikacji** (`assets/bloomgrid-rules.js`, `LEVELS`; R-9.18, BLG-135/136): poziom 2 — 60, 4 — 54, 7 — 47, 8 — 26, 9 — 46 (było 30, 40, 30, 32, 34). Karty celu nowej próby pokazują teraz worek gry: `game.level-goal-card-novelty` „W worku 47 nasion”, `game.level-goal-card-colors` „W worku 26 nasion”; nagłówek świeżego `game.level-2` — 60.
+- **Stany w trakcie próby bez zmian widocznej liczby nasion** (`assets/fixtures.json`, `placed` zwiększone o przyrost worka): `game.level-progress`, `-greened`, `-grass-b`, `-grass-c` (16), `-green-replay`, `-praise` (18), `-bag-low` (4), `-7-resumed`, `-pause` (18), `-fail-almost`, `-fail-can`, `-step-bag` (0), `-fail-bag` (0), `-fail-space` (9), `-stone-cracked` (25), `-win-1` (3, ocena 1 jak dotąd), `-greened-wide` (28). Wyjątek: sekwencja wygranej poziomu 2 (`game.level-goal-done`, `-seed-bloom`, `-win`, pl i en) ma `placed` 32 (zostaje 28 z 60). Przy 14 z 60 ocena spadłaby z trzech na dwa kwiaty, a te stany pokazują wygraną z pełną oceną. W katalogu: wariant „worek ≤ 5” `placed` 43, opis poziomu 2 „worek 60”.
+- **Dom w czasie karty celu** (`element.game.exit`, `index.html`, `assets/bloomgrid.css`; Q563, warunek Q5): przycisk domu leży nad zasłoną karty (`.bg-screen.is-goalcard`: ekran bez izolacji na czas karty, dom `z-index:41`) i działa przy karcie z „Dalej” i bez. Wyjście zapisuje próbę (`home.resume-available`, „Graj · Poziom 7 · Kontynuuj”). Pauza i trójka nadal czekają na zamknięcie karty.
+- **Poziom 1 bez pigułki worka** (`component.level-goal`, `assets/bloomgrid.css`): `.bg-bag[hidden]{display:none}`. Wcześniej `display:flex` wygrywał z atrybutem `hidden`, więc obok celu stała pusta pigułka (`game.level-1`, `game.level-goal-card`).
+- Zdania nowości poziomów 3 i 9 bez zmian; wymaganie R-9.8 przejmuje je z prototypu (Q1 = B).
+- Bez zmian: ID, stany, teksty. Pamięć podręczna zasobów: `?v=r996`.
+- Kontrola:
+  - `tmp/r9/s13/quick2.cjs` na wszystkich stanach `game.level*` × `iphone-standard` i `mac-wide` (osobny przebieg na target): 80 par, 0 problemów;
+  - `tmp/r9/s23/check996.cjs` (oba targety): worek ukryty na poziomie 1, liczby worka jak wyżej, `elementFromPoint` w środku domu trafia w dom we wszystkich trzech stanach karty;
+  - `tmp/r9/s23/live996.cjs`: w podglądzie na żywo dom w czasie karty poziomu 7 prowadzi do `home.resume-available` z „Graj · Poziom 7 · Kontynuuj”.
+
 ## r9.9.5 „Etykieta planszy w kształcie” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.4`. Rewizja docelowa: `r9.9.5`.

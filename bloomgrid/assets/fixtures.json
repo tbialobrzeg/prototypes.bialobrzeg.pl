@@ -3065,7 +3065,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 14,
+     "placed": 44,
      "score": 64,
      "drops": 1
     },
@@ -3099,7 +3099,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 14,
+     "placed": 44,
      "score": 64,
      "drops": 1,
      "greened": [
@@ -3155,7 +3155,7 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 16,
+     "placed": 32,
      "score": 136,
      "levelEnd": "done"
     },
@@ -3189,7 +3189,7 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 16,
+     "placed": 32,
      "score": 136,
      "levelEnd": "bloom",
      "bloomShown": 5
@@ -3224,7 +3224,7 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 16,
+     "placed": 32,
      "score": 136,
      "levelEnd": "win"
     },
@@ -3258,7 +3258,7 @@
       ".B..dsB.",
       "ssdp.lbl"
      ],
-     "placed": 12,
+     "placed": 29,
      "score": 48,
      "resumed": true
     },
@@ -3292,7 +3292,7 @@
       "........",
       "ssdp.lb."
      ],
-     "placed": 26,
+     "placed": 43,
      "score": 112
     },
     "game.level-fail-almost": {
@@ -3325,7 +3325,7 @@
       ".pdsbl.p",
       "lspd.bds"
      ],
-     "placed": 30,
+     "placed": 47,
      "score": 176,
      "levelEnd": "fail",
      "reason": "bag",
@@ -3361,7 +3361,7 @@
       ".pdsbl.p",
       "lspd.bds"
      ],
-     "placed": 30,
+     "placed": 47,
      "score": 176,
      "levelEnd": "fail",
      "reason": "bag",
@@ -3398,7 +3398,7 @@
       ".pdsbl.p",
       "lspd.bds"
      ],
-     "placed": 30,
+     "placed": 47,
      "score": 176,
      "levelEnd": "step",
      "reason": "bag"
@@ -3433,7 +3433,7 @@
       "........",
       "d......."
      ],
-     "placed": 40,
+     "placed": 54,
      "score": 144,
      "levelEnd": "fail",
      "reason": "bag",
@@ -3469,7 +3469,7 @@
       "l.ddp.bs",
       "bsp.ldd."
      ],
-     "placed": 25,
+     "placed": 37,
      "score": 120,
      "tray": [
       {
@@ -3519,7 +3519,7 @@
       "..lp...b",
       "s.pl..bb"
      ],
-     "placed": 9,
+     "placed": 21,
      "score": 32
     },
     "game.level-win-1": {
@@ -3552,7 +3552,7 @@
       "pl...ds.",
       "lsd..pbb"
      ],
-     "placed": 27,
+     "placed": 44,
      "score": 224,
      "levelEnd": "win"
     },
@@ -3586,7 +3586,7 @@
       ".B..dsB.",
       "ssdp.lbl"
      ],
-     "placed": 12,
+     "placed": 29,
      "score": 48,
      "resumed": true,
      "overlay": "pause"
@@ -3657,7 +3657,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 14,
+     "placed": 44,
      "score": 64,
      "drops": 1,
      "grass": "b"
@@ -3692,7 +3692,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 14,
+     "placed": 44,
      "score": 64,
      "drops": 1,
      "grass": "c"
@@ -3727,7 +3727,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 12,
+     "placed": 42,
      "score": 56,
      "replay": true,
      "tray": [
@@ -3780,7 +3780,7 @@
       "sdp..dbb",
       "ddp..lpp"
      ],
-     "placed": 12,
+     "placed": 26,
      "score": 176,
      "drops": 1
     },
@@ -3814,7 +3814,7 @@
       "sdppdbb.",
       "ddpp.lsp"
      ],
-     "placed": 12,
+     "placed": 42,
      "score": 56,
      "replay": true,
      "tray": [
@@ -4580,7 +4580,7 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 16,
+     "placed": 32,
      "score": 136,
      "levelEnd": "win"
     },
@@ -4614,7 +4614,7 @@
       ".pdsbl.p",
       "lspd.bds"
      ],
-     "placed": 30,
+     "placed": 47,
      "score": 176,
      "levelEnd": "fail",
      "reason": "bag",
