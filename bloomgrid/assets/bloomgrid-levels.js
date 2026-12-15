@@ -69,8 +69,8 @@
   BG.missingText = function (S, pr) {
     var it0 = pr.items[0];
     if (it0.kind === 'green') return BG.fmt(S['missing_green_' + cls(it0.left)], { n: it0.left, w: BG.plural(S, it0.left, 'field') });
-    if (it0.kind === 'empty') return BG.fmt(S.missing_empty, { n: it0.left, w: BG.plural(S, it0.left, 'tile') });
-    return BG.fmt(S.missing_color, { list: pr.items.filter(function (i) { return i.left > 0; }).map(function (i) { return i.left + '\u00a0' + S.colors_gen[i.color]; }).join(S.and) });
+    if (it0.kind === 'empty') return BG.fmt(S['missing_empty_' + cls(it0.left)], { n: it0.left }); /* r9.9.8: R-9.11-a „Zostało 14 zajętych pól” */
+    return BG.fmt(S.missing_color, { list: pr.items.filter(function (i) { return i.left > 0; }).map(function (i) { return i.left + '\u00a0' + (i.left === 1 ? S.colors_gen_one : S.colors_gen)[i.color]; }).join(S.and) }); /* r9.9.8: „brakuje 1 maku” */
   };
   BG.seedsText = function (S, n) { return n + ' ' + BG.plural(S, n, 'seed'); };
 
@@ -195,7 +195,7 @@
     for (var i = 0; i < 64; i++) if (st.board[i] !== 'void') cells.push(i);
     var rank = function (i) { return st.board[i] === null ? (st.ground && st.ground[i] === 'grass' ? 0 : 1) : 2; };
     cells.sort(function (a, b) { return rank(a) - rank(b) || ((a * 37) % 64) - ((b * 37) % 64); });
-    var colors = R.COLORS, gap = n ? Math.min(260, 2300 / n) : 0 /* r9.9.7: razem ≤ 3000 ms (R-9.9) */, speed = 1, idx = 0, timers = [], ended = false;
+    var colors = R.COLORS, gap = n > 1 ? Math.min(260, (3000 - 380 - 700) / (n - 1)) : 0 /* r9.9.8: ostatni kwiat rośnie przed 3000 ms: (n−1)·gap + lot 380 + wzrost 700 ≤ 3000 (R-9.9, jak aplikacja) */, speed = 1, idx = 0, timers = [], ended = false;
     function flower(i, k, still) {
       var b = board.cellBox(i), col = colors[(i + k) % colors.length];
       var f = h('div', { 'class': still ? 'fx-seedflower is-still' : 'fx-seedflower', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', animationDuration: still ? '0s' : null } },

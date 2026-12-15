@@ -1,5 +1,17 @@
 # Changelog
 
+## r9.9.8 „Teksty porażki z wymagań” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.7`. Rewizja docelowa: `r9.9.8`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-15 („BLG-121 »Porażka«”, Q1 = A): prototyp przyjmuje teksty panelu porażki z wymagań R-9.11 i R-9.12.
+- **Dopisek Konewki** (`element.game.level-fail.can-note`): „Na start dostaniesz Konewkę” / „You'll start with a watering can” (było „Następna próba zacznie się z dodatkową Konewką.”).
+- **Brak celu Pustej grządki** (`element.game.level-fail.missing`, `BG.missingText`): „Zostało 14 zajętych pól”, „Zostały 3 zajęte pola”, „Zostało 1 zajęte pole”; en „14 tiles left”, „1 tile left” (było „Na grządce zostało: 14 kafli”).
+- **Liczba pojedyncza koloru:** „Do bukietu brakuje 1 maku”, en „1 poppy short of the bouquet” (`colors_gen_one`).
+- **Krok końca po angielsku** (`element.game.no-moves`): „The seed bag is empty” (było „Out of seeds”; tytuł panelu „Out of seeds” bez zmian).
+- **Czas Rozkwitu jak w aplikacji** (`BG.fx.seedBloom`): odstęp `min(260, (3000 − 380 − 700) / (n − 1))` ms, więc ostatnie nasiono ląduje (380 ms) i kwiat rośnie (700 ms) przed 3000 ms; w r9.9.7 ostatni kwiat rósł po 3000 ms (np. n = 28: 3045 ms).
+- Bez zmian: ID, stany, wygląd poza tekstami. Pamięć podręczna zasobów: `?v=r998`.
+- Kontrola: w przeglądarce (375×667) `game.level-fail-almost`, `-can` (dopisek w jednym wierszu), `-space` („Brak miejsca”, „Zostało 18 pól ziemi do ożywienia”), `-almost.en` („So close!”, „Out of seeds”), `game.level-step-bag` („Worek nasion pusty”); `BG.missingText` pl/en dla pustej grządki 14/3/1, koloru 1 maku i 3 chabrów, ziemi 1 — teksty jak wyżej.
+
 ## r9.9.7 „Rozkwit bez liczb” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.6`. Rewizja docelowa: `r9.9.7`.
