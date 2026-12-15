@@ -245,8 +245,10 @@
         var bp = api.badgePos(l);
         badges.append(h('span', { 'class': 'bg-badge is-' + l.kind, style: { left: bp.x + 'px', top: bp.y + 'px' } }, h('span', { 'class': 'bg-badge-bq', 'aria-hidden': 'true', html: BG.bouquetSVG(3) }), h('span', { 'class': 'bg-sr' }, S.bonus_sr))); /* r9.5: zamiast „+720” mały bukiet (Kolorowa rabata nie dodaje kwiatów) */
       });
+      /* r9.9.5 (Reprezentant 2026-12-15, R-9.3): przeszkody (cegła, Kamień) liczą się jako zajęte; plansza w kształcie ma mianownik z liczby pól kształtu i nie mówi „8×8”. */
       var filled = board.filter(function (x) { return x && x !== 'void'; }).length;
-      el.setAttribute('aria-label', BG.fmt(S.board_sr, { n: filled }));
+      var existing = board.filter(function (x) { return x !== 'void'; }).length;
+      el.setAttribute('aria-label', existing === board.length ? BG.fmt(S.board_sr, { n: filled }) : BG.fmt(S.board_sr_shape, { n: filled, m: existing }));
     };
     return api;
   };

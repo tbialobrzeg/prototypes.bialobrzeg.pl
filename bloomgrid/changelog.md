@@ -1,5 +1,13 @@
 # Changelog
 
+## r9.9.5 „Etykieta planszy w kształcie” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.4`. Rewizja docelowa: `r9.9.5`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-15 („BLG-117 »Nagłówek próby«”, Q3 = A; R-9.3). Mianownik to liczba pól kształtu, a przeszkody liczą się jako zajęte.
+- **Nazwa dostępna planszy** (`component.board`, `element.game.board`, tekst `board_sr_shape` w `assets/fixtures.json`, pl i en): plansza w kształcie (z polem `void`) ma etykietę „Plansza, zajęte pola: n z m” („Board, n of m cells filled”), gdzie m to liczba pól kształtu, a n to kafle, cegły i Kamienie. Plansza pełna bez zmian: „Plansza 8×8, zajęte pola: n z 64”. Odczyt w capture: `game.level-3` „Plansza, zajęte pola: 0 z 52”, `game.level-10` „Plansza, zajęte pola: 4 z 48”, `game.level-7` „Plansza 8×8, zajęte pola: 6 z 64”; po angielsku „Board, 0 of 52 cells filled”.
+- Bez zmian: ID, stany, wygląd (tekst tylko dla czytnika, zrzuty bez zmian). Pamięć podręczna zasobów: `?v=r995`.
+- Kontrola: `tmp/r9/s13/quick2.cjs` na `game.level-3`, `game.level-10`, `game.level-7` × `iphone-standard` i `mac-wide` (osobny przebieg na target): 6 par, 0 problemów.
+
 ## r9.9.4 „Mapa widoczna w niskim oknie” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.3`. Rewizja docelowa: `r9.9.4`.
@@ -18,7 +26,7 @@
 | home.levels-progress | 100 / 138, ogrodnik 78 | 81 / 119, ogrodnik 71 | 83 / 121, ogrodnik 73 | 64 px |
 
   Ogrodnik (cały prostokąt postaci z kapeluszem) i znak bieżącego ogrodu mieszczą się w całości w prostokącie okna mapy we wszystkich 30 kombinacjach (5 stanów × 6 okien). Wszystkie okna pionowe w tabeli są bez nagłówka; nagłówek ma iphone-se (375×667) i większe. Wysokość ogrodnika: 37–78 px w oknach 64–100 px, 78 px w oknach ≥ 159 px; górny margines 3–9 px. Nic się nie przewija.
-- Bez zmian: ID, stany, teksty. Pamięć podręczna zasobów: `?v=r994`.
+- Bez zmian: ID, stany, teksty. Pamięć podręczna zasobów: `?v=r995`.
 - Kontrola: `tmp/r9/s13/quick2.cjs` na 13 stanach `home.*` × 10 targetów (osobny przebieg na target): 130 par, 0 problemów.
 
 ## r9.9.3 „Przyciski bez ścisku, kropka na końcu wiersza” (2026-12-15)
