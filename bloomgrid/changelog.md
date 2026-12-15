@@ -1,5 +1,13 @@
 # Changelog
 
+## r9.9.10 „Pusta grządka w próbie ożywia ziemię” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.9`. Rewizja docelowa: `r9.9.10`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-15 („BLG-116 ożywienie ziemi”, Q4 = A): w próbie poziomu ruch z Pustą grządką ma tę samą sekwencję linii co każdy ruch próby (R-2.10, R-9.2, Q-N4-24).
+- **Pusta grządka w próbie** (`assets/bloomgrid-ui.js`, `BG.play` gałąź Pustej grządki): w próbie poziomu (`o.onLevelCheck`) rozkwit robi `BG.fx.lineLevel` — płatki opadają na pole, ziemia ożywa (mech i kiełek), korzonki kruszą gruz; `BG.fx.emptyGarden` dostaje `noBloom` i nie rysuje zwykłego rozkwitu. Doliczanie, karta 4 i pauza trójki (1900 ms, stuknięcie od 600 ms) bez zmian. Wcześniej ziemia pod ostatnią linią zieleniała bez animacji. Gra klasyczna i wyzwanie bez zmian.
+- Bez zmian: ID, stany, teksty, obrazy. Pamięć podręczna zasobów: `?v=r9910`.
+- Kontrola: kopia robocza prototypu ze stanem `game.level-green-replay`, w którym plansza ma tylko rząd 4 (ruch daje Pustą grządkę na poziomie 2), w przeglądarce 393×852: karta „Pusta grządka!”, 24 płatki `fx-petal-land` (18 na ziemi), 6 kopii ziemi `fx-soil` i 6 kiełków `fx-sprout`, kopie kafli `fx-bloom` znikają po 450 ms, płatki znikają do ~1700 ms; trójka ukryta do końca pauzy.
+
 ## r9.9.9 „Tekst pauzy próby z wymagań” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.8`. Rewizja docelowa: `r9.9.9`.

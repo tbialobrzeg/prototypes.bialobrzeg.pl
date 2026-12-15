@@ -954,7 +954,8 @@
        po 600 ms kończy pauzę od razu (o.skip — karta 4 znika i rusza następny krok kolejki). */
     emptyGarden: function (board, cleared, colorOf, reduced, o) {
       o = o || {};
-      if (cleared.length) BG.fx.bloom(board, cleared, colorOf, reduced, BG.MOTION.bloom);
+      /* r9.9.10 (BLG-116, Q4): w próbie poziomu rozkwit linii robi BG.fx.lineLevel (o.noBloom). */
+      if (cleared.length && !o.noBloom) BG.fx.bloom(board, cleared, colorOf, reduced, BG.MOTION.bloom);
       if (o.score) BG.fx.countUp(o.score, o.from, o.to, reduced, BG.MOTION.emptyCount);
       var t0 = Date.now(), done = false, tm = null, host = o.screen;
       var release = function (tapped) {
@@ -1534,8 +1535,10 @@
         var hid = tray.pieces.filter(Boolean); hid.forEach(function (pe) { pe.style.visibility = 'hidden'; });
         emptyHold = true;
         BG.fx.settle(mv.cells.map(function (i) { return board.cells[i]; }).filter(Boolean), reduced);
+        /* r9.9.10 (BLG-116, Q4): Pusta grządka w próbie poziomu — sekwencja ożywiania jak każda linia próby, pauza trójki bez zmian (R-2.10). */
+        if (o.onLevelCheck) BG.fx.lineLevel(board, mv, R.isColor, reduced);
         BG.fx.emptyGarden(board, mv.clearedCells, function (i) { return mv.placedBoard[i]; }, reduced,
-          { screen: surface, score: scoreApi, from: before, to: st.score, after: function () { emptyHold = false; hid.forEach(function (pe) { pe.style.visibility = ''; }); if (mv.dealt) BG.fx.deal(tray.pieces, reduced); },
+          { noBloom: !!o.onLevelCheck, screen: surface, score: scoreApi, from: before, to: st.score, after: function () { emptyHold = false; hid.forEach(function (pe) { pe.style.visibility = ''; }); if (mv.dealt) BG.fx.deal(tray.pieces, reduced); },
             skip: function () { if (cardNow && cardNow.el.getAttribute('data-art') === '4' && cardNow.skip) cardNow.skip(); } });
       } else if (anim) {
         var cleared = {}; mv.clearedCells.forEach(function (i) { cleared[i] = true; });
