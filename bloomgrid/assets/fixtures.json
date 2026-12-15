@@ -2197,6 +2197,7 @@
     "game.level-entry": {
      "screen": "game",
      "mode": "classic",
+     "freeLevel": 7,
      "records": {
       "classic": 544,
       "daily": 298

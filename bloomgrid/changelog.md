@@ -1,5 +1,13 @@
 # Changelog
 
+## r9.9.12 „Wejście do poziomu 7” (2026-12-16)
+
+- Rewizja bazowa: `r9.9.11`. Rewizja docelowa: `r9.9.12`.
+- Wejście: przeszkoda Wykonawcy BLG-143 (pary `game.level-entry`). Stan `game.level-entry` (katalog: „wejście do poziomu 7, Kwietna ściana, krok 2”, R-8.6-g) renderował poziom 1 (Łąka o świcie), bo fixture w trybie `classic` nie miał pozycji podróży i `freeL` dawał 1.
+- **Stan `game.level-entry`** (`assets/fixtures.json`): dopisane `"freeLevel": 7`; klatka postoju wejścia pokazuje Kwietną ścianę, krok 2 (łuk z glicynią, ogrodnik przy miejscu 2), zgodnie z katalogiem i R-8.6-g. Poprawka błędu danych rewizji, bez decyzji produktu.
+- Bez zmian: ID, lista stanów, kod, teksty, obrazy, pamięć podręczna zasobów (`?v=r9910`).
+- Kontrola: capture prototypu `game.level-entry` na `iphone-standard` i `mac-wide` po zmianie: Kwietna ściana, krok 2.
+
 ## r9.9.11 „Koniec ogrodu z etapu 1” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.10`. Rewizja docelowa: `r9.9.11`.
