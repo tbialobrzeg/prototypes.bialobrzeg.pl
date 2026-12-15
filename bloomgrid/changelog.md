@@ -1,5 +1,14 @@
 # Changelog
 
+## r9.9.3 „Przyciski bez ścisku, kropka na końcu wiersza” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.2`. Rewizja docelowa: `r9.9.3`.
+- Wejście: uwagi Reprezentanta produktu przy odbiorze BLG-118 (2026-12-15, „BLG-118 ODBIÓR”): w `home.read-error` na mac-wide komunikat i trzy przyciski są ściśnięte; „Dzisiejsze podejście · kwiaty: 124” łamie się z „·” na początku drugiego wiersza.
+- **Przyciski ekranu startowego z komunikatem błędu odczytu** (`element.home.actions` z `is-tight`): w układzie szerokim przy wysokości okna ≥ 880 px odstęp 10 px i przyciski o min. 64 px z paddingiem 9 px (było 8 px i 58 px w każdym układzie). Na mac-wide: mapa–komunikat 19 px, przyciski 65 px, dół 51 px, bez przewijania. Niższe okna i telefony bez zmian (ściśnięcie zostaje tam, gdzie brak miejsca).
+- **Separator „·” w podpisach** (`assets/fixtures.json`: `meta_*`, `map_play*`, `journey_garden`, `over_*`, pl i en): przed „·” twarda spacja (U+00A0), więc wiersz łamie się po „·”, a nowy wiersz nie zaczyna się od kropki. Na iphone-standard: „Dzisiejsze podejście ·” / „kwiaty: 124”.
+- Bez zmian: ID, stany, teksty (poza rodzajem spacji). Pamięć podręczna zasobów: `?v=r993`.
+- Kontrola: `tmp/r9/s13/quick2.cjs` na 13 stanach `home.*` × 10 targetów (osobny przebieg na target): 130 par, 0 problemów (receipty 2758–2767). Pomiar w przeglądarce: `home.read-error` mac-wide i łamanie podpisu `home.daily-in-progress` iphone-standard.
+
 ## r9.9.2 „Pod mapą krainy tylko kraina” (2026-12-14)
 
 - Rewizja bazowa: `r9.9.1`. Rewizja docelowa: `r9.9.2`.

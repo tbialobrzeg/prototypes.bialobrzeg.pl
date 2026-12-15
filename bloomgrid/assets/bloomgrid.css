@@ -1224,6 +1224,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-home-actions.is-tight .bg-menu-btn{min-height:58px;padding-top:7px;padding-bottom:7px}
 .bg-land .bg-home .bg-home-actions.is-tight::before{min-height:10px}
 .bg-land .bg-home .bg-home-actions.is-tight .bg-menu-btn{min-height:50px;padding-top:4px;padding-bottom:4px}
+/* r9.9.3: w układzie szerokim przy wysokości ≥ 880 px komunikat błędu odczytu i trzy przyciski mieszczą się bez ściśnięcia — zwykłe odstępy i wysokość przycisków (Reprezentant 2026-12-15, „BLG-118 ODBIÓR”). */
+@media (min-height:880px){.bg-wide .bg-home-actions.is-tight{gap:10px}.bg-wide .bg-home-actions.is-tight .bg-menu-btn{min-height:64px;padding-top:9px;padding-bottom:9px}}
 /* r9: karta poziomu i „Kolejne ogrody wkrótce” na mapie w niskim oknie w poziomie — mniejsze kwiaty oceny, przyciski obok siebie. */
 [data-layout=landscape] .bg-result .bg-rating-flower{width:40px;height:40px}
 [data-layout=landscape] .bg-result .bg-rating-flower:nth-child(2){width:50px;height:50px;margin-bottom:6px}
