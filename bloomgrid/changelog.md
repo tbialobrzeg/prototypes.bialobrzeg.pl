@@ -1,5 +1,26 @@
 # Changelog
 
+## r9.9.4 „Mapa widoczna w niskim oknie” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.3`. Rewizja docelowa: `r9.9.4`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-15 („BLG-138 progi S-2”). Okno mapy (sam obraz) ma ≥ 60 px, a w kadrze widać ogrodnika i znak bieżącego ogrodu. Karta ≥ 119 px w stanach bez komunikatu (wyjątek 100 px przy 320×568). Menu w poziomie ≥ 64 px od góry. Bez przewijania.
+- **Karta mapy podróży** (`component.journey-map`, `element.home.journey-map.head`): w oknie pionowym, w którym karta z nagłówkiem miałaby < 119 px albo okno mapy < 60 px, karta nie ma zielonego nagłówka „Odkrywaj 4 krainy i 16 ogrodów” (klasa `is-compact`, decyzja w `layout()`). Cała wysokość idzie wtedy na okno mapy. W poziomie nagłówka nie ma, jak dotąd.
+- **Kadr okna mapy** (`component.journey-map`, `layout()`; zwrot Reprezentanta „r9.9.4 ODBIÓR”): kadr w pionie i poziomie ustawia się na prostokąt obejmujący całą postać ogrodnika (z kapeluszem) i znak bieżącego ogrodu, nie na środek między nimi. Gdy kadr wymagałby pomniejszenia ogrodnika, karta pionowa najpierw traci nagłówek (Reprezentant, „r9.9.4 po zwrocie”); dopiero gdy bez nagłówka nadal się nie mieści, ogrodnik maleje (zmienna `--gs`, od 0,85 do najmniej 0,4 skali sceny), aż ten prostokąt mieści się w oknie z 3 px marginesu; w oknie ≥ 120 px ogrodnik ma dotychczasowy rozmiar.
+- **Komunikat błędu odczytu nad przyciskami** (`element.home.read-error` w `is-tight`): zawsze jeden wiersz, padding 6 px (w poziomie 4 px). Czcionka od 14 px maleje co 0,5 px, aż tekst się zmieści (najmniej 11,5 px; 320 px: 11,5 px, 360 px: 13,5 px, 375 px i więcej: 14 px). W poziomie przy `is-tight` odstęp między przyciskami 6 px.
+- Pomiar (`tmp/r9/s22/map.cjs`; okna 360×548 i 320×568 jako targety pomiarowe poza manifestem):
+
+| stan | 375×548 | 360×548 | 320×568 | 852×340 menu |
+|---|---|---|---|---|
+| home.read-error | okno 98, karta 136, bez nagłówka, ogrodnik 70 | okno 79, karta 117, ogrodnik 51 | okno 81, karta 119, ogrodnik 54 | 65 px |
+| home.resume-available | 100 / 138, ogrodnik 78 | 81 / 119, ogrodnik 71 | 64 / 103, ogrodnik 54 | 64 px |
+| home.daily-in-progress | 81 / 119, ogrodnik 53 | 81 / 119, ogrodnik 53 | 64 / 103, ogrodnik 37 | 64 px |
+| home.first-run | 100 / 138, ogrodnik 72 | 100 / 138, ogrodnik 72 | 83 / 121, ogrodnik 56 | 64 px |
+| home.levels-progress | 100 / 138, ogrodnik 78 | 81 / 119, ogrodnik 71 | 83 / 121, ogrodnik 73 | 64 px |
+
+  Ogrodnik (cały prostokąt postaci z kapeluszem) i znak bieżącego ogrodu mieszczą się w całości w prostokącie okna mapy we wszystkich 30 kombinacjach (5 stanów × 6 okien). Wszystkie okna pionowe w tabeli są bez nagłówka; nagłówek ma iphone-se (375×667) i większe. Wysokość ogrodnika: 37–78 px w oknach 64–100 px, 78 px w oknach ≥ 159 px; górny margines 3–9 px. Nic się nie przewija.
+- Bez zmian: ID, stany, teksty. Pamięć podręczna zasobów: `?v=r994`.
+- Kontrola: `tmp/r9/s13/quick2.cjs` na 13 stanach `home.*` × 10 targetów (osobny przebieg na target): 130 par, 0 problemów.
+
 ## r9.9.3 „Przyciski bez ścisku, kropka na końcu wiersza” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.2`. Rewizja docelowa: `r9.9.3`.

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r993">
-<script src="assets/bloomgrid-rules.js?v=r993"></script>
-<script src="assets/bloomgrid-ui.js?v=r993"></script>
-<script src="assets/bloomgrid-levels.js?v=r993"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r994">
+<script src="assets/bloomgrid-rules.js?v=r994"></script>
+<script src="assets/bloomgrid-ui.js?v=r994"></script>
+<script src="assets/bloomgrid-levels.js?v=r994"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -257,7 +257,11 @@
     screen.append(wide ? h('div', { 'class': 'bg-home-mid' }, actions) : actions);
     screen.append(h('div', { 'class': 'bg-home-sound' }, soundToggles(ctx, 'home')));
     ctx.root.append(screen);
-    return { layout: function () { jmap.layout(); }, images: [jmap.pos.land.map.img] };
+    /* r9.9.4: komunikat błędu odczytu w jednym wierszu — czcionka maleje od 14 px co 0,5 px (najmniej 11,5 px), aż tekst mieści się w komunikacie. */
+    var alertText = actions.querySelector('.bg-alert-text');
+    var fitAlert = function () { if (!alertText) return; alertText.style.fontSize = ''; var fs = parseFloat(getComputedStyle(alertText).fontSize);
+      while (alertText.scrollWidth > alertText.clientWidth && fs > 11.5) { fs -= 0.5; alertText.style.fontSize = fs + 'px'; } };
+    return { layout: function () { fitAlert(); jmap.layout(); }, images: [jmap.pos.land.map.img] };
   }
 
   /* screen.level-map (r9, Q-N4-9; r9.7, Q-N4-36): mapa poziomów do oglądania podróży — nagłówek z powrotem do ekranu startowego, zakładki ogrodów

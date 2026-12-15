@@ -1071,6 +1071,10 @@
     el.append(head, view, info);
     /* Kadr: cała mapa krainy (widok ma jej proporcje), znaczniki i ogrodnik w stałym rozmiarze ekranowym (--inv). */
     el.layout = function () {
+      /* r9.9.4 (Reprezentant 2026-12-15, „BLG-138 progi S-2”): w oknie pionowym, w którym karta z nagłówkiem byłaby niższa niż 119 px,
+         albo okno mapy niższe niż 60 px, karta nie ma zielonego nagłówka — wysokość idzie na okno mapy (ogrodnik i znak ogrodu w kadrze); w poziomie nagłówka nie ma zawsze. */
+      el.classList.remove('is-compact');
+      if (!el.closest('.bg-land') && (el.getBoundingClientRect().height < 119 || view.getBoundingClientRect().height < 60)) el.classList.add('is-compact');
       /* r8.7.4 (BLG-85, Reprezentant produktu 2026-12-07): o formie nazwy decyduje szerokość karty, nie kraina — gdy najdłuższy tytuł krainy
          w tym języku nie mieści się obok kropek krain nawet przy 13 px (karta 300 px w poziomie, 328 px na mobile-compact), karta pokazuje
          krótką nazwę (strings.lands) w każdej krainie, żeby kropki zostały w karcie, a forma nazwy była ta sama. */
@@ -1079,8 +1083,22 @@
       landEl.textContent = short ? BG.landName(S, land) : BG.landTitle(S, land); BG.fitLine(landEl, 13);
       var vw = view.clientWidth, vh = view.clientHeight; if (!vw) return;
       var k = Math.max(vw / W, vh / H);
-      var cx = (pos.garden.at[0] + pos.garden.stop[0]) / 2, cy = (pos.garden.at[1] + pos.garden.stop[1]) / 2;
-      var x = Math.min(0, Math.max(vw - W * k, vw / 2 - cx * k)), y = Math.min(0, Math.max(vh - H * k, vh / 2 - cy * k));
+      /* r9.9.4 („r9.9.4 po zwrocie”): gdy kadr wymagałby pomniejszenia ogrodnika, karta pionowa najpierw traci nagłówek; ogrodnik maleje
+         dopiero, gdy bez nagłówka nadal się nie mieści. */
+      if (!el.classList.contains('is-compact') && !el.closest('.bg-land')
+          && vh - 6 - Math.max(4, (pos.garden.at[1] - pos.garden.stop[1]) * k + 15) < 92 * 0.85) {
+        el.classList.add('is-compact'); vw = view.clientWidth; vh = view.clientHeight; k = Math.max(vw / W, vh / H);
+      }
+      /* r9.9.4 (Reprezentant 2026-12-15, „r9.9.4 ODBIÓR”): kadr obejmuje prostokąt całej postaci ogrodnika (92 × 38 px klatki w skali gs,
+         stopy na postoju) i znaku bieżącego ogrodu (±15 px), nie środek między nimi; w niskim pasie ogrodnik maleje, aż prostokąt od kapelusza do znaku ogrodu mieści się w oknie (z 3 px marginesu). */
+      var sx = pos.garden.stop[0] * k, sy = pos.garden.stop[1] * k, ax = pos.garden.at[0] * k, ay = pos.garden.at[1] * k;
+      var below = Math.max(4, ay - sy + 15);
+      var gs = Math.max(0.4, Math.min(0.85, (vh - 6 - below) / 92)); el.style.setProperty('--gs', String(gs));
+      var bx0 = Math.min(sx - 19 * gs, ax - 15), bx1 = Math.max(sx + 19 * gs, ax + 15);
+      var by0 = Math.min(sy - 92 * gs, ay - 15), by1 = Math.max(sy + 4, ay + 15);
+      if (by1 - by0 > vh) { by0 = sy - 92 * gs; by1 = sy + 4; }
+      if (bx1 - bx0 > vw) { bx0 = sx - 19 * gs; bx1 = sx + 19 * gs; }
+      var x = Math.min(0, Math.max(vw - W * k, vw / 2 - (bx0 + bx1) / 2)), y = Math.min(0, Math.max(vh - H * k, vh / 2 - (by0 + by1) / 2));
       map.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')';
       map.style.setProperty('--inv', String(1 / k));
     };

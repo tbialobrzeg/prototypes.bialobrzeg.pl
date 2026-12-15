@@ -887,7 +887,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-anim .bg-jmap-ring{animation:jmapPulse 1.6s ease-out infinite}
 @keyframes jmapPulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.7);opacity:0}}
 /* Ogrodnik na mapie: component.gardener w stałej klatce, 0,6 rozmiaru sceny, stopy na postoju ogrodu. */
-.bg-jmap-gardener{position:absolute;width:0;height:0;transform:scale(calc(var(--inv) * .85));transform-origin:0 0}
+.bg-jmap-gardener{position:absolute;width:0;height:0;transform:scale(calc(var(--inv) * var(--gs, .85)));transform-origin:0 0}
 /* Ogrodnik na mapie podróży ma być widoczny od razu (Tomasz 2026-11-28): większy i z jasną poświatą pod stopami. */
 .bg-jmap-gardener::before{content:"";position:absolute;left:-34px;top:-30px;width:68px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,190,.95),rgba(255,226,122,.55) 60%,rgba(255,226,122,0));animation:jmapGlow 1.8s ease-in-out infinite}
 @keyframes jmapGlow{50%{transform:scale(1.15);opacity:.75}}
@@ -908,6 +908,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-phone .bg-home .bg-jmap{flex:0 1 auto;min-height:0}
 .bg-land .bg-jmap{max-width:300px;margin-top:4px}
 .bg-land .bg-jmap .bg-jmap-head{display:none}
+.bg-jmap.is-compact .bg-jmap-head{display:none}
 
 /* Przycisk pauzy (element.game.pause): pomarańczowa pigułka z napisem, inna niż przełączniki Muzyka i Efekty (Tomasz 2026-11-28). */
 .bg-icon-btn.bg-pause-btn{width:auto;gap:5px;padding:0 12px 0 10px;border-radius:999px;background:linear-gradient(#FFB54A,#E9792A);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(140,60,10,.35),0 0 0 2px #9A4A12;color:#fff;font:900 15px var(--font);text-shadow:0 1px 1px rgba(120,40,0,.5)}
@@ -1226,6 +1227,11 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-land .bg-home .bg-home-actions.is-tight .bg-menu-btn{min-height:50px;padding-top:4px;padding-bottom:4px}
 /* r9.9.3: w układzie szerokim przy wysokości ≥ 880 px komunikat błędu odczytu i trzy przyciski mieszczą się bez ściśnięcia — zwykłe odstępy i wysokość przycisków (Reprezentant 2026-12-15, „BLG-118 ODBIÓR”). */
 @media (min-height:880px){.bg-wide .bg-home-actions.is-tight{gap:10px}.bg-wide .bg-home-actions.is-tight .bg-menu-btn{min-height:64px;padding-top:9px;padding-bottom:9px}}
+/* r9.9.4 (Reprezentant 2026-12-15, „BLG-138 progi S-2”): komunikat błędu odczytu nad przyciskami ekranu startowego w jednym wierszu (telefon pionowo: wysokość idzie na okno mapy ≥ 60 px; poziomo: menu ≥ 64 px od góry, 8 px pod przełącznikami). */
+.bg-home-actions.is-tight .bg-alert{padding:6px 10px;gap:8px;font-size:14px;white-space:nowrap}
+.bg-home-actions.is-tight .bg-alert-text{text-wrap:nowrap}
+.bg-land .bg-home .bg-home-actions.is-tight{gap:6px}
+.bg-land .bg-home .bg-home-actions.is-tight .bg-alert{padding:4px 10px}
 /* r9: karta poziomu i „Kolejne ogrody wkrótce” na mapie w niskim oknie w poziomie — mniejsze kwiaty oceny, przyciski obok siebie. */
 [data-layout=landscape] .bg-result .bg-rating-flower{width:40px;height:40px}
 [data-layout=landscape] .bg-result .bg-rating-flower:nth-child(2){width:50px;height:50px;margin-bottom:6px}
