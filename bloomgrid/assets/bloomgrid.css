@@ -250,6 +250,9 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-btn{white-space:nowrap}
 .bg-wide .bg-actions,.bg-card.is-row .bg-actions{flex-direction:row}
 .bg-wide .bg-actions .bg-btn,.bg-card.is-row .bg-actions .bg-btn{flex:1}
+/* r9.9.9: pauza z restartem (trzy przyciski) w kolumnie w każdym układzie, jak w aplikacji od BLG-103 (.bg-pause.has-restart). */
+.bg-wide .bg-pause .bg-actions:has(> :nth-child(3)){flex-direction:column}
+.bg-wide .bg-pause .bg-actions:has(> :nth-child(3)) .bg-btn{flex:none}
 
 /* component.alert */
 .bg-alert{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;font-weight:700;font-size:15px;line-height:1.3;text-align:center}

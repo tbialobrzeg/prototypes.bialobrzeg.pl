@@ -1,5 +1,14 @@
 # Changelog
 
+## r9.9.9 „Tekst pauzy próby z wymagań” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.8`. Rewizja docelowa: `r9.9.9`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-15 („BLG-122 pauza próby”, Q1 = A): tekst panelu pauzy próby poziomu z R-9.14.
+- **Tekst pauzy próby** (`pause_text_level`, stan `game.level-pause`): „Próba poziomu jest zapisana. Możesz do niej wrócić, kiedy chcesz.” / „Your level attempt is saved. Come back to it whenever you like.” (było „… zapisana — możesz do niej wrócić, kiedy chcesz.” / „Your level try is saved — come back whenever you like.”).
+- **Pauza z restartem w kolumnie także w układzie szerokim** (`assets/bloomgrid.css`, stany `game.pause`, `game.level-pause` na mac-wide): trzy przyciski jeden pod drugim, jak w aplikacji od BLG-103 (`.bg-pause.has-restart`); wcześniej reguła `.bg-wide .bg-actions` stawiała je w rzędzie.
+- Bez zmian: ID, stany, przyciski („Zacznij poziom od nowa” / „Restart level”). Pamięć podręczna zasobów: `?v=r999`.
+- Kontrola: `game.level-pause` w przeglądarce (393×852 i 1440×900): nowy tekst w panelu, trzy przyciski w kolumnie.
+
 ## r9.9.8 „Teksty porażki z wymagań” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.7`. Rewizja docelowa: `r9.9.8`.
