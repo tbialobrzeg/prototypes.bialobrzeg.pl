@@ -1,5 +1,15 @@
 # Changelog
 
+## r9.9.7 „Rozkwit bez liczb” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.6`. Rewizja docelowa: `r9.9.7`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-15 („BLG-120 »Wygrana«”, Q4 = A). Prototyp idzie za R-9.9: ekran nie pokazuje liczby kwiatów ani punktów w żadnej chwili.
+- **Rozkwit nasion bez liczb** (`BG.fx.seedBloom`, `assets/bloomgrid-levels.js`; stan `game.level-seed-bloom`): nad kwiatem nie ma już „+80” (reguła `.fx-seedplus` i animacja `seedPlus` usunięte z `assets/bloomgrid.css`), a stan stały Rozkwitu nie dolicza punktów do ukrytego wyniku (`index.html`).
+- **Czas Rozkwitu ≤ 3000 ms:** odstęp nasion `min(260, 2300 / n)` ms (było `2600 / n`) plus 700 ms ogona. Przy worku 60 nominalnie 3000 ms (było 3300 ms), przy 6 nasionach 2260 ms.
+- **Kwiaty oceny co 400 ms** (`BG.ratingRow`, `component.level-result`; było 450 ms).
+- Bez zmian: ID, stany, wygląd zrzutów (zrzut ma zatrzymane animacje). Pamięć podręczna zasobów: `?v=r997`.
+- Kontrola: w przeglądarce `BG.fx.seedBloom` na planszy testowej: n = 60 → 60 kwiatów, koniec po 3129 ms (nominalnie 3000 ms, reszta to opóźnienia `setTimeout`), n = 28 → 3045 ms, n = 6 → 2271 ms, n = 1 → 965 ms; 0 elementów `.fx-seedplus`, pusty tekst warstwy. `BG.ratingRow(3)`: opóźnienia 0, 400, 800 ms. `game.level-seed-bloom`: 5 kwiatów, bez „+80”; `game.level-win`: plansza `is-ended`, kwiaty oceny 0/400/800 ms.
+
 ## r9.9.6 „Worki aplikacji i dom nad kartą celu” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.5`. Rewizja docelowa: `r9.9.6`.

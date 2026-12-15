@@ -195,13 +195,13 @@
     for (var i = 0; i < 64; i++) if (st.board[i] !== 'void') cells.push(i);
     var rank = function (i) { return st.board[i] === null ? (st.ground && st.ground[i] === 'grass' ? 0 : 1) : 2; };
     cells.sort(function (a, b) { return rank(a) - rank(b) || ((a * 37) % 64) - ((b * 37) % 64); });
-    var colors = R.COLORS, gap = n ? Math.min(260, 2600 / n) : 0, speed = 1, idx = 0, timers = [], ended = false;
+    var colors = R.COLORS, gap = n ? Math.min(260, 2300 / n) : 0 /* r9.9.7: razem ≤ 3000 ms (R-9.9) */, speed = 1, idx = 0, timers = [], ended = false;
     function flower(i, k, still) {
       var b = board.cellBox(i), col = colors[(i + k) % colors.length];
       var f = h('div', { 'class': still ? 'fx-seedflower is-still' : 'fx-seedflower', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', animationDuration: still ? '0s' : null } },
         h('img', { src: 'assets/img/petal-' + col + '.webp', alt: '', style: { transform: 'scale(1.15)' } }));
       board.fx.append(f);
-      if (!still) { var plus = h('div', { 'class': 'fx-seedplus', style: { left: (b.x + b.s * 0.2) + 'px', top: b.y + 'px' } }, '+80'); board.fx.append(plus); setTimeout(function () { plus.remove(); }, 950); }
+      /* r9.9.7: bez „+80” — Rozkwit nie pokazuje liczby kwiatów ani punktów (R-9.9). */
       return f;
     }
     if (o.still) { for (var s = 0; s < Math.min(o.still, cells.length); s++) flower(cells[s], s, true); return { skip: function () {} }; }
@@ -226,7 +226,7 @@
   /* ===== component.level-result — wygrana i porażka (Q-N4-4, Q-N4-5) ===== */
   BG.ratingRow = function (r, elementId) {
     return h('div', { 'class': 'bg-rating', 'data-element-id': elementId, role: 'img', 'aria-label': null }, [0, 1, 2].map(function (k) {
-      return h('span', { 'class': 'bg-rating-flower', 'data-on': k < r ? 'true' : 'false', html: BG.ratingFlowerSVG(k >= r), style: { animationDelay: (k * 450) + 'ms' } }); }));
+      return h('span', { 'class': 'bg-rating-flower', 'data-on': k < r ? 'true' : 'false', html: BG.ratingFlowerSVG(k >= r), style: { animationDelay: (k * 400) + 'ms' } }); }));
   };
   /* o: { S, loc, kind: 'win' | 'fail', level, rating, score, seedsLeft, progress, reason: 'bag' | 'space', canNote, row, onNext, onAgain, onHome } */
   BG.levelResult = function (o) {

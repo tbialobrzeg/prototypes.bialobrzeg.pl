@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r996">
-<script src="assets/bloomgrid-rules.js?v=r996"></script>
-<script src="assets/bloomgrid-ui.js?v=r996"></script>
-<script src="assets/bloomgrid-levels.js?v=r996"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r997">
+<script src="assets/bloomgrid-rules.js?v=r997"></script>
+<script src="assets/bloomgrid-ui.js?v=r997"></script>
+<script src="assets/bloomgrid-levels.js?v=r997"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -837,7 +837,7 @@
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(LVN).garden.img, location.href).href + '")');
       if (sc.greened) sc.greened.forEach(function (rc) { BG.fx.play(board.cells[rc[0] * 8 + rc[1]], 'fx-green-still', 99999); });
       if (sc.levelEnd === 'done') goalApi.done();
-      if (sc.levelEnd === 'bloom') { goalApi.done(); BG.fx.seedBloom({ board: board, host: surface, n: sc.bloomShown, state: state, still: sc.bloomShown }); var nb = goalApi.el.querySelector('.bg-bag-n'); if (nb) nb.textContent = String(BGRules.seedsLeft(state) - sc.bloomShown); score.set(state.score + 80 * sc.bloomShown); }
+      if (sc.levelEnd === 'bloom') { goalApi.done(); BG.fx.seedBloom({ board: board, host: surface, n: sc.bloomShown, state: state, still: sc.bloomShown }); var nb = goalApi.el.querySelector('.bg-bag-n'); if (nb) nb.textContent = String(BGRules.seedsLeft(state) - sc.bloomShown); /* r9.9.7: bez doliczania wyniku */ }
       if (sc.levelEnd === 'win') {
         /* Stała klatka po Rozkwicie: worek pusty, wynik w nagłówku = wynik na karcie. */
         var wn = BGRules.seedsLeft(state) || 0, wb = goalApi.el.querySelector('.bg-bag-n');
