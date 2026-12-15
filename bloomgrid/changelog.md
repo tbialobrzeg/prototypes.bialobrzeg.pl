@@ -1,5 +1,13 @@
 # Changelog
 
+## r9.9.11 „Koniec ogrodu z etapu 1” (2026-12-15)
+
+- Rewizja bazowa: `r9.9.10`. Rewizja docelowa: `r9.9.11`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-15 („BLG-125 sceny po Dalej”, Q2 = A). W etapie 1 (poziomy 1–10) scena końca ogrodu zdarza się tylko przy przejściu 5 → 6, bo „Dalej” po poziomie 10 prowadzi na mapę poziomów (R-2.12). Stan `game.garden-end` pokazuje więc to przejście, a nie 10 → 11.
+- **Stan `game.garden-end`** (`assets/fixtures.json`): wynik przed ruchem 392 zamiast 792. Ten sam ruch (slot 0 → wiersz 7, kolumna 4) przekracza próg poziomu 6 (400), więc stała klatka napisu sceny to krok 6 Łąki o świcie: „Ogród ukończony · Łąka o świcie”, „Nowy ogród · Kwietna ściana”, „Wiosenna Łąka · drugi ogród krainy”, ogrodnik przed drzwiami Kwietnej ściany. Plansza, trójka i ziarno bez zmian.
+- Bez zmian: ID, lista stanów, kod (`index.html`, `ogrod.html`, `assets/*.js`), teksty, obrazy. Pamięć podręczna zasobów bez zmian (`?v=r9910`), bo zmieniły się tylko dane stanu wczytywane bez pamięci podręcznej.
+- Kontrola: capture prototypu stanu `game.garden-end` na `iphone-standard` i `mac-wide` przed zmianą i po niej oraz drugi, niezależny przebieg po zmianie (obraz identyczny); zrzuty w `tmp/tasks/BLG-125/garden-end/`.
+
 ## r9.9.10 „Pusta grządka w próbie ożywia ziemię” (2026-12-15)
 
 - Rewizja bazowa: `r9.9.9`. Rewizja docelowa: `r9.9.10`.
