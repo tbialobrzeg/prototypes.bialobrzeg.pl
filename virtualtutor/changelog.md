@@ -1,4 +1,56 @@
-# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1
+# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2
+
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` (zaakceptowana) · **Status:** kandydat do odbioru, niezaakceptowany.
+- **Brief:** `VT-DESIGNER-BRIEF-016` (nazwa produktu Timeless Talks, ekran powitalny ze sloganem). Wymagania: `VT-MACOS-APPLICATION-BRANDING-001`, `VT-BRAND-TIMELESS-TALKS-TEXTS-001`. Bramka pytań: brak pytań.
+
+## R13-RC2 (względem R13-RC1) - nazwa Timeless Talks
+
+### Dodane, zmienione i usunięte ID
+
+- **Brak.** Wszystkie `screen_id`, `state_id`, `component_id`, `element_id`, `data-testid`, `data-interaction-id` bez zmian (95 stanów × 5 targetów: zbiór ID w DOM identyczny z R13-RC1). `id_migrations: []`. Manifest różni się od R13-RC1 tylko `revision_id`.
+- `window.VirtualTutorPrototype`, tytuł ramki `VirtualTutor - podgląd produktu`, klasy `vtl-*`, przedrostek `VT-VIRTUALTUTOR-PROTOTYPE` - bez zmian (brief §3, poza zakresem).
+
+### Zmienione teksty (przed → po)
+
+| Stan / element | Przed (R13-RC1) | Po (R13-RC2) |
+| --- | --- | --- |
+| `welcome` / `welcome-headline` | Ucz się języka, *po prostu rozmawiając* | Rozmawiaj po angielsku *z wielkimi umysłami* (wyróżnienie: ten sam `data-ui-part="emphasis"`, krój 500) |
+| `welcome` / `welcome-subtitle` | VirtualTutor uczy przez naturalne rozmowy z osobistym tutorem -⏎bez lekcji, testów i presji. | Timeless Talks to swobodne rozmowy głosowe z wybitnymi postaciami historii –⏎bez lekcji, testów i presji. (⏎ = jawne `<br>` jak dotąd) |
+| wszystkie stany z `top-header` / `app-wordmark` | VIRTUALTUTOR | TIMELESS TALKS |
+| `wizard-mic-error` / `mic-error-permission-body` | VirtualTutor potrzebuje dostępu do mikrofonu… | Timeless Talks potrzebuje dostępu do mikrofonu… |
+| `wizard-stt-error-permission` / `stt-error-permission-body` | VirtualTutor potrzebuje dostępu do rozpoznawania mowy… | Timeless Talks potrzebuje dostępu do rozpoznawania mowy… |
+| `landing-default` / `landing-nav-brand` (tekst i `aria-label`) | VIRTUALTUTOR; „VirtualTutor, początek strony” | TIMELESS TALKS; „Timeless Talks, początek strony” |
+| `landing-default` / `landing-hero-download-mac`, `landing-download-mac` (`aria-label`) | Pobierz VirtualTutor na Maca, plik VirtualTutor.dmg | Pobierz Timeless Talks na Maca, plik VirtualTutor.dmg |
+| `landing-default` / `landing-app-preview` (`aria-label`) | Ekran rozmowy w aplikacji VirtualTutor: … | Ekran rozmowy w aplikacji Timeless Talks: … |
+| `landing-default` / pasek okna podglądu (`vtl-app-bar-title`) | VirtualTutor | Timeless Talks |
+| `landing-default` / znak w podglądzie (`vtl-app-wordmark`) | VIRTUALTUTOR | TIMELESS TALKS |
+| `landing-default` / krok instalacji 2 | …przeciągnij ikonę VirtualTutor do folderu Aplikacje. | …przeciągnij ikonę Timeless Talks do folderu Aplikacje. |
+| `landing-default` / krok instalacji 3 | Spróbuj otworzyć VirtualTutor, zamknij komunikat… | Spróbuj otworzyć Timeless Talks, zamknij komunikat… |
+| `landing-default` / `landing-versions` | Dziś VirtualTutor działa na Macu. … | Dziś Timeless Talks działa na Macu. … |
+| `landing-default` / `landing-privacy-model` | …przechodzą przez serwer VirtualTutor, który… | …przechodzą przez serwer Timeless Talks, który… |
+| `landing-default` / `landing-footer` (znak) | VIRTUALTUTOR | TIMELESS TALKS |
+| `catalog.html` / makiety `top-header`, opisy `landing-nav`, `landing-hero`, `landing-platform-tile`, warstwa reklamy | VIRTUALTUTOR / VirtualTutor | TIMELESS TALKS / Timeless Talks (nazwa pliku `VirtualTutor.dmg` bez zmian) |
+
+Kroki instalacji 2 i 3 oraz zdanie o serwerze to zdania w treści strony z nazwą produktu (brief §3 pkt 3); nazwa zainstalowanej aplikacji to `Timeless Talks.app` (`VT-MACOS-APPLICATION-BRANDING-001`). Pozostała treść strony bez zmian.
+
+### Zmiany układu wymuszone długością tekstu (uzasadnienie)
+
+1. **`welcome-headline`: miara 15 ch → 20 ch.** Przy 15 ch nagłówek miał trzy wiersze, a jednoliterowe „z” zostawało na końcu drugiego, oddzielone od reszty wyróżnienia. Przy 20 ch na wszystkich targetach: „Rozmawiaj po angielsku” / „z wielkimi umysłami” - dwa wiersze jak w R13-RC1, wyróżniony fragment w całości w drugim wierszu, więc slogan czyta się jako zdanie z puentą. Łamanie naturalne (`text-wrap: balance`), bez `<br>` i bez twardej spacji: ta sama reguła działa dla każdego języka.
+2. **`app-wordmark`: 21 px na `wide`, 18 px na `mobile`, 15 px na `compact`; `nowrap`; wysokość wiersza stała 29,4 px.** `TIMELESS TALKS` jest szersze niż `VIRTUALTUTOR` i przy 21 px nachodziło na `Wstecz` (galaxy-s20: −11 px, „WsteczTIMELESS”). Teraz odstęp od `Wstecz` wynosi 12-13 px na telefonach, a wysokość `top-header` się nie zmienia (pozostałe elementy bez przesunięcia, sprawdzone geometrią). Na mac-wide bez zmian.
+3. **Strona WWW, `vtl-app-wordmark` na wąskim kontenerze: 12 px / 0,06 em** (było 13 px / 0,08 em). Odstęp od „Wstecz” w podglądzie aplikacji: 13 px zamiast 7 px.
+4. **Naturalne zawijanie bez zmiany reguł:** zdanie sekcji wersji na mac-wide zawija się na dwa wiersze (+27 px wysokości sekcji); `landing-nav-brand` mieści się w jednym wierszu na 360 px.
+
+Kolory, kroje, wyróżnienie (krój 500, ten sam kolor co nagłówek, jak w R13-RC1), komponenty i ruch bez zmian.
+
+### Pozostałe wystąpienia „VirtualTutor” (techniczne, bez zmian)
+
+- Nazwa pliku `VirtualTutor.dmg`: atrybut `download` (brief §3 - poza zakresem) oraz ta sama nazwa pliku w tekście kroku 1 („Plik VirtualTutor.dmg ma …”), w tabeli wersji („VirtualTutor.dmg, …”) i na końcu `aria-label` przycisków pobrania. Tekst musi nazywać plik, który przeglądarka faktycznie zapisze; zmieni się razem z decyzją o pobieraniu (App Store).
+- API `window.VirtualTutorPrototype`, komunikaty konsoli `VirtualTutorPrototype: …`, tytuł ramki `VirtualTutor - podgląd produktu`, komunikat otoczki „Pobranie VirtualTutor.dmg (prototyp: …)” - narzędzia podglądu, nie UI produktu.
+- `revision_id` i komentarze z `VT-VIRTUALTUTOR-PROTOTYPE-…`; nagłówki dokumentów („VirtualTutor V4 - …”, tytuł i nagłówek `catalog.html`, „Ikony VirtualTutor (R9)”, `virtualtutor-ui-assets-r9-RC1.zip`) - nazwa projektu i pakietów w dokumentacji designu.
+
+---
+
+## Historia: changelog VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1
 
 - **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` (zaakceptowana) · **Status:** kandydat do odbioru, niezaakceptowany.
 - **Brief:** `VT-DESIGNER-BRIEF-015` (wybór języka interfejsu i teksty tutorów). Bramka pytań: brak pytań o decyzje produktu.

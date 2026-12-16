@@ -1,6 +1,6 @@
-# VirtualTutor V4 - responsive-spec R10 (R13-RC1)
+# VirtualTutor V4 - responsive-spec R10 (R13-RC2)
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` (R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` (R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
 - **Target (R10):** `target_id` = `targets[].target_id`. W `mode=capture` klasa układu (§2) wynika z `targets[].width` jawnego targetu, nie z okna przeglądarki; środowisko capture ustawia viewport na `targets[].width × height` targetu.
 - **Zakres R9:** (1) `advertisement-screen` pełnoekranowy (§5.13); (2) komponenty dynamiczne z regułami ruchu i klatką capture (§5.16); (3) własne ikony SVG zamiast znaków Unicode/emoji (§5.17); (4) usunięte wejście ekranu (fade 0,4–0,5 s). Pozostała geometria, kolejność, widoczność i minima bez zmian względem R8-RC2. `capture_surface` bez zmian (§1.1).
 - **Targety:** `targets[]` manifestu zawiera pięć targetów produktu (`target_id`, `width`, `height`).
@@ -82,6 +82,7 @@ Kolumny: **kolumny/szerokości · kolejność/pozycja · widoczność/wariant ·
 | Widoczność | Prawa strefa pusta we wszystkich ekranach (bez etykiety kroku (brak kropek postępu, brief §6.2). Wariant `advertisement` nie ma wiersza pigułek. | Bez zmian. |
 | Scroll | `sticky` top. | `sticky` top. |
 | Minima | — | `Wstecz` ma zawsze ikonę i tekst. Cel dotykowy 44 px. |
+| Wordmark (R13-RC2) | `TIMELESS TALKS` 21 px, odstęp liter 0,12 em, jeden wiersz (`nowrap`), wysokość wiersza 29,4 px. | `mobile` 18 px, `compact` 15 px; reszta jak `wide` (wysokość wiersza nadal 29,4 px, więc wysokość `top-header` bez zmian). Powód: nazwa jest dłuższa niż `VIRTUALTUTOR` i przy 21 px nachodziła na `Wstecz` (galaxy-s20: −11 px); teraz odstęp od `Wstecz` ≥ 12 px na wszystkich telefonach. Nazwa nie jest tłumaczona, więc szerokość jest stała we wszystkich językach. |
 
 ### 5.2 `secondary-conversation-header` i `training-header`
 | Oś | `wide` | `mobile` | `compact` |
@@ -154,7 +155,7 @@ Panel: jedna kolumna wyśrodkowana, tekst wyśrodkowany, maks. szerokość treś
 Viewport listy ma **368 px wysokości we wszystkich klasach** (E3). Szerokość: wide `min(100%, 560px)`, mobile/compact 100% kolumny. Odtwarzanie i błąd próbki zmieniają tylko wiersz (`voice-preview-state`), nigdy wysokość listy. Wiersz `voice-option` ma min. 56 px (wide) / 60 px (mobile). Na compact nazwa zawija się, a `voice-preview-state` zostaje po prawej. Pierwszym zwykłym elementem listy (bez `sticky`) jest `voice-download-callout` (`voice-add-voices`): domyślnie rozwinięty, gdy brak głosu wybranego wariantu, zwinięty, gdy pasujący głos istnieje; rozwinięcie przesuwa głosy w dół. Ilustracje kroków 2 i 3: `width: 100%; max-width: 560px; height: auto`. Podpowiedź przewijania pod listą także wtedy, gdy scroll wynika z rozwiniętego calloutu.
 
 ### 5.13 `advertisement-screen` (R9: pełny ekran)
-Wszystkie klasy tak samo. Warstwa zajmuje cały obszar roboczy (`element.product-work-surface`, §1.1) i przykrywa wszystko: nie ma `top-header` (znak VIRTUALTUTOR, `Wstecz`, pigułki) ani rozmowy.
+Wszystkie klasy tak samo. Warstwa zajmuje cały obszar roboczy (`element.product-work-surface`, §1.1) i przykrywa wszystko: nie ma `top-header` (znak TIMELESS TALKS, `Wstecz`, pigułki) ani rozmowy.
 
 | Oś | Wszystkie klasy |
 | --- | --- |
@@ -240,7 +241,7 @@ Wysokość strony (sprawdzona, z przykładami chromu): 1440 → 6392 px; 393 →
 - **Kontrast:** plakietki Premium `#2f6b45`/`#dcefe2` 5,3:1, Rozszerzony `#1f5053`/`#e0f3f4` 7,9:1, Podstawowy `#50565e` na tle wiersza `#fefbf8` 7,2:1; tekst zgody `#1b1f27`/`#fbf6ef` 15,4:1, link `#286265`/`#fbf6ef` 6,5:1; ramka pola wyboru `#8a8f96` 3,2:1 (element interfejsu).
 
 ### 5.22 `ui-language-picker` - ekran `ui-language`, stany `ui-language-select`, `ui-language-select-de` (R13-RC1, brief 015)
-Pierwszy ekran pierwszego uruchomienia, przed `welcome`. `top-header` tylko ze znakiem VIRTUALTUTOR (bez `Wstecz`, bez wiersza pigułek).
+Pierwszy ekran pierwszego uruchomienia, przed `welcome`. `top-header` tylko ze znakiem TIMELESS TALKS (bez `Wstecz`, bez wiersza pigułek).
 
 | Oś | `wide` | `mobile` | `compact` |
 | --- | --- | --- | --- |
@@ -269,6 +270,7 @@ Wyzwalacz `ui-language-pill` jest w wierszu pigułek `top-header` zawsze wtedy, 
 | Styl | `wide` | `mobile` | `compact` |
 | --- | ---: | ---: | ---: |
 | Hero (`welcome-headline`) | 42 | 30 | 28 |
+| Miara hero (R13-RC2) | maks. 20 ch (było 15 ch), `text-wrap: balance` | jw., ograniczona szerokością kolumny | jw. |
 | Tytuł ekranu | 28 | 24 | 22 |
 | Tytuł panelu | 21 | 20 | 20 |
 | Tekst dymka | 15/1.55 | 15/1.55 | 15/1.55 |
@@ -343,3 +345,11 @@ Układ ekranów, rozmiary `element.product-work-surface` i progi bez zmian. Zmie
 - **Cele kliknięcia:** `replay-button` 40 px; przyciski rosną z etykietą i zawijają się.
 - **Ruch:** hover kafla tutora: uniesienie 3 px i rozjaśnienie złocenia (200 ms, ease-out); naciśnięcie przycisku atramentowego: zgaszenie połysku (120 ms); nowy dymek: przenikanie + 8 px (240 ms, cubic-bezier(.2,.8,.2,1)). Animacje RC11 bez zmian.
 - **Ograniczony ruch:** bez uniesień i przesunięć; tylko zmiana koloru złocenia i przenikanie ≤ 120 ms.
+
+## R13-RC2 - nazwa Timeless Talks (brief 016)
+
+- **`welcome-headline`:** miara 15 ch → 20 ch. Przy 15 ch nowy nagłówek łamał się na trzy wiersze z jednoliterowym „z” na końcu drugiego; przy 20 ch na wszystkich pięciu targetach: „Rozmawiaj po angielsku” / „z wielkimi umysłami”, wyróżnienie w całości w drugim wierszu. Łamanie naturalne (`balance`), bez jawnego `<br>`. Dłuższy tekst w innym języku zawija się w tej samej mierze.
+- **`welcome-subtitle`:** jawne `<br>` przed „bez lekcji, testów i presji.” jak w R13-RC1 (ta sama reguła: druga część zdania po myślniku w nowym wierszu).
+- **`top-header` wordmark:** §5.1, wiersz „Wordmark (R13-RC2)”.
+- **Strona WWW (§5.20):** `landing-nav-brand` i stopka `TIMELESS TALKS` (te same style, wersaliki); znak w podglądzie aplikacji (`vtl-app-wordmark`) na wąskim kontenerze 12 px / 0,06 em zamiast 13 px / 0,08 em (odstęp od „Wstecz” 13 px zamiast 7 px). Zdanie sekcji wersji na mac-wide zawija się na dwa wiersze (sekcja +27 px), bez zmiany układu.
+

@@ -1,11 +1,11 @@
-# VirtualTutor V4 - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1
+# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
-- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R12-RC3` (zaakceptowana).
-- **Brief:** `VT-DESIGNER-BRIEF-015` - wybór języka interfejsu i teksty tutorów.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
+- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` (zaakceptowana).
+- **Brief:** `VT-DESIGNER-BRIEF-016` - nazwa produktu Timeless Talks i ekran powitalny ze sloganem.
 - **Standard:** minimalny manifest v3; paczka: 8 plików standardu + `assets/` (`fixtures.json`, `voice_help/*.png`, `tutors/*.webp`), razem 22 pliki.
 - **Status:** kandydat do odbioru, niezaakceptowany.
-- **Zakres R13-RC1:** nowy pierwszy ekran `ui-language` (stany `ui-language-select`, `ui-language-select-de`), wybór języka interfejsu w wierszu pigułek rozmowy obok `variant-pill` (stan `ui-language-menu-open`), komponenty `ui-language-picker` i `ui-language-menu` w katalogu (§13), teksty perspektyw i stylów tutorów z `app_pl.arb`. `id_migrations: []`. Szczegóły i uzasadnienia: `changelog.md`; układ: `responsive-spec.md` §5.22, §5.23.
+- **Zakres R13-RC2:** nazwa widoczna `Timeless Talks` (wordmark `top-header`, treść zgód mikrofonu i rozpoznawania mowy, strona WWW: marka, pasek i znak podglądu aplikacji, zdania z nazwą, `aria-label`), nowy nagłówek i zdanie `welcome`. Bez nowych ani zmienionych ID, `id_migrations: []`. Zmiany układu wymuszone długością tekstu: miara `welcome-headline` 15 → 20 ch, rozmiar wordmarku na telefonach (18 / 15 px). Lista tekstów przed → po i uzasadnienia: `changelog.md`; układ: `responsive-spec.md` §5.1, §6 i sekcja „R13-RC2”.
 
 ## Uruchomienie podglądu
 
@@ -13,9 +13,41 @@
 
 ## Otwarte
 
-- **Nazwy języków we własnym języku:** brief podaje, że istnieją w aplikacji; w repozytorium aplikacji jest tylko `LearnerLanguageNames` z nazwami angielskimi (dla modelu). Prototyp używa autonimów jak w macOS (lista w `index.html`, `UI_LANGUAGES`, i w katalogu §13). Aplikacja potrzebuje tej listy jako jednego źródła.
-- **Teksty ekranu `ui-language` po polsku i niemiecku** są propozycją projektanta do akceptacji (aplikacja weźmie je z ARB).
-- Poprzednie otwarte punkty R12 (teksty Amelii Earhart zgodne teraz z ARB, kroje 31 pism, jeden wariant wyglądu) bez zmian.
+- **Nazwa pliku `VirtualTutor.dmg`** zostaje w tekście strony WWW (krok 1, tabela wersji, koniec `aria-label` pobrania), bo nazywa plik z atrybutu `download`, który brief zostawia poza zakresem. Zmieni się razem z decyzją o pobieraniu (App Store).
+- **Nagłówek i zdanie `welcome` w innych językach** (wymaganie: lokalizacja, wyróżniony odpowiednik „z wielkimi umysłami”) - prototyp pokazuje polski; miara 20 ch + `balance` jest wspólną regułą dla wszystkich języków.
+- Poprzednie otwarte punkty R13-RC1 (autonimy języków, teksty ekranu `ui-language`) bez zmian.
+
+## Raport kontroli R13-RC2 (2026-12-16)
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki (8 plików standardu + `assets/fixtures.json`, `assets/voice_help/*.png` ×2, `assets/tutors/*.webp` ×12); `checksums.sha256` (21 plików) zgodne po rozpakowaniu | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2`, `id_migrations: []`, 5 targetów, 96 wpisów `states[]` (95 + `catalog`), każdy `fixture_id` istnieje (95 kluczy); poza `revision_id` identyczny z R13-RC1 | OK |
+| Zasoby z innych hostów (`http(s)://` w `src`/`href`/`url()`), `index.html` i `catalog.html` | 0 |
+| `<meta name="robots" content="noindex">` w `index.html` i `catalog.html` | OK |
+| Macierz capture: 95 stanów × 5 targetów, świeże otwarcie `index.html?mode=capture&state=…&target=…`: jeden `element.product-work-surface`, `data-prototype-ready="true"`, rozmiar = target, zgodny `data-prototype-state`, brak przewijania w bok, 0 błędów konsoli | **475/475**, 0 błędów |
+| ID względem R13-RC1 (zbiór `data-screen/state/component/element/interaction-id` i `data-testid` w DOM, 475 par stan × target) | **475/475 identyczne** |
+| Interakcje: kontrakty `interactions` / `data-interaction-id` | bez zmian względem R13-RC1 (te same ID i znaczniki we wszystkich stanach; zmienione tylko teksty i style) |
+| Geometria względem R13-RC1 (prostokąty wszystkich `data-element-id` / `data-testid`, 475 par) | przesunięte tylko: `app-wordmark` (nowa nazwa i rozmiar), `welcome-headline` / `welcome-subtitle`, `mic-error-permission-body`, `stt-error-permission-body` (tekst), `landing-nav-brand`, na mac-wide sekcje strony WWW poniżej `landing-versions` (+27 px, zdanie w 2 wierszach); `ui-language-eyebrow` na mac-wide różni się o 0,02 px (zaokrąglenie wysokości wiersza wordmarku). Wysokość `top-header` bez zmian na wszystkich targetach |
+| `welcome-headline` na 5 targetach | 2 wiersze: „Rozmawiaj po angielsku” / „z wielkimi umysłami”, wyróżnienie (`data-ui-part="emphasis"`) = „z wielkimi umysłami”; `textContent` dosłownie jak w briefie; zdanie `welcome-subtitle` dosłownie (z „–”) |
+| Odstęp `Wstecz` → `app-wordmark` (galaxy-s20 / iphone-16 / pixel-8 / iphone-16-pro-max) | 12 / 13 / 22 / 36 px (R13-RC1: galaxy-s20 −4 px, iphone-16 8 px; nowa nazwa przy 21 px: galaxy-s20 −11 px) |
+| Automatyczny przegląd nazwy (`grep` tekstu widocznego i `aria-label`/`title`/`alt`/`placeholder` w DOM po renderze, 475 par) | `VirtualTutor` / `Virtual Tutor` / `VIRTUALTUTOR` tylko w `landing-default` jako nazwa pliku `VirtualTutor.dmg` (tekst kroku 1, tabela wersji, koniec `aria-label` dwóch przycisków pobrania); 0 w pozostałych 94 stanach |
+| `catalog.html`: wczytuje się, 0 błędów konsoli, brak przewijania w bok na 1440 i 360 px; makiety `top-header` z `TIMELESS TALKS` | OK |
+| Pierwsze otwarcie podglądu (`index.html` bez parametrów): pobrania `index.html` z serwera (log serwera HTTP) | **1** |
+| Łączny transfer pierwszego otwarcia (po gzip, jak na GitHub Pages) | **≈ 0,59 MB** (`index.html` 0,345 MB z 0,99 MB, zdjęcia i `voice_help` 0,232 MB, manifest 2 × 0,001 MB, fixture 0,006 MB); limit 3 MB |
+| Czas pierwszego otwarcia przy 0,8 MB/s | **≈ 0,73 s** transferu (obliczony z rozmiarów po gzip) |
+| Przełączanie w podglądzie (mac-wide): 21 przełączeń, 12 różnych stanów (w tym `welcome`, `landing-default`, `wizard-mic-error`, `wizard-stt-error-permission`), listą (10), strzałkami (6), zmianą profilu na 5 targetów (5) | w tym samym dokumencie, **0 nowych żądań do serwera**, 12-126 ms (najdłuższy 126 ms) |
+
+**Pozostałe wystąpienia „VirtualTutor” w plikach (techniczne):** nazwa pliku `VirtualTutor.dmg` (atrybut `download`, tekst i `aria-label` jak wyżej); API `window.VirtualTutorPrototype` i komunikaty konsoli `VirtualTutorPrototype: …`; tytuł ramki `VirtualTutor - podgląd produktu` i komunikat otoczki „Pobranie VirtualTutor.dmg (prototyp: …)”; `revision_id` / komentarze `VT-VIRTUALTUTOR-PROTOTYPE-…`; nagłówki dokumentacji („VirtualTutor V4 - …”, tytuł i nagłówek `catalog.html`, „Ikony VirtualTutor (R9)”, `virtualtutor-ui-assets-r9-RC1.zip`).
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `welcome`, mac-wide: wordmark `TIMELESS TALKS` wyśrodkowany, nagłówek w dwóch zrównoważonych wierszach z „z wielkimi umysłami” w drugim, zdanie w dwóch wierszach z „bez lekcji…” po `<br>`, przycisk bez przesunięcia względem portretów.
+- `welcome`, galaxy-s20 (najwęższy): nagłówek w dwóch wierszach bez ucięć, zdanie w trzech wierszach, wordmark 15 px w jednym wierszu, bez przewijania w bok.
+- `chat-idle`, galaxy-s20: „Wstecz” i `TIMELESS TALKS` wyraźnie rozdzielone (12 px), wiersz pigułek i wysokość nagłówka jak w R13-RC1.
+- `landing-default`, mac-wide: nawigacja `TIMELESS TALKS` w tej samej konwencji wersalików, pasek okna podglądu „Timeless Talks”, sekcja wersji i stopka z nową nazwą; galaxy-s20: marka obok „Pobierz” w jednym wierszu, znak w podglądzie aplikacji oddzielony od „Wstecz”.
+- `catalog.html`, mac-wide: makiety `top-header` (onboarding, rozmowa) z `TIMELESS TALKS`.
+
+**Nie sprawdzono:** podgląd na macOS z systemowymi krojami (środowisko projektowe użyło krojów przeglądarki: Instrument Serif z paczki); czas przy 0,8 MB/s obliczony, nie zmierzony z ograniczeniem łącza; pomiar na GitHub Pages - po publikacji.
 
 ## Raport kontroli R13-RC1 (2026-12-12)
 
