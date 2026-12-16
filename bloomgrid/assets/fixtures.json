@@ -193,7 +193,10 @@
     "novelty_stone_name": "Kamień",
     "novelty_stone": "Korzenie kwitnącej rabaty kruszą stary gruz. Kamień najpierw pęka.",
     "win_title": "Poziom {n} ukończony!",
-    "win_seeds": "Rozsiane nasiona: {n}",
+    "win_seeds_1": "Zostało w worku: {n} nasiono",
+    "win_seeds_few": "Zostało w worku: {n} nasiona",
+    "win_seeds_many": "Zostało w worku: {n} nasion",
+    "win_seeds_hint": "Im więcej nasion zostanie, tym więcej kropelek Podlewania.",
     "rating_sr": "Ocena: {r} z 3 kwiatów",
     "next": "Dalej",
     "again": "Jeszcze raz",
@@ -252,7 +255,6 @@
     "home.first-run": {
      "screen": "home",
      "records": {
-      "classic": 0,
       "daily": 0
      },
      "saved": null,
@@ -266,7 +268,6 @@
     "home.with-records": {
      "screen": "home",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "saved": null,
@@ -284,7 +285,6 @@
     "home.resume-available": {
      "screen": "home",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "saved": {
@@ -308,7 +308,6 @@
     "home.game-code-failed": {
      "screen": "home",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "saved": null,
@@ -326,7 +325,6 @@
     "home.read-error": {
      "screen": "home",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "saved": null,
@@ -341,7 +339,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 20261110,
@@ -376,7 +373,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 20261110,
@@ -411,7 +407,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -446,7 +441,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 20261110,
@@ -481,7 +475,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -521,7 +514,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 7,
@@ -561,7 +553,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 31,
@@ -601,7 +592,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 32,
@@ -641,7 +631,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 32,
@@ -681,7 +670,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 33,
@@ -721,7 +709,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -757,7 +744,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -793,7 +779,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -829,7 +814,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -865,7 +849,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -905,7 +888,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -945,7 +927,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 296
      },
      "seed": 1,
@@ -985,7 +966,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -1024,7 +1004,6 @@
     "home.music-muted": {
      "screen": "home",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "saved": null,
@@ -1041,7 +1020,6 @@
     "home.all-muted": {
      "screen": "home",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "saved": null,
@@ -1060,7 +1038,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -1096,7 +1073,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -1132,7 +1108,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -1168,7 +1143,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -1204,7 +1178,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -1246,7 +1219,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 7,
@@ -1288,7 +1260,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 11,
@@ -1329,7 +1300,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 11,
@@ -1371,7 +1341,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -1412,7 +1381,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -1453,7 +1421,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -1494,7 +1461,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -1535,7 +1501,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 32,
@@ -1577,7 +1542,6 @@
      "mode": "level",
      "level": 5,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 955,
@@ -1588,7 +1552,6 @@
      "mode": "level",
      "level": 6,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 966,
@@ -1598,7 +1561,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -1633,7 +1595,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -1668,7 +1629,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -1710,7 +1670,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -1752,7 +1711,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -1794,7 +1752,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 470
      },
      "seed": 21,
@@ -1836,7 +1793,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -1878,7 +1834,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 340,
       "daily": 298
      },
      "seed": 32,
@@ -1924,7 +1879,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 404,
@@ -1960,7 +1914,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 544,
       "daily": 298
      },
      "seed": 707,
@@ -1996,7 +1949,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1664,
       "daily": 298
      },
      "seed": 2121,
@@ -2032,7 +1984,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 2424,
@@ -2068,7 +2019,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 3824,
       "daily": 298
      },
      "seed": 4848,
@@ -2104,7 +2054,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 5424,
       "daily": 298
      },
      "seed": 6868,
@@ -2139,7 +2088,6 @@
     "home.journey-level-7": {
      "screen": "home",
      "records": {
-      "classic": 544,
       "daily": 298
      },
      "saved": {
@@ -2162,7 +2110,6 @@
     "home.journey-level-21": {
      "screen": "home",
      "records": {
-      "classic": 1664,
       "daily": 298
      },
      "saved": {
@@ -2189,7 +2136,6 @@
     "home.journey-level-68": {
      "screen": "home",
      "records": {
-      "classic": 5424,
       "daily": 298
      },
      "saved": {
@@ -2218,7 +2164,6 @@
      "mode": "classic",
      "freeLevel": 7,
      "records": {
-      "classic": 544,
       "daily": 298
      },
      "seed": 707,
@@ -2254,7 +2199,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -2290,7 +2234,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -2326,7 +2269,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -2363,7 +2305,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -2400,7 +2341,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -2436,7 +2376,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 20261110,
@@ -2472,7 +2411,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -2513,7 +2451,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -2556,7 +2493,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 31,
@@ -2599,7 +2535,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 31,
@@ -2642,7 +2577,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 31,
@@ -2684,7 +2618,6 @@
     "home.daily-in-progress": {
      "screen": "home",
      "records": {
-      "classic": 544,
       "daily": 298
      },
      "saved": {
@@ -2707,7 +2640,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 2744,
       "daily": 298
      },
      "seed": 3535,
@@ -2743,7 +2675,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 5960,
       "daily": 298
      },
      "seed": 7575,
@@ -2779,7 +2710,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 2744,
       "daily": 298
      },
      "seed": 3030,
@@ -2820,7 +2750,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -2856,7 +2785,6 @@
     "home.levels-progress": {
      "screen": "home",
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "notice": null,
@@ -2875,7 +2803,6 @@
     "home.levels-complete": {
      "screen": "home",
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "notice": null,
@@ -2901,7 +2828,6 @@
     "journey.level-map": {
      "screen": "map",
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "levels": {
@@ -2919,7 +2845,6 @@
     "journey.level-map-garden-1": {
      "screen": "map",
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "levels": {
@@ -2938,7 +2863,6 @@
     "journey.level-map-soon": {
      "screen": "map",
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "levels": {
@@ -2957,7 +2881,6 @@
     "journey.level-map-complete": {
      "screen": "map",
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "levels": {
@@ -2981,7 +2904,6 @@
      "mode": "level",
      "level": 1,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 901,
@@ -2992,7 +2914,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -3003,7 +2924,6 @@
      "mode": "level",
      "level": 3,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 933,
@@ -3014,7 +2934,6 @@
      "mode": "level",
      "level": 4,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 944,
@@ -3025,7 +2944,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3036,7 +2954,6 @@
      "mode": "level",
      "level": 8,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 988,
@@ -3047,7 +2964,6 @@
      "mode": "level",
      "level": 9,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 999,
@@ -3058,7 +2974,6 @@
      "mode": "level",
      "level": 10,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 1010,
@@ -3069,7 +2984,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -3103,7 +3017,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -3159,7 +3072,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -3193,7 +3105,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -3221,14 +3132,47 @@
      "placed": 32,
      "score": 136,
      "levelEnd": "bloom",
-     "bloomShown": 5
+     "bloomRows": 4
+    },
+    "game.level-seed-bloom-end": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "records": {
+      "daily": 298
+     },
+     "seed": 922,
+     "cans": 0,
+     "ground": [
+      ".g....g.",
+      ".g....g.",
+      ".g....g.",
+      ".gggggg.",
+      ".gggggg.",
+      ".g....g.",
+      ".g....g.",
+      ".g....g."
+     ],
+     "board": [
+      "........",
+      "........",
+      "...dd...",
+      "........",
+      "ll......",
+      "ls...b..",
+      "sd..dbb.",
+      "ddp..lsp"
+     ],
+     "placed": 32,
+     "score": 136,
+     "levelEnd": "bloom",
+     "bloomRows": 8
     },
     "game.level-win": {
      "screen": "game",
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -3257,12 +3201,45 @@
      "score": 136,
      "levelEnd": "win"
     },
+    "game.level-win-drops": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "records": {
+      "daily": 298
+     },
+     "seed": 922,
+     "cans": 0,
+     "ground": [
+      ".g....g.",
+      ".g....g.",
+      ".g....g.",
+      ".gggggg.",
+      ".gggggg.",
+      ".g....g.",
+      ".g....g.",
+      ".g....g."
+     ],
+     "board": [
+      "........",
+      "........",
+      "...dd...",
+      "........",
+      "ll......",
+      "ls...b..",
+      "sd..dbb.",
+      "ddp..lsp"
+     ],
+     "placed": 32,
+     "score": 136,
+     "levelEnd": "win",
+     "dropsFly": 0.6
+    },
     "game.level-7-resumed": {
      "screen": "game",
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3296,7 +3273,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3329,7 +3305,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3365,7 +3340,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3402,7 +3376,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3437,7 +3410,6 @@
      "mode": "level",
      "level": 4,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 944,
@@ -3473,7 +3445,6 @@
      "mode": "level",
      "level": 9,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 999,
@@ -3523,7 +3494,6 @@
      "mode": "level",
      "level": 9,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 999,
@@ -3556,7 +3526,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3590,7 +3559,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3625,7 +3593,6 @@
      "mode": "level",
      "level": 1,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 911,
@@ -3637,7 +3604,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -3649,7 +3615,6 @@
      "mode": "level",
      "level": 8,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 988,
@@ -3661,7 +3626,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -3696,7 +3660,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -3731,7 +3694,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 923,
@@ -3784,7 +3746,6 @@
      "mode": "level",
      "level": 4,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 944,
@@ -3818,7 +3779,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 923,
@@ -3869,7 +3829,6 @@
    },
    "catalog": {
     "records": {
-     "classic": 1842,
      "daily": 298
     },
     "board": [
@@ -4097,7 +4056,9 @@
     "novelty_stone_name": "Stone",
     "novelty_stone": "Roots of a blooming bed break up old rubble. A Stone cracks first.",
     "win_title": "Level {n} complete!",
-    "win_seeds": "Seeds sown: {n}",
+    "win_seeds_1": "Left in the bag: {n} seed",
+    "win_seeds_many": "Left in the bag: {n} seeds",
+    "win_seeds_hint": "The more seeds left, the more watering drops.",
     "rating_sr": "Rating: {r} of 3 flowers",
     "next": "Next",
     "again": "Try again",
@@ -4155,7 +4116,6 @@
     "home.first-run": {
      "screen": "home",
      "records": {
-      "classic": 0,
       "daily": 0
      },
      "saved": null,
@@ -4170,7 +4130,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 20261110,
@@ -4205,7 +4164,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -4241,7 +4199,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -4281,7 +4238,6 @@
      "screen": "game",
      "mode": "daily",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -4321,7 +4277,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -4357,7 +4312,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -4393,7 +4347,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -4429,7 +4382,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 4471,
@@ -4466,7 +4418,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 21,
@@ -4508,7 +4459,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 2744,
       "daily": 298
      },
      "seed": 3535,
@@ -4544,7 +4494,6 @@
      "screen": "game",
      "mode": "classic",
      "records": {
-      "classic": 1842,
       "daily": 298
      },
      "seed": 1,
@@ -4582,7 +4531,6 @@
      "mode": "level",
      "level": 1,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 911,
@@ -4594,7 +4542,6 @@
      "mode": "level",
      "level": 2,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 922,
@@ -4628,7 +4575,6 @@
      "mode": "level",
      "level": 7,
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "seed": 977,
@@ -4662,7 +4608,6 @@
     "journey.level-map": {
      "screen": "map",
      "records": {
-      "classic": 0,
       "daily": 298
      },
      "levels": {
@@ -4680,7 +4625,6 @@
    },
    "catalog": {
     "records": {
-     "classic": 1842,
      "daily": 298
     },
     "board": [

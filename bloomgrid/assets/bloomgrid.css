@@ -1161,6 +1161,19 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-result-score{font:800 34px/1 var(--font, inherit);color:#3A1F0C}
 .bg-result-score small{display:block;font:700 14px/1.3 var(--font, inherit);color:#7A5A3A;margin-bottom:2px}
 .bg-result-seeds{margin-top:6px;font:600 15px/1.3 var(--font, inherit);color:#5A3414}
+/* r9.9.14: zysk wygranej (kropelki), zysk Pustej grządki (Konewka) i lot zysku do wskaźnika */
+.bg-result-drops{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font:800 17px/1.2 var(--font, inherit);color:#145C9E}
+.bg-result-drops-ic{display:inline-flex;gap:2px}
+.bg-result-drop{display:inline-block;width:20px;height:24px}
+.bg-result-drop svg{width:100%;height:100%;display:block}
+.bg-mcard-gain{display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:800;font-size:15px;color:#145C9E}
+.bg-mcard-gain-ic{display:inline-block;width:1.9em;height:1.4em}
+.bg-mcard-gain-ic svg{width:100%;height:100%;display:block}
+.bg-surface.is-win-gain .bg-screen{isolation:auto}
+.bg-surface.is-win-gain .bg-strip-left{position:relative;z-index:41}
+.fx-fly{position:absolute;z-index:60;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.fx-fly svg{width:100%;height:100%;display:block}
+.bg-result-seeds.is-hint{margin-top:4px;font-weight:500;font-size:13.5px;color:#6B4A28;max-width:30ch;margin-left:auto;margin-right:auto}
 .bg-result-missing{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:#FFF;box-shadow:inset 0 0 0 2px #E2C690;font:700 17px/1.25 var(--font, inherit);color:#3A1F0C}
 .bg-result-missing .bg-goal-ic{width:40px;height:40px}
 .bg-result-reason{display:flex;align-items:center;justify-content:center;gap:6px;font:600 15px/1.3 var(--font, inherit);color:#7A4A22;margin:0 0 4px}

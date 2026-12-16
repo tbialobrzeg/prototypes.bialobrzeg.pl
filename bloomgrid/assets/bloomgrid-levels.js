@@ -185,42 +185,32 @@
     return { el: scrim, close: close };
   };
 
-  /* ===== Rozkwit nasion (Q-N4-4) — nasiona z worka lecą kolejno na wolne pola planszy (najpierw zazielenione), rozkwitają kwiatem
-     koloru kafla i dają po 80 punktów. Odstęp między nasionami tak, żeby całość trwała najwyżej 3 s; stuknięcie przyspiesza ×3.
-     o: { board, host (powierzchnia), from (element worka), n, onSeed(i), onEnd(), still (stała klatka: k kwiatów) } */
+  /* ===== Rozkwit (Q-N4-4; r9.9.14, Reprezentant 2026-12-16 „Rozkwit po wygranej”) — po wygranej kwiat wyrasta na każdym polu kształtu
+     planszy (także zajętym i na poziomie bez worka), falą rząd po rzędzie od dołu ku górze, łącznie najwyżej 3 s; liczba kwiatów nie zależy
+     od nasion, a licznik worka się nie zmienia (nasiona, które zostały, liczy karta wygranej). Krok fali = min(280 ms, (3000 − 700) / (rzędy − 1)),
+     wzrost kwiatu 700 ms; stuknięcie przyspiesza resztę ×3. Dźwięk seed-bloom (aplikacja) gra raz na krok fali, coraz wyżej — prototyp gry nie gra dźwięków.
+     o: { board, host (powierzchnia), state, onRow(k, rows), onEnd(), still (stała klatka: k pierwszych rzędów fali) } */
   BG.fx.seedBloom = function (o) {
-    var board = o.board, host = o.host, n = o.n, cells = [];
-    var st = o.state;
-    /* Decyzja Reprezentanta (2026-12-11): kwiat może wyrosnąć także na zajętym polu — najpierw wolne pola (zazielenione przodem), potem zajęte. */
-    for (var i = 0; i < 64; i++) if (st.board[i] !== 'void') cells.push(i);
-    var rank = function (i) { return st.board[i] === null ? (st.ground && st.ground[i] === 'grass' ? 0 : 1) : 2; };
-    cells.sort(function (a, b) { return rank(a) - rank(b) || ((a * 37) % 64) - ((b * 37) % 64); });
-    var colors = R.COLORS, gap = n > 1 ? Math.min(260, (3000 - 380 - 700) / (n - 1)) : 0 /* r9.9.8: ostatni kwiat rośnie przed 3000 ms: (n−1)·gap + lot 380 + wzrost 700 ≤ 3000 (R-9.9, jak aplikacja) */, speed = 1, idx = 0, timers = [], ended = false;
-    function flower(i, k, still) {
-      var b = board.cellBox(i), col = colors[(i + k) % colors.length];
+    var board = o.board, st = o.state, rows = [];
+    for (var r = 7; r >= 0; r--) { var row = []; for (var c = 0; c < 8; c++) if (st.board[r * 8 + c] !== 'void') row.push(r * 8 + c); if (row.length) rows.push(row); }
+    var colors = R.COLORS, n = rows.length, grow = 700, step = n > 1 ? Math.min(280, (3000 - grow) / (n - 1)) : 0, speed = 1, k = 0, ended = false;
+    function flower(i, still) {
+      var b = board.cellBox(i), col = colors[((i % 8) * 2 + Math.floor(i / 8)) % colors.length];
       var f = h('div', { 'class': still ? 'fx-seedflower is-still' : 'fx-seedflower', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', animationDuration: still ? '0s' : null } },
         h('img', { src: 'assets/img/petal-' + col + '.webp', alt: '', style: { transform: 'scale(1.15)' } }));
       board.fx.append(f);
-      /* r9.9.7: bez „+80” — Rozkwit nie pokazuje liczby kwiatów ani punktów (R-9.9). */
-      return f;
+      return f; /* r9.9.7: bez „+80” — Rozkwit nie pokazuje liczby kwiatów ani punktów (R-9.9). */
     }
-    if (o.still) { for (var s = 0; s < Math.min(o.still, cells.length); s++) flower(cells[s], s, true); return { skip: function () {} }; }
-    function shoot() {
+    if (o.still != null) { for (var s = 0; s < Math.min(o.still, n); s++) rows[s].forEach(function (i) { flower(i, true); }); return { skip: function () {}, rows: n }; }
+    function wave() {
       if (ended) return;
-      if (idx >= n || !cells.length) { ended = true; timers.push(setTimeout(function () { if (o.onEnd) o.onEnd(); }, 700 / speed)); return; }
-      var i = cells[idx % cells.length], k = idx; idx++;
-      if (!BG.fx.reduced() && o.from) {
-        var hr = host.getBoundingClientRect(), kk = hr.width / host.offsetWidth || 1, a = o.from.getBoundingClientRect(), gr = board.grid.getBoundingClientRect(), b = board.cellBox(i);
-        var seed = h('span', { 'class': 'fx-seed', style: { left: ((a.left + a.width / 2 - hr.left) / kk) + 'px', top: ((a.top + a.height / 2 - hr.top) / kk) + 'px', transition: 'transform ' + Math.round(380 / speed) + 'ms cubic-bezier(.3,0,.4,1)' } });
-        host.append(seed);
-        var dx = (gr.left - hr.left) / kk - board.geo.gap + b.x + b.s / 2 - (a.left + a.width / 2 - hr.left) / kk, dy = (gr.top - hr.top) / kk - board.geo.gap + b.y + b.s / 2 - (a.top + a.height / 2 - hr.top) / kk;
-        requestAnimationFrame(function () { seed.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(200deg)'; });
-        timers.push(setTimeout(function () { seed.remove(); flower(i, k); if (o.onSeed) o.onSeed(k); }, 380 / speed));
-      } else { flower(i, k); if (o.onSeed) o.onSeed(k); }
-      timers.push(setTimeout(shoot, gap / speed));
+      if (k >= n) { ended = true; setTimeout(function () { if (o.onEnd) o.onEnd(); }, grow / speed); return; }
+      var kk = k++; rows[kk].forEach(function (i) { flower(i); });
+      if (o.onRow) o.onRow(kk, n);
+      setTimeout(wave, step / speed);
     }
-    shoot();
-    return { skip: function () { speed = 3; } };
+    wave();
+    return { skip: function () { speed = 3; }, rows: n };
   };
 
   /* ===== component.level-result — wygrana i porażka (Q-N4-4, Q-N4-5) ===== */
@@ -228,7 +218,7 @@
     return h('div', { 'class': 'bg-rating', 'data-element-id': elementId, role: 'img', 'aria-label': null }, [0, 1, 2].map(function (k) {
       return h('span', { 'class': 'bg-rating-flower', 'data-on': k < r ? 'true' : 'false', html: BG.ratingFlowerSVG(k >= r), style: { animationDelay: (k * 400) + 'ms' } }); }));
   };
-  /* o: { S, loc, kind: 'win' | 'fail', level, rating, score, seedsLeft, progress, reason: 'bag' | 'space', canNote, row, onNext, onAgain, onHome } */
+  /* o: { S, loc, kind: 'win' | 'fail', level, rating, score, seedsLeft, dropsGain (r9.9.14), progress, reason: 'bag' | 'space', canNote, row, onNext, onAgain, onHome } */
   BG.levelResult = function (o) {
     var S = o.S, loc = o.loc, win = o.kind === 'win', p = win ? 'element.game.level-win' : 'element.game.level-fail', ip = p.replace('element.', 'interaction.');
     var body = [], actions;
@@ -236,9 +226,16 @@
       var rr = BG.ratingRow(o.rating, p + '.rating'); rr.setAttribute('aria-label', BG.fmt(S.rating_sr, { r: o.rating }));
       /* r9.5 (rezygnacja z punktów): tytuł „Poziom n ukończony!” zostaje (spójny z mapą i panelem „Prawie!”), podtytuł mówi, co gracz
          zrobił z ogrodem — „Ogród ożywiony!” (cel ziemi), „Bukiet zebrany!” (kolory), „Grządka uprzątnięta!” (Pusta grządka) — zamiast nazwy
-         ogrodu (jest w etykiecie poziomu nad planszą); bez wyniku; „Rozsiane nasiona: N”, gdy w worku zostały nasiona. */
+         ogrodu (jest w etykiecie poziomu nad planszą); bez wyniku; r9.9.14: „Zostało w worku: N nasion”, gdy w worku zostały nasiona. */
+      /* r9.9.14 (Reprezentant 2026-12-16 „Rozkwit po wygranej”): wiersz pod kwiatami oceny mówi, ile nasion zostało w worku (to one wyznaczają
+         ocenę) — „Zostało w worku: N nasion” z odmianą; na poziomie 2 (pierwszy z workiem) dodatkowo zdanie wyjaśniające związek z oceną. */
       body.push(h('div', { 'class': 'bg-result-level is-sub', 'data-element-id': p + '.subtitle' }, S['win_sub_' + (o.goalKind || 'green')] || S.win_sub_green), rr,
-        o.seedsLeft ? h('div', { 'class': 'bg-result-seeds', 'data-element-id': p + '.seeds' }, BG.fmt(S.win_seeds, { n: o.seedsLeft })) : null);
+        o.seedsLeft ? h('div', { 'class': 'bg-result-seeds', 'data-element-id': p + '.seeds' }, BG.fmt(BG.plural(S, o.seedsLeft, 'win_seeds'), { n: o.seedsLeft })) : null,
+        /* r9.9.14 (Reprezentant 2026-12-16): zysk wygranej — k = ocena − 1 kropelek Podlewania (0–2), przy k = 0 bez wiersza; kropelki dolatują
+           do wskaźnika Podlewania (index.html, lvOpenWin). */
+        o.dropsGain ? h('div', { 'class': 'bg-result-drops', 'data-element-id': p + '.drops' }, h('span', { 'class': 'bg-result-drops-ic', 'aria-hidden': 'true' },
+          Array.apply(null, Array(o.dropsGain)).map(function () { return h('span', { 'class': 'bg-result-drop', html: BG.dropSVG(true) }); })), h('span', {}, BG.dropsLabel(S, o.dropsGain))) : null,
+        o.level === 2 ? h('div', { 'class': 'bg-result-seeds is-hint', 'data-element-id': p + '.seeds-hint' }, S.win_seeds_hint) : null);
       actions = [BG.button({ elementId: p + '.next', variant: 'primary', label: S.next, interactionId: ip + '.next', action: 'tap', expected: o.nextExpected || 'scena przejścia na mapie, potem karta celu następnego poziomu (po poziomie 10: mapa z „Kolejne ogrody wkrótce”)', onClick: o.onNext })]; /* r9.7 (Q-N4-37): karta wygranej ma tylko „Dalej” — bez „Jeszcze raz” (powtórek ukończonych poziomów nie ma, Q-N4-36). */
     } else {
       var almost = o.progress.ratio >= 0.5;

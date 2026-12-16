@@ -405,7 +405,7 @@
       var p = Object.assign({}, o.points, { empty: o.points.empty || 0 }), k = p.cleared || 0;
       var mono = p.mono || (o.points.lines && o.points.lines.some && o.points.lines.some(function (l) { return l.mono; }));
       c.beds = k;
-      if (p.empty) { c.head = S.card_empty_head; c.headId = 'praise'; c.variant = 'empty-garden'; }
+      if (p.empty) { c.head = S.card_empty_head; c.headId = 'praise'; c.variant = 'empty-garden'; if (o.emptyCan) c.gain = S.card_can_gain; /* r9.9.14: +1 Konewka (przy 3 Konewkach bez wiersza) */ }
       else if (o.praise === 'flowerbed' || mono) { c.head = S.praise_flowerbed; c.headId = 'praise'; c.variant = 'flowerbed'; }
       else if (o.praise) { c.head = S[BG.PRAISE_TEXT[o.praise]]; c.headId = 'praise'; c.variant = o.praise; }
       c.rung = String(Math.min(5, Math.max(1, k)));
@@ -521,7 +521,7 @@
   /* Czas karty (korekta Q366): tyle, ile trzeba na przeczytanie — max(2000, 1200 + 40 ms × liczba znaków treści), zaokrąglony do 100 ms;
      karty z największym efektem (4 Pusta grządka, 8 Nowy poziom, 9 Pełne podlanie — r8 zamiast 6) co najmniej 3000 ms. */
   BG.cardMs = function (c, art) {
-    var n = [c.head, c.num, c.sub].filter(Boolean).join(' ').length, ms = Math.max(2000, 1200 + 40 * n);
+    var n = [c.head, c.num, c.sub, c.gain].filter(Boolean).join(' ').length, ms = Math.max(2000, 1200 + 40 * n);
     /* r8.5: karta rekordu dnia (7) też co najmniej 3000 ms (R-2.13, Q536.2, Q537.3 — fanfara rekordu dnia). */
     if (art === 4 || art === 7 || art === 8 || art === 9) ms = Math.max(3000, ms);
     return Math.round(ms / 100) * 100;
@@ -532,11 +532,13 @@
     var head = c.head ? h('span', { 'class': 'bg-mcard-head', 'data-element-id': headIds[c.headId] || null, 'data-component-id': c.headId === 'praise' ? 'component.praise' : null, 'data-variant': c.headId === 'praise' ? c.variant : null }, c.head) : null;
     var num = c.num ? h('span', { 'class': 'bg-mcard-num' + (c.numText ? ' is-text' : ''), 'data-element-id': c.numId === 'points' ? ids.points : null, 'data-component-id': c.numId === 'points' ? 'component.move-points' : null }, c.num) : null;
     var sub = c.sub ? h('span', { 'class': 'bg-mcard-sub' }, c.sub) : null;
+    /* r9.9.14: zysk Konewki Pustej grządki (element.game.empty-garden-can) — ikona i „+1 Konewka”; po postoju ikona dolatuje do licznika Konewek (BG.play). */
+    var gain = c.gain ? h('span', { 'class': 'bg-mcard-gain', 'data-element-id': 'element.game.empty-garden-can' }, h('span', { 'class': 'bg-mcard-gain-ic', 'aria-hidden': 'true', html: BG.canIcon() }), h('span', {}, c.gain)) : null;
     var garland = (a.art === 4 || a.art === 9) ? h('span', { 'class': 'mcx-garland', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { var p = i < 5 ? 'left:' + (8 + i * 21) + '%;top:-7px' : 'left:' + (8 + (i - 5) * 21) + '%;bottom:-7px'; return mcImg('petal-' + MC_COLS[i % 5] + '.webp', 'mcx-gpetal', p + ';--rot:' + (i * 61) + 'deg;animation-delay:' + (i * 60) + 'ms'); }).join('') }) : null;
     var fall = a.art === 4 ? h('span', { 'class': 'mcx-fall', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5].map(function (i) { return mcImg('petal-' + MC_COLS[(i + 2) % 5] + '.webp', 'mcx-fpetal', 'left:' + (12 + i * 15) + '%;top:' + [10, 60, 25, 70, 15, 50][i] + '%;--rot:' + (i * 70) + 'deg;animation-delay:' + (i * 120) + 'ms'); }).join('') }) : null;
     return h('div', { 'class': 'bg-mcard', 'data-component-id': 'component.move-card', 'data-element-id': ids.card, 'data-step': o.step || 'points', 'data-variant': c.variant, 'data-rung': c.rung,
       'data-art': String(a.art), 'data-sound': a.sound, 'data-duration-ms': String(BG.cardMs(c, a.art)), role: 'status', 'aria-live': 'polite' },
-      garland, fall, h('span', { 'class': 'mcx-art', 'aria-hidden': 'true', html: BG.CARD_ART[a.art](o, c) }), h('span', { 'class': 'bg-mcard-text' }, head, num, sub));
+      garland, fall, h('span', { 'class': 'mcx-art', 'aria-hidden': 'true', html: BG.CARD_ART[a.art](o, c) }), h('span', { 'class': 'bg-mcard-text' }, head, num, sub, gain));
   };
   /* Kroki kolejki jednego ruchu (Q356, Q360): (1) punkty — tylko przy ruchu z czyszczeniem (r7.4, Q394–Q402: ruch bez linii daje 0 punktów,
      więc nie ma karty punktów ani awansu i rekordu); (2) kropelki („+n”) albo święto „full” (3 kropelki, Q357); (3) nowy rekord; (4) nowy poziom — zawsze ostatni.
@@ -550,7 +552,7 @@
     /* r9.5: na poziomie z celem ruch z 1 linią (bez Kolorowej rabaty i Pustej grządki) nie ma karty — wystarczy animacja płatków. */
     var lvQuiet = ms.lv && p.cleared === 1 && !pv && !points.empty;
     var monoL = mv.lines.filter(function (l) { return l.mono; })[0];
-    if (clear && !lvQuiet) steps.push({ step: 'points', praise: pv, points: points, lv: !!ms.lv, greened: mv.greened ? mv.greened.length : 0, monoColor: monoL && mv.placedBoard ? mv.placedBoard[monoL.cells[0]] : null });
+    if (clear && !lvQuiet) steps.push({ step: 'points', praise: pv, points: points, lv: !!ms.lv, greened: mv.greened ? mv.greened.length : 0, monoColor: monoL && mv.placedBoard ? mv.placedBoard[monoL.cells[0]] : null, emptyCan: points.empty ? (p.emptyCan || 0) : 0 });
     if (p.fullCount > 0) steps.push({ step: 'full', count: p.fullCount, dropsBefore: p.dropsBefore, dropsAfter: p.dropsAfter, cansGain: p.cansGain || 0, cansAfter: ms.cansAfter });
     else if (p.dropsGain > 0) steps.push({ step: 'drops', gain: p.dropsGain, dropsAfter: p.dropsAfter });
     if (ms.record) steps.push({ step: 'record', score: ms.score });
@@ -786,7 +788,7 @@
     '<g class="fx-root" stroke="#7A4A22" stroke-width="1.6"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
     '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
     '<path class="fx-rift" pathLength="1" stroke="#2A2622" stroke-width="2.6" d="M52 6l-6 18 9 10-12 16 8 12-7 14 5 14"/></svg>';
-  BG.MOTION = { settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700,
+  BG.MOTION = { /* r9.9.14: lot zysku (kropelki z karty wygranej, Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; rozkwit Pełnego podlania z karty wygranej */ gainHold: 900, fly: 750, flyGap: 300, winFull: 1400, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700,
     card: 2000, cardIn: 250, cardOut: 300, cardPraise: 350 };
   BG.fx = {
     reduced: function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); },
@@ -1149,6 +1151,21 @@
   };
   /* Konewka nad polem (podlewanie w grze i w samouczku): konewka przechyla się, z dzióbka kapią krople, na polu rozchodzi się kółko wody,
      potem pole rozkwita i znika. layer — warstwa efektów nad polami, box { x, y, s } pola w tej warstwie. */
+  /* r9.9.14: lot zysku do wskaźnika (BG.fx.fly) — ikona startuje ze środka elementu from i łukiem w górę ląduje na środku to (lekko maleje),
+     w warstwie host (powierzchnia produktu, skala jak w Rozkwicie). still: t (0–1) — stała klatka lotu w capture. Ograniczony ruch: przezroczystość 150 ms. */
+  BG.fx.fly = function (o) {
+    var host = o.host, hr = host.getBoundingClientRect(), kk = hr.width / host.offsetWidth || 1, a = o.from.getBoundingClientRect(), b = o.to.getBoundingClientRect(), sz = o.size || 28;
+    var x0 = (a.left + a.width / 2 - hr.left) / kk - sz / 2, y0 = (a.top + a.height / 2 - hr.top) / kk - sz / 2;
+    var dx = (b.left + b.width / 2 - hr.left) / kk - sz / 2 - x0, dy = (b.top + b.height / 2 - hr.top) / kk - sz / 2 - y0, lift = Math.min(90, 30 + Math.abs(dx) * 0.25);
+    var at = function (t) { return 'translate(' + (dx * t) + 'px,' + (dy * t - Math.sin(Math.PI * t) * lift) + 'px) scale(' + (1 + 0.2 * Math.sin(Math.PI * t) - 0.15 * t) + ')'; };
+    var el = h('span', { 'class': 'fx-fly', 'aria-hidden': 'true', html: o.html, style: { left: x0 + 'px', top: y0 + 'px', width: sz + 'px', height: sz + 'px' } });
+    host.append(el);
+    if (o.still != null) { el.style.transform = at(o.still); return el; }
+    if (BG.fx.reduced()) { el.style.transform = at(1); el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 }).onfinish = function () { el.remove(); if (o.onArrive) o.onArrive(); }; return el; }
+    var frames = [0, .25, .5, .75, 1].map(function (t) { return { transform: at(t), offset: t }; });
+    el.animate(frames, { duration: o.ms || BG.MOTION.fly, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'forwards' }).onfinish = function () { el.remove(); if (o.onArrive) o.onArrive(); };
+    return el;
+  };
   BG.fx.pour = function (layer, box) {
     var cw = Math.round(box.s * 1.9), cx = box.x + box.s / 2;
     var can = h('div', { 'class': 'fx-can', html: BG.canIcon(), style: { left: Math.round(cx - cw * 0.92) + 'px', top: Math.round(box.y - cw * 0.62) + 'px', width: cw + 'px' } });
@@ -1278,7 +1295,7 @@
        w kroku „Pełne podlanie!” kwiatek wskaźnika rozkwita (BG.fwPill) przez czas karty, potem zaczyna od nowa;
        nowy poziom (tło, etykieta) — gdy zaczyna się krok poziomu (o.onLevelStep). */
     var queue = [], running = false;
-    function cardEl(spec) { return BG.moveCard({ S: S, loc: loc, step: spec.step, praise: spec.praise, points: spec.points, lv: spec.lv, greened: spec.greened, monoColor: spec.monoColor, gain: spec.gain, dropsAfter: spec.dropsAfter, count: spec.count, score: spec.score, level: spec.level, cansGain: spec.cansGain, ids: cardIds }); }
+    function cardEl(spec) { return BG.moveCard({ S: S, loc: loc, step: spec.step, praise: spec.praise, points: spec.points, lv: spec.lv, greened: spec.greened, monoColor: spec.monoColor, gain: spec.gain, dropsAfter: spec.dropsAfter, count: spec.count, score: spec.score, level: spec.level, cansGain: spec.cansGain, emptyCan: spec.emptyCan, ids: cardIds }); }
     function enqueue(steps) { queue = queue.concat(steps); if (!running) nextStep(); }
     function nextStep() {
       cardNow = null;
@@ -1299,6 +1316,14 @@
       /* r8: po karcie „Nowy poziom” scena przejścia (o.onLevelEnd); kolejka czeka na jej koniec. */
       if (s.step === 'level' && o.onLevelEnd) { var nx = after; after = function () { o.onLevelEnd(s.level, nx); }; }
       cardNow = BG.fx.card(cardCfg.host, el, reduced, cardCfg.place, after);
+      /* r9.9.14: Pusta grządka z +1 Konewką — najpierw widać wiersz na karcie, postój, potem Konewka dolatuje do licznika (×n), który podskakuje. */
+      if (s.step === 'points' && s.emptyCan && o.animate) {
+        var gEl = el.querySelector('.bg-mcard-gain');
+        setTimeout(function () {
+          if (!gEl || !gEl.isConnected || !canBtn) { paintCan(shownCans + 1, true); return; }
+          BG.fx.fly({ host: o.surface, from: gEl.querySelector('.bg-mcard-gain-ic'), to: canBtn, html: BG.canIcon(), size: 30, onArrive: function () { paintCan(Math.min(R.CANS_MAX, shownCans + 1), true); } });
+        }, BG.MOTION.gainHold);
+      }
     }
     /* Stała klatka (capture i stany bez odtwarzania): jeden krok kolejki; w user_preview znika po swoim czasie. */
     function showStatic(spec) {
@@ -1599,13 +1624,25 @@
       commit(res, x);
     }
     staticGhostPos = function () { if (o.afterLayout) o.afterLayout(); };
+    /* r9.9.14: kropelka z karty wygranej dolatuje do wskaźnika Podlewania — reguła jak w ruchu (R.score): 3 kropelki to Pełne podlanie
+       (kwiatek rozkwita, kropelki od zera) i +1 Konewka, zapas najwyżej CANS_MAX. */
+    function addDrop() {
+      var d = (st.drops || 0) + 1;
+      if (d < 3) { st.drops = d; paintCombo(d, true); return { full: false }; }
+      var gain = o.cans && (st.cans || 0) < R.CANS_MAX ? 1 : 0;
+      st.drops = 0; st.cans = (st.cans || 0) + gain;
+      paintCombo(3, true);
+      var rs = BG.fwPill(comboHost.firstChild, reduced ? 'reduced' : 'anim', [], BG.MOTION.winFull);
+      setTimeout(function () { rs(); paintCombo(0, true); if (gain) paintCan(st.cans, true); }, BG.MOTION.winFull);
+      return { full: true, cansGain: gain };
+    }
     function addCan() { if (!o.cans) return; st.cans = Math.min(R.CANS_MAX, (st.cans || 0) + 1); st.over = false; busy = false; paintCan(st.cans, true); reportStuck(); }
     /* busy: kolejka kart ruchu jeszcze trwa (karta na ekranie albo następne w kolejce) — samouczek i pokaz czekają na jej koniec. */
     /* r8.6, Q565: locked — pauza nieaktywna od położenia klocka, po którym przychodzi karta (kolejka startuje w commit() od razu, więc
        także animacja tego ruchu), do końca kolejki kart; karta stałej klatki stanu; pauza Pustej grządki; od ruchu kończącego grę (busy).
        Położenie klocka bez karty pauzy nie blokuje. */
     function locked() { return busy || running || queue.length > 0 || emptyHold || !!(cardNow && cardNow.el.parentNode); }
-    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, playMove: playMove, layout: relayout, addCan: addCan, aim: function (on) { setAim(on); } };
+    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, playMove: playMove, layout: relayout, addCan: addCan, addDrop: addDrop, comboEl: function () { return comboHost; }, canEl: function () { return canBtn; }, aim: function (on) { setAim(on); } };
   };
 
   /* Pasek narzędzi podglądu (standard paczki) — narzędzie prototypu poza element.product-work-surface; tylko user_preview i katalog. */

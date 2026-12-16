@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r9913">
-<script src="assets/bloomgrid-rules.js?v=r9913"></script>
-<script src="assets/bloomgrid-ui.js?v=r9913"></script>
-<script src="assets/bloomgrid-levels.js?v=r9913"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9914">
+<script src="assets/bloomgrid-rules.js?v=r9914"></script>
+<script src="assets/bloomgrid-ui.js?v=r9914"></script>
+<script src="assets/bloomgrid-levels.js?v=r9914"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -366,7 +366,7 @@
     var overlay = null, crash = null, levelApi = null, scene = null;
     /* r8.6: ended — od ruchu kończącego grę (krok końca, panel końca) pauza zostaje nieaktywna. */
     var ended = false;
-    function closeOverlay() { if (overlay) { overlay.remove(); overlay = null; } }
+    function closeOverlay() { if (overlay) { overlay.remove(); overlay = null; } surface.classList.remove('is-win-gain'); winPlace = null; }
     /* Pauza (r8): panel component.panel; „Ekran główny” wraca bez pytania — gra klasyczna z zapisaną grą, wyzwanie dnia z zapisanym podejściem
        (r8.1; r8.5, Q544: dialog „Zakończyć podejście?” usunięty z produktu). */
     function openPause(focus, live) {
@@ -379,9 +379,8 @@
       if (live) BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250);
       if (focus) overlay.querySelector('[data-element-id="element.game.pause.resume"]').focus();
     }
-    /* r8.5 (Q535): rekord tylko w wyzwaniu dnia. W grze klasycznej sc.records.classic to niewidoczny zapis danych — prototyp liczy z niego tylko
-       poziom nowej gry po „Zagraj ponownie” (najwyższy osiągnięty poziom, Q418). */
-    var recordBefore = daily ? sc.records.daily : 0, classicBest = daily ? 0 : sc.records.classic;
+    /* r8.5 (Q535): rekord tylko w wyzwaniu dnia. r9.9.14 (Reprezentant 2026-12-16): Wolna grządka nie ma rekordu także w danych — fixture'y nie mają records.classic. */
+    var recordBefore = daily ? sc.records.daily : 0;
     function openOver(o, focus, live) {
       closeOverlay();
       ended = true;
@@ -705,6 +704,8 @@
         /* r8: tło i etykieta zmieniają się po scenie przejścia, więc w czasie karty „Nowy poziom” gra pokazuje jeszcze poprzedni poziom. */
         /* Konewka w pigułce: przed krokiem „Pełne podlanie!” zapas sprzed ruchu, od tego kroku — po ruchu. */
         if (steps0.map(function (x) { return x.step; }).indexOf('full') > idx) state = Object.assign({}, state, { cans: sc.cans || 0 });
+        /* r9.9.14: stała klatka karty Pustej grządki z +1 Konewką — przed lotem Konewki licznik pokazuje zapas sprzed ruchu. */
+        if (cur.step === 'points' && cur.emptyCan) state = Object.assign({}, state, { cans: sc.cans || 0 });
       }
     }
     if (sc.drag) view.drag = sc.drag;
@@ -751,21 +752,22 @@
     function whenCalm(fn) { (function wait() { if (game.busy || surface.querySelector('.bg-mcard')) { setTimeout(wait, 150); return; } fn(); })(); }
     /* r9.4: po pełnej linii wynik poziomu czeka na koniec ożywiania ziemi (BG.MOTION.lineLevel), inaczej 600 ms jak dotąd. */
     function lvCheck(s, mv) {
+      if (ended) return true; /* r9.9.14: rozstrzygnięty poziom nie wygrywa drugi raz (podwójny Rozkwit i zysk) */
       var pr = BGRules.goalProgress(s), wait = mv && mv.clearedCells.length && !BG.fx.reduced() ? BG.MOTION.lineLevel : 600;
       if (pr.done) { ended = true; setTimeout(function () { lvWin(s); }, wait); return true; }
       if (BGRules.seedsLeft(s) === 0) { ended = true; setTimeout(function () { whenCalm(function () { lvEnd('bag'); }); }, wait); return true; }
       return false;
     }
-    /* Wygrana (Q-N4-4): „Gotowe!”, postój 800 ms, Rozkwit nasion (≤ 3 s, stuknięcie ×3), karta wygranej z oceną (kwiaty kolejno). */
+    /* Wygrana (Q-N4-4): „Gotowe!”, postój 800 ms, Rozkwit (≤ 3 s, stuknięcie ×3), karta wygranej z oceną (kwiaty kolejno).
+       r9.9.14: Rozkwit falą po wszystkich polach planszy; licznik worka stoi (nasiona, które zostały, pokazuje karta). */
     function lvWin(s) {
       goalApi.done();
       whenCalm(function () { setTimeout(function () {
-        var n = BGRules.seedsLeft(s) || 0, sc0 = s.score, got = 0;
+        var n = BGRules.seedsLeft(s) || 0;
         var skipLayer = h('div', { 'class': 'bg-skip-layer', style: { position: 'absolute', inset: '0', zIndex: '29' } });
         surface.append(skipLayer);
-        var run = BG.fx.seedBloom({ board: board, host: surface, from: goalApi.el.querySelector('.bg-bag'), n: n, state: s,
-          onSeed: function () { got++; var bn = goalApi.el.querySelector('.bg-bag-n'); if (bn) bn.textContent = String(Math.max(0, n - got)); },
-          onEnd: function () { skipLayer.remove(); lvOpenWin(s, n, null, true); } }); /* r9.5: Rozkwit nasion bez punktów */
+        var run = BG.fx.seedBloom({ board: board, host: surface, state: s,
+          onEnd: function () { skipLayer.remove(); lvOpenWin(s, n, null, true); } }); /* r9.5: Rozkwit bez punktów */
         skipLayer.addEventListener('click', function () { run.skip(); });
       }, 800); });
     }
@@ -773,7 +775,8 @@
       /* W1: po wygranej trójka tylko przygaszona — bez znaków ⊘ kroku końca (R-3.7 dotyczy braku miejsca, nie wygranej). */
       closeOverlay(); ended = true; board.el.classList.add('is-ended'); markTray(false); tray.el.classList.add('is-dim');
       var bagSize = s.bag ? s.bag.size : 0, r = sc.rating || BGRules.rating(LVN, bagSize, n);
-      overlay = BG.levelResult({ S: S, loc: loc, kind: 'win', level: LVN, rating: r, seedsLeft: n, goalKind: (s.goal || lvStart.state.goal).kind, row: geo.layout === 'landscape',
+      var dk = Math.max(0, r - 1); /* r9.9.14: zysk wygranej = ocena − 1 kropelek */
+      overlay = BG.levelResult({ S: S, loc: loc, kind: 'win', level: LVN, rating: r, seedsLeft: n, dropsGain: dk, goalKind: (s.goal || lvStart.state.goal).kind, row: geo.layout === 'landscape',
         nextExpected: LVN < 10 ? 'scena przejścia na mapie (element.game.level-scene: miejsce rozkwita, ogrodnik idzie do poziomu ' + (LVN + 1) + '), potem karta celu poziomu ' + (LVN + 1) : 'navigate journey.level-map-complete: „Kolejne ogrody wkrótce”',
         onNext: function () {
           if (!ctx.nav.live) return;
@@ -784,6 +787,27 @@
         } });
       surface.append(overlay);
       if (live) BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250);
+      /* r9.9.14: kropelki zysku — najpierw kwiaty oceny (co 400 ms) i wiersz „+k kropelek”, postój, potem kropelki po kolei dolatują do
+         wskaźnika Podlewania nad planszą (game.addDrop: 3 kropelki = Pełne podlanie i +1 Konewka). sc.dropsFly: stała klatka lotu (capture). */
+      var dRow = overlay.querySelector('.bg-result-drops');
+      /* r9.9.14: przy zysku kropelek wskaźnik Podlewania stoi nad ściemnieniem (cel lotu widoczny), a w układzie telefonu karta zaczyna się
+         pod wskaźnikiem (inaczej by go zasłaniała). */
+      if (dRow) { surface.classList.add('is-win-gain'); winPlace = function () {
+        var sc0 = overlay && overlay.classList.contains('bg-scrim') ? overlay : null, cb = game && game.comboEl();
+        if (!sc0 || !cb) return;
+        var hr = surface.getBoundingClientRect(), kk = hr.width / surface.offsetWidth || 1, sr = sc0.getBoundingClientRect(), br = cb.getBoundingClientRect(), cd = sc0.firstChild.getBoundingClientRect();
+        if (geo.wide || geo.layout === 'landscape') {
+          /* układ szeroki: karta wyśrodkowana nad planszą (wskaźnik obok planszy zostaje odsłonięty) */
+          var bd = board.el.getBoundingClientRect();
+          sc0.style.justifyContent = 'flex-start'; sc0.style.paddingLeft = Math.max(8, Math.round((bd.left + bd.width / 2 - cd.width / 2 - sr.left) / kk)) + 'px';
+        } else { sc0.style.alignItems = 'flex-start'; sc0.style.paddingTop = Math.round((br.bottom - sr.top) / kk + 10) + 'px'; }
+      }; winPlace(); }
+      if (dRow && game) {
+        var flyOne = function (j, still) { var ic = dRow.querySelectorAll('.bg-result-drop')[j] || dRow; return BG.fx.fly({ host: surface, from: ic, to: game.comboEl().querySelector('.bg-drops') || game.comboEl(), html: BG.dropSVG(true), size: 26, still: still,
+          onArrive: function () { game.addDrop(); } }); };
+        if (live) setTimeout(function () { for (var j = 0; j < dk; j++) (function (j) { setTimeout(function () { if (overlay && overlay.isConnected) flyOne(j); }, j * BG.MOTION.flyGap); })(j); }, r * 400 + 400 + BG.MOTION.gainHold);
+        else if (sc.dropsFly != null) stillFly = function () { surface.querySelectorAll('.fx-fly').forEach(function (e) { e.remove(); }); for (var j = 0; j < dk; j++) flyOne(j, Math.max(0.15, sc.dropsFly - j * 0.25)); }; /* rysowane w layout(), gdy plansza jest już w dokumencie */
+      }
     }
     /* Porażka (Q-N4-5): krok 1,5 s („Worek nasion jest pusty” albo „Nie ma już miejsca na żaden klocek”), potem panel „Prawie!” albo z przyczyną. */
     function lvEnd(reason, still) {
@@ -807,7 +831,7 @@
       step.addEventListener('click', show);
       timer = setTimeout(function () { show(null); }, BG.MOTION.step);
     }
-    var game = null;
+    var game = null, stillFly = null, winPlace = null;
     game = BG.play({
       geo: geo, S: S, loc: loc, state: replay ? stateBefore : state, seed: sc.seed, surface: screen, interactive: true, view: replay ? {} : view,
       board: board, tray: tray, score: score, strip: strip,
@@ -836,18 +860,18 @@
       }
     });
     /* Pokaz całości (pokaz.html): narzędzie prototypu — stan gry, ruch jak gracza i blokada (panel, scena, samouczek); tylko user_preview. */
-    if (ctx.nav.live) window.__bgGame = { state: function () { return game.state; }, busy: function () { return game.busy; }, play: function (m) { if (!blocked()) game.playMove(m); }, blocked: blocked };
+    if (ctx.nav.live) window.__bgGame = { state: function () { return game.state; }, busy: function () { return game.busy; }, play: function (m) { if (!blocked() && !ended) game.playMove(m); }, blocked: blocked };
     /* r9: stałe klatki poziomu (capture) i karta celu na starcie próby. */
     if (lvMode) {
       BG.shapeLayer(board, state.board);
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(LVN).garden.img, location.href).href + '")');
       if (sc.greened) sc.greened.forEach(function (rc) { BG.fx.play(board.cells[rc[0] * 8 + rc[1]], 'fx-green-still', 99999); });
       if (sc.levelEnd === 'done') goalApi.done();
-      if (sc.levelEnd === 'bloom') { goalApi.done(); BG.fx.seedBloom({ board: board, host: surface, n: sc.bloomShown, state: state, still: sc.bloomShown }); var nb = goalApi.el.querySelector('.bg-bag-n'); if (nb) nb.textContent = String(BGRules.seedsLeft(state) - sc.bloomShown); /* r9.9.7: bez doliczania wyniku */ }
+      if (sc.levelEnd === 'bloom') { goalApi.done(); BG.fx.seedBloom({ board: board, host: surface, state: state, still: sc.bloomRows }); /* r9.9.14: stała klatka fali (k rzędów od dołu); worek bez zmian */ }
       if (sc.levelEnd === 'win') {
-        /* Stała klatka po Rozkwicie: worek pusty, wynik w nagłówku = wynik na karcie. */
-        var wn = BGRules.seedsLeft(state) || 0, wb = goalApi.el.querySelector('.bg-bag-n');
-        goalApi.done(); if (wb) wb.textContent = '0';
+        /* Stała klatka po Rozkwicie: worek z nasionami, które zostały (r9.9.14). */
+        var wn = BGRules.seedsLeft(state) || 0; /* r9.9.14: worek po Rozkwicie pokazuje nasiona, które zostały (jak na karcie) */
+        goalApi.done();
         lvOpenWin(state, wn, null, false);
       }
       if (sc.levelEnd === 'fail') lvEnd(sc.reason || 'bag', 'panel');
@@ -888,7 +912,7 @@
     syncPause();
     return {
       images: images,
-      layout: function () { fitScore(); game.layout(); placeStep(); placeSave(); if (tutApi) tutApi.layout(); },
+      layout: function () { fitScore(); game.layout(); placeStep(); placeSave(); if (tutApi) tutApi.layout(); if (winPlace) winPlace(); if (stillFly) stillFly(); },
       start: startFn,
       focus: function () {
         var f = surface.querySelector('[data-element-id="element.game.over.play-again"], [data-element-id="element.game.pause.resume"]');

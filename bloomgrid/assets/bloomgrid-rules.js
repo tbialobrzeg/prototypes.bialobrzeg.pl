@@ -156,7 +156,9 @@
     var tray = state.tray.slice(); tray[slot] = null;
     var dealt = false, dealtSlot = null;
     /* r8 (Q425, korekta Tomasza 2026-11-28): Pełne podlanie daje Konewkę zamiast +6X; zapas najwyżej CANS_MAX. */
-    var cans = state.cans || 0, cansGain = 0;
+    var cans = state.cans || 0, cansGain = 0, emptyCan = 0;
+    /* r9.9.14 (Reprezentant 2026-12-16): Pusta grządka daje +1 Konewkę we wszystkich trybach, zapas najwyżej CANS_MAX (przy 3 nic). */
+    if (opts && opts.cans && isEmpty && cans < CANS_MAX) { emptyCan = 1; cans += 1; }
     if (opts && opts.cans) { pts.total -= pts.full; pts.full = 0; cansGain = Math.min(pts.fullCount, CANS_MAX - cans); cans += cansGain; }
     /* r9: worek nasion (state.bag = { size, placed }) — klocek ze slotu wraca do trójki tylko, gdy w worku zostało nasiono poza trójką. */
     var bag = state.bag ? { size: state.bag.size, placed: state.bag.placed + 1 } : null;
@@ -171,7 +173,7 @@
     if (bag) s2.bag = bag;
     if (state.goal) { s2.goal = state.goal; s2.got = addGot(state.got, greened.length, colorCount); }
     s2.over = isOver(board, tray) && !(opts && opts.cans && cans > 0);
-    pts.cansGain = cansGain;
+    pts.cansGain = cansGain; pts.emptyCan = emptyCan;
     return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, dealtSlot: dealtSlot, placedBoard: a.next, crumbled: crumbled, cracked: cracked, greened: greened } };
   }
 
@@ -189,18 +191,18 @@
   var FLOWER_VOID = ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'];
   /* r9.9.6 (Reprezentant 2026-12-15, BLG-119 Q3): worki poziomów 2, 4, 7, 8, 9 równe aplikacji po strojeniu (R-9.18, BLG-135/136): 60, 54, 47, 26, 46. */
   var LEVELS = [
-    lv(1, 'intro', { kind: 'green', n: 16 }, 0, ['........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', '........'], E8, /* r9.9 (Q-BLG136-1 A): ziemia w rzędach 3–6 */
+    lv(1, 'intro', { kind: 'green', n: 16 }, 0, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', '........'], E8, /* r9.9.14 (Reprezentant 2026-12-16, „Cel ziemi = cała ziemia”): 16 pól ziemi w rzędach 5–6 = cel; wcześniej 32 pola w rzędach 3–6 */
       { firstTray: [{ shape: 'line4-h', color: 'leaf' }, { shape: 'line4-h', color: 'sun' }, { shape: 'line4-h', color: 'poppy' }] }),
     lv(2, 'develop', { kind: 'green', n: 24 }, 60, ['.s....s.', '.s....s.', '.s....s.', '.ssssss.', '.ssssss.', '.s....s.', '.s....s.', '.s....s.'], E8),
-    lv(3, 'twist', { kind: 'green', n: 12 }, 22, /* r9.9 (Q-BLG136-2 B, Q-BLG136-5): cel 12 z 20 pól ziemi, worek 22 */ ['xx.s..xx', 'x......x', '..ssss..', 's.ssss..', '..ssss.s', '..ssss..', 'x......x', 'xx..s.xx'], FLOWER_VOID, { novelty: 'shape' }),
+    lv(3, 'twist', { kind: 'green', n: 12 }, 22, /* r9.9.14 (Reprezentant 2026-12-16): 12 pól ziemi (blok w kolumnach 2–5, rzędy 3–5) = cel, worek 22; wcześniej 20 pól */ ['xx....xx', 'x......x', '........', '..ssss..', '..ssss..', '..ssss..', 'x......x', 'xx....xx'], FLOWER_VOID, { novelty: 'shape' }),
     lv(4, 'trial', { kind: 'green', n: 64 }, 54, ['ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], E8),
-    lv(5, 'feast', { kind: 'green', n: 24 }, 10, ['........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', /* r9.9 (Q-BLG136-3 A, Q-BLG136-5): ziemia pod kaflami w rzędach 4–7, cel „Ożyw 24 pola”, worek 10; Pusta grządka zostaje w Wolnej grządce i wyzwaniu */ '........', '........', 'p......d', 'llb.dsps', 'sdp.lbdl', 'bpsdl.pb', 'dlbps.sl']),
+    lv(5, 'feast', { kind: 'green', n: 24 }, 10, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', /* r9.9.14 (Reprezentant 2026-12-16): ziemia pod kaflami w rzędach 5–7 (24 pola = cel „Ożyw 24 pola”), kafle rzędu 4 na zwykłych polach; worek 10; Pusta grządka zostaje w Wolnej grządce i wyzwaniu */ '........', '........', 'p......d', 'llb.dsps', 'sdp.lbdl', 'bpsdl.pb', 'dlbps.sl']),
     lv(6, 'intro', { kind: 'color', colors: { poppy: 12 } }, 30, E8, E8, { novelty: 'color' }),
     lv(7, 'develop', { kind: 'green', n: 20 }, 47, ['.s....s.', 's.s..s.s', '.s.s....', '..s..s..', '..s..s..', '....s.s.', 's.s..s.s', '.s....s.'], ['........', '.B....B.', '..B.....', '........', '........', '.....B..', '.B....B.', '........'], { novelty: 'brick' }),
     lv(8, 'twist', { kind: 'color', colors: { poppy: 8, drop: 8 } }, 26, E8, ['........', '........', '........', '...BBB..', '...B.B..', '...BBB..', '........', '........']),
     lv(9, 'trial', { kind: 'green', n: 28 }, 46, ['ssssssss', 'ssssssss', '........', '........', '........', '........', '..ssssss', '..ssssss'], ['........', '........', '........', '...KK...', '...KK...', '........', '........', '........'], { novelty: 'stone' }),
-    /* r9.9 (Q-BLG136-4 A, Q-BLG136-5): serce szersze o rząd (48 pól, 38 ziemi), cel 16, worek 13 */
-    lv(10, 'feast', { kind: 'green', n: 16 }, 13, ['x..xx..x', 'sss..sss', 'ssssssss', 's.ssss.s', 'ssssssss', 'xssssssx', 'xxssssxx', 'xxx..xxx'],
+    /* r9.9 (Q-BLG136-4 A, Q-BLG136-5): serce szersze o rząd (48 pól), cel 16, worek 13; r9.9.14 (Reprezentant 2026-12-16): ziemia w kształcie serca, 16 pól = cel (wcześniej 38) */
+    lv(10, 'feast', { kind: 'green', n: 16 }, 13, ['x..xx..x', '.ss..ss.', '.ssssss.', '..ssss..', '...ss...', 'x......x', 'xx....xx', 'xxx..xxx'],
       ['x..xx..x', '...BB...', '........', '.B....B.', '........', 'x......x', 'xx....xx', 'xxx..xxx'], { novelty: null })
   ];
   /* Ziemia: 's'; pole spoza kształtu: 'x' w warstwie terenu i planszy. */

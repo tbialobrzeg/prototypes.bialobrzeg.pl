@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — katalog komponentów r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r9913">
-<script src="assets/bloomgrid-rules.js?v=r9913"></script>
-<script src="assets/bloomgrid-ui.js?v=r9913"></script>
-<script src="assets/bloomgrid-levels.js?v=r9913"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9914">
+<script src="assets/bloomgrid-rules.js?v=r9914"></script>
+<script src="assets/bloomgrid-ui.js?v=r9914"></script>
+<script src="assets/bloomgrid-levels.js?v=r9914"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -182,11 +182,11 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       var res = function (o) { return box(BG.levelResult(Object.assign({ S: S, loc: loc, row: false, onAgain: function () {}, onMap: function () {}, onNext: function () {} }, o)), 360, 560); };
       var pr7 = function (left) { var st = lstate(7, function (x) { x.got.green = 20 - left; }); return BGRules.goalProgress(st); };
       root.append(section('component.level-result', 'Koniec próby — wygrana i porażka (r9, Q-N4-4, Q-N4-5)',
-        'Wygrana: „' + S.goal_done + '” w liczniku, postój 800 ms, Rozkwit nasion (każde nasiono z worka zakwita na planszy i dodaje 80 punktów; kwiat może wyrosnąć też na zajętym polu; ≤ 3 s, stuknięcie ×3), potem karta „' + BG.fmt(S.win_title, { n: 2 }) + '” z oceną kwiatami (kolejno), wynikiem i „' + S.next + '”. Porażka: krok 1,5 s („' + S.step_bag + '” albo „' + S.no_moves + '”), potem panel.',
+        'Wygrana: „' + S.goal_done + '” w liczniku, postój 800 ms, Rozkwit (r9.9.14: kwiat wyrasta na każdym polu kształtu planszy, także zajętym i na poziomie bez worka, falą rząd po rzędzie od dołu, ≤ 3 s, stuknięcie ×3; licznik worka się nie zmienia; dźwięk seed-bloom w aplikacji raz na krok fali, coraz wyżej), potem karta „' + BG.fmt(S.win_title, { n: 2 }) + '” z oceną kwiatami (kolejno), wierszem „' + BG.fmt(BG.plural(S, 14, 'win_seeds'), { n: 14 }) + '” (<code>element.game.level-win.seeds</code>, gdy w worku zostały nasiona), wierszem zysku „' + BG.dropsLabel(S, 2) + '” (<code>element.game.level-win.drops</code>, r9.9.14: ocena − 1 kropelek Podlewania, bez wiersza przy 1 kwiecie; po postoju kropelki dolatują do wskaźnika Podlewania, 3 kropelki = Pełne podlanie i +1 Konewka), na poziomie 2 zdaniem „' + S.win_seeds_hint + '” (<code>element.game.level-win.seeds-hint</code>) i „' + S.next + '”. Porażka: krok 1,5 s („' + S.step_bag + '” albo „' + S.no_moves + '”), potem panel.',
         [['Ocena', '3 kwiaty przy ≥ 40% worka, 2 przy ≥ 20%, inaczej 1; poziom 1 zawsze 3 (<code>BGRules.rating</code>).'],
          ['Porażka', 'Tytuł „' + S.fail_almost + '” przy ≥ 50% celu, inaczej przyczyna („' + S.fail_bag + '”, „' + S.fail_space + '”); zawsze brakująca część celu; dopisek o Konewce po 2. porażce z rzędu, gdy zapas &lt; 3.'],
          ['Interakcja', table(['element', 'action', 'expected_effect'], [['<code>element.game.level-win.next</code>', 'tap', 'scena przejścia (miejsce rozkwita, ogrodnik idzie dalej), potem karta celu następnego poziomu; po poziomie 10 mapa z „' + S.coming_title + '”'], ['<code>element.game.level-fail.again</code>', 'tap', 'nowa próba (liczy się porażka)'], ['<code>element.game.level-fail.home</code> „' + S.to_home + '” (r9.7, Q-N4-36; było „' + S.map + '”)', 'tap', '<code>screen.home</code> (<code>home.levels-progress</code>)']])],
-         ['Stany', '<code>game.level-seed-bloom</code>, <code>game.level-win</code>, <code>game.level-win-1</code>, <code>game.level-step-bag</code>, <code>game.level-fail-almost</code>, <code>game.level-fail-bag</code>, <code>game.level-fail-space</code>, <code>game.level-fail-can</code>.']],
+         ['Stany', '<code>game.level-seed-bloom</code> (fala w połowie: 4 rzędy), <code>game.level-seed-bloom-end</code> (fala na końcu: wszystkie pola), <code>game.level-win</code>, <code>game.level-win-drops</code> (lot kropelek zysku), <code>game.level-win-1</code>, <code>game.level-step-bag</code>, <code>game.level-fail-almost</code>, <code>game.level-fail-bag</code>, <code>game.level-fail-space</code>, <code>game.level-fail-can</code>.']],
         [spm('wygrana', '3 kwiaty', res({ kind: 'win', level: 2, rating: 3, score: 2480, seedsLeft: 14, gardenName: 'Łąka o świcie' })),
          spm('wygrana', '1 kwiat', res({ kind: 'win', level: 7, rating: 1, score: 2240, seedsLeft: 3, gardenName: 'Kwietna ściana' })),
          spm('porażka', '„Prawie!”, dopisek o Konewce', res({ kind: 'fail', level: 7, progress: pr7(6), reason: 'bag', canNote: true })),
@@ -574,7 +574,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
          + [['1', 'punkty', 'pięć kafli kwiatów na pasie ziemi · zieleń', 'kafle podskakują po kolei, świetlny błysk wzdłuż pasa', 'line (bez czyszczenia: place)', '2,0 s'],
             ['2', 'pochwała', 'złota rozeta ze wstążkami na promieniach, gwiazdki według szczebla (1–3; Rajski ogród także płatki) · złoto, obwódka rośnie ze szczeblem', 'rozeta wskakuje z obrotem, promienie się obracają, gwiazdki po kolei', 'praise-great / -wonderful / -amazing / -paradise', '2,4 s'],
             ['3', 'Kolorowa rabata', 'łuk pięciu kwiatów wiśni w różowej poświacie · malina', 'kwiaty wyrastają po kolei, złota smuga, iskry', 'flower-bed', '3,3 s'],
-            ['4', 'Pusta grządka', 'mini-plansza w ramie, płatki na polach; girlanda na ramce karty, płatki opadają przez kartę · złoto, mocna poświata', 'płatki rozkwitają falą od środka, płatki spadają, girlanda rozkwita', 'empty-garden', '3,4 s'],
+            ['4', 'Pusta grządka (r9.9.14: wiersz „+1 Konewka”, <code>element.game.empty-garden-can</code>, gdy zapas &lt; 3; ikona dolatuje do licznika Konewek)', 'mini-plansza w ramie, płatki na polach; girlanda na ramce karty, płatki opadają przez kartę · złoto, mocna poświata', 'płatki rozkwitają falą od środka, płatki spadają, girlanda rozkwita', 'empty-garden', '3,4 s'],
             ['5', 'kropelki', 'konewka nad pąkiem w doniczce, licznik kropelek po ruchu (z 3) · błękit', 'konewka się przechyla, dwie krople lecą, nowa kropla w liczniku wskakuje', 'watering-drop', '2,8 s'],
             ['6', 'Pełne podlanie', 'złoty kwiat na złotych promieniach, rozbłysk płatków, girlanda na ramce · złoto', 'pąk → kwiat → złoty kwiat, rozbłysk płatków, girlanda', 'watering-grow', '3,0 s'],
             ['7', 'nowy rekord dnia (tylko wyzwanie dnia)', 'złoty puchar z gwiazdą w wieńcu laurowym, konfetti z płatków · złoto i brąz', 'puchar wskakuje, błysk przez puchar, konfetti opada', 'new-record', '3,0 s (r8.5)'],

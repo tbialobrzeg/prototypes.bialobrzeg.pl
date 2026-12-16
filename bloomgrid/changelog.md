@@ -1,5 +1,39 @@
 # Changelog
 
+## r9.9.14 „Cała ziemia to cel, Rozkwit i zysk po wygranej” (2026-12-16)
+
+- Rewizja bazowa: `r9.9.13`. Rewizja docelowa: `r9.9.14`.
+- Wejście: uwaga Tomasza 2026-12-16 („ukonczylem poziom 1 choc nie ozywilem wszystkich pol ziemi”) i decyzja Reprezentanta produktu 2026-12-16 („Cel ziemi = cała ziemia”): na poziomie z celem ziemi liczba pól ziemi na planszy równa się liczbie w celu; cele i worki z BLG-136 zostają, usunięta jest ziemia ponad cel.
+- **Teren poziomów** (`assets/bloomgrid-rules.js`, `LEVELS`, warstwa `ground`; rzędy i kolumny liczone od 0):
+
+| poziom | cel | ziemia przed | ziemia po | układ po |
+|---|---|---|---|---|
+| 1 | 16 | 32 (rzędy 3–6) | 16 | dwa pełne rzędy 5–6 |
+| 3 | 12 | 20 (blok 2–5 × 2–5 i 4 pojedyncze pola) | 12 | blok w kolumnach 2–5, rzędy 3–5 |
+| 5 | 24 | 32 (rzędy 4–7) | 24 | rzędy 5–7 pod kaflami; kafle rzędu 4 na zwykłych polach |
+| 10 | 16 | 38 | 16 | serce: `.ss..ss.`, `.ssssss.`, `..ssss..`, `...ss...` w rzędach 1–4 |
+
+  Poziomy 2, 4, 7, 9 miały już ziemię równą celowi; 6 i 8 nie mają celu ziemi. Kamienie `x` i przeszkody `B` bez zmian; żadne pole ziemi nie leży pod przeszkodą.
+- Kontrola danych: skrypt liczący `s` w `ground` poziomów z celem `green` — 8 poziomów, wszystkie równe celowi, 0 pól ziemi pod przeszkodą (`tmp/r9/r9914-soil-check.txt` produktu).
+- Bez zmian w tej części: cele, worki, pierwsza trójka poziomu 1.
+- Druga zmiana — **Rozkwit po wygranej**. Wejście: uwaga Tomasza, że gracz nie zrozumie, iż spada tyle kwiatów, ile zostało nasion; decyzja Reprezentanta 2026-12-16 („Rozkwit po wygranej”).
+  - `BG.fx.seedBloom` (`assets/bloomgrid-levels.js`): kwiat wyrasta na **każdym polu kształtu planszy** (także zajętym, także na poziomie 1 bez worka), falą rząd po rzędzie od dołu ku górze; krok fali = min(280 ms, 2300 / (rzędy − 1)), wzrost kwiatu 700 ms, łącznie ≤ 3 s; stuknięcie przyspiesza ×3. Liczba kwiatów nie zależy od liczby nasion; bez lotu nasion z worka. Kolor kwiatu z położenia pola (ukośny wzór pięciu barw). Nowy parametr `onRow(k, rows)` (krok fali), `still` = liczba rzędów fali w stałej klatce; usunięte `n`, `from`, `onSeed`.
+  - **Licznik worka** podczas Rozkwitu i po nim się nie zmienia (`index.html`: bez odliczania w `lvWin`, stała klatka `game.level-win` pokazuje nasiona, które zostały, zamiast 0).
+  - **Karta wygranej** (`BG.levelResult`): `element.game.level-win.seeds` — „Zostało w worku: N nasion” z odmianą (`win_seeds_1` / `_few` / `_many`: nasiono / nasiona / nasion; en „Left in the bag: N seed(s)”), pod kwiatami oceny, gdy w worku zostały nasiona (warunek jak dotąd); dawne „Rozsiane nasiona: N” / „Seeds sown: N” usunięte. Nowy `element.game.level-win.seeds-hint` tylko na poziomie 2 (pierwszy z workiem): „Im więcej nasion zostanie, tym więcej kwiatów oceny.” / „The more seeds left, the more rating flowers.” (`win_seeds_hint`, styl `.bg-result-seeds.is-hint`).
+  - **Dźwięk `seed-bloom`:** prototyp gry nie odtwarza dźwięków (gra je tylko pokaz `pokaz.html`, bez `seed-bloom`); zasada dla aplikacji zapisana w katalogu i `responsive-spec.md`: raz na krok fali (rząd), coraz wyżej, nie na każde pole.
+  - **Stany:** `game.level-seed-bloom` zmienia znaczenie: stała klatka fali w połowie (4 rzędy od dołu, `bloomRows: 4`; wcześniej 5 kwiatów z 28 nasion i licznik worka 23); nowy `game.level-seed-bloom-end`: koniec fali, kwiat na każdym polu (`bloomRows: 8`). Progi oceny bez zmian.
+  - Opisy: katalog (`component.level-result`), `responsive-spec.md` (Ruch: Rozkwit; capture).
+- Trzecia część — **zysk wygranej, Konewka Pustej grządki, bez rekordu Wolnej grządki**. Wejście: decyzje zatwierdzone przez Tomasza i zapisane przez Reprezentanta 2026-12-16.
+  - **Karta wygranej:** nowy wiersz `element.game.level-win.drops` pod „Zostało w worku” — ikony kropelek i „+k kropelek” / „+k drops” (k = ocena − 1 = 0–2, odmiana jak karta kropelek `card_drops_*`; przy k = 0 bez wiersza; poziom 1 z oceną 3 daje +2). Po kwiatach oceny (co 400 ms) i postoju 900 ms kropelki po kolei (co 300 ms) lecą łukiem 750 ms (`BG.fx.fly`, nowy efekt) do kropelek wskaźnika Podlewania (`component.combo-badge`); każda ląduje regułą ruchu (`game.addDrop`, nowe API `BG.play`): 3 kropelki = Pełne podlanie (rozkwit kwiatka 1400 ms, kropelki od zera) i +1 Konewka, najwyżej 3. Na czas karty z zyskiem wskaźnik stoi nad ściemnieniem (`.is-win-gain`: `.bg-screen` bez izolacji, pasek wskaźnika `z-index` 41 — ten sam zabieg co dom nad zasłoną); w układzie telefonu karta zaczyna się 10 px pod wskaźnikiem (wcześniej była wyśrodkowana i go zasłaniała), w układzie szerokim jest wyśrodkowana nad planszą (wcześniej nad całą powierzchnią i zachodziła na doniczkę).
+  - Zdanie poziomu 2 (`element.game.level-win.seeds-hint`): „Im więcej nasion zostanie, tym więcej kropelek Podlewania.” / „The more seeds left, the more watering drops.” (zastępuje zdanie o kwiatach oceny z drugiej części tej rewizji).
+  - **Pusta grządka** (`assets/bloomgrid-rules.js`, `play`): +1 Konewka we wszystkich trybach, gdy zapas < 3 (`move.points.emptyCan`), naliczana przed Konewką z Pełnego podlania tego samego ruchu (razem najwyżej 3). Karta Pustej grządki (`component.move-card`, wariant `empty-garden`) ma wiersz `element.game.empty-garden-can`: ikona Konewki i „+1 Konewka” / „+1 watering can” (istniejący tekst `card_can_gain`); po postoju 900 ms ikona leci do licznika Konewek (×n), który podskakuje (`fx-can-gain`). Przy 3 Konewkach bez wiersza i bez lotu. Stała klatka karty (`game.empty-garden`) pokazuje licznik sprzed lotu. Na poziomie Pusta grządka działa tą samą regułą (żaden poziom etapu 1 nie ma jej jako celu, więc osobnego stanu poziomu nie ma).
+  - **Rekord Wolnej grządki:** prototyp go nie pokazywał (od r8.5, Q535), ale fixture'y trzymały `records.classic` (130 stanów), a `index.html` czytał go do nieużywanej zmiennej `classicBest`. Usunięte jedno i drugie; zostaje rekord dnia (`records.daily`).
+  - **Nowy stan `game.level-win-drops`:** karta wygranej poziomu 2 z dwiema kropelkami w locie (`dropsFly: 0.6`; stała klatka rysowana w `layout()`).
+  - **Nowe ID:** `element.game.level-win.drops`, `element.game.empty-garden-can`. Zmiana znaczenia: `element.game.level-win.seeds-hint` (tekst o kropelkach).
+- Pamięć podręczna zasobów: `?v=r9914`.
+- Rozstrzygnięty poziom nie wygrywa drugi raz: `lvCheck` po końcu poziomu nic nie zmienia, a punkt testowy `window.__bgGame.play` nie gra po końcu (przebieg na żywo pokazał, że ruch po wygranej przez punkt testowy dawał drugi Rozkwit i drugi zysk; dotyk gracza blokuje `busy` gry).
+- Kontrola: capture prototypu `game.level-1`, `game.level-3`, `game.level-5`, `game.level-10`, `game.level-seed-bloom`, `game.level-seed-bloom-end`, `game.level-win`, `game.level-win-drops`, `game.level-win.en`, `game.level-win-1`, `game.empty-garden` na `iphone-standard` i `mac-wide`; przebiegi na żywo (`tmp/r9/r9914-live.cjs` produktu); pełna kontrola `tmp/r9/check.cjs`; czas fali w przeglądarce (`tmp/r9/r9914-bloom-timing.cjs` produktu): plansza 8×8 — 64 kwiaty, 8 kroków co ~283 ms, koniec 2961 ms; serce L10 — 48 kwiatów, koniec 2958 ms; 0 błędów strony.
+
 ## r9.9.13 „Nie udało się wczytać gry” (2026-12-16)
 
 - Rewizja bazowa: `r9.9.12`. Rewizja docelowa: `r9.9.13`.
