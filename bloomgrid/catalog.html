@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — katalog komponentów r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r9910">
-<script src="assets/bloomgrid-rules.js?v=r9910"></script>
-<script src="assets/bloomgrid-ui.js?v=r9910"></script>
-<script src="assets/bloomgrid-levels.js?v=r9910"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9913">
+<script src="assets/bloomgrid-rules.js?v=r9913"></script>
+<script src="assets/bloomgrid-ui.js?v=r9913"></script>
+<script src="assets/bloomgrid-levels.js?v=r9913"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -665,7 +665,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
          ['<code>screen.home</code>, „' + S.continue + '” — tylko przy zapisanej grze klasycznej', 'tap / klik', 'navigate <code>screen.game</code> z zapisaną grą (<code>game.classic-resumed</code>): plansza, trójka, wynik i seria (R-4.2)'],
          ['<code>screen.home</code>, „' + S.new_game + '”', 'tap / klik', 'wejście do poziomu z wiersza informacji (<code>element.game.level-entry</code>), potem nowa gra od progu tego poziomu (<code>game.classic-start</code> albo <code>game.journey-level-*</code>, Q418); przy zapisanej grze usuwa zapis bez potwierdzenia (R-4.4)'],
          ['<code>screen.home</code>, „' + S.daily + '”', 'tap / klik', 'navigate <code>game.daily-start</code>: od pierwszej trójki ciągu bieżącej daty (R-3.2, R-3.3)']])],
-       ['Stany interakcji', 'default, hover, pressed (wciśnięcie 3 px), focus-visible (obrys 3 px). Brak <code>disabled</code>/<code>busy</code>; „' + S.continue + '” bez zapisu nie istnieje (nie jest wyłączony). Nie jest przełącznikiem.'],
+       ['Stany interakcji', 'default, hover, pressed (wciśnięcie 3 px), focus-visible (obrys 3 px); <code>aria-busy="true"</code> (czekanie na kod gry po stuknięciu, R-5.1, BLG-128) ma wygląd pressed. Brak <code>disabled</code>; „' + S.continue + '” bez zapisu nie istnieje (nie jest wyłączony). Nie jest przełącznikiem.'],
        ['Rola i nazwa dostępna', '<code>button</code>; nazwa = etykieta + wiersz informacji, np. „' + S.new_game + ' ' + meta.rec + '”.'],
        ['Responsywność', 'Telefony: pełna szerokość treści, min. 68 px wysokości, odstęp 12 px, kolumna w dolnej połowie ekranu. mac-wide: kolumna 400 px wyśrodkowana. Telefon w poziomie: prawa kolumna wyśrodkowana w pionie, ale nie wyżej niż 8 px pod przełącznikami dźwięku (r8.7.4). Wiersz informacji zawija się.']],
       [spm('bez zapisu', 'home.first-run / home.with-records', h('div', { 'class': 'cat-stack' },
@@ -740,6 +740,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
        ['Interakcje', table(['Kontekst', 'action', 'expected_effect'], [
          ['<code>save-error</code>: „' + S.retry + '” (<code>element.game.save-error.retry</code>, <code>interaction.game.save-retry</code>)', 'tap / klik', 'ponawia zapis: po udanym zapisie komunikat znika, po nieudanym zostaje; gra trwa bez zmian. Gra sama nie ponawia zapisu (R-4.5)'],
          ['<code>read-error</code> (<code>element.home.read-error</code>)', '—', 'brak akcji; komunikat widoczny na ekranie startowym do pierwszego przejścia do gry. „' + S.continue + '” nie ma, bo zapisana gra przepadła; rekordy czytelne zostają (R-4.6)'],
+         ['<code>game-code-error</code> (<code>element.home.game-code-error</code>)', '—', 'brak akcji; wygląd <code>read-error</code>, w wierszu komunikatu nad „' + S.play + '”. Pokazuje się po nieudanym pobraniu kodu gry; następne stuknięcie przycisku menu albo mapy próbuje znowu, a komunikat znika po udanym pobraniu (R-5.1, BLG-128)'],
          ['<code>crash</code>: „' + S.restart + '” (<code>element.app.crash.restart</code>, <code>interaction.app.crash-restart</code>)', 'tap / klik', 'przeładowuje grę z ostatnim zapisem: ekran startowy (z „' + S.continue + '”, gdy zapis gry klasycznej istnieje) (R-5.3)'],
          ['<code>crash</code>: zasłona', 'tap / klik', 'brak efektu']])],
        ['Stany interakcji', 'Przyciski jak <code>component.button</code> (default, hover, pressed, focus-visible). Brak <code>disabled</code>; <code>busy</code> nie występuje (zapis lokalny jest natychmiastowy).'],
@@ -748,6 +749,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
        ['Responsywność', 'Telefony: pełna szerokość treści, tekst zawija się obok przycisku. mac-wide: <code>save-error</code> 380 px w prawej kolumnie, <code>crash</code> 560 px wyśrodkowany u góry, <code>read-error</code> 400 px w kolumnie menu.']],
       [spm('save-error', '', h('div', { style: { width: '100%', maxWidth: '361px' } }, BG.alert({ variant: 'save-error', S: S, elementId: 'catalog.alert.save' }))),
        spm('read-error', '', h('div', { style: { width: '100%', maxWidth: '361px' } }, BG.alert({ variant: 'read-error', S: S, elementId: 'catalog.alert.read' }))),
+       spm('game-code-error', '', h('div', { style: { width: '100%', maxWidth: '361px' } }, BG.alert({ variant: 'game-code-error', S: S, elementId: 'catalog.alert.game-code' }))),
        spm('crash', '', h('div', { style: { width: '100%', maxWidth: '361px' } }, BG.alert({ variant: 'crash', S: S, elementId: 'catalog.alert.crash' })))]));
 
     /* r5: component.sound-toggle (Q143) */
@@ -951,6 +953,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['home.with-records', 'screen.home', 'najwyższy poziom 24 („' + BG.fmt(S.meta_new_level, { n: '24' }) + '”, r8.5) i rekord dnia &gt; 0, bez zapisu'],
       ['home.resume-available', 'screen.home', 'zapisana gra: „' + S.continue + '” primary, „' + S.new_game + '”, „' + S.daily + '”'],
       ['home.read-error', 'screen.home', '„' + S.read_error + '”, rekordy zostają, bez „' + S.continue + '” (R-4.6)'],
+      ['home.game-code-failed', 'screen.home', '„' + S.game_code_error + '” w wierszu komunikatu nad „' + S.play + '”; po nieudanym pobraniu kodu gry, następne stuknięcie próbuje znowu (R-5.1, BLG-128)'],
       ['game.classic-start', 'screen.game', 'pusta plansza, pierwsza trójka, wynik 0; kwiatek bez kropelek'],
       ['game.classic-start-drops', 'screen.game', 'r7.3 (Q364): start nowej gry klasycznej, kwiatek z 2 kropelkami z poprzedniej gry (widoczne od pierwszego ruchu); wyzwanie dnia zawsze od zera (Q365)'],
       ['game.classic-start.en', 'screen.game', 'jw. po angielsku'],

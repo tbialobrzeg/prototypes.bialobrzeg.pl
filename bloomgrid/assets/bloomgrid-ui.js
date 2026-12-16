@@ -748,17 +748,23 @@
       actions: [again, home] });
   };
 
-  /* component.alert — komunikaty błędów: save-error (R-4.5), read-error (R-4.6), crash (R-5.3) */
+  /* component.alert — komunikaty błędów: save-error (R-4.5), read-error (R-4.6), game-code-error (R-5.1, BLG-128), crash (R-5.3) */
+  /* r9.9.13 (Reprezentant „r9.9.13 ODBIÓR”): komunikat z dwóch zdań łamie się na granicy zdań — każde zdanie w osobnym wierszu (span.bg-alert-line), w niskim oknie oba w jednym wierszu (is-one-line). */
+  BG.sentenceLines = function (text) {
+    var i = text.indexOf('. ');
+    if (i < 0) return text;
+    return [h('span', { 'class': 'bg-alert-line' }, text.slice(0, i + 1)), ' ', h('span', { 'class': 'bg-alert-line' }, text.slice(i + 2))];
+  };
   BG.alert = function (o) {
     var S = o.S, v = o.variant;
-    var text = { 'save-error': S.save_error, 'read-error': S.read_error, crash: S.crash }[v];
+    var text = { 'save-error': S.save_error, 'read-error': S.read_error, 'game-code-error': S.game_code_error, crash: S.crash }[v];
     /* r6 (Q201): wariant w jednym wierszu (krótki tekst) — na niskich oknach komunikat zapisu leży na wierszu wyniku. */
     if (o.line && v === 'save-error') text = S.save_error_short;
     var action = null;
     if (v === 'save-error') action = BG.button({ elementId: o.elementId + '.retry', variant: 'secondary', label: S.retry, interactionId: o.interactionId, action: 'tap', expected: 'ponawia zapis gry; po udanym zapisie komunikat znika, po nieudanym zostaje; gra trwa', onClick: o.onAction, demo: o.demo });
     if (v === 'crash') action = BG.button({ elementId: o.elementId + '.restart', variant: 'light', label: S.restart, interactionId: o.interactionId, action: 'tap', expected: 'przeładowuje grę z ostatnim zapisem: ekran startowy (home.resume-available, gdy zapis gry klasycznej istnieje)', onClick: o.onAction, demo: o.demo });
     return h('div', { 'class': 'bg-alert' + (action ? '' : ' is-plain') + (o.line ? ' is-line' : ''), 'data-component-id': 'component.alert', 'data-element-id': o.elementId, 'data-variant': v, role: 'alert' },
-      h('span', { 'class': 'bg-alert-ic' }, BG.icon('warn', 20)), h('span', { 'class': 'bg-alert-text', 'aria-hidden': o.line ? 'true' : null }, text),
+      h('span', { 'class': 'bg-alert-ic' }, BG.icon('warn', 20)), h('span', { 'class': 'bg-alert-text', 'aria-hidden': o.line ? 'true' : null }, v === 'game-code-error' ? BG.sentenceLines(text) : text),
       o.line ? h('span', { 'class': 'bg-sr' }, S.save_error) : null, action);
   };
 

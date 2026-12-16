@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r9910">
-<script src="assets/bloomgrid-rules.js?v=r9910"></script>
-<script src="assets/bloomgrid-ui.js?v=r9910"></script>
-<script src="assets/bloomgrid-levels.js?v=r9910"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9913">
+<script src="assets/bloomgrid-rules.js?v=r9913"></script>
+<script src="assets/bloomgrid-ui.js?v=r9913"></script>
+<script src="assets/bloomgrid-levels.js?v=r9913"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -243,6 +243,7 @@
       BG.wordmark({ elementId: 'element.home.wordmark', S: S, style: wide ? { '--wm-fs': '48px', '--mark': '60px' } : null }), jmap));
     var actions = h('div', { 'class': 'bg-home-actions' });
     if (sc.notice === 'read-error') { actions.classList.add('is-tight'); actions.append(BG.alert({ variant: 'read-error', S: S, elementId: 'element.home.read-error' })); }
+    if (sc.notice === 'game-code-error') { actions.classList.add('is-tight'); actions.append(BG.alert({ variant: 'game-code-error', S: S, elementId: 'element.home.game-code-error' })); }
     if (!allDone) actions.append(BG.menuButton({ elementId: 'element.home.play', variant: 'primary', icon: lv.attempt ? 'resume' : 'play', label: S.home_play,
       meta: BG.fmt(lv.attempt ? S.meta_play_saved : S.meta_play, { n: L }),
       interactionId: 'interaction.home.play', action: 'tap', expected: 'wejście do poziomu ' + L + ' (element.game.level-entry), potem ' + (lv.attempt ? 'zapisana próba poziomu (game.level-' + L + '-resumed)' : 'karta celu poziomu ' + L + ' (element.game.level-goal-card)'), onClick: function () { enter(L, playTarget); } }));
@@ -259,8 +260,13 @@
     ctx.root.append(screen);
     /* r9.9.4: komunikat błędu odczytu w jednym wierszu — czcionka maleje od 14 px co 0,5 px (najmniej 11,5 px), aż tekst mieści się w komunikacie. */
     var alertText = actions.querySelector('.bg-alert-text');
-    var fitAlert = function () { if (!alertText) return; alertText.style.fontSize = ''; var fs = parseFloat(getComputedStyle(alertText).fontSize);
-      while (alertText.scrollWidth > alertText.clientWidth && fs > 11.5) { fs -= 0.5; alertText.style.fontSize = fs + 'px'; } };
+    /* r9.9.13: komunikat kodu gry (dwa zdania, dwa wiersze) — w telefonie w poziomie oba zdania w jednym wierszu (menu ≥ 64 px od góry, Reprezentant „r9.9.13 ODBIÓR”);
+       gdy przy 11,5 px wiersz nadal się nie mieści (320 px), tekst traci prawy margines symetrii ikony (is-snug). */
+    var fitAlert = function () { if (!alertText) return; var box = alertText.parentNode;
+      if (box.getAttribute('data-variant') === 'game-code-error') { box.classList.toggle('is-one-line', !!box.closest('.bg-land')); box.classList.remove('is-snug'); }
+      alertText.style.fontSize = ''; var fs = parseFloat(getComputedStyle(alertText).fontSize);
+      while (alertText.scrollWidth > alertText.clientWidth && fs > 11.5) { fs -= 0.5; alertText.style.fontSize = fs + 'px'; }
+      if (alertText.scrollWidth > alertText.clientWidth && box.getAttribute('data-variant') === 'game-code-error') box.classList.add('is-snug'); };
     return { layout: function () { fitAlert(); jmap.layout(); }, images: [jmap.pos.land.map.img] };
   }
 

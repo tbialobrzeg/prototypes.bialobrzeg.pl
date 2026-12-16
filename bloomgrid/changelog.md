@@ -1,5 +1,23 @@
 # Changelog
 
+## r9.9.13 „Nie udało się wczytać gry” (2026-12-16)
+
+- Rewizja bazowa: `r9.9.12`. Rewizja docelowa: `r9.9.13`.
+- Wejście: decyzja Reprezentanta produktu 2026-12-16 („BLG-128 fragment ekranu gry”, Q1): kod ekranu gry jest osobnym fragmentem pobieranym po pierwszym ekranie; gdy pobranie się nie uda, ekran startowy mówi o tym zamiast milczeć.
+- **Komunikat `element.home.game-code-error`** (`component.alert`, nowy wariant `game-code-error`, wygląd `read-error`, bez akcji): „Nie udało się wczytać gry. Sprawdź połączenie i stuknij ponownie.” / „Couldn't load the game. Check your connection and tap again.”, w wierszu komunikatu nad „Graj” (`index.html`, `assets/bloomgrid-ui.js`, teksty w `assets/fixtures.json`, tło i obrys `read-error` w `assets/bloomgrid.css`).
+- **Dwa wiersze na granicy zdań** (Reprezentant 2026-12-16, „r9.9.13 ODBIÓR”): tekst jest dłuższy od błędu odczytu, więc w jednym wierszu (reguła r9.9.4 dla `read-error`) wychodził poza komunikat na `iphone-standard`. Wariant `game-code-error` ma dwa wiersze: „Nie udało się wczytać gry.” / „Sprawdź połączenie i stuknij ponownie.” (en: „Couldn't load the game.” / „Check your connection and tap again.”). Tekst w `fixtures.json` zostaje jednym ciągiem; `BG.sentenceLines` (`assets/bloomgrid-ui.js`) dzieli go po pierwszym „. ” na dwa `span.bg-alert-line` (blok, bez łamania w środku zdania). Czcionka maleje od 14 px co 0,5 px jak w `read-error` (najmniej 11,5 px); gdy przy 11,5 px wiersz nadal się nie mieści (320 px), tekst traci prawy margines symetrii ikony (`is-snug`). W telefonie w poziomie (`.bg-land`) oba zdania stoją w jednym wierszu (`is-one-line`), żeby menu zaczynało się ≥ 64 px od góry (`index.html`, `fitAlert`). `read-error` bez zmian.
+- Pomiar `home.game-code-failed` (`tmp/r9/s24/map.cjs`, progi r9.9.4: okno mapy ≥ 64 px z całym ogrodnikiem i znakiem ogrodu, bez przewijania, w poziomie menu ≥ 64 px od góry):
+
+| stan | 375×548 | 360×548 | 320×568 | 852×340 menu |
+|---|---|---|---|---|
+| home.game-code-failed | okno 82, karta 121, bez nagłówka, ogrodnik 54; komunikat 2 wiersze, 13,5 px | okno 66, karta 105, ogrodnik 38; 2 wiersze, 12,5 px | okno 71, karta 110, ogrodnik 44; 2 wiersze, 11,5 px, `is-snug` | 65 px; 1 wiersz, 14 px |
+
+  Ogrodnik i znak bieżącego ogrodu w całości w oknie mapy we wszystkich 6 oknach (także iphone-se 375×667: okno 161 z nagłówkiem, 852×393: menu 92 px); nic się nie przewija.
+- **Nowy stan `home.game-code-failed`** (`assets/fixtures.json`, manifest, katalog): ekran startowy jak `home.with-records` z komunikatem.
+- **Przycisk menu w czasie czekania:** `aria-busy="true"` ma istniejący wygląd wciśnięcia (`assets/bloomgrid.css`, selektor dopisany do reguły `:active`; katalog `component.menu-button`).
+- Bez zmian: pozostałe ID, stany, obrazy. Pamięć podręczna zasobów: `?v=r9913`.
+- Kontrola: capture prototypu `home.game-code-failed` na `iphone-standard` i `mac-wide`; capture `home.read-error` bez zmian względem r9.9.12.
+
 ## r9.9.12 „Wejście do poziomu 7” (2026-12-16)
 
 - Rewizja bazowa: `r9.9.11`. Rewizja docelowa: `r9.9.12`.

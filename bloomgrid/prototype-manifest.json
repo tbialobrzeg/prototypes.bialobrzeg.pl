@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r9.9.12",
+  "revision_id": "r9.9.13",
   "id_migrations": [
     {
       "from": "element.home.new-game",
@@ -134,6 +134,10 @@
     },
     {
       "state_id": "home.read-error",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.game-code-failed",
       "fixture_id": "default"
     },
     {
