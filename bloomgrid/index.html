@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r9914">
-<script src="assets/bloomgrid-rules.js?v=r9914"></script>
-<script src="assets/bloomgrid-ui.js?v=r9914"></script>
-<script src="assets/bloomgrid-levels.js?v=r9914"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9916">
+<script src="assets/bloomgrid-rules.js?v=r9916"></script>
+<script src="assets/bloomgrid-ui.js?v=r9916"></script>
+<script src="assets/bloomgrid-levels.js?v=r9916"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -227,7 +227,7 @@
   function renderHome(surface, ctx) {
     var S = ctx.S, loc = ctx.loc, sc = ctx.sc, wide = ctx.geo.wide;
     var screen = h('div', { 'class': 'bg-screen bg-home' });
-    var rec = sc.records, lv = sc.levels || { current: 1, ratings: {} }, allDone = lv.current > 10, L = Math.min(lv.current, 10);
+    var rec = sc.records, lv = sc.levels || { current: 1 }, allDone = lv.current > 10, L = Math.min(lv.current, 10);
     var metaDaily = BG.fmt(S.meta_daily, { date: S.daily_date, n: BG.num(rec.daily, loc) });
     function enter(level, target) {
       if (!ctx.nav.live) return;
@@ -274,7 +274,7 @@
      krainy (1–2 grywalne, 3–4 „Wkrótce”), mapa ogrodu (ukończone miejsca z kwiatami oceny, ogrodnik przy bieżącym, mgła dalej) i przycisk
      „Graj · Poziom n”. Po poziomie 10 karta „Kolejne ogrody wkrótce” z przyciskiem Wolnej grządki. */
   function renderMap(surface, ctx) {
-    var S = ctx.S, sc = ctx.sc, lv = sc.levels || { current: 1, ratings: {} }, land = world.lands[0];
+    var S = ctx.S, sc = ctx.sc, lv = sc.levels || { current: 1 }, land = world.lands[0];
     var gi = sc.gardenIndex != null ? sc.gardenIndex : Math.min(1, Math.floor((Math.min(lv.current, 10) - 1) / 5));
     var wrap = h('div', { 'class': 'bg-lmap' });
     var back = BG.iconButton({ elementId: 'element.journey.home', label: S.to_home, icon: 'home', interactionId: 'interaction.journey.home', action: 'tap', expected: 'navigate screen.home (home.levels-progress)', onClick: function () { ctx.nav.go(lv.current > 10 ? 'home.levels-complete' : lv.current === 1 ? 'home.first-run' : 'home.levels-progress'); } });
@@ -307,7 +307,7 @@
     }
     if (lv.current > 10) {
       wrap.append(BG.panel({ componentId: 'component.panel', elementId: 'element.journey.coming-soon', variant: 'coming-soon', cls: 'bg-result bg-over', row: ctx.geo.layout === 'landscape' || ctx.geo.wide, title: S.coming_title, titleCls: 'bg-result-title',
-        body: [BG.ratingRow(3, 'element.journey.coming-soon.art'), h('p', { 'class': 'bg-result-seeds', 'data-element-id': 'element.journey.coming-soon.text' }, S.coming_text)],
+        body: [BG.goldFlowers(3, 'element.journey.coming-soon.art'), h('p', { 'class': 'bg-result-seeds', 'data-element-id': 'element.journey.coming-soon.text' }, S.coming_text)],
         actions: [BG.button({ elementId: 'element.journey.coming-soon.free', variant: 'primary', label: S.home_free, interactionId: 'interaction.journey.coming-soon.free', action: 'tap', expected: 'navigate game.classic-start: Wolna grządka', onClick: function () { ctx.nav.go('game.classic-start'); } }),
           BG.button({ elementId: 'element.journey.coming-soon.close', variant: 'secondary', label: S.close, interactionId: 'interaction.journey.coming-soon.close', action: 'tap', expected: 'zamyka kartę; mapa z ukończonymi poziomami 1–10', onClick: function (e) { e.target.closest('.bg-scrim').remove(); } })] }));
     }
@@ -366,7 +366,7 @@
     var overlay = null, crash = null, levelApi = null, scene = null;
     /* r8.6: ended — od ruchu kończącego grę (krok końca, panel końca) pauza zostaje nieaktywna. */
     var ended = false;
-    function closeOverlay() { if (overlay) { overlay.remove(); overlay = null; } surface.classList.remove('is-win-gain'); winPlace = null; }
+    function closeOverlay() { if (overlay) { overlay.remove(); overlay = null; } }
     /* Pauza (r8): panel component.panel; „Ekran główny” wraca bez pytania — gra klasyczna z zapisaną grą, wyzwanie dnia z zapisanym podejściem
        (r8.1; r8.5, Q544: dialog „Zakończyć podejście?” usunięty z produktu). */
     function openPause(focus, live) {
@@ -492,6 +492,21 @@
        'tray' — nad trójką (mac-wide, tablet-narrow i telefony w pionie, gdy tabliczka mieści się między polami planszy a trójką; może nachodzić
        na dolną ramę planszy); 'card' — w miejscu karty komunikatu, tabliczka 6 px nad paskiem z pigułką (telefon w poziomie, gdzie pasek stoi tuż
        nad trójką, oraz iphone-se i niższe okna): wynik pod tabliczką chowa się jak pod kartą, a komunikat czeka na koniec kolejki kart. */
+    /* r9.9.16: worek przy trójce. Zwykle (dość miejsca między polami planszy a trójką): nad prawym slotem, dolną krawędzią 10 px na trójce
+       (CSS). Telefon w pionie z ciasnym pasem (iphone-se, phone-merged: między dolnymi polami a trójką < 46 px): wariant zwarty (is-tight,
+       ikona 24 / liczba 18 px), górna krawędź 3 px pod dolnym rzędem pól (na dolnej ramie planszy, nigdy na polach), reszta na górnej krawędzi
+       prawego slotu, przesunięty 10 px poza prawą krawędź trójki — klocek w slocie zostaje odsłonięty (sprawdzone dla I5 i kwadratu 3×3). */
+    function placeBag() {
+      if (!bagEl || bagEl.hidden || geo.wide || geo.layout === 'landscape') return;
+      bagEl.classList.remove('is-tight'); bagEl.style.bottom = ''; bagEl.style.right = '';
+      var sr = screen.getBoundingClientRect(), k = sr.width / screen.offsetWidth || 1;
+      var cells = board.el.querySelectorAll('.bg-cell'), cb = -1e9;
+      for (var i = 56; i < cells.length; i++) cb = Math.max(cb, cells[i].getBoundingClientRect().bottom);
+      var free = (tray.el.getBoundingClientRect().top - cb) / k;
+      if (free >= bagEl.offsetHeight - 10) return;
+      bagEl.classList.add('is-tight');
+      bagEl.style.bottom = 'calc(100% - ' + Math.round(bagEl.offsetHeight - (free - 3)) + 'px)'; bagEl.style.right = '-10px';
+    }
     function placeStep() {
       [step, stuck].forEach(function (el) {
         if (!el || el.hidden) return;
@@ -613,20 +628,24 @@
       if (geo.saveOver) { if (!geo.saveBand) scoreWrap.append(saveWrap); saveWrap = null; }
     }
     var main, side = null;
+    /* r9.9.16 (Reprezentant 2026-12-16): worek nasion przy trójce — nad prawym slotem, dolną krawędzią na górnej krawędzi trójki (warstwa nad
+       trójką, nie zajmuje miejsca w układzie: okna 360 px i 852×340 bez przewijania); poziom bez worka (1) — bez licznika, jak dotąd. */
+    var bagEl = goalApi ? goalApi.bag : null;
+    if (goalApi && sc.bagTick != null) goalApi.bagTick(sc.bagTick); /* stała klatka „−1” (game.level-bag-tick) */
     var cardSlot = geo.wide ? h('div', { 'class': 'bg-card-slot' }) : null;
     var cardLayer = geo.wide ? null : h('div', { 'class': 'bg-card-layer' });
     if (geo.wide) {
       screen.append(head);
       main = h('div', { 'class': 'bg-game-main', style: { '--board-w': geo.boardW + 'px' } },
-        board.el, side = h('div', { 'class': 'bg-side' }, scoreWrap, strip, cardSlot, tray.el, saveWrap));
+        board.el, side = h('div', { 'class': 'bg-side' }, scoreWrap, strip, cardSlot, h('div', { 'class': 'bg-tray-wrap' }, tray.el, bagEl), saveWrap));
     } else if (geo.layout === 'landscape') {
       main = h('div', { 'class': 'bg-game-main', style: { '--board-w': geo.boardW + 'px' } },
-        board.el, side = h('div', { 'class': 'bg-side' }, head, levelRow, scoreWrap, strip, h('div', { 'class': 'bg-tray-wrap' }, tray.el), saveWrap));
+        board.el, side = h('div', { 'class': 'bg-side' }, head, levelRow, scoreWrap, strip, h('div', { 'class': 'bg-tray-wrap' }, tray.el, bagEl), saveWrap));
     } else {
       screen.append(head, levelRow);
       main = h('div', { 'class': 'bg-game-main', style: { '--board-w': geo.boardW + 'px' } },
         h('div', { 'class': 'bg-play' }, scoreWrap, strip, board.el),
-        saveWrap, h('div', { 'class': 'bg-tray-wrap' }, tray.el));
+        saveWrap, h('div', { 'class': 'bg-tray-wrap' }, tray.el, bagEl));
     }
     screen.append(main);
     if (saveBox && geo.saveBand) screen.append(saveBox);
@@ -758,8 +777,8 @@
       if (BGRules.seedsLeft(s) === 0) { ended = true; setTimeout(function () { whenCalm(function () { lvEnd('bag'); }); }, wait); return true; }
       return false;
     }
-    /* Wygrana (Q-N4-4): „Gotowe!”, postój 800 ms, Rozkwit (≤ 3 s, stuknięcie ×3), karta wygranej z oceną (kwiaty kolejno).
-       r9.9.14: Rozkwit falą po wszystkich polach planszy; licznik worka stoi (nasiona, które zostały, pokazuje karta). */
+    /* Wygrana (Q-N4-4): „Gotowe!”, postój 800 ms, Rozkwit (≤ 3 s, stuknięcie ×3), karta wygranej.
+       r9.9.14: Rozkwit falą po wszystkich polach planszy; licznik worka stoi. r9.9.16: karta bez oceny i bez nasion, które zostały. */
     function lvWin(s) {
       goalApi.done();
       whenCalm(function () { setTimeout(function () {
@@ -774,9 +793,9 @@
     function lvOpenWin(s, n, finalScore, live) {
       /* W1: po wygranej trójka tylko przygaszona — bez znaków ⊘ kroku końca (R-3.7 dotyczy braku miejsca, nie wygranej). */
       closeOverlay(); ended = true; board.el.classList.add('is-ended'); markTray(false); tray.el.classList.add('is-dim');
-      var bagSize = s.bag ? s.bag.size : 0, r = sc.rating || BGRules.rating(LVN, bagSize, n);
-      var dk = Math.max(0, r - 1); /* r9.9.14: zysk wygranej = ocena − 1 kropelek */
-      overlay = BG.levelResult({ S: S, loc: loc, kind: 'win', level: LVN, rating: r, seedsLeft: n, dropsGain: dk, goalKind: (s.goal || lvStart.state.goal).kind, row: geo.layout === 'landscape',
+      /* r9.9.16 (Tomasz 2026-12-16: worek to tylko ograniczenie poziomu): wygrana bez oceny i bez zysku kropelek — karta ma tytuł, podtytuł
+         i „Dalej”; zapas kropelek i Konewek po wygranej się nie zmienia (lot kropelek do wskaźnika Podlewania usunięty). */
+      overlay = BG.levelResult({ S: S, loc: loc, kind: 'win', level: LVN, goalKind: (s.goal || lvStart.state.goal).kind, row: geo.layout === 'landscape',
         nextExpected: LVN < 10 ? 'scena przejścia na mapie (element.game.level-scene: miejsce rozkwita, ogrodnik idzie do poziomu ' + (LVN + 1) + '), potem karta celu poziomu ' + (LVN + 1) : 'navigate journey.level-map-complete: „Kolejne ogrody wkrótce”',
         onNext: function () {
           if (!ctx.nav.live) return;
@@ -787,27 +806,6 @@
         } });
       surface.append(overlay);
       if (live) BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250);
-      /* r9.9.14: kropelki zysku — najpierw kwiaty oceny (co 400 ms) i wiersz „+k kropelek”, postój, potem kropelki po kolei dolatują do
-         wskaźnika Podlewania nad planszą (game.addDrop: 3 kropelki = Pełne podlanie i +1 Konewka). sc.dropsFly: stała klatka lotu (capture). */
-      var dRow = overlay.querySelector('.bg-result-drops');
-      /* r9.9.14: przy zysku kropelek wskaźnik Podlewania stoi nad ściemnieniem (cel lotu widoczny), a w układzie telefonu karta zaczyna się
-         pod wskaźnikiem (inaczej by go zasłaniała). */
-      if (dRow) { surface.classList.add('is-win-gain'); winPlace = function () {
-        var sc0 = overlay && overlay.classList.contains('bg-scrim') ? overlay : null, cb = game && game.comboEl();
-        if (!sc0 || !cb) return;
-        var hr = surface.getBoundingClientRect(), kk = hr.width / surface.offsetWidth || 1, sr = sc0.getBoundingClientRect(), br = cb.getBoundingClientRect(), cd = sc0.firstChild.getBoundingClientRect();
-        if (geo.wide || geo.layout === 'landscape') {
-          /* układ szeroki: karta wyśrodkowana nad planszą (wskaźnik obok planszy zostaje odsłonięty) */
-          var bd = board.el.getBoundingClientRect();
-          sc0.style.justifyContent = 'flex-start'; sc0.style.paddingLeft = Math.max(8, Math.round((bd.left + bd.width / 2 - cd.width / 2 - sr.left) / kk)) + 'px';
-        } else { sc0.style.alignItems = 'flex-start'; sc0.style.paddingTop = Math.round((br.bottom - sr.top) / kk + 10) + 'px'; }
-      }; winPlace(); }
-      if (dRow && game) {
-        var flyOne = function (j, still) { var ic = dRow.querySelectorAll('.bg-result-drop')[j] || dRow; return BG.fx.fly({ host: surface, from: ic, to: game.comboEl().querySelector('.bg-drops') || game.comboEl(), html: BG.dropSVG(true), size: 26, still: still,
-          onArrive: function () { game.addDrop(); } }); };
-        if (live) setTimeout(function () { for (var j = 0; j < dk; j++) (function (j) { setTimeout(function () { if (overlay && overlay.isConnected) flyOne(j); }, j * BG.MOTION.flyGap); })(j); }, r * 400 + 400 + BG.MOTION.gainHold);
-        else if (sc.dropsFly != null) stillFly = function () { surface.querySelectorAll('.fx-fly').forEach(function (e) { e.remove(); }); for (var j = 0; j < dk; j++) flyOne(j, Math.max(0.15, sc.dropsFly - j * 0.25)); }; /* rysowane w layout(), gdy plansza jest już w dokumencie */
-      }
     }
     /* Porażka (Q-N4-5): krok 1,5 s („Worek nasion jest pusty” albo „Nie ma już miejsca na żaden klocek”), potem panel „Prawie!” albo z przyczyną. */
     function lvEnd(reason, still) {
@@ -831,7 +829,7 @@
       step.addEventListener('click', show);
       timer = setTimeout(function () { show(null); }, BG.MOTION.step);
     }
-    var game = null, stillFly = null, winPlace = null;
+    var game = null;
     game = BG.play({
       geo: geo, S: S, loc: loc, state: replay ? stateBefore : state, seed: sc.seed, surface: screen, interactive: true, view: replay ? {} : view,
       board: board, tray: tray, score: score, strip: strip,
@@ -912,7 +910,7 @@
     syncPause();
     return {
       images: images,
-      layout: function () { fitScore(); game.layout(); placeStep(); placeSave(); if (tutApi) tutApi.layout(); if (winPlace) winPlace(); if (stillFly) stillFly(); },
+      layout: function () { fitScore(); game.layout(); placeBag(); placeStep(); placeSave(); if (tutApi) tutApi.layout(); },
       start: startFn,
       focus: function () {
         var f = surface.querySelector('[data-element-id="element.game.over.play-again"], [data-element-id="element.game.pause.resume"]');

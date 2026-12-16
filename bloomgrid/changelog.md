@@ -1,5 +1,51 @@
 # Changelog
 
+## r9.9.16 „Worek to tylko ograniczenie” (2026-12-16)
+
+- Rewizja bazowa: `r9.9.15` (commit `812c82a`). Rewizja docelowa: `r9.9.16`.
+- Wejście: decyzja Tomasza 2026-12-16 („nie róbmy logiki do tych nasion, to po prostu ograniczenie poziomu, przeszkoda”) po uwadze, że karta wygranej z kwiatami oceny i „Zostało w worku” daje dwie niewiadome; szczegóły potwierdził Reprezentant produktu 2026-12-16 (bez oceny, bez kropelek za wygraną, licznik przy trójce z „−1”, bez lotu klocka z worka i bez słowa „nasiono” na klockach).
+- **Karta wygranej** (`BG.levelResult`, `component.level-result`): zostają tytuł „Poziom n ukończony!”, podtytuł celu (`element.game.level-win.subtitle`) i „Dalej”. Usunięte: kwiaty oceny (`element.game.level-win.rating`), wiersz „Zostało w worku: N nasion” (`element.game.level-win.seeds`), wiersz „+k kropelek” (`element.game.level-win.drops`), zdanie poziomu 2 o nasionach i kropelkach (`element.game.level-win.seeds-hint`) oraz lot kropelek do wskaźnika Podlewania. Rozkwit przed kartą i kwiaty pod kartą bez zmian.
+- **Ocena znika z gry:**
+  - `BGRules.rating` usunięte; `index.html` (`lvOpenWin`) nie liczy oceny ani zysku; zapas kropelek i Konewek po wygranej się nie zmienia (`game.addDrop` i `BG.MOTION.winFull` usunięte, warstwa `is-win-gain` i ułożenie karty pod wskaźnikiem usunięte).
+  - Mapa poziomów (`BG.levelMapView`): ukończone miejsce ma jedną ozdobę „ukończone” — złotą stokrotkę (te same malowane płatki co dawniej, `BG.goldFlowerSVG`) z zielonym znakiem ukończenia (prosty SVG) w jasnej tabliczce; dawniej 1–3 kwiaty oceny. Nazwa dostępna „Poziom n, ukończony” (`pin_done_sr` bez oceny).
+  - `levels.ratings` w zapisie (fixture'y) zostaje bez migracji, ale nic go nie czyta.
+  - Dźwięk `rating-flower`: prototyp gry nie odtwarza dźwięków, a `pokaz.html` go nie ma — nic do usunięcia w prototypie; dźwięk jest tylko w aplikacji (`source/app/sound`), usunie go zadanie aplikacji.
+  - Karta „Kolejne ogrody wkrótce” (`journey.level-map-complete`): trzy złote stokrotki zostają jako obrazek (`BG.goldFlowers`, `element.journey.coming-soon.art`, `aria-hidden`), nie jako ocena.
+- **Licznik worka przy trójce** (`element.game.seed-bag`, `BG.levelGoal` zwraca `bag` osobno; `component.level-goal` w nagłówku ma już tylko licznik celu):
+  - Miejsce: nad prawym slotem trójki — prawa krawędź 6 px od prawej krawędzi trójki, dolna krawędź 10 px na górnej krawędzi trójki; warstwa (`position: absolute` w `.bg-tray-wrap`), nie zajmuje miejsca w układzie (żadne okno nie dostaje przewijania). Układ szeroki ma teraz `.bg-tray-wrap` wokół trójki (jak telefony).
+  - Ciasny pas między dolnymi polami a trójką (telefon w pionie, gdy pas < wysokość worka − 10 px: `iphone-se` 18 px, `phone-short` 17 px): wariant zwarty `is-tight` (ikona 24 px, liczba 18 px), górna krawędź 3 px pod dolnym rzędem pól (na dolnej ramie planszy), przesunięty 10 px poza prawą krawędź trójki, żeby klocek w prawym slocie (także I5 pionowo i kwadrat 3×3) był odsłonięty (`placeBag` w `layout()`).
+  - Każde położenie klocka: liczba podskakuje (350 ms) i po lewej stronie worka pojawia się czerwone „−1” (20 px / 900, biała poświata), odpływa 14 px w lewo i znika — 650 ms (`BG.MOTION.bagMinus`); „−1” jest `aria-hidden`. Po lewej, nie nad workiem: nad workiem „−1” wchodziłby na dolny rząd pól na telefonach.
+  - Nazwa dostępna: „Worek nasion: N klocków do położenia” / „Seed bag: N pieces to place” (`bag_sr`, nowe odmiany `piece_1` / `piece_few` / `piece_many`).
+  - Wariant ≤ 5 (czerwień, puls) bez zmian; poziom 1 bez worka wygląda jak dotąd (licznik ukryty).
+- **Karta celu poziomu 2:** nie miała zdań o kropelkach (sprawdzone: wiersz worka „W worku 19 nasion”) — bez zmian; pozostałe karty celu bez zmian.
+- **ID i stany:**
+  - Usunięte ID: `element.game.level-win.rating`, `element.game.level-win.seeds`, `element.game.level-win.drops`, `element.game.level-win.seeds-hint` (bez następców).
+  - Zmiana ID: `element.journey.rating-N` → `element.journey.done-N` (N = 1…10; migracje w manifeście).
+  - Usunięty stan `game.level-win-drops` (migracja do `game.level-win`; fixture usunięty).
+  - Nowy stan `game.level-win-4`: karta wygranej poziomu 4 (cel: cała ziemia 64 pola ożywiona, w worku 4 — przypadek z uwagi Tomasza), zapas: 1 kropelka, 1 Konewka.
+  - Nowy stan `game.level-bag-tick`: poziom 2 jak `game.level-progress`, stała klatka „−1” przy worku (`bagTick: 0.45`).
+  - Zmiana znaczenia: `game.level-win-1` (poziom 7) — karta jak każda wygrana, bez 1 kwiatu oceny; `element.game.seed-bag` — miejsce przy trójce i nazwa dostępna.
+  - Usunięte teksty: `win_seeds_*`, `win_seeds_hint`, `rating_sr`.
+- Katalog: `component.level-goal` (worek obok licznika z opisem miejsca, próbka „−1”, wariant low z resztą 4), `component.level-result` (wygrana bez oceny: poziom 2 i 8), `component.level-map` (ozdoba „ukończone”); `responsive-spec.md`: worek przy trójce, ozdoba ukończonego miejsca, zysk wygranej usunięty.
+- Wersja plików `?v=r9916`; manifest `revision_id` `r9.9.16`.
+- Założenia wyglądu (do oceny Tomasza, nie pytania): (1) worek nad prawym slotem, nie po lewej — po lewej nad trójką w telefonie w poziomie stoi pigułka Podlewania; (2) ozdoba „ukończone” to stokrotka ze znakiem, nie sam znak — mapa zostaje malowana; (3) przy komunikacie kroku końca „Worek nasion pusty” nad trójką worek z „0” zagląda spod prawej krawędzi tabliczki (tabliczka leży nad workiem).
+- Kontrola: README, tabela „Raport kontroli”, wiersz r9.9.16.
+
+## r9.9.15 „Poziom 10 M1 i worki ze strojenia” (2026-12-16)
+
+- Rewizja bazowa: `r9.9.14` (commit `03d343d`). Rewizja docelowa: `r9.9.15`.
+- Wejście: decyzje Reprezentanta produktu 2026-12-16 po strojeniu BLG-147 na bocie dążącym do celu (`tmp/tasks/BLG-147/l10-variants.md` produktu): układ poziomu 10 wariant M1 i nowe worki poziomów 2–10; warunek: aplikacja i prototyp pokazują te same liczby.
+- Poziom 10 (`BGRules.LEVELS`): ziemia w rzędach 2–4 — `.ss..ss.`, `..ssss..`, `ssssssss` (16 pól = cel 16), rzędy 1, 5, 6 i 7 bez ziemi; wcześniej serce w rzędach 1–4. Worek 13, cegły (`...BB...` w rzędzie 1, `.B....B.` w rzędzie 3) i kształt planszy bez zmian; 0 pól ziemi pod przeszkodą.
+- Worki (`BGRules.LEVELS`): 2: 60 → 19, 3: 22 → 12, 4: 54 → 26, 5: 10 → 13, 6: 30 → 27, 7: 47 → 33, 8: 26 (bez zmian), 9: 46 → 22, 10: 13 (bez zmian). Karta celu, licznik worka, karta wygranej i porażki biorą worek z `LEVELS`.
+- Stany ze stałą liczbą położonych klocków (`placed` w `assets/fixtures.json`): reszta w worku mniejsza od worka, ta sama ocena przy wygranej (próg 3 = 40% worka, 2 = 20%) i ten sam wariant licznika (niski ≤ 5):
+  - poziom 2 (worek 19): `game.level-goal-done`, `game.level-seed-bloom`, `game.level-seed-bloom-end`, `game.level-win`, `game.level-win-drops` (także `.en`) — placed 32 → 10, w worku 28 → 9 (ocena 3); `game.level-progress`, `game.level-greened`, `game.level-grass-b`, `game.level-grass-c` — placed 44 → 13, w worku 16 → 6; `game.level-green-replay`, `game.level-praise` — placed 42 → 12, w worku 18 → 7;
+  - poziom 7 (worek 33): `game.level-7-resumed`, `game.level-pause` — placed 29 → 20, w worku 18 → 13; `game.level-bag-low` — placed 43 → 29, w worku 4 (bez zmian); `game.level-win-1` — placed 44 → 30, w worku 3 (ocena 1); `game.level-fail-almost` (także `.en`), `game.level-fail-can`, `game.level-step-bag` — placed 47 → 33, w worku 0;
+  - poziom 4 (worek 26): `game.level-fail-bag` — placed 54 → 26, w worku 0; `game.level-greened-wide` — placed 26 → 13, w worku 28 → 13;
+  - poziom 9 (worek 22): `game.level-fail-space` — placed 37 → 16, w worku 9 → 6 (licznik zostaje zwykły; ocena przy porażce się nie pokazuje); `game.level-stone-cracked` — placed 21 → 10, w worku 25 → 12.
+- Katalog (`component.level-goal`, `component.level-result`): przykłady „worek 60” → „worek 19”, „worek 10” → „worek 13”, karta wygranej poziomu 2 „Zostało w worku: 9” (wcześniej 14).
+- Wersja plików `?v=r9915`; manifest `revision_id` `r9.9.15`.
+- Kontrola: skrypt sprawdzający ziemię L10 (16 pól, 0 pod przeszkodą, cel 16, worek 13) i worki `LEVELS`; capture `game.level-10` na `iphone-standard` i `mac-wide` (obejrzane); pełna kontrola `tmp/r9/check.cjs`.
+
 ## r9.9.14 „Cała ziemia to cel, Rozkwit i zysk po wygranej” (2026-12-16)
 
 - Rewizja bazowa: `r9.9.13`. Rewizja docelowa: `r9.9.14`.

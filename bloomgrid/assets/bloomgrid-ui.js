@@ -788,7 +788,7 @@
     '<g class="fx-root" stroke="#7A4A22" stroke-width="1.6"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
     '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
     '<path class="fx-rift" pathLength="1" stroke="#2A2622" stroke-width="2.6" d="M52 6l-6 18 9 10-12 16 8 12-7 14 5 14"/></svg>';
-  BG.MOTION = { /* r9.9.14: lot zysku (kropelki z karty wygranej, Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; rozkwit Pełnego podlania z karty wygranej */ gainHold: 900, fly: 750, flyGap: 300, winFull: 1400, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700,
+  BG.MOTION = { /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700,
     card: 2000, cardIn: 250, cardOut: 300, cardPraise: 350 };
   BG.fx = {
     reduced: function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); },
@@ -1624,25 +1624,13 @@
       commit(res, x);
     }
     staticGhostPos = function () { if (o.afterLayout) o.afterLayout(); };
-    /* r9.9.14: kropelka z karty wygranej dolatuje do wskaźnika Podlewania — reguła jak w ruchu (R.score): 3 kropelki to Pełne podlanie
-       (kwiatek rozkwita, kropelki od zera) i +1 Konewka, zapas najwyżej CANS_MAX. */
-    function addDrop() {
-      var d = (st.drops || 0) + 1;
-      if (d < 3) { st.drops = d; paintCombo(d, true); return { full: false }; }
-      var gain = o.cans && (st.cans || 0) < R.CANS_MAX ? 1 : 0;
-      st.drops = 0; st.cans = (st.cans || 0) + gain;
-      paintCombo(3, true);
-      var rs = BG.fwPill(comboHost.firstChild, reduced ? 'reduced' : 'anim', [], BG.MOTION.winFull);
-      setTimeout(function () { rs(); paintCombo(0, true); if (gain) paintCan(st.cans, true); }, BG.MOTION.winFull);
-      return { full: true, cansGain: gain };
-    }
     function addCan() { if (!o.cans) return; st.cans = Math.min(R.CANS_MAX, (st.cans || 0) + 1); st.over = false; busy = false; paintCan(st.cans, true); reportStuck(); }
     /* busy: kolejka kart ruchu jeszcze trwa (karta na ekranie albo następne w kolejce) — samouczek i pokaz czekają na jej koniec. */
     /* r8.6, Q565: locked — pauza nieaktywna od położenia klocka, po którym przychodzi karta (kolejka startuje w commit() od razu, więc
        także animacja tego ruchu), do końca kolejki kart; karta stałej klatki stanu; pauza Pustej grządki; od ruchu kończącego grę (busy).
        Położenie klocka bez karty pauzy nie blokuje. */
     function locked() { return busy || running || queue.length > 0 || emptyHold || !!(cardNow && cardNow.el.parentNode); }
-    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, playMove: playMove, layout: relayout, addCan: addCan, addDrop: addDrop, comboEl: function () { return comboHost; }, canEl: function () { return canBtn; }, aim: function (on) { setAim(on); } };
+    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, playMove: playMove, layout: relayout, addCan: addCan, comboEl: function () { return comboHost; }, canEl: function () { return canBtn; }, aim: function (on) { setAim(on); } };
   };
 
   /* Pasek narzędzi podglądu (standard paczki) — narzędzie prototypu poza element.product-work-surface; tylko user_preview i katalog. */

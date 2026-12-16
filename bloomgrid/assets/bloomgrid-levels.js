@@ -32,20 +32,19 @@
     '<path d="M12 28c0-5 3-9 6-11" stroke="#fff" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/></svg>';
   var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="#6E655A" stroke="#3A332B" stroke-width="1.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="#3A332B" stroke-width="2.2"/><circle cx="12" cy="15" r="1.8" fill="#EDEAE3"/></svg>';
   var fid = 0;
-  /* Kwiat oceny (1–3 na karcie wygranej i przy miejscu mapy) — złota stokrotka; wyłączony: szary. */
-  /* r9.1 (B4): zdobyty kwiat oceny — złoty i błyszczący jak kafle (gradient, połysk, błysk); niezdobyty — wyraźnie pusty: przygaszony kontur bez wypełnienia. */
-  BG.ratingFlowerSVG = function (off) {
+  /* Złota stokrotka (r9.1 B4: złota i błyszcząca jak kafle). r9.9.16 (Tomasz 2026-12-16: worek to tylko ograniczenie poziomu, bez oceny):
+     nie jest już kwiatem oceny — zostaje jako ozdoba ukończonego miejsca na mapie (z zielonym znakiem „ukończone”) i jako obrazek karty
+     „Kolejne ogrody wkrótce”; szary wariant „niezdobyty” usunięty. */
+  BG.goldFlowerSVG = function () {
     var k = 'rf' + (++fid), petals = '';
-    if (off) {
-      for (var j = 0; j < 8; j++) petals += '<ellipse cx="24" cy="11" rx="5.6" ry="10" transform="rotate(' + (j * 45) + ' 24 24)" fill="rgba(255,250,240,.35)" stroke="#B6A587" stroke-width="1.5" stroke-dasharray="3 2.2"/>';
-      return '<svg viewBox="0 0 48 48" aria-hidden="true">' + petals + '<circle cx="24" cy="24" r="7.5" fill="rgba(255,250,240,.5)" stroke="#B6A587" stroke-width="1.6"/></svg>';
-    }
     for (var i = 0; i < 8; i++) petals += '<g transform="rotate(' + (i * 45) + ' 24 24)"><ellipse cx="24" cy="11" rx="5.8" ry="10.2" fill="url(#' + k + 'p)" stroke="#9A5A00" stroke-width="1.3"/><ellipse cx="22.6" cy="7.5" rx="1.6" ry="3.6" fill="#FFFDF0" opacity=".85"/></g>';
     return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="' + k + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A8"/><stop offset=".5" stop-color="#FFC81E"/><stop offset="1" stop-color="#E38B00"/></linearGradient>' +
       '<radialGradient id="' + k + 'c" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#FFB24A"/><stop offset=".7" stop-color="#D2640E"/><stop offset="1" stop-color="#8E3A05"/></radialGradient></defs>' + petals +
       '<circle cx="24" cy="24" r="8.2" fill="url(#' + k + 'c)" stroke="#6E2A04" stroke-width="1.4"/><circle cx="21.2" cy="21.2" r="2.6" fill="#FFF0C8" opacity=".9"/>' +
       '<path d="M40 5l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#FFFDE8"/></svg>';
   };
+  /* r9.9.16: znak „ukończone” na ozdobie miejsca mapy — zielone kółko z białym ptaszkiem (prosty SVG, bez nowej grafiki). */
+  var DONE_TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="#3E9B3A" stroke="#1F5A1C" stroke-width="1.6"/><path d="M5.8 10.4l2.9 2.8 5.5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   BG.seedBagSVG = function () { return BAG; };
   BG.lockSVG = function () { return LOCK; };
@@ -75,7 +74,11 @@
   BG.seedsText = function (S, n) { return n + ' ' + BG.plural(S, n, 'seed'); };
 
   /* ===== component.level-goal — licznik celu i worek nasion (Q-N4-2) =====
-     o: { S, loc, progress (R.goalProgress), seeds (null = poziom bez worka), elementId } → { el, set(progress, seeds), done() } */
+     o: { S, loc, progress (R.goalProgress), seeds (null = poziom bez worka), elementId } → { el, bag, set(progress, seeds, bump), done(), bagTick(t) }
+     r9.9.16 (Tomasz 2026-12-16 „nie róbmy logiki do tych nasion, to po prostu ograniczenie poziomu, przeszkoda”; Reprezentant: licznik przy
+     trójce): worek (element.game.seed-bag) nie leży już obok celu w nagłówku próby — api.bag wstawia ekran gry nad prawym slotem trójki
+     (index.html). Nazwa dostępna mówi, czym są nasiona: „Worek nasion: N klocków do położenia”. Każde położenie klocka: liczba podskakuje
+     i obok worka (po lewej) pojawia się „−1”, odpływa w lewo i znika (650 ms). */
   BG.levelGoal = function (o) {
     var S = o.S, p = o.elementId;
     var box = h('div', { 'class': 'bg-goal-box', 'data-element-id': p + '.counter', role: 'status', 'aria-live': 'polite' });
@@ -83,7 +86,7 @@
     var bagN = h('span', { 'class': 'bg-bag-n' });
     var bagIc = h('span', { 'class': 'bg-goal-ic', 'aria-hidden': 'true', html: BAG });
     bag.append(bagIc, bagN);
-    var el = h('div', { 'class': 'bg-goal', 'data-component-id': 'component.level-goal', 'data-element-id': p }, box, bag);
+    var el = h('div', { 'class': 'bg-goal', 'data-component-id': 'component.level-goal', 'data-element-id': p }, box);
     var nums = [];
     function build(pr) {
       box.replaceChildren(); nums = [];
@@ -94,7 +97,15 @@
         nums.push({ n: n, item: item }); box.append(item);
       });
     }
-    var api = { el: el, last: null };
+    var api = { el: el, bag: bag, last: null, seeds: null };
+    /* „−1” nad workiem: t = null — animacja na żywo (BG.MOTION.bagMinus ms); t ∈ [0, 1] — stała klatka (capture, stan game.level-bag-tick). */
+    api.bagTick = function (t) {
+      var old = bag.querySelector('.bg-bag-minus'); if (old) old.remove();
+      var m = h('span', { 'class': 'bg-bag-minus', 'aria-hidden': 'true' }, '\u22121');
+      bag.append(m);
+      if (t == null) { m.style.animationDuration = BG.MOTION.bagMinus + 'ms'; m.addEventListener('animationend', function () { m.remove(); }); }
+      else { m.style.animation = 'none'; m.style.opacity = '1'; m.style.transform = 'translate(' + Math.round(8 - 22 * t) + 'px,-50%)'; }
+    };
     api.set = function (pr, seeds, bump) {
       if (!api.last || api.last.items.length !== pr.items.length) build(pr);
       pr.items.forEach(function (it, k) {
@@ -112,8 +123,10 @@
       else {
         bag.hidden = false; bagN.textContent = String(seeds);
         bag.setAttribute('data-variant', seeds <= 5 ? 'low' : 'normal');
-        bag.setAttribute('aria-label', BG.fmt(S.bag_sr, { n: seeds, w: BG.plural(S, seeds, 'seed') }));
+        bag.setAttribute('aria-label', BG.fmt(S.bag_sr, { n: seeds, w: BG.plural(S, seeds, 'piece') }));
+        if (bump && api.seeds !== null && seeds < api.seeds) { BG.fx.play(bagN, 'fx-goal-tick', 350); api.bagTick(null); }
       }
+      api.seeds = seeds === undefined ? null : seeds;
       api.last = pr;
     };
     /* Cel spełniony: licznik zmienia się w „Gotowe!” (Q-N4-4). */
@@ -214,28 +227,21 @@
   };
 
   /* ===== component.level-result — wygrana i porażka (Q-N4-4, Q-N4-5) ===== */
-  BG.ratingRow = function (r, elementId) {
-    return h('div', { 'class': 'bg-rating', 'data-element-id': elementId, role: 'img', 'aria-label': null }, [0, 1, 2].map(function (k) {
-      return h('span', { 'class': 'bg-rating-flower', 'data-on': k < r ? 'true' : 'false', html: BG.ratingFlowerSVG(k >= r), style: { animationDelay: (k * 400) + 'ms' } }); }));
+  /* Rząd złotych stokrotek — r9.9.16 już tylko obrazek karty „Kolejne ogrody wkrótce” (dawniej kwiaty oceny na karcie wygranej). */
+  BG.goldFlowers = function (n, elementId) {
+    return h('div', { 'class': 'bg-flowers', 'data-element-id': elementId, 'aria-hidden': 'true' }, Array.apply(null, Array(n)).map(function (_, k) {
+      return h('span', { 'class': 'bg-flowers-f', html: BG.goldFlowerSVG(), style: { animationDelay: (k * 400) + 'ms' } }); }));
   };
-  /* o: { S, loc, kind: 'win' | 'fail', level, rating, score, seedsLeft, dropsGain (r9.9.14), progress, reason: 'bag' | 'space', canNote, row, onNext, onAgain, onHome } */
+  /* o: { S, loc, kind: 'win' | 'fail', level, goalKind, progress, reason: 'bag' | 'space', canNote, row, onNext, onAgain, onHome } */
   BG.levelResult = function (o) {
     var S = o.S, loc = o.loc, win = o.kind === 'win', p = win ? 'element.game.level-win' : 'element.game.level-fail', ip = p.replace('element.', 'interaction.');
     var body = [], actions;
     if (win) {
-      var rr = BG.ratingRow(o.rating, p + '.rating'); rr.setAttribute('aria-label', BG.fmt(S.rating_sr, { r: o.rating }));
       /* r9.5 (rezygnacja z punktów): tytuł „Poziom n ukończony!” zostaje (spójny z mapą i panelem „Prawie!”), podtytuł mówi, co gracz
-         zrobił z ogrodem — „Ogród ożywiony!” (cel ziemi), „Bukiet zebrany!” (kolory), „Grządka uprzątnięta!” (Pusta grządka) — zamiast nazwy
-         ogrodu (jest w etykiecie poziomu nad planszą); bez wyniku; r9.9.14: „Zostało w worku: N nasion”, gdy w worku zostały nasiona. */
-      /* r9.9.14 (Reprezentant 2026-12-16 „Rozkwit po wygranej”): wiersz pod kwiatami oceny mówi, ile nasion zostało w worku (to one wyznaczają
-         ocenę) — „Zostało w worku: N nasion” z odmianą; na poziomie 2 (pierwszy z workiem) dodatkowo zdanie wyjaśniające związek z oceną. */
-      body.push(h('div', { 'class': 'bg-result-level is-sub', 'data-element-id': p + '.subtitle' }, S['win_sub_' + (o.goalKind || 'green')] || S.win_sub_green), rr,
-        o.seedsLeft ? h('div', { 'class': 'bg-result-seeds', 'data-element-id': p + '.seeds' }, BG.fmt(BG.plural(S, o.seedsLeft, 'win_seeds'), { n: o.seedsLeft })) : null,
-        /* r9.9.14 (Reprezentant 2026-12-16): zysk wygranej — k = ocena − 1 kropelek Podlewania (0–2), przy k = 0 bez wiersza; kropelki dolatują
-           do wskaźnika Podlewania (index.html, lvOpenWin). */
-        o.dropsGain ? h('div', { 'class': 'bg-result-drops', 'data-element-id': p + '.drops' }, h('span', { 'class': 'bg-result-drops-ic', 'aria-hidden': 'true' },
-          Array.apply(null, Array(o.dropsGain)).map(function () { return h('span', { 'class': 'bg-result-drop', html: BG.dropSVG(true) }); })), h('span', {}, BG.dropsLabel(S, o.dropsGain))) : null,
-        o.level === 2 ? h('div', { 'class': 'bg-result-seeds is-hint', 'data-element-id': p + '.seeds-hint' }, S.win_seeds_hint) : null);
+         zrobił z ogrodem — „Ogród ożywiony!” (cel ziemi), „Bukiet zebrany!” (kolory), „Grządka uprzątnięta!” (Pusta grządka).
+         r9.9.16 (Tomasz 2026-12-16: worek to tylko ograniczenie poziomu): bez kwiatów oceny, bez „Zostało w worku”, bez „+k kropelek”
+         i bez zdania o nasionach na poziomie 2 — karta ma tytuł, podtytuł i „Dalej”. */
+      body.push(h('div', { 'class': 'bg-result-level is-sub', 'data-element-id': p + '.subtitle' }, S['win_sub_' + (o.goalKind || 'green')] || S.win_sub_green));
       actions = [BG.button({ elementId: p + '.next', variant: 'primary', label: S.next, interactionId: ip + '.next', action: 'tap', expected: o.nextExpected || 'scena przejścia na mapie, potem karta celu następnego poziomu (po poziomie 10: mapa z „Kolejne ogrody wkrótce”)', onClick: o.onNext })]; /* r9.7 (Q-N4-37): karta wygranej ma tylko „Dalej” — bez „Jeszcze raz” (powtórek ukończonych poziomów nie ma, Q-N4-36). */
     } else {
       var almost = o.progress.ratio >= 0.5;
@@ -281,7 +287,7 @@
   /* ===== component.level-map — mapa poziomów (Q-N4-9) =====
      Widok mapy jednego ogrodu (obraz mapy ogrodu z prototypu r8). r9.7 (Q-N4-36): podróż do oglądania, bez wybierania poziomów — ukończone
      miejsca z ozdobą kwiatów oceny, ogrodnik przy bieżącym, mgła nad dalszymi; ogrody 3–4 krainy przygaszone, we mgle, „Wkrótce” przy miejscu 11.
-     o: { S, world, GM, gardenIndex, progress: { current, ratings: {n: r} }, elementId } */
+     o: { S, world, GM, gardenIndex, progress: { current }, elementId } */
   BG.levelMapView = function (o) {
     var S = o.S, land = o.world.lands[0], g = land.gardens[o.gardenIndex], gm = o.GM[g.id], W = 1376, H = 768;
     var soon = o.gardenIndex >= 2, base = o.gardenIndex * 5;
@@ -289,16 +295,15 @@
     var blur = h('div', { 'class': 'bg-lmap-blur', 'aria-hidden': 'true', style: { backgroundImage: 'url(' + g.img + ')' } });
     var track = h('div', { 'class': 'bg-lmap-track' }, cam);
     var view = h('div', { 'class': 'bg-lmap-view', 'data-element-id': o.elementId, 'data-component-id': 'component.level-map', 'data-garden': g.id }, blur, track);
-    /* r9.7 (Q-N4-36): mapa bez wybierania poziomów — miejsca nie są przyciskami. Ukończone: ozdoba z kwiatami oceny (1–3, jak kafle, bez liczby,
-       element.journey.rating-n); bieżące: ogrodnik na postoju; dalsze i ogrody „Wkrótce”: mgła nad miejscem (component.place-fog, jak w r8). */
+    /* r9.7 (Q-N4-36): mapa bez wybierania poziomów — miejsca nie są przyciskami. Ukończone: r9.9.16 jedna ozdoba „ukończone” — złota
+       stokrotka ze znakiem ukończenia (element.journey.done-n; dawniej 1–3 kwiaty oceny, element.journey.rating-n); bieżące: ogrodnik na postoju; dalsze i ogrody „Wkrótce”: mgła nad miejscem (component.place-fog, jak w r8). */
     var pins = [];
     gm.elements.slice(0, 5).forEach(function (e, k) {
       var n = base + k + 1, at = e.at, kind = soon ? 'soon' : n < o.progress.current ? 'done' : n === o.progress.current ? 'current' : 'future';
       if (o.progress.current > 10 && !soon) kind = 'done';
       if (kind === 'done') {
-        var r = Math.max(1, Math.min(3, o.progress.ratings[n] || 1));
-        var deco = h('span', { 'class': 'bg-lplace', 'data-variant': 'done', 'data-rating': String(r), 'data-element-id': 'element.journey.rating-' + n, role: 'img', 'aria-label': BG.fmt(S.pin_done_sr, { n: n, r: r }),
-          style: { left: at[0] + 'px', top: at[1] + 'px' } }, Array.apply(null, Array(r)).map(function () { return h('span', { 'class': 'bg-lplace-f', html: BG.ratingFlowerSVG(false) }); }));
+        var deco = h('span', { 'class': 'bg-lplace', 'data-variant': 'done', 'data-element-id': 'element.journey.done-' + n, role: 'img', 'aria-label': BG.fmt(S.pin_done_sr, { n: n }),
+          style: { left: at[0] + 'px', top: at[1] + 'px' } }, h('span', { 'class': 'bg-lplace-f', html: BG.goldFlowerSVG() }), h('span', { 'class': 'bg-lplace-tick', html: DONE_TICK }));
         cam.append(deco); pins.push(deco);
       } else if (kind === 'future' || kind === 'soon') {
         (e.fog || []).forEach(function (b) { cam.append(BG.fog(b, 'place')); });

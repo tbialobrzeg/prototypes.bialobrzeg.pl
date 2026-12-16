@@ -1,7 +1,51 @@
 {
   "schema_version": 3,
-  "revision_id": "r9.9.14",
+  "revision_id": "r9.9.16",
   "id_migrations": [
+    {
+      "from": "element.journey.rating-1",
+      "to": "element.journey.done-1"
+    },
+    {
+      "from": "element.journey.rating-2",
+      "to": "element.journey.done-2"
+    },
+    {
+      "from": "element.journey.rating-3",
+      "to": "element.journey.done-3"
+    },
+    {
+      "from": "element.journey.rating-4",
+      "to": "element.journey.done-4"
+    },
+    {
+      "from": "element.journey.rating-5",
+      "to": "element.journey.done-5"
+    },
+    {
+      "from": "element.journey.rating-6",
+      "to": "element.journey.done-6"
+    },
+    {
+      "from": "element.journey.rating-7",
+      "to": "element.journey.done-7"
+    },
+    {
+      "from": "element.journey.rating-8",
+      "to": "element.journey.done-8"
+    },
+    {
+      "from": "element.journey.rating-9",
+      "to": "element.journey.done-9"
+    },
+    {
+      "from": "element.journey.rating-10",
+      "to": "element.journey.done-10"
+    },
+    {
+      "from": "game.level-win-drops",
+      "to": "game.level-win"
+    },
     {
       "from": "element.home.new-game",
       "to": "element.home.free-garden"
@@ -548,6 +592,10 @@
       "fixture_id": "default"
     },
     {
+      "state_id": "game.level-bag-tick",
+      "fixture_id": "default"
+    },
+    {
       "state_id": "game.level-stone-cracked",
       "fixture_id": "default"
     },
@@ -568,15 +616,15 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "game.level-win-drops",
-      "fixture_id": "default"
-    },
-    {
       "state_id": "game.level-win.en",
       "fixture_id": "english"
     },
     {
       "state_id": "game.level-win-1",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-win-4",
       "fixture_id": "default"
     },
     {

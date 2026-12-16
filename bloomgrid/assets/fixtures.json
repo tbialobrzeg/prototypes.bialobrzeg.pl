@@ -156,6 +156,9 @@
     "seed_1": "nasiono",
     "seed_few": "nasiona",
     "seed_many": "nasion",
+    "piece_1": "klocek",
+    "piece_few": "klocki",
+    "piece_many": "klocków",
     "colors_gen_one": {
      "poppy": "maku",
      "sun": "słonecznika",
@@ -179,7 +182,7 @@
     "goal_sr_color_item": "{n} {c}",
     "card_story_1": "Ten ogród jest zaniedbany. Posadź kwiaty, a ziemia ożyje.",
     "goal_done": "Gotowe!",
-    "bag_sr": "Worek nasion: {n} {w}",
+    "bag_sr": "Worek nasion: {n} {w} do położenia",
     "card_bag": "W worku {s}",
     "card_no_bag": "Bez worka nasion — graj spokojnie",
     "card_tap": "Stuknij, aby zacząć",
@@ -193,11 +196,6 @@
     "novelty_stone_name": "Kamień",
     "novelty_stone": "Korzenie kwitnącej rabaty kruszą stary gruz. Kamień najpierw pęka.",
     "win_title": "Poziom {n} ukończony!",
-    "win_seeds_1": "Zostało w worku: {n} nasiono",
-    "win_seeds_few": "Zostało w worku: {n} nasiona",
-    "win_seeds_many": "Zostało w worku: {n} nasion",
-    "win_seeds_hint": "Im więcej nasion zostanie, tym więcej kropelek Podlewania.",
-    "rating_sr": "Ocena: {r} z 3 kwiatów",
     "next": "Dalej",
     "again": "Jeszcze raz",
     "map": "Mapa",
@@ -231,7 +229,7 @@
     "lmap_garden": "Ogród {n}",
     "soon": "Wkrótce",
     "locked": "Najpierw ukończ poziom {n}",
-    "pin_done_sr": "Poziom {n}, ukończony, ocena {r} z 3",
+    "pin_done_sr": "Poziom {n}, ukończony",
     "pin_current_sr": "Poziom {n}, bieżący — graj",
     "pin_locked_sr": "Poziom {n}, zamknięty",
     "coming_title": "Kolejne ogrody wkrótce",
@@ -3008,7 +3006,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 44,
+     "placed": 13,
      "score": 64,
      "drops": 1
     },
@@ -3041,7 +3039,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 44,
+     "placed": 13,
      "score": 64,
      "drops": 1,
      "greened": [
@@ -3096,7 +3094,7 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 32,
+     "placed": 10,
      "score": 136,
      "levelEnd": "done"
     },
@@ -3129,7 +3127,7 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 32,
+     "placed": 10,
      "score": 136,
      "levelEnd": "bloom",
      "bloomRows": 4
@@ -3163,7 +3161,7 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 32,
+     "placed": 10,
      "score": 136,
      "levelEnd": "bloom",
      "bloomRows": 8
@@ -3197,11 +3195,11 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 32,
+     "placed": 10,
      "score": 136,
      "levelEnd": "win"
     },
-    "game.level-win-drops": {
+    "game.level-bag-tick": {
      "screen": "game",
      "mode": "level",
      "level": 2,
@@ -3211,29 +3209,63 @@
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....g.",
-      ".g....g.",
-      ".g....g.",
+      ".g....s.",
+      ".g....s.",
+      ".g....s.",
       ".gggggg.",
-      ".gggggg.",
-      ".g....g.",
-      ".g....g.",
-      ".g....g."
+      ".gsssss.",
+      ".g....s.",
+      ".g....s.",
+      ".g....s."
      ],
      "board": [
+      "pp......",
       "........",
+      "...dd..s",
       "........",
-      "...dd...",
-      "........",
-      "ll......",
-      "ls...b..",
-      "sd..dbb.",
-      "ddp..lsp"
+      "ll....b.",
+      "lls..bb.",
+      "sdp.dbbl",
+      "ddpp.lsp"
      ],
-     "placed": 32,
-     "score": 136,
-     "levelEnd": "win",
-     "dropsFly": 0.6
+     "placed": 13,
+     "score": 64,
+     "drops": 1,
+     "bagTick": 0.45
+    },
+    "game.level-win-4": {
+     "screen": "game",
+     "mode": "level",
+     "level": 4,
+     "records": {
+      "daily": 298
+     },
+     "seed": 944,
+     "cans": 1,
+     "ground": [
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg"
+     ],
+     "board": [
+      "..p.....",
+      "........",
+      ".l...s..",
+      "........",
+      "s.......",
+      "......bb",
+      "s.p..d.b",
+      "dd...lp."
+     ],
+     "placed": 22,
+     "score": 0,
+     "drops": 1,
+     "levelEnd": "win"
     },
     "game.level-7-resumed": {
      "screen": "game",
@@ -3264,7 +3296,7 @@
       ".B..dsB.",
       "ssdp.lbl"
      ],
-     "placed": 29,
+     "placed": 20,
      "score": 48,
      "resumed": true
     },
@@ -3297,7 +3329,7 @@
       "........",
       "ssdp.lb."
      ],
-     "placed": 43,
+     "placed": 29,
      "score": 112
     },
     "game.level-fail-almost": {
@@ -3329,7 +3361,7 @@
       ".pdsbl.p",
       "lspd.bds"
      ],
-     "placed": 47,
+     "placed": 33,
      "score": 176,
      "levelEnd": "fail",
      "reason": "bag",
@@ -3364,7 +3396,7 @@
       ".pdsbl.p",
       "lspd.bds"
      ],
-     "placed": 47,
+     "placed": 33,
      "score": 176,
      "levelEnd": "fail",
      "reason": "bag",
@@ -3400,7 +3432,7 @@
       ".pdsbl.p",
       "lspd.bds"
      ],
-     "placed": 47,
+     "placed": 33,
      "score": 176,
      "levelEnd": "step",
      "reason": "bag"
@@ -3434,7 +3466,7 @@
       "........",
       "d......."
      ],
-     "placed": 54,
+     "placed": 26,
      "score": 144,
      "levelEnd": "fail",
      "reason": "bag",
@@ -3469,7 +3501,7 @@
       "l.ddp.bs",
       "bsp.ldd."
      ],
-     "placed": 37,
+     "placed": 16,
      "score": 120,
      "tray": [
       {
@@ -3518,7 +3550,7 @@
       "..lp...b",
       "s.pl..bb"
      ],
-     "placed": 21,
+     "placed": 10,
      "score": 32
     },
     "game.level-win-1": {
@@ -3550,7 +3582,7 @@
       "pl...ds.",
       "lsd..pbb"
      ],
-     "placed": 44,
+     "placed": 30,
      "score": 224,
      "levelEnd": "win"
     },
@@ -3583,7 +3615,7 @@
       ".B..dsB.",
       "ssdp.lbl"
      ],
-     "placed": 29,
+     "placed": 20,
      "score": 48,
      "resumed": true,
      "overlay": "pause"
@@ -3650,7 +3682,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 44,
+     "placed": 13,
      "score": 64,
      "drops": 1,
      "grass": "b"
@@ -3684,7 +3716,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 44,
+     "placed": 13,
      "score": 64,
      "drops": 1,
      "grass": "c"
@@ -3718,7 +3750,7 @@
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 42,
+     "placed": 12,
      "score": 56,
      "replay": true,
      "tray": [
@@ -3770,7 +3802,7 @@
       "sdp..dbb",
       "ddp..lpp"
      ],
-     "placed": 26,
+     "placed": 13,
      "score": 176,
      "drops": 1
     },
@@ -3803,7 +3835,7 @@
       "sdppdbb.",
       "ddpp.lsp"
      ],
-     "placed": 42,
+     "placed": 12,
      "score": 56,
      "replay": true,
      "tray": [
@@ -4019,6 +4051,8 @@
     "tile_many": "tiles",
     "seed_1": "seed",
     "seed_many": "seeds",
+    "piece_1": "piece",
+    "piece_many": "pieces",
     "colors_gen_one": {
      "poppy": "poppy",
      "sun": "sunflower",
@@ -4042,7 +4076,7 @@
     "goal_sr_color_item": "{n} more {c}",
     "card_story_1": "This garden is neglected. Plant flowers and the soil will come back to life.",
     "goal_done": "Done!",
-    "bag_sr": "Seed bag: {n} {w}",
+    "bag_sr": "Seed bag: {n} {w} to place",
     "card_bag": "{s} in the bag",
     "card_no_bag": "No seed bag — take your time",
     "card_tap": "Tap to start",
@@ -4056,10 +4090,6 @@
     "novelty_stone_name": "Stone",
     "novelty_stone": "Roots of a blooming bed break up old rubble. A Stone cracks first.",
     "win_title": "Level {n} complete!",
-    "win_seeds_1": "Left in the bag: {n} seed",
-    "win_seeds_many": "Left in the bag: {n} seeds",
-    "win_seeds_hint": "The more seeds left, the more watering drops.",
-    "rating_sr": "Rating: {r} of 3 flowers",
     "next": "Next",
     "again": "Try again",
     "map": "Map",
@@ -4093,7 +4123,7 @@
     "lmap_garden": "Garden {n}",
     "soon": "Coming soon",
     "locked": "Finish level {n} first",
-    "pin_done_sr": "Level {n}, complete, rating {r} of 3",
+    "pin_done_sr": "Level {n}, complete",
     "pin_current_sr": "Level {n}, current — play",
     "pin_locked_sr": "Level {n}, locked",
     "coming_title": "More gardens coming soon",
@@ -4566,7 +4596,7 @@
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 32,
+     "placed": 10,
      "score": 136,
      "levelEnd": "win"
     },
@@ -4599,7 +4629,7 @@
       ".pdsbl.p",
       "lspd.bds"
      ],
-     "placed": 47,
+     "placed": 33,
      "score": 176,
      "levelEnd": "fail",
      "reason": "bag",

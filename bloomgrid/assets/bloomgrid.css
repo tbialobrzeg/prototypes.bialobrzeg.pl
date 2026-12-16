@@ -1093,6 +1093,14 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-bag .bg-goal-ic{width:var(--bi,34px);height:var(--bi,34px)}
 /* r9.9.6: poziom 1 bez worka — atrybut hidden nie może przegrać z display:flex. */
 .bg-bag[hidden]{display:none}
+/* r9.9.16: worek przy trójce — nad prawym slotem, dolną krawędzią 10 px na trójce (warstwa, bez miejsca w układzie). */
+.bg-tray-wrap{position:relative}
+.bg-tray-wrap > .bg-bag{position:absolute;z-index:6;right:6px;bottom:calc(100% - 10px);pointer-events:none}
+.bg-tray-wrap > .bg-bag.is-tight{--bi:24px;--bn:18px;padding:3px 9px 3px 3px;gap:3px}
+/* „−1” po lewej stronie worka (na wysokości jego środka), odpływa 14 px w lewo i znika — nie wchodzi na pola planszy w żadnym układzie. */
+.bg-bag-minus{position:absolute;right:calc(100% + 2px);top:50%;transform:translate(0,-50%);font:900 20px/1 var(--font, inherit);color:#B3261E;white-space:nowrap;
+  text-shadow:0 0 3px #fff,0 0 6px #fff,0 1px 0 #fff;pointer-events:none;animation:bagMinus .65s ease-out both}
+@keyframes bagMinus{0%{opacity:0;transform:translate(8px,-50%) scale(.7)}18%{opacity:1;transform:translate(2px,-50%) scale(1.12)}70%{opacity:1;transform:translate(-8px,-50%) scale(1)}100%{opacity:0;transform:translate(-14px,-50%) scale(1)}}
 .bg-bag-n{font:800 var(--bn,24px)/1 var(--font, inherit);font-variant-numeric:tabular-nums}
 .bg-bag[data-variant=low]{background:linear-gradient(#FFE6DD,#F6C3B1);box-shadow:0 0 0 2px #A0281A,0 4px 10px rgba(30,14,2,.35),inset 0 2px 0 #fff}
 .bg-bag[data-variant=low] .bg-bag-n{color:#B3261E}
@@ -1147,33 +1155,25 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-goal[data-state=done] .bg-goal-box{animation:goalDone .6s ease-out}
 @keyframes goalDone{0%{transform:scale(1)}35%{transform:scale(1.18)}100%{transform:scale(1)}}
 
-/* component.level-result-panel — karta wygranej (1–3 kwiaty oceny, wynik, „Dalej”, „Jeszcze raz”) i porażki („Prawie!” albo przyczyna,
+/* component.level-result-panel — karta wygranej (r9.9.16: tytuł, podtytuł, „Dalej”) i porażki („Prawie!” albo przyczyna,
    brakująca część celu, „Jeszcze raz”, „Mapa”, dopisek o Konewce). Okno: component.panel. */
 .bg-result .bg-result-level{font:700 15px/1.2 var(--font, inherit);color:#7A4A22;margin:-2px 0 6px}
-.bg-rating{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:8px 0 10px}
-.bg-rating-flower{width:64px;height:64px;position:relative}
-.bg-rating-flower:nth-child(2){width:80px;height:80px;margin-bottom:10px}
-.bg-rating-flower svg{width:100%;height:100%;display:block}
-.bg-rating-flower[data-on=false] svg{opacity:.9}
-.bg-rating-flower[data-on=true] svg{filter:drop-shadow(0 2px 3px rgba(150,80,0,.45))}
-.bg-anim .bg-rating-flower[data-on=true]{animation:ratingIn .5s cubic-bezier(.2,.9,.3,1.4) both}
-@keyframes ratingIn{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.18) rotate(6deg)}100%{transform:none}}
+/* r9.9.16: złote stokrotki tylko jako obrazek karty „Kolejne ogrody wkrótce” (dawne kwiaty oceny .bg-rating usunięte) */
+.bg-flowers{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:8px 0 10px}
+.bg-flowers-f{width:64px;height:64px;position:relative}
+.bg-flowers-f:nth-child(2){width:80px;height:80px;margin-bottom:10px}
+.bg-flowers-f svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(150,80,0,.45))}
+.bg-anim .bg-flowers-f{animation:flowerIn .5s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes flowerIn{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.18) rotate(6deg)}100%{transform:none}}
 .bg-result-score{font:800 34px/1 var(--font, inherit);color:#3A1F0C}
 .bg-result-score small{display:block;font:700 14px/1.3 var(--font, inherit);color:#7A5A3A;margin-bottom:2px}
 .bg-result-seeds{margin-top:6px;font:600 15px/1.3 var(--font, inherit);color:#5A3414}
-/* r9.9.14: zysk wygranej (kropelki), zysk Pustej grządki (Konewka) i lot zysku do wskaźnika */
-.bg-result-drops{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font:800 17px/1.2 var(--font, inherit);color:#145C9E}
-.bg-result-drops-ic{display:inline-flex;gap:2px}
-.bg-result-drop{display:inline-block;width:20px;height:24px}
-.bg-result-drop svg{width:100%;height:100%;display:block}
+/* r9.9.14: zysk Pustej grządki (Konewka) i lot zysku do wskaźnika; r9.9.16: wiersz kropelek karty wygranej usunięty */
 .bg-mcard-gain{display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:800;font-size:15px;color:#145C9E}
 .bg-mcard-gain-ic{display:inline-block;width:1.9em;height:1.4em}
 .bg-mcard-gain-ic svg{width:100%;height:100%;display:block}
-.bg-surface.is-win-gain .bg-screen{isolation:auto}
-.bg-surface.is-win-gain .bg-strip-left{position:relative;z-index:41}
 .fx-fly{position:absolute;z-index:60;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .fx-fly svg{width:100%;height:100%;display:block}
-.bg-result-seeds.is-hint{margin-top:4px;font-weight:500;font-size:13.5px;color:#6B4A28;max-width:30ch;margin-left:auto;margin-right:auto}
 .bg-result-missing{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:#FFF;box-shadow:inset 0 0 0 2px #E2C690;font:700 17px/1.25 var(--font, inherit);color:#3A1F0C}
 .bg-result-missing .bg-goal-ic{width:40px;height:40px}
 .bg-result-reason{display:flex;align-items:center;justify-content:center;gap:6px;font:600 15px/1.3 var(--font, inherit);color:#7A4A22;margin:0 0 4px}
@@ -1258,8 +1258,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-land .bg-home .bg-home-actions.is-tight{gap:6px}
 .bg-land .bg-home .bg-home-actions.is-tight .bg-alert{padding:4px 10px}
 /* r9: karta poziomu i „Kolejne ogrody wkrótce” na mapie w niskim oknie w poziomie — mniejsze kwiaty oceny, przyciski obok siebie. */
-[data-layout=landscape] .bg-result .bg-rating-flower{width:40px;height:40px}
-[data-layout=landscape] .bg-result .bg-rating-flower:nth-child(2){width:50px;height:50px;margin-bottom:6px}
+[data-layout=landscape] .bg-result .bg-flowers-f{width:40px;height:40px}
+[data-layout=landscape] .bg-result .bg-flowers-f:nth-child(2){width:50px;height:50px;margin-bottom:6px}
 [data-layout=landscape] .bg-result.bg-card{padding-top:10px;padding-bottom:10px}
 [data-layout=landscape] .bg-result .bg-result-missing,[data-layout=landscape] .bg-result .bg-result-can{margin-top:4px;margin-bottom:4px}
 /* r9: niski telefon w pionie (iphone-se 375×667) — mniejsze pigułki celu i worka, żeby trójka mieściła się bez przewijania. */
@@ -1275,8 +1275,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-lmap-hint[hidden]{display:none}
 /* r9.1: karta poziomu z dopiskiem o zapisanej próbie przy 852×340 — niższe kwiaty i odstępy. */
 @media (max-height:360px){
-  [data-layout=landscape] .bg-result .bg-rating-flower{width:32px;height:32px}
-  [data-layout=landscape] .bg-result .bg-rating-flower:nth-child(2){width:40px;height:40px;margin-bottom:4px}
+  [data-layout=landscape] .bg-result .bg-flowers-f{width:32px;height:32px}
+  [data-layout=landscape] .bg-result .bg-flowers-f:nth-child(2){width:40px;height:40px;margin-bottom:4px}
   [data-layout=landscape] .bg-result .bg-result-level{margin:0}
   [data-layout=landscape] .bg-card h2.bg-result-title{line-height:1.05}
 }
@@ -1360,9 +1360,11 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-goalcard-actions .bg-btn{min-width:180px}
 [data-layout=landscape] .bg-goalcard-actions{margin-top:8px}
 [data-layout=landscape] .bg-goalcard-actions .bg-btn{min-height:40px;padding-top:6px;padding-bottom:6px}
-/* r9.7 (Q-N4-36): mapa poziomów do oglądania — ozdoba ukończonego miejsca (kwiaty oceny, nie przycisk) i przycisk „Graj · Poziom n”. */
+/* r9.7 (Q-N4-36): mapa poziomów do oglądania — ozdoba ukończonego miejsca (r9.9.16: złota stokrotka ze znakiem „ukończone”, nie przycisk) i przycisk „Graj · Poziom n”. */
 .bg-lplace{position:absolute;z-index:2;display:flex;gap:calc(2px * var(--inv,1));transform:translate(-50%,-50%);padding:calc(4px * var(--inv,1)) calc(7px * var(--inv,1));border-radius:calc(22px * var(--inv,1));
   background:radial-gradient(ellipse at 50% 30%,rgba(255,250,232,.95),rgba(246,226,178,.92));box-shadow:0 0 0 calc(2px * var(--inv,1)) rgba(122,74,16,.85),0 calc(3px * var(--inv,1)) calc(8px * var(--inv,1)) rgba(0,0,0,.45);pointer-events:none}
+.bg-lplace-tick{position:absolute;right:calc(-3px * var(--inv,1));bottom:calc(-3px * var(--inv,1));width:calc(17px * var(--inv,1));height:calc(17px * var(--inv,1))}
+.bg-lplace-tick svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 .bg-lplace-f svg{width:calc(28px * var(--inv,1));height:calc(28px * var(--inv,1));display:block;filter:drop-shadow(0 1px 1px rgba(80,40,0,.35))}
 .bg-lmap-play{position:absolute;z-index:4;left:50%;bottom:calc(var(--pad-b,34px) + 6px);transform:translateX(-50%);display:flex;justify-content:center}
 .bg-wide .bg-lmap-play{bottom:28px}
