@@ -6,11 +6,11 @@
   "exit": [688, 100],
   "maxStopDistance": { "px2K": 80, "pxField": 40, "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)", "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki." },
   "elements": [
-    { "n": 1, "name": "Pole maków w porannej rosie", "at": [310, 535], "stop": [564.5, 613], "branch": [702, 656], "stopDistance2K": 61, "fog": [[310, 530, 215, 100], [170, 610, 90, 45], [492, 595, 45, 34]] },
-    { "n": 2, "name": "Pagórek dzwonków i stokrotek", "at": [1115, 540], "stop": [953, 484], "branch": [920, 464], "stopDistance2K": 61, "fog": [[1115, 540, 150, 95], [1215, 470, 60, 40]] },
-    { "n": 3, "name": "Stara studnia oplątana powojem", "at": [515, 385], "stop": [625, 333.5], "branch": [669, 272], "stopDistance2K": 60, "fog": [[512, 384, 92, 104], [596, 462, 30, 26]] },
-    { "n": 4, "name": "Pasieka wśród kwitnącego wrzosu", "at": [990, 235], "stop": [840.5, 304.5], "branch": [832, 332.5], "stopDistance2K": 60, "fog": [[1000, 228, 180, 85], [1080, 320, 90, 32]] },
-    { "n": 5, "name": "Dzika wiśnia w pełnym rozkwicie", "at": [330, 150], "stop": [534.5, 178.5], "branch": [628.5, 205], "stopDistance2K": 60, "fog": [[335, 140, 175, 135], [330, 280, 85, 32], [445, 250, 45, 28]] }
+    { "n": 1, "name": "Pole maków w porannej rosie", "at": [310, 535], "stop": [564.5, 613], "stand": [575, 565], "branch": [702, 656], "stopDistance2K": 61, "fog": [[310, 530, 215, 100], [170, 610, 90, 45], [492, 595, 45, 34]] },
+    { "n": 2, "name": "Pagórek dzwonków i stokrotek", "at": [1115, 540], "stop": [953, 484], "stand": [953, 484], "branch": [920, 464], "stopDistance2K": 61, "fog": [[1115, 540, 150, 95], [1215, 470, 60, 40]] },
+    { "n": 3, "name": "Stara studnia oplątana powojem", "at": [515, 385], "stop": [625, 333.5], "stand": [625, 333.5], "branch": [669, 272], "stopDistance2K": 60, "fog": [[512, 384, 92, 104], [596, 462, 30, 26]] },
+    { "n": 4, "name": "Pasieka wśród kwitnącego wrzosu", "at": [990, 235], "stop": [840.5, 304.5], "stand": [810, 345], "branch": [832, 332.5], "stopDistance2K": 60, "fog": [[1000, 228, 180, 85], [1080, 320, 90, 32]] },
+    { "n": 5, "name": "Dzika wiśnia w pełnym rozkwicie", "at": [330, 150], "stop": [534.5, 178.5], "stand": [430, 262], "branch": [628.5, 205], "stopDistance2K": 60, "fog": [[335, 140, 175, 135], [330, 280, 85, 32], [445, 250, 45, 28]] }
   ],
   "occluders": [],
   "path": {

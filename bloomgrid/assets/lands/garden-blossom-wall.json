@@ -7,11 +7,11 @@
   "exitThrough": [[707, 35], [708, 15]],
   "maxStopDistance": { "px2K": 80, "pxField": 40, "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)", "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt drogi, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na drogę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki." },
   "elements": [
-    { "n": 1, "name": "Stary mur z pnącymi różami", "at": [195, 478], "stop": [339, 542], "branch": [556, 464], "stopDistance2K": 60, "fog": [[195, 478, 135, 100]] },
-    { "n": 2, "name": "Kaskada glicynii nad bramą", "at": [1088, 470], "stop": [1023, 599.5], "branch": [1023, 599.5], "stopDistance2K": 29, "fog": [[1090, 440, 118, 85], [1078, 560, 75, 35]] },
-    { "n": 3, "name": "Schody z donicami tulipanów", "at": [460, 390], "stop": [542.5, 460], "branch": [542.5, 460], "stopDistance2K": 30, "fog": [[445, 395, 125, 75], [492, 328, 52, 42], [432, 478, 30, 25]] },
-    { "n": 4, "name": "Furtka obrośnięta groszkiem pachnącym", "at": [1058, 215], "stop": [1029, 326], "branch": [1029, 326], "stopDistance2K": 47, "fog": [[1058, 215, 80, 92]] },
-    { "n": 5, "name": "Ławka pod różową magnolią", "at": [290, 140], "stop": [432, 206], "branch": [458.5, 274], "stopDistance2K": 60, "fog": [[262, 120, 180, 115], [325, 205, 70, 50]] }
+    { "n": 1, "name": "Stary mur z pnącymi różami", "at": [195, 478], "stop": [339, 542], "stand": [339, 542], "branch": [556, 464], "stopDistance2K": 60, "fog": [[195, 478, 135, 100]] },
+    { "n": 2, "name": "Kaskada glicynii nad bramą", "at": [1088, 470], "stop": [1023, 599.5], "stand": [940, 548], "branch": [1023, 599.5], "stopDistance2K": 29, "fog": [[1090, 440, 118, 85], [1078, 560, 75, 35]] },
+    { "n": 3, "name": "Schody z donicami tulipanów", "at": [460, 390], "stop": [542.5, 460], "stand": [555, 500], "branch": [542.5, 460], "stopDistance2K": 30, "fog": [[445, 395, 125, 75], [492, 328, 52, 42], [432, 478, 30, 25]] },
+    { "n": 4, "name": "Furtka obrośnięta groszkiem pachnącym", "at": [1058, 215], "stop": [1029, 326], "stand": [950, 336], "branch": [1029, 326], "stopDistance2K": 47, "fog": [[1058, 215, 80, 92]] },
+    { "n": 5, "name": "Ławka pod różową magnolią", "at": [290, 140], "stop": [432, 206], "stand": [445, 275], "branch": [458.5, 274], "stopDistance2K": 60, "fog": [[262, 120, 180, 115], [325, 205, 70, 50]] }
   ],
   "occluders": [
     { "poly": [[740, 588], [760, 562], [800, 549], [850, 556], [885, 576], [905, 600], [905, 660], [740, 660]] },

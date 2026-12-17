@@ -307,7 +307,8 @@
       } else if (kind === 'future' || kind === 'soon') {
         (e.fog || []).forEach(function (b) { cam.append(BG.fog(b, 'place')); });
       }
-      if (kind === 'current') { var gd = h('span', { 'class': 'bg-lmap-gardener', 'data-element-id': 'element.journey.gardener', role: 'img', 'aria-label': BG.fmt(S.pin_current_sr, { n: n }), style: { left: at[0] + 'px', top: at[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
+      /* r9.9.19 (Tomasz 2026-12-17 „ogrodnik nachodzi na drzwi”): ogrodnik stoi stopami w punkcie `stand` miejsca (garden-<id>.json; ogrody etapu 1 dobrane na zrzutach: trawa albo ścieżka obok rysunku, nad dolnym murem i przyciskiem „Graj”), a bez `stand` w postoju `stop` ze scen podróży; nie na rysunku miejsca. */
+      if (kind === 'current') { var st = e.stand || e.stop || at; var gd = h('span', { 'class': 'bg-lmap-gardener', 'data-element-id': 'element.journey.gardener', role: 'img', 'aria-label': BG.fmt(S.pin_current_sr, { n: n }), style: { left: st[0] + 'px', top: st[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
       if (soon && k === 0) cam.append(h('span', { 'class': 'bg-lpin-soon', 'data-element-id': 'element.journey.soon', style: { left: at[0] + 'px', top: at[1] + 'px' } }, S.soon));
     });
     return {
@@ -316,7 +317,7 @@
         var vw = view.clientWidth, vh = view.clientHeight; if (!vw) return;
         /* Kadr: mapa wypełnia widok (cover), chyba że wtedy miejsca 1–5 nie mieszczą się z marginesem 70 px — wtedy mapa maleje tak, żeby
            wszystkie miejsca były widoczne, a resztę widoku wypełnia rozmyta mapa (jak tło powitania, R-3.9). */
-        var pts = gm.elements.slice(0, 5).map(function (e) { return e.at; });
+        var pts = gm.elements.slice(0, 5).reduce(function (a, e) { return a.concat([e.at], e.stand ? [e.stand] : []); }, []); /* r9.9.19: kadr obejmuje też miejsce ogrodnika */
         var x0 = Math.min.apply(null, pts.map(function (p) { return p[0]; })), x1 = Math.max.apply(null, pts.map(function (p) { return p[0]; }));
         var y0 = Math.min.apply(null, pts.map(function (p) { return p[1]; })), y1 = Math.max.apply(null, pts.map(function (p) { return p[1]; }));
         var kCover = Math.max(vw / W, vh / H), kFit = Math.min((vw - 140) / Math.max(1, x1 - x0), (vh - 150) / Math.max(1, y1 - y0));
@@ -326,7 +327,7 @@
         if (vh > vw * 1.1) {
           k = vh / H;
           var cur = gm.elements[Math.max(0, Math.min(4, (o.progress.current - 1) - base))] || gm.elements[0];
-          var focus = soon ? gm.elements[0].at[0] : cur.at[0];
+          var focus = soon ? gm.elements[0].at[0] : (cur.at[0] + (cur.stand || cur.stop || cur.at)[0]) / 2; /* r9.9.19: miejsce i ogrodnik w kadrze */
           track.style.width = Math.round(W * k) + 'px'; track.style.height = vh + 'px';
           cam.style.transform = 'scale(' + k + ')'; cam.style.setProperty('--inv', String(1 / k));
           view.classList.add('is-scroll');

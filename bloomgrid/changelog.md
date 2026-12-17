@@ -1,5 +1,17 @@
 # Changelog
 
+## r9.9.19 „Ogrodnik obok miejsca” (2026-12-17)
+
+- Rewizja bazowa: `r9.9.18`. Rewizja docelowa: `r9.9.19`.
+- Wejście: uwaga Tomasza 2026-12-17 z opublikowanej gry („w krainie ogrodnik jest źle ustawiony, tj. nachodzi na drzwi; po zmianie ekranu krainy trzeba poprawnie ustalić położenie ogrodnika”, „widzę to w krainie Wiosennej Łąki”). Przyczyna: mapa poziomów stawiała `element.journey.gardener` w środku miejsca (`at`) z przesunięciem 30/6 px, a element miał wymiary 0×0, więc `translate(-50%,-100%)` nie działał i ogrodnik wisiał głową w punkcie — na rysunku miejsca (drzwi w łuku róż na poziomie 9, filar glicynii na 7, studnia, ule, drzewo, schody, mur, ławka). Od r9.9.18 mapa pokazuje ogród 2 z ogrodnikiem, więc wada stała się widoczna na drzwiach.
+- **Punkt ogrodnika** `stand: [x, y]` (stopy ogrodnika, pole 1376×768) przy każdym miejscu ogrodów etapu 1 w `assets/lands/garden-dawn-meadow.json` i `garden-blossom-wall.json`: trawa albo ścieżka obok rysunku miejsca, nad dolnym murem i przyciskiem „Graj”, tak nisko, żeby cała postać mieściła się w kadrze `phone-landscape` (najmniejsza skala mapy). Dobrane na zrzutach 10 stanów × 3 profile (`tmp/r9/r9919/`).
+  - dawn-meadow: 1 [575, 565], 2 [953, 484] (= `stop`), 3 [625, 333.5] (= `stop`), 4 [810, 345], 5 [430, 262].
+  - blossom-wall: 1 [339, 542] (= `stop`), 2 [940, 548], 3 [555, 500], 4 [950, 336], 5 [445, 275].
+  - Pozostałe 14 ogrodów (poza etapem 1) bez `stand`: reguła — ogrodnik w postoju `stop` ze scen podróży; ich `stand` dobiera rewizja, która je otworzy.
+- `BG.levelMapView`: ogrodnik stopami w `stand` (bez niego `stop`, bez niego `at`); kadr szerokiego widoku obejmuje miejsca i `stand`; kadr startowy telefonu w pionie na środku między miejscem a ogrodnikiem.
+- CSS `.bg-lmap-gardener`: wymiary rysunku 38×92 px (stopy w punkcie dzięki `translate(-50%,-100%)`, skala `--inv` od stóp), bez przesunięcia 30/6 px.
+- ID bez zmian; pozostałe ekrany bez zmian. `?v=r9919`.
+
 ## r9.9.18 „Mapa bez przycisków, karta celu ze Startem” (2026-12-17)
 
 - Rewizja bazowa: `r9.9.17`. Rewizja docelowa: `r9.9.18`.
