@@ -82,7 +82,7 @@
     'data-panel': geo.panelTight ? 'tight' : null,
     'data-game-mode': sc.screen === 'game' ? sc.mode : null,
     /* r9: próbka wyglądu zazielenionego pola (T-4): a — trawa z kwiatkami, b — odsłonięta mapa ogrodu, c — darń z kiełkiem. */
-    'data-grass': sc.grass || 'c',
+    'data-grass': sc.grass || null, /* r10.1 (Q-N4-48): bez próbki pole ożywione wygląda jak zwykłe; próbki T-4 tylko w stanach z sc.grass */
     'data-element-id': 'element.product-work-surface',
     'data-screen-id': SCREEN[sc.screen],
     'data-state-id': stateId,
@@ -859,7 +859,7 @@
     if (lvMode) {
       BG.shapeLayer(board, state.board);
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(LVN).garden.img, location.href).href + '")');
-      if (sc.greened) sc.greened.forEach(function (rc) { BG.fx.play(board.cells[rc[0] * 8 + rc[1]], 'fx-green-still', 99999); });
+      /* r10.1 (Q-N4-55): bez stałej zielonej obwódki świeżo ożywionych pól — zielony poblask tylko w animacji, stan stały = zwykłe pole. */
       if (sc.levelEnd === 'done') goalApi.done();
       if (sc.levelEnd === 'bloom') { goalApi.done(); BG.fx.seedBloom({ board: board, host: surface, state: state, still: sc.bloomRows }); /* r9.9.14: stała klatka fali (k rzędów od dołu); worek bez zmian */ }
       if (sc.levelEnd === 'win') {

@@ -911,13 +911,19 @@
       }
       link();
     },
-    /* r9: zielenienie — trawa wyrasta na polu ziemi od środka (500 ms), po rozkwicie czyszczonych pól (start 250 ms po ruchu). */
+    /* r9: zielenienie. r10.1 (Q-N4-48/49): pole ożywione jest zwykłym polem — kopia ziemi nad nim rozstępuje się od środka (500 ms, start 250 ms
+       po ruchu) i odsłania zwykłe dno; przy ograniczeniu ruchu ziemia znika przezroczystością w 150 ms. Bez trawy i kiełka. */
     green: function (board, indices, reduced) {
-      indices.forEach(function (i, n) { BG.fx.play(board.cells[i], reduced ? 'fx-fade' : 'fx-green', 500, reduced ? 0 : 250 + (n % 8) * 18); });
+      var M = BG.MOTION;
+      indices.forEach(function (i, n) {
+        var b = board.cellBox(i), d = reduced ? 0 : 250 + (n % 8) * 18, dur = reduced ? M.fade : M.revive;
+        var soil = h('div', { 'class': 'bg-cell fx-tile ' + (reduced ? 'fx-soil-fade' : 'fx-soil'), 'data-variant': 'empty', 'data-ground': 'soil', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px', animationDelay: d + 'ms', animationDuration: dur + 'ms' } });
+        board.fx.append(soil); setTimeout(function () { soil.remove(); }, d + dur + 50);
+      });
     },
     /* r9.4 (Q-N4-24): pełna linia na poziomie z celem — sens „ożywiania”. Kolejność (bez reduced-motion):
        0–450 ms rozkwit kwiatów linii (jak w grze klasycznej); od 250 ms płatki opadają z kołysaniem na pole pod kwiatem (600 ms) i leżą na nim;
-       postój 150 ms; potem pole ziemi ożywa — ziemia rozstępuje się od środka, wyrasta mech i kiełek (500 ms), a płatki wsiąkają;
+       postój 150 ms; potem pole ziemi ożywa — ziemia rozstępuje się od środka i odsłania zwykłe dno (500 ms; r10.1 bez mchu i kiełka), a płatki wsiąkają;
        na zwykłym pustym polu płatki po postoju znikają (250 ms). Cegła i Kamień w linii: 0–450 ms wrastają korzonki (Kamień pęka rysą),
        postój 100 ms, potem kruszenie (cegła, pęknięty Kamień) albo pęknięcie (cały Kamień). Kolejne pola linii startują co 20 ms.
        reduced-motion: tylko przezroczystość (rozkwit i zielenienie jak dotąd). Razem najwyżej BG.MOTION.lineLevel. */
@@ -937,11 +943,8 @@
       (mv.greened || []).forEach(function (i) {
         var b = board.cellBox(i), t0 = M.petalStart + M.petalFall + M.petalRest + lag(i);
         var soil = h('div', { 'class': 'bg-cell fx-tile fx-soil', 'data-variant': 'empty', 'data-ground': 'soil', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px', animationDelay: t0 + 'ms', animationDuration: M.revive + 'ms' } });
-        board.fx.append(soil);
-        var sprout = h('div', { 'class': 'fx-sprout', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', animationDelay: t0 + 'ms', animationDuration: (M.revive + 250) + 'ms', '--t0': t0 + 'ms', '--dur': M.revive + 'ms' } });
-        sprout.innerHTML = BG.SPROUT_FX;
-        board.fx.append(sprout);
-        later(function () { soil.remove(); sprout.remove(); }, t0 + M.revive + 300);
+        board.fx.append(soil); /* r10.1 (Q-N4-49): bez mchu i kiełka — ziemia rozstępuje się i odsłania zwykłe dno */
+        later(function () { soil.remove(); }, t0 + M.revive + 300);
       });
       /* 2. Przeszkody: korzonki (i rysa Kamienia) na kopii przeszkody, potem kruszenie albo pęknięcie. */
       var rootsOn = function (i, kind, crack) {

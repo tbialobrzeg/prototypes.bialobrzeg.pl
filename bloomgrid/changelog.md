@@ -1,5 +1,19 @@
 # Changelog
 
+## r10.1 „Zwykłe pole po ożywieniu i licznik klocków” (2026-12-17)
+
+- Rewizja bazowa: `r10`. Rewizja docelowa: `r10.1`.
+- Wejście: uwagi Tomasza 2026-12-17 „jak ziemia sie zazieleni to pola powinno byc normalne bo ten zielony kolor myli” i „a ikona ilosci klockow musi mowic jasno ze to licznik klockow bo uzytkownicy mysla ze to pieniadze”; decyzje Reprezentanta produktu 2026-12-17 Q-N4-48…54.
+- **Pole ożywione = zwykłe pole** (Q-N4-48, uchyla T-4): pole `data-ground="grass"` bez kafla wygląda dokładnie jak zwykłe puste pole (ten sam dołek i dno). Powierzchnia nie ma już domyślnego `data-grass="c"`; darń T-4 (a | b | c) zostaje tylko tam, gdzie strona albo stan ustawia próbkę jawnie (`probki.html`, katalog, stany próbek `game.level-grass-b`, `game.level-grass-c`). Silnik prototypu nadal zna pola ożywione (cel, licznik).
+- **Animacja ożywiania** (Q-N4-49): sekwencja r9.4 bez zmian do wsiąkania płatków z zielonym poblaskiem; kopia ziemi rozstępuje się od środka (500 ms) i odsłania zwykłe dno — bez mchu i kiełka (`BG.SPROUT_FX` nieużywany). `BG.fx.green` (Opadanie, Pusta grządka, ograniczenie ruchu) też zdejmuje kopię ziemi zamiast rysować trawę; przy ograniczeniu ruchu ziemia znika przezroczystością w 150 ms (`.fx-soil-fade`).
+- **Licznik klocków** (Q-N4-52): ikona worka (`BG.seedBagSVG`) zastąpiona `BG.pieceIcon()` — płaski klocek L z trzech małych kafli (mak, słońce, chaber; bez zieleni) w plakietce z liczbą, mniejszy niż kafle trójki (komórka ok. 11 px przy ikonie 34 px), bez cienia uniesienia i bez stanu „do wzięcia”; „−1” bez zmian. Ta sama ikona na karcie celu.
+- **Teksty** (Q-N4-53; pl / en): nazwa dostępna licznika „Został 1 klocek / Zostały N klocki / Zostało N klocków do położenia” / „N pieces left to place” (`bag_sr_one|few|many`); karta celu „Masz N klocków” / „You have N pieces” (`card_bag`); poziom 1 bez limitu „Bez limitu klocków — graj spokojnie” / „No piece limit — take your time” (Q-N4-56); krok końca „Skończyły się klocki” / „You're out of pieces” (`step_bag`); tytuł i przyczyna porażki „Brak klocków” / „No pieces left” (`fail_bag`, `fail_reason_bag`). Tekst widoczny dla gracza nie zawiera już „nasion”, „worka” ani „seed”. „Rozkwit nasion” nie występuje w tekstach gracza (tylko w komentarzach i opisie katalogu).
+- ID: bez zmian (`element.game.seed-bag`, `element.game.level-goal-card.bag`, stany `game.level-bag-*`, `game.level-step-bag`, `game.level-fail-bag`). Klucze tekstów: `bag_sr` → `bag_sr_one|few|many`; `card_bag` ma teraz `{n} {w}`.
+- Q-N4-54: obie zmiany w jednej rewizji; w grze to dwa osobne zadania.
+- Q-N4-55 (Reprezentant 2026-12-17): stała zielona obwódka świeżo ożywionych pól (`fx-green-still`, stan `game.level-greened`) usunięta — zielony poblask tylko w trakcie animacji, stan stały to zwykłe pole. Dane `greened` w fixture zostają bez skutku wizualnego.
+- Q-N4-56: wiersz poziomu 1 pl „Bez limitu klocków — graj spokojnie” (en bez zmian).
+- Q-N4-57: ikona celu ziemi (kopczyk z kiełkiem) bez zmian.
+
 ## r10 Wir i Opadanie — przyjęty warunkowo przez Reprezentanta (2026-12-17); poprawki P1–P4
 
 r10 przyjęty przez Reprezentanta (2026-12-17) po poprawkach P1–P4 (Wir bez smug, Wir po kolumnie, ikony nowości z kafli, bez brązowego pasa w Opadaniu). Ocena gustu Tomasza: animacje, karty celu, mapy ogrodów 3–4, dźwięki rule-swirl i rule-fall.
