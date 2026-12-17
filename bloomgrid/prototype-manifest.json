@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r9.9.17",
+  "revision_id": "r9.9.18",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -89,6 +89,10 @@
     {
       "from": "interaction.game.level-fail.map",
       "to": "interaction.game.level-fail.home"
+    },
+    {
+      "from": "element.game.level-goal-card.next",
+      "to": "element.game.level-goal-card.start"
     }
   ],
   "targets": [
@@ -505,10 +509,6 @@
     },
     {
       "state_id": "journey.level-map-garden-1",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "journey.level-map-soon",
       "fixture_id": "default"
     },
     {

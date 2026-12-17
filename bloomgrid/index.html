@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r9917">
-<script src="assets/bloomgrid-rules.js?v=r9917"></script>
-<script src="assets/bloomgrid-ui.js?v=r9917"></script>
-<script src="assets/bloomgrid-levels.js?v=r9917"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9918">
+<script src="assets/bloomgrid-rules.js?v=r9918"></script>
+<script src="assets/bloomgrid-ui.js?v=r9918"></script>
+<script src="assets/bloomgrid-levels.js?v=r9918"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -270,12 +270,12 @@
     return { layout: function () { fitAlert(); jmap.layout(); }, images: [jmap.pos.land.map.img] };
   }
 
-  /* screen.level-map (r9, Q-N4-9; r9.7, Q-N4-36): mapa poziomów do oglądania podróży — nagłówek z powrotem do ekranu startowego, zakładki ogrodów
-     krainy (1–2 grywalne, 3–4 „Wkrótce”), mapa ogrodu (ukończone miejsca z kwiatami oceny, ogrodnik przy bieżącym, mgła dalej) i przycisk
+  /* screen.level-map (r9, Q-N4-9; r9.7, Q-N4-36): mapa poziomów do oglądania podróży — nagłówek z powrotem do ekranu startowego, mapa
+     ogrodu bieżącego poziomu (r9.9.18: bez zakładek ogrodów; ukończone miejsca z ozdobą „ukończone”, ogrodnik przy bieżącym, mgła dalej) i przycisk
      „Graj · Poziom n”. Po poziomie 10 karta „Kolejne ogrody wkrótce” z przyciskiem Wolnej grządki. */
   function renderMap(surface, ctx) {
     var S = ctx.S, sc = ctx.sc, lv = sc.levels || { current: 1 }, land = world.lands[0];
-    var gi = sc.gardenIndex != null ? sc.gardenIndex : Math.min(1, Math.floor((Math.min(lv.current, 10) - 1) / 5));
+    var gi = Math.min(1, Math.floor((Math.min(lv.current, 10) - 1) / 5)); /* r9.9.18: zawsze ogród bieżącego poziomu */
     var wrap = h('div', { 'class': 'bg-lmap' });
     var back = BG.iconButton({ elementId: 'element.journey.home', label: S.to_home, icon: 'home', interactionId: 'interaction.journey.home', action: 'tap', expected: 'navigate screen.home (home.levels-progress)', onClick: function () { ctx.nav.go(lv.current > 10 ? 'home.levels-complete' : lv.current === 1 ? 'home.first-run' : 'home.levels-progress'); } });
     var g = land.gardens[gi];
@@ -283,20 +283,14 @@
       h('div', { 'class': 'bg-lmap-title', 'data-element-id': 'element.journey.title' }, h('b', {}, ctx.geo.wide ? BG.landTitle(S, land) : BG.landName(S, land)),
         h('span', {}, gi >= 2 ? BG.gardenName(S, g) + ' · ' + S.soon : BG.fmt(S.lmap_sub, { a: gi * 5 + 1, b: gi * 5 + 5, garden: BG.gardenName(S, g) }))),
       h('div', { 'class': 'bg-head-right' }, soundToggles(ctx, 'map')));
-    var tabs = h('div', { 'class': 'bg-lmap-tabs', role: 'tablist', 'data-element-id': 'element.journey.gardens' }, land.gardens.map(function (gg, k) {
-      var soon = k >= 2;
-      return h('button', { type: 'button', role: 'tab', 'class': 'bg-lmap-tab', 'aria-selected': k === gi ? 'true' : 'false', 'data-soon': soon ? 'true' : null, 'data-element-id': 'element.journey.garden-' + (k + 1),
-        'data-interaction-id': 'interaction.journey.garden-' + (k + 1), 'data-action': 'tap', 'data-expected-effect': 'pokazuje mapę ogrodu ' + (k + 1) + (soon ? ' (przygaszone miejsca, „' + S.soon + '”)' : ' z miejscami poziomów ' + (k * 5 + 1) + '–' + (k * 5 + 5)),
-        onclick: function () { var t = ['journey.level-map-garden-1', 'journey.level-map', 'journey.level-map-soon', 'journey.level-map-soon'][k]; if (lv.current > 10 && k < 2) t = 'journey.level-map-complete'; ctx.nav.go(t); } },
-        h('span', {}, BG.fmt(S.lmap_garden, { n: k + 1 })), h('small', {}, soon ? S.soon : BG.gardenName(S, gg)));
-    }));
     /* r9.7 (Q-N4-36): mapa bez wybierania poziomów — bez karty poziomu, komunikatu „Najpierw ukończ poziom n” i powtórek; przycisk główny
        „Graj · Poziom n” („Graj · Kontynuuj” przy zapisanej próbie) prowadzi jak „Graj” z ekranu startowego: wejście do poziomu, potem karta celu
        albo zapisana próba. Po poziomie 10 zamiast niego karta „Kolejne ogrody wkrótce”. */
     var playRow = null;
     var mv = BG.levelMapView({ S: S, world: world, GM: GM, gardenIndex: gi, progress: lv, elementId: 'element.journey.map',
       bottomPad: function () { return playRow && ctx.geo.layout === 'landscape' ? playRow.offsetHeight + 14 : 0; } });
-    wrap.append(head, tabs, mv.el);
+    /* r9.9.18 (Tomasz 2026-12-17, Reprezentant): bez zakładek ogrodów — mapa pokazuje zawsze ogród bieżącego poziomu z ogrodnikiem. */
+    wrap.append(head, mv.el);
     if (lv.current <= 10) {
       var L = lv.current, playTarget = 'game.level-' + L + (lv.attempt ? '-resumed' : '');
       if (known.indexOf(playTarget) < 0) playTarget = 'game.level-' + L;

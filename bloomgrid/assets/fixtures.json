@@ -186,6 +186,7 @@
     "card_bag": "W worku {s}",
     "card_no_bag": "Bez worka nasion — graj spokojnie",
     "card_tap": "Stuknij, aby zacząć",
+    "card_start": "Start",
     "novelty_head": "Nowość",
     "novelty_shape_name": "kształt planszy",
     "novelty_shape": "Pól w narożnikach nie ma. Linia to wszystkie pola rzędu albo kolumny w kształcie.",
@@ -2846,35 +2847,13 @@
       "daily": 298
      },
      "levels": {
-      "current": 7,
+      "current": 4,
       "ratings": {
        "1": 3,
        "2": 2,
-       "3": 3,
-       "4": 1,
-       "5": 3,
-       "6": 2
+       "3": 3
       }
-     },
-     "gardenIndex": 0
-    },
-    "journey.level-map-soon": {
-     "screen": "map",
-     "records": {
-      "daily": 298
-     },
-     "levels": {
-      "current": 7,
-      "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
-       "4": 1,
-       "5": 3,
-       "6": 2
-      }
-     },
-     "gardenIndex": 2
+     }
     },
     "journey.level-map-complete": {
      "screen": "map",
@@ -4080,6 +4059,7 @@
     "card_bag": "{s} in the bag",
     "card_no_bag": "No seed bag — take your time",
     "card_tap": "Tap to start",
+    "card_start": "Start",
     "novelty_head": "New",
     "novelty_shape_name": "board shape",
     "novelty_shape": "The corners are missing. A line is every tile of a row or column in the shape.",

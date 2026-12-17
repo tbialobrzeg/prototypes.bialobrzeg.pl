@@ -1189,11 +1189,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-lmap-title b{display:block;font:800 20px/1.15 var(--font, inherit)}
 .bg-lmap-title span{display:block;font:600 14px/1.3 var(--font, inherit);opacity:.95}
 .bg-wide .bg-lmap-title b{font-size:28px}
-.bg-lmap-tabs{position:relative;z-index:3;display:flex;gap:6px;padding:0 12px 8px;justify-content:center;flex-wrap:nowrap}
-.bg-lmap-tab{flex:1 1 0;min-width:0;max-width:200px;min-height:44px;padding:4px 6px;border:0;border-radius:14px;background:rgba(255,248,234,.82);color:#3A1F0C;font:700 13px/1.15 var(--font, inherit);box-shadow:0 0 0 2px #6B3F1E;cursor:pointer}
-.bg-lmap-tab small{display:block;font:600 11px/1.2 var(--font, inherit);color:#7A5A3A}
-.bg-lmap-tab[aria-selected=true]{background:linear-gradient(#FFE58A,#F2B93A);box-shadow:0 0 0 2px #6B3F1E,0 3px 8px rgba(0,0,0,.35)}
-.bg-lmap-tab[data-soon=true]{background:rgba(220,214,200,.7);color:#6E6458}
 .bg-lmap-view{position:relative;flex:1;min-height:0;overflow:hidden}
 .bg-lmap-cam{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%}
 .bg-lmap-cam[data-soon=true]{filter:saturate(.45) brightness(.7)}
@@ -1325,8 +1320,12 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r9.5 (rezygnacja z punktów): podpis liczby kwiatów w panelu końca, podtytuł wygranej, liczba-tekst w karcie ruchu. */
 .bg-over-score .bg-over-score-label{display:block;font:700 14px/1.3 var(--font, inherit);color:#7A5A3A;margin-bottom:4px;letter-spacing:0}
 .bg-result-level.is-sub{font-weight:800;color:#3F7A22}
-.bg-mcard .bg-mcard-num.is-text{font-size:26px;line-height:1.08;white-space:nowrap}
-.bg-wide .bg-mcard .bg-mcard-num.is-text{font-size:34px}
+/* r9.9.18 (Tomasz 2026-12-17 „napis 2 rabaty zakwitły wychodzi poza tło”, Reprezentant): „k rabaty zakwitły” (.is-beds) w jednym wierszu,
+   22 px (szeroki 28 px); liczba kwiatów (.is-text) jak dotąd 26/34 px; gdy tekst się nie mieści, BG.fitCardText zmniejsza go do min. 18 px (--fit). */
+.bg-mcard .bg-mcard-num.is-text{font-size:var(--fit,26px);line-height:1.08;white-space:nowrap;max-width:100%}
+.bg-wide .bg-mcard .bg-mcard-num.is-text{font-size:var(--fit,34px)}
+.bg-mcard .bg-mcard-num.is-beds{font-size:var(--fit,22px)}
+.bg-wide .bg-mcard .bg-mcard-num.is-beds{font-size:var(--fit,28px)}
 .bg-result .bg-result-level.is-sub{font-weight:800;color:#3F7A22;font-size:17px}
 /* r9.5: bukiet karty pochwały (ilustracje 2 i 3) — rośnie z liczbą rabat; obwódka karty rośnie ze szczeblem (data-rung 1–5). */
 .mcx-art .mcx-bouquet{position:absolute;left:2%;top:1%;width:96%;height:96%;overflow:visible;filter:drop-shadow(0 1.5px 1.5px rgba(60,30,0,.3))}
@@ -1362,10 +1361,14 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 [data-layout=landscape] .bg-goalcard-actions .bg-btn{min-height:40px;padding-top:6px;padding-bottom:6px}
 /* r9.7 (Q-N4-36): mapa poziomów do oglądania — ozdoba ukończonego miejsca (r9.9.16: złota stokrotka ze znakiem „ukończone”, nie przycisk) i przycisk „Graj · Poziom n”. */
 .bg-lplace{position:absolute;z-index:2;display:flex;gap:calc(2px * var(--inv,1));transform:translate(-50%,-50%);padding:calc(4px * var(--inv,1)) calc(7px * var(--inv,1));border-radius:calc(22px * var(--inv,1));
-  background:radial-gradient(ellipse at 50% 30%,rgba(255,250,232,.95),rgba(246,226,178,.92));box-shadow:0 0 0 calc(2px * var(--inv,1)) rgba(122,74,16,.85),0 calc(3px * var(--inv,1)) calc(8px * var(--inv,1)) rgba(0,0,0,.45);pointer-events:none}
-.bg-lplace-tick{position:absolute;right:calc(-3px * var(--inv,1));bottom:calc(-3px * var(--inv,1));width:calc(17px * var(--inv,1));height:calc(17px * var(--inv,1))}
+  pointer-events:none}
+/* r9.9.18 (Tomasz 2026-12-17 „wyglądają jak przyciski”, Reprezentant: A): bez talerzyka, obwódki i cienia pod spodem — stokrotka leży wprost
+   na mapie jak element sceny, z miękką złotą poświatą bez krawędzi (rozmyty krąg pod kwiatem). */
+.bg-lplace::before{content:"";position:absolute;left:50%;top:50%;width:calc(72px * var(--inv,1));height:calc(72px * var(--inv,1));transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,246,200,.95) 0%,rgba(255,226,120,.75) 30%,rgba(255,210,80,.35) 52%,rgba(255,210,80,0) 70%);z-index:-1}
+.bg-lplace-tick{position:absolute;right:calc(-1px * var(--inv,1));bottom:calc(-1px * var(--inv,1));width:calc(18px * var(--inv,1));height:calc(18px * var(--inv,1))}
 .bg-lplace-tick svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-.bg-lplace-f svg{width:calc(28px * var(--inv,1));height:calc(28px * var(--inv,1));display:block;filter:drop-shadow(0 1px 1px rgba(80,40,0,.35))}
+.bg-lplace-f svg{width:calc(36px * var(--inv,1));height:calc(36px * var(--inv,1));display:block;filter:drop-shadow(0 1px 1px rgba(80,40,0,.35))}
 .bg-lmap-play{position:absolute;z-index:4;left:50%;bottom:calc(var(--pad-b,34px) + 6px);transform:translateX(-50%);display:flex;justify-content:center}
 .bg-wide .bg-lmap-play{bottom:28px}
 [data-layout=landscape] .bg-lmap-play{bottom:10px}

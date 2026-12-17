@@ -410,7 +410,7 @@
       else if (o.praise) { c.head = S[BG.PRAISE_TEXT[o.praise]]; c.headId = 'praise'; c.variant = o.praise; }
       c.rung = String(Math.min(5, Math.max(1, k)));
       if (o.lv) {
-        if (c.variant === o.praise && o.praise && o.praise !== 'flowerbed') { c.num = BG.bedsLabel(S, k, true); c.numId = 'points'; c.numText = true; if (o.greened) c.sub = S.card_soil_revive; }
+        if (c.variant === o.praise && o.praise && o.praise !== 'flowerbed') { c.num = BG.bedsLabel(S, k, true); c.numId = 'points'; c.numText = true; c.numBeds = true; if (o.greened) c.sub = S.card_soil_revive; }
       } else {
         c.num = BG.flowersLabel(S, BG.flowersOf(p), loc); c.numId = 'points'; c.numText = true;
         if (k >= 2) c.sub = BG.bedsLabel(S, k, false);
@@ -526,19 +526,28 @@
     if (art === 4 || art === 7 || art === 8 || art === 9) ms = Math.max(3000, ms);
     return Math.round(ms / 100) * 100;
   };
+  /* r9.9.18: tekst w miejscu liczby (.is-text) w jednym wierszu; gdy szerszy niż kolumna tekstu karty, rozmiar w dół co 1 px do min. 18 px. */
+  BG.fitCardText = function (el) {
+    var t = el.querySelector('.bg-mcard-num.is-text'); if (!t) return;
+    t.style.removeProperty('--fit');
+    var px = parseFloat(getComputedStyle(t).fontSize);
+    while (t.scrollWidth > t.clientWidth + 0.5 && px > 18) { px -= 1; t.style.setProperty('--fit', px + 'px'); }
+  };
   BG.moveCard = function (o) {
     var ids = o.ids || {}, c = BG.cardContent(o), a = BG.cardArt(o, c);
     var headIds = { praise: ids.praise, drops: ids.drops, full: ids.full || 'element.game.full-watering', record: ids.record, level: ids.level };
     var head = c.head ? h('span', { 'class': 'bg-mcard-head', 'data-element-id': headIds[c.headId] || null, 'data-component-id': c.headId === 'praise' ? 'component.praise' : null, 'data-variant': c.headId === 'praise' ? c.variant : null }, c.head) : null;
-    var num = c.num ? h('span', { 'class': 'bg-mcard-num' + (c.numText ? ' is-text' : ''), 'data-element-id': c.numId === 'points' ? ids.points : null, 'data-component-id': c.numId === 'points' ? 'component.move-points' : null }, c.num) : null;
+    var num = c.num ? h('span', { 'class': 'bg-mcard-num' + (c.numText ? ' is-text' : '') + (c.numBeds ? ' is-beds' : ''), 'data-element-id': c.numId === 'points' ? ids.points : null, 'data-component-id': c.numId === 'points' ? 'component.move-points' : null }, c.num) : null;
     var sub = c.sub ? h('span', { 'class': 'bg-mcard-sub' }, c.sub) : null;
     /* r9.9.14: zysk Konewki Pustej grządki (element.game.empty-garden-can) — ikona i „+1 Konewka”; po postoju ikona dolatuje do licznika Konewek (BG.play). */
     var gain = c.gain ? h('span', { 'class': 'bg-mcard-gain', 'data-element-id': 'element.game.empty-garden-can' }, h('span', { 'class': 'bg-mcard-gain-ic', 'aria-hidden': 'true', html: BG.canIcon() }), h('span', {}, c.gain)) : null;
     var garland = (a.art === 4 || a.art === 9) ? h('span', { 'class': 'mcx-garland', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { var p = i < 5 ? 'left:' + (8 + i * 21) + '%;top:-7px' : 'left:' + (8 + (i - 5) * 21) + '%;bottom:-7px'; return mcImg('petal-' + MC_COLS[i % 5] + '.webp', 'mcx-gpetal', p + ';--rot:' + (i * 61) + 'deg;animation-delay:' + (i * 60) + 'ms'); }).join('') }) : null;
     var fall = a.art === 4 ? h('span', { 'class': 'mcx-fall', 'aria-hidden': 'true', html: [0, 1, 2, 3, 4, 5].map(function (i) { return mcImg('petal-' + MC_COLS[(i + 2) % 5] + '.webp', 'mcx-fpetal', 'left:' + (12 + i * 15) + '%;top:' + [10, 60, 25, 70, 15, 50][i] + '%;--rot:' + (i * 70) + 'deg;animation-delay:' + (i * 120) + 'ms'); }).join('') }) : null;
-    return h('div', { 'class': 'bg-mcard', 'data-component-id': 'component.move-card', 'data-element-id': ids.card, 'data-step': o.step || 'points', 'data-variant': c.variant, 'data-rung': c.rung,
+    var card = h('div', { 'class': 'bg-mcard', 'data-component-id': 'component.move-card', 'data-element-id': ids.card, 'data-step': o.step || 'points', 'data-variant': c.variant, 'data-rung': c.rung,
       'data-art': String(a.art), 'data-sound': a.sound, 'data-duration-ms': String(BG.cardMs(c, a.art)), role: 'status', 'aria-live': 'polite' },
       garland, fall, h('span', { 'class': 'mcx-art', 'aria-hidden': 'true', html: BG.CARD_ART[a.art](o, c) }), h('span', { 'class': 'bg-mcard-text' }, head, num, sub, gain));
+    if (num && c.numText) { var tries = 0; (function fit() { if (card.isConnected) BG.fitCardText(card); else if (tries++ < 30) requestAnimationFrame(fit); })(); }
+    return card;
   };
   /* Kroki kolejki jednego ruchu (Q356, Q360): (1) punkty — tylko przy ruchu z czyszczeniem (r7.4, Q394–Q402: ruch bez linii daje 0 punktów,
      więc nie ma karty punktów ani awansu i rekordu); (2) kropelki („+n”) albo święto „full” (3 kropelki, Q357); (3) nowy rekord; (4) nowy poziom — zawsze ostatni.

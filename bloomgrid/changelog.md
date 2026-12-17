@@ -1,5 +1,16 @@
 # Changelog
 
+## r9.9.18 „Mapa bez przycisków, karta celu ze Startem” (2026-12-17)
+
+- Rewizja bazowa: `r9.9.17`. Rewizja docelowa: `r9.9.18`.
+- Wejście: uwagi Tomasza 2026-12-17 z opublikowanej gry („wyglądają jak przyciski”, zakładki ogrodów bez sensu i z dźwiękiem, „cel znika sam, powinien być button start, bo znika za szybko”, „napis 2 rabaty zakwitły wychodzi poza tło”); szczegóły zdecydował Reprezentant produktu 2026-12-17.
+- **Ozdoba „ukończone”** (`element.journey.done-N`, `.bg-lplace`): bez jasnego talerzyka, ciemnej obwódki i cienia pod spodem (wygląd przycisku); stokrotka 36 px (było 28) leży wprost na mapie z miękką złotą poświatą bez krawędzi (rozmyty krąg 72 px), znak ukończenia 18 px w rogu kwiatu. Bez pointera, hover i fokusu; `role="img"` i nazwa „Poziom n, ukończony” bez zmian.
+- **Bez zakładek ogrodów** na mapie poziomów: usunięte `element.journey.gardens`, `element.journey.garden-1` … `garden-4` i interakcje `interaction.journey.garden-1…4` (zakładki ogrodów 3–4 z „Wkrótce” też). Mapa pokazuje zawsze ogród bieżącego poziomu z ogrodnikiem: poziomy 1–5 ogród 1, 6–10 ogród 2, po poziomie 10 ogród 2 z kartą „Kolejne ogrody wkrótce”. Podpis nagłówka „Poziomy 1–5” / „Poziomy 6–10” bez zmian.
+  - Stan `journey.level-map-soon` usunięty (manifest, fixture, katalog) — bez zakładek nie da się otworzyć ogrodów 3–4.
+  - Stan `journey.level-map-garden-1` zmienia znaczenie: dawniej ogród 1 oglądany zakładką przy bieżącym poziomie 7, teraz mapa przy bieżącym poziomie 4 (ogród 1 z ogrodnikiem, ozdoby poziomów 1–3).
+- **Karta celu** (`component.level-goal-card`): każda karta (zwykła, z historią na poziomie 1, z nowością na 3, 6, 7, 9) czeka na jedyny przycisk główny „Start” / „Start” (`element.game.level-goal-card.start`, `interaction.game.level-goal-card.start`, fokus po pokazaniu, Enter i spacja). Nie zamyka się sama (dawniej 2,5 s), stuknięcie w tło i Esc nic nie robią; dom w nagłówku działa. Zmiana ID: `element.game.level-goal-card.next` („Dalej”) → `element.game.level-goal-card.start` (wpis w `id_migrations`); wskazówka „Stuknij, aby zacząć” znika. Nowy tekst `card_start`.
+- **Karta ruchu w próbie poziomu** (`component.move-card`): tekst „k rabaty zakwitły” w miejscu liczby (`.bg-mcard-num.is-beds`) w jednym wierszu, 22 px (układ szeroki 28 px; było 26/34 px); gdy szerszy niż kolumna tekstu, `BG.fitCardText` zmniejsza go co 1 px do min. 18 px. Liczba kwiatów Wolnej grządki (`.is-text`) bez zmian 26/34 px, z tym samym dopasowaniem. Pomiar `tmp/r9/r9918/card-text.cjs` produktu.
+
 ## r9.9.17 „Licznik worka mieści dwie cyfry” (2026-12-17)
 
 - Rewizja bazowa: `r9.9.16`. Rewizja docelowa: `r9.9.17`.

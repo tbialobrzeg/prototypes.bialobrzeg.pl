@@ -139,10 +139,12 @@
   };
 
   /* ===== component.level-goal-card — karta celu na starcie poziomu (Q-N4-3) =====
-     2,5 s albo do stuknięcia; ikona celu przelatuje do licznika w nagłówku. o: { S, level, data, goal, seeds, still, onClose, flyTo }
+     (r9.9.18: do przycisku „Start”, dawniej 2,5 s albo do stuknięcia); ikona celu przelatuje do licznika w nagłówku. o: { S, level, data, goal, seeds, still, onClose, flyTo }
      r9.7 (Q-N4-35, Tomasz: „ekran wyjaśniający coś nie może znikać […], musi być button dalej”): karta z drugim wierszem — historią (poziom 1)
      albo nowością (3, 6, 7, 9) — nie zamyka się sama ani stuknięciem w tło, tylko przyciskiem „Dalej” (element.game.level-goal-card.next,
-     fokus po pokazaniu, Enter i spacja); bez wskazówki „Stuknij, aby zacząć”. Zamknięcie przyciskiem — ten sam przelot ikony do licznika. */
+     fokus po pokazaniu, Enter i spacja); bez wskazówki „Stuknij, aby zacząć”. Zamknięcie przyciskiem — ten sam przelot ikony do licznika.
+     r9.9.18 (Tomasz 2026-12-17 „cel znika sam, powinien być button start, bo znika za szybko”, Reprezentant): każda karta (plain, story, novelty)
+     czeka na jedyny przycisk „Start” (element.game.level-goal-card.start, dawniej .next „Dalej”); bez 2,5 s i bez zamykania stuknięciem w tło. */
   BG.NOVELTY_ART = { shape: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2F140B"/><path d="M14 4h20v10h10v20H34v10H14V34H4V14h10z" fill="#6B5846" stroke="#E9C98E" stroke-width="2"/><path d="M14 20l4 3 1 5M30 26l4-2 2 4M22 36l3-2" stroke="#3A2C20" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
     brick: '<img src="assets/levels/brick.svg?v=r93" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">' };
   BG.levelGoalCard = function (o) {
@@ -158,23 +160,21 @@
       else art.innerHTML = BG.NOVELTY_ART[nov];
       newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, art, h('div', {}, h('b', {}, S.novelty_head + ': ' + S['novelty_' + nov + '_name']), h('span', {}, S['novelty_' + nov])));
     }
-    var story = d.n === 1 && S.card_story_1, needNext = !!(nov || story), next = null;
-    if (needNext) next = BG.button({ elementId: p + '.next', variant: 'primary', label: S.next, interactionId: 'interaction.game.level-goal-card.next', action: 'tap / Enter / spacja',
-      expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta z historią albo nowością nie zamyka się sama ani stuknięciem w tło, Q-N4-35)', onClick: function () { close(); } });
-    var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov ? 'novelty' : story ? 'story' : 'plain', role: 'dialog', 'aria-modal': needNext ? 'true' : 'false', 'aria-labelledby': p + '.title' },
+    var story = d.n === 1 && S.card_story_1;
+    var next = BG.button({ elementId: p + '.start', variant: 'primary', label: S.card_start, interactionId: 'interaction.game.level-goal-card.start', action: 'tap / Enter / spacja',
+      expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta nie zamyka się sama ani stuknięciem w tło, r9.9.18)', onClick: function () { close(); } });
+    var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov ? 'novelty' : story ? 'story' : 'plain', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': p + '.title' },
       h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, BG.fmt(S.level_n, { n: d.n })),
       ics,
       h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
       story ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, S.card_story_1) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
       h('div', { 'class': 'bg-goalcard-bag', 'data-element-id': p + '.bag' }, o.seeds ? [h('span', { 'class': 'bg-goal-ic', html: BAG }), h('span', {}, BG.fmt(S.card_bag, { s: BG.seedsText(S, o.seeds) }))] : S.card_no_bag),
       newRow,
-      needNext ? h('div', { 'class': 'bg-goalcard-actions' }, next) : h('div', { 'class': 'bg-goalcard-hint', 'aria-hidden': 'true' }, S.card_tap));
-    var scrim = needNext ? h('div', { 'class': 'bg-goalcard-scrim is-next', 'data-element-id': p + '.backdrop' }, card)
-      : h('div', { 'class': 'bg-goalcard-scrim', 'data-element-id': p + '.backdrop', 'data-interaction-id': 'interaction.game.level-goal-card', 'data-action': 'tap',
-      'data-expected-effect': 'zamyka kartę celu (bez stuknięcia po 2,5 s); ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch' }, card);
-    var closed = false, timer = null;
+      h('div', { 'class': 'bg-goalcard-actions' }, next));
+    var scrim = h('div', { 'class': 'bg-goalcard-scrim is-next', 'data-element-id': p + '.backdrop' }, card);
+    var closed = false;
     function close() {
-      if (closed) return; closed = true; clearTimeout(timer);
+      if (closed) return; closed = true;
       var reduced = BG.fx.reduced();
       if (!reduced && o.flyTo) {
         var src = card.querySelector('.bg-goalcard-ic'), dst = o.flyTo();
@@ -192,8 +192,7 @@
     }
     if (!o.still) {
       card.classList.add(BG.fx.reduced() ? 'fx-fade' : 'fx-goalcard-in');
-      if (needNext) requestAnimationFrame(function () { next.focus({ preventScroll: true }); }); /* r9.7: tylko „Dalej” zamyka kartę z historią albo nowością */
-      else { scrim.addEventListener('click', close); timer = setTimeout(close, 2500); }
+      requestAnimationFrame(function () { next.focus({ preventScroll: true }); }); /* r9.9.18: tylko „Start” zamyka kartę */
     }
     return { el: scrim, close: close };
   };
