@@ -7,11 +7,11 @@
   "exitThrough": [[701, 60], [700, 22]],
   "maxStopDistance": {"px2K": 80, "pxField": 40, "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)", "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."},
   "elements": [
-    {"n": 1, "name": "Lilie wodne przy brzegu", "at": [190, 590], "stop": [405, 560], "branch": [547.5, 504], "stopDistance2K": 61, "fog": [[190, 590, 190, 100]]},
-    {"n": 2, "name": "Wysepka z irysami", "at": [1133, 525], "stop": [972, 414], "branch": [972, 414], "stopDistance2K": 159, "fog": [[1133, 525, 125, 100]]},
-    {"n": 3, "name": "Zatoczka kwitnących lotosów", "at": [570, 288], "stop": [711, 353.5], "branch": [724.5, 393], "stopDistance2K": 61, "fog": [[570, 288, 138, 88]]},
-    {"n": 4, "name": "Młynek wodny wśród kaczeńców", "at": [1015, 215], "stop": [845, 254.5], "branch": [828, 260], "stopDistance2K": 60, "fog": [[1015, 215, 95, 102], [955, 325, 85, 48], [900, 228, 30, 35]]},
-    {"n": 5, "name": "Pływająca wyspa kwiatów z żabką na liściu", "at": [215, 230], "stop": [304, 97], "branch": [304, 97], "stopDistance2K": 79, "fog": [[225, 222, 128, 102], [80, 308, 45, 28]]}
+    {"n": 1, "name": "Lilie wodne przy brzegu", "at": [190, 590], "stop": [405, 560], "stand": [405, 560], "branch": [547.5, 504], "stopDistance2K": 61, "fog": [[190, 590, 190, 100]]},
+    {"n": 2, "name": "Wysepka z irysami", "at": [1133, 525], "stop": [972, 414], "stand": [972, 414], "branch": [972, 414], "stopDistance2K": 159, "fog": [[1133, 525, 125, 100]]},
+    {"n": 3, "name": "Zatoczka kwitnących lotosów", "at": [570, 288], "stop": [711, 353.5], "stand": [738, 365], "branch": [724.5, 393], "stopDistance2K": 61, "fog": [[570, 288, 138, 88]]},
+    {"n": 4, "name": "Młynek wodny wśród kaczeńców", "at": [1015, 215], "stop": [845, 254.5], "stand": [838, 342], "branch": [828, 260], "stopDistance2K": 60, "fog": [[1015, 215, 95, 102], [955, 325, 85, 48], [900, 228, 30, 35]]},
+    {"n": 5, "name": "Pływająca wyspa kwiatów z żabką na liściu", "at": [215, 230], "stop": [304, 97], "stand": [335, 452], "branch": [304, 97], "stopDistance2K": 79, "fog": [[225, 222, 128, 102], [80, 308, 45, 28]]}
   ],
   "occluders": [],
   "walk": {

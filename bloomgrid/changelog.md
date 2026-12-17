@@ -1,5 +1,40 @@
 # Changelog
 
+## r10 Wir i Opadanie — przyjęty warunkowo przez Reprezentanta (2026-12-17); poprawki P1–P4
+
+r10 przyjęty przez Reprezentanta (2026-12-17) po poprawkach P1–P4 (Wir bez smug, Wir po kolumnie, ikony nowości z kafli, bez brązowego pasa w Opadaniu). Ocena gustu Tomasza: animacje, karty celu, mapy ogrodów 3–4, dźwięki rule-swirl i rule-fall.
+
+- **P1 (Wir bez smug):** usunięta fala `.fx-ripple` (szaro-białe poziome pasy nad rzędem, mix-blend). Każdy zmieniany kafel obraca się sam: kopia w starym kolorze 0→180° (350 ms, `.fx-swirl-a`), kopia w nowym kolorze 180→360° (350 ms, `.fx-swirl-b`) — kolor zmienia się w połowie obrotu; wokół kafla krąg wody (`.fx-ring`, 600 ms). Pod kopiami pole bez kwiatu (ziemia widoczna), po 700 ms plansza końcowa. Postój 500 ms + Wir 700 ms bez zmian; reduced-motion: przenikanie 150 ms. `BG.fx.rule` dostaje planszę końcową (5. argument).
+- **P2 (Wir po kolumnie):** reguła już zmieniała kolumny obok zbitej kolumny (linia = rząd albo kolumna); nowy stan `game.level-11-swirl-col` pokazuje ten przypadek (kolumna 4 zbita, zmieniają się kolumny 3 i 5). Tekst nowości: pl „Po każdej rabacie kwiaty tuż obok niej zmieniają kolor na następny w kole.”, en „After each bed, the flowers right next to it turn to the next colour on the wheel.” Opadanie bez zmian.
+- **P3 (ikony nowości):** `BG.NOVELTY_ART.swirl` i `.fall` złożone z prawdziwych kafli gry (`component.cell`, malowane kafle małego rozmiaru `tile-*-s.webp`, `.bg-small-tiles`) na malowanym tle (`.bg-nov-art`, gradient z połyskiem): Wir — pięć kafli w kolejności koła (poppy, sun, leaf, drop, berry zgodnie ze wskazówkami zegara) wokół białej strzałki na wodzie; Opadanie — kafel ze smugami nad strzałką w dół i rzędem trzech kafli na ziemi. Bez generatora obrazów.
+- **P4 (Opadanie bez ciemnego pasa):** w czasie spadku pola docelowe były ukrywane (`visibility: hidden` całego pola z warstwą terenu), więc ożywiony rząd mignął jako brązowy pas. Teraz plansza w czasie spadku ma pola docelowe puste (trawa i ziemia widoczne), po lądowaniu plansza po osunięciu.
+- Nowy stan: `game.level-11-swirl-col` (`default`). ID poza zmianą bez zmian.
+
+## r10 „Wir i Opadanie — zasady etapu 2” (2026-12-17)
+
+- Rewizja bazowa: `r9.9.19`. Rewizja docelowa: `r10`.
+- Wejście: decyzja Tomasza 2026-12-17 („dokladnie tak”, Q-N4-45…47: urozmaicenia etapu 2 to zdarzenia zmieniające planszę po zbiciu linii, nie nowe pola ani kształty) i warunki Reprezentanta produktu 2026-12-17; polecenie „tak, dopisz i zrób prototyp r10”.
+- **Zasady poziomu** (`BGRules.applyRule`, wywołanie w `play()` przy `opts.levelN`, gdy `levelData(n).rule` istnieje; tylko poziomy — Wolna grządka i wyzwanie dnia bez zasad):
+  - **Wir** (`rule: 'swirl'`, ogród 3 „Staw z liliami”): po zbiciu linii każdy kafel kwiatu w rzędach (kolumnach) sąsiadujących ze zbitym rzędem (kolumną) przechodzi na następny kolor koła poppy → sun → leaf → drop → berry → poppy, razem z kształtem kwiatu; kierunek stały, bez losowania; kafel przy dwóch liniach zmienia się raz; pola zbitych linii, cegły, Kamienie, ziemia i pola spoza kształtu bez zmian. Wir nie zbija linii (zmiana koloru nie zmienia zajętości pól). Poziomy z Wirem mają cel bukietu.
+  - **Opadanie** (`rule: 'fall'`, ogród 4 „Szklarnia o zmroku”): tylko po zbiciu rzędu kafle nad zwolnionym polem osuwają się w kolumnie; cegły, Kamienie i pola spoza kształtu stoją i zatrzymują kafle nad sobą (odcinek kolumny między przeszkodami); ziemia (warstwa terenu) stoi. Po osunięciu gra znów sprawdza linie: pełne linie zbija jak zwykle (kwiaty, bukiet, ożywienie ziemi, kruszenie, pęknięcie Kamienia) — to ogniwo łańcucha; zbity rząd znów daje Opadanie (najwyżej 8 ogniw). Linie łańcucha liczą się do Podlewania (kropelki, Pełne podlanie, Konewki) jak kolejne linie ruchu.
+  - Wynik ruchu: `move.rule = { rule, swirl: [{i, from, to, line}], chain: [{moves, boardBefore, boardFallen, lines, clearedCells, crumbled, cracked, greened, boardAfter}], flowers, lines, greened, colorCount }`; stan po ruchu ma już skutki zasady (plansza, kwiaty, bukiet, Podlewanie).
+- **Animacja zasady** (`BG.fx.rule`, wywołanie z `commit` w grze): plansza najpierw w stanie po zbiciu linii gracza, po animacji linii postój `BG.MOTION.ruleHold` = 500 ms, potem zasada; do jej końca gra jest zablokowana (`ruleHold`, jak pauza Pustej grządki).
+  - Wir 700 ms (`BG.MOTION.swirl`): każdy kafel obraca się sam, kolor zmienia się w połowie obrotu, wokół kafla krąg wody (po poprawce P1).
+  - Opadanie, jedno ogniwo ≤ 1,2 s: kafle spadają z przyspieszeniem (160 ms + 90 ms na rząd, najwyżej 520 ms), lądują z lekkim ugięciem (160 ms), postój 150 ms, zbicie linii łańcucha (rozkwit 450 ms ze złotą obwódką rzędu `.fx-chain`, ożywienie ziemi, kruszenie), 250 ms do następnego ogniwa.
+  - reduced-motion: każdy krok to przenikanie 150 ms bez ruchu.
+- **Karta celu z nowością** (`component.level-goal-card`, wiersz drugi): nowości `swirl` i `fall` z obrazkiem z kafli gry (`BG.NOVELTY_ART.swirl`, `.fall`, po poprawce P3) i tekstem — założenia Lidera do odbioru Reprezentanta:
+  - pl: „Wir” — „Po każdej rabacie kwiaty tuż obok niej zmieniają kolor na następny w kole.” (P2); „Opadanie” — „Gdy zakwitnie rząd, kwiaty nad nim opadają. Może zakwitnąć następny rząd.”
+  - en: „Whirl” — „After each bed, the flowers right next to it turn to the next colour on the wheel.” (P2); „Falling” — „When a row blooms, the flowers above it fall down. The next row may bloom.”
+- **Poziomy 11 i 16 — przykład** (`LEVELS[10]`, `LEVELS[15]`): założenie Lidera do pokazu zasad, nie tabela poziomów (układy, cele i worki poziomów 11–20 ustali tabela poziomów etapu 2). Poziom 11: Wprowadzenie ogrodu 3, cel bukiet 14 jagód, worek 24, pusta plansza. Poziom 16: Wprowadzenie ogrodu 4, cel ziemi 16 pól (rzędy 7–8 ziemią), worek 24, dwie cegły. Plansze stanów ruchu (`game.level-11`, `game.level-16`) to ułożone przykłady, w których jeden ruch pokazuje zasadę.
+- **Mapa poziomów ogrodów 3 i 4**: stan z `levels.max: 20` (tylko stany r10) pokazuje ogród bieżącego poziomu 11–20 z poziomami do gry, ogrodnikiem i „Graj · Poziom n”; stany bez `max` bez zmian (etap 1, poziom 10 to koniec). Punkty `stand` (stopy ogrodnika) przy każdym miejscu, dobrane na zrzutach (trawa albo ścieżka obok rysunku miejsca):
+  - lily-pond: 1 [405, 560] (= `stop`), 2 [972, 414] (= `stop`, brzeg pod młynkiem — wysepka z irysami w wodzie), 3 [738, 365], 4 [838, 342], 5 [335, 452] (cypel nad liliami; postój `stop` [304, 97] przy górnej krawędzi wychodził poza widok w poziomie).
+  - dusk-greenhouse: 1 [1090, 515], 2 [872, 315.5], 3 [399.5, 510.5], 4 [559.5, 356] (1–4 = `stop`), 5 [1085, 415] (ścieżka obok szklarni; postój `stop` [977.5, 323.5] stał w drzwiach szklarni).
+  - Wygrana poziomu > 10 w pokazie prowadzi do mapy ogrodu tego poziomu (`journey.level-map-garden-3|4`), bo poziomy 12–15 i 17–20 nie mają danych.
+- **Dźwięki** (szkic do aplikacji, prototyp gry nie odtwarza dźwięków): synteza `tmp/r10/sound/rule-effects.ts` na instrumentach silnika gry, w stylu R-9.20; miara rozróżnialności i WAV w `tmp/r10/sound/` (wynik w raporcie kontroli).
+- Nowe stany (`default`): `game.level-11-goal-card`, `game.level-11`, `game.level-11-swirl` (ruch z Wirem, odtwarzany w podglądzie), `game.level-16-goal-card`, `game.level-16`, `game.level-16-fall` (ruch z Opadaniem i łańcuchem), `journey.level-map-garden-3`, `journey.level-map-garden-4`; (`english`): `game.level-11-goal-card.en`, `game.level-16-goal-card.en`.
+- ID: bez migracji; istniejące ID bez zmian. Nowe wartości: `novelty` `swirl` i `fall` w `element.game.level-goal-card.novelty`; elementy efektów bez ID (warstwa `bg-fx`, `aria-hidden`).
+- `?v=r10`.
+
 ## r9.9.19 „Ogrodnik obok miejsca” (2026-12-17)
 
 - Rewizja bazowa: `r9.9.18`. Rewizja docelowa: `r9.9.19`.

@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r9.9.19",
+  "revision_id": "r10",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -662,6 +662,50 @@
     {
       "state_id": "game.level-praise",
       "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11-swirl",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11-swirl-col",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-16-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-16",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-16-fall",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map-garden-3",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map-garden-4",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-16-goal-card.en",
+      "fixture_id": "english"
     }
   ]
 }

@@ -797,7 +797,7 @@
     '<g class="fx-root" stroke="#7A4A22" stroke-width="1.6"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
     '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
     '<path class="fx-rift" pathLength="1" stroke="#2A2622" stroke-width="2.6" d="M52 6l-6 18 9 10-12 16 8 12-7 14 5 14"/></svg>';
-  BG.MOTION = { /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700,
+  BG.MOTION = { /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700,
     card: 2000, cardIn: 250, cardOut: 300, cardPraise: 350 };
   BG.fx = {
     reduced: function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); },
@@ -831,12 +831,13 @@
       });
     },
     /* (3) Linia jednego koloru: złoty błysk przesuwa się wzdłuż linii; 600 ms (jeden błysk na linię). Korekta Q366 (Lider): bez plakietki „+500” po ruchu — premię pokazuje karta 3. */
-    sweep: function (board, line, S, reduced) {
+    sweep: function (board, line, S, reduced, cls, ms) {
       var g = board.geo, pitch = g.cell + g.gap, start = g.pad + g.gap, len = 8 * g.cell + 7 * g.gap;
       var box = line.kind === 'row' ? { left: start, top: start + line.index * pitch, width: len, height: g.cell } : { left: start + line.index * pitch, top: start, width: g.cell, height: len };
+      ms = ms || BG.MOTION.mono;
       if (!reduced) {
-        var sw = h('div', { 'class': 'fx-sweep is-' + line.kind, style: { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px', animationDuration: BG.MOTION.mono + 'ms' } });
-        board.fx.append(sw); setTimeout(function () { sw.remove(); }, BG.MOTION.mono + 40);
+        var sw = h('div', { 'class': (cls || 'fx-sweep') + ' is-' + line.kind, style: { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px', animationDuration: ms + 'ms' } });
+        board.fx.append(sw); setTimeout(function () { sw.remove(); }, ms + 40);
       }
     },
     /* r9: kruszenie cegły i pękniętego Kamienia — kopia przeszkody zapada się, 7 okruchów w jej kolorze opada; 520 ms (reduced: zanik 150 ms). */
@@ -853,6 +854,62 @@
           board.fx.append(bit); (function (x) { setTimeout(function () { x.remove(); }, 680); })(bit);
         }
       });
+    },
+    /* r10 (Q-N4-45…47): zasada poziomu po zbiciu linii. Wywołanie po animacji linii i postoju (BG.MOTION.ruleHold ≥ 500 ms).
+       Wir: nad każdym zmienianym kaflem kopia starego koloru obraca się i znika, a kafel w nowym kolorze wkręca się w tym samym kierunku
+       (zgodnie ze wskazówkami zegara, jak koło kolorów); nad rzędem albo kolumną zmian przelatuje fala wody. Razem BG.MOTION.swirl (700 ms).
+       Opadanie: ogniwo łańcucha = kafle osuwają się (przyspieszając, 160 ms + 90 ms na rząd, najwyżej 520 ms), lekkie odbicie, postój 150 ms,
+       zbicie nowej linii (rozkwit 450 ms, ożywienie ziemi, kruszenie); następne ogniwo po 250 ms. Ogniwo ≤ 1,2 s.
+       reduced-motion: każdy krok to przenikanie 150 ms bez ruchu. done() po końcu całej zasady. */
+    rule: function (board, rule, reduced, done, finalBoard) {
+      var M = BG.MOTION;
+      /* r10 P1 (Reprezentant 2026-12-17): każdy kafel Wiru obraca się sam — pierwsza połowa obrotu w starym kolorze, druga w nowym (kolor zmienia się
+         w połowie, 350 ms), wokół kafla rozchodzi się krąg wody; bez pasów nad rzędem. Pod kaflami w czasie obrotu pole bez kwiatu (ziemia widoczna). */
+      if (rule.swirl && rule.swirl.length) {
+        if (reduced) { board.render(finalBoard, {}); rule.swirl.forEach(function (c) { BG.fx.fade(board.cells[c.i]); }); setTimeout(done, M.fade); return; }
+        var under = finalBoard.slice(), half = M.swirl / 2, made = [];
+        rule.swirl.forEach(function (c) { under[c.i] = null; });
+        board.render(under, {});
+        rule.swirl.forEach(function (c) {
+          var b = board.cellBox(c.i), box = { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px' };
+          var ring = h('div', { 'class': 'fx-ring', style: Object.assign({ animationDuration: (M.swirl - 100) + 'ms' }, box) });
+          var a = h('div', { 'class': 'bg-cell fx-tile fx-swirl-a', 'data-variant': 'filled', 'data-color': c.from, style: Object.assign({ animationDuration: half + 'ms' }, box) });
+          var z = h('div', { 'class': 'bg-cell fx-tile fx-swirl-b', 'data-variant': 'filled', 'data-color': c.to, style: Object.assign({ animationDuration: half + 'ms', animationDelay: half + 'ms' }, box) });
+          board.fx.append(ring, a, z); made.push(ring, a, z);
+        });
+        setTimeout(function () { board.render(finalBoard, {}); made.forEach(function (e) { e.remove(); }); done(); }, M.swirl);
+        return;
+      }
+      var chain = rule.chain || [], k = 0;
+      function link() {
+        if (k >= chain.length) { done(); return; }
+        var st = chain[k++], fallMs = reduced ? M.fade : Math.min(520, 160 + 90 * Math.max.apply(null, st.moves.map(function (m) { return m.rows; }).concat([1])));
+        /* r10 P4: w czasie spadku pola docelowe są puste (ziemia albo trawa widoczna), bez ukrywania pola — dawniej mignięcie ciemnego pasa. */
+        if (reduced) { board.render(st.boardFallen, {}); st.moves.forEach(function (m) { BG.fx.fade(board.cells[m.to]); }); }
+        else {
+          var under = st.boardFallen.slice(), falling = [];
+          st.moves.forEach(function (m) { under[m.to] = null; });
+          board.render(under, {});
+          st.moves.forEach(function (m) {
+            var a = board.cellBox(m.from), z = board.cellBox(m.to);
+            var t = h('div', { 'class': 'bg-cell fx-tile fx-fall', 'data-variant': 'filled', 'data-color': m.v, style: { left: a.x + 'px', top: a.y + 'px', width: a.s + 'px', height: a.s + 'px', '--cell': a.s + 'px', '--dy': (z.y - a.y) + 'px', animationDuration: fallMs + 'ms' } });
+            board.fx.append(t); falling.push(t);
+          });
+          setTimeout(function () { board.render(st.boardFallen, {}); falling.forEach(function (t) { t.remove(); }); st.moves.forEach(function (m) { BG.fx.play(board.cells[m.to], 'fx-land', 160); }); }, fallMs);
+        }
+        var t1 = fallMs + (reduced ? 0 : 150 + 160);
+        setTimeout(function () {
+          if (!st.lines.length) { setTimeout(link, reduced ? 0 : 250); return; }
+          board.render(st.boardAfter, {});
+          var flowers = st.clearedCells.filter(function (i) { return R.isColor(st.boardFallen[i]); });
+          if (flowers.length) BG.fx.bloom(board, flowers, function (i) { return st.boardFallen[i]; }, reduced);
+          if (st.crumbled.length) BG.fx.crumble(board, st.crumbled, function (i) { return st.boardFallen[i]; }, reduced);
+          if (st.greened.length) BG.fx.green(board, st.greened, reduced);
+          if (!reduced) st.lines.forEach(function (l) { BG.fx.sweep(board, l, null, false, 'fx-chain', M.bloom); });
+          setTimeout(link, (reduced ? M.fade : M.bloom) + (reduced ? 0 : 250));
+        }, t1);
+      }
+      link();
     },
     /* r9: zielenienie — trawa wyrasta na polu ziemi od środka (500 ms), po rozkwicie czyszczonych pól (start 250 ms po ruchu). */
     green: function (board, indices, reduced) {
@@ -1293,7 +1350,7 @@
     var busy = false, drag = null;
     /* r8.6: emptyHold — pauza Pustej grządki trwa; razem z kolejką kart i krokiem końca daje game.locked (pauza nieaktywna).
        Q565: zwykłe położenie klocka bez karty nie blokuje pauzy (osiadanie, rozkwit i błysk z pauzą aktywną). */
-    var emptyHold = false;
+    var emptyHold = false, ruleHold = false; /* r10: ruleHold — trwa animacja zasady poziomu (Wir, Opadanie) */
     /* r7.3: w pasku zostaje tylko Podlewanie; punkty ruchu są w karcie ruchu (o.card: { host, place(el) }; bez o.card karta stoi pod paskiem). */
     var comboHost = h('div', { 'class': 'bg-strip-left' }), pointsHost = h('div', { 'class': 'bg-strip-right' });
     strip.replaceChildren(comboHost, pointsHost);
@@ -1566,7 +1623,19 @@
       x = x || {};
       var mv = res.move, before = st.score;
       st = res.state;
-      board.render(st.board, {});
+      /* r10: zasada poziomu (Wir, Opadanie) — plansza najpierw w stanie po zbiciu linii gracza, zasada po animacji linii i postoju. */
+      var ruleNow = mv.rule && ((mv.rule.swirl && mv.rule.swirl.length) || (mv.rule.chain && mv.rule.chain.length)) ? mv.rule : null;
+      var preRule = null;
+      if (ruleNow) {
+        if (ruleNow.chain.length) preRule = ruleNow.chain[0].boardBefore;
+        else { preRule = st.board.slice(); ruleNow.swirl.forEach(function (c) { preRule[c.i] = c.from; }); }
+      }
+      board.render(preRule && o.animate ? preRule : st.board, {});
+      if (ruleNow && o.animate) {
+        ruleHold = true;
+        setTimeout(function () { BG.fx.rule(board, ruleNow, reduced, function () { board.render(st.board, {}); ruleHold = false; reportStuck(); }, st.board); },
+          (reduced ? BG.MOTION.fade : (o.onLevelCheck ? BG.MOTION.lineLevel : BG.MOTION.bloom)) + BG.MOTION.ruleHold);
+      }
       tray.render(st.tray, makePiece);
       var anim = !!o.animate;
       var emptyPts = mv.points.empty || 0;
@@ -1638,7 +1707,7 @@
     /* r8.6, Q565: locked — pauza nieaktywna od położenia klocka, po którym przychodzi karta (kolejka startuje w commit() od razu, więc
        także animacja tego ruchu), do końca kolejki kart; karta stałej klatki stanu; pauza Pustej grządki; od ruchu kończącego grę (busy).
        Położenie klocka bez karty pauzy nie blokuje. */
-    function locked() { return busy || running || queue.length > 0 || emptyHold || !!(cardNow && cardNow.el.parentNode); }
+    function locked() { return busy || running || queue.length > 0 || emptyHold || ruleHold || !!(cardNow && cardNow.el.parentNode); }
     return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, playMove: playMove, layout: relayout, addCan: addCan, comboEl: function () { return comboHost; }, canEl: function () { return canBtn; }, aim: function (on) { setAim(on); } };
   };
 

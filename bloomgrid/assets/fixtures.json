@@ -196,6 +196,10 @@
     "novelty_brick": "Korzenie kwitnącej rabaty kruszą stary gruz.",
     "novelty_stone_name": "Kamień",
     "novelty_stone": "Korzenie kwitnącej rabaty kruszą stary gruz. Kamień najpierw pęka.",
+    "novelty_swirl_name": "Wir",
+    "novelty_swirl": "Po każdej rabacie kwiaty tuż obok niej zmieniają kolor na następny w kole.",
+    "novelty_fall_name": "Opadanie",
+    "novelty_fall": "Gdy zakwitnie rząd, kwiaty nad nim opadają. Może zakwitnąć następny rząd.",
     "win_title": "Poziom {n} ukończony!",
     "next": "Dalej",
     "again": "Jeszcze raz",
@@ -3836,6 +3840,290 @@
       "row": 3,
       "col": 2
      }
+    },
+    "game.level-11-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1111,
+     "goalCard": true
+    },
+    "game.level-11": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1111,
+     "board": [
+      "........",
+      "........",
+      "........",
+      ".sp..ld.",
+      "...pslbd",
+      "lp.ds.b.",
+      "........",
+      "..d....."
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6
+    },
+    "game.level-11-swirl": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1111,
+     "board": [
+      "........",
+      "........",
+      "........",
+      ".sp..ld.",
+      "...pslbd",
+      "lp.ds.b.",
+      "........",
+      "..d....."
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 4,
+      "col": 0
+     }
+    },
+    "game.level-11-swirl-col": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1112,
+     "board": [
+      "..l.....",
+      "..p..s..",
+      ".d...b..",
+      ".b.l.p..",
+      "..sp....",
+      "...s.l..",
+      "..dbp...",
+      "...l...."
+     ],
+     "tray": [
+      {
+       "shape": "line3-v",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "leaf"
+      },
+      {
+       "shape": "l4-a",
+       "color": "poppy"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 0,
+      "col": 3
+     }
+    },
+    "game.level-16-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 16,
+     "seed": 1616,
+     "goalCard": true
+    },
+    "game.level-16": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 16,
+     "seed": 1616,
+     "board": [
+      "........",
+      "........",
+      "......l.",
+      "...s..d.",
+      "......B.",
+      "ppl.dsbl",
+      "...lbdsp",
+      "sd.lp.bd"
+     ],
+     "ground": [
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "ssssssss",
+      "ssssssss"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "poppy"
+      },
+      {
+       "shape": "square2",
+       "color": "leaf"
+      },
+      {
+       "shape": "l4-a",
+       "color": "sun"
+      }
+     ],
+     "placed": 8
+    },
+    "game.level-16-fall": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 16,
+     "seed": 1616,
+     "board": [
+      "........",
+      "........",
+      "......l.",
+      "...s..d.",
+      "......B.",
+      "ppl.dsbl",
+      "...lbdsp",
+      "sd.lp.bd"
+     ],
+     "ground": [
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "ssssssss",
+      "ssssssss"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "poppy"
+      },
+      {
+       "shape": "square2",
+       "color": "leaf"
+      },
+      {
+       "shape": "l4-a",
+       "color": "sun"
+      }
+     ],
+     "placed": 8,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 6,
+      "col": 0
+     }
+    },
+    "journey.level-map-garden-3": {
+     "screen": "map",
+     "records": {
+      "daily": 298
+     },
+     "levels": {
+      "current": 11,
+      "max": 20,
+      "ratings": {
+       "1": 1,
+       "2": 1,
+       "3": 1,
+       "4": 1,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
+       "9": 1,
+       "10": 1
+      }
+     }
+    },
+    "journey.level-map-garden-4": {
+     "screen": "map",
+     "records": {
+      "daily": 298
+     },
+     "levels": {
+      "current": 16,
+      "max": 20,
+      "ratings": {
+       "1": 1,
+       "2": 1,
+       "3": 1,
+       "4": 1,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
+       "9": 1,
+       "10": 1,
+       "11": 1,
+       "12": 1,
+       "13": 1,
+       "14": 1,
+       "15": 1
+      }
+     }
     }
    },
    "catalog": {
@@ -4069,6 +4357,10 @@
     "novelty_brick": "Roots of a blooming bed break up old rubble.",
     "novelty_stone_name": "Stone",
     "novelty_stone": "Roots of a blooming bed break up old rubble. A Stone cracks first.",
+    "novelty_swirl_name": "Whirl",
+    "novelty_swirl": "After each bed, the flowers right next to it turn to the next colour on the wheel.",
+    "novelty_fall_name": "Falling",
+    "novelty_fall": "When a row blooms, the flowers above it fall down. The next row may bloom.",
     "win_title": "Level {n} complete!",
     "next": "Next",
     "again": "Try again",
@@ -4631,6 +4923,28 @@
        "6": 2
       }
      }
+    },
+    "game.level-11-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1111,
+     "goalCard": true
+    },
+    "game.level-16-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 16,
+     "seed": 1616,
+     "goalCard": true
     }
    },
    "catalog": {

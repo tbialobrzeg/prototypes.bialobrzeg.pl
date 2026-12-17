@@ -1377,3 +1377,27 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 
 /* r9.8: ilustracje przeszkód na karcie nowości z tym samym cieniem co przeszkoda na planszy. */
 .bg-goalcard-new img{filter:drop-shadow(0 2px 1.5px rgba(10,4,0,.55)) drop-shadow(0 0 1px rgba(10,4,0,.5))}
+
+/* ===== r10: zasady etapu 2 (Q-N4-45…47) — Wir i Opadanie ===== */
+/* Wir (r10 P1): kafel obraca się sam — pierwsza połowa obrotu w starym kolorze (0→180°), druga w nowym (180→360°); krąg wody wokół kafla. */
+.fx-tile.fx-swirl-a{animation:fx-swirl-a ease-in forwards}
+@keyframes fx-swirl-a{0%{transform:rotate(0) scale(1);opacity:1}99%{transform:rotate(178deg) scale(.82);opacity:1}100%{transform:rotate(180deg) scale(.82);opacity:0}}
+.fx-tile.fx-swirl-b{animation:fx-swirl-b ease-out forwards}
+@keyframes fx-swirl-b{0%{transform:rotate(180deg) scale(.82);opacity:1}100%{transform:rotate(360deg) scale(1);opacity:1}}
+.fx-tile.fx-swirl-b{opacity:0}
+.fx-ring{position:absolute;border-radius:50%;border:3px solid rgba(190,236,255,.95);box-shadow:0 0 10px 2px rgba(120,205,255,.6),inset 0 0 8px rgba(160,225,255,.5);animation:fx-ring ease-out forwards;pointer-events:none}
+@keyframes fx-ring{0%{transform:scale(.55);opacity:0}20%{opacity:1}100%{transform:scale(1.55);opacity:0}}
+/* Opadanie: kafel spada przyspieszając, ląduje z lekkim ugięciem; zbicie rzędu z łańcucha ma złotą poświatę rzędu. */
+.fx-tile.fx-fall{animation:fx-fall cubic-bezier(.5,0,.9,.5) forwards}
+@keyframes fx-fall{from{transform:translateY(0)}to{transform:translateY(var(--dy))}}
+.bg-cell.fx-land{animation:fx-land ease-out;transform-origin:50% 100%}
+@keyframes fx-land{0%{transform:scaleY(.84)}100%{transform:none}}
+.fx-chain{position:absolute;border-radius:10px;box-shadow:0 0 0 3px rgba(255,230,140,.95),0 0 20px 6px rgba(255,214,90,.6);animation:fx-chain ease-out forwards}
+@keyframes fx-chain{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx-tile.fx-swirl-a,.fx-tile.fx-swirl-b,.fx-ring,.fx-tile.fx-fall,.bg-cell.fx-land,.fx-chain{animation-duration:150ms}}
+/* Ikony nowości Wiru i Opadania (r10 P3): prawdziwe kafle gry (component.cell, malowane webp) na malowanym tle wody / szklarni. */
+.bg-nov-art{position:relative;border-radius:10px;overflow:hidden}
+.bg-nov-art .bg-cell{position:absolute;width:var(--cell);height:var(--cell);margin:0}
+.bg-nov-art svg{position:absolute;inset:0;width:100%;height:100%}
+.bg-nov-art.is-swirl{background:radial-gradient(circle at 38% 30%,#8FE0F5 0%,#3DA9D3 42%,#1D6E98 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(8,50,80,.45)}
+.bg-nov-art.is-fall{background:radial-gradient(circle at 50% 25%,#7A5A3E 0%,#4A2F1C 55%,#2C1A0E 100%);box-shadow:inset 0 2px 3px rgba(255,235,200,.35),inset 0 -3px 5px rgba(0,0,0,.45)}

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — katalog komponentów r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r9919">
-<script src="assets/bloomgrid-rules.js?v=r9919"></script>
-<script src="assets/bloomgrid-ui.js?v=r9919"></script>
-<script src="assets/bloomgrid-levels.js?v=r9919"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r10">
+<script src="assets/bloomgrid-rules.js?v=r10"></script>
+<script src="assets/bloomgrid-ui.js?v=r10"></script>
+<script src="assets/bloomgrid-levels.js?v=r10"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -176,10 +176,10 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
         [goal(1, null, 'poziom 1', 'bez worka'), goal(2, null, 'poziom 2', 'ożywienie ziemi, worek 19'), goal(5, function (st) { st.goal = { kind: 'empty', tiles: st.board.filter(function (v) { return v !== null && v !== 'void'; }).length }; }, 'Pusta grządka', 'wariant celu; r9.9: w etapie 1 bez poziomu (Q-BLG136-3)'), goal(5, null, 'poziom 5', 'ożywienie ziemi pod kaflami, worek 13'), goal(8, null, 'poziom 8', 'mak i chaber'), goal(7, function (st) { st.bag.placed = 29; }, 'worek ≤ 5', 'wariant low'), goal(2, null, 'położenie klocka', '„−1” nad workiem (klatka)', 0.45)]));
       var card = function (n) { var st = lstate(n); var gc = BG.levelGoalCard({ S: S, data: BGRules.levelData(n), goal: st.goal, seeds: st.bag.size, still: true }); return box(gc.el, 360, 440); };
       root.append(section('component.level-goal-card', 'Karta celu (r9, Q-N4-3)',
-        'Na początku każdej próby nad planszą: „Poziom n”, ikona i tekst celu, worek nasion, w poziomach 3, 6, 7 i 9 wiersz „' + S.novelty_head + '” (kształt, kolor, cegła, Kamień). Karta okna <a href="#component.panel">component.panel</a>.',
+        'Na początku każdej próby nad planszą: „Poziom n”, ikona i tekst celu, worek nasion, w poziomach 3, 6, 7 i 9 wiersz „' + S.novelty_head + '” (kształt, kolor, cegła, Kamień), a od r10 w poziomach 11 i 16 zasady etapu 2 (Wir, Opadanie; nowość <code>swirl</code>, <code>fall</code>). Karta okna <a href="#component.panel">component.panel</a>.',
         [['Czas', 'r9.9.18 (Tomasz 2026-12-17, Reprezentant): każda karta (<code>plain</code>, <code>story</code> na poziomie 1, <code>novelty</code> na poziomach 3, 6, 7 i 9) czeka na jedyny przycisk „' + S.card_start + '” (<code>element.game.level-goal-card.start</code>, component.button primary, fokus po pokazaniu); nie znika sama (dawniej 2,5 s) ani stuknięciem w tło; bez wskazówki „' + S.card_tap + '”. Przy zamknięciu ikona celu przelatuje do licznika w nagłówku.'],
          ['Interakcja', table(['element', 'action', 'expected_effect'], [['„' + S.card_start + '” (<code>element.game.level-goal-card.start</code>, <code>interaction.game.level-goal-card.start</code>; r9.9.18 zastępuje <code>.next</code> „' + S.next + '”)', 'tap / Enter / spacja', 'karta znika, ikona leci do <code>element.game.level-goal</code>, gra przyjmuje ruchy; stuknięcie w tło i Esc nic nie robią']])],
-         ['Stany', '<code>game.level-goal-card</code>, <code>game.level-goal-card.en</code>, <code>game.level-goal-card-novelty</code>, <code>game.level-goal-card-colors</code>.']],
+         ['Stany', '<code>game.level-goal-card</code>, <code>game.level-goal-card.en</code>, <code>game.level-goal-card-novelty</code>, <code>game.level-goal-card-colors</code>, r10: <code>game.level-11-goal-card</code>, <code>game.level-16-goal-card</code> (i <code>.en</code>); ruch z zasadą: <code>game.level-11-swirl</code>, <code>game.level-16-fall</code>.']],
         [spm('poziom 2', 'zwykła, „' + S.card_start + '”', card(2)), spm('poziom 1', 'historia, „' + S.card_start + '”', card(1)), spm('poziom 7', 'nowość: cegła, „' + S.card_start + '”', card(7)), spm('poziom 9', 'nowość: Kamień, „' + S.next + '”', card(9))]));
       var res = function (o) { return box(BG.levelResult(Object.assign({ S: S, loc: loc, row: false, onAgain: function () {}, onMap: function () {}, onNext: function () {} }, o)), 360, 560); };
       var pr7 = function (left) { var st = lstate(7, function (x) { x.got.green = 20 - left; }); return BGRules.goalProgress(st); };

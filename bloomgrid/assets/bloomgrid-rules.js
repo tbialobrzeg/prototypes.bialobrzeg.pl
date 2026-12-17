@@ -172,9 +172,95 @@
     if (ground) s2.ground = ground;
     if (bag) s2.bag = bag;
     if (state.goal) { s2.goal = state.goal; s2.got = addGot(state.got, greened.length, colorCount); }
+    /* r10 (etap 2, Q-N4-45…47, Tomasz 2026-12-17 „dokladnie tak”): zasada poziomu po zbiciu linii — Wir (ogród 3) albo Opadanie (ogród 4). */
+    var ruleOut = null, ld = opts && opts.levelN ? levelData(opts.levelN) : null;
+    if (ld && ld.rule && a.lines.length) {
+      ruleOut = applyRule(ld.rule, board, s2.ground || null, a.lines);
+      if (ruleOut.flowers) { s2.score = Math.min(9999999, s2.score + ruleOut.flowers); pts.flowers += ruleOut.flowers; pts.total = pts.flowers; }
+      if (state.goal) s2.got = addGot(s2.got, ruleOut.greened, ruleOut.colorCount);
+      if (ruleOut.lines) { /* linie łańcucha liczą się do Podlewania jak kolejne linie tego samego ruchu (Reprezentant 2026-12-17) */
+        var dsum = (s2.drops || 0) + ruleOut.lines, dfull = Math.floor(dsum / 3);
+        if (opts && opts.cans) { var cg = Math.min(dfull, CANS_MAX - s2.cans); s2.cans += cg; cansGain += cg; }
+        pts.dropsGain += ruleOut.lines; pts.fullCount += dfull; s2.drops = dsum % 3; pts.dropsAfter = s2.drops;
+      }
+    }
     s2.over = isOver(board, tray) && !(opts && opts.cans && cans > 0);
     pts.cansGain = cansGain; pts.emptyCan = emptyCan;
-    return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, dealtSlot: dealtSlot, placedBoard: a.next, crumbled: crumbled, cracked: cracked, greened: greened } };
+    return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, dealtSlot: dealtSlot, placedBoard: a.next, crumbled: crumbled, cracked: cracked, greened: greened, rule: ruleOut } };
+  }
+
+  /* ===== r10: zasady etapu 2 (Q-N4-45…47; warunki Reprezentanta 2026-12-17) =====
+     Wir (ogród 3 „Staw z liliami”): po zbiciu linii każdy kafel kwiatu w rzędach albo kolumnach sąsiadujących ze zbitą linią (poza polami
+     zbitych linii) przechodzi na następny kolor koła poppy → sun → leaf → drop → berry → poppy (kolor razem z kształtem kwiatu); stały kierunek,
+     bez losowania; kafel przy dwóch liniach zmienia się raz. Cegły, Kamienie i ziemia bez zmian. Wir nie zbija linii (zmiana koloru nie zmienia
+     zajętości pól). Opadanie (ogród 4 „Szklarnia o zmroku”): tylko po zbiciu rzędu kafle nad zwolnionym polem osuwają się w kolumnie do
+     najniższego zwolnionego pola rzędu; cegły, Kamienie i pola spoza kształtu stoją i zatrzymują kafle nad sobą; ziemia (warstwa terenu) stoi.
+     Po osunięciu gra znów sprawdza linie: pełne linie zbija jak zwykle (ogniwo łańcucha), a zbite rzędy znów dają Opadanie (najwyżej 8 ogniw). */
+  var WHEEL = ['poppy', 'sun', 'leaf', 'drop', 'berry'];
+  function wheelNext(c) { return WHEEL[(WHEEL.indexOf(c) + 1) % WHEEL.length]; }
+  function swirl(board, lines) {
+    var cl = {}, hit = {};
+    lines.forEach(function (l) { l.cells.forEach(function (i) { cl[i] = true; }); });
+    lines.forEach(function (l) {
+      [l.index - 1, l.index + 1].forEach(function (k) {
+        if (k < 0 || k >= N) return;
+        for (var t = 0; t < N; t++) { var i = l.kind === 'row' ? k * N + t : t * N + k; if (!cl[i] && isColor(board[i]) && !hit[i]) hit[i] = { kind: l.kind, index: k }; }
+      });
+    });
+    return Object.keys(hit).map(Number).sort(function (a, b) { return a - b; }).map(function (i) { var f = board[i], to = wheelNext(f); board[i] = to; return { i: i, from: f, to: to, line: hit[i] }; });
+  }
+  function fall(board, freedRows) {
+    var moves = [];
+    for (var x = 0; x < N; x++) {
+      var y = N - 1;
+      while (y >= 0) {
+        var end = y;
+        while (y >= 0 && !(OBST[board[y * N + x]] || board[y * N + x] === 'void')) y--;
+        var top = y + 1, low = -1;
+        for (var r = top; r <= end; r++) if (freedRows[r]) low = r;
+        if (low >= 0) {
+          var tiles = [];
+          for (r = low; r >= top; r--) if (board[r * N + x] !== null) tiles.push({ r: r, v: board[r * N + x] });
+          for (r = top; r <= low; r++) board[r * N + x] = null;
+          tiles.forEach(function (t, k) { var to = low - k; board[to * N + x] = t.v; if (to !== t.r) moves.push({ from: t.r * N + x, to: to * N + x, v: t.v, rows: to - t.r }); });
+        }
+        y--;
+      }
+    }
+    return moves;
+  }
+  function fullLines(board) {
+    var lines = [], x, y, real = function (i) { return board[i] !== 'void'; };
+    for (y = 0; y < N; y++) { var row = []; for (x = 0; x < N; x++) row.push(y * N + x); row = row.filter(real); if (row.length && row.every(function (i) { return board[i] !== null; })) lines.push({ kind: 'row', index: y, cells: row }); }
+    for (x = 0; x < N; x++) { var col = []; for (y = 0; y < N; y++) col.push(y * N + x); col = col.filter(real); if (col.length && col.every(function (i) { return board[i] !== null; })) lines.push({ kind: 'col', index: x, cells: col }); }
+    lines.forEach(function (l) { l.mono = isColor(board[l.cells[0]]) && l.cells.every(function (i) { return board[i] === board[l.cells[0]]; }); });
+    return lines;
+  }
+  function applyRule(rule, board, ground, lines) {
+    var out = { rule: rule, swirl: [], chain: [], flowers: 0, lines: 0, greened: 0, colorCount: {} };
+    if (rule === 'swirl') { out.swirl = swirl(board, lines); return out; }
+    if (rule !== 'fall') return out;
+    var freed = {}; lines.forEach(function (l) { if (l.kind === 'row') freed[l.index] = true; });
+    for (var link = 0; link < 8 && Object.keys(freed).length; link++) {
+      var before = board.slice(), moves = fall(board, freed);
+      var ls = moves.length ? fullLines(board) : [];
+      var step = { moves: moves, boardBefore: before, boardFallen: board.slice(), lines: ls, clearedCells: [], crumbled: [], cracked: [], greened: [] };
+      freed = {};
+      if (ls.length) {
+        var cl = {}; ls.forEach(function (l) { l.cells.forEach(function (i) { cl[i] = true; }); if (l.kind === 'row') freed[l.index] = true; });
+        Object.keys(cl).forEach(function (k) {
+          var i = +k, v = board[i];
+          if (v === 'stone') { board[i] = 'stone-cracked'; step.cracked.push(i); }
+          else { if (OBST[v]) step.crumbled.push(i); if (isColor(v)) out.colorCount[v] = (out.colorCount[v] || 0) + 1; board[i] = null; }
+          if (ground && ground[i] === 'soil') { ground[i] = 'grass'; step.greened.push(i); }
+        });
+        step.clearedCells = Object.keys(cl).map(Number);
+        out.flowers += step.clearedCells.length; out.lines += ls.length; out.greened += step.greened.length;
+      }
+      step.boardAfter = board.slice();
+      if (moves.length) out.chain.push(step);
+    }
+    return out;
   }
 
   /* ===== r9: poziomy z celem, etap 1 (poziomy 1–10; Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10) =====
@@ -207,6 +293,12 @@
     lv(10, 'feast', { kind: 'green', n: 16 }, 13, ['x..xx..x', '........', '.ss..ss.', '..ssss..', 'ssssssss', 'x......x', 'xx....xx', 'xxx..xxx'],
       ['x..xx..x', '...BB...', '........', '.B....B.', '........', 'x......x', 'xx....xx', 'xxx..xxx'], { novelty: null })
   ];
+  /* r10 (etap 2, przykład do pokazu zasad — układy, cele i worki poziomów 11–20 ustali tabela poziomów etapu 2; założenie Lidera):
+     poziom 11 — Wprowadzenie ogrodu 3, nowość Wir, cel bukiet 14 jagód (Wir bez celu kolorowego byłby ozdobą — warunek Reprezentanta);
+     poziom 16 — Wprowadzenie ogrodu 4, nowość Opadanie, cel ziemi 16 pól (rzędy 6–7), dwie cegły zatrzymujące kafle. */
+  LEVELS[10] = lv(11, 'intro', { kind: 'color', colors: { berry: 14 } }, 24, E8, E8, { novelty: 'swirl', rule: 'swirl' });
+  LEVELS[15] = lv(16, 'intro', { kind: 'green', n: 16 }, 24, ['........', '........', '........', '........', '........', '........', 'ssssssss', 'ssssssss'],
+    ['........', '........', '........', '........', '......B.', '........', '........', '.B......'], { novelty: 'fall', rule: 'fall' });
   /* Ziemia: 's'; pole spoza kształtu: 'x' w warstwie terenu i planszy. */
   function parseGround(rows) {
     var g = []; for (var i = 0; i < N * N; i++) { var c = (rows[Math.floor(i / N)] || '')[i % N]; g.push(c === 's' ? 'soil' : c === 'g' ? 'grass' : null); }
@@ -246,6 +338,6 @@
     N: N, COLORS: COLORS, SHAPES: SHAPES, shape: function (id) { return BY_ID[id]; },
     parseBoard: parseBoard, canPlace: canPlace, fitsAnywhere: fitsAnywhere, analyze: analyze,
     score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, FLOWERS_PER_LEVEL: FLOWERS_PER_LEVEL, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
-    LEVELS: LEVELS, levelData: levelData, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
+    LEVELS: LEVELS, levelData: levelData, applyRule: applyRule, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
   };
 })();

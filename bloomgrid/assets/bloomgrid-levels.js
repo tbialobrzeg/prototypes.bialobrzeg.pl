@@ -146,7 +146,10 @@
      r9.9.18 (Tomasz 2026-12-17 „cel znika sam, powinien być button start, bo znika za szybko”, Reprezentant): każda karta (plain, story, novelty)
      czeka na jedyny przycisk „Start” (element.game.level-goal-card.start, dawniej .next „Dalej”); bez 2,5 s i bez zamykania stuknięciem w tło. */
   BG.NOVELTY_ART = { shape: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2F140B"/><path d="M14 4h20v10h10v20H34v10H14V34H4V14h10z" fill="#6B5846" stroke="#E9C98E" stroke-width="2"/><path d="M14 20l4 3 1 5M30 26l4-2 2 4M22 36l3-2" stroke="#3A2C20" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
-    brick: '<img src="assets/levels/brick.svg?v=r93" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">' };
+    brick: '<img src="assets/levels/brick.svg?v=r93" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">',
+    /* r10 P3 (Reprezentant 2026-12-17): ikony z prawdziwych kafli gry (malowane webp) — Wir: pięć kafli w kolejności koła wokół strzałki zgodnej ze wskazówkami zegara na wodzie; Opadanie: kafel spada ze smugami nad rząd kafli. */
+    swirl: '<div class="bg-nov-art bg-small-tiles is-swirl"><svg viewBox="0 0 52 52"><path d="M26 19a7 7 0 1 1-6.66 4.84" fill="none" stroke="#0E3248" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 19a7 7 0 1 1-6.66 4.84" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.4 21.6l3.1 2.9 2.6-3.7" fill="none" stroke="#0E3248" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.4 21.6l3.1 2.9 2.6-3.7" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bg-cell" data-variant="filled" data-color="poppy" style="--cell:15px;left:18.5px;top:0.5px"></span><span class="bg-cell" data-variant="filled" data-color="sun" style="--cell:15px;left:35.6px;top:12.9px"></span><span class="bg-cell" data-variant="filled" data-color="leaf" style="--cell:15px;left:29.1px;top:33.1px"></span><span class="bg-cell" data-variant="filled" data-color="drop" style="--cell:15px;left:7.9px;top:33.1px"></span><span class="bg-cell" data-variant="filled" data-color="berry" style="--cell:15px;left:1.4px;top:12.9px"></span></div>',
+    fall: '<div class="bg-nov-art bg-small-tiles is-fall"><svg viewBox="0 0 52 52"><path d="M19 3v6M26 1.5v7M33 3v6" stroke="#F4E3B8" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/><path d="M20.5 26.5l5.5 5 5.5-5" fill="none" stroke="#2C1A0E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 26.5l5.5 5 5.5-5" fill="none" stroke="#FFE9A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bg-cell" data-variant="filled" data-color="drop" style="--cell:20px;left:16px;top:5px"></span><span class="bg-cell" data-variant="filled" data-color="sun" style="--cell:15px;left:2px;top:35px"></span><span class="bg-cell" data-variant="filled" data-color="poppy" style="--cell:15px;left:18.5px;top:35px"></span><span class="bg-cell" data-variant="filled" data-color="leaf" style="--cell:15px;left:35px;top:35px"></span></div>' };
   BG.levelGoalCard = function (o) {
     var S = o.S, d = o.data, goal = o.goal, p = 'element.game.level-goal-card';
     var items = goal.kind === 'color' ? Object.keys(goal.colors).map(function (c) { return { kind: 'color', color: c }; }) : [{ kind: goal.kind }];
@@ -289,7 +292,7 @@
      o: { S, world, GM, gardenIndex, progress: { current }, elementId } */
   BG.levelMapView = function (o) {
     var S = o.S, land = o.world.lands[0], g = land.gardens[o.gardenIndex], gm = o.GM[g.id], W = 1376, H = 768;
-    var soon = o.gardenIndex >= 2, base = o.gardenIndex * 5;
+    var soon = o.gardenIndex >= (o.progress.max || 10) / 5, base = o.gardenIndex * 5; /* r10: levels.max = 20 — ogrody 3 i 4 mają poziomy */
     var cam = h('div', { 'class': 'bg-lmap-cam', 'data-soon': soon ? 'true' : null, style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + g.img + ')' } });
     var blur = h('div', { 'class': 'bg-lmap-blur', 'aria-hidden': 'true', style: { backgroundImage: 'url(' + g.img + ')' } });
     var track = h('div', { 'class': 'bg-lmap-track' }, cam);
@@ -299,7 +302,7 @@
     var pins = [];
     gm.elements.slice(0, 5).forEach(function (e, k) {
       var n = base + k + 1, at = e.at, kind = soon ? 'soon' : n < o.progress.current ? 'done' : n === o.progress.current ? 'current' : 'future';
-      if (o.progress.current > 10 && !soon) kind = 'done';
+      if (o.progress.current > (o.progress.max || 10) && !soon) kind = 'done';
       if (kind === 'done') {
         var deco = h('span', { 'class': 'bg-lplace', 'data-variant': 'done', 'data-element-id': 'element.journey.done-' + n, role: 'img', 'aria-label': BG.fmt(S.pin_done_sr, { n: n }),
           style: { left: at[0] + 'px', top: at[1] + 'px' } }, h('span', { 'class': 'bg-lplace-f', html: BG.goldFlowerSVG() }), h('span', { 'class': 'bg-lplace-tick', html: DONE_TICK }));

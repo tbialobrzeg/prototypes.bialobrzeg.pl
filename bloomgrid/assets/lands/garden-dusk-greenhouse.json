@@ -7,11 +7,11 @@
   "exitThrough": [[442, 95], [442, 50]],
   "maxStopDistance": {"px2K": 80, "pxField": 40, "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)", "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."},
   "elements": [
-    {"n": 1, "name": "Klosze z rozsadą i świecami", "at": [1110, 600], "stop": [1090, 515], "branch": [1090, 515], "stopDistance2K": 54, "fog": [[1012, 645, 48, 42], [1062, 622, 30, 45], [1125, 590, 48, 58], [1205, 560, 55, 72], [1170, 648, 50, 35]]},
-    {"n": 2, "name": "Inspekt nocnych lewkonii", "at": [900, 430], "stop": [872, 315.5], "branch": [872, 315.5], "stopDistance2K": 53, "fog": [[900, 430, 135, 90]]},
-    {"n": 3, "name": "Stół ogrodnika z pelargoniami i latarnią", "at": [240, 585], "stop": [399.5, 510.5], "branch": [400, 450], "stopDistance2K": 61, "fog": [[215, 585, 112, 98], [335, 575, 45, 90]]},
-    {"n": 4, "name": "Paprocie i fiołki wokół poidełka ze świecami", "at": [465, 312], "stop": [559.5, 356], "branch": [582.5, 427.5], "stopDistance2K": 61, "fog": [[465, 312, 74, 72]]},
-    {"n": 5, "name": "Stara szklarnia pełna orchidei świecąca od środka", "at": [1090, 160], "stop": [977.5, 323.5], "branch": [977.5, 323.5], "stopDistance2K": 30, "fog": [[1095, 140, 215, 140], [1060, 280, 140, 35]]}
+    {"n": 1, "name": "Klosze z rozsadą i świecami", "at": [1110, 600], "stop": [1090, 515], "stand": [1090, 515], "branch": [1090, 515], "stopDistance2K": 54, "fog": [[1012, 645, 48, 42], [1062, 622, 30, 45], [1125, 590, 48, 58], [1205, 560, 55, 72], [1170, 648, 50, 35]]},
+    {"n": 2, "name": "Inspekt nocnych lewkonii", "at": [900, 430], "stop": [872, 315.5], "stand": [872, 315.5], "branch": [872, 315.5], "stopDistance2K": 53, "fog": [[900, 430, 135, 90]]},
+    {"n": 3, "name": "Stół ogrodnika z pelargoniami i latarnią", "at": [240, 585], "stop": [399.5, 510.5], "stand": [399.5, 510.5], "branch": [400, 450], "stopDistance2K": 61, "fog": [[215, 585, 112, 98], [335, 575, 45, 90]]},
+    {"n": 4, "name": "Paprocie i fiołki wokół poidełka ze świecami", "at": [465, 312], "stop": [559.5, 356], "stand": [559.5, 356], "branch": [582.5, 427.5], "stopDistance2K": 61, "fog": [[465, 312, 74, 72]]},
+    {"n": 5, "name": "Stara szklarnia pełna orchidei świecąca od środka", "at": [1090, 160], "stop": [977.5, 323.5], "stand": [1085, 415], "branch": [977.5, 323.5], "stopDistance2K": 30, "fog": [[1095, 140, 215, 140], [1060, 280, 140, 35]]}
   ],
   "occluders": [],
   "walk": {
