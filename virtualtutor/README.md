@@ -1,23 +1,58 @@
-# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2
+# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
-- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` (zaakceptowana).
-- **Brief:** `VT-DESIGNER-BRIEF-016` - nazwa produktu Timeless Talks i ekran powitalny ze sloganem.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
+- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` (zaakceptowana).
+- **Brief:** `VT-DESIGNER-BRIEF-017` - zgoda na rozmowy z modelem AI DeepSeek i okno „Prywatność” (`VT-PRIVACY-AI-CONSENT-001`).
 - **Standard:** minimalny manifest v3; paczka: 8 plików standardu + `assets/` (`fixtures.json`, `voice_help/*.png`, `tutors/*.webp`), razem 22 pliki.
 - **Status:** kandydat do odbioru, niezaakceptowany.
-- **Zakres R13-RC2:** nazwa widoczna `Timeless Talks` (wordmark `top-header`, treść zgód mikrofonu i rozpoznawania mowy, strona WWW: marka, pasek i znak podglądu aplikacji, zdania z nazwą, `aria-label`), nowy nagłówek i zdanie `welcome`. Bez nowych ani zmienionych ID, `id_migrations: []`. Zmiany układu wymuszone długością tekstu: miara `welcome-headline` 15 → 20 ch, rozmiar wordmarku na telefonach (18 / 15 px). Lista tekstów przed → po i uzasadnienia: `changelog.md`; układ: `responsive-spec.md` §5.1, §6 i sekcja „R13-RC2”.
+- **Zakres R14-RC1:** nowy komponent `privacy-notice` (warianty `consent` i `info`, jedna treść), nowe stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`, na `welcome` zdanie o AI z odnośnikiem `Prywatność`, „Dalej” na `ui-language-select` prowadzi do okna zgody. Dodane ID i kontrakty interakcji: `changelog.md`; układ: `responsive-spec.md` §5.24; katalog §14.
 
 ## Uruchomienie podglądu
 
-`python3 -m http.server 8765 --bind 127.0.0.1` w katalogu `prototype/`, potem `http://127.0.0.1:8765/index.html` (podgląd otwiera się na `ui-language-select`). Nie przez `file://`.
+`python3 -m http.server 8765 --bind 127.0.0.1` w katalogu `prototype/`, potem `http://127.0.0.1:8765/index.html` (podgląd otwiera się na `ui-language-select`; następny stan na liście to `privacy-consent`). Nie przez `file://`.
+
+Adresy nowych stanów: `index.html?mode=capture&state=privacy-consent&target=<target_id>` (oraz `privacy-info-over-chat`, `welcome-privacy-open`), dla wszystkich 5 targetów.
 
 ## Otwarte
 
-- **Nazwa pliku `VirtualTutor.dmg`** zostaje w tekście strony WWW (krok 1, tabela wersji, koniec `aria-label` pobrania), bo nazywa plik z atrybutu `download`, który brief zostawia poza zakresem. Zmieni się razem z decyzją o pobieraniu (App Store).
-- **Nagłówek i zdanie `welcome` w innych językach** (wymaganie: lokalizacja, wyróżniony odpowiednik „z wielkimi umysłami”) - prototyp pokazuje polski; miara 20 ch + `balance` jest wspólną regułą dla wszystkich języków.
-- Poprzednie otwarte punkty R13-RC1 (autonimy języków, teksty ekranu `ui-language`) bez zmian.
+- **Menu natywne macOS** (Timeless Talks → Prywatność…) nie jest rysowane (brief §3); `privacy-info-over-chat` pokazuje skutek wyboru pozycji menu.
+- **Teksty w innych językach** tłumaczy aplikacja; układ sprawdzony z każdym tekstem okna dłuższym o 40 % (przycisk zawsze widoczny, przewija się tylko treść).
+- Poprzednie otwarte punkty R13-RC2 (nazwa pliku `VirtualTutor.dmg` na stronie WWW, nagłówek `welcome` w innych językach) bez zmian.
 
-## Raport kontroli R13-RC2 (2026-12-16)
+## Raport kontroli R14-RC1 (2026-12-17)
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki (8 plików standardu + `assets/fixtures.json`, `assets/voice_help/*.png` ×2, `assets/tutors/*.webp` ×12); `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1`, `id_migrations: []`, 5 targetów bez zmian, 99 wpisów `states[]` (98 + `catalog`; +3 względem R13-RC2), każdy `fixture_id` istnieje (98 kluczy) | OK |
+| Zasoby z innych hostów (`http(s)://` w `src`/`href`/`url()`), `index.html` i `catalog.html` | 0 |
+| `<meta name="robots" content="noindex">` w `index.html` i `catalog.html` | OK |
+| Macierz capture: 98 stanów × 5 targetów, świeże otwarcie `index.html?mode=capture&state=…&target=…`: jeden nieinteraktywny `element.product-work-surface`, `data-prototype-ready="true"`, rozmiar = target, zgodny `data-prototype-state`, brak przewijania w bok (dokument i wnętrze okna), 0 błędów konsoli | **490/490**, 0 błędów |
+| ID względem R13-RC2 (zbiór `data-screen/state/component/element/interaction-id` i `data-testid` w DOM, 95 stanów × 5 targetów) | **470/475 identyczne**; 5 różnic = `welcome` na 5 targetach, tylko dodane: `welcome-privacy-note`, `welcome-privacy-link`, `privacy-notice[link]`, `welcome-privacy-open-press`; usuniętych 0 |
+| Wygląd chronionych stanów: DOM `product-surface` R14-RC1 vs R13-RC2 po usunięciu artefaktów runtime (numery szablonów, generowane klasy), mac-wide; prostokąty wszystkich `data-element-id` / `data-testid` na 5 targetach | DOM: **94/95 identyczne** (różni się tylko `welcome`); geometria: przesunięte tylko elementy `welcome` (hero wyśrodkowane: −25 px mac-wide, −30/−31 px telefony, −40 px galaxy-s20) |
+| Teksty okna i `welcome` vs brief §2 (dosłownie, `textContent` po renderze i źródło) | 13/13 zgodne; każdy punkt i zdanie w `index.html` raz (`PRIVACY_COPY`, jedno źródło obu wariantów) |
+| Interakcje (`mode=capture`, mac-wide i galaxy-s20): „Dalej” → okno zgody; okno `dialog` + `aria-modal`, fokus na oknie; `Esc` nie zamyka zgody; przycisk zgody `button` bez `aria-pressed`, nazwa dostępna = etykieta; Tab krąży w oknie; zgoda → widok identyczny z `welcome`; `Prywatność` → widok identyczny z `welcome-privacy-open`; `Zamknij` → `welcome` bez zmian; `Zamknij` i `Esc` nad rozmową → widok identyczny z `chat-idle` | **24/24** (12 × 2 targety), 0 błędów konsoli |
+| Kompletność kontraktów: każdy nowy `data-interaction-id` (3) ma wpis z `action` i `expected_effect` w katalogu §14 i w changelogu; zmieniony efekt `ui-language-continue-press` opisany w katalogu §13 | OK |
+| Przewijanie okna (tekst pl): mac-wide bez przewijania (karta 729 px consent / 721 px info); iphone-16, galaxy-s20 - wnętrze w obu wariantach; pixel-8 - tylko consent; iphone-16-pro-max - bez przewijania; przycisk w całości widoczny na 15/15 parach | OK |
+| Tekst okna dłuższy o 40 % (wszystkie punkty, tytuł, zdanie zgody), 5 targetów × 2 warianty | przewija się tylko wnętrze (mac-wide ok. 35 px), przycisk widoczny 10/10, brak przewijania w bok |
+| Kontrast nowych tekstów | zdanie na `welcome` 5,1:1; punkty 12,1:1; rada 11,1:1; zdanie zgody 7,1:1 |
+| `catalog.html`: wczytuje się, 0 błędów konsoli, brak przewijania w bok na 1440 i 360 px, nowa sekcja §14 `privacy-notice` (44 wpisy katalogu) | OK |
+| Pierwsze otwarcie podglądu (`index.html` bez parametrów): pobrania `index.html` z serwera (log serwera HTTP) | **1** (ramka: ten sam adres po `#`, z pamięci podręcznej) |
+| Łączny transfer pierwszego otwarcia (po gzip, jak na GitHub Pages) | **≈ 0,56 MB** (`index.html` 0,334 MB z 1,0 MB, zdjęcia i `voice_help` 0,22 MB, manifest i fixture 0,008 MB); limit 3 MB |
+| Czas pierwszego otwarcia przy 0,8 MB/s | **≈ 0,70 s** transferu (obliczony z rozmiarów po gzip) |
+| Przełączanie w podglądzie (mac-wide): 23 przełączenia, 14 różnych stanów (w tym `privacy-consent`, `welcome-privacy-open`, `privacy-info-over-chat`, `welcome`, `chat-idle`, `landing-default`), listą (12), strzałkami (6), zmianą profilu na 5 targetów (5) | w tym samym dokumencie, **0 nowych żądań do serwera** (log serwera: każdy plik pobrany raz, wszystkie przy pierwszym otwarciu), 15-85 ms (najdłuższy 85 ms) |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `privacy-consent`, mac-wide: okno 680 px nad rozmytym `welcome`, tytuł, 6 punktów z ikonami i wyróżniona rada mieszczą się bez przewijania; zdanie zgody po lewej, złoty przycisk po prawej, oba czytelne.
+- `privacy-consent`, galaxy-s20: arkusz od 12 px, tytuł wyśrodkowany, lista przewija się, stopka ze zdaniem zgody i przyciskiem na całą szerokość zawsze widoczna, cień stopki sygnalizuje dalszą treść.
+- `welcome`, mac-wide: zdanie o AI z odnośnikiem w jednym wierszu, 13 px, przygaszone pod „Zacznij rozmowę” - przycisk pozostaje jedynym mocnym elementem; galaxy-s20: zdanie w 3 wierszach, odnośnik w ostatnim.
+- `privacy-info-over-chat`, mac-wide: ta sama treść, w stopce tylko jasny „Zamknij” po prawej; rozmowa widoczna pod przyciemnieniem.
+- `welcome-privacy-open`, iphone-16: arkusz z przewijaną treścią i „Zamknij” na całą szerokość.
+- `catalog.html` §14, 1440 px: makiety consent (mac-wide), info (telefon) i odnośnika, specyfikacja i tabela kontraktów.
+
+**Nie sprawdzono:** podgląd na macOS z systemowymi krojami (środowisko projektowe użyło krojów przeglądarki: Instrument Serif/Sans z paczki); czytnik ekranu (VoiceOver) - sprawdzono tylko role, nazwy i kolejność fokusu w DOM; czas przy 0,8 MB/s obliczony, nie zmierzony z ograniczeniem łącza; pomiar na GitHub Pages - po publikacji.
+
+## Raport kontroli R13-RC2 (2026-12-16, poprzednia rewizja)
 
 | Kontrola | Wynik |
 | --- | --- |
@@ -140,7 +175,7 @@ Pisma: nagłówek powitania, karta korekty i dock sprawdzone z tymczasowo wstawi
 
 | Plik | Rola |
 | --- | --- |
-| `index.html` | Produkt (R13-RC1): 95 stanów (94 aplikacji + `landing-default`), tryby `capture` i `user_preview`; zawiera kod strony WWW do publikacji (wygląd Porcelana, treść jak w RC11 poza Amelią Earhart) |
+| `index.html` | Produkt (R14-RC1): 98 stanów (97 aplikacji + `landing-default`), tryby `capture` i `user_preview`; zawiera kod strony WWW do publikacji (wygląd Porcelana, treść jak w RC11 poza Amelią Earhart) |
 | `catalog.html` | Katalog komponentów (R13-RC1: 53 `component_id`, nowa sekcja §13 Język aplikacji); nowy wpis „Jakość głosu, głosy do pobrania i zgoda” w sekcji wyboru głosu |
 | `prototype-manifest.json` | Manifest v3; 96 wpisów `states[]` (z `catalog`) |
 | `responsive-spec.md` | Specyfikacja responsywności (nowy §5.21) |

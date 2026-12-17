@@ -1,4 +1,69 @@
-# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2
+# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1
+
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` (zaakceptowana) · **Status:** kandydat do odbioru, niezaakceptowany.
+- **Brief:** `VT-DESIGNER-BRIEF-017` (zgoda na rozmowy z modelem AI DeepSeek i okno „Prywatność”). Wymaganie: `VT-PRIVACY-AI-CONSENT-001`. Bramka pytań: brak pytań.
+
+## R14-RC1 (względem R13-RC2) - Prywatność i AI
+
+### Dodane stany (manifest, fixture)
+
+| `state_id` | `screen_id` | `fixture_id` | Co pokazuje |
+| --- | --- | --- | --- |
+| `privacy-consent` | `privacy-consent` | `fx-privacy-consent` | Pierwsze uruchomienie po wyborze języka: okno zgody (`privacy-notice[consent]`) nad przyciemnionym `welcome`. |
+| `privacy-info-over-chat` | `privacy-info` | `fx-privacy-info-over-chat` | Okno otwarte z menu aplikacji (Timeless Talks → Prywatność…) nad `chat-idle`, wariant `info`. |
+| `welcome-privacy-open` | `privacy-info` | `fx-welcome-privacy-open` | Okno otwarte odnośnikiem `Prywatność` z `welcome`, wariant `info`. |
+
+Fixture = dane `fx-welcome` / `fx-chat-idle` + `privacy` (`consent` | `info`) i `privacyConsented`. Manifest: 96 → 99 wpisów `states[]`; pozostałe wpisy i targety bez zmian.
+
+### Dodane ID
+
+- **Komponent (1):** `privacy-notice` (katalog §14, warianty `consent`, `info`; części `scroll`, `point: fact|advice`, `accept`, `close`, `link`).
+- **Ekrany (2):** `privacy-consent`, `privacy-info`.
+- **Okno:** `privacy-notice-layer`, `privacy-notice-scrim`, `privacy-notice`, `privacy-notice-body`, `privacy-notice-title`, `privacy-notice-points`, `privacy-notice-point-{ai|transfer|history|server|speech|sensitive}`, `privacy-notice-footer`, `privacy-consent-statement`, `privacy-consent-accept`, `privacy-notice-close`.
+- **`welcome`:** `welcome-privacy-note`, `welcome-privacy-link`.
+- **Interakcje (`data-interaction-id` w DOM, kontrakt w katalogu §14):**
+
+| `interaction_id` | Element | `action` | `expected_effect` |
+| --- | --- | --- | --- |
+| `privacy-consent-accept-press` | `privacy-consent-accept` | zgadza się (jednorazowa akcja, `button`) | Zgoda zapisana; okno znika, widać `welcome` (pierwsze uruchomienie). Okno zgody nie wraca. |
+| `privacy-notice-close-press` | `privacy-notice-close` | zamyka (również `Esc`) | Powrót do widoku, z którego otwarto okno, bez zmian: `privacy-info-over-chat` → `chat-idle`, `welcome-privacy-open` → `welcome`. |
+| `welcome-privacy-open-press` | `welcome-privacy-link` | otwiera okno | `welcome-privacy-open` (wariant `info` nad `welcome`). |
+
+### Zmienione
+
+- **`welcome`:** nowe zdanie „Tutor to model AI DeepSeek. Rozmowy są wysyłane do DeepSeek, nie zapisujemy ich.” z odnośnikiem `Prywatność` pod `welcome-start`. Pozostałe elementy bez zmian treści i ID; przesuwają się w górę o 25-40 px, bo hero jest wyśrodkowane w pionie (responsive-spec §5.24).
+- **`ui-language-continue-press` (zmiana efektu, ID bez zmian):** „Dalej” prowadzi teraz do okna zgody `privacy-consent`, gdy zgody nie zapisano (kolejność z briefu §2.1), a dopiero po zgodzie do `welcome`. Opis w katalogu §13 zaktualizowany.
+- **Bez zmian:** wszystkie pozostałe `screen_id`, `state_id`, `component_id`, `element_id`, `data-testid` i `data-interaction-id` (zbiór ID w DOM identyczny z R13-RC2 w 94 stanach × 5 targetów; w `welcome` tylko dodane ID). Usuniętych ID brak, `id_migrations: []`. API `window.VirtualTutorPrototype`, anchor `element.product-work-surface` i sposób przełączania podglądu bez zmian.
+
+### Treść
+
+Teksty dosłownie z briefu §2, bez dodanych nagłówków punktów. Jedno źródło dla obu wariantów: stała `PRIVACY_COPY` w `index.html` (tytuł, 6 punktów, zdanie zgody, etykiety, zdanie i odnośnik na `welcome`); każdy punkt i każde zdanie występuje w `index.html` dokładnie raz. W aplikacji: jeden zestaw kluczy ARB dla obu wariantów.
+
+### Decyzje wizualne i uzasadnienie
+
+1. **Okno nad przyciemnionym i rozmytym `welcome`, a nie osobny ekran.** Uczeń widzi, że to jeden krok przed startem, a po zgodzie okno znika i odsłania powitanie bez przeskoku (wzorzec arkuszy macOS i zgody Apple Intelligence → ChatGPT).
+2. **Jedna rodzina, dwa znaczenia rozróżnione stopką.** `consent`: zdanie zgody + złoty przycisk główny (ta sama oprawa co „Dalej” i „Zacznij rozmowę”, bo to krok podróży). `info`: jasny przycisk `Zamknij` z obrysem, bo to tylko zamknięcie informacji; uczeń nie pomyli czytania z ponownym wyrażeniem zgody.
+3. **Zgody nie da się pominąć.** Brak drugiego przycisku, `Esc` i kliknięcie tła nic nie robią, Tab krąży w oknie. Recenzenci App Store odrzucali zgody, które dało się przeoczyć.
+4. **Punkty z ikonami zamiast akapitu.** Sześć faktów ma po ikonie (AI, wysyłka, Mac, serwer, mikrofon, ostrzeżenie): uczeń skanuje, czego dotyczy każdy fakt, a tekst zostaje dosłowny. Ikony to dekoracja (aria-hidden), więc nie zmieniają treści.
+5. **Rada o danych wrażliwych wyróżniona.** To jedyne polecenie dla ucznia; ciepłe tło #fbf1e9 i pogrubienie odróżniają ją od faktów bez alarmowej czerwieni (kontrast 11:1).
+6. **Stopka zawsze widoczna, przewija się tylko treść.** Na mac-wide cała treść polska mieści się bez przewijania (karta 729 px); na telefonach arkusz od dołu z przewijaną listą i cieniem stopki nad treścią, która sygnalizuje ciąg dalszy. Sprawdzone z tekstem dłuższym o 40 %.
+7. **Medalion z tarczą w stylu medalionu `ui-language`.** Wiąże pierwsze uruchomienie w jeden ciąg: język → prywatność → powitanie.
+8. **Zdanie na `welcome` jako przypis pod przyciskiem.** 13 px, przygaszony kolor (5,1:1), ikona tarczy; na mac-wide w jednym wierszu. Jest zawsze obecne, ale „Zacznij rozmowę” zostaje jedynym mocnym elementem. Odnośnik ma na telefonach obszar trafienia 44 px bez zmiany wysokości wiersza.
+9. **Ruch:** tło 200 ms; karta 260 ms (uniesienie 10 px), arkusz 320 ms z dołu, `cubic-bezier(.2,.8,.2,1)`; bez animacji wyjścia, żeby zgoda od razu odsłaniała powitanie. `prefers-reduced-motion` i `mode=capture`: bez ruchu.
+
+### Ograniczenia prototypu (nie zmieniają kontraktu)
+
+- Menu natywne macOS (Timeless Talks → Prywatność…) nie jest rysowane; stan `privacy-info-over-chat` pokazuje jego skutek. Okno z menu otwiera się nad dowolnym bieżącym widokiem; prototyp pokazuje `chat-idle`.
+- Zgoda u istniejącego ucznia bez zapisanej zgody (okno raz przy starcie, przed listą tutorów) ma ten sam wygląd co `privacy-consent`; prototyp pokazuje wariant pierwszego uruchomienia.
+- Prototyp nie zapamiętuje zgody między otwarciami (każdy stan = jego fixture).
+
+### Etykiety rewizji
+
+`revision_id` w manifeście, komentarz rewizji w `index.html`, nagłówek katalogu, `responsive-spec.md`, README.
+
+---
+
+## Historia: changelog VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2
 
 - **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` (zaakceptowana) · **Status:** kandydat do odbioru, niezaakceptowany.
 - **Brief:** `VT-DESIGNER-BRIEF-016` (nazwa produktu Timeless Talks, ekran powitalny ze sloganem). Wymagania: `VT-MACOS-APPLICATION-BRANDING-001`, `VT-BRAND-TIMELESS-TALKS-TEXTS-001`. Bramka pytań: brak pytań.

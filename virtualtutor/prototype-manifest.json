@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2",
+  "revision_id": "VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1",
   "id_migrations": [],
   "targets": [
     {
@@ -45,8 +45,16 @@
       "fixture_id": "fx-ui-language-select-de"
     },
     {
+      "state_id": "privacy-consent",
+      "fixture_id": "fx-privacy-consent"
+    },
+    {
       "state_id": "welcome",
       "fixture_id": "fx-welcome"
+    },
+    {
+      "state_id": "welcome-privacy-open",
+      "fixture_id": "fx-welcome-privacy-open"
     },
     {
       "state_id": "characters",
@@ -263,6 +271,10 @@
     {
       "state_id": "chat-idle",
       "fixture_id": "fx-chat-idle"
+    },
+    {
+      "state_id": "privacy-info-over-chat",
+      "fixture_id": "fx-privacy-info-over-chat"
     },
     {
       "state_id": "chat-time-unknown",

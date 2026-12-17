@@ -1,6 +1,6 @@
-# VirtualTutor V4 - responsive-spec R10 (R13-RC2)
+# VirtualTutor V4 - responsive-spec R10 (R14-RC1)
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1` (R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` (R14-RC1: okno „Prywatność i AI” `privacy-notice` §5.24, zdanie i odnośnik na `welcome` §5.24, stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`; R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
 - **Target (R10):** `target_id` = `targets[].target_id`. W `mode=capture` klasa układu (§2) wynika z `targets[].width` jawnego targetu, nie z okna przeglądarki; środowisko capture ustawia viewport na `targets[].width × height` targetu.
 - **Zakres R9:** (1) `advertisement-screen` pełnoekranowy (§5.13); (2) komponenty dynamiczne z regułami ruchu i klatką capture (§5.16); (3) własne ikony SVG zamiast znaków Unicode/emoji (§5.17); (4) usunięte wejście ekranu (fade 0,4–0,5 s). Pozostała geometria, kolejność, widoczność i minima bez zmian względem R8-RC2. `capture_surface` bez zmian (§1.1).
 - **Targety:** `targets[]` manifestu zawiera pięć targetów produktu (`target_id`, `width`, `height`).
@@ -34,7 +34,7 @@ Przedmiotem porównania aplikacji z prototypem jest powierzchnia robocza produkt
 | `galaxy-s20` | `compact` | **360 × 800** | Cały ekran aplikacji; `product-surface` = 360 × 800. |
 | `iphone-16-pro-max` | `mobile` | **440 × 956** | Cały ekran aplikacji; `product-surface` = 440 × 956 (kolumna treści 440 px, poniżej progu 560 px). |
 
-- **Anchor:** `element.product-work-surface`, selektor `[data-element-id="element.product-work-surface"]`. W każdym stanie produktu (R13-RC1: 95) (`index.html?mode=capture&state={state_id}&target={target_id}`) jest dokładnie jeden. Ma `position: fixed; top: 0; left: 0` i szerokość oraz wysokość ustawione z `targets[].width × height` targetu. Jest przezroczysty, bez ramki, z `pointer-events: none` i `aria-hidden="true"`. Po zakończeniu renderu ma `data-prototype-ready="true"`. Nie przyjmuje fokusu i nie ma treści ani akcji. Nie jest komponentem ani elementem UI produktu, więc nie ma go w katalogu komponentów. Jego rozmiar wynika z `targets[]` manifestu v3.
+- **Anchor:** `element.product-work-surface`, selektor `[data-element-id="element.product-work-surface"]`. W każdym stanie produktu (R14-RC1: 98) (`index.html?mode=capture&state={state_id}&target={target_id}`) jest dokładnie jeden. Ma `position: fixed; top: 0; left: 0` i szerokość oraz wysokość ustawione z `targets[].width × height` targetu. Jest przezroczysty, bez ramki, z `pointer-events: none` i `aria-hidden="true"`. Po zakończeniu renderu ma `data-prototype-ready="true"`. Nie przyjmuje fokusu i nie ma treści ani akcji. Nie jest komponentem ani elementem UI produktu, więc nie ma go w katalogu komponentów. Jego rozmiar wynika z `targets[]` manifestu v3.
 - Anchor nie zmienia układu ani wyglądu (jest poza przepływem, bez tła). `product-surface` pozostaje selektorem stanu (`data-screen-id`, `data-state-id`, `data-fixture-id`).
 - W `mode=user_preview` anchor jest wewnątrz ramki produktu (`mode=capture`) o rozmiarze targetu. `preview-profile` i pasek wyboru stanu leżą poza nim.
 
@@ -265,6 +265,21 @@ Wyzwalacz `ui-language-pill` jest w wierszu pigułek `top-header` zawsze wtedy, 
 | Lista | Popover 6 px pod wyzwalaczem, wyśrodkowany względem niego, szerokość 600 px; nagłówek (glob 28 px, „Język aplikacji”, objaśnienie) + linia + siatka 3 kolumn; wiersze 40 px. Wysokość z treści (ok. 560 px), maks. wysokość targetu − 150 px; na mac-wide bez przewijania. | Popover 6 px pod wierszem pigułek, na szerokość kolumny (lewo/prawo 20 px, compact 16 px); siatka 2 kolumn, wiersze 44 px. Maks. wysokość = wysokość targetu − 132 px (galaxy-s20: 668 px), przewijanie pionowe wewnątrz listy (`overscroll-behavior: contain`). Bez arkusza i przyciemnienia (jak §5.4). |
 | Zamykanie | Wybór pozycji, ponowny klik wyzwalacza, `Esc`; fokus wraca do wyzwalacza. Otwarcie listy zamyka `variant-popover` i odwrotnie. | jw. |
 
+### 5.24 `privacy-notice` - okno „Prywatność i AI”, stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`; odnośnik na `welcome` (R14-RC1, brief 017)
+Okno leży nad bieżącym widokiem (warstwa `position: fixed` na całej powierzchni roboczej, nad `top-header` i kompozytorem). Pod nim: `welcome` (`privacy-consent`, `welcome-privacy-open`) albo `chat-idle` (`privacy-info-over-chat`), bez zmian układu. Tło: `rgba(36,30,22,.34)` z rozmyciem 7 px.
+
+| Oś | `wide` | `mobile` | `compact` |
+| --- | --- | --- | --- |
+| Forma | Okno (dialog) 680 px, wyśrodkowane w pionie i poziomie, margines warstwy 40 px, promień 22. | Arkusz od dołu: pełna szerokość, od 12 px pod górną krawędzią do dołu ekranu (maks.), promień 22/22/0/0. Wysokość z treści, gdy się mieści. | jw. |
+| Kolejność | Medalion 52 px → tytuł (Instrument Serif 34 px) wyrównane do lewej → 6 punktów (ikona 34 px + tekst 15/1,55) → stopka. | Medalion 46 px → tytuł 29 px wyśrodkowane → punkty → stopka. | Tytuł 27 px, tekst punktów 14,5 px. |
+| Stopka | Jeden wiersz: consent = zdanie zgody (13,5/1,5, `#57524a`, elastyczne) \| przycisk zgody (52 px, szerokość z treści); info = `Zamknij` (44 px) do prawej. Padding 18/44/22. | Kolumna: zdanie zgody nad przyciskiem; przycisk zgody i `Zamknij` na całą szerokość, 52 px. Padding 14/20/18 + safe area. | jw., padding boczny 16. |
+| Scroll | Brak przy treści polskiej (karta 729 px consent / 721 px info na 900 px). Przy dłuższej treści przewija się tylko obszar nagłówka i punktów (`privacy-notice-body`), maks. wysokość okna = target − 80 px. | Przewija się tylko `privacy-notice-body` (nagłówek + punkty), `overscroll-behavior: contain`; stopka z przyciskiem zawsze widoczna, z cieniem nad treścią. Pomiar pl: iphone-16 i galaxy-s20 przewijanie w obu wariantach, pixel-8 tylko consent, iphone-16-pro-max bez przewijania. | galaxy-s20: przewijanie (treść 833 px, obszar 653 px consent / 705 px info). |
+| Minima | Przycisk zgody 52 px, `Zamknij` 44 px. Brak przewijania w bok. | Przyciski 52 px. Brak przewijania w bok. | jw. |
+
+- **Punkty:** fakt = ikona w kafelku 34 × 34 px (tło `#f1ebe0`, obrys `#e1d8c8`, promień 10), tekst `#38332a`; rada (`sensitive`) = cały wiersz w ramce: tło `#fbf1e9`, obrys `#efd6c4`, promień 14, tekst `#5c2310` 600, ikona ostrzeżenia `#9a3413`. Odstęp między punktami 6 px.
+- **Długie tłumaczenia (+30-40 %):** tekst punktów zawija się bez obcinania; sprawdzone z każdym tekstem okna wydłużonym o 40 %: mac-wide - karta osiąga target − 80 px i wnętrze przewija się o ok. 35 px; telefony - przewija się wnętrze; na wszystkich 5 targetach przycisk w całości widoczny, brak przewijania w bok. Zdanie zgody zawija się w kolumnie stopki; na mac-wide przycisk zgody zachowuje szerokość z treści, a zdanie ma resztę wiersza.
+- **`welcome-privacy-note` (na `welcome`):** akapit pod `welcome-start`, odstęp 28 px na mac-wide (gap ekranu + 2 px), 18 px na telefonach; 13/1,55, `#6a645a`, wyśrodkowany, `text-wrap: balance`; ikona tarczy 14 px przed zdaniem; odnośnik `welcome-privacy-link` w tym samym wierszu po zdaniu. mac-wide: miara 78 ch (jeden wiersz). Telefony: miara 42 ch (2-3 wiersze), obszar trafienia odnośnika 44 px przez padding 12 px z ujemnym marginesem (wiersz nie rośnie). Pozostałe elementy `welcome` przesuwają się w górę, bo hero jest wyśrodkowane w pionie: mac-wide −25 px (1 wiersz), iphone-16 / pixel-8 / iphone-16-pro-max −30/−31/−30 px (2 wiersze), galaxy-s20 −40 px (3 wiersze); pod akapitem zostaje 112-230 px wolnego miejsca.
+
 ## 6. Typografia zmieniana responsywnie
 
 | Styl | `wide` | `mobile` | `compact` |
@@ -280,7 +295,8 @@ Wyzwalacz `ui-language-pill` jest w wierszu pigułek `top-header` zawsze wtedy, 
 
 | Rodzina (brief §5) | Zmienia układ przez |
 | --- | --- |
-| `welcome` | typografia §6, `primary-cta` §5.6 |
+| `welcome` | typografia §6, `primary-cta` §5.6, `welcome-privacy-note` §5.24 |
+| `privacy-consent`, `privacy-info` (`privacy-info-over-chat`, `welcome-privacy-open`) | `privacy-notice` §5.24 |
 | `characters-select` | `tutor-card` §5.9 |
 | `wizard-*` (wariant, mic, STT, błędy, podsumowanie) | `top-header` §5.1, `onboarding-stepper` §5.10, `system-check-panel` §5.11, `primary-cta` §5.6 |
 | `wizard-voice-select`, `wizard-voice-change`, `wizard-voice-unavailable` | `voice-selector` §5.12, §5.21 (`voice-quality-badge`, `voice-download-option`, `voice-basic-consent`), `primary-cta` |
@@ -353,3 +369,8 @@ Układ ekranów, rozmiary `element.product-work-surface` i progi bez zmian. Zmie
 - **`top-header` wordmark:** §5.1, wiersz „Wordmark (R13-RC2)”.
 - **Strona WWW (§5.20):** `landing-nav-brand` i stopka `TIMELESS TALKS` (te same style, wersaliki); znak w podglądzie aplikacji (`vtl-app-wordmark`) na wąskim kontenerze 12 px / 0,06 em zamiast 13 px / 0,08 em (odstęp od „Wstecz” 13 px zamiast 7 px). Zdanie sekcji wersji na mac-wide zawija się na dwa wiersze (sekcja +27 px), bez zmiany układu.
 
+## R14-RC1 - Prywatność i AI (brief 017)
+
+- **Nowy komponent `privacy-notice`** (§5.24): okno na mac-wide, arkusz od dołu na telefonach; ta sama treść w wariantach `consent` i `info`.
+- **`welcome`:** nowy akapit `welcome-privacy-note` z odnośnikiem `welcome-privacy-link` pod przyciskiem startu (§5.24). Pozostała geometria `welcome` bez zmian poza przesunięciem w pionie wynikającym z wyśrodkowania.
+- **Pozostałe ekrany i stany:** bez zmian geometrii (porównanie prostokątów wszystkich `data-element-id` z R13-RC2: 94 stany × 5 targetów identyczne).

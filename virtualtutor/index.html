@@ -1,5 +1,5 @@
-<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R13-RC1
-     R13-RC2 (brief 016): nazwa widoczna Timeless Talks, nagłówek i zdanie ekranu welcome. ID i API window.VirtualTutorPrototype bez zmian.
+<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2
+     R14-RC1 (brief 017): okno „Prywatność i AI” (privacy-notice: consent | info), stany privacy-consent, privacy-info-over-chat, welcome-privacy-open; zdanie i odnośnik „Prywatność” na welcome. Dotychczasowe ID i API window.VirtualTutorPrototype bez zmian.
      Wejście:  index.html?mode=capture&state={state_id}&target={target_id} (czysty produkt) · index.html?mode=user_preview[&state={state_id}&target={target_id}] (otoczka ręcznego podglądu; brak mode = user_preview)
      Dane:     states[].fixture_id → assets/fixtures.json → fixtures[fixture_id].data
      Kontrakt: data-screen-id / data-state-id / data-fixture-id / data-component-id / data-element-id (+ data-variant, data-state, data-option, data-part).
@@ -298,6 +298,10 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
   /* Portrait crops sit high in the frame; bias the visible crop downward so heads
      are not clipped against the top edge of the circular avatar. */
   image-slot::part(image){object-position:50% 24%;}
+  /* R14-RC1: wejście okna prywatności - przyciemnienie tła, karta unosi się 10 px (dialog) albo wysuwa z dołu (arkusz). */
+  @keyframes vt-privacy-fade{from{opacity:0}to{opacity:1}}
+  @keyframes vt-privacy-rise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes vt-privacy-sheet{from{transform:translateY(100%)}to{transform:none}}
   @keyframes vt-dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
   @keyframes vt-pulse{0%,100%{box-shadow:0 0 0 0 oklch(60.0% 0.130 25 / 0.35)}50%{box-shadow:0 0 0 14px oklch(60.0% 0.130 25 / 0)}}
 </style>
@@ -485,6 +489,10 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
           <button data-component-id="primary-cta" data-element-id="welcome-start" data-testid="welcome-start" data-ui-type="button" data-ui-variant="primary" onClick="{{ goToCharacters }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:{{ c6.ctaW }};max-width:100%;text-align:center;text-wrap:balance;margin-top:6px;padding:16px 32px;border-radius:var(--radius-pill);background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;font-size:16px;font-weight:600;box-shadow:var(--shadow-cta-glow);" style-hover="background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.12) 100%),linear-gradient(90deg,#c39648 0%,#e6c67c 20%,#fff3cc 50%,#e6c67c 80%,#c39648 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(110,75,20,.3),0 0 0 1px #b08840,0 16px 30px -12px rgba(120,85,30,.9);color:#1d1a16;">
             Zacznij rozmowę
           </button>
+          <!-- R14-RC1 (brief 017): krótka informacja o AI pod przyciskiem startu i odnośnik do okna „Prywatność i AI” (wariant info). -->
+          <p data-element-id="welcome-privacy-note" data-testid="welcome-privacy-note" data-ui-type="text" data-ui-variant="hero_footnote" style="margin:{{ pv.noteMargin }} 0 0;max-width:{{ pv.noteMax }};display:block;font-size:13px;line-height:1.55;color:#6a645a;text-align:center;text-wrap:balance;">
+            <span data-part="text"><span aria-hidden="true" data-part="icon" style="display:inline-block;vertical-align:-2px;margin-right:6px;color:#8a8275;"><svg data-icon="vt-shield-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;"><path d="M12 3l7 2.8v5.4c0 4.5-2.9 8.3-7 9.8-4.1-1.5-7-5.3-7-9.8V5.8z"></path><path d="M8.8 12.2l2.2 2.2 4.2-4.4"></path></svg></span>{{ pv.welcomeNote }}</span> <button data-component-id="privacy-notice" data-part="link" data-element-id="welcome-privacy-link" data-testid="welcome-privacy-link" data-ui-type="button" data-ui-variant="text_link" data-interaction-id="welcome-privacy-open-press" aria-haspopup="dialog" onClick="{{ pv.openInfo }}" style="all:unset;cursor:pointer;display:inline-block;padding:{{ pv.linkPad }};margin:{{ pv.linkMargin }};border-radius:6px;color:#1d1a16;font-weight:600;text-decoration:underline;text-decoration-color:#a39b8b;text-decoration-thickness:1px;text-underline-offset:3px;" style-hover="text-decoration-color:#1d1a16;" style-focus="outline:2px solid #1d1a16;outline-offset:2px;">{{ pv.welcomeLink }}</button>
+          </p>
         </div>
       </sc-if>
 
@@ -1127,6 +1135,46 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
         </div>
       </sc-if>
 
+      <!-- R14-RC1 (brief 017): okno „Prywatność i AI” - jeden komponent privacy-notice, dwa warianty: consent (pierwsze uruchomienie, jedyna akcja = zgoda) i info (z menu aplikacji albo odnośnika na welcome, akcja = Zamknij). Treść z jednego źródła (PRIVACY_COPY). -->
+      <sc-if value="{{ pv.open }}" hint-placeholder-val="{{ false }}">
+        <div data-element-id="privacy-notice-layer" data-part="layer" data-variant="{{ pv.form }}" style="position:fixed;inset:0;z-index:1100;display:flex;flex-direction:column;align-items:center;justify-content:{{ pv.justify }};box-sizing:border-box;padding:{{ pv.layerPad }};">
+          <div data-element-id="privacy-notice-scrim" data-part="scrim" aria-hidden="true" style="position:absolute;inset:0;background:rgba(36,30,22,.34);-webkit-backdrop-filter:blur(7px) saturate(1.1);backdrop-filter:blur(7px) saturate(1.1);animation:vt-privacy-fade .2s ease-out both;"></div>
+          <div data-component-id="privacy-notice" data-element-id="privacy-notice" data-testid="privacy-notice" data-variant="{{ pv.variant }}" data-option="{{ pv.form }}" role="dialog" aria-modal="true" aria-labelledby="privacy-notice-title" tabindex="-1" style="position:relative;box-sizing:border-box;width:{{ pv.cardW }};max-width:100%;max-height:100%;display:flex;flex-direction:column;background:#fdfbf7;border-radius:{{ pv.radius }};box-shadow:0 0 0 1px rgba(120,95,60,.18),0 1px 0 rgba(255,255,255,.9) inset,0 30px 60px -24px rgba(40,28,12,.45),0 10px 24px -14px rgba(40,28,12,.3);overflow:hidden;outline:none;animation:{{ pv.anim }};">
+            <div data-element-id="privacy-notice-body" data-part="scroll" tabindex="0" role="region" aria-labelledby="privacy-notice-title" style="flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:{{ pv.bodyPad }};outline:none;" style-focus="box-shadow:inset 0 0 0 2px #1d1a16;">
+              <!-- bez uchwytu arkusza: okna nie zamyka się przeciągnięciem -->
+              <div data-part="header" style="display:flex;flex-direction:column;align-items:{{ pv.headAlign }};text-align:{{ pv.headText }};gap:12px;">
+                <span aria-hidden="true" data-part="medallion" style="width:{{ pv.medal }};height:{{ pv.medal }};flex:none;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#5a5045,#1d1a16 62%,#0b0a08);color:#f3e2b3;border:3px solid #fdfbf7;box-shadow:0 0 0 1.5px #d9cfbd,0 14px 26px -14px rgba(60,40,15,.6);"><svg data-icon="vt-shield-check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;width:{{ pv.medalIcon }};height:{{ pv.medalIcon }};"><path d="M12 3l7 2.8v5.4c0 4.5-2.9 8.3-7 9.8-4.1-1.5-7-5.3-7-9.8V5.8z"></path><path d="M8.8 12.2l2.2 2.2 4.2-4.4"></path></svg></span>
+                <h2 id="privacy-notice-title" data-element-id="privacy-notice-title" data-testid="privacy-notice-title" style="margin:0;font-family:Instrument Serif,New York,SF Pro Display,-apple-system,Hiragino Mincho ProN,Songti SC,AppleMyungjo,Thonburi,Kohinoor Devanagari,Georgia,serif;font-size:{{ pv.titleSize }};font-weight:400;line-height:1.25;letter-spacing:-.005em;color:#1d1a16;text-wrap:balance;">{{ pv.title }}</h2>
+              </div>
+              <ul data-element-id="privacy-notice-points" data-part="points" role="list" style="list-style:none;margin:{{ pv.listMargin }} 0 0;padding:0;display:flex;flex-direction:column;gap:{{ pv.listGap }};">
+                <sc-for list="{{ pv.points }}" as="pt" hint-placeholder-count="6">
+                  <li data-element-id="privacy-notice-point-{{ pt.id }}" data-testid="privacy-notice-point-{{ pt.id }}" data-part="point" data-variant="{{ pt.kind }}" style="display:flex;align-items:flex-start;gap:14px;margin:0;padding:{{ pt.pad }};border-radius:14px;background:{{ pt.bg }};border:1px solid {{ pt.border }};">
+                    <span aria-hidden="true" data-part="icon" style="flex:none;width:34px;height:34px;box-sizing:border-box;border-radius:10px;display:grid;place-items:center;background:{{ pt.chipBg }};color:{{ pt.chipFg }};box-shadow:inset 0 0 0 1px {{ pt.chipRing }};">
+                      <sc-if value="{{ pt.isAi }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-sparkle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7z"></path><path d="M18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg></sc-if>
+                      <sc-if value="{{ pt.isSend }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-send" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><path d="M21 3L10.5 13.5"></path><path d="M21 3l-6.5 18-4-7.5L3 9.5z"></path></svg></sc-if>
+                      <sc-if value="{{ pt.isMac }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-laptop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><rect x="4" y="5" width="16" height="11" rx="1.8"></rect><path d="M2 19.5h20"></path></svg></sc-if>
+                      <sc-if value="{{ pt.isServer }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-server" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><rect x="4" y="4" width="16" height="6.5" rx="1.6"></rect><rect x="4" y="13.5" width="16" height="6.5" rx="1.6"></rect><path d="M8 7.25h.01"></path><path d="M8 16.75h.01"></path></svg></sc-if>
+                      <sc-if value="{{ pt.isMic }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-mic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg></sc-if>
+                      <sc-if value="{{ pt.isAlert }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-warning" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><path d="M10.27 4.5a2 2 0 0 1 3.46 0l7.36 12.75A2 2 0 0 1 19.36 20.25H4.64a2 2 0 0 1-1.73-3z"></path><path d="M12 9.5v4"></path><path d="M12 17h.01"></path></svg></sc-if>
+                    </span>
+                    <span data-part="text" style="flex:1;min-width:0;padding-top:6px;font-size:{{ pv.textSize }};line-height:1.55;color:{{ pt.ink }};font-weight:{{ pt.weight }};text-wrap:pretty;overflow-wrap:break-word;">{{ pt.text }}</span>
+                  </li>
+                </sc-for>
+              </ul>
+            </div>
+            <div data-element-id="privacy-notice-footer" data-part="footer" style="flex:none;box-sizing:border-box;display:flex;flex-direction:{{ pv.footDir }};align-items:{{ pv.footAlign }};justify-content:flex-end;gap:{{ pv.footGap }};padding:{{ pv.footPad }};background:linear-gradient(180deg,#f8f4ed,#f4efe6);border-top:1px solid #e1d8c8;box-shadow:0 -12px 22px -18px rgba(40,28,12,.45);position:relative;">
+              <sc-if value="{{ pv.isConsent }}" hint-placeholder-val="{{ true }}">
+                <p data-element-id="privacy-consent-statement" data-testid="privacy-consent-statement" style="margin:0;flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.5;color:#57524a;text-wrap:pretty;">{{ pv.statement }}</p>
+                <button data-component-id="privacy-notice" data-part="accept" data-element-id="privacy-consent-accept" data-testid="privacy-consent-accept" data-ui-type="button" data-ui-variant="primary" data-interaction-id="privacy-consent-accept-press" onClick="{{ pv.accept }}" style="all:unset;cursor:pointer;box-sizing:border-box;flex:none;width:{{ pv.btnW }};max-width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 28px;border-radius:var(--radius-pill);background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;font-size:16px;font-weight:600;line-height:1.4;transition:transform .12s ease,box-shadow .15s ease;" style-hover="background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.12) 100%),linear-gradient(90deg,#c39648 0%,#e6c67c 20%,#fff3cc 50%,#e6c67c 80%,#c39648 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(110,75,20,.3),0 0 0 1px #b08840,0 16px 30px -12px rgba(120,85,30,.9);" style-focus="outline:2px solid #1d1a16;outline-offset:3px;">{{ pv.acceptLabel }}</button>
+              </sc-if>
+              <sc-if value="{{ pv.isInfo }}" hint-placeholder-val="{{ false }}">
+                <button data-component-id="privacy-notice" data-part="close" data-element-id="privacy-notice-close" data-testid="privacy-notice-close" data-ui-type="button" data-ui-variant="secondary" data-interaction-id="privacy-notice-close-press" onClick="{{ pv.close }}" style="all:unset;cursor:pointer;box-sizing:border-box;flex:none;width:{{ pv.closeW }};max-width:100%;min-height:{{ pv.closeH }};display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 26px;border-radius:var(--radius-pill);background:#fdfbf7;border:1px solid #cfc3ad;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 14px -10px rgba(80,55,25,.5);color:#1d1a16;font-size:15px;font-weight:600;line-height:1.4;transition:background-color .15s ease,border-color .15s ease;" style-hover="background:#f1ebe0;border-color:#a39b8b;" style-focus="outline:2px solid #1d1a16;outline-offset:3px;">{{ pv.closeLabel }}</button>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
       <!-- R6: ekran conversation-complete usunięty (A1) -->
 
     </div>
@@ -1408,6 +1456,25 @@ const UI_LANGUAGE_COPY = {
 const MANIFEST_URL = './prototype-manifest.json';
 const FIXTURES_URL = './assets/fixtures.json';
 const INITIAL_STATE = 'ui-language-select';
+// R14-RC1 (brief 017, VT-PRIVACY-AI-CONSENT-001): jedno źródło treści okna „Prywatność i AI” dla obu wariantów
+// (consent: pierwsze uruchomienie; info: menu aplikacji Timeless Talks → Prywatność… i odnośnik na welcome).
+// Teksty dosłownie z briefu; aplikacja bierze je z ARB. icon = ikona punktu (nie jest treścią).
+const PRIVACY_COPY = {
+  title: 'Prywatność i AI',
+  points: [
+    { id: 'ai', icon: 'ai', text: 'Tutor to model językowy AI DeepSeek, nie człowiek.' },
+    { id: 'transfer', icon: 'send', text: 'Aby tutor mógł odpowiedzieć, wysyłamy przez nasz serwer do DeepSeek treść rozmowy oraz Twoje imię i poziom angielskiego z profilu.' },
+    { id: 'history', icon: 'mac', text: 'Nie zapisujemy treści rozmów na naszym serwerze. Historia rozmów zostaje tylko na Twoim Macu.' },
+    { id: 'server', icon: 'server', text: 'Nasz serwer przechowuje anonimowy identyfikator urządzenia i licznik czasu do dziennego limitu (usuwane po kilku dniach) oraz zbiorcze, anonimowe statystyki błędów. Nie ma konta, reklam śledzących ani sprzedaży danych.' },
+    { id: 'speech', icon: 'mic', text: 'Rozpoznawanie mowy działa przez usługę macOS, więc nagranie może być przetwarzane przez Apple. Głos tutora powstaje na Twoim Macu.' },
+    { id: 'sensitive', icon: 'alert', text: 'Nie podawaj w rozmowie danych wrażliwych, np. adresu, numerów dokumentów czy informacji o zdrowiu.' }
+  ],
+  consentStatement: 'Klikając „Rozumiem i zgadzam się”, zgadzasz się na przesyłanie rozmów z tutorem do DeepSeek.',
+  accept: 'Rozumiem i zgadzam się',
+  close: 'Zamknij',
+  welcomeNote: 'Tutor to model AI DeepSeek. Rozmowy są wysyłane do DeepSeek, nie zapisujemy ich.',
+  welcomeLink: 'Prywatność'
+};
 const splitSentences = (s) => typeof s === 'string' ? s.replace(/([.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ„"])/g, '$1\n') : s;
 const PREVIEW_NOTES_KEY = 'vt-preview-notes';
 const PROFILES = [
@@ -1415,7 +1482,7 @@ const PROFILES = [
   { id: 'iphone-16', w: 393, h: 852 }, { id: 'pixel-8', w: 412, h: 915 },
   { id: 'galaxy-s20', w: 360, h: 800 }, { id: 'iphone-16-pro-max', w: 440, h: 956 }
 ];
-const STATE_SCREEN = {"landing-default":"landing","ui-language-select":"ui-language","ui-language-select-de":"ui-language","ui-language-menu-open":"ui-language-menu-open","chat-reply-plain-translation-loading":"chat-reply","chat-reply-plain-translation-ready":"chat-reply","chat-reply-plain-translation-error":"chat-reply","welcome":"welcome","characters":"characters-select","characters-returning":"characters-select","wizard-choose-variant":"wizard-choose-variant","wizard-mic-intro":"wizard-mic-intro","wizard-mic-active":"wizard-mic-measure","wizard-mic-quiet-live":"wizard-mic-measure","wizard-mic-result":"wizard-mic-result","wizard-mic-error":"wizard-check-error","wizard-mic-error-device":"wizard-check-error","wizard-mic-error-no-signal":"wizard-check-error","wizard-mic-error-too-quiet":"wizard-check-error","wizard-stt-intro":"wizard-stt-intro","wizard-stt-active":"wizard-stt-active","wizard-stt-result-success":"wizard-stt-result","wizard-stt-result-mismatch":"wizard-stt-result","wizard-stt-error":"wizard-check-error","wizard-stt-error-permission":"wizard-check-error","wizard-stt-error-empty":"wizard-check-error","wizard-voice-f":"wizard-voice-select","wizard-voice-m":"wizard-voice-select","wizard-voice-sample-playing":"wizard-voice-select","wizard-voice-sample-error":"wizard-voice-select","wizard-voice-basic-only":"wizard-voice-select","wizard-voice-quality-mixed":"wizard-voice-select","wizard-voice-basic-selected":"wizard-voice-select","wizard-voice-basic-consented":"wizard-voice-select","wizard-voice-premium-installed":"wizard-voice-select","wizard-voice-all-better-installed":"wizard-voice-select","wizard-voice-unavailable-with-fallbacks":"wizard-voice-unavailable","wizard-voice-unavailable-empty":"wizard-voice-unavailable","wizard-summary":"wizard-summary","variant-gate":"variant-gate","profile-level":"profile-level","profile-edit-level":"profile-edit-level","chat-idle":"chat-composer","chat-recording":"chat-composer","chat-processing":"chat-composer","chat-transcribed":"chat-composer","chat-typing":"chat-typing","chat-reply-plain":"chat-reply","chat-reply-correction":"chat-reply","chat-reply-dialect":"chat-reply","chat-reply-both":"chat-reply","chat-reply-error":"chat-reply","chat-mode-topic-known":"chat-composer","chat-mode-menu-open":"chat-mode-menu","chat-mode-switch-sent":"chat-typing","chat-topic-change-sent":"chat-reply","chat-message-too-long":"chat-composer","chat-time-unknown":"chat-composer","chat-time-low":"chat-composer","chat-time-exhausted":"chat-reply","chat-service-unavailable":"chat-reply","training-time-exhausted":"training","chat-reply-correction-natural":"chat-reply","chat-new-conversation-confirm":"chat-new-conversation-confirm","chat-profile-popover":"chat-profile-popover","variant-popover-open":"variant-popover-open","chat-variant-switched":"chat-variant-switched","wizard-voice-change-only":"wizard-voice-change","wizard-voice-change-only-selected":"wizard-voice-change","chat-ad-active":"chat-ad-active","training-active":"training","training-recording":"training","training-processing":"training","training-transcribed":"training","training-tutor-reply-error":"training","profile-name":"profile-ask-name","profile-edit-name":"profile-edit-name","profile-name-recording":"profile-ask-name","profile-edit-name-recording":"profile-edit-name","profile-name-processing":"profile-ask-name","profile-edit-name-processing":"profile-edit-name","profile-name-transcribed":"profile-ask-name","profile-edit-name-transcribed":"profile-edit-name","profile-name-error":"profile-ask-name","profile-edit-name-error":"profile-edit-name","profile-age":"profile-ask-age","profile-edit-age":"profile-edit-age","profile-age-recording":"profile-ask-age","profile-edit-age-recording":"profile-edit-age","profile-age-processing":"profile-ask-age","profile-edit-age-processing":"profile-edit-age","profile-age-transcribed":"profile-ask-age","profile-edit-age-transcribed":"profile-edit-age","profile-age-error":"profile-ask-age","profile-edit-age-error":"profile-edit-age"};
+const STATE_SCREEN = {"landing-default":"landing","privacy-consent":"privacy-consent","privacy-info-over-chat":"privacy-info","welcome-privacy-open":"privacy-info","ui-language-select":"ui-language","ui-language-select-de":"ui-language","ui-language-menu-open":"ui-language-menu-open","chat-reply-plain-translation-loading":"chat-reply","chat-reply-plain-translation-ready":"chat-reply","chat-reply-plain-translation-error":"chat-reply","welcome":"welcome","characters":"characters-select","characters-returning":"characters-select","wizard-choose-variant":"wizard-choose-variant","wizard-mic-intro":"wizard-mic-intro","wizard-mic-active":"wizard-mic-measure","wizard-mic-quiet-live":"wizard-mic-measure","wizard-mic-result":"wizard-mic-result","wizard-mic-error":"wizard-check-error","wizard-mic-error-device":"wizard-check-error","wizard-mic-error-no-signal":"wizard-check-error","wizard-mic-error-too-quiet":"wizard-check-error","wizard-stt-intro":"wizard-stt-intro","wizard-stt-active":"wizard-stt-active","wizard-stt-result-success":"wizard-stt-result","wizard-stt-result-mismatch":"wizard-stt-result","wizard-stt-error":"wizard-check-error","wizard-stt-error-permission":"wizard-check-error","wizard-stt-error-empty":"wizard-check-error","wizard-voice-f":"wizard-voice-select","wizard-voice-m":"wizard-voice-select","wizard-voice-sample-playing":"wizard-voice-select","wizard-voice-sample-error":"wizard-voice-select","wizard-voice-basic-only":"wizard-voice-select","wizard-voice-quality-mixed":"wizard-voice-select","wizard-voice-basic-selected":"wizard-voice-select","wizard-voice-basic-consented":"wizard-voice-select","wizard-voice-premium-installed":"wizard-voice-select","wizard-voice-all-better-installed":"wizard-voice-select","wizard-voice-unavailable-with-fallbacks":"wizard-voice-unavailable","wizard-voice-unavailable-empty":"wizard-voice-unavailable","wizard-summary":"wizard-summary","variant-gate":"variant-gate","profile-level":"profile-level","profile-edit-level":"profile-edit-level","chat-idle":"chat-composer","chat-recording":"chat-composer","chat-processing":"chat-composer","chat-transcribed":"chat-composer","chat-typing":"chat-typing","chat-reply-plain":"chat-reply","chat-reply-correction":"chat-reply","chat-reply-dialect":"chat-reply","chat-reply-both":"chat-reply","chat-reply-error":"chat-reply","chat-mode-topic-known":"chat-composer","chat-mode-menu-open":"chat-mode-menu","chat-mode-switch-sent":"chat-typing","chat-topic-change-sent":"chat-reply","chat-message-too-long":"chat-composer","chat-time-unknown":"chat-composer","chat-time-low":"chat-composer","chat-time-exhausted":"chat-reply","chat-service-unavailable":"chat-reply","training-time-exhausted":"training","chat-reply-correction-natural":"chat-reply","chat-new-conversation-confirm":"chat-new-conversation-confirm","chat-profile-popover":"chat-profile-popover","variant-popover-open":"variant-popover-open","chat-variant-switched":"chat-variant-switched","wizard-voice-change-only":"wizard-voice-change","wizard-voice-change-only-selected":"wizard-voice-change","chat-ad-active":"chat-ad-active","training-active":"training","training-recording":"training","training-processing":"training","training-transcribed":"training","training-tutor-reply-error":"training","profile-name":"profile-ask-name","profile-edit-name":"profile-edit-name","profile-name-recording":"profile-ask-name","profile-edit-name-recording":"profile-edit-name","profile-name-processing":"profile-ask-name","profile-edit-name-processing":"profile-edit-name","profile-name-transcribed":"profile-ask-name","profile-edit-name-transcribed":"profile-edit-name","profile-name-error":"profile-ask-name","profile-edit-name-error":"profile-edit-name","profile-age":"profile-ask-age","profile-edit-age":"profile-edit-age","profile-age-recording":"profile-ask-age","profile-edit-age-recording":"profile-edit-age","profile-age-processing":"profile-ask-age","profile-edit-age-processing":"profile-edit-age","profile-age-transcribed":"profile-ask-age","profile-edit-age-transcribed":"profile-edit-age","profile-age-error":"profile-ask-age","profile-edit-age-error":"profile-edit-age"};
 const LEVEL_EN = { beginner: 'Beginner', elementary: 'Elementary', intermediate: 'Intermediate', advanced: 'Advanced' };
 const CORR_EN = { correction: 'Yesterday I went to the park with my sister.', natural: 'Yesterday I took a lot of photos in the park with my sister.', both: 'Yesterday I went to the shop and bought this {w} of blue.' };
 const REPLY_PL = { 'That sounds lovely! What did you two do there?': 'Brzmi uroczo! Co tam razem robiłyście?', 'Blue is a calm choice! Where do you notice it most?': 'Niebieski to spokojny wybór! Gdzie zauważasz go najczęściej?', 'A good find! What will you use it for?': 'Dobre znalezisko! Do czego go użyjesz?', 'Lovely! Which photo do you like best?': 'Uroczo! Które zdjęcie podoba Ci się najbardziej?' };
@@ -1529,6 +1596,8 @@ class Component extends DCLogic {
     // R13-RC1: język interfejsu (tag ARB) i język z ustawień systemu; uiLangMenuOpen = lista języków w pasku rozmowy.
     uiLanguage: 'pl', deviceLanguage: 'pl', uiLangMenuOpen: false, uiCopyLang: 'pl',
     chatOpenedViaContinue: false, newConvoConfirmOpen: false,
+    // R14-RC1 (brief 017): okno prywatności nad bieżącym widokiem - null | 'consent' | 'info'; privacyConsented = zapisana zgoda.
+    privacy: null, privacyConsented: false,
     variantGate: null,
     // The learner profile is collected AS A CONVERSATION with the tutor — three turns inside
     // the chat screen, not a separate settings screen. profileStep is the turn being asked
@@ -1581,7 +1650,7 @@ class Component extends DCLogic {
       fetch(MANIFEST_URL, { cache: 'no-store' }).then(r => r.json()).then(m => this.setState(st => ({ shellStates: m.states.map(s => ({ id: s.state_id, label: (STATE_SCREEN[s.state_id] || '') + ' · ' + s.state_id })), shellState: st.shellState || INITIAL_STATE }))).catch(() => {});
       return;
     }
-    this._onKey = (e) => { if (this.state.adStage === 'active') { if (e.key === 'Escape') { e.preventDefault(); this.closeAd(); return; } if (e.key === 'Tab') { e.preventDefault(); const b = document.querySelector('[data-element-id="conversation-ad-close"]'); if (b) b.focus(); return; } return; } if (e.key !== 'Escape') return; if (this.state.uiLangMenuOpen) { this.setState({ uiLangMenuOpen: false }, () => { const t = document.querySelector('[data-element-id="ui-language-pill"]'); if (t) t.focus(); }); return; } this.setState({ variantPopoverOpen: false, learnerPopoverOpen: false, newConvoConfirmOpen: false, finishConfirmOpen: false, moreOpen: false, modeMenuOpen: false }); };
+    this._onKey = (e) => { if (this.state.privacy) { if (e.key === 'Escape') { e.preventDefault(); if (this.state.privacy === 'info') this.closePrivacy(); return; } if (e.key === 'Tab') { const d = document.querySelector('[data-element-id="privacy-notice"]'); if (!d) return; const f = [...d.querySelectorAll('button,[tabindex="0"]')]; if (!f.length) return; const i = f.indexOf(document.activeElement); e.preventDefault(); const n = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i < 0 || i === f.length - 1 ? 0 : i + 1); f[n].focus(); } return; } if (this.state.adStage === 'active') { if (e.key === 'Escape') { e.preventDefault(); this.closeAd(); return; } if (e.key === 'Tab') { e.preventDefault(); const b = document.querySelector('[data-element-id="conversation-ad-close"]'); if (b) b.focus(); return; } return; } if (e.key !== 'Escape') return; if (this.state.uiLangMenuOpen) { this.setState({ uiLangMenuOpen: false }, () => { const t = document.querySelector('[data-element-id="ui-language-pill"]'); if (t) t.focus(); }); return; } this.setState({ variantPopoverOpen: false, learnerPopoverOpen: false, newConvoConfirmOpen: false, finishConfirmOpen: false, moreOpen: false, modeMenuOpen: false }); };
     window.addEventListener('keydown', this._onKey);
     if (window.parent !== window) window.addEventListener('keydown', (e) => { if (e.target && /SELECT|INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); window.parent.postMessage({ vtPreviewStep: e.key === 'ArrowRight' ? 1 : -1 }, '*'); } });
     // Układ wynika z jawnego targetu (targets[].width × height), nie z okna przeglądarki.
@@ -2225,7 +2294,42 @@ class Component extends DCLogic {
   toggleUiLangMenu = () => this.setState(s => ({ uiLangMenuOpen: !s.uiLangMenuOpen, variantPopoverOpen: false }));
   pickUiLanguageInMenu = (id) => this.setState({ uiLanguage: id, uiLangMenuOpen: false }, () => { const t = document.querySelector('[data-element-id="ui-language-pill"]'); if (t) t.focus(); });
   pickUiLanguageOnStart = (id) => this.setState(UI_LANGUAGE_COPY[id] ? { uiLanguage: id, uiCopyLang: id } : { uiLanguage: id });
-  continueFromUiLanguage = () => this.setState({ screen: 'welcome' });
+  // R14-RC1 (brief 017): po wyborze języka, przed welcome - okno zgody (gdy zgody nie zapisano).
+  continueFromUiLanguage = () => this.setState(s => ({ screen: 'welcome', privacy: s.privacyConsented ? null : 'consent' }), this.focusPrivacy);
+  focusPrivacy = () => { const d = document.querySelector('[data-element-id="privacy-notice"]'); if (d) { this._privacyReturn = this._privacyReturn || null; d.focus(); } };
+  // Zgoda: jednorazowa akcja - zapis zgody, okno znika, widać welcome (nie wraca przy kolejnych uruchomieniach).
+  acceptPrivacy = () => this.setState({ privacy: null, privacyConsented: true }, () => { const b = document.querySelector('[data-element-id="welcome-start"]'); if (b) b.focus(); });
+  // Okno informacyjne: z menu aplikacji albo odnośnika na welcome; Zamknij / Esc wraca do widoku bez zmian.
+  openPrivacyInfo = (e) => { this._privacyReturn = e && e.currentTarget ? e.currentTarget : null; this.setState({ privacy: 'info' }, this.focusPrivacy); };
+  closePrivacy = () => { const r = this._privacyReturn; this._privacyReturn = null; this.setState({ privacy: null }, () => { if (r && r.isConnected) r.focus(); }); };
+
+  buildPrivacyVals(s) {
+    const lay = layoutOf(s.vw || 1440), wide = lay === 'wide', compact = lay === 'compact';
+    const open = !!s.privacy && s.screen !== 'landing', consent = s.privacy === 'consent';
+    const C = PRIVACY_COPY;
+    return {
+      open, variant: consent ? 'consent' : 'info', isConsent: consent, isInfo: !consent, form: wide ? 'dialog' : 'sheet', isSheet: !wide,
+      justify: wide ? 'center' : 'flex-end', layerPad: wide ? '40px' : '12px 0 0',
+      cardW: wide ? '680px' : '100%', radius: wide ? '22px' : '22px 22px 0 0',
+      anim: wide ? 'vt-privacy-rise .26s cubic-bezier(.2,.8,.2,1) both' : 'vt-privacy-sheet .32s cubic-bezier(.2,.8,.2,1) both',
+      bodyPad: wide ? '36px 44px 26px' : compact ? '24px 16px 20px' : '26px 20px 22px',
+      headAlign: wide ? 'flex-start' : 'center', headText: wide ? 'left' : 'center',
+      medal: wide ? '52px' : '46px', medalIcon: wide ? '24px' : '21px', titleSize: wide ? '34px' : compact ? '27px' : '29px',
+      listMargin: wide ? '22px' : '18px', listGap: wide ? '6px' : '6px', textSize: compact ? '14.5px' : '15px',
+      points: C.points.map(p => { const alert = p.icon === 'alert'; return { id: p.id, text: p.text, kind: alert ? 'advice' : 'fact',
+        isAi: p.icon === 'ai', isSend: p.icon === 'send', isMac: p.icon === 'mac', isServer: p.icon === 'server', isMic: p.icon === 'mic', isAlert: alert,
+        pad: alert ? '12px 14px 12px 12px' : '6px 4px 6px 0', bg: alert ? '#fbf1e9' : 'transparent', border: alert ? '#efd6c4' : 'transparent',
+        chipBg: alert ? '#fdfbf7' : '#f1ebe0', chipFg: alert ? '#9a3413' : '#1d1a16', chipRing: alert ? '#efd6c4' : '#e1d8c8',
+        ink: alert ? '#5c2310' : '#38332a', weight: alert ? '600' : '400' }; }),
+      footDir: wide ? 'row' : 'column', footAlign: wide ? 'center' : 'stretch', footGap: wide ? '24px' : '12px',
+      footPad: wide ? '18px 44px 22px' : compact ? '14px 16px calc(16px + env(safe-area-inset-bottom))' : '14px 20px calc(18px + env(safe-area-inset-bottom))',
+      btnW: wide ? 'auto' : '100%', closeW: wide ? 'auto' : '100%', closeH: wide ? '44px' : '52px',
+      title: C.title, statement: C.consentStatement, acceptLabel: C.accept, closeLabel: C.close,
+      welcomeNote: C.welcomeNote, welcomeLink: C.welcomeLink,
+      noteMargin: wide ? '2px' : '0px', noteMax: wide ? '78ch' : '42ch', linkPad: wide ? '2px 2px' : '12px 4px', linkMargin: wide ? '-2px -2px' : '-12px -4px',
+      accept: this.acceptPrivacy, close: this.closePrivacy, openInfo: this.openPrivacyInfo
+    };
+  }
 
   buildUiLanguageVals(s) {
     const lay = layoutOf(s.vw || 1440), wide = lay === 'wide', compact = lay === 'compact';
@@ -3002,6 +3106,7 @@ class Component extends DCLogic {
       ...this.buildVariantGateVals(s),
       ...this.buildChatVals(s),
       c6: this.r6ChatVals(s),
+      pv: this.buildPrivacyVals(s),
       goToCharacters: this.goToCharacters, closeLearnerPopover: this.closeLearnerPopover, sendMessage: this.sendMessage, toggleCorrection: this.toggleCorrection,
       finishConversation: this.finishConversation, continueChat: this.continueChat, goBack: this.goBack
     };
