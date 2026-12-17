@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r9916">
-<script src="assets/bloomgrid-rules.js?v=r9916"></script>
-<script src="assets/bloomgrid-ui.js?v=r9916"></script>
-<script src="assets/bloomgrid-levels.js?v=r9916"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r9917">
+<script src="assets/bloomgrid-rules.js?v=r9917"></script>
+<script src="assets/bloomgrid-ui.js?v=r9917"></script>
+<script src="assets/bloomgrid-levels.js?v=r9917"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -496,6 +496,7 @@
        (CSS). Telefon w pionie z ciasnym pasem (iphone-se, phone-merged: między dolnymi polami a trójką < 46 px): wariant zwarty (is-tight,
        ikona 24 / liczba 18 px), górna krawędź 3 px pod dolnym rzędem pól (na dolnej ramie planszy, nigdy na polach), reszta na górnej krawędzi
        prawego slotu, przesunięty 10 px poza prawą krawędź trójki — klocek w slocie zostaje odsłonięty (sprawdzone dla I5 i kwadratu 3×3). */
+    /* r9.9.17 (Reprezentant 2026-12-17): dolna krawędź 9 px na trójce, wariant zwarty ikona 20 / liczba 16 px (dwie cyfry ≤ 54 px, worek 33 odsłania I5). */
     function placeBag() {
       if (!bagEl || bagEl.hidden || geo.wide || geo.layout === 'landscape') return;
       bagEl.classList.remove('is-tight'); bagEl.style.bottom = ''; bagEl.style.right = '';
@@ -503,7 +504,7 @@
       var cells = board.el.querySelectorAll('.bg-cell'), cb = -1e9;
       for (var i = 56; i < cells.length; i++) cb = Math.max(cb, cells[i].getBoundingClientRect().bottom);
       var free = (tray.el.getBoundingClientRect().top - cb) / k;
-      if (free >= bagEl.offsetHeight - 10) return;
+      if (free >= bagEl.offsetHeight - 9) return;
       bagEl.classList.add('is-tight');
       bagEl.style.bottom = 'calc(100% - ' + Math.round(bagEl.offsetHeight - (free - 3)) + 'px)'; bagEl.style.right = '-10px';
     }

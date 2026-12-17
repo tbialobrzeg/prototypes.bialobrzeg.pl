@@ -1,5 +1,12 @@
 # Changelog
 
+## r9.9.17 „Licznik worka mieści dwie cyfry” (2026-12-17)
+
+- Rewizja bazowa: `r9.9.16`. Rewizja docelowa: `r9.9.17`.
+- Wejście: odbiór BLG-153 — na `iphone-se` licznik zwarty z workiem dwucyfrowym (19, 33) miał 63 px i zasłaniał 8×6 px górnego pola klocka I5 pionowo w prawym slocie; prototyp sprawdzał tylko jedną cyfrę. Decyzja Reprezentanta produktu 2026-12-17: wariant B i 9 px.
+- **Licznik worka** (`element.game.seed-bag`): wariant zwarty `is-tight` — ikona 20 px (było 24), liczba 16 px (było 18), padding `3px 7px 3px 3px`, odstęp 1 px; dwie cyfry mieszczą się w ≤ 54 px. Dolna krawędź licznika zwykłego 9 px na trójce (było 10 px), próg wariantu zwartego w `placeBag` „pas < wysokość − 9 px”. Przy 10 px licznik nachodził 1 px na górne pole I5.
+- ID bez zmian; pozostałe ekrany bez zmian.
+
 ## r9.9.16 „Worek to tylko ograniczenie” (2026-12-16)
 
 - Rewizja bazowa: `r9.9.15` (commit `812c82a`). Rewizja docelowa: `r9.9.16`.

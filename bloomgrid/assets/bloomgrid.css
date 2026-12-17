@@ -1095,8 +1095,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-bag[hidden]{display:none}
 /* r9.9.16: worek przy trójce — nad prawym slotem, dolną krawędzią 10 px na trójce (warstwa, bez miejsca w układzie). */
 .bg-tray-wrap{position:relative}
-.bg-tray-wrap > .bg-bag{position:absolute;z-index:6;right:6px;bottom:calc(100% - 10px);pointer-events:none}
-.bg-tray-wrap > .bg-bag.is-tight{--bi:24px;--bn:18px;padding:3px 9px 3px 3px;gap:3px}
+.bg-tray-wrap > .bg-bag{position:absolute;z-index:6;right:6px;bottom:calc(100% - 9px);pointer-events:none}
+.bg-tray-wrap > .bg-bag.is-tight{--bi:20px;--bn:16px;padding:3px 7px 3px 3px;gap:1px} /* r9.9.17: dwie cyfry ≤ 54 px (Reprezentant 2026-12-17) */
 /* „−1” po lewej stronie worka (na wysokości jego środka), odpływa 14 px w lewo i znika — nie wchodzi na pola planszy w żadnym układzie. */
 .bg-bag-minus{position:absolute;right:calc(100% + 2px);top:50%;transform:translate(0,-50%);font:900 20px/1 var(--font, inherit);color:#B3261E;white-space:nowrap;
   text-shadow:0 0 3px #fff,0 0 6px #fff,0 1px 0 #fff;pointer-events:none;animation:bagMinus .65s ease-out both}
