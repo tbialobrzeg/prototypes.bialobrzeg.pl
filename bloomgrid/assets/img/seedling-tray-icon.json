@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game icon for a cozy painted garden puzzle game, in exactly the same glossy, saturated, polished casual-mobile-game style as the attached reference (thick dark outlines, bright highlights). Front view, centered, filling about 90 percent of a square, on a plain flat pure white background.\n\nA small wooden seedling tray (a low rectangular wooden crate seen from the front, warm light wood, thick dark outline) with three young seedlings standing in it side by side. Each seedling has a short green stem, two small leaves and one BIG bold open flower head: left a red poppy, middle a yellow sunflower, right a blue cornflower. The three flowers are large, bright and clearly different colors, they make up most of the icon; the crate is only the bottom third. Very simple bold shapes that stay readable at 20 by 20 pixels. No pot, no coins, no money symbols.\n\nNo text, no letters, no numbers, no watermark, no shadows outside the icon.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r10.4/tray-icon.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r10.2/gen/poppy-grown-sheet.png",
+      "sha256": "9ceeb4ae918fcdccfad8d17185a3955e2e81a664aff3c221d9870f5a2d0f42bf"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 19.49,
+  "cost_usd": 0.13892,
+  "at": "2026-12-18T11:15:15+01:00",
+  "images": [
+    "tmp/r10.4/tray-icon.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r10.4/tray-icon.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Game asset sheet for a cozy painted garden block-puzzle game, in exactly the same glossy, saturated, polished casual-mobile-game style as the attached reference images (thick dark outlines, bright highlights). The first attached image shows the finished poppy version of this exact sheet: match its layout, item positions, sizes, peat cube, proportions and style exactly, only the plant species changes. The second attached image shows the colors of the chamomile tile in the game. Two separate square items in one horizontal row, evenly spaced with a wide gap, each item the same size, front view, no perspective, on a plain flat pure white background.\n\n1. A young chamomile seedling in a square peat cube: the same dark brown moist peat cube as in the poppy sheet, filling the bottom 55 percent of the square; growing from its top center a short green stem with two or three fresh leaves and one SMALL white chamomile daisy facing the viewer. Clearly a young plant, the flower small.\n\n2. The SAME chamomile seedling grown up, planted (no peat cube, no ground, no pot): a sturdy stem rising from the bottom center with three or four lush leaves of the chamomile at its base and a cluster of three white chamomile daisies with yellow domed centers on top, facing the viewer and tilted slightly upward. The flower is wide and fills the upper 65 percent of the square, the stem and leaves the lower part. It must still clearly read as a whole growing plant, not a lone flower head. The species must be recognisable by flower and leaf shape, not only by color.\n\nNo text, no letters, no numbers, no watermark, no shadows outside the items.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r10.3/gen/summer-chamomile-grown-sheet.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r10.2/gen/poppy-grown-sheet.png",
+      "sha256": "9ceeb4ae918fcdccfad8d17185a3955e2e81a664aff3c221d9870f5a2d0f42bf"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/lands/tile-summer-chamomile.webp",
+      "sha256": "5632f11e9c12e1dbb0cd4c7dbf687760ab1e9707c620166db1381f194ff0c94c"
+    }
+  ],
+  "aspect": "16:9",
+  "size": null,
+  "seconds": 18.978,
+  "cost_usd": 0.140636,
+  "at": "2026-12-18T10:51:31+01:00",
+  "images": [
+    "tmp/r10.3/gen/summer-chamomile-grown-sheet.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r10.3/gen/summer-chamomile-grown-sheet.png",
+      "width": 1376,
+      "height": 768
+    }
+  ],
+  "text": null
+}

@@ -50,7 +50,7 @@
   /* r10.2 (Q-N4-58, Tomasz 2026-12-18 „nie powinno byc klockow tylko sadzonek, i to powinny byc kolorowe sadzonki, i licznik sadzonek”, „a sadzonki powinny
      wygladac bardziej jak sadzonki”): ikona licznika sadzonek (zastępuje klocek L z r10.1) — dwie sadzonki z liśćmi i kolorowym pąkiem (mak, chaber) w grudce
      ziemi albo kostkach rozsady; bez doniczki (doniczka z różą = Podlewanie), bez złota; inna niż ikona celu ziemi (kopczyk z kiełkiem bez kwiatu). Ręczny SVG. */
-  /* r10.2 (Q-N4-61…64): ikona to rysunek dwóch sadzonek wybranego wariantu (CSS --sdl-icon, assets/levels/seedling-icon-<wariant>.svg). */
+  /* r10.3: ikona licznika to skrzynka z sadzonkami (CSS .bg-seedling-ic, assets/img/seedling-tray-icon.webp). */
   BG.seedlingIcon = function () { return h('span', { 'class': 'bg-goal-ic bg-seedling-ic', 'aria-hidden': 'true' }); };
   /* r10.2 (Q-N4-59): odmiana przez Intl.PluralRules języka strony (pl: one | few | many, en: one | other → many). */
   BG.pluralCat = function (n) { var c = new Intl.PluralRules(document.documentElement.lang || 'pl').select(n); return c === 'one' || c === 'few' ? c : 'many'; };
@@ -93,7 +93,9 @@
     var bag = h('div', { 'class': 'bg-bag', 'data-element-id': 'element.game.seed-bag' });
     var bagN = h('span', { 'class': 'bg-bag-n' });
     var bagIc = BG.seedlingIcon();
-    bag.append(bagIc, bagN);
+    /* r10.3 (Tomasz 2026-12-18 „3. skrzynka + słowo „sadzonek””): za liczbą słowo w poprawnej odmianie (nazwa dostępna osobno, w aria-label). */
+    var bagW = h('span', { 'class': 'bg-bag-w', 'aria-hidden': 'true' });
+    bag.append(bagIc, bagN, bagW);
     var el = h('div', { 'class': 'bg-goal', 'data-component-id': 'component.level-goal', 'data-element-id': p }, box);
     var nums = [];
     function build(pr) {
@@ -129,7 +131,7 @@
         : S.goal_sr + ': ' + BG.missingText(S, pr));
       if (seeds === null || seeds === undefined) bag.hidden = true;
       else {
-        bag.hidden = false; bagN.textContent = String(seeds);
+        bag.hidden = false; bagN.textContent = String(seeds); bagW.textContent = BG.seedlingWord(S, seeds);
         bag.setAttribute('data-variant', seeds <= 5 ? 'low' : 'normal');
         bag.setAttribute('aria-label', BG.fmt(S['bag_sr_' + BG.pluralCat(seeds)], { n: seeds, w: BG.seedlingWord(S, seeds) })); /* r10.2: „Zostało N sadzonek do posadzenia” */
         if (bump && api.seeds !== null && seeds < api.seeds) { BG.fx.play(bagN, 'fx-goal-tick', 350); api.bagTick(null); }

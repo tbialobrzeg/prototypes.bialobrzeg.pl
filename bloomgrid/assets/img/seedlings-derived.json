@@ -1,12 +1,97 @@
 {
   "about": "r10.2: pochodzenie malowanych sadzonek. Źródło: arkusz z generatora (tmp/r10.2/gen/<gatunek>-grown-sheet.png, 1376×768; pochodzenie w seedling-<gatunek>-sheet.json obok, prompt w assets/prompts/seedling-<gatunek>-sheet.txt). Wycinek: prostokąt [x, y, w, h] w pikselach arkusza; białe tło połączone z krawędzią wycinka usunięte wypełnieniem od krawędzi (cut() z tmp/r10.2/gen/probka-mak.html, próg 228, łagodna krawędź do 200); potem przycięcie do zawartości, kwadrat size×size z marginesem 2%, roślina przy dolnej krawędzi, zapis canvas.toDataURL('image/webp', 0.92) w Chromium (skrypt tmp/r10.2/cut.mjs).",
-  "species": {"poppy": "mak", "sun": "słonecznik", "leaf": "koniczyna", "drop": "chaber", "berry": "kwiat wiśni"},
+  "species": {
+    "poppy": "mak",
+    "sun": "słonecznik",
+    "leaf": "koniczyna",
+    "drop": "chaber",
+    "berry": "kwiat wiśni"
+  },
   "outputs": [
-    {"pattern": "seedling-<gatunek>.webp", "box": [35, 62, 640, 640], "size": 192, "what": "mała sadzonka z małym kwiatem w kostce torfu (trójka, przeciąganie)"},
-    {"pattern": "seedling-<gatunek>-s.webp", "box": [35, 62, 640, 640], "size": 64, "what": "to samo do trójki (pole 13–18 px)"},
-    {"pattern": "plant-<gatunek>.webp", "box": [690, 55, 620, 620], "size": 192, "what": "podrośnięta sadzonka z dużym kwiatem (pole zajęte planszy)"},
-    {"pattern": "plant-<gatunek>-s.webp", "box": [690, 55, 620, 620], "size": 64, "what": "to samo do małych plansz (karty celu, katalog)"},
-    {"file": "seedling-icon.webp", "size": 128, "what": "ikona licznika sadzonek: dwie małe sadzonki w kostkach (chaber z tyłu, mak z przodu), każda 66% ikony"},
-    {"file": "seedling-icon-s.webp", "size": 48, "what": "ikona licznika w małym rozmiarze"}
-  ]
+    {
+      "pattern": "seedling-<gatunek>.webp",
+      "box": [
+        35,
+        62,
+        640,
+        640
+      ],
+      "size": 192,
+      "what": "mała sadzonka z małym kwiatem w kostce torfu (trójka, przeciąganie)"
+    },
+    {
+      "pattern": "seedling-<gatunek>-s.webp",
+      "box": [
+        35,
+        62,
+        640,
+        640
+      ],
+      "size": 64,
+      "what": "to samo do trójki (pole 13–18 px)"
+    },
+    {
+      "pattern": "plant-<gatunek>.webp",
+      "box": [
+        690,
+        55,
+        620,
+        620
+      ],
+      "size": 192,
+      "what": "podrośnięta sadzonka z dużym kwiatem (pole zajęte planszy)"
+    },
+    {
+      "pattern": "plant-<gatunek>-s.webp",
+      "box": [
+        690,
+        55,
+        620,
+        620
+      ],
+      "size": 64,
+      "what": "to samo do małych plansz (karty celu, katalog)"
+    },
+    {
+      "file": "seedling-icon.webp",
+      "size": 128,
+      "what": "ikona licznika sadzonek: dwie małe sadzonki w kostkach (chaber z tyłu, mak z przodu), każda 66% ikony"
+    },
+    {
+      "file": "seedling-icon-s.webp",
+      "size": 48,
+      "what": "ikona licznika w małym rozmiarze"
+    }
+  ],
+  "r10.3": {
+    "about": "Sadzonki krain lato, jesień, zima (tmp/r10.3/cut.mjs): źródło tmp/r10.3/gen/<pora>-<kwiat>-grown-sheet.png; białe tło usunięte wypełnieniem od krawędzi całego arkusza (cut() z próbki), podział w najszerszej pustej kolumnie x 450–950, każda połowa przycięta do zawartości i ułożona jak w r10.2 (kwadrat 192 i 64 px, margines 2%, roślina przy dolnej krawędzi, WebP 0.92).",
+    "species": [
+      "summer-rose",
+      "summer-lily",
+      "summer-chamomile",
+      "summer-lavender",
+      "summer-hydrangea",
+      "autumn-dahlia",
+      "autumn-chrysanthemum",
+      "autumn-rudbeckia",
+      "autumn-aster",
+      "autumn-anemone",
+      "winter-poinsettia",
+      "winter-snowdrop",
+      "winter-hellebore",
+      "winter-crocus",
+      "winter-jasmine"
+    ],
+    "outputs": [
+      "seedling-<pora>-<kwiat>.webp",
+      "seedling-<pora>-<kwiat>-s.webp",
+      "plant-<pora>-<kwiat>.webp",
+      "plant-<pora>-<kwiat>-s.webp"
+    ]
+  },
+  "r10.3-flowers": {
+    "about": "Główki kwiatów flower-* i rośliny plant-* 20 gatunków (tmp/r10.3/cut2.mjs): arkusze tmp/r10.2/gen i tmp/r10.3/gen, tło usunięte z całego arkusza, podział w pustej kolumnie; plant: przycięcie do zawartości, kwadrat 192/64 px, margines 2%, przy dole. flower: w roślinie piksele kwiatu (alfa ≥ 200, nie zielone G ≥ R i G ≥ 0,95·B przy rozpiętości > 20, nie ciemne max < 70; koniczyna: R > G + 25), wiersze od góry do spadku gęstości < 4% szerokości przez 6% wysokości; kwadrat 1,08 boku wokół kwiatu, wiersze poniżej kwiatu wyczyszczone, koniczyna z maską elipsy 0,97; 192/64 px, margines 2%. Współrzędne główki na obrazie plant: tmp/r10.3/heads.json (CSS --hx, --hy, --hs).",
+    "removed": "seedling-<kolor>.webp, seedling-<pora>-<kwiat>.webp (i -s), seedling-icon(-s).webp — r10.3 nieużywane",
+    "icon": "seedling-tray-icon.webp (128 px) i -s (48 px) z tmp/r10.4/tray-icon.png, wypełnienie od krawędzi, przycięcie, 98%"
+  }
 }
