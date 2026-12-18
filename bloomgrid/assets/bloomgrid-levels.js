@@ -173,14 +173,14 @@
       else art.innerHTML = BG.NOVELTY_ART[nov];
       newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, art, h('div', {}, h('b', {}, S.novelty_head + ': ' + S['novelty_' + nov + '_name']), h('span', {}, S['novelty_' + nov])));
     }
-    var story = d.n === 1 && S.card_story_1;
+    var story = (d.n === 1 || d.n === 5) && S['card_story_' + d.n]; /* r10.6 (Reprezentant 2026-12-18): drugi wiersz historii także na poziomie 5 — sadzonki startowe ktoś posadził */
     var next = BG.button({ elementId: p + '.start', variant: 'primary', label: S.card_start, interactionId: 'interaction.game.level-goal-card.start', action: 'tap / Enter / spacja',
       expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta nie zamyka się sama ani stuknięciem w tło, r9.9.18)', onClick: function () { close(); } });
     var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov ? 'novelty' : story ? 'story' : 'plain', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': p + '.title' },
       h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, BG.fmt(S.level_n, { n: d.n })),
       ics,
       h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
-      story ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, S.card_story_1) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
+      story ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, story) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
       h('div', { 'class': 'bg-goalcard-bag', 'data-element-id': p + '.bag' }, o.seeds ? [BG.seedlingIcon(), h('span', {}, BG.seedlingsText(S, o.seeds))] : S.card_no_bag),
       newRow,
       h('div', { 'class': 'bg-goalcard-actions' }, next));

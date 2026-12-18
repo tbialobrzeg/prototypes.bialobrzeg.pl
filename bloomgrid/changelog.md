@@ -1,5 +1,15 @@
 # Changelog
 
+## r10.6 „Poziom 5: widoczna ziemia” (2026-12-18)
+
+- Rewizja bazowa: `r10.5`. Rewizja docelowa: `r10.6`.
+- Wejście: Tomasz 2026-12-18 „czemu na poziomie 5 mam juz sadzoneki ?”, po przejściu „zrobilem ale ta plansza jest slaba, nie do konca zrozumiala”. RCA Lidera: cel „Ożyw 24 pola ziemi”, a 21 z 24 pól ziemi zakrywały sadzonki startowe (widać było 3); od r10.2 startowe pola wyglądają jak sadzonki gracza.
+- Decyzja Reprezentanta produktu 2026-12-18 (wariant A + drugi wiersz): ziemia w rzędach 6–8 bez zmian; na starcie po 2 sadzonki w rzędach 6–8 — (6,2) mak, (6,7) kropla, (7,4) liść, (7,5) słońce, (8,1) jagoda, (8,8) słońce (położenie: Lider); rzędy 1–5 puste; widać 18 pól suchej ziemi.
+- Worek poziomu 5: 13 → 20 ze strojenia botem R-9.18 (1000 prób; bez limitu 888, z workiem 20: 723, iloraz 1,228 w przedziale roli Święto 1,10–1,35; `tmp/tasks/draft-level5/tuning-result.json`).
+- Karta celu poziomu 5 ma drugi wiersz historii „Ktoś zaczął tu sadzić. Dokończ rabaty, a ziemia ożyje.” (en „Someone started planting here. Finish the beds and the soil will come back to life.”); `BG.levelGoalCard` czyta `card_story_<n>` dla poziomów 1 i 5. Nowy stan `game.level-5-goal-card` (i `.en`).
+- `assets/bloomgrid-rules.js` (poziom 5), `assets/bloomgrid-levels.js` (wiersz historii), `assets/fixtures.json` (teksty i stan), `catalog.html` (lista stanów karty). Znacznik wersji plików `?v=r105` → `?v=r106`.
+- ID bez zmian; nowe stany: `game.level-5-goal-card`, `game.level-5-goal-card.en`.
+
 ## r10.5 „Tablet w pionie” (2026-12-18)
 
 - Rewizja bazowa: `r10.4` (commit 5223368). Rewizja docelowa: `r10.5`.

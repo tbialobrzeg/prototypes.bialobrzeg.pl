@@ -181,6 +181,7 @@
     "goal_sr_color": "Cel: do bukietu jeszcze {list}",
     "goal_sr_color_item": "{n} {c}",
     "card_story_1": "Ten ogród jest zaniedbany. Posadź kwiaty, a ziemia ożyje.",
+    "card_story_5": "Ktoś zaczął tu sadzić. Dokończ rabaty, a ziemia ożyje.",
     "goal_done": "Gotowe!",
     "seedling_one": "sadzonka",
     "seedling_few": "sadzonki",
@@ -3846,6 +3847,17 @@
       "col": 2
      }
     },
+    "game.level-5-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 5,
+     "seed": 955,
+     "goalCard": true
+    },
     "game.level-11-goal-card": {
      "screen": "game",
      "mode": "level",
@@ -4347,6 +4359,7 @@
     "goal_sr_color": "Goal: {list} for the bouquet",
     "goal_sr_color_item": "{n} more {c}",
     "card_story_1": "This garden is neglected. Plant flowers and the soil will come back to life.",
+    "card_story_5": "Someone started planting here. Finish the beds and the soil will come back to life.",
     "goal_done": "Done!",
     "seedling_one": "seedling",
     "seedling_few": "seedlings",
@@ -4933,6 +4946,17 @@
        "6": 2
       }
      }
+    },
+    "game.level-5-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 5,
+     "seed": 955,
+     "goalCard": true
     },
     "game.level-11-goal-card": {
      "screen": "game",

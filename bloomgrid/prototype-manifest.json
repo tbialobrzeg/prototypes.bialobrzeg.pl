@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r10.5",
+  "revision_id": "r10.6",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -664,6 +664,10 @@
       "fixture_id": "default"
     },
     {
+      "state_id": "game.level-5-goal-card",
+      "fixture_id": "default"
+    },
+    {
       "state_id": "game.level-11-goal-card",
       "fixture_id": "default"
     },
@@ -698,6 +702,10 @@
     {
       "state_id": "journey.level-map-garden-4",
       "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-5-goal-card.en",
+      "fixture_id": "english"
     },
     {
       "state_id": "game.level-11-goal-card.en",
