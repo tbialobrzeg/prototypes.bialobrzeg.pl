@@ -386,12 +386,12 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r4 (Q112): wspólna siatka mac-wide. Nagłówek ma szerokość planszy + odstępu + kolumny tacki (564 + 72 + 380 = 1016 px),
    więc przycisk domu stoi na lewej krawędzi planszy, a rekord na prawej krawędzi kolumny tacki. */
 /* r6: siatka Q112 od szerokości planszy (laptop: plansza mniejsza od wysokości okna) — nagłówek = plansza + 72 + 380. */
-.bg-wide .bg-game-head{max-width:calc(var(--board-w,564px) + 452px);width:100%;margin:0 auto;min-height:56px}
+.bg-wide .bg-game-head{max-width:calc(var(--board-w,564px) + 72px + var(--side-w,380px));width:100%;margin:0 auto;min-height:56px}
 /* r4 (Q113): większy przycisk domu i rekord na mac-wide. */
 .bg-wide .bg-icon-btn{width:56px;height:56px;border-radius:18px}
 .bg-wide .bg-score[data-variant=record] .bg-score-label{font-size:14px}
 .bg-wide .bg-score[data-variant=record] .bg-score-value{font-size:22px}
-.bg-wide .bg-game-main{flex:1;display:grid;grid-template-columns:var(--board-w) 380px;justify-content:center;align-content:center;align-items:center;gap:72px}
+.bg-wide .bg-game-main{flex:1;display:grid;grid-template-columns:var(--board-w) var(--side-w,380px);justify-content:center;align-content:center;align-items:center;gap:72px}
 .bg-wide .bg-side{display:flex;flex-direction:column;gap:20px}
 /* r4 (Q112): wynik, seria i punkty ruchu jeden pod drugim na osi środkowego slotu tacki (środek kolumny 380 px).
    Pasek ma stałą wysokość 96 px (seria 32 + odstęp 6 + punkty z dopiskami), więc kolumna nie skacze, gdy elementy znikają. */

@@ -1,5 +1,15 @@
 # Changelog
 
+## r10.4 „Większe sadzonki w trójce na Macu” (2026-12-18)
+
+- Rewizja bazowa: `r10.3` (commit dde9af4). Rewizja docelowa: `r10.4`.
+- Wejście: Tomasz 2026-12-18 „czy na macu sadzonki ie sa za male ?” — na mac-wide pole kawałka w trójce miało 18 px przy polu planszy 64 px, slot 118 px w szerokiej, pustej prawej kolumnie. Decyzja Lidera: tylko układ szeroki, pole w trójce ok. 50% pola planszy, slot mieści największy kawałek z marginesem, układ telefonu bez zmian.
+- `BG.fitHeight` (układ `wide`, `assets/bloomgrid-ui.js`): pole w trójce = największe p ≤ round(pole planszy / 2), przy którym trzy sloty mieszczą się obok planszy, a kolumna w wysokości okna; odstęp pól 3 px (p ≥ 24); slot 5·p + 4·odstęp + 16 × 5·p + 4·odstęp + 18; kolumna max(380, 3·slot + 24) px przez `--side-w`.
+- mac-wide 1440×900: pole 18 → 32 px, odstęp 2 → 3 px, slot 118×116 → 188×190 px, kolumna 380 → 588 px; linia 5 (172×32) mieści się z marginesem 8 px. Siatka gry i nagłówek rosną z kolumną (`assets/bloomgrid.css`: `.bg-wide .bg-game-main` i `.bg-wide .bg-game-head` używają `--side-w`). Licznik sadzonek dalej nad prawym slotem; wynik, cel i Podlewanie na osi kolumny.
+- Bez zmian: telefony w pionie, `phone-merged`, telefon w poziomie (`phone-landscape`, `phone-landscape-short`), `tablet-narrow`; przeciągany kawałek ma pole planszy (64 px).
+- `responsive-spec.md`: sekcja r10.4 i wiersz mac-wide w „Geometria planszy i trójki”. Znacznik wersji plików `?v=r103` → `?v=r104`.
+- ID bez zmian.
+
 ## r10.3 „Sadzonki we wszystkich krainach, w trójce same kwiaty” (2026-12-18)
 
 - Rewizja bazowa: `r10.2` (commit 0e65d99). Rewizja docelowa: `r10.3`.

@@ -141,8 +141,18 @@
       var cw = Math.max(MIN, Math.min(g.cell, Math.floor((H - 156 - 9 * g.gap - 2 * g.pad) / 8)));
       /* r7.3: kolumna trójki = wynik 79 + pasek Podlewania 76 + trójka 116 + 3 odstępy 24 (343 px) + gniazdo karty ruchu (do 216 px);
          miejsce na kolumnę = H − 64 − 56. Gniazdo maleje na niskim oknie; komunikat zapisu (88 px), gdy się nie mieści, leży na wierszu wyniku (Q201). */
-      var colH = H - 120, slotH = Math.max(150, Math.min(216, colH - 343));
-      return withSizes(cw, g.pc, { layout: 'wide', sp: { t: 32, b: 32 }, minH: B(cw) + 156, cardSlotH: slotH, saveOver: colH < 343 + slotH + 88 });
+      /* r10.4 (Tomasz 2026-12-18 „czy na macu sadzonki ie sa za male ?”, decyzja Lidera): pole kawałka w trójce ok. 50% pola planszy (odstęp 3 px od pola
+         24 px), slot mieści największy kawałek (5 pól, R-1.2) z marginesem 8 px; kolumna trójki = 3 sloty + 2 × 12 px, nie węższa niż 380 px, nie szersza niż
+         miejsce obok planszy (okno − 2 × 40 − plansza − 72); wysokość kolumny (wynik 79 + pasek 76 + trójka + 3 × 24 + gniazdo karty ≥ 150) ogranicza pole. */
+      var colH = H - 120, pcW = g.pc, pgW = g.pg, room = W - 80 - B(cw) - 72;
+      var fitsW = function (p, q) { return 3 * (5 * p + 4 * q + 16) + 24 <= Math.max(380, room); };
+      var SW = function (p, q) { return 5 * p + 4 * q + 18; };
+      for (var pt = Math.round(cw / 2); pt > g.pc; pt--) { var q = pt >= 24 ? 3 : 2; if (fitsW(pt, q) && 79 + 76 + 72 + SW(pt, q) + 150 <= colH) { pcW = pt; pgW = q; break; } }
+      var slotHW = SW(pcW, pgW), slotPxW = 5 * pcW + 4 * pgW + 16;
+      var sideWW = Math.max(380, 3 * slotPxW + 24); slotPxW = Math.floor((sideWW - 24) / 3); if ((sideWW - 3 * slotPxW) % 2) slotPxW -= 1;
+      var colFix = 79 + 76 + 72 + slotHW, slotH = Math.max(150, Math.min(216, colH - colFix));
+      var o = withSizes(cw, pcW, { layout: 'wide', sp: { t: 32, b: 32 }, minH: B(cw) + 156, cardSlotH: slotH, saveOver: colH < colFix + slotH + 88, sideW: sideWW, slotPx: slotPxW, slotGap: (sideWW - 3 * slotPxW) / 2 });
+      o.pg = pgW; o.slotH = slotHW; return o;
     }
     if (W > H) {
       /* Telefon w poziomie (Q180, Q200): plansza po lewej na całą wysokość, po prawej kolumna 380 px: nagłówek, wynik, pasek, trójka. */

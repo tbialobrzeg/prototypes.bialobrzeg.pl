@@ -1,5 +1,15 @@
 # Bloomgrid r9 — specyfikacja responsywności i ruchu
 
+## r10.4 „Większe sadzonki w trójce na Macu” (Tomasz 2026-12-18 „czy na macu sadzonki ie sa za male ?”)
+
+Tylko układ szeroki (okno ≥ 1024 px, `BG.WIDE_MIN`); układy telefonu (pion, `phone-merged`, `landscape`) bez zmian.
+
+- Pole kawałka w trójce ≈ 50% pola planszy: największe p ≤ round(pole planszy / 2), dla którego (1) trzy sloty i dwa odstępy 12 px mieszczą się w miejscu obok planszy (okno − 2·40 − plansza − 72, nie mniej niż 380 px) i (2) kolumna (wynik 79 + Podlewanie 76 + 3·24 + slot + gniazdo karty ≥ 150) mieści się w wysokości okna − 120. Odstęp pól 3 px przy p ≥ 24, inaczej 2 px. Gdy nic nie spełnia warunków, zostaje pole z reguły telefonu (18 px).
+- Slot mieści największy kawałek gry (linia 5, R-1.2) z marginesem 8 px: szerokość 5·p + 4·odstęp + 16, wysokość 5·p + 4·odstęp + 18. Kolumna trójki = max(380, 3·slot + 24) px; nagłówek i siatka gry rosną razem z nią (`--side-w`).
+- mac-wide 1440×900: pole w trójce 18 → **32 px**, odstęp 2 → **3 px**, slot 118×116 → **188×190 px**, odstęp slotów 13 → 12 px, kolumna 380 → **588 px**; linia 5 rysuje się 172×32 w slocie 188 px. Siatka gry 564 + 72 + 588 = 1224 px (plansza x 108–672, kolumna 744–1332). Zmierzone `game.level-11`: trójka 597–787, licznik sadzonek nad prawym slotem (552–606, jak dotąd nachodzi 10 px na górną krawędź trójki), Podlewanie 295–333, cel 169–233; `game.classic-start`: wynik 162–241, trójka 605–795. Elementy kolumny bez nachodzenia, okno bez przewijania (także `game.save-error-no-fit-with-cans`).
+- Przeciąganie bez zmian: przeciągany kawałek ma pole planszy (64 px), punkt chwytu przeliczony proporcjonalnie z pola trójki.
+- `tablet-narrow` (820 px) i `phone-landscape` (852 px) mają układ telefonu i poziomu — bez zmian (pole w trójce 20 i 18 px).
+
 ## r9 „Poziomy z celem” (Q-N4-1…Q-N4-10)
 
 - **Nagłówek gry w poziomie** (`component.level-goal`): na telefonach w pionie licznik celu w miejscu dużego wyniku (r9.9.16: sama pigułka celu — worek przeszedł do trójki, ikona celu 38 px, liczby 30 px), wynik mniejszym wierszem pod nimi; mac-wide — w kolumnie po prawej planszy, nad pigułką Podlewania (ikona 48 px, liczby 40 px); phone-merged i telefon w poziomie — ikona 30 px, liczby 24 px. Cel z kolorami (poziom 8): pozycje obok siebie z kreską między nimi.
@@ -278,7 +288,7 @@ Każdy ekran — start, gra (także wyzwanie dnia), krok końca, panel końca, d
 | iphone-standard | 40 | 3 / 6 | 359 | 17 | 111 | 48 |
 | android-standard | 42 | 3 / 6 | 375 | 18 | 116 | 50 |
 | mobile-large | 46 | 3 / 6 | 407 | 20 | 126 | 54 |
-| mac-wide | 64 | 4 / 8 | 564 | 18 | 116 | — (mysz) |
+| mac-wide | 64 | 4 / 8 | 564 | 32 (r10.4; było 18), odstęp 3 | 190 (slot 188 px) | — (mysz) |
 
 - Plansza = 8·pole + 9·odstęp + 2·rama. Na telefonach pole = ⌊(min(szerokość treści, 420) − 9·odstęp − 2·rama) / 8⌋; plansza nie rośnie powyżej 420 px.
 - Pole w trójce = ⌊(szerokość slotu − 16 − 4·2) / 5⌋, żeby slot mieścił klocek 5×5, gdzie szerokość slotu = (szerokość trójki − 2·12) / 3.
