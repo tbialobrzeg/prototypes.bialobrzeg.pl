@@ -55,7 +55,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-screen{position:relative;display:flex;flex-direction:column;width:100%;min-height:100%;margin:0 auto}
 /* r6 (Q177–Q181): ekran ma wysokość okna (w aplikacji 100dvh), bez dawnej reguły „co najmniej 800 px”. Odstępy liczy BG.fitHeight
    (zmienne na powierzchni); --min-h to wysokość układu z polem planszy 32 px — dopiero niższe okno (poniżej 375×548) przewija ekran. */
-.bg-phone .bg-screen{max-width:440px;min-height:max(100%,var(--min-h,0px));padding:var(--pad-t,59px) var(--pad-x,16px) var(--pad-b,34px)}
+.bg-phone .bg-screen{max-width:var(--col-w,440px);min-height:max(100%,var(--min-h,0px));padding:var(--pad-t,59px) var(--pad-x,16px) var(--pad-b,34px)}
 .bg-wide .bg-screen{padding:32px 40px}
 
 /* component.board */
@@ -82,13 +82,14 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* Puste pole: wgłębienie w ziemi z obrazu, przyciemnione do 62% (warstwa 38% czerni), żeby każde lico klocka miało ≥ 3:1 (Q99). */
 .bg-cell{position:relative;width:var(--cell);height:var(--cell);border-radius:20%;background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
 /* Pole zajęte: kafel z kwiatem (obraz), symbol koloru jest częścią obrazu (R-1.9, Q103). Narożniki kafla są przezroczyste. */
-.bg-cell[data-color=poppy]{--c:var(--c-poppy);--tile:url(img/tile-poppy.webp)}
-.bg-cell[data-color=sun]{--c:var(--c-sun);--tile:url(img/tile-sun.webp)}
-.bg-cell[data-color=leaf]{--c:var(--c-leaf);--tile:url(img/tile-leaf.webp)}
-.bg-cell[data-color=drop]{--c:var(--c-drop);--tile:url(img/tile-drop.webp)}
-.bg-cell[data-color=berry]{--c:var(--c-berry);--tile:url(img/tile-berry.webp)}
-/* Podgląd położenia (R-1.4): kafel przykryty 45% koloru pustego pola, biały obrys 2 px (znak poza kolorem). */
-.bg-cell[data-preview=place]{background:linear-gradient(rgba(47,20,11,.45),rgba(47,20,11,.45)),var(--tile) center/100% 100% no-repeat,linear-gradient(var(--empty),var(--empty));box-shadow:inset 0 0 0 2px #fff,0 0 8px rgba(255,255,255,.4)}
+.bg-cell[data-color=poppy]{--c:var(--c-poppy)}
+.bg-cell[data-color=sun]{--c:var(--c-sun)}
+.bg-cell[data-color=leaf]{--c:var(--c-leaf)}
+.bg-cell[data-color=drop]{--c:var(--c-drop)}
+.bg-cell[data-color=berry]{--c:var(--c-berry)}
+/* Podgląd położenia (R-1.4): r10.5 (Reprezentant, Q-N4-62) — kwiat gatunku (--flower, jak w trójce i przy przeciąganiu) w kolorze kwiatu na ciemnym dnie pola,
+   kształt jak dotąd: biały obrys 2 px i poświata (znak poza kolorem). Kafle tile-* nie są już nigdzie rysowane. */
+.bg-cell[data-preview=place]{background:var(--flower) 50% 50%/90% 90% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%;box-shadow:inset 0 0 0 2px #fff,0 0 8px rgba(255,255,255,.4)}
 /* Linia do wyczyszczenia: jasna zasłona i podwójny obrys ciągły (jasny 2 px + ciemny 1 px) — widoczny na każdym kolorze. */
 .bg-cell[data-line=clear]::before,.bg-cell[data-line=bonus]::before{content:"";position:absolute;inset:0;border-radius:20%;z-index:1}
 .bg-cell[data-line=clear]::before{background:rgba(255,241,184,.22);box-shadow:inset 0 0 0 2px var(--hl),inset 0 0 0 3px var(--line-dark)}
@@ -107,13 +108,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* component.piece */
 .bg-piece{position:relative;display:grid;grid-template-columns:repeat(var(--w),var(--cell));grid-auto-rows:var(--cell);gap:var(--gap);touch-action:none;cursor:grab}
 .bg-piece .bg-cell.is-gap{background:transparent;box-shadow:none}
-/* Mały rozmiar (klocki w trójce, pole 15–20 px; Q102 warunek 1): uproszczony kafel — jeden duży kwiat z grubym konturem.
-   Przeciągany klocek i plansza mają pole ≥ 36 px i używają pełnego kafla. */
-.bg-cell[data-color=poppy]{--tile-s:url(img/tile-poppy-s.webp)}
-.bg-cell[data-color=sun]{--tile-s:url(img/tile-sun-s.webp)}
-.bg-cell[data-color=leaf]{--tile-s:url(img/tile-leaf-s.webp)}
-.bg-cell[data-color=drop]{--tile-s:url(img/tile-drop-s.webp)}
-.bg-cell[data-color=berry]{--tile-s:url(img/tile-berry-s.webp)}.bg-piece[data-variant=lifted]{opacity:.22}
+/* r10.5: małe kafle (--tile-s) usunięte — trójka ma kwiaty (--flower-s) od r10.3. */
+.bg-piece[data-variant=lifted]{opacity:.22}
 .bg-piece[data-variant=dragging]{position:absolute;z-index:60;pointer-events:none;cursor:grabbing;filter:drop-shadow(0 10px 12px rgba(40,24,10,.32))}
 .bg-piece[data-variant=static]{cursor:default}
 @media (hover:hover){.bg-piece[data-variant=tray]:hover{filter:brightness(1.06) drop-shadow(0 4px 6px rgba(40,24,10,.25))}}
@@ -140,7 +136,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-seedling-ic{background:url(img/seedling-tray-icon.webp) center/contain no-repeat}
 .bg-bag.is-tight .bg-seedling-ic{background-image:url(img/seedling-tray-icon-s.webp)}
 .bg-bag-w{font:700 calc(var(--bn,24px) * .5)/1 var(--font, inherit);margin-left:2px;align-self:center;white-space:nowrap}
-.bg-bag.is-tight .bg-bag-w{font-size:10px;margin-left:1px} /* zwarta plakietka: słowo nie mniejsze niż 10 px */
+.bg-bag.is-tight .bg-bag-w{font-size:11.5px;margin-left:1px} /* r10.5 (Reprezentant): zwarta plakietka — słowo nie mniejsze niż 11,5 px (minimum tekstu drugorzędnego, r9.9.13) */
 /* Wzrost po posadzeniu (r10.3, Reprezentant 2026-12-18): kwiat z trójki zostaje główką rosnącej sadzonki — od pola (90%, środek) przesuwa się w górę
    i dopasowuje do miejsca i rozmiaru kwiatu na obrazie plant (do 70% czasu); spod niej od dołu odsłania się łodyga z liśćmi (plant do dołu główki), a od 70%
    cały obraz plant jest pod główką, która znika (70–100%) — te same piksele w tym samym miejscu, więc przejście jest płynne. Czas z --grow: 1000 ms, w czyszczonej linii 400 ms. */
@@ -297,7 +293,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-btn[data-variant=light]{background:#fff;color:#5E1E10}
 .bg-btn[data-variant=light]:hover,.bg-btn[data-variant=light][data-demo=hover]{background:#FFE9E0}
 .bg-crash{position:absolute;inset:0;z-index:45;background:rgba(28,22,14,.42)}
-.bg-phone .bg-crash .bg-alert{position:absolute;left:50%;top:var(--pad-t,59px);width:calc(min(100%,440px) - 32px);transform:translateX(-50%)}
+.bg-phone .bg-crash .bg-alert{position:absolute;left:50%;top:var(--pad-t,59px);width:calc(min(100%,var(--col-w,440px)) - 32px);transform:translateX(-50%)}
 .bg-wide .bg-crash .bg-alert{position:absolute;left:50%;top:32px;width:560px;transform:translateX(-50%)}
 .bg-phone .bg-save-wrap{width:100%;margin-top:12px}
 .bg-wide .bg-save-wrap{width:100%}
@@ -368,6 +364,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-phone .bg-home{height:100%;min-height:0}
 .bg-phone .bg-home .bg-home-top{flex:0 1 auto;min-height:0;margin-top:min(24px,var(--pad-t,59px))}
 .bg-phone .bg-home .bg-home-actions{flex:none;margin-top:auto;padding-top:12px}
+/* r10.5: na tablecie w pionie (kolumna do 760 px) przyciski menu do 560 px, wyśrodkowane — jak mac-wide; telefony (treść < 560 px) bez zmian. */
+.bg-phone .bg-home .bg-home-actions{max-width:560px;align-self:center}
 .bg-land .bg-home{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:32px;max-width:900px}
 .bg-land .bg-home .bg-home-top{margin-top:0;height:100%;justify-content:center}
 .bg-land .bg-home .bg-home-actions{margin:0;padding-top:0}
@@ -963,22 +961,22 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* Palety krain (Q424, szkic A1): kafle według klucza koloru w zakresie data-land powierzchni (wiosna: kafle r7). */
 /* r10.3 (Reprezentant, decyzja A: jeden element ma jeden wygląd): w krainach lato, jesień i zima sadzonki ich gatunków jak w r10.2 —
    sam kwiat w trójce (--flower), podrośnięta na polu (--plant), obwódka w kolorze kwiatu (--ring; rumianek i przebiśnieg kremowo-białe, bez zieleni).
-   Kafle krainy (--tile) zostają dla podglądu położenia. */
-[data-land=summer] .bg-cell[data-color=poppy]{--tile:url(lands/tile-summer-rose.webp);--tile-s:url(lands/tile-summer-rose.webp);--flower:url(img/flower-summer-rose.webp);--flower-s:url(img/flower-summer-rose-s.webp);--plant:url(img/plant-summer-rose.webp);--plant-s:url(img/plant-summer-rose-s.webp);--ring:rgba(214,40,50,.9);--hx:0.468;--hy:0.295;--hs:0.597}
-[data-land=summer] .bg-cell[data-color=sun]{--tile:url(lands/tile-summer-lily.webp);--tile-s:url(lands/tile-summer-lily.webp);--flower:url(img/flower-summer-lily.webp);--flower-s:url(img/flower-summer-lily-s.webp);--plant:url(img/plant-summer-lily.webp);--plant-s:url(img/plant-summer-lily-s.webp);--ring:rgba(240,150,190,.9);--hx:0.499;--hy:0.335;--hs:0.7}
-[data-land=summer] .bg-cell[data-color=leaf]{--tile:url(lands/tile-summer-chamomile.webp);--tile-s:url(lands/tile-summer-chamomile.webp);--flower:url(img/flower-summer-chamomile.webp);--flower-s:url(img/flower-summer-chamomile-s.webp);--plant:url(img/plant-summer-chamomile.webp);--plant-s:url(img/plant-summer-chamomile-s.webp);--ring:rgba(250,244,222,.95);--hx:0.501;--hy:0.282;--hs:0.763}
-[data-land=summer] .bg-cell[data-color=drop]{--tile:url(lands/tile-summer-lavender.webp);--tile-s:url(lands/tile-summer-lavender.webp);--flower:url(img/flower-summer-lavender.webp);--flower-s:url(img/flower-summer-lavender-s.webp);--plant:url(img/plant-summer-lavender.webp);--plant-s:url(img/plant-summer-lavender-s.webp);--ring:rgba(150,100,220,.9);--hx:0.483;--hy:0.318;--hs:0.608}
-[data-land=summer] .bg-cell[data-color=berry]{--tile:url(lands/tile-summer-hydrangea.webp);--tile-s:url(lands/tile-summer-hydrangea.webp);--flower:url(img/flower-summer-hydrangea.webp);--flower-s:url(img/flower-summer-hydrangea-s.webp);--plant:url(img/plant-summer-hydrangea.webp);--plant-s:url(img/plant-summer-hydrangea-s.webp);--ring:rgba(110,150,240,.9);--hx:0.484;--hy:0.314;--hs:0.65}
-[data-land=autumn] .bg-cell[data-color=poppy]{--tile:url(lands/tile-autumn-dahlia.webp);--tile-s:url(lands/tile-autumn-dahlia.webp);--flower:url(img/flower-autumn-dahlia.webp);--flower-s:url(img/flower-autumn-dahlia-s.webp);--plant:url(img/plant-autumn-dahlia.webp);--plant-s:url(img/plant-autumn-dahlia-s.webp);--ring:rgba(240,90,30,.9);--hx:0.491;--hy:0.305;--hs:0.602}
-[data-land=autumn] .bg-cell[data-color=sun]{--tile:url(lands/tile-autumn-chrysanthemum.webp);--tile-s:url(lands/tile-autumn-chrysanthemum.webp);--flower:url(img/flower-autumn-chrysanthemum.webp);--flower-s:url(img/flower-autumn-chrysanthemum-s.webp);--plant:url(img/plant-autumn-chrysanthemum.webp);--plant-s:url(img/plant-autumn-chrysanthemum-s.webp);--ring:rgba(205,125,45,.9);--hx:0.499;--hy:0.333;--hs:0.686}
-[data-land=autumn] .bg-cell[data-color=leaf]{--tile:url(lands/tile-autumn-rudbeckia.webp);--tile-s:url(lands/tile-autumn-rudbeckia.webp);--flower:url(img/flower-autumn-rudbeckia.webp);--flower-s:url(img/flower-autumn-rudbeckia-s.webp);--plant:url(img/plant-autumn-rudbeckia.webp);--plant-s:url(img/plant-autumn-rudbeckia-s.webp);--ring:rgba(245,190,20,.9);--hx:0.501;--hy:0.302;--hs:0.78}
-[data-land=autumn] .bg-cell[data-color=drop]{--tile:url(lands/tile-autumn-aster.webp);--tile-s:url(lands/tile-autumn-aster.webp);--flower:url(img/flower-autumn-aster.webp);--flower-s:url(img/flower-autumn-aster-s.webp);--plant:url(img/plant-autumn-aster.webp);--plant-s:url(img/plant-autumn-aster-s.webp);--ring:rgba(170,120,230,.9);--hx:0.501;--hy:0.29;--hs:0.777}
-[data-land=autumn] .bg-cell[data-color=berry]{--tile:url(lands/tile-autumn-anemone.webp);--tile-s:url(lands/tile-autumn-anemone.webp);--flower:url(img/flower-autumn-anemone.webp);--flower-s:url(img/flower-autumn-anemone-s.webp);--plant:url(img/plant-autumn-anemone.webp);--plant-s:url(img/plant-autumn-anemone-s.webp);--ring:rgba(240,140,190,.9);--hx:0.473;--hy:0.305;--hs:0.63}
-[data-land=winter] .bg-cell[data-color=poppy]{--tile:url(lands/tile-winter-poinsettia.webp);--tile-s:url(lands/tile-winter-poinsettia.webp);--flower:url(img/flower-winter-poinsettia.webp);--flower-s:url(img/flower-winter-poinsettia-s.webp);--plant:url(img/plant-winter-poinsettia.webp);--plant-s:url(img/plant-winter-poinsettia-s.webp);--ring:rgba(220,40,30,.9);--hx:0.5;--hy:0.335;--hs:0.7}
-[data-land=winter] .bg-cell[data-color=sun]{--tile:url(lands/tile-winter-snowdrop.webp);--tile-s:url(lands/tile-winter-snowdrop.webp);--flower:url(img/flower-winter-snowdrop.webp);--flower-s:url(img/flower-winter-snowdrop-s.webp);--plant:url(img/plant-winter-snowdrop.webp);--plant-s:url(img/plant-winter-snowdrop-s.webp);--ring:rgba(236,244,250,.95);--hx:0.501;--hy:0.324;--hs:0.881}
-[data-land=winter] .bg-cell[data-color=leaf]{--tile:url(lands/tile-winter-hellebore.webp);--tile-s:url(lands/tile-winter-hellebore.webp);--flower:url(img/flower-winter-hellebore.webp);--flower-s:url(img/flower-winter-hellebore-s.webp);--plant:url(img/plant-winter-hellebore.webp);--plant-s:url(img/plant-winter-hellebore-s.webp);--ring:rgba(190,110,160,.9);--hx:0.462;--hy:0.308;--hs:0.611}
-[data-land=winter] .bg-cell[data-color=drop]{--tile:url(lands/tile-winter-crocus.webp);--tile-s:url(lands/tile-winter-crocus.webp);--flower:url(img/flower-winter-crocus.webp);--flower-s:url(img/flower-winter-crocus-s.webp);--plant:url(img/plant-winter-crocus.webp);--plant-s:url(img/plant-winter-crocus-s.webp);--ring:rgba(140,80,220,.9);--hx:0.5;--hy:0.36;--hs:0.802}
-[data-land=winter] .bg-cell[data-color=berry]{--tile:url(lands/tile-winter-jasmine.webp);--tile-s:url(lands/tile-winter-jasmine.webp);--flower:url(img/flower-winter-jasmine.webp);--flower-s:url(img/flower-winter-jasmine-s.webp);--plant:url(img/plant-winter-jasmine.webp);--plant-s:url(img/plant-winter-jasmine-s.webp);--ring:rgba(250,210,40,.9);--hx:0.493;--hy:0.33;--hs:0.898}
+   r10.5 (Q-N4-62): kafle krainy (--tile) usunięte — podgląd położenia pokazuje kwiat (--flower). */
+[data-land=summer] .bg-cell[data-color=poppy]{--flower:url(img/flower-summer-rose.webp);--flower-s:url(img/flower-summer-rose-s.webp);--plant:url(img/plant-summer-rose.webp);--plant-s:url(img/plant-summer-rose-s.webp);--ring:rgba(214,40,50,.9);--hx:0.468;--hy:0.295;--hs:0.597}
+[data-land=summer] .bg-cell[data-color=sun]{--flower:url(img/flower-summer-lily.webp);--flower-s:url(img/flower-summer-lily-s.webp);--plant:url(img/plant-summer-lily.webp);--plant-s:url(img/plant-summer-lily-s.webp);--ring:rgba(240,150,190,.9);--hx:0.499;--hy:0.335;--hs:0.7}
+[data-land=summer] .bg-cell[data-color=leaf]{--flower:url(img/flower-summer-chamomile.webp);--flower-s:url(img/flower-summer-chamomile-s.webp);--plant:url(img/plant-summer-chamomile.webp);--plant-s:url(img/plant-summer-chamomile-s.webp);--ring:rgba(250,244,222,.95);--hx:0.501;--hy:0.282;--hs:0.763}
+[data-land=summer] .bg-cell[data-color=drop]{--flower:url(img/flower-summer-lavender.webp);--flower-s:url(img/flower-summer-lavender-s.webp);--plant:url(img/plant-summer-lavender.webp);--plant-s:url(img/plant-summer-lavender-s.webp);--ring:rgba(150,100,220,.9);--hx:0.483;--hy:0.318;--hs:0.608}
+[data-land=summer] .bg-cell[data-color=berry]{--flower:url(img/flower-summer-hydrangea.webp);--flower-s:url(img/flower-summer-hydrangea-s.webp);--plant:url(img/plant-summer-hydrangea.webp);--plant-s:url(img/plant-summer-hydrangea-s.webp);--ring:rgba(110,150,240,.9);--hx:0.484;--hy:0.314;--hs:0.65}
+[data-land=autumn] .bg-cell[data-color=poppy]{--flower:url(img/flower-autumn-dahlia.webp);--flower-s:url(img/flower-autumn-dahlia-s.webp);--plant:url(img/plant-autumn-dahlia.webp);--plant-s:url(img/plant-autumn-dahlia-s.webp);--ring:rgba(240,90,30,.9);--hx:0.491;--hy:0.305;--hs:0.602}
+[data-land=autumn] .bg-cell[data-color=sun]{--flower:url(img/flower-autumn-chrysanthemum.webp);--flower-s:url(img/flower-autumn-chrysanthemum-s.webp);--plant:url(img/plant-autumn-chrysanthemum.webp);--plant-s:url(img/plant-autumn-chrysanthemum-s.webp);--ring:rgba(205,125,45,.9);--hx:0.499;--hy:0.333;--hs:0.686}
+[data-land=autumn] .bg-cell[data-color=leaf]{--flower:url(img/flower-autumn-rudbeckia.webp);--flower-s:url(img/flower-autumn-rudbeckia-s.webp);--plant:url(img/plant-autumn-rudbeckia.webp);--plant-s:url(img/plant-autumn-rudbeckia-s.webp);--ring:rgba(245,190,20,.9);--hx:0.501;--hy:0.302;--hs:0.78}
+[data-land=autumn] .bg-cell[data-color=drop]{--flower:url(img/flower-autumn-aster.webp);--flower-s:url(img/flower-autumn-aster-s.webp);--plant:url(img/plant-autumn-aster.webp);--plant-s:url(img/plant-autumn-aster-s.webp);--ring:rgba(170,120,230,.9);--hx:0.501;--hy:0.29;--hs:0.777}
+[data-land=autumn] .bg-cell[data-color=berry]{--flower:url(img/flower-autumn-anemone.webp);--flower-s:url(img/flower-autumn-anemone-s.webp);--plant:url(img/plant-autumn-anemone.webp);--plant-s:url(img/plant-autumn-anemone-s.webp);--ring:rgba(240,140,190,.9);--hx:0.473;--hy:0.305;--hs:0.63}
+[data-land=winter] .bg-cell[data-color=poppy]{--flower:url(img/flower-winter-poinsettia.webp);--flower-s:url(img/flower-winter-poinsettia-s.webp);--plant:url(img/plant-winter-poinsettia.webp);--plant-s:url(img/plant-winter-poinsettia-s.webp);--ring:rgba(220,40,30,.9);--hx:0.5;--hy:0.335;--hs:0.7}
+[data-land=winter] .bg-cell[data-color=sun]{--flower:url(img/flower-winter-snowdrop.webp);--flower-s:url(img/flower-winter-snowdrop-s.webp);--plant:url(img/plant-winter-snowdrop.webp);--plant-s:url(img/plant-winter-snowdrop-s.webp);--ring:rgba(236,244,250,.95);--hx:0.501;--hy:0.324;--hs:0.881}
+[data-land=winter] .bg-cell[data-color=leaf]{--flower:url(img/flower-winter-hellebore.webp);--flower-s:url(img/flower-winter-hellebore-s.webp);--plant:url(img/plant-winter-hellebore.webp);--plant-s:url(img/plant-winter-hellebore-s.webp);--ring:rgba(190,110,160,.9);--hx:0.462;--hy:0.308;--hs:0.611}
+[data-land=winter] .bg-cell[data-color=drop]{--flower:url(img/flower-winter-crocus.webp);--flower-s:url(img/flower-winter-crocus-s.webp);--plant:url(img/plant-winter-crocus.webp);--plant-s:url(img/plant-winter-crocus-s.webp);--ring:rgba(140,80,220,.9);--hx:0.5;--hy:0.36;--hs:0.802}
+[data-land=winter] .bg-cell[data-color=berry]{--flower:url(img/flower-winter-jasmine.webp);--flower-s:url(img/flower-winter-jasmine-s.webp);--plant:url(img/plant-winter-jasmine.webp);--plant-s:url(img/plant-winter-jasmine-s.webp);--ring:rgba(250,210,40,.9);--hx:0.493;--hy:0.33;--hs:0.898}
 /* Małe rozmiary także w krainach: wersje -s (reguła powtórzona po paletach krain, bo te ustawiają --flower i --plant). */
 .bg-slot .bg-cell[data-color],.bg-small-tiles .bg-cell[data-color]{--flower:var(--flower-s);--plant:var(--plant-s)}
 

@@ -83,11 +83,11 @@
     /* r7.3: ostre obrazy powiększonego kwiatka wskaźnika w święcie pełnego podlania (pąk, kwiat, złoty kwiat; wycinki z tych samych
        oryginałów, 352×384). */
     'assets/img/plant-3-big.webp', 'assets/img/plant-4-big.webp', 'assets/img/plant-5-big.webp']
-    .concat(['poppy', 'sun', 'leaf', 'drop', 'berry'].reduce(function (a, c) { return a.concat(['assets/img/tile-' + c + '.webp', 'assets/img/tile-' + c + '-s.webp', 'assets/img/petal-' + c + '.webp', 'assets/img/flower-' + c + '.webp', 'assets/img/flower-' + c + '-s.webp', 'assets/img/plant-' + c + '.webp', 'assets/img/plant-' + c + '-s.webp']); }, []).concat(['assets/img/seedling-tray-icon.webp', 'assets/img/seedling-tray-icon-s.webp']))
+    .concat(['poppy', 'sun', 'leaf', 'drop', 'berry'].reduce(function (a, c) { return a.concat(['assets/img/petal-' + c + '.webp', 'assets/img/flower-' + c + '.webp', 'assets/img/flower-' + c + '-s.webp', 'assets/img/plant-' + c + '.webp', 'assets/img/plant-' + c + '-s.webp']); }, []).concat(['assets/img/seedling-tray-icon.webp', 'assets/img/seedling-tray-icon-s.webp']))
     /* r8: tła z kręgu motywów tylko dla ekranu startowego i wyzwania dnia (BG.BACKGROUNDS); gra klasyczna ma tło ogrodu (component.garden-backdrop).
-       Kafle krain 2–4 (Q424, szkic A1): assets/lands/tile-<pora>-<kwiat>.webp. */
+       Kwiaty i sadzonki krain 2–4 (r10.3); kafle tile-* nie są wczytywane od r10.5 (Q-N4-62). */
     .concat(BG.BACKGROUNDS.reduce(function (a, b) { return a.concat(['assets/img/bg-' + b + '-phone.webp', 'assets/img/bg-' + b + '-desktop.webp']); }, []))
-    .concat(['summer-rose', 'summer-lily', 'summer-chamomile', 'summer-lavender', 'summer-hydrangea', 'autumn-dahlia', 'autumn-chrysanthemum', 'autumn-rudbeckia', 'autumn-aster', 'autumn-anemone', 'winter-poinsettia', 'winter-snowdrop', 'winter-hellebore', 'winter-crocus', 'winter-jasmine'].reduce(function (a, t) { return a.concat(['assets/lands/tile-' + t + '.webp', 'assets/img/flower-' + t + '.webp', 'assets/img/flower-' + t + '-s.webp', 'assets/img/plant-' + t + '.webp', 'assets/img/plant-' + t + '-s.webp']); }, [])); /* r10.3: sadzonki krain */
+    .concat(['summer-rose', 'summer-lily', 'summer-chamomile', 'summer-lavender', 'summer-hydrangea', 'autumn-dahlia', 'autumn-chrysanthemum', 'autumn-rudbeckia', 'autumn-aster', 'autumn-anemone', 'winter-poinsettia', 'winter-snowdrop', 'winter-hellebore', 'winter-crocus', 'winter-jasmine'].reduce(function (a, t) { return a.concat(['assets/img/flower-' + t + '.webp', 'assets/img/flower-' + t + '-s.webp', 'assets/img/plant-' + t + '.webp', 'assets/img/plant-' + t + '-s.webp']); }, [])); /* r10.3: sadzonki krain */
   /* Tło wyzwania dnia (Q104): wyliczane z daty ciągu (RRRR-MM-DD): numer dnia od 1970-01-01 modulo 3 w kolejności BG.BACKGROUNDS. */
   BG.dailyBackground = function (iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -103,9 +103,15 @@
      od 1024 px — układ mac-wide. Wysokość nie zmienia układu: przy niskim oknie (telefon w poziomie) strona się przewija. */
   BG.WIDE_MIN = 1024;
   BG.PHONE_COL_MAX = 440;
+  /* r10.5 (decyzja Reprezentanta 2026-12-18, zasada 6 „wykorzystać dostępne miejsce”): tablet w pionie — okno 700–1023 px szerokości, wyższe niż szerokie
+     (tablet-narrow 820×1180) — ma kolumnę do 760 px, odstęp i ramę planszy jak mac-wide (4 / 8) i pole planszy tak duże, jak pozwala wysokość okna
+     w układzie naturalnym; pole w trójce ≈ połowa pola planszy (jak mac-wide od r10.4), odstęp pól 3 px. Telefony (< 700 px) i okna w poziomie bez zmian. */
+  BG.TABLET_MIN = 700;
+  BG.TABLET_COL_MAX = 760;
   BG.geometry = function (tg) {
-    var wide = tg.width >= BG.WIDE_MIN, pad = wide ? 8 : 6, gap = wide ? 4 : 3;
-    var colW = wide ? 1040 : Math.min(tg.width, BG.PHONE_COL_MAX);
+    var wide = tg.width >= BG.WIDE_MIN, tablet = !wide && tg.width >= BG.TABLET_MIN && tg.height > tg.width;
+    var pad = wide || tablet ? 8 : 6, gap = wide || tablet ? 4 : 3;
+    var colW = wide ? 1040 : Math.min(tg.width, tablet ? BG.TABLET_COL_MAX : BG.PHONE_COL_MAX);
     /* r6 (Q181): margines boczny telefonu 16 px; gdy przy nim pole planszy wyszłoby < 32 px (okno węższe niż 344 px), margines 12 px. */
     var padX = 16;
     if (!wide && Math.floor((colW - 32 - 9 * gap - 2 * pad) / 8) < BG.MIN_CELL) padX = 12;
@@ -119,7 +125,22 @@
        mobile-large, tablet-narrow i phone-landscape 128 / 12. Pole klocka w trójce bez zmian; klocek 5×5 dalej się mieści. */
     var slotPx = Math.floor(slotW);
     if ((trayW - 3 * slotPx) % 2) slotPx -= 1;
-    var base = { wide: wide, colW: colW, padX: padX, pad: pad, gap: gap, cell: cell, boardW: boardW, pc: pc, pg: pg, slotH: 5 * pc + 4 * pg + 18, trayGap: trayGap, slotPx: slotPx, slotGap: (trayW - 3 * slotPx) / 2, lift: Math.max(44, cell + 8) };
+    var slotM = 18;
+    if (tablet) {
+      /* Największe pole c, przy którym plansza i trójka mieszczą się w szerokości treści, a układ naturalny telefonu (góra 59, nagłówek 48, wiersz poziomu 24,
+         8, wynik 58, pasek 56, plansza, 44, trójka, dół 34 — BG.fitHeight) w wysokości okna. Odstęp plansza–trójka 44 px (telefon 16) mieści licznik sadzonek
+         w zwykłym wariancie nad prawym slotem, bez zasłaniania pól. Nie mniej niż pole z reguły telefonu. */
+      /* Slot: kawałek 5 pól + 20 px z każdej strony (rama obrazu slotu ma ok. 14 px, dolny skos ok. 20 px — linia 5 nie dotyka ramy), wysokość + 2. */
+      var c0 = cell, sw = function (p, q) { return 5 * p + 4 * q + 40; };
+      for (var c = Math.floor((contentW - 9 * gap - 2 * pad) / 8); c > c0; c--) {
+        var p = Math.round(c / 2), q = 3;
+        if (3 * sw(p, q) + 2 * trayGap <= contentW && 331 + 8 * c + 9 * gap + 2 * pad + sw(p, q) + 2 <= tg.height) { cell = c; pc = p; pg = q; slotM = 42; break; }
+      }
+      if (cell === c0) { pc = Math.floor((slotW - 16 - 4 * pg) / 5); }
+      boardW = 8 * cell + 9 * gap + 2 * pad;
+      slotPx = sw(pc, pg); if ((trayW - 3 * slotPx) % 2) slotPx -= 1;
+    }
+    var base = { tablet: tablet, wide: wide, colW: colW, padX: padX, pad: pad, gap: gap, cell: cell, boardW: boardW, pc: pc, pg: pg, slotH: 5 * pc + 4 * pg + slotM, slotM: slotM, trayGap: trayGap, slotPx: slotPx, slotGap: (trayW - 3 * slotPx) / 2, lift: Math.max(44, cell + 8) };
     return tg.height ? BG.fitHeight(base, tg) : base;
   };
 
@@ -129,7 +150,7 @@
   BG.MIN_CELL = 32;
   BG.fitHeight = function (g, tg) {
     var W = tg.width, H = tg.height, MIN = BG.MIN_CELL;
-    var B = function (c) { return 8 * c + 9 * g.gap + 2 * g.pad; }, S = function (p) { return 5 * p + 4 * g.pg + 18; };
+    var B = function (c) { return 8 * c + 9 * g.gap + 2 * g.pad; }, S = function (p) { return 5 * p + 4 * g.pg + (g.slotM || 18); };
     function withSizes(c, p, extra) {
       var o = {}; for (var k in g) o[k] = g[k];
       o.cell = c; o.boardW = B(c); o.pc = p; o.slotH = S(p); o.lift = Math.max(44, c + 8);
@@ -142,17 +163,18 @@
       /* r7.3: kolumna trójki = wynik 79 + pasek Podlewania 76 + trójka 116 + 3 odstępy 24 (343 px) + gniazdo karty ruchu (do 216 px);
          miejsce na kolumnę = H − 64 − 56. Gniazdo maleje na niskim oknie; komunikat zapisu (88 px), gdy się nie mieści, leży na wierszu wyniku (Q201). */
       /* r10.4 (Tomasz 2026-12-18 „czy na macu sadzonki ie sa za male ?”, decyzja Lidera): pole kawałka w trójce ok. 50% pola planszy (odstęp 3 px od pola
-         24 px), slot mieści największy kawałek (5 pól, R-1.2) z marginesem 8 px; kolumna trójki = 3 sloty + 2 × 12 px, nie węższa niż 380 px, nie szersza niż
+         24 px), slot mieści największy kawałek (5 pól, R-1.2) z marginesem; r10.5: 20 px z każdej strony (rama obrazu slotu ok. 14 px, dolny skos ok. 20 px;
+         przy 8 px linia 5 leżała na ramie), wysokość + 2; gdy żadne pole nie spełnia warunków — pole i slot jak dotąd (margines 8 / 9 px); kolumna trójki = 3 sloty + 2 × 12 px, nie węższa niż 380 px, nie szersza niż
          miejsce obok planszy (okno − 2 × 40 − plansza − 72); wysokość kolumny (wynik 79 + pasek 76 + trójka + 3 × 24 + gniazdo karty ≥ 150) ogranicza pole. */
       var colH = H - 120, pcW = g.pc, pgW = g.pg, room = W - 80 - B(cw) - 72;
-      var fitsW = function (p, q) { return 3 * (5 * p + 4 * q + 16) + 24 <= Math.max(380, room); };
-      var SW = function (p, q) { return 5 * p + 4 * q + 18; };
-      for (var pt = Math.round(cw / 2); pt > g.pc; pt--) { var q = pt >= 24 ? 3 : 2; if (fitsW(pt, q) && 79 + 76 + 72 + SW(pt, q) + 150 <= colH) { pcW = pt; pgW = q; break; } }
-      var slotHW = SW(pcW, pgW), slotPxW = 5 * pcW + 4 * pgW + 16;
+      var fitsW = function (p, q) { return 3 * (5 * p + 4 * q + 40) + 24 <= Math.max(380, room); };
+      var SW = function (p, q) { return 5 * p + 4 * q + 42; }, mW = 18;
+      for (var pt = Math.round(cw / 2); pt > g.pc; pt--) { var q = pt >= 24 ? 3 : 2; if (fitsW(pt, q) && 79 + 76 + 72 + SW(pt, q) + 150 <= colH) { pcW = pt; pgW = q; mW = 42; break; } }
+      var slotHW = 5 * pcW + 4 * pgW + mW, slotPxW = 5 * pcW + 4 * pgW + mW - 2;
       var sideWW = Math.max(380, 3 * slotPxW + 24); slotPxW = Math.floor((sideWW - 24) / 3); if ((sideWW - 3 * slotPxW) % 2) slotPxW -= 1;
       var colFix = 79 + 76 + 72 + slotHW, slotH = Math.max(150, Math.min(216, colH - colFix));
       var o = withSizes(cw, pcW, { layout: 'wide', sp: { t: 32, b: 32 }, minH: B(cw) + 156, cardSlotH: slotH, saveOver: colH < colFix + slotH + 88, sideW: sideWW, slotPx: slotPxW, slotGap: (sideWW - 3 * slotPxW) / 2 });
-      o.pg = pgW; o.slotH = slotHW; return o;
+      o.pg = pgW; o.slotH = slotHW; o.slotM = mW; return o;
     }
     if (W > H) {
       /* Telefon w poziomie (Q180, Q200): plansza po lewej na całą wysokość, po prawej kolumna 380 px: nagłówek, wynik, pasek, trójka. */
@@ -170,7 +192,7 @@
     /* Telefon w pionie. Wysokości: nagłówek 48, wynik 58, pasek 2 + 44, rama planszy wystaje 8 px. */
     /* r7 (Q232): wiersz poziomu 24 px pod nagłówkiem; najmniejsze odstępy: góra i dół 4, wynik 4, trójka 8 px.
        Wynik 4 px (nie 0): tabliczka wyniku wystaje 4 px w górę, tabliczka wiersza kończy się 2 px nad jego dołem — zostaje 2 px przerwy. */
-    var NAT = { t: 59, b: 34, s: 8, g: 16 }, MINSP = { t: 4, b: 4, s: 4, g: 8 };
+    var NAT = { t: 59, b: 34, s: 8, g: g.tablet ? 44 : 16 }, MINSP = { t: 4, b: 4, s: 4, g: 8 };
     /* r7.3 (Q345): pasek Podlewania 2 + 54 px (było 2 + 44) — większa roślina (56×61) i odstęp od wyniku. */
     var need = function (sp, c, p, merged) { return sp.t + 48 + 24 + sp.s + 58 + (merged ? 12 : 56) + B(c) + sp.g + S(p) + sp.b; };
     var c0 = g.cell, p0 = g.pc, alert = 76;
@@ -494,7 +516,7 @@
   };
   BG.CARD_ART = {
     /* 1 · punkty: pięć kwiatów na pasie ziemi, przez który przechodzi świetlny błysk. */
-    1: function () { return '<div class="mcx-strip">' + MC_COLS.map(function (c, i) { return mcImg('tile-' + c + '-s.webp', 'mcx-tile', 'animation-delay:' + (i * 70) + 'ms'); }).join('') + '<span class="mcx-sweep"></span></div>' + mcSpark('mcx-spark', 'right:2%;top:14%'); },
+    1: function () { return '<div class="mcx-strip">' + MC_COLS.map(function (c, i) { return mcImg('flower-' + c + '-s.webp', 'mcx-tile', 'animation-delay:' + (i * 70) + 'ms'); }).join('') + '<span class="mcx-sweep"></span></div>' + mcSpark('mcx-spark', 'right:2%;top:14%'); },
     /* 2 · r9.5: bukiet rośnie z liczbą rabat (data-rung 1–5); od 2 rabat iskry, „Rajski ogród!” (≥ 5) z płatkami w powietrzu. */
     2: function (o, c) {
       var n = +c.rung || 1;

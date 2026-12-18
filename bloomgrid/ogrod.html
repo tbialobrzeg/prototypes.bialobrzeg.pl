@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — ogród „Łąka o świcie” (sceny r8)</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r104">
-<script src="assets/bloomgrid-rules.js?v=r104"></script>
-<script src="assets/bloomgrid-ui.js?v=r104"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r105">
+<script src="assets/bloomgrid-rules.js?v=r105"></script>
+<script src="assets/bloomgrid-ui.js?v=r105"></script>
 <style>
 /* Szkic ogrodu (2026-11-27, nowy model postępu Q433–Q436; Q436: ogród ma 5 poziomów, kraina 4 ogrody = 20 poziomów; przeróbka: ogród 1 „Łąka o świcie” z 5 miejscami; dawniej 3 elementami
    do odsłonięcia; poziom podróży = ukończona próba poziomu (r9; Wolna grządka nie ma poziomów, Q-N4-14). Przejście poziomu: na mapie ogrodu ogrodnik idzie do kolejnego elementu pod mgłą, staje, obraca się przodem,
@@ -227,7 +227,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     var tray = BG.tray({ geo: geo, S: S, elementId: pre + 'tray' }); tray.el.style.width = (3 * geo.slotPx + 2 * geo.slotGap) + 'px';
     tray.render([{ shape: 't4-down', color: 'berry' }, { shape: 'square2', color: 'leaf' }, { shape: 'line3-h', color: 'drop' }], function (p, i) { return BG.piece({ piece: p, cell: geo.pc, gap: geo.pg, S: S, elementId: pre + 'piece-' + (i + 1), variant: 'static' }); });
     var score = h('div', { 'class': 'lt-score' }, h('span', {}, S.score), h('b', {}, String(80 * ((C ? C.k : 1) - 1) + 12)));
-    return phone ? h('div', { 'class': 'lt-game' }, score, board.el, tray.el) : h('div', { 'class': 'lt-game' }, board.el, h('div', { 'class': 'lt-side' }, score, tray.el));
+    return phone ? h('div', { 'class': 'lt-game' }, score, board.el, tray.el) : h('div', { 'class': 'lt-game' }, board.el, h('div', { 'class': 'lt-side', style: 'width:' + (geo.sideW || 380) + 'px' }, score, tray.el));
   }
   function fogLayer(fromK) { var L = h('div', { 'class': 'lt-layer' }), list = []; EL.forEach(function (e) { if (e.n < fromK) return; e.fog.forEach(function (b, i) { var f = BG.fog(b, 'place'); L.append(f); list.push({ el: f, n: e.n, i: i, dx: b[0] - e.at[0], dy: b[1] - e.at[1] }); }); }); return { L: L, list: list }; }
   /* r8: ogrodnik to component.gardener (BG.gardener), ta sama postać co na mapie podróży; mgła to component.place-fog (BG.fog). */

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r104">
-<script src="assets/bloomgrid-rules.js?v=r104"></script>
-<script src="assets/bloomgrid-ui.js?v=r104"></script>
-<script src="assets/bloomgrid-levels.js?v=r104"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r105">
+<script src="assets/bloomgrid-rules.js?v=r105"></script>
+<script src="assets/bloomgrid-ui.js?v=r105"></script>
+<script src="assets/bloomgrid-levels.js?v=r105"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -89,7 +89,7 @@
     'data-target-id': targetId,
     'data-fixture-id': st.fixture_id,
     style: { width: tg.width + 'px', height: tg.height + 'px', '--pad-t': geo.sp.t + 'px', '--pad-b': geo.sp.b + 'px', '--pad-x': geo.padX + 'px',
-      '--score-gap': (geo.sp.s || 0) + 'px', '--tray-gap': (geo.sp.g || 0) + 'px', '--min-h': geo.minH + 'px', '--board-w': geo.boardW + 'px', '--side-w': (geo.sideW || 380) + 'px', '--content-w': (geo.wide ? 380 : geo.colW - 2 * geo.padX) + 'px', '--card-slot-h': (geo.cardSlotH || 216) + 'px' }
+      '--score-gap': (geo.sp.s || 0) + 'px', '--tray-gap': (geo.sp.g || 0) + 'px', '--min-h': geo.minH + 'px', '--board-w': geo.boardW + 'px', '--side-w': (geo.sideW || 380) + 'px', '--col-w': (geo.wide ? 440 : geo.colW) + 'px', '--content-w': (geo.wide ? 380 : geo.colW - 2 * geo.padX) + 'px', '--card-slot-h': (geo.cardSlotH || 216) + 'px' }
   });
 
   function urlFor(s, t) { var u = new URLSearchParams(); u.set('mode', 'user_preview'); u.set('state', s); u.set('target', t); return '?' + u.toString(); }

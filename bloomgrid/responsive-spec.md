@@ -1,5 +1,20 @@
 # Bloomgrid r9 — specyfikacja responsywności i ruchu
 
+## r10.5 „Tablet w pionie” (decyzja Reprezentanta produktu 2026-12-18, zasada 6 „wykorzystać dostępne miejsce”)
+
+Na `tablet-narrow` (820×1180) plansza miała pole 46 px w kolumnie 440 px, a nad grupą gry zostawało ok. 400 px pustego tła.
+
+- **Tablet w pionie** (`geo.tablet`): okno 700–1023 px szerokości (`BG.TABLET_MIN` = 700, poniżej `BG.WIDE_MIN`) i wyższe niż szerokie. Kolumna do 760 px (`BG.TABLET_COL_MAX`; zmienna CSS `--col-w` zastępuje stałe 440 px w `.bg-phone .bg-screen` i pasku awarii), margines boczny 16 px, odstęp i rama planszy 4 / 8 px (jak mac-wide).
+- Pole planszy c = największe, przy którym (1) plansza mieści się w szerokości treści, (2) trzy sloty i dwa odstępy 12 px mieszczą się w szerokości treści, (3) układ naturalny mieści się w wysokości okna: góra 59 + nagłówek 48 + wiersz poziomu 24 + 8 + wynik 58 + pasek 56 + plansza + **44** + trójka + dół 34. Odstęp plansza–trójka 44 px (telefon 16) mieści licznik sadzonek w zwykłym wariancie (ikona 34, liczba 24) nad prawym slotem, bez zasłaniania pól. Nigdy mniej niż pole z reguły telefonu.
+- Trójka: pole p = round(c / 2), odstęp 3 px; slot 5·p + 4·3 + 40 szeroki (20 px z każdej strony — rama obrazu slotu ma ok. 14 px, więc linia 5 nie dotyka ramy) i 5·p + 4·3 + 42 wysoki.
+- `tablet-narrow` 820×1180, przed → po: kolumna 440 → **760 px**, pole planszy 46 → **70 px**, plansza 407 → **612 px** (x 104–716, y 253–865 w `game.level-11`), odstęp / rama 3 / 6 → 4 / 8, pole w trójce 20 → **35 px**, slot 128×126 → **226×229 px**, trójka 408 → 728 px (917–1146), licznik sadzonek 152×46 (880–926, 9 px na trójce, jak na telefonach). Okno bez przewijania we wszystkich sprawdzonych stanach (poziom, cel, linia 5 w trójce, brak ruchu, błąd zapisu — komunikat w pasie zamiast wiersza poziomu, `saveBand`, jak na niższych telefonach).
+- Ekran startowy i mapa podróży korzystają z tej samej kolumny (`--col-w`): przyciski menu do 560 px, wyśrodkowane (jak mac-wide; bez tego 728 px), obrazek krainy bez zmian (do 400 px); mapa na całą szerokość okna jak dotąd.
+- Bez zmian (pomiar przed i po, `tmp/r10.5/measure10.cjs`, `game.level-11` i `game.no-moves-classic`): iphone-standard, iphone-se, android-standard, mobile-compact, mobile-large, phone-short, phone-landscape, phone-landscape-short.
+- **mac-wide — poprawka marginesu slotu z r10.4**: przy marginesie 8 px linia 5 leżała na ramie obrazu slotu (widoczne na zbliżeniu trójki przy 2× w pierwszym przebiegu r10.5; po poprawce `tmp/r10.5/shots/trojka-mac-wide-no-moves-classic.png`). Margines 20 px jak na tablecie: pole w trójce 32 px bez zmian, slot 188×190 → **212×214 px**, kolumna 588 → **660 px**, siatka gry 564 + 72 + 660 = 1296 px (plansza x 72–636, kolumna 708–1368).
+- Zwarta plakietka licznika sadzonek (iphone-se, phone-short, `phone-merged`): słowo 11,5 px (było 10 px; decyzja Reprezentanta — minimum tekstu drugorzędnego z r9.9.13); „18 sadzonek” 110×26 px, prawa krawędź 6 px od krawędzi okna 375 px, bez nachodzenia na pola i kawałek.
+- Podgląd położenia (R-1.4, Q-N4-62): kwiat gatunku (`--flower`) na ciemnym dnie pola, biały obrys 2 px i poświata jak dotąd; kafle `tile-*` nie są rysowane w żadnym stanie.
+- `ogrod.html`: kolumna trójki w scenach przejść ma szerokość `geo.sideW` (była stała 380 px — od r10.4 trójka mac-wide wychodziła na planszę).
+
 ## r10.4 „Większe sadzonki w trójce na Macu” (Tomasz 2026-12-18 „czy na macu sadzonki ie sa za male ?”)
 
 Tylko układ szeroki (okno ≥ 1024 px, `BG.WIDE_MIN`); układy telefonu (pion, `phone-merged`, `landscape`) bez zmian.
@@ -32,7 +47,7 @@ Powód: błąd zapisu potrafi trwać całą grę (tryb prywatny, Q201), więc na
 | Target | Położenie | Pas / komunikat | Cyfry wyniku | „Spróbuj ponownie” (pole dotyku) |
 |---|---|---|---|---|
 | mac-wide | pod trójką w kolumnie (r6, bez zmian) | 848–1228 × 737,5–801,5 | 170,5–233,5 | 44 px przycisku |
-| iphone-standard, android-standard, mobile-large, tablet-narrow | między planszą a trójką (r6, bez zmian; miejsce na 76 px jest) | np. iphone-standard 627–691 | widoczne, nad paskiem | 44 px przycisku |
+| iphone-standard, android-standard, mobile-large (tablet-narrow do r10.4; od r10.5 w pasie wiersza poziomu, `saveBand`) | między planszą a trójką (r6, bez zmian; miejsce na 76 px jest) | np. iphone-standard 627–691 | widoczne, nad paskiem | 44 px przycisku |
 | iphone-se 375×667 | **pas w miejscu wiersza poziomu** (r8.7.2; było: na wierszu wyniku, wynik zasłonięty) | 16–359 × 59–95 | 103–145 | 32 px, pole 44 px: 59–103 |
 | mobile-compact 360×800 | **pas w miejscu wiersza poziomu** (r8.7.2; było: na wierszu wyniku) | 16–344 × 107–143 | 189,5–231,5 | 32 px, pole 44 px: 107–151 |
 | phone-landscape 852×393 | **pas w miejscu wiersza poziomu** (r8.7.2; było: na wierszu wyniku) | 427,5–807,5 × 96–132 | 139,5–181,5 | 32 px, pole 44 px: 96–140 |
@@ -288,7 +303,8 @@ Każdy ekran — start, gra (także wyzwanie dnia), krok końca, panel końca, d
 | iphone-standard | 40 | 3 / 6 | 359 | 17 | 111 | 48 |
 | android-standard | 42 | 3 / 6 | 375 | 18 | 116 | 50 |
 | mobile-large | 46 | 3 / 6 | 407 | 20 | 126 | 54 |
-| mac-wide | 64 | 4 / 8 | 564 | 32 (r10.4; było 18), odstęp 3 | 190 (slot 188 px) | — (mysz) |
+| tablet-narrow (r10.5) | 70 | 4 / 8 | 612 | 35, odstęp 3 | 229 (slot 226 px) | 78 |
+| mac-wide | 64 | 4 / 8 | 564 | 32 (r10.4; było 18), odstęp 3 | 214 (slot 212 px, r10.5) | — (mysz) |
 
 - Plansza = 8·pole + 9·odstęp + 2·rama. Na telefonach pole = ⌊(min(szerokość treści, 420) − 9·odstęp − 2·rama) / 8⌋; plansza nie rośnie powyżej 420 px.
 - Pole w trójce = ⌊(szerokość slotu − 16 − 4·2) / 5⌋, żeby slot mieścił klocek 5×5, gdzie szerokość slotu = (szerokość trójki − 2·12) / 3.
