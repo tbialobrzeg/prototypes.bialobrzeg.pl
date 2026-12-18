@@ -1,5 +1,25 @@
 # Changelog
 
+## r10.2 „Sadzonki zamiast klocków” (2026-12-18)
+
+- Rewizja bazowa: `r10.1` (commit 840c3c6). Rewizja docelowa: `r10.2`.
+- Wejście: Tomasz 2026-12-18 „nie powinno byc klockow tylko sadzonek, i to powinny byc kolorowe sadzonki, i licznik sadzonek”, „a sadzonki powinny wygladac bardziej jak sadzonki”, „ikona licznika ma wygladac jak licznika sadzonek ale same sadzonki tez jak sadzonki bardziej a mniej jak klocki”, „wszystkie klocki maja wygladac jak sadzonki bo nie ma klockow, sa sadzonki”; Reprezentant produktu 2026-12-18 Q-N4-58…64.
+- **Teksty** (Q-N4-59, Q-N4-60…64): słowo „klocek” / „piece” znika ze wszystkich tekstów dla gracza; odmiana przez `Intl.PluralRules` języka strony (`BG.pluralCat`, `BG.seedlingWord`, klucze `seedling_one|few|many`).
+  - licznik (nazwa dostępna): „Została 1 sadzonka / Zostały 22 sadzonki / Zostało 19 sadzonek do posadzenia” / „N seedlings left to plant”;
+  - karta celu: „Masz 24 sadzonki” / „You have 24 seedlings”; poziom 1: „Bez limitu sadzonek — graj spokojnie” / „No seedling limit — take your time”;
+  - krok końca „Skończyły się sadzonki” / „You're out of seedlings”; tytuł i przyczyna porażki „Brak sadzonek” / „No seedlings left”;
+  - hasło „Sadź kwiaty na grządce 8×8” / „Plant seedlings in an 8×8 garden bed”; „posadzona sadzonka” / „seedling planted” (karta ruchu bez linii); „Ten sam ciąg sadzonek obowiązuje do północy.” / „The same seedlings apply until midnight.”; tacka „Sadzonki do posadzenia” / „Seedlings to plant”; sadzonka „Sadzonka: {n} {cells}, {color}” / „Seedling: …”, rola „sadzonka do przeciągnięcia” / „draggable seedling”; „Nie ma już miejsca na żadną sadzonkę” / „No room for any seedling”; „Brak ruchów — żadna sadzonka się nie mieści” / „No moves left — no seedling fits”; `piece_1|few|many` = sadzonka / sadzonki / sadzonek (seedling / seedlings).
+  - Wiersz łączący na karcie poziomu 2 („Każdy położony klocek to jedna sadzonka”) odpadł (Q-N4-60…64).
+- **Malowane sadzonki** (Tomasz 2026-12-18 o rysunkach SVG: „nie tak, to nadal ma byc sadzonaka, z malym kwiatem na poczzarku a potem duzym ale nadal sadzonka a nie sam kwiat”; po próbce: „jest ok, wzrost dluzszy 1 sekunda”; Reprezentant produktu Q-N4-65…69). Ręczne SVG wariantów A/B/C i strona `probki-sadzonki.html` usunięte.
+  - Obrazy: z arkuszy generatora (mak, słonecznik, koniczyna, chaber, kwiat wiśni) wycięte w przeglądarce (`tmp/r10.2/cut.mjs`, usunięcie białego tła wypełnieniem od krawędzi) — `assets/img/seedling-<kolor>.webp` (mała sadzonka z małym kwiatem w kostce torfu) i `assets/img/plant-<kolor>.webp` (podrośnięta sadzonka z dużym kwiatem), po 192 px, wersje `-s` 64 px; prompty `assets/prompts/seedling-<kolor>-sheet.txt`, pochodzenie `assets/img/seedling-<kolor>-sheet.json` i `assets/img/seedlings-derived.json`.
+  - Trójka i przeciąganie (Q-N4-65): każde pole sadzonki to mała sadzonka w kostce torfu na jasnym podłożu pola z cienką obwódką — kształt i granice pól czytelne także przy polu 13 px (phone-short). W trójce (warunek Reprezentanta: sadzonki nie mogą czytać się jak kropki) pole ma rozmiar pola kafla r10 (13–20 px, odstęp 2 px), a obraz sadzonki jest rysowany wyżej niż pole: kostka zajmuje ok. 84% szerokości pola, roślina z kwiatem wychodzi ponad pole (rząd niżej przed kostką rzędu wyżej). Przeciąganie bez zmian (pola w rozmiarze pól planszy).
+  - Pole zajęte planszy (Q-N4-66): dno pola bez zmian (ciemny dołek albo sucha ziemia), podrośnięta sadzonka na 90% pola, cienka obwódka koloru kwiatu wcięta o 5% pola (mak `rgba(232,70,30,.85)`, słonecznik `rgba(242,184,28,.9)`, koniczyna różowa `rgba(214,120,180,.9)`, chaber `rgba(60,130,245,.9)`, wiśnia `rgba(240,140,180,.9)`); bez kolorowego kafla. Tak wszędzie, gdzie był kafel: pola startowe poziomu, Wir, Opadanie, Rozkwit wygranej, rozkwit linii, Konewka, ikony celów na kartach i pasku, katalog. Podgląd położenia bez zmian (kształt, kolor kwiatu).
+  - Wzrost po posadzeniu (Q-N4-67, `BG.fx.plantGrow`, keyframes `sd`/`fl` z próbki, `transform-origin` u dołu): poza czyszczoną linią 1000 ms równolegle z resztą; w czyszczonej linii 400 ms, dopiero potem sekwencja linii R-9.2 (wszystkie jej czasy +400 ms, koniec 2100 ms; „Gotowe!”, krok końca i zasada poziomu po sekwencji). Wejście gracza nie jest blokowane. Ograniczenie ruchu: bez wzrostu. `BG.MOTION.growPlant` 1000, `growLine` 400.
+  - Zbicie linii (Q-N4-68): cała sadzonka znika w rozkwicie linii, płatki opadają jak dotąd, pole wraca do dna.
+  - Krainy lato, jesień i zima (gra klasyczna) zostają przy swoich kaflach — malowanych sadzonek ich gatunków nie ma (do decyzji, czy je generować).
+- **Ikona licznika sadzonek** (Q-N4-63): `BG.seedlingIcon()` — dwie malowane sadzonki w kostkach (chaber z tyłu, mak z przodu; `assets/img/seedling-icon.webp`), także na karcie celu; w zwartej plakietce (`is-tight`, 16–20 px) jedna sadzonka maku (`seedling-icon-s.webp`) — dwie przy 16 px zlewały się w kropki.
+- ID bez zmian (`component.piece`, `element.game.seed-bag`, `element.game.level-goal-card.bag`).
+
 ## r10.1 „Zwykłe pole po ożywieniu i licznik klocków” (2026-12-17)
 
 - Rewizja bazowa: `r10`. Rewizja docelowa: `r10.1`.

@@ -47,13 +47,14 @@
   var DONE_TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="#3E9B3A" stroke="#1F5A1C" stroke-width="1.6"/><path d="M5.8 10.4l2.9 2.8 5.5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   BG.seedBagSVG = function () { return BAG; }; /* r10.1: worek nie jest już ikoną licznika (zostaje tylko jako historyczny rysunek) */
-  /* r10.1 (Q-N4-52, Tomasz 2026-12-17 „ikona ilosci klockow musi mowic jasno ze to licznik klockow bo uzytkownicy mysla ze to pieniadze”): ikona licznika
-     klocków to mały klocek L z trzech kafli planszy (mak, słońce, chaber — bez zieleni), płaski: bez cienia uniesienia i bez stanu „do wzięcia”. */
-  BG.pieceIcon = function () {
-    var box = h('span', { 'class': 'bg-goal-ic bg-piece-ic bg-small-tiles', 'aria-hidden': 'true' });
-    [['poppy', 1, 1], ['sun', 1, 2], ['drop', 2, 2]].forEach(function (c) { box.append(h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': c[0], style: { gridRow: String(c[1]), gridColumn: String(c[2]) } })); });
-    return box;
-  };
+  /* r10.2 (Q-N4-58, Tomasz 2026-12-18 „nie powinno byc klockow tylko sadzonek, i to powinny byc kolorowe sadzonki, i licznik sadzonek”, „a sadzonki powinny
+     wygladac bardziej jak sadzonki”): ikona licznika sadzonek (zastępuje klocek L z r10.1) — dwie sadzonki z liśćmi i kolorowym pąkiem (mak, chaber) w grudce
+     ziemi albo kostkach rozsady; bez doniczki (doniczka z różą = Podlewanie), bez złota; inna niż ikona celu ziemi (kopczyk z kiełkiem bez kwiatu). Ręczny SVG. */
+  /* r10.2 (Q-N4-61…64): ikona to rysunek dwóch sadzonek wybranego wariantu (CSS --sdl-icon, assets/levels/seedling-icon-<wariant>.svg). */
+  BG.seedlingIcon = function () { return h('span', { 'class': 'bg-goal-ic bg-seedling-ic', 'aria-hidden': 'true' }); };
+  /* r10.2 (Q-N4-59): odmiana przez Intl.PluralRules języka strony (pl: one | few | many, en: one | other → many). */
+  BG.pluralCat = function (n) { var c = new Intl.PluralRules(document.documentElement.lang || 'pl').select(n); return c === 'one' || c === 'few' ? c : 'many'; };
+  BG.seedlingWord = function (S, n) { return S['seedling_' + BG.pluralCat(n)]; };
   BG.lockSVG = function () { return LOCK; };
 
   /* Ikona celu: green — kiełek na ziemi; color — mały kafel koloru (paleta krainy z data-land); empty — puste pole z iskrą. */
@@ -78,7 +79,7 @@
     if (it0.kind === 'empty') return BG.fmt(S['missing_empty_' + cls(it0.left)], { n: it0.left }); /* r9.9.8: R-9.11-a „Zostało 14 zajętych pól” */
     return BG.fmt(S.missing_color, { list: pr.items.filter(function (i) { return i.left > 0; }).map(function (i) { return i.left + '\u00a0' + (i.left === 1 ? S.colors_gen_one : S.colors_gen)[i.color]; }).join(S.and) }); /* r9.9.8: „brakuje 1 maku” */
   };
-  BG.piecesText = function (S, n) { return BG.fmt(S.card_bag, { n: n, w: BG.plural(S, n, 'piece') }); }; /* r10.1: „Masz 27 klocków” */
+  BG.seedlingsText = function (S, n) { return BG.fmt(S.card_bag, { n: n, w: BG.seedlingWord(S, n) }); }; /* r10.2: „Masz 24 sadzonki” */
 
   /* ===== component.level-goal — licznik celu i worek nasion (Q-N4-2) =====
      o: { S, loc, progress (R.goalProgress), seeds (null = poziom bez worka), elementId } → { el, bag, set(progress, seeds, bump), done(), bagTick(t) }
@@ -91,7 +92,7 @@
     var box = h('div', { 'class': 'bg-goal-box', 'data-element-id': p + '.counter', role: 'status', 'aria-live': 'polite' });
     var bag = h('div', { 'class': 'bg-bag', 'data-element-id': 'element.game.seed-bag' });
     var bagN = h('span', { 'class': 'bg-bag-n' });
-    var bagIc = BG.pieceIcon();
+    var bagIc = BG.seedlingIcon();
     bag.append(bagIc, bagN);
     var el = h('div', { 'class': 'bg-goal', 'data-component-id': 'component.level-goal', 'data-element-id': p }, box);
     var nums = [];
@@ -130,7 +131,7 @@
       else {
         bag.hidden = false; bagN.textContent = String(seeds);
         bag.setAttribute('data-variant', seeds <= 5 ? 'low' : 'normal');
-        bag.setAttribute('aria-label', BG.fmt(S['bag_sr_' + cls(seeds)], { n: seeds, w: BG.plural(S, seeds, 'piece') })); /* r10.1: „Zostało N klocków do położenia” */
+        bag.setAttribute('aria-label', BG.fmt(S['bag_sr_' + BG.pluralCat(seeds)], { n: seeds, w: BG.seedlingWord(S, seeds) })); /* r10.2: „Zostało N sadzonek do posadzenia” */
         if (bump && api.seeds !== null && seeds < api.seeds) { BG.fx.play(bagN, 'fx-goal-tick', 350); api.bagTick(null); }
       }
       api.seeds = seeds === undefined ? null : seeds;
@@ -178,7 +179,7 @@
       ics,
       h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
       story ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, S.card_story_1) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
-      h('div', { 'class': 'bg-goalcard-bag', 'data-element-id': p + '.bag' }, o.seeds ? [BG.pieceIcon(), h('span', {}, BG.piecesText(S, o.seeds))] : S.card_no_bag),
+      h('div', { 'class': 'bg-goalcard-bag', 'data-element-id': p + '.bag' }, o.seeds ? [BG.seedlingIcon(), h('span', {}, BG.seedlingsText(S, o.seeds))] : S.card_no_bag),
       newRow,
       h('div', { 'class': 'bg-goalcard-actions' }, next));
     var scrim = h('div', { 'class': 'bg-goalcard-scrim is-next', 'data-element-id': p + '.backdrop' }, card);

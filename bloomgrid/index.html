@@ -768,7 +768,7 @@
     /* r9.4: po pełnej linii wynik poziomu czeka na koniec ożywiania ziemi (BG.MOTION.lineLevel), inaczej 600 ms jak dotąd. */
     function lvCheck(s, mv) {
       if (ended) return true; /* r9.9.14: rozstrzygnięty poziom nie wygrywa drugi raz (podwójny Rozkwit i zysk) */
-      var pr = BGRules.goalProgress(s), wait = mv && mv.clearedCells.length && !BG.fx.reduced() ? BG.MOTION.lineLevel : 600;
+      var pr = BGRules.goalProgress(s), wait = mv && mv.clearedCells.length && !BG.fx.reduced() ? BG.MOTION.growLine + BG.MOTION.lineLevel : 600; /* r10.2: wzrost 400 ms przed sekwencją linii (Q-N4-67) */
       if (pr.done) { ended = true; setTimeout(function () { lvWin(s); }, wait); return true; }
       if (BGRules.seedsLeft(s) === 0) { ended = true; setTimeout(function () { whenCalm(function () { lvEnd('bag'); }); }, wait); return true; }
       return false;

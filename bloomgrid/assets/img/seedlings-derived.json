@@ -1,0 +1,12 @@
+{
+  "about": "r10.2: pochodzenie malowanych sadzonek. Źródło: arkusz z generatora (tmp/r10.2/gen/<gatunek>-grown-sheet.png, 1376×768; pochodzenie w seedling-<gatunek>-sheet.json obok, prompt w assets/prompts/seedling-<gatunek>-sheet.txt). Wycinek: prostokąt [x, y, w, h] w pikselach arkusza; białe tło połączone z krawędzią wycinka usunięte wypełnieniem od krawędzi (cut() z tmp/r10.2/gen/probka-mak.html, próg 228, łagodna krawędź do 200); potem przycięcie do zawartości, kwadrat size×size z marginesem 2%, roślina przy dolnej krawędzi, zapis canvas.toDataURL('image/webp', 0.92) w Chromium (skrypt tmp/r10.2/cut.mjs).",
+  "species": {"poppy": "mak", "sun": "słonecznik", "leaf": "koniczyna", "drop": "chaber", "berry": "kwiat wiśni"},
+  "outputs": [
+    {"pattern": "seedling-<gatunek>.webp", "box": [35, 62, 640, 640], "size": 192, "what": "mała sadzonka z małym kwiatem w kostce torfu (trójka, przeciąganie)"},
+    {"pattern": "seedling-<gatunek>-s.webp", "box": [35, 62, 640, 640], "size": 64, "what": "to samo do trójki (pole 13–18 px)"},
+    {"pattern": "plant-<gatunek>.webp", "box": [690, 55, 620, 620], "size": 192, "what": "podrośnięta sadzonka z dużym kwiatem (pole zajęte planszy)"},
+    {"pattern": "plant-<gatunek>-s.webp", "box": [690, 55, 620, 620], "size": 64, "what": "to samo do małych plansz (karty celu, katalog)"},
+    {"file": "seedling-icon.webp", "size": 128, "what": "ikona licznika sadzonek: dwie małe sadzonki w kostkach (chaber z tyłu, mak z przodu), każda 66% ikony"},
+    {"file": "seedling-icon-s.webp", "size": 48, "what": "ikona licznika w małym rozmiarze"}
+  ]
+}

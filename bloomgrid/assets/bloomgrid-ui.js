@@ -83,7 +83,7 @@
     /* r7.3: ostre obrazy powiększonego kwiatka wskaźnika w święcie pełnego podlania (pąk, kwiat, złoty kwiat; wycinki z tych samych
        oryginałów, 352×384). */
     'assets/img/plant-3-big.webp', 'assets/img/plant-4-big.webp', 'assets/img/plant-5-big.webp']
-    .concat(['poppy', 'sun', 'leaf', 'drop', 'berry'].reduce(function (a, c) { return a.concat(['assets/img/tile-' + c + '.webp', 'assets/img/tile-' + c + '-s.webp', 'assets/img/petal-' + c + '.webp']); }, []))
+    .concat(['poppy', 'sun', 'leaf', 'drop', 'berry'].reduce(function (a, c) { return a.concat(['assets/img/tile-' + c + '.webp', 'assets/img/tile-' + c + '-s.webp', 'assets/img/petal-' + c + '.webp', 'assets/img/seedling-' + c + '.webp', 'assets/img/seedling-' + c + '-s.webp', 'assets/img/plant-' + c + '.webp', 'assets/img/plant-' + c + '-s.webp']); }, []).concat(['assets/img/seedling-icon.webp', 'assets/img/seedling-icon-s.webp']))
     /* r8: tła z kręgu motywów tylko dla ekranu startowego i wyzwania dnia (BG.BACKGROUNDS); gra klasyczna ma tło ogrodu (component.garden-backdrop).
        Kafle krain 2–4 (Q424, szkic A1): assets/lands/tile-<pora>-<kwiat>.webp. */
     .concat(BG.BACKGROUNDS.reduce(function (a, b) { return a.concat(['assets/img/bg-' + b + '-phone.webp', 'assets/img/bg-' + b + '-desktop.webp']); }, []))
@@ -797,7 +797,7 @@
     '<g class="fx-root" stroke="#7A4A22" stroke-width="1.6"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
     '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
     '<path class="fx-rift" pathLength="1" stroke="#2A2622" stroke-width="2.6" d="M52 6l-6 18 9 10-12 16 8 12-7 14 5 14"/></svg>';
-  BG.MOTION = { /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700,
+  BG.MOTION = { /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10.2: wzrost sadzonki (Q-N4-67) */ growPlant: 1000, growLine: 400, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700,
     card: 2000, cardIn: 250, cardOut: 300, cardPraise: 350 };
   BG.fx = {
     reduced: function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); },
@@ -812,6 +812,21 @@
     fade: function (el) { BG.fx.play(el, 'fx-fade', BG.MOTION.fade); },
     /* (1) Osadzenie: położone pola lekko sprężynują, 150 ms. */
     settle: function (cells, reduced) { cells.forEach(function (c) { if (reduced) BG.fx.fade(c); else BG.fx.play(c, 'fx-settle', BG.MOTION.settle); }); },
+    /* r10.2 (Q-N4-67, Tomasz 2026-12-18 „jest ok, wzrost dluzszy 1 sekunda”): posadzona sadzonka podrasta — mała w kostce przechodzi w podrośniętą (keyframes
+       sd/fl, transform-origin u dołu). Poza czyszczoną linią 1000 ms (pole ma już roślinę, warstwa rośliny pola ukryta na czas wzrostu: is-growing),
+       w czyszczonej linii 400 ms przed sekwencją linii. Bez wzrostu przy ograniczeniu ruchu; wejście gracza nie jest blokowane. */
+    plantGrow: function (board, cells, colorOf, cleared) {
+      var M = BG.MOTION;
+      cells.forEach(function (i) {
+        var b = board.cellBox(i), col = colorOf(i), ms = cleared[i] ? M.growLine : M.growPlant, cell = board.cells[i];
+        if (!col) return;
+        var g = h('div', { 'class': 'bg-cell fx-tile fx-plant-grow', 'data-color': col, style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px', '--grow': ms + 'ms' } },
+          h('div', { 'class': 'fx-grow-sd', style: { left: '0', top: '0', width: '100%', height: '100%' } }), h('div', { 'class': 'fx-grow-fl', style: { left: '5%', top: '5%', width: '90%', height: '90%' } }));
+        board.fx.append(g);
+        if (!cleared[i] && cell) cell.classList.add('is-growing');
+        setTimeout(function () { g.remove(); if (cell) cell.classList.remove('is-growing'); }, ms + 30);
+      });
+    },
     /* (2) Rozkwit: kopia kafla na warstwie efektów rozchyla się i znika, 3 płatki w kolorze kafla opadają; 450 ms. */
     bloom: function (board, indices, colorOf, reduced, ms) {
       ms = ms || BG.MOTION.bloom;
@@ -1633,30 +1648,40 @@
         if (ruleNow.chain.length) preRule = ruleNow.chain[0].boardBefore;
         else { preRule = st.board.slice(); ruleNow.swirl.forEach(function (c) { preRule[c.i] = c.from; }); }
       }
-      board.render(preRule && o.animate ? preRule : st.board, {});
+      /* r10.2 (Q-N4-67): przy czyszczonej linii plansza najpierw w stanie po położeniu (sadzonki linii podrastają 400 ms), potem stan po zbiciu i sekwencja linii. */
+      var growLag = o.animate && !reduced && mv.clearedCells.length && mv.placedBoard ? BG.MOTION.growLine : 0;
+      var afterBoard = preRule && o.animate ? preRule : st.board;
+      board.render(growLag ? mv.placedBoard : afterBoard, {});
       if (ruleNow && o.animate) {
         ruleHold = true;
         setTimeout(function () { BG.fx.rule(board, ruleNow, reduced, function () { board.render(st.board, {}); ruleHold = false; reportStuck(); }, st.board); },
-          (reduced ? BG.MOTION.fade : (o.onLevelCheck ? BG.MOTION.lineLevel : BG.MOTION.bloom)) + BG.MOTION.ruleHold);
+          growLag + (reduced ? BG.MOTION.fade : (o.onLevelCheck ? BG.MOTION.lineLevel : BG.MOTION.bloom)) + BG.MOTION.ruleHold);
       }
       tray.render(st.tray, makePiece);
       var anim = !!o.animate;
       var emptyPts = mv.points.empty || 0;
+      var clearedSet = {}; mv.clearedCells.forEach(function (i) { clearedSet[i] = true; });
+      if (anim && !reduced) BG.fx.plantGrow(board, mv.cells, function (i) { return (mv.placedBoard || st.board)[i]; }, clearedSet);
+      /* Sekwencja linii startuje po wzroście (growLag); do tej chwili plansza pokazuje stan po położeniu. */
+      var lineFx = function (fn) { if (!growLag) { fn(); return; } setTimeout(function () { board.render(afterBoard, {}); fn(); }, growLag); };
       if (anim && emptyPts) {
         /* r7 / korekta Q366, r7.4: Pusta grządka (premia z reguły R-2.10 w R.play) — komunikat to karta 4; nowa trójka po 1900 ms albo po stuknięciu (od 600 ms). */
         var hid = tray.pieces.filter(Boolean); hid.forEach(function (pe) { pe.style.visibility = 'hidden'; });
         emptyHold = true;
         BG.fx.settle(mv.cells.map(function (i) { return board.cells[i]; }).filter(Boolean), reduced);
+        lineFx(function () {
         /* r9.9.10 (BLG-116, Q4): Pusta grządka w próbie poziomu — sekwencja ożywiania jak każda linia próby, pauza trójki bez zmian (R-2.10). */
         if (o.onLevelCheck) BG.fx.lineLevel(board, mv, R.isColor, reduced);
         BG.fx.emptyGarden(board, mv.clearedCells, function (i) { return mv.placedBoard[i]; }, reduced,
           { noBloom: !!o.onLevelCheck, screen: surface, score: scoreApi, from: before, to: st.score, after: function () { emptyHold = false; hid.forEach(function (pe) { pe.style.visibility = ''; }); if (mv.dealt) BG.fx.deal(tray.pieces, reduced); },
             skip: function () { if (cardNow && cardNow.el.getAttribute('data-art') === '4' && cardNow.skip) cardNow.skip(); } });
+        });
       } else if (anim) {
         var cleared = {}; mv.clearedCells.forEach(function (i) { cleared[i] = true; });
         BG.fx.settle(mv.cells.filter(function (i) { return !cleared[i]; }).map(function (i) { return board.cells[i]; }), reduced);       /* (1) */
         var monoLines = mv.lines.filter(function (l) { return l.mono; });
         var flowerCells = mv.clearedCells.filter(function (i) { return R.isColor(mv.placedBoard[i]); });
+        lineFx(function () {
         if (o.onLevelCheck) BG.fx.lineLevel(board, mv, R.isColor, reduced); /* r9.4: poziom z celem — ożywianie ziemi (Q-N4-24) */
         else {
         if (flowerCells.length) BG.fx.bloom(board, flowerCells, function (i) { return mv.placedBoard[i]; }, reduced, monoLines.length ? BG.MOTION.mono : BG.MOTION.bloom); /* (2) */
@@ -1666,6 +1691,7 @@
         if (mv.greened && mv.greened.length) BG.fx.green(board, mv.greened, reduced);
         }
         monoLines.forEach(function (l) { BG.fx.sweep(board, l, S, reduced); });                                                   /* (3) */
+        });
         if (mv.dealt) BG.fx.deal(tray.pieces, reduced);                                                                          /* (7) */
         if (mv.dealtSlot != null) BG.fx.play(tray.pieces[mv.dealtSlot], 'fx-refill', 420);
         BG.fx.countUp(scoreApi, before, st.score, reduced);                                                                      /* (6) */
@@ -1686,7 +1712,7 @@
       /* r9: poziom z celem — gra poziomu rozstrzyga wygraną albo pusty worek sama (o.onLevelCheck), zanim zgłosi koniec z braku miejsca. */
       if (o.onLevelCheck && o.onLevelCheck(st, mv)) { busy = true; return; }
       /* Koniec gry (Q128): krok końca zaczyna się po animacji ruchu. */
-      var wait = !anim ? 0 : reduced ? BG.MOTION.fade : !mv.clearedCells.length ? BG.MOTION.settle : o.onLevelCheck ? BG.MOTION.lineLevel : mv.lines.some(function (l) { return l.mono; }) ? BG.MOTION.mono : BG.MOTION.bloom;
+      var wait = !anim ? 0 : growLag + (reduced ? BG.MOTION.fade : !mv.clearedCells.length ? BG.MOTION.settle : o.onLevelCheck ? BG.MOTION.lineLevel : mv.lines.some(function (l) { return l.mono; }) ? BG.MOTION.mono : BG.MOTION.bloom);
       if (st.over && o.onOver) {
         busy = true;
         setTimeout(function () { o.onOver(st, tray); }, wait);

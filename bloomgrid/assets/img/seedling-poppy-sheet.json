@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Game asset sheet for a cozy painted garden block-puzzle game, in exactly the same glossy, saturated, polished casual-mobile-game style as the attached poppy tile (same poppy colors, thick dark outlines, bright highlights). Two separate square items in one horizontal row, evenly spaced with a wide gap, each item the same size, front view, no perspective, on a plain flat pure white background.\n\n1. A young poppy seedling in a square peat cube: a square block of dark brown moist peat soil with softly rounded corners, slightly glossy, thick darker outline, subtle lighter top edge; growing from its top center a short green stem with two or three fresh green leaves and one SMALL fully open red-orange poppy flower (four round petals, dark violet center) facing the viewer. The peat cube fills the bottom 55 percent of the square, the small plant the top part. Clearly a young plant, the flower small.\n\n2. The SAME poppy seedling grown up, planted (no peat cube, no ground, no pot): a sturdy green stem rising from the bottom center with three or four lush green leaves at its base and one BIG fully bloomed red-orange poppy flower on top, facing the viewer and tilted slightly upward so the four broad cupped petals and the big dark violet center are clearly visible. The flower is wide and fills the upper 65 percent of the square, the stem and leaves the lower part. It must still clearly read as a whole growing plant (stem and leaves visible), not a lone flower head.\n\nNo text, no letters, no numbers, no watermark, no shadows outside the items.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r10.2/gen/poppy-grown-sheet.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/tile-poppy.webp",
+      "sha256": "b7570eac81181a6a3d48a472dddb8e52b9732702a7113213945df93f8e91d864"
+    }
+  ],
+  "aspect": "16:9",
+  "size": null,
+  "seconds": 18.551,
+  "cost_usd": 0.139558,
+  "at": "2026-12-18T10:01:18+01:00",
+  "images": [
+    "tmp/r10.2/gen/poppy-grown-sheet.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r10.2/gen/poppy-grown-sheet.png",
+      "width": 1376,
+      "height": 768
+    }
+  ],
+  "text": null
+}
