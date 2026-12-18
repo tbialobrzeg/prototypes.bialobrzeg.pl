@@ -1,6 +1,6 @@
-# VirtualTutor V4 - responsive-spec R10 (R14-RC1)
+# VirtualTutor V4 - responsive-spec R10 (R16-RC3)
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` (R14-RC1: okno „Prywatność i AI” `privacy-notice` §5.24, zdanie i odnośnik na `welcome` §5.24, stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`; R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2` (R16-RC3: panel listy języków - nagłówek stały, przewija się tylko lista; R16-RC2: bez zmian układu - nazwy chińskie, adresy wersji językowych, polska pigułka ucznia w podglądzie aplikacji; R16-RC1: strona WWW w 31 językach - przełącznik języka w `landing-nav`, stany `landing-de`, `landing-ja`, `landing-th`, typografia wielojęzyczna §5.20; R15-RC1: treść sekcji `landing-privacy` strony WWW i link „Polityka prywatności” pod kartami §5.20; R14-RC1: okno „Prywatność i AI” `privacy-notice` §5.24, zdanie i odnośnik na `welcome` §5.24, stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`; R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
 - **Target (R10):** `target_id` = `targets[].target_id`. W `mode=capture` klasa układu (§2) wynika z `targets[].width` jawnego targetu, nie z okna przeglądarki; środowisko capture ustawia viewport na `targets[].width × height` targetu.
 - **Zakres R9:** (1) `advertisement-screen` pełnoekranowy (§5.13); (2) komponenty dynamiczne z regułami ruchu i klatką capture (§5.16); (3) własne ikony SVG zamiast znaków Unicode/emoji (§5.17); (4) usunięte wejście ekranu (fade 0,4–0,5 s). Pozostała geometria, kolejność, widoczność i minima bez zmian względem R8-RC2. `capture_surface` bez zmian (§1.1).
 - **Targety:** `targets[]` manifestu zawiera pięć targetów produktu (`target_id`, `width`, `height`).
@@ -224,11 +224,12 @@ Strona nie korzysta z klas układu §2 ani z atrybutów profilu. Jedynym wejści
 | `landing-feature-card` | 3 kolumny; grafika 176 px | 1 kolumna | grafika 150 px; fala skrócona do 12 słupków |
 | `landing-install-step` | obok nagłówka (0.8fr / 1.2fr) | pod nagłówkiem | numer 36 px; ścieżka zawija się |
 | `landing-platform-tile` | 3 kolumny, wyrównanie do góry | macOS na całą szerokość, „Wkrótce” 2 × | 1 kolumna; parametry jeden pod drugim |
-| `landing-privacy` | 3 kolumny | 1 kolumna | 1 kolumna |
+| `landing-privacy` | 3 kolumny; pod kartami link `landing-privacy-policy-link` wyrównany do lewej, odstęp 24 px, wysokość 44 px | 1 kolumna; link jw. | 1 kolumna; link jw. |
 | `landing-footer` | 1 wiersz | zawija się | jeden pod drugim |
+| `landing-language-switcher` (R16-RC1) | pigułka 40 px: globus, autonim, strzałka; panel 600 px pod przyciskiem, wyrównany do jego prawej krawędzi, 3 kolumny × 11, bez przewijania | panel 440 px, 2 kolumny × 16 | pigułka z kodem języka; panel od 16 do 16 px, `top` 68 px, `max-height` 100dvh - 84 px, 2 kolumny, przewijanie w pionie wewnątrz, przyciemnienie tła |
 | Sekcje | padding 96 px, `scroll-margin-top` 64 px | jw. | 64 px, 60 px |
 
-Wysokość strony (sprawdzona, z przykładami chromu): 1440 → 6392 px; 393 → 8428 px; 412 → 8277 px; 360 → 8780 px; 440 → 8129 px. Tryb ciemny: brak. Ruch: tylko przejścia hover przycisków (wyłączone przy `prefers-reduced-motion`).
+Wysokość strony (sprawdzona, z przykładami chromu; R15-RC1 = R14-RC1 + zmiana sekcji prywatności zmierzona w `mode=capture`): 1440 → 6484 px (+92); 393 → 8520 px (+92); 412 → 8393 px (+116); 360 → 8920 px (+140); 440 → 8197 px (+68). Tryb ciemny: brak. Ruch: tylko przejścia hover przycisków (wyłączone przy `prefers-reduced-motion`).
 
 ### 5.21 `voice-quality-badge`, `voice-download-option`, `voice-basic-consent` (RC11, brief 011)
 
@@ -374,3 +375,37 @@ Układ ekranów, rozmiary `element.product-work-surface` i progi bez zmian. Zmie
 - **Nowy komponent `privacy-notice`** (§5.24): okno na mac-wide, arkusz od dołu na telefonach; ta sama treść w wariantach `consent` i `info`.
 - **`welcome`:** nowy akapit `welcome-privacy-note` z odnośnikiem `welcome-privacy-link` pod przyciskiem startu (§5.24). Pozostała geometria `welcome` bez zmian poza przesunięciem w pionie wynikającym z wyśrodkowania.
 - **Pozostałe ekrany i stany:** bez zmian geometrii (porównanie prostokątów wszystkich `data-element-id` z R13-RC2: 94 stany × 5 targetów identyczne).
+
+## R16-RC3 - lista języków
+
+- **Panel otwarty:** kolumna flex; nagłówek „Język strony” stały (`flex:none`), lista `flex:1; min-height:0; overflow-y:auto`. Panel sam się nie przewija (`overflow:hidden`). Wymiary: mac-wide 600 × 583; iphone-16 361 × 768 (lista przewijana); pixel-8 380 × 813; galaxy-s20 328 × 716 (lista przewijana); iphone-16-pro-max 408 × 813. Bieżący język jest widoczny po otwarciu na każdym profilu, nagłówek w całości widoczny także po End/Home z klawiatury.
+- **Grubość nazw:** Instrument Sans 500; SF Pro (el, ru, uk, vi) 450; Hiragino, PingFang, Apple SD Gothic Neo, Thonburi, Kohinoor 400; bieżący 700 / 600.
+- **Capture całej strony:** powierzchnia capture ma rozmiar targetu, a `landing` przewija się wewnątrz niej; zrzut całej strony wymaga rozwinięcia hosta (`[data-testid="landing-host"]`: `height:auto; overflow:visible`), nie wyższego okna.
+
+## R16-RC2 - decyzje Lidera (bez zmian układu)
+
+- Pigułka ucznia w podglądzie aplikacji po polsku („Anna · 34 lata · średnio zaawansowany”): 277 px na mac-wide, 264 px na 360 px, jeden wiersz na wszystkich profilach; wysokości strony jak w R16-RC1 (tabela niżej). Nazwy 简体中文 i 繁體中文 w liście mieszczą się w kolumnie jak poprzednie.
+
+## R16-RC1 - strona WWW w wielu językach (brief R16)
+
+- **Przełącznik języka (§5.20):** w `landing-nav` między linkami a „Pobierz” (na telefonie między marką a „Pobierz”); cel 44 px. Panel listy - patrz wiersz `landing-language-switcher` w tabeli §5.20. Zmierzone wymiary panelu (otwarty, `capture_scenario=landing-language-menu-open`): mac-wide 600 × 579 bez przewijania; iphone-16 361 × 768 z przewijaniem; pixel-8 380 × 809 (ja 820); galaxy-s20 328 × 716 z przewijaniem; iphone-16-pro-max 408 × 809. Żadna szerokość nie ma przewijania w bok.
+- **Odporność na długie teksty i pisma bez spacji:** `overflow-wrap:break-word` dla całej strony, `word-break:auto-phrase` w h1-h3, przyciski i pigułki z `white-space:normal` tam, gdzie tekst bywa dłuższy (mikrofon, „Zmień temat”, „Pobierz” na telefonie, etykiety stylu tutorów); parametry wersji Maca w siatce `max-content / 1fr` z `subgrid`, na telefonie 1 kolumna. Bez reguł dla konkretnego języka (poza krojem pisma według `lang`).
+- **Wysokość strony** (`#vt-landing`, `mode=capture`, ten sam pomiar dla wszystkich): 
+
+| Stan | 1440 | 393 | 412 | 360 | 440 |
+| --- | --- | --- | --- | --- | --- |
+| R15-RC1 `landing-default` | 6656 | 8664 | 8520 | 8990 | 8321 |
+| `landing-default` (pl) | 6634 | 8664 | 8520 | 8990 | 8321 |
+| `landing-de` | 7010 | 9132 | 8862 | 9452 | 8639 |
+| `landing-ja` | 6785 | 8784 | 8645 | 9025 | 8427 |
+| `landing-th` | 6520 | 8322 | 8277 | 8531 | 8001 |
+
+  Polska wersja zmienia się tylko na 1440 (-22 px: parametry wersji Maca w `subgrid`). Na telefonach polska geometria sekcji jest identyczna z R15-RC1; jedyny przesunięty element to „Pobierz” w nawigacji (x 288 → 292, szerokość 89 → 85 px), bo pigułka języka zajmuje miejsce linków.
+- **Pozostałe ekrany i stany:** bez zmian (porównanie DOM i ID 97 stanów × 5 targetów z R15-RC1: identyczne).
+
+## R15-RC1 - prywatność na stronie WWW (brief R15)
+
+- **`landing-privacy` (§5.20):** nowa treść trzech kart (bez zmiany układu: 3 kolumny na mac-wide, 1 kolumna ≤ 1000 px). Pod kartami, w tej samej kolumnie `vtl-wrap`, jeden link tekstowy `landing-privacy-policy-link` „Polityka prywatności” ze strzałką: 16 px / 600, podkreślenie 1,5 px z odsunięciem 5 px, wysokość obszaru 44 px, odstęp od kart 24 px, wyrównanie do lewej na wszystkich targetach; nie zawija się (182 px).
+- **Wysokości kart (pl):** mac-wide 259 px (wszystkie trzy, siatka wyrównuje wiersz); iphone-16 i pixel-8 251 / 179 / 251 px; galaxy-s20 275 / 179 / 275 px; iphone-16-pro-max 227 / 179 / 227 px. Sekcja rośnie o odstęp i link (68 px) plus różnicę wysokości kart: razem +92 px (1440, 393), +116 px (412), +140 px (360), +68 px (440); `landing-footer` przesuwa się w dół o tyle samo.
+- **Ruch:** przy najechaniu podkreślenie ciemnieje, strzałka przesuwa się o 3 px w prawo (150 ms, `ease`); `prefers-reduced-motion`: bez przejść i bez przesunięcia.
+- **Pozostałe sekcje strony, ekrany i stany:** bez zmian geometrii (porównanie prostokątów wszystkich `data-element-id` z R14-RC1: 97 stanów × 5 targetów identyczne; różni się tylko `landing-default` poniżej sekcji prywatności).

@@ -1,4 +1,8 @@
-<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2
+<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2
+     R16-RC3 (uwagi Lidera do R16-RC2): nagłówek panelu języków zawsze widoczny (przewija się tylko lista); jednakowa grubość i kolor nazw języków we wszystkich pismach.
+     R16-RC2 (decyzje Lidera do R16-RC1): nazwy chińskie jak w aplikacji (简体中文, 繁體中文); adresy wersji /timelesstalks/<tag BCP 47 małymi literami>/ (pt-br, pt-pt, zh-hans, zh-hant); pigułka ucznia w podglądzie aplikacji po polsku.
+     R16-RC1 (brief R16): strona WWW w 31 językach - przełącznik języka landing-language-switcher w nagłówku (popover, script#vt-landing-script), układ odporny na długie teksty i pisma bez spacji, stany podglądu landing-de, landing-ja, landing-th (teksty z assets/fixtures.json → landingLocale), capture_scenario landing-language-menu-open.
+     R15-RC1 (brief R15): sekcja „Prywatność” strony WWW (landing-privacy) zgodna z polityką prywatności; nowy link landing-privacy-policy-link.
      R14-RC1 (brief 017): okno „Prywatność i AI” (privacy-notice: consent | info), stany privacy-consent, privacy-info-over-chat, welcome-privacy-open; zdanie i odnośnik „Prywatność” na welcome. Dotychczasowe ID i API window.VirtualTutorPrototype bez zmian.
      Wejście:  index.html?mode=capture&state={state_id}&target={target_id} (czysty produkt) · index.html?mode=user_preview[&state={state_id}&target={target_id}] (otoczka ręcznego podglądu; brak mode = user_preview)
      Dane:     states[].fixture_id → assets/fixtures.json → fixtures[fixture_id].data
@@ -194,11 +198,67 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
 #vt-landing .vtl-platform .vtl-btn{margin-top:auto;width:100%}
 #vt-landing .vtl-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 #vt-landing .vtl-rule{display:flex;flex-direction:column;gap:10px;min-width:0;padding:24px;border-radius:var(--vtl-radius-card);background:var(--vtl-sunken);border:1px solid var(--vtl-line)}
+#vt-landing .vtl-policy{display:flex;margin-top:24px}
+#vt-landing .vtl-policy-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;line-height:1.4;color:var(--vtl-ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--vtl-ink-3);transition:text-decoration-color .15s ease}
+#vt-landing .vtl-policy-link svg{transition:transform .15s ease}
+#vt-landing a.vtl-policy-link:hover{color:var(--vtl-ink);text-decoration-color:var(--vtl-ink)}
+#vt-landing a.vtl-policy-link:hover svg{transform:translateX(3px)}
+#vt-landing .vtl-policy-link:focus-visible{border-radius:6px}
 #vt-landing .vtl-footer{padding:36px 0;background:var(--vtl-ink);color:var(--vtl-on-primary)}
 #vt-landing .vtl-footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
 #vt-landing .vtl-footer p{font-size:14px;color:#d9cfbd}
 #vt-landing .vtl-brand-invert{color:var(--vtl-on-primary)}
+/* R16-RC1 (brief R16): strona w 31 językach. Jedna reguła dla wszystkich języków: tekst się zawija (bez ucięć); nagłówki japońskie łamią się po frazach (auto-phrase działa tylko dla ja, inne języki bez zmian). */
+#vt-landing{overflow-wrap:break-word}
+#vt-landing :is(h1,h2,h3){word-break:auto-phrase}
+/* Wstawki po angielsku (lang="en": rozmowa, przykłady US/UK, nazwa marki) mają krój strony w każdym języku - nie dziedziczą kroju pisma strony (Hiragino, Thonburi…). */
+#vt-landing [lang|="en"]{font-family:var(--vtl-font) !important}
+#vt-landing .vtl-art-col span[lang|="en"]{font-family:var(--vtl-serif) !important}
+/* Ilustracja „Trening z tutorem”: zdanie „My friends went to London.” mieści się w dymku (w R15 wystawało o 3 px). */
+#vt-landing .vtl-art.vtl-art-train{padding:20px 14px}
+#vt-landing .vtl-nav-sep{width:1px;height:24px;margin:0 6px 0 8px;background:var(--vtl-line-strong);flex:none}
+#vt-landing .vtl-lang{display:flex;flex:none;margin-left:2px}
+#vt-landing .vtl-lang-btn{-webkit-appearance:none;appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;border-radius:var(--vtl-radius-pill);-webkit-tap-highlight-color:transparent}
+#vt-landing .vtl-lang-pill{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px 0 11px;border:1px solid var(--vtl-pill-line);border-radius:var(--vtl-radius-pill);background:var(--vtl-surface);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 4px 10px -8px rgba(80,55,25,.45);font-size:14.5px;font-weight:600;line-height:1.2;color:var(--vtl-ink);white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+#vt-landing .vtl-lang-ico,#vt-landing .vtl-lang-chev{display:flex;color:var(--vtl-ink-2)}
+#vt-landing .vtl-lang-chev{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+#vt-landing .vtl-lang-code{display:none;font-size:13px;font-weight:700;letter-spacing:.04em}
+#vt-landing .vtl-lang-btn:hover .vtl-lang-pill{background:var(--vtl-sunken);border-color:#a39b8b}
+#vt-landing .vtl-lang-btn[aria-expanded="true"] .vtl-lang-pill,#vt-landing .vtl-lang:has(.vtl-lang-panel:popover-open) .vtl-lang-pill{background:var(--vtl-primary-soft);border-color:var(--vtl-ink-3)}
+#vt-landing .vtl-lang-btn[aria-expanded="true"] .vtl-lang-chev,#vt-landing .vtl-lang:has(.vtl-lang-panel:popover-open) .vtl-lang-chev{transform:rotate(180deg)}
+#vt-landing .vtl-lang-btn:focus-visible{border-radius:var(--vtl-radius-pill);outline-offset:1px}
+#vt-landing .vtl-lang-panel{box-sizing:border-box;width:min(600px,100%);margin:0;padding:14px 10px 10px;border:1px solid var(--vtl-line);border-radius:18px;background:var(--vtl-surface);color:var(--vtl-ink);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 48px -20px rgba(60,40,15,.42),0 2px 6px -2px rgba(60,40,15,.12);font-family:var(--vtl-font);font-size:16px;line-height:1.4;text-align:left}
+#vt-landing .vtl-lang-panel[popover]{position:fixed;inset:auto;top:72px;right:max(24px,calc((100vw - 1180px) / 2));width:min(600px,calc(100vw - 48px));max-height:calc(100dvh - 88px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(-6px) scale(.985);transform-origin:top right;transition:opacity .16s cubic-bezier(.2,.8,.2,1),transform .16s cubic-bezier(.2,.8,.2,1),overlay .16s allow-discrete,display .16s allow-discrete}
+#vt-landing .vtl-lang-panel[popover]:popover-open{opacity:1;transform:none}
+@starting-style{#vt-landing .vtl-lang-panel[popover]:popover-open{opacity:0;transform:translateY(-6px) scale(.985)}}
+#vt-landing .vtl-lang-panel::backdrop{background:transparent}
+@supports (anchor-name: --vtl-a){#vt-landing .vtl-lang-btn{anchor-name:--vtl-lang}#vt-landing .vtl-lang-panel[popover]{position-anchor:--vtl-lang;right:anchor(right)}}
+#vt-landing .vtl-lang-head{display:flex;align-items:center;gap:10px;margin:0 6px 8px;padding-bottom:12px;border-bottom:1px solid var(--vtl-line)}
+/* R16-RC3: panel to kolumna - nagłówek stoi, przewija się tylko lista (telefon); na szerokim ekranie lista mieści się bez przewijania. */
+#vt-landing .vtl-lang-panel[popover]:popover-open{display:flex;flex-direction:column;overflow:hidden}
+#vt-landing .vtl-lang-head{flex:none}
+#vt-landing .vtl-lang-list{flex:1 1 auto;min-height:0;margin:0;padding:2px;list-style:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:4px}
+#vt-landing .vtl-lang-badge{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--vtl-primary-soft);color:var(--vtl-ink);box-shadow:inset 0 0 0 1px var(--vtl-pill-line)}
+#vt-landing .vtl-lang-title{min-width:0;font-size:14px;font-weight:700;line-height:1.4;color:var(--vtl-ink)}
+#vt-landing .vtl-lang-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(11,auto);grid-auto-flow:column;gap:2px 4px}
+#vt-landing .vtl-lang-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:44px;padding:8px 10px 8px 12px;border-radius:10px;font-size:14.5px;font-weight:500;line-height:1.35;color:var(--vtl-ink);transition:background-color .12s ease}
+#vt-landing a.vtl-lang-option:hover{background:var(--vtl-sunken);color:var(--vtl-ink)}
+#vt-landing .vtl-lang-option:focus-visible{outline:2px solid var(--vtl-primary);outline-offset:-2px;border-radius:10px}
+#vt-landing .vtl-lang-option[aria-current="page"]{background:var(--vtl-primary-soft);font-weight:700}
+#vt-landing .vtl-lang-option[aria-current="page"]::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:#1d1a16 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fdfbf7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px 12px no-repeat}
+#vt-landing .vtl-specs{grid-template-columns:max-content minmax(0,1fr);column-gap:12px}
+#vt-landing .vtl-specs div{grid-column:1 / -1;grid-template-columns:subgrid;gap:0 12px}
+#vt-landing .vtl-app-mic{white-space:normal;min-width:0;line-height:1.25;text-align:left}
+#vt-landing .vtl-app-mic-dot{flex:none}
+#vt-landing .vtl-app-send{white-space:nowrap}
+#vt-landing .vtl-app-link{white-space:normal;text-align:right}
+#vt-landing .vtl-tutor-style{max-width:100%;text-align:center}
+#vt-landing .vtl-nav-cta{white-space:nowrap}
 @container vtl (max-width: 1000px){
+  #vt-landing .vtl-nav-sep{display:none}
+  #vt-landing .vtl-lang{margin-left:0}
+  #vt-landing .vtl-lang-panel[popover]{width:min(440px,calc(100vw - 48px))}
+  #vt-landing .vtl-lang-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(16,auto)}
   #vt-landing .vtl-fan img{width:88px;height:88px;border-width:4px}
   #vt-landing .vtl-app-top,#vt-landing .vtl-app-convo,#vt-landing .vtl-app-stream,#vt-landing .vtl-app-composer{padding-inline:24px}
   #vt-landing .vtl-app-convo{grid-template-columns:42px minmax(0,1fr)}
@@ -214,6 +274,18 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
   #vt-landing .vtl-nav-link{display:none}
 }
 @container vtl (max-width: 600px){
+  #vt-landing .vtl-nav-links{gap:8px}
+  #vt-landing .vtl-nav-cta{padding:0 16px;white-space:normal;text-align:center;line-height:1.2}
+  #vt-landing .vtl-lang-name{display:none}
+  #vt-landing .vtl-lang-code{display:inline}
+  #vt-landing .vtl-lang-pill{gap:6px;padding:0 10px 0 9px}
+  #vt-landing .vtl-lang-panel[popover]{top:68px;left:16px;right:16px;width:auto;max-height:calc(100dvh - 84px);border-radius:20px;transform-origin:top center}
+  #vt-landing .vtl-lang-panel::backdrop{background:rgba(29,26,22,.28)}
+  #vt-landing .vtl-lang-option{padding:8px 8px 8px 12px}
+  #vt-landing .vtl-specs{grid-template-columns:minmax(0,1fr)}
+  #vt-landing .vtl-app-link{text-align:left}
+  #vt-landing .vtl-art.vtl-art-train{padding:16px 10px;gap:8px}
+  #vt-landing .vtl-art-train .vtl-art-lines span{padding:6px 9px;font-size:12px;white-space:normal}
   #vt-landing .vtl-wrap{width:calc(100% - 32px)}
   #vt-landing .vtl-nav-inner{min-height:60px}
   #vt-landing .vtl-brand{font-size:13px}
@@ -280,8 +352,21 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
   #vt-landing .vtl-rules{margin-top:32px}
   #vt-landing .vtl-footer-inner{flex-direction:column;align-items:flex-start}
 }
-@media (prefers-reduced-motion: reduce){#vt-landing .vtl-btn{transition:none}#vt-landing a.vtl-btn-primary:hover{transform:none}}
-[lang|="el"],[lang|="el"] :not([lang|="en"]):not([lang|="en"] *){font-family:'SF Pro Text','SF Pro Display',-apple-system,'Helvetica Neue','Noto Sans',sans-serif !important;letter-spacing:normal !important}[lang|="vi"],[lang|="vi"] :not([lang|="en"]):not([lang|="en"] *){font-family:'SF Pro Text','SF Pro Display',-apple-system,'Helvetica Neue','Noto Sans',sans-serif !important;letter-spacing:normal !important}[lang|="ja"],[lang|="ja"] :not([lang|="en"]):not([lang|="en"] *){font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif !important;letter-spacing:normal !important}[lang|="zh"],[lang|="zh"] :not([lang|="en"]):not([lang|="en"] *){font-family:'PingFang SC','Noto Sans SC',sans-serif !important;letter-spacing:normal !important}[lang|="zh-Hans"],[lang|="zh-Hans"] :not([lang|="en"]):not([lang|="en"] *){font-family:'PingFang SC','Noto Sans SC',sans-serif !important;letter-spacing:normal !important}[lang|="zh-Hant"],[lang|="zh-Hant"] :not([lang|="en"]):not([lang|="en"] *){font-family:'PingFang TC','Noto Sans TC',sans-serif !important;letter-spacing:normal !important}[lang|="ko"],[lang|="ko"] :not([lang|="en"]):not([lang|="en"] *){font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif !important;letter-spacing:normal !important}[lang|="th"],[lang|="th"] :not([lang|="en"]):not([lang|="en"] *){font-family:Thonburi,'Noto Sans Thai',sans-serif !important;letter-spacing:normal !important}[lang|="hi"],[lang|="hi"] :not([lang|="en"]):not([lang|="en"] *){font-family:'Kohinoor Devanagari','Noto Sans Devanagari',sans-serif !important;letter-spacing:normal !important}[lang|="el"] :is(h1,h2,h3),[lang|="vi"] :is(h1,h2,h3),[lang|="ja"] :is(h1,h2,h3),[lang|="zh"] :is(h1,h2,h3),[lang|="ko"] :is(h1,h2,h3),[lang|="th"] :is(h1,h2,h3),[lang|="hi"] :is(h1,h2,h3),:is(h1,h2,h3):is([lang|="el"],[lang|="vi"],[lang|="ja"],[lang|="zh"],[lang|="ko"],[lang|="th"],[lang|="hi"]){font-weight:500 !important}html,body{line-height:1.4}button,input,textarea,select,optgroup,sc-interp{line-height:inherit}</style>
+@media (prefers-reduced-motion: reduce){#vt-landing .vtl-lang-panel[popover],#vt-landing .vtl-lang-chev,#vt-landing .vtl-lang-pill,#vt-landing .vtl-lang-option{transition:none}#vt-landing .vtl-lang-panel[popover]{transform:none}#vt-landing .vtl-policy-link,#vt-landing .vtl-policy-link svg{transition:none}#vt-landing a.vtl-policy-link:hover svg{transform:none}#vt-landing .vtl-btn{transition:none}#vt-landing a.vtl-btn-primary:hover{transform:none}}
+[lang|="el"],[lang|="el"] :not([lang|="en"]):not([lang|="en"] *){font-family:'SF Pro Text','SF Pro Display',-apple-system,'Helvetica Neue','Noto Sans',sans-serif !important;letter-spacing:normal !important}[lang|="vi"],[lang|="vi"] :not([lang|="en"]):not([lang|="en"] *){font-family:'SF Pro Text','SF Pro Display',-apple-system,'Helvetica Neue','Noto Sans',sans-serif !important;letter-spacing:normal !important}[lang|="ja"],[lang|="ja"] :not([lang|="en"]):not([lang|="en"] *){font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif !important;letter-spacing:normal !important}[lang|="zh"],[lang|="zh"] :not([lang|="en"]):not([lang|="en"] *){font-family:'PingFang SC','Noto Sans SC',sans-serif !important;letter-spacing:normal !important}[lang|="zh-Hans"],[lang|="zh-Hans"] :not([lang|="en"]):not([lang|="en"] *){font-family:'PingFang SC','Noto Sans SC',sans-serif !important;letter-spacing:normal !important}[lang|="zh-Hant"],[lang|="zh-Hant"] :not([lang|="en"]):not([lang|="en"] *){font-family:'PingFang TC','Noto Sans TC',sans-serif !important;letter-spacing:normal !important}[lang|="ko"],[lang|="ko"] :not([lang|="en"]):not([lang|="en"] *){font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif !important;letter-spacing:normal !important}[lang|="th"],[lang|="th"] :not([lang|="en"]):not([lang|="en"] *){font-family:Thonburi,'Noto Sans Thai',sans-serif !important;letter-spacing:normal !important}[lang|="hi"],[lang|="hi"] :not([lang|="en"]):not([lang|="en"] *){font-family:'Kohinoor Devanagari','Noto Sans Devanagari',sans-serif !important;letter-spacing:normal !important}[lang|="el"] :is(h1,h2,h3),[lang|="vi"] :is(h1,h2,h3),[lang|="ja"] :is(h1,h2,h3),[lang|="zh"] :is(h1,h2,h3),[lang|="ko"] :is(h1,h2,h3),[lang|="th"] :is(h1,h2,h3),[lang|="hi"] :is(h1,h2,h3),:is(h1,h2,h3):is([lang|="el"],[lang|="vi"],[lang|="ja"],[lang|="zh"],[lang|="ko"],[lang|="th"],[lang|="hi"]){font-weight:500 !important}html,body{line-height:1.4}button,input,textarea,select,optgroup,sc-interp{line-height:inherit}/* Lista języków: każdy endonim swoim krojem pisma, niezależnie od języka strony (na stronie ja „Русский” nie dostaje Hiragino). */
+#vt-landing .vtl-lang-list .vtl-lang-option{font-family:var(--vtl-font) !important;letter-spacing:normal !important}
+#vt-landing .vtl-lang-list .vtl-lang-option:is([lang|="el"],[lang|="ru"],[lang|="uk"],[lang|="vi"]){font-family:'SF Pro Text',-apple-system,'Helvetica Neue','Noto Sans',sans-serif !important}
+#vt-landing .vtl-lang-list .vtl-lang-option[lang|="ja"]{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif !important}
+#vt-landing .vtl-lang-list .vtl-lang-option[lang="zh-Hans"]{font-family:'PingFang SC','Noto Sans SC',sans-serif !important}
+#vt-landing .vtl-lang-list .vtl-lang-option[lang="zh-Hant"]{font-family:'PingFang TC','Noto Sans TC',sans-serif !important}
+#vt-landing .vtl-lang-list .vtl-lang-option[lang|="ko"]{font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif !important}
+#vt-landing .vtl-lang-list .vtl-lang-option[lang|="th"]{font-family:Thonburi,'Noto Sans Thai',sans-serif !important}
+#vt-landing .vtl-lang-list .vtl-lang-option[lang|="hi"]{font-family:'Kohinoor Devanagari','Noto Sans Devanagari',sans-serif !important}
+/* R16-RC3: kroje systemowe (SF Pro, Hiragino, PingFang, Apple SD Gothic Neo, Thonburi, Kohinoor) przy 500 wyglądają ciężej niż Instrument Sans 500 (Hiragino i PingFang mają tylko W3/W6, więc 500 daje W6). Te nazwy mają 400 (SF Pro: 450, krój zmienny), bieżąca 600; kolor wszystkich ten sam. */
+#vt-landing .vtl-lang-list .vtl-lang-option:not([lang|="en"]):is([lang|="el"],[lang|="ru"],[lang|="uk"],[lang|="vi"],[lang|="ja"],[lang|="zh"],[lang|="ko"],[lang|="th"],[lang|="hi"]){font-weight:400;color:var(--vtl-ink)}
+#vt-landing .vtl-lang-list .vtl-lang-option:not([aria-current="page"]):is([lang|="el"],[lang|="ru"],[lang|="uk"],[lang|="vi"]){font-weight:450}
+#vt-landing .vtl-lang-list .vtl-lang-option[aria-current="page"]:is([lang|="el"],[lang|="ru"],[lang|="uk"],[lang|="vi"],[lang|="ja"],[lang|="zh"],[lang|="ko"],[lang|="th"],[lang|="hi"]){font-weight:600}
+</style>
 </head>
 <body>
 <x-dc>
@@ -1434,6 +1519,7 @@ const UI_LANGUAGES = [
   { id: 'ko', label: '한국어', lang: 'ko' }, { id: 'zh', label: '简体中文', lang: 'zh-Hans' },
   { id: 'zh_Hant', label: '繁體中文', lang: 'zh-Hant' }
 ];
+const isLandingState = (id) => typeof id === 'string' && STATE_SCREEN[id] === 'landing';
 const uiLangSlug = (id) => id.toLowerCase().replace(/_/g, '-');
 const uiLangOf = (id) => UI_LANGUAGES.find(l => l.id === id) || UI_LANGUAGES.find(l => l.id === 'pl');
 // Teksty ekranu wyboru języka. Prototyp pokazuje polski i niemiecki (brief 015 §3.1); aplikacja bierze teksty
@@ -1482,7 +1568,8 @@ const PROFILES = [
   { id: 'iphone-16', w: 393, h: 852 }, { id: 'pixel-8', w: 412, h: 915 },
   { id: 'galaxy-s20', w: 360, h: 800 }, { id: 'iphone-16-pro-max', w: 440, h: 956 }
 ];
-const STATE_SCREEN = {"landing-default":"landing","privacy-consent":"privacy-consent","privacy-info-over-chat":"privacy-info","welcome-privacy-open":"privacy-info","ui-language-select":"ui-language","ui-language-select-de":"ui-language","ui-language-menu-open":"ui-language-menu-open","chat-reply-plain-translation-loading":"chat-reply","chat-reply-plain-translation-ready":"chat-reply","chat-reply-plain-translation-error":"chat-reply","welcome":"welcome","characters":"characters-select","characters-returning":"characters-select","wizard-choose-variant":"wizard-choose-variant","wizard-mic-intro":"wizard-mic-intro","wizard-mic-active":"wizard-mic-measure","wizard-mic-quiet-live":"wizard-mic-measure","wizard-mic-result":"wizard-mic-result","wizard-mic-error":"wizard-check-error","wizard-mic-error-device":"wizard-check-error","wizard-mic-error-no-signal":"wizard-check-error","wizard-mic-error-too-quiet":"wizard-check-error","wizard-stt-intro":"wizard-stt-intro","wizard-stt-active":"wizard-stt-active","wizard-stt-result-success":"wizard-stt-result","wizard-stt-result-mismatch":"wizard-stt-result","wizard-stt-error":"wizard-check-error","wizard-stt-error-permission":"wizard-check-error","wizard-stt-error-empty":"wizard-check-error","wizard-voice-f":"wizard-voice-select","wizard-voice-m":"wizard-voice-select","wizard-voice-sample-playing":"wizard-voice-select","wizard-voice-sample-error":"wizard-voice-select","wizard-voice-basic-only":"wizard-voice-select","wizard-voice-quality-mixed":"wizard-voice-select","wizard-voice-basic-selected":"wizard-voice-select","wizard-voice-basic-consented":"wizard-voice-select","wizard-voice-premium-installed":"wizard-voice-select","wizard-voice-all-better-installed":"wizard-voice-select","wizard-voice-unavailable-with-fallbacks":"wizard-voice-unavailable","wizard-voice-unavailable-empty":"wizard-voice-unavailable","wizard-summary":"wizard-summary","variant-gate":"variant-gate","profile-level":"profile-level","profile-edit-level":"profile-edit-level","chat-idle":"chat-composer","chat-recording":"chat-composer","chat-processing":"chat-composer","chat-transcribed":"chat-composer","chat-typing":"chat-typing","chat-reply-plain":"chat-reply","chat-reply-correction":"chat-reply","chat-reply-dialect":"chat-reply","chat-reply-both":"chat-reply","chat-reply-error":"chat-reply","chat-mode-topic-known":"chat-composer","chat-mode-menu-open":"chat-mode-menu","chat-mode-switch-sent":"chat-typing","chat-topic-change-sent":"chat-reply","chat-message-too-long":"chat-composer","chat-time-unknown":"chat-composer","chat-time-low":"chat-composer","chat-time-exhausted":"chat-reply","chat-service-unavailable":"chat-reply","training-time-exhausted":"training","chat-reply-correction-natural":"chat-reply","chat-new-conversation-confirm":"chat-new-conversation-confirm","chat-profile-popover":"chat-profile-popover","variant-popover-open":"variant-popover-open","chat-variant-switched":"chat-variant-switched","wizard-voice-change-only":"wizard-voice-change","wizard-voice-change-only-selected":"wizard-voice-change","chat-ad-active":"chat-ad-active","training-active":"training","training-recording":"training","training-processing":"training","training-transcribed":"training","training-tutor-reply-error":"training","profile-name":"profile-ask-name","profile-edit-name":"profile-edit-name","profile-name-recording":"profile-ask-name","profile-edit-name-recording":"profile-edit-name","profile-name-processing":"profile-ask-name","profile-edit-name-processing":"profile-edit-name","profile-name-transcribed":"profile-ask-name","profile-edit-name-transcribed":"profile-edit-name","profile-name-error":"profile-ask-name","profile-edit-name-error":"profile-edit-name","profile-age":"profile-ask-age","profile-edit-age":"profile-edit-age","profile-age-recording":"profile-ask-age","profile-edit-age-recording":"profile-edit-age","profile-age-processing":"profile-ask-age","profile-edit-age-processing":"profile-edit-age","profile-age-transcribed":"profile-ask-age","profile-edit-age-transcribed":"profile-edit-age","profile-age-error":"profile-ask-age","profile-edit-age-error":"profile-edit-age"};
+const CAPTURE_SCENARIOS = { "landing-language-menu-open": ["landing-default", "landing-de", "landing-ja", "landing-th"] };
+const STATE_SCREEN = {"landing-default":"landing","landing-de":"landing","landing-ja":"landing","landing-th":"landing","privacy-consent":"privacy-consent","privacy-info-over-chat":"privacy-info","welcome-privacy-open":"privacy-info","ui-language-select":"ui-language","ui-language-select-de":"ui-language","ui-language-menu-open":"ui-language-menu-open","chat-reply-plain-translation-loading":"chat-reply","chat-reply-plain-translation-ready":"chat-reply","chat-reply-plain-translation-error":"chat-reply","welcome":"welcome","characters":"characters-select","characters-returning":"characters-select","wizard-choose-variant":"wizard-choose-variant","wizard-mic-intro":"wizard-mic-intro","wizard-mic-active":"wizard-mic-measure","wizard-mic-quiet-live":"wizard-mic-measure","wizard-mic-result":"wizard-mic-result","wizard-mic-error":"wizard-check-error","wizard-mic-error-device":"wizard-check-error","wizard-mic-error-no-signal":"wizard-check-error","wizard-mic-error-too-quiet":"wizard-check-error","wizard-stt-intro":"wizard-stt-intro","wizard-stt-active":"wizard-stt-active","wizard-stt-result-success":"wizard-stt-result","wizard-stt-result-mismatch":"wizard-stt-result","wizard-stt-error":"wizard-check-error","wizard-stt-error-permission":"wizard-check-error","wizard-stt-error-empty":"wizard-check-error","wizard-voice-f":"wizard-voice-select","wizard-voice-m":"wizard-voice-select","wizard-voice-sample-playing":"wizard-voice-select","wizard-voice-sample-error":"wizard-voice-select","wizard-voice-basic-only":"wizard-voice-select","wizard-voice-quality-mixed":"wizard-voice-select","wizard-voice-basic-selected":"wizard-voice-select","wizard-voice-basic-consented":"wizard-voice-select","wizard-voice-premium-installed":"wizard-voice-select","wizard-voice-all-better-installed":"wizard-voice-select","wizard-voice-unavailable-with-fallbacks":"wizard-voice-unavailable","wizard-voice-unavailable-empty":"wizard-voice-unavailable","wizard-summary":"wizard-summary","variant-gate":"variant-gate","profile-level":"profile-level","profile-edit-level":"profile-edit-level","chat-idle":"chat-composer","chat-recording":"chat-composer","chat-processing":"chat-composer","chat-transcribed":"chat-composer","chat-typing":"chat-typing","chat-reply-plain":"chat-reply","chat-reply-correction":"chat-reply","chat-reply-dialect":"chat-reply","chat-reply-both":"chat-reply","chat-reply-error":"chat-reply","chat-mode-topic-known":"chat-composer","chat-mode-menu-open":"chat-mode-menu","chat-mode-switch-sent":"chat-typing","chat-topic-change-sent":"chat-reply","chat-message-too-long":"chat-composer","chat-time-unknown":"chat-composer","chat-time-low":"chat-composer","chat-time-exhausted":"chat-reply","chat-service-unavailable":"chat-reply","training-time-exhausted":"training","chat-reply-correction-natural":"chat-reply","chat-new-conversation-confirm":"chat-new-conversation-confirm","chat-profile-popover":"chat-profile-popover","variant-popover-open":"variant-popover-open","chat-variant-switched":"chat-variant-switched","wizard-voice-change-only":"wizard-voice-change","wizard-voice-change-only-selected":"wizard-voice-change","chat-ad-active":"chat-ad-active","training-active":"training","training-recording":"training","training-processing":"training","training-transcribed":"training","training-tutor-reply-error":"training","profile-name":"profile-ask-name","profile-edit-name":"profile-edit-name","profile-name-recording":"profile-ask-name","profile-edit-name-recording":"profile-edit-name","profile-name-processing":"profile-ask-name","profile-edit-name-processing":"profile-edit-name","profile-name-transcribed":"profile-ask-name","profile-edit-name-transcribed":"profile-edit-name","profile-name-error":"profile-ask-name","profile-edit-name-error":"profile-edit-name","profile-age":"profile-ask-age","profile-edit-age":"profile-edit-age","profile-age-recording":"profile-ask-age","profile-edit-age-recording":"profile-edit-age","profile-age-processing":"profile-ask-age","profile-edit-age-processing":"profile-edit-age","profile-age-transcribed":"profile-ask-age","profile-edit-age-transcribed":"profile-edit-age","profile-age-error":"profile-ask-age","profile-edit-age-error":"profile-edit-age"};
 const LEVEL_EN = { beginner: 'Beginner', elementary: 'Elementary', intermediate: 'Intermediate', advanced: 'Advanced' };
 const CORR_EN = { correction: 'Yesterday I went to the park with my sister.', natural: 'Yesterday I took a lot of photos in the park with my sister.', both: 'Yesterday I went to the shop and bought this {w} of blue.' };
 const REPLY_PL = { 'That sounds lovely! What did you two do there?': 'Brzmi uroczo! Co tam razem robiłyście?', 'Blue is a calm choice! Where do you notice it most?': 'Niebieski to spokojny wybór! Gdzie zauważasz go najczęściej?', 'A good find! What will you use it for?': 'Dobre znalezisko! Do czego go użyjesz?', 'Lovely! Which photo do you like best?': 'Uroczo! Które zdjęcie podoba Ci się najbardziej?' };
@@ -1638,14 +1725,14 @@ class Component extends DCLogic {
     const mode = P0.get('mode') || 'user_preview'; this._mode = mode;
     // v3: mode=capture przyjmuje wyłącznie mode, state i target; mode=user_preview ignoruje nieznane parametry.
     if (mode !== 'capture' && mode !== 'user_preview') { this.failStartup('url', 'Nieobsługiwany adres prototypu.', 'Dozwolone: index.html?mode=capture&state={state_id}&target={target_id} albo index.html?mode=user_preview[&state={state_id}&target={target_id}]; brak mode = user_preview. Otrzymano: ' + (location.search || '(brak parametrów)')); return; }
-    if (mode === 'capture') { const extra = [...new Set(P0.keys())].filter(k => k !== 'mode' && k !== 'state' && k !== 'target'); if (extra.length) { this.failStartup('url', 'Nieznany parametr adresu capture: ' + extra.join(', ') + '.', 'mode=capture przyjmuje wyłącznie mode, state i target. Otrzymano: ' + location.search); return; } }
+    if (mode === 'capture') { const extra = [...new Set(P0.keys())].filter(k => k !== 'mode' && k !== 'state' && k !== 'target' && k !== 'capture_scenario'); if (extra.length) { this.failStartup('url', 'Nieznany parametr adresu capture: ' + extra.join(', ') + '.', 'mode=capture przyjmuje wyłącznie mode, state, target i opcjonalnie capture_scenario. Otrzymano: ' + location.search); return; } }
     if (mode === 'user_preview') {
       const qs = P0.get('state'), qt = P0.get('target');
       if ((qs === null) !== (qt === null)) { this.failStartup('url', 'Niekompletna para state + target.', 'mode=user_preview przyjmuje oba parametry albo żaden. Otrzymano: ' + location.search); return; }
       if (qs !== null && !Object.prototype.hasOwnProperty.call(STATE_SCREEN, qs)) { this.failStartup('state', 'Nieznane ID stanu: "' + qs + '".', 'Dostępne ID: prototype-manifest.json → states[].', Object.keys(STATE_SCREEN)); return; }
       if (qt !== null && !PROFILES.some(p => p.id === qt)) { this.failStartup('target', 'Nieznane ID targetu: "' + qt + '".', 'target_id = targets[].target_id: ' + PROFILES.map(p => p.id).join(', ') + '.'); return; }
       this.setState({ shell: true, shellProfile: qt || 'mac-wide', shellState: qs, shellFixture: '' });
-      window.addEventListener('message', (e) => { if (e.data && (e.data.vtPreviewStep === 1 || e.data.vtPreviewStep === -1)) this.shellStep(e.data.vtPreviewStep); if (e.data && e.data.vtLandingDownload) { clearTimeout(this._toastT); this.setState({ shellToast: 'Pobranie VirtualTutor.dmg (prototyp: plik nie jest pobierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } });
+      window.addEventListener('message', (e) => { if (e.data && (e.data.vtPreviewStep === 1 || e.data.vtPreviewStep === -1)) this.shellStep(e.data.vtPreviewStep); if (e.data && e.data.vtLandingLanguage) { const want = e.data.vtLandingLanguage === 'pl' ? 'landing-default' : 'landing-' + e.data.vtLandingLanguage; clearTimeout(this._toastT); if (Object.prototype.hasOwnProperty.call(STATE_SCREEN, want)) this.setState({ shellState: want, shellFixture: '', shellToast: '' }); else { this.setState({ shellToast: 'Przejście pod ' + e.data.vtLandingHref + ' (prototyp pokazuje wersje pl, de, ja, th)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } } if (e.data && e.data.vtLandingDownload) { clearTimeout(this._toastT); this.setState({ shellToast: 'Pobranie VirtualTutor.dmg (prototyp: plik nie jest pobierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } });
       window.addEventListener('keydown', (e) => { if (e.target && /SELECT|INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') { e.preventDefault(); this.shellStep(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); this.shellStep(-1); } });
       fetch(MANIFEST_URL, { cache: 'no-store' }).then(r => r.json()).then(m => this.setState(st => ({ shellStates: m.states.map(s => ({ id: s.state_id, label: (STATE_SCREEN[s.state_id] || '') + ' · ' + s.state_id })), shellState: st.shellState || INITIAL_STATE }))).catch(() => {});
       return;
@@ -1723,6 +1810,8 @@ class Component extends DCLogic {
     }
     const prof = (manifest.targets || []).find(t => t.target_id === targetId); if (!prof) { this.setState({ manifest }); this.failStartup('target', 'Nieznane ID targetu: "' + targetId + '".', 'target_id = targets[].target_id: ' + (manifest.targets || []).map(t => t.target_id).join(', ') + '.'); return; }
     const stE = manifest.states.find(s => s.state_id === requested); if (Array.isArray(stE.target_ids) && !stE.target_ids.includes(targetId)) { this.setState({ manifest }); this.failStartup('target', 'Niedozwolona para state + target: "' + requested + '" + "' + targetId + '".', 'Dozwolone targety stanu: ' + stE.target_ids.join(', ') + '.'); return; }
+    // R16-RC1: capture_scenario = widoczny wynik interakcji; obsługiwany wyłącznie landing-language-menu-open na stanach strony WWW.
+    const scen = params.get('capture_scenario'); this._scenario = null; if (scen !== null) { if (!Object.prototype.hasOwnProperty.call(CAPTURE_SCENARIOS, scen) || !CAPTURE_SCENARIOS[scen].includes(requested)) { this.setState({ manifest }); this.failStartup('url', 'Nieobsługiwany capture_scenario: "' + scen + '" dla stanu "' + requested + '".', 'Obsługiwane: ' + Object.keys(CAPTURE_SCENARIOS).map(k => k + ' (' + CAPTURE_SCENARIOS[k].join(', ') + ')').join('; ') + '.'); return; } this._scenario = scen; }
     // Dane stanu: states[].fixture_id → assets/fixtures.json → fixtures[fixture_id].data.
     const fixtureData = {}; try { const res = await fetch(FIXTURES_URL, { cache: 'no-store' }); if (!res.ok) throw new Error('assets/fixtures.json: HTTP ' + res.status); const j = await res.json(); for (const s of manifest.states) if (j.fixtures && j.fixtures[s.fixture_id]) fixtureData[s.fixture_id] = j.fixtures[s.fixture_id]; } catch (e) {
       this.setState({ manifest });
@@ -1747,6 +1836,7 @@ class Component extends DCLogic {
   // Gotowość: właściwy stan wybrany, fonty i obrazy wczytane, układ ustabilizowany.
   markReady = async (id) => {
     const token = (this._readyToken = (this._readyToken || 0) + 1);
+    if (this.state.screen === 'landing') this.landingSync(id);
     document.body.setAttribute('data-prototype-state', id || '');
     document.body.setAttribute('data-prototype-ready', 'false');
     const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
@@ -1796,7 +1886,7 @@ class Component extends DCLogic {
     if (token !== this._readyToken) return;
     if (this._mode === 'capture') this.vtPauseMotion();
     // v3: gotowość renderu na anchorze element.product-work-surface (atrybut na body pozostaje pomocniczo).
-    this.setState({ wsReady: 'true' }, () => { if (token !== this._readyToken) return; const ws = document.querySelector('[data-element-id="element.product-work-surface"]'); if (ws) ws.setAttribute('data-prototype-ready', 'true'); document.body.setAttribute('data-prototype-ready', 'true'); });
+    this.setState({ wsReady: 'true' }, () => { if (token !== this._readyToken) return; const ws = document.querySelector('[data-element-id="element.product-work-surface"]'); if (ws) { if (this._scenario) ws.setAttribute('data-capture-scenario-id', this._scenario); else ws.removeAttribute('data-capture-scenario-id'); ws.setAttribute('data-prototype-ready', 'true'); } document.body.setAttribute('data-prototype-ready', 'true'); });
   };
   // mode=capture: animacje nieskończone zatrzymane w klatce components[].motion.capture_frame_ms
   // (VT_MOTION); dane fixture (np. poziomy miernika) pozostają bez zmian.
@@ -1832,19 +1922,72 @@ class Component extends DCLogic {
   // R11-RC10 (brief 010 §7): zakładka „Strona WWW”. Fragment strony leży w template#vt-landing-source i jest
   // wstawiany bez zmian; chrom podstawia tylko przykładowe wartości [[VT_…]] w tekście (href pobrania zostaje)
   // i przechwytuje kliknięcie pobrania (komunikat w pasku podglądu).
+  // R11-RC10 (brief 010 §7) / R16-RC1 (brief R16): zakładka „Strona WWW”. Fragment strony leży w template#vt-landing-source
+  // (treść polska, jedno źródło) i jest wstawiany bez zmian; chrom podstawia tylko przykładowe wartości [[VT_…]] w tekście
+  // (href pobrania zostaje) i przechwytuje kliknięcie pobrania oraz wybór języka (komunikat w pasku podglądu).
+  // Stany landing-de / landing-ja / landing-th: fixture → landingLocale podmienia teksty i nazwy dostępne według polskiego
+  // źródła (klucz = polski tekst), ustawia lang strony, bieżący język przełącznika i adres polityki prywatności.
+  // Nie są tłumaczone: lista języków (autonimy) i teksty oznaczone lang="en" (wypowiedzi rozmowy po angielsku).
   landingHostRef = (el) => {
-    if (!el || el.firstChild) return;
+    if (!el) return;
+    this._landingEl = el;
+    if (!el._vtlClick) { el._vtlClick = true; el.addEventListener('click', this.landingClick); }
+    if (this.state.screen === 'landing') this.landingSync(this.state.debugStateId);
+  };
+  landingLocaleOf = (sid) => {
+    const m = this.state.manifest; const st = m && m.states.find(x => x.state_id === sid);
+    const fx = st && this.state.fixtureData && this.state.fixtureData[st.fixture_id];
+    return (fx && fx.data && fx.data.landingLocale) || null;
+  };
+  landingSync = (id) => {
+    const el = this._landingEl; if (!el || !el.isConnected) return;
+    const sid = id || 'landing-default'; const sig = sid + '|' + (this._scenario || '');
+    if (el._vtlSig === sig && el.firstChild) return;
     const t = document.getElementById('vt-landing-source');
     if (!t) { this.failStartup('fixture', 'Brak fragmentu strony WWW.', 'index.html musi zawierać template#vt-landing-source.'); return; }
     const frag = t.content.cloneNode(true);
+    const loc = this.landingLocaleOf(sid);
+    if (loc) this.landingLocalize(frag, loc);
+    const main = frag.querySelector('#vt-landing'); if (main) main.setAttribute('data-state-id', sid);
     const ex = this.state.landingExamples || {};
     const w = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT); const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach(n => { if (n.nodeValue.indexOf('[[VT_') >= 0) n.nodeValue = n.nodeValue.replace(/\[\[(VT_[A-Z_]+)\]\]/g, (m, k) => (Object.prototype.hasOwnProperty.call(ex, k) ? ex[k] : m)); });
-    el.appendChild(frag);
-    el.addEventListener('click', this.landingClick);
+    el.replaceChildren(frag);
+    el.scrollTop = 0; el._vtlSig = sig;
+    const root = el.querySelector('#vt-landing');
+    if (root && typeof window.vtLandingInit === 'function') window.vtLandingInit(root);
+    if (root && this._scenario === 'landing-language-menu-open') { const p = root.querySelector('.vtl-lang-panel'); if (p && p.showPopover) { try { p.showPopover(); } catch (er) { /* popover niedostępny */ } } }
+  };
+  landingLocalize = (frag, loc) => {
+    const dict = loc.strings || {}; const has = (k) => Object.prototype.hasOwnProperty.call(dict, k);
+    const main = frag.querySelector('#vt-landing'); if (main) main.setAttribute('lang', loc.lang);
+    const keep = (e) => !e || !!e.closest('.vtl-lang-list, .vtl-lang-btn, [lang="en"]');
+    const w = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT); const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (keep(n.parentElement)) return; const k = n.nodeValue.trim(); if (!k || !has(k)) return; const i = n.nodeValue.indexOf(k); n.nodeValue = n.nodeValue.slice(0, i) + dict[k] + n.nodeValue.slice(i + k.length); });
+    frag.querySelectorAll('[aria-label]').forEach(e => { if (e.classList.contains('vtl-lang-btn')) return; const v = e.getAttribute('aria-label'); if (has(v)) e.setAttribute('aria-label', dict[v]); });
+    const cur = frag.querySelector('[data-element-id="landing-language-option-' + loc.slug + '"]');
+    if (cur) {
+      frag.querySelectorAll('.vtl-lang-option[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+      cur.setAttribute('aria-current', 'page');
+      const nm = frag.querySelector('.vtl-lang-name'), cd = frag.querySelector('.vtl-lang-code'), btn = frag.querySelector('.vtl-lang-btn');
+      if (nm) { nm.textContent = cur.textContent; nm.setAttribute('lang', cur.getAttribute('lang')); }
+      if (cd) { cd.textContent = cur.getAttribute('data-code'); cd.setAttribute('lang', cur.getAttribute('lang')); }
+      if (btn) btn.setAttribute('aria-label', (has('Język strony') ? dict['Język strony'] : 'Język strony') + ': ' + cur.textContent);
+    }
+    const pol = frag.querySelector('[data-element-id="landing-privacy-policy-link"]'); if (pol && loc.policyHref) pol.setAttribute('href', loc.policyHref);
   };
   landingClick = (e) => {
-    const a = e.target && e.target.closest ? e.target.closest('a[href="[[VT_DOWNLOAD_URL_MAC]]"]') : null;
+    const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    const opt = t.closest('a.vtl-lang-option');
+    if (opt) {
+      e.preventDefault();
+      const href = opt.getAttribute('href'); const lang = (href.match(/\/timelesstalks\/([^/]+)\//) || [])[1] || '';
+      document.body.setAttribute('data-prototype-last-action', 'navigate:' + href);
+      const p = opt.closest('.vtl-lang-panel'); if (p && p.hidePopover) { try { p.hidePopover(); } catch (er) { /* już zamknięty */ } }
+      if (window.parent !== window) window.parent.postMessage({ vtLandingLanguage: lang, vtLandingHref: href }, '*');
+      return;
+    }
+    const a = t.closest('a[href="[[VT_DOWNLOAD_URL_MAC]]"]');
     if (!a) return;
     e.preventDefault();
     document.body.setAttribute('data-prototype-last-action', 'download:VirtualTutor.dmg:' + (a.getAttribute('data-element-id') || ''));
@@ -1860,7 +2003,7 @@ class Component extends DCLogic {
     const m = this.state.manifest; if (!m || !this.state.fixtureData || this.state.startupError || this._mode !== 'capture') return false;
     const st = m.states.find(x => x.state_id === id); const prof = (m.targets || []).find(x => x.target_id === targetId);
     if (!st || !prof || (Array.isArray(st.target_ids) && !st.target_ids.includes(targetId))) return false;
-    this.markNotReady();
+    this.markNotReady(); this._scenario = null;
     try { history.replaceState(null, '', location.pathname + (location.search ? '?' : '#') + 'mode=capture&state=' + encodeURIComponent(id) + '&target=' + encodeURIComponent(targetId)); } catch (e) { /* adres pomocniczy */ }
     if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
     document.querySelectorAll('*').forEach(el => { if (el.scrollTop) el.scrollTop = 0; if (el.scrollLeft) el.scrollLeft = 0; }); window.scrollTo(0, 0);
@@ -3063,11 +3206,11 @@ class Component extends DCLogic {
       startupError: !!s.startupError,
       startupOk: !s.startupError,
       isShell: !!s.shell, productVisible: !s.shell && !s.startupError && s.screen !== 'landing', landingVisible: !s.shell && !s.startupError && s.screen === 'landing', landingHostRef: this.landingHostRef,
-      shellView: s.shellState === 'landing-default' ? 'landing' : 'app', shellViewAppOn: String(s.shellState !== 'landing-default'), shellViewLandingOn: String(s.shellState === 'landing-default'),
-      shellViewAppBg: s.shellState !== 'landing-default' ? '#fdfbf7' : 'transparent', shellViewAppFg: s.shellState !== 'landing-default' ? '#1d1a16' : '#fdfbf7',
-      shellViewLandingBg: s.shellState === 'landing-default' ? '#fdfbf7' : 'transparent', shellViewLandingFg: s.shellState === 'landing-default' ? '#1d1a16' : '#fdfbf7',
-      shellPickApp: () => this.setState(st => (st.shellState === 'landing-default' ? { shellState: st.shellAppState || INITIAL_STATE, shellFixture: '' } : {})),
-      shellPickLanding: () => this.setState(st => (st.shellState === 'landing-default' ? {} : { shellAppState: st.shellState, shellState: 'landing-default', shellFixture: '' })),
+      shellView: isLandingState(s.shellState) ? 'landing' : 'app', shellViewAppOn: String(!isLandingState(s.shellState)), shellViewLandingOn: String(isLandingState(s.shellState)),
+      shellViewAppBg: !isLandingState(s.shellState) ? '#fdfbf7' : 'transparent', shellViewAppFg: !isLandingState(s.shellState) ? '#1d1a16' : '#fdfbf7',
+      shellViewLandingBg: isLandingState(s.shellState) ? '#fdfbf7' : 'transparent', shellViewLandingFg: isLandingState(s.shellState) ? '#1d1a16' : '#fdfbf7',
+      shellPickApp: () => this.setState(st => (isLandingState(st.shellState) ? { shellState: st.shellAppState || INITIAL_STATE, shellFixture: '' } : {})),
+      shellPickLanding: () => this.setState(st => (isLandingState(st.shellState) ? {} : { shellAppState: st.shellState, shellState: 'landing-default', shellFixture: '' })),
       shellToastOn: !!s.shellToast, shellToast: s.shellToast || '',
       shellProfile: s.shellProfile, shellState: s.shellState,
       shellStatesLoaded: !!s.shellStates,
@@ -3119,11 +3262,51 @@ class Component extends DCLogic {
 <main id="vt-landing" data-screen-id="landing" data-state-id="landing-default" data-element-id="landing-page" lang="pl">
   <header class="vtl-nav" data-component-id="landing-nav" data-element-id="landing-nav">
     <div class="vtl-wrap vtl-nav-inner">
-      <a class="vtl-brand" href="#vtl-start" data-element-id="landing-nav-brand" aria-label="Timeless Talks, początek strony">TIMELESS TALKS</a>
+      <a class="vtl-brand" href="#vtl-start" data-element-id="landing-nav-brand" aria-label="Timeless Talks, początek strony" translate="no"><span lang="en">TIMELESS TALKS</span></a>
       <nav class="vtl-nav-links" aria-label="Sekcje strony">
         <a class="vtl-nav-link" href="#vtl-tutorzy" data-element-id="landing-nav-link-tutors">Tutorzy</a>
         <a class="vtl-nav-link" href="#vtl-co-potrafi" data-element-id="landing-nav-link-features">Co potrafi</a>
         <a class="vtl-nav-link" href="#vtl-jak-zaczac" data-element-id="landing-nav-link-install">Jak zacząć</a>
+        <span class="vtl-nav-sep" aria-hidden="true"></span>
+        <div class="vtl-lang" data-component-id="landing-language-switcher">
+          <button type="button" class="vtl-lang-btn" data-element-id="landing-language-switcher" popovertarget="vtl-lang-panel" aria-controls="vtl-lang-panel" aria-expanded="false" aria-label="Język strony: Polski"><span class="vtl-lang-pill"><span class="vtl-lang-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"></path></svg></span><span class="vtl-lang-name" lang="pl">Polski</span><span class="vtl-lang-code" lang="pl" aria-hidden="true">PL</span><span class="vtl-lang-chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></span></span></button>
+          <div class="vtl-lang-panel" id="vtl-lang-panel" popover data-element-id="landing-language-list">
+            <p class="vtl-lang-head"><span class="vtl-lang-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"></path></svg></span><span class="vtl-lang-title" id="vtl-lang-title">Język strony</span></p>
+            <ul class="vtl-lang-list" aria-labelledby="vtl-lang-title">
+              <li><a class="vtl-lang-option" href="/timelesstalks/id/" hreflang="id" lang="id" data-code="ID" data-element-id="landing-language-option-id">Bahasa Indonesia</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/ms/" hreflang="ms" lang="ms" data-code="MS" data-element-id="landing-language-option-ms">Bahasa Melayu</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/cs/" hreflang="cs" lang="cs" data-code="CS" data-element-id="landing-language-option-cs">Čeština</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/da/" hreflang="da" lang="da" data-code="DA" data-element-id="landing-language-option-da">Dansk</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/de/" hreflang="de" lang="de" data-code="DE" data-element-id="landing-language-option-de">Deutsch</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/en/" hreflang="en" lang="en" data-code="EN" data-element-id="landing-language-option-en">English</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/es/" hreflang="es" lang="es" data-code="ES" data-element-id="landing-language-option-es">Español</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/fr/" hreflang="fr" lang="fr" data-code="FR" data-element-id="landing-language-option-fr">Français</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/hr/" hreflang="hr" lang="hr" data-code="HR" data-element-id="landing-language-option-hr">Hrvatski</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/it/" hreflang="it" lang="it" data-code="IT" data-element-id="landing-language-option-it">Italiano</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/hu/" hreflang="hu" lang="hu" data-code="HU" data-element-id="landing-language-option-hu">Magyar</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/nl/" hreflang="nl" lang="nl" data-code="NL" data-element-id="landing-language-option-nl">Nederlands</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/nb/" hreflang="nb" lang="nb" data-code="NB" data-element-id="landing-language-option-nb">Norsk bokmål</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/pl/" hreflang="pl" lang="pl" data-code="PL" data-element-id="landing-language-option-pl" aria-current="page">Polski</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/pt-br/" hreflang="pt-BR" lang="pt-BR" data-code="PT-BR" data-element-id="landing-language-option-pt">Português (Brasil)</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/pt-pt/" hreflang="pt-PT" lang="pt-PT" data-code="PT-PT" data-element-id="landing-language-option-pt-pt">Português (Portugal)</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/ro/" hreflang="ro" lang="ro" data-code="RO" data-element-id="landing-language-option-ro">Română</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/sk/" hreflang="sk" lang="sk" data-code="SK" data-element-id="landing-language-option-sk">Slovenčina</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/fi/" hreflang="fi" lang="fi" data-code="FI" data-element-id="landing-language-option-fi">Suomi</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/sv/" hreflang="sv" lang="sv" data-code="SV" data-element-id="landing-language-option-sv">Svenska</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/vi/" hreflang="vi" lang="vi" data-code="VI" data-element-id="landing-language-option-vi">Tiếng Việt</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/tr/" hreflang="tr" lang="tr" data-code="TR" data-element-id="landing-language-option-tr">Türkçe</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/el/" hreflang="el" lang="el" data-code="EL" data-element-id="landing-language-option-el">Ελληνικά</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/ru/" hreflang="ru" lang="ru" data-code="RU" data-element-id="landing-language-option-ru">Русский</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/uk/" hreflang="uk" lang="uk" data-code="UK" data-element-id="landing-language-option-uk">Українська</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/hi/" hreflang="hi" lang="hi" data-code="HI" data-element-id="landing-language-option-hi">हिन्दी</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/th/" hreflang="th" lang="th" data-code="TH" data-element-id="landing-language-option-th">ไทย</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/ja/" hreflang="ja" lang="ja" data-code="JA" data-element-id="landing-language-option-ja">日本語</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/ko/" hreflang="ko" lang="ko" data-code="KO" data-element-id="landing-language-option-ko">한국어</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-code="简体" data-element-id="landing-language-option-zh">简体中文</a></li>
+              <li><a class="vtl-lang-option" href="/timelesstalks/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-code="繁體" data-element-id="landing-language-option-zh-hant">繁體中文</a></li>
+            </ul>
+          </div>
+        </div>
         <a class="vtl-nav-cta" href="#vtl-pobierz" data-element-id="landing-nav-download">Pobierz</a>
       </nav>
     </div>
@@ -3150,13 +3333,13 @@ class Component extends DCLogic {
       <figure class="vtl-app" data-component-id="landing-app-preview" data-element-id="landing-app-preview" aria-label="Ekran rozmowy w aplikacji Timeless Talks: rozmowa z Sherlockiem Holmesem o zagadce znikającego sera">
         <div class="vtl-app-bar" aria-hidden="true"><span class="vtl-lights"><i></i><i></i><i></i></span><span class="vtl-app-bar-title">Timeless Talks</span><span class="vtl-lights vtl-lights-ghost"><i></i><i></i><i></i></span></div>
         <div class="vtl-app-top">
-          <div class="vtl-app-top-row"><span class="vtl-app-back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>Wstecz</span><span class="vtl-app-wordmark">TIMELESS TALKS</span><span></span></div>
+          <div class="vtl-app-top-row"><span class="vtl-app-back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>Wstecz</span><span class="vtl-app-wordmark" lang="en" translate="no">TIMELESS TALKS</span><span></span></div>
           <div class="vtl-app-pills"><span class="vtl-app-pill"><svg width="21" height="14" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2" fill="#FFFFFF"></rect><g fill="#B22234"><rect y="0" width="24" height="1.23"></rect><rect y="2.46" width="24" height="1.23"></rect><rect y="4.92" width="24" height="1.23"></rect><rect y="7.38" width="24" height="1.23"></rect><rect y="9.85" width="24" height="1.23"></rect><rect y="12.31" width="24" height="1.23"></rect><rect y="14.77" width="24" height="1.23"></rect></g><rect width="10.4" height="8.62" fill="#3C3B6E"></rect><g fill="#FFFFFF"><circle cx="1.7" cy="1.5" r=".5"></circle><circle cx="4" cy="1.5" r=".5"></circle><circle cx="6.3" cy="1.5" r=".5"></circle><circle cx="8.6" cy="1.5" r=".5"></circle><circle cx="2.85" cy="3.3" r=".5"></circle><circle cx="5.15" cy="3.3" r=".5"></circle><circle cx="7.45" cy="3.3" r=".5"></circle><circle cx="1.7" cy="5.1" r=".5"></circle><circle cx="4" cy="5.1" r=".5"></circle><circle cx="6.3" cy="5.1" r=".5"></circle><circle cx="8.6" cy="5.1" r=".5"></circle><circle cx="2.85" cy="6.9" r=".5"></circle><circle cx="5.15" cy="6.9" r=".5"></circle><circle cx="7.45" cy="6.9" r=".5"></circle></g><rect x=".25" y=".25" width="23.5" height="15.5" rx="1.75" fill="none" stroke="#1B1F27" stroke-opacity=".12" stroke-width=".5"></rect></svg>English US<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></span><span class="vtl-app-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10v4"></path><path d="M8 7v10"></path><path d="M12 4v16"></path><path d="M16 8v8"></path><path d="M20 10v4"></path></svg>Ava</span></div>
         </div>
         <div class="vtl-app-convo">
           <img class="vtl-app-avatar" src="assets/tutors/sherlock.webp" alt="">
           <div class="vtl-app-who"><b>Sherlock Holmes</b><span>Wyłapuje w Twojej historii szczegół, który do niej nie pasuje, i z drobnych śladów wyciąga, co naprawdę się dzieje.</span></div>
-          <div class="vtl-app-convo-actions"><span class="vtl-app-pill">Anna · 34 years old · Intermediate<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></span><span class="vtl-app-outline">Wyczyść rozmowę</span><span class="vtl-app-outline">Zakończ rozmowę</span></div>
+          <div class="vtl-app-convo-actions"><span class="vtl-app-pill">Anna · 34 lata · średnio zaawansowany<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></span><span class="vtl-app-outline">Wyczyść rozmowę</span><span class="vtl-app-outline">Zakończ rozmowę</span></div>
         </div>
         <div class="vtl-app-stream">
           <div class="vtl-app-turn vtl-app-turn-greeting">
@@ -3306,16 +3489,17 @@ class Component extends DCLogic {
         <h2 class="vtl-h2" id="vtl-privacy-title">Bez konta. Historia zostaje na Twoim Macu.</h2>
       </div>
       <div class="vtl-rules">
-        <article class="vtl-rule" data-element-id="landing-privacy-model"><span class="vtl-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg></span><h3>Model AI</h3><p>Odpowiedzi tutora tworzy model AI DeepSeek. Rozmowy przechodzą przez serwer Timeless Talks, który nie zapisuje ich treści - przechowuje tylko zbiorcze statystyki, przez 90 dni.</p></article>
+        <article class="vtl-rule" data-element-id="landing-privacy-model"><span class="vtl-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg></span><h3>Model AI</h3><p>Odpowiedzi tutora tworzy model AI DeepSeek. Za Twoją zgodą treść rozmowy oraz imię i poziom angielskiego z profilu trafiają do niego przez serwer Timeless Talks, który nie zapisuje treści rozmów.</p></article>
         <article class="vtl-rule" data-element-id="landing-privacy-history"><span class="vtl-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"></rect><path d="M2 19.5h20"></path></svg></span><h3>Historia na Macu</h3><p>Historia rozmów jest zapisana wyłącznie na Twoim komputerze.</p></article>
-        <article class="vtl-rule" data-element-id="landing-privacy-account"><span class="vtl-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"></path></svg></span><h3>Bez konta</h3><p>Nie zakładasz konta i nie podajesz danych osobowych. Aplikacja używa anonimowego identyfikatora urządzenia - skrótu, a nie danych osobowych.</p></article>
+        <article class="vtl-rule" data-element-id="landing-privacy-account"><span class="vtl-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="7" rx="1.5"></rect><rect x="4" y="13" width="16" height="7" rx="1.5"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></svg></span><h3>Co zapisuje serwer</h3><p>Pseudonimowy identyfikator urządzenia i adres IP do dziennego limitu (3 dni) oraz zgłoszenia błędów z wersją aplikacji, macOS i modelem Maca (90 dni). Bez konta, reklam śledzących i sprzedaży danych.</p></article>
       </div>
+      <p class="vtl-policy"><a class="vtl-policy-link" href="https://bialobrzeg.pl/timelesstalks/privacy/" data-element-id="landing-privacy-policy-link">Polityka prywatności<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></p>
     </div>
   </section>
 
   <footer class="vtl-footer" data-component-id="landing-footer" data-element-id="landing-footer">
     <div class="vtl-wrap vtl-footer-inner">
-      <span class="vtl-brand vtl-brand-invert">TIMELESS TALKS</span>
+      <span class="vtl-brand vtl-brand-invert" lang="en" translate="no">TIMELESS TALKS</span>
       <p>Ciekawe rozmowy po angielsku z tutorami-postaciami.</p>
       <p>© 2026 Tomasz Białobrzeg Cyber IT</p>
     </div>
@@ -3323,5 +3507,41 @@ class Component extends DCLogic {
 </main>
 <!-- vt-landing:end -->
 </template>
+<!-- vt-landing: skrypt strony WWW (R16-RC1) - przełącznik języka; do publikacji kopiować w całości przed </body>. Prototyp wywołuje window.vtLandingInit po wstawieniu fragmentu. -->
+<script id="vt-landing-script">
+(function () {
+  // R16-RC1 (brief R16): przełącznik języka strony (landing-language-switcher). Panel to natywny popover
+  // (Escape i kliknięcie obok zamykają go bez skryptu); skrypt tylko synchronizuje aria-expanded,
+  // przywraca fokus na przycisk i dodaje strzałki, Home i End w liście. Bez sieci, czasu i losowości.
+  function init(root) {
+    if (!root || root.__vtlLang) return;
+    var btn = root.querySelector('.vtl-lang-btn'), panel = root.querySelector('.vtl-lang-panel');
+    if (!btn || !panel || typeof panel.showPopover !== 'function') return;
+    root.__vtlLang = true;
+    var opts = function () { return Array.prototype.slice.call(panel.querySelectorAll('.vtl-lang-option')); };
+    var current = function () { return panel.querySelector('.vtl-lang-option[aria-current="page"]') || opts()[0]; };
+    panel.addEventListener('toggle', function (e) {
+      var open = e.newState === 'open';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { var c = current(), l = panel.querySelector('.vtl-lang-list'); if (c && l) { var lr = l.getBoundingClientRect(), cr = c.getBoundingClientRect(); if (cr.bottom > lr.bottom) l.scrollTop += cr.bottom - lr.bottom + 4; else if (cr.top < lr.top) l.scrollTop -= lr.top - cr.top + 4; } } // R16-RC3: przewija tylko listę, nagłówek panelu zostaje
+      else if (!document.activeElement || document.activeElement === document.body || panel.contains(document.activeElement)) btn.focus();
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' || panel.matches(':popover-open')) return;
+      e.preventDefault(); e.stopPropagation(); panel.showPopover(); var c = current(); if (c) c.focus();
+    });
+    panel.addEventListener('keydown', function (e) {
+      var list = opts(), i = list.indexOf(document.activeElement); if (i < 0) return;
+      // Lista płynie kolumnami (alfabet w dół, potem w prawo): góra/dół = sąsiad w kolejności, lewo/prawo = sąsiednia kolumna.
+      var rows = getComputedStyle(panel.querySelector('.vtl-lang-list')).gridTemplateRows.split(' ').length || 1;
+      var to = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + rows, ArrowLeft: i - rows, Home: 0, End: list.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); e.stopPropagation(); list[Math.max(0, Math.min(list.length - 1, to))].focus();
+    });
+  }
+  window.vtLandingInit = init;
+  var r = document.getElementById('vt-landing'); if (r) init(r);
+})();
+</script>
 </body>
 </html>

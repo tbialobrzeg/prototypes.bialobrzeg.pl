@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1",
+  "revision_id": "VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3",
   "id_migrations": [],
   "targets": [
     {
@@ -427,6 +427,18 @@
     {
       "state_id": "landing-default",
       "fixture_id": "fx-landing-default"
+    },
+    {
+      "state_id": "landing-de",
+      "fixture_id": "fx-landing-de"
+    },
+    {
+      "state_id": "landing-ja",
+      "fixture_id": "fx-landing-ja"
+    },
+    {
+      "state_id": "landing-th",
+      "fixture_id": "fx-landing-th"
     }
   ]
 }

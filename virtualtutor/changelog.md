@@ -1,4 +1,136 @@
-# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1
+# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3
+
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2` · **Status:** kandydat do odbioru, niezaakceptowany.
+- **Brief:** `VT-DESIGNER-BRIEF-R16` + uwagi Lidera do R16-RC2 (2026-12-18). Bramka pytań: brak pytań.
+- **`id_migrations`:** `[]`. Dodanych i usuniętych ID: brak.
+
+## R16-RC3 (względem R16-RC2) - poprawki listy języków
+
+### Zmienione
+
+- **`landing-language-list` - nagłówek zawsze widoczny.** Przyczyna w R16-RC2: przewijał się cały panel (`overflow-y` na panelu), a przewinięcie do bieżącego języka (`scrollIntoView`) i fokus klawiatury (End, strzałki) przesuwały razem z listą nagłówek „Język strony” (galaxy-s20: nagłówek 22 px nad krawędzią panelu po End/Home). Teraz otwarty panel jest kolumną flex: nagłówek stoi, przewija się tylko `ul.vtl-lang-list` (`min-height:0`, `overflow-y:auto`, `overscroll-behavior:contain`); skrypt przewija do bieżącego języka wyłącznie listę. Na szerokim ekranie lista nadal mieści się bez przewijania (panel 600 × 583 px, +4 px wewnętrznego marginesu listy na obrys fokusu).
+- **`landing-language-option-*` - jednakowa grubość i kolor.** Przyczyna: wszystkie opcje miały `font-weight:500`; Instrument Sans 500 jest lekki, a kroje systemowe przy 500 wyglądają ciężej (SF Pro dla greki, cyrylicy i wietnamskiego), Hiragino i PingFang mają tylko W3/W6, więc 500 dawało W6. Teraz: łacińskie nazwy Instrument Sans 500; greka, cyrylica, wietnamski SF Pro 450 (krój zmienny); japoński, chiński, koreański, tajski, dewanagari 400; bieżący język: 700 (Instrument Sans) albo 600 (kroje systemowe). Kolor wszystkich `--vtl-ink` (#1d1a16). Krój każdego pisma bez zmian.
+- Katalog: wpis `landing-language-switcher` (profil telefonu i grubości).
+
+### Sprawdzone, bez zmiany
+
+- **Puste sekcje na wysokim zrzucie mac-wide (2400 px):** artefakt zrzutu, nie animacja. Strona nie ma animacji pojawiania przy przewijaniu, `IntersectionObserver` ani `content-visibility`. W `mode=capture` powierzchnia `element.product-work-surface` ma rozmiar targetu (1440 × 900), a strona przewija się wewnątrz niej; okno 2400 px pokazuje więc 900 px strony i puste tło pod powierzchnią. Pełną stronę daje zrzut z rozwiniętym hostem (jak w Raporcie kontroli) albo strona złożona do publikacji: sprawdzono ją bez JS, z `prefers-reduced-motion: reduce`, oraz w trybie druku - wszystkie sekcje widoczne (0 elementów z `opacity` < 1, `visibility:hidden` lub ukrytych poza linkami nawigacji, które na telefonie są ukryte z założenia).
+
+## R16-RC2 (względem R16-RC1) - decyzje Lidera
+
+### Zmienione
+
+| Element | R16-RC1 | R16-RC2 | Powód (decyzja Lidera) |
+| --- | --- | --- | --- |
+| `landing-language-option-zh` - autonim | 中文（简体） | 简体中文 | jedno źródło nazw języków z aplikacją (`UI_LANGUAGES`) |
+| `landing-language-option-zh-hant` - autonim | 中文（繁體） | 繁體中文 | jw. |
+| `href` opcji `pt` (Português (Brasil)) | `/timelesstalks/pt/` | `/timelesstalks/pt-br/` | adresy w BCP 47 małymi literami |
+| `href` opcji `pt-pt` | `/timelesstalks/pt_PT/` | `/timelesstalks/pt-pt/` | jw. |
+| `href` opcji `zh` | `/timelesstalks/zh/` | `/timelesstalks/zh-hans/` | jw. |
+| `href` opcji `zh-hant` | `/timelesstalks/zh_Hant/` | `/timelesstalks/zh-hant/` | jw. |
+| pigułka ucznia w `landing-app-preview` (pl) | Anna · 34 years old · Intermediate | Anna · 34 lata · średnio zaawansowany | w języku odwiedzającego jest wszystko poza wypowiedziami po angielsku |
+
+- Pozostałe 27 adresów bez zmian (dwuliterowe, `pl` → `/timelesstalks/pl/`). `hreflang` i `lang` bez zmian (BCP 47). Adres główny `/timelesstalks/` wybiera język przeglądarki (domyślnie en) przy składaniu stron; w prototypie przełącznik prowadzi do `/timelesstalks/pl/`.
+- **`element_id` bez zmian:** `landing-language-option-pt` (Português (Brasil)) i `landing-language-option-zh` (简体中文) zostają mimo nowych ścieżek `pt-br` i `zh-hans`; slug ID = identyfikator języka aplikacji, nie ścieżka adresu.
+- Klucz słownika w `fx-landing-de/ja/th` zmieniony na nowy polski tekst pigułki; tłumaczenia bez zmian.
+- **Układ:** polska pigułka jest szersza (mac-wide 277 px, 360 px: 264 px), mieści się w jednym wierszu na wszystkich profilach; opis tutora obok niej na szerokim ekranie dalej skraca się wielokropkiem po 2 wierszach, jak w aplikacji. Wysokości strony bez zmian względem R16-RC1.
+- Katalog: wpis `landing-language-switcher` opisuje tagi adresów i źródło nazw języków; `landing-app-preview` - pigułka w języku strony.
+
+## R16-RC1 (względem R15-RC1) - strona WWW w wielu językach
+
+### Dodane ID
+
+| `element_id` | `component_id` | Rola, nazwa dostępna | `action` | `expected_effect` |
+| --- | --- | --- | --- | --- |
+| `landing-language-switcher` | `landing-language-switcher` | `button`, „Język strony: <autonim>” (nazwa tłumaczona), `aria-expanded`, `aria-controls="vtl-lang-panel"` | kliknięcie, Enter, Spacja, strzałka w dół | otwiera/zamyka listę języków; strzałka w dół otwiera i ustawia fokus na bieżącym języku |
+| `landing-language-list` | `landing-language-switcher` | panel `popover` z listą `<ul>` nazwaną nagłówkiem „Język strony” | Escape, kliknięcie poza panelem | zamyka listę, fokus wraca na przycisk |
+| `landing-language-option-<slug>` × 31 | `landing-language-switcher` | `link` z `lang` i `hreflang` języka; bieżący ma `aria-current="page"` i znacznik ✓ | kliknięcie, Enter | przejście pod `/timelesstalks/<język>/`; w podglądzie: przełączenie na stan języka (pl, de, ja, th) albo komunikat o adresie |
+
+`<slug>` = identyfikator języka z ARB małymi literami, `_` → `-` (np. `pt-pt`, `zh-hant`). Adresy: `/timelesstalks/<tag ARB>/` (np. `/timelesstalks/pt_PT/`, `/timelesstalks/zh_Hant/`). Kolejność stała, alfabetyczna według autonimu jak lista `UI_LANGUAGES` aplikacji: najpierw łacinka, potem greka, cyrylica, dewanagari, tajski, japoński, koreański, chiński.
+
+### Dodane stany i fixture
+
+| `state_id` | `fixture_id` | Opis |
+| --- | --- | --- |
+| `landing-de` | `fx-landing-de` | strona po niemiecku (teksty ok. 20-40% dłuższe od polskich, długie złożenia) |
+| `landing-ja` | `fx-landing-ja` | strona po japońsku (pismo bez spacji, CJK) |
+| `landing-th` | `fx-landing-th` | strona po tajsku (pismo bez spacji, wysokie znaki diakrytyczne) |
+
+Fixture zawiera `landingLocale`: `lang`, `slug`, `policyHref` i słownik `strings` (127 tekstów i nazw dostępnych, klucz = tekst polski). Teksty są przykładami realistycznej długości, nie tłumaczeniem do publikacji. Stan `landing-default` (pl) i `fx-landing-default` bez zmian.
+
+**Scenariusz capture:** `capture_scenario=landing-language-menu-open` dla `landing-default`, `landing-de`, `landing-ja`, `landing-th` - otwarta lista języków; kotwica dostaje `data-capture-scenario-id`. Inny scenariusz albo inny stan → błąd adresu (jak nieznany parametr).
+
+### Zmienione
+
+- **`landing-nav`:** po linkach separator i przełącznik języka (pigułka 40 px: globus, autonim, strzałka) przed „Pobierz”; na telefonie pigułka pokazuje kod (`PL`, `DE`, `JA`, `TH`, `简体`, `繁體`), nazwa dostępna zostaje pełna. Przycisk „Pobierz” w nawigacji nie łamie się na szerokim ekranie; na telefonie może zawinąć się do 2 wierszy (np. „Herunterladen” mieści się w jednym).
+- **Marka „TIMELESS TALKS”** w nawigacji, stopce i podglądzie aplikacji ma `lang="en" translate="no"`: zawsze Instrument Sans, bez tłumaczenia przez przeglądarkę.
+- **Wstawki po angielsku** (`[lang|="en"]`: wypowiedzi w podglądzie aplikacji, słowa US/UK, zdania treningu) mają krój strony w każdym języku, także na stronie ja i th.
+- **Typografia wielojęzyczna:** `overflow-wrap:break-word` na całej stronie, `word-break:auto-phrase` w nagłówkach (japoński łamie się na granicach fraz). Kroje pisma według `lang` (dotychczasowe reguły: Hiragino, PingFang, Apple SD Gothic Neo, Thonburi, Kohinoor Devanagari, SF Pro dla greki). Lista języków: każdy autonim swoim krojem niezależnie od języka strony. Celowo bez `hyphens:auto` (słowniki podziału różnią się między przeglądarkami, capture byłby niepowtarzalny).
+- **`landing-platform-mac` - parametry:** siatka `max-content / 1fr` z `subgrid`, etykieta i wartość w wierszu wyrównane do jednej kolumny; na telefonie jedna kolumna. Zmiana wysokości pl: mac-wide sekcja wersji 811 → 790 px.
+- **`landing-app-preview`:** przycisk mikrofonu i link „Zmień temat” mogą zawijać tekst; „Wyślij” nie zawija się.
+- **`landing-feature-card` (trening):** dymki zdań mieszczą się w ilustracji (w R15-RC1 „to London.” wystawało o 3 px na 1440 i o 11 px na 360): mniejszy padding ilustracji, na telefonie zdania mogą zawinąć się w dymku.
+- **`landing-tutor-card`:** etykieta stylu zawija się wyśrodkowana (długie niemieckie etykiety).
+- **`landing-privacy-policy-link`:** pl → `https://bialobrzeg.pl/timelesstalks/privacy/`; pozostałe języki → `https://bialobrzeg.pl/timelesstalks/privacy/#en` (sekcja angielska strony polityki).
+- **Chrom podglądu:** lista „Wybierz ekran” ma 3 nowe stany; wybór języka w zakładce „Strona WWW” przełącza stan (pl, de, ja, th), dla pozostałych języków pokazuje komunikat „Przejście pod /timelesstalks/<język>/ (prototyp pokazuje wersje pl, de, ja, th)”.
+
+### Język tekstów
+
+Wszystko poza elementami `[lang="en"]`, marką i listą języków jest w języku odwiedzającego (nagłówki, opisy, nazwy przycisków, nazwy dostępne, przyciski i podpisy w podglądzie aplikacji, imiona tutorów w zwyczajowej formie). Po angielsku zostają: wypowiedzi tutora i ucznia, temat rozmowy, tytuły „Translation” i „A small grammar correction”, zdanie „Say …”, słowa US/UK, „English US”, „Ava”. Opis w katalogu: wpis `landing-app-preview`, akapit „Język tekstów (R16-RC1)”.
+
+### Decyzje wizualne
+
+- **Autonimy bez flag** (flaga to państwo, nie język: pt-BR/pt-PT, zh-Hans/zh-Hant, en). Pigułka z globusem jak w Apple, Stripe i Linear; lista w panelu nad stroną, a nie `<select>` (31 pozycji czytelnych naraz, pismo każdego języka swoim krojem).
+- **Panel:** szeroki ekran 600 px, 3 kolumny po 11 wierszy (kolejność w dół kolumn), bez przewijania; 601-1000 px 440 px i 2 kolumny; telefon - arkusz od 16 px do 16 px pod nawigacją, 2 kolumny, przewijanie w pionie wewnątrz, przyciemnienie tła. Bieżący język: tło `primary-soft`, pogrubienie i ✓.
+- **Ruch:** panel pojawia się 160 ms (przezroczystość + 6 px w dół), strzałka obraca się; `prefers-reduced-motion` - bez przejść.
+- **Dostępność:** cele 44 px; nazwa przycisku zawiera widoczny autonim (WCAG 2.5.3); Escape i kliknięcie poza panelem zamykają listę (Popover API), fokus wraca na przycisk; strzałki góra/dół, lewo/prawo (między kolumnami), Home/End.
+
+### Usunięte
+
+Brak.
+
+## R15-RC1 (względem R14-RC1) - sekcja „Prywatność” strony WWW
+
+### Dodane ID
+
+| `element_id` | `component_id` | Rola, nazwa dostępna | `action` | `expected_effect` |
+| --- | --- | --- | --- | --- |
+| `landing-privacy-policy-link` | `landing-privacy` | `link`, „Polityka prywatności” | kliknięcie | otwiera politykę prywatności pod adresem https://bialobrzeg.pl/timelesstalks/privacy/ |
+
+Zwykły link (`<a href>` bez `target` i `rel`), ta sama karta przeglądarki; strzałka jest dekoracją (`aria-hidden`). Jak pozostałe linki strony WWW nie ma `data-interaction-id` w DOM; kontrakt interakcji jest w katalogu (`landing-privacy`) i w tej tabeli. W podglądzie prototypu kliknięcie przechodzi pod ten adres (link nie jest przechwytywany jak pobranie pliku).
+
+### Zmienione
+
+- **`landing-privacy` - treść trzech kart** (dosłownie z briefu; nagłówek „Prywatność” i lead „Bez konta. Historia zostaje na Twoim Macu.” bez zmian):
+
+| Element | Przed (R14-RC1) | Po (R15-RC1) |
+| --- | --- | --- |
+| `landing-privacy-model` - tytuł | Model AI | bez zmian |
+| `landing-privacy-model` - tekst | Odpowiedzi tutora tworzy model AI DeepSeek. Rozmowy przechodzą przez serwer Timeless Talks, który nie zapisuje ich treści - przechowuje tylko zbiorcze statystyki, przez 90 dni. | Odpowiedzi tutora tworzy model AI DeepSeek. Za Twoją zgodą treść rozmowy oraz imię i poziom angielskiego z profilu trafiają do niego przez serwer Timeless Talks, który nie zapisuje treści rozmów. |
+| `landing-privacy-history` | Historia na Macu / Historia rozmów jest zapisana wyłącznie na Twoim komputerze. | bez zmian |
+| `landing-privacy-account` - tytuł | Bez konta | Co zapisuje serwer |
+| `landing-privacy-account` - tekst | Nie zakładasz konta i nie podajesz danych osobowych. Aplikacja używa anonimowego identyfikatora urządzenia - skrótu, a nie danych osobowych. | Pseudonimowy identyfikator urządzenia i adres IP do dziennego limitu (3 dni) oraz zgłoszenia błędów z wersją aplikacji, macOS i modelem Maca (90 dni). Bez konta, reklam śledzących i sprzedaży danych. |
+| `landing-privacy-account` - ikona (dekoracja) | osoba | serwer (dwie szuflady) |
+| Pod kartami | - | link `landing-privacy-policy-link` „Polityka prywatności →” |
+
+- **`element_id` `landing-privacy-account` zostaje** mimo nowego tytułu karty (brief: wszystkie ID bez zmian); znaczenie elementu: trzecia karta sekcji prywatności - co zapisuje serwer.
+- **Usunięte ID:** brak. `id_migrations: []`. Manifest różni się od R14-RC1 tylko `revision_id`.
+- **Bez zmian:** wszystkie pozostałe `screen_id`, `state_id`, `component_id`, `element_id`, `data-testid` i `data-interaction-id` (zbiór ID w DOM identyczny z R14-RC1 w 97 stanach × 5 targetów; w `landing-default` tylko dodany link). Znaczniki `<!-- vt-landing:start/end -->`, `<style id="vt-landing-style">`, przedrostek klas `vtl-*`, kotwica `#vtl-prywatnosc` i sposób wstawiania strony do zakładki „Strona WWW” bez zmian. Jedno źródło dla obu widoków strony w prototypie (stan `landing-default` i zakładka „Strona WWW” w podglądzie): `template#vt-landing-source`.
+
+### Decyzje wizualne i uzasadnienie
+
+1. **Link tekstowy pod kartami, wyrównany do lewej z kartami.** Czytelnik kończy fakty i trafia na jedno miejsce „więcej”, jak w sekcjach prywatności Apple; przycisk konkurowałby z „Pobierz” w następnej sekcji.
+2. **Podkreślenie w kolorze `--vtl-ink-3` z odsunięciem 5 px + strzałka →.** Link odróżnia się od tekstu kart bez dodatkowego koloru (WCAG 1.4.1); strzałka mówi „przejdź dalej” i nie sugeruje nowego okna, bo link otwiera się w tej samej karcie.
+3. **Mikrointerakcja:** przy najechaniu podkreślenie ciemnieje do koloru tekstu, a strzałka przesuwa się o 3 px (150 ms) - potwierdza klikalność jedynego interaktywnego elementu sekcji. `prefers-reduced-motion`: bez ruchu.
+4. **Obszar 44 px wysokości, ten sam obrys fokusu co reszta strony** (promień 6 px dopasowany do wiersza tekstu). Cel dotyku zgodny z HIG bez zwiększania wizualnej wagi.
+5. **Ikona serwera w karcie „Co zapisuje serwer”.** Ikona osoby pasowała do „Bez konta”; przy nowym tytule wprowadzałaby w błąd, a ikony w tej sekcji mówią, czego dotyczy karta.
+
+### Etykiety rewizji
+
+`revision_id` w manifeście, komentarz rewizji w `index.html`, nagłówek katalogu i oznaczenie „zmieniony · R15-RC1” w karcie `landing-privacy`, `responsive-spec.md`, README.
+
+---
+
+## Historia: changelog VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1
 
 - **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` (zaakceptowana) · **Status:** kandydat do odbioru, niezaakceptowany.
 - **Brief:** `VT-DESIGNER-BRIEF-017` (zgoda na rozmowy z modelem AI DeepSeek i okno „Prywatność”). Wymaganie: `VT-PRIVACY-AI-CONSENT-001`. Bramka pytań: brak pytań.

@@ -1,25 +1,160 @@
-# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1
+# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R14-RC1` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
-- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R13-RC2` (zaakceptowana).
-- **Brief:** `VT-DESIGNER-BRIEF-017` - zgoda na rozmowy z modelem AI DeepSeek i okno „Prywatność” (`VT-PRIVACY-AI-CONSENT-001`).
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
+- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2` (dalej R16-RC1, R15-RC1).
+- **Brief:** `VT-DESIGNER-BRIEF-R16` - strona produktu w 31 językach (wymaganie `VT-LANDING-MULTILINGUAL-001`) oraz decyzje Lidera do otwartych punktów R16-RC1: nazwy chińskie jak w aplikacji, adresy w BCP 47 małymi literami, polska wersja pod `/timelesstalks/pl/`, polska pigułka ucznia po polsku; uwagi do R16-RC2: nagłówek listy języków zawsze widoczny na telefonie, jednakowa grubość nazw języków.
 - **Standard:** minimalny manifest v3; paczka: 8 plików standardu + `assets/` (`fixtures.json`, `voice_help/*.png`, `tutors/*.webp`), razem 22 pliki.
 - **Status:** kandydat do odbioru, niezaakceptowany.
-- **Zakres R14-RC1:** nowy komponent `privacy-notice` (warianty `consent` i `info`, jedna treść), nowe stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`, na `welcome` zdanie o AI z odnośnikiem `Prywatność`, „Dalej” na `ui-language-select` prowadzi do okna zgody. Dodane ID i kontrakty interakcji: `changelog.md`; układ: `responsive-spec.md` §5.24; katalog §14.
+- **Zakres R16 (RC1 + RC2):** wyłącznie blok `vt-landing` (komponent `landing-language-switcher`, typografia i układ wielojęzyczny, link polityki według języka) oraz chrom podglądu dla stanów `landing-de`, `landing-ja`, `landing-th`. Ekrany aplikacji bez zmian. Szczegóły i uzasadnienie: `changelog.md` (sekcje R16-RC3, R16-RC2 i R16-RC1); układ: `responsive-spec.md` (§5.20, sekcje R16-RC3, R16-RC2 i R16-RC1); katalog: wpis `landing-language-switcher`, zmienione `landing-nav` i `landing-app-preview` (język tekstów).
 
 ## Uruchomienie podglądu
 
-`python3 -m http.server 8765 --bind 127.0.0.1` w katalogu `prototype/`, potem `http://127.0.0.1:8765/index.html` (podgląd otwiera się na `ui-language-select`; następny stan na liście to `privacy-consent`). Nie przez `file://`.
+`python3 -m http.server 8765 --bind 127.0.0.1` w katalogu `prototype/`, potem `http://127.0.0.1:8765/index.html` i przełącznik widoku „Strona WWW”. Wybór języka na stronie przełącza wersję (pl, de, ja, th); dla pozostałych 27 języków podgląd pokazuje adres, pod który prowadzi link. Nie przez `file://`.
 
-Adresy nowych stanów: `index.html?mode=capture&state=privacy-consent&target=<target_id>` (oraz `privacy-info-over-chat`, `welcome-privacy-open`), dla wszystkich 5 targetów.
+Zrzut całej strony w `mode=capture`: powierzchnia ma rozmiar targetu, a strona przewija się wewnątrz niej - wyższe okno nie pokaże dalszych sekcji; trzeba rozwinąć `[data-testid="landing-host"]` (`height:auto; overflow:visible`).
+
+Adresy stanów: `index.html?mode=capture&state=<landing-default|landing-de|landing-ja|landing-th>&target=<target_id>`; otwarta lista języków: dodatkowo `&capture_scenario=landing-language-menu-open`.
+
+## Publikacja wersji językowych
+
+- Bloki do skopiowania: styl `<style id="vt-landing-style">`, fragment `<!-- vt-landing:start -->…<!-- vt-landing:end -->` oraz `<script id="vt-landing-script">` (wstawić przed `</body>`; obsługuje `aria-expanded`, powrót fokusu i strzałki w liście; bez skryptu lista nadal działa jako popover HTML z linkami).
+- Wersja językowa: `<html lang="<tag>">` (albo `lang` na `#vt-landing`), teksty z ARB strony; w przycisku `.vtl-lang-name` autonim, `.vtl-lang-code` kod, `aria-label` = „<Język strony>: <autonim>”; `aria-current="page"` na bieżącej opcji listy; `href` polityki: pl bez kotwicy, pozostałe `#en`. Prototyp robi to w `landingLocalize` (podgląd), produkcja - składanie stron.
+- Adresy wersji: `/timelesstalks/<tag>/`, tag BCP 47 małymi literami: `pt-br`, `pt-pt`, `zh-hans`, `zh-hant`, pozostałe dwuliterowo (`pl`, `de`, `ja`…). Polska wersja ma własny adres `/timelesstalks/pl/`; adres główny `/timelesstalks/` wybiera język przeglądarki (domyślnie en) przy składaniu stron - poza prototypem.
+- Nazwy języków (autonimy) z tego samego źródła co lista języków aplikacji (`UI_LANGUAGES`), m.in. `简体中文`, `繁體中文`.
 
 ## Otwarte
 
-- **Menu natywne macOS** (Timeless Talks → Prywatność…) nie jest rysowane (brief §3); `privacy-info-over-chat` pokazuje skutek wyboru pozycji menu.
-- **Teksty w innych językach** tłumaczy aplikacja; układ sprawdzony z każdym tekstem okna dłuższym o 40 % (przycisk zawsze widoczny, przewija się tylko treść).
-- Poprzednie otwarte punkty R13-RC2 (nazwa pliku `VirtualTutor.dmg` na stronie WWW, nagłówek `welcome` w innych językach) bez zmian.
+- **Teksty de/ja/th** są przykładami realistycznej długości do kontroli układu, nie tłumaczeniem do publikacji.
+- Otwarte punkty R16-RC1 (nazwy chińskie, ścieżki adresów, adres polskiej wersji, pigułka ucznia) rozstrzygnięte decyzjami Lidera i wprowadzone w R16-RC2. Poprzednie otwarte punkty R15-RC1 bez zmian.
 
-## Raport kontroli R14-RC1 (2026-12-17)
+## Raport kontroli R16-RC3 (2026-12-18)
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki; `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3`, `id_migrations: []`, 5 targetów, 102 wpisy `states[]`, każdy `fixture_id` istnieje; `assets/fixtures.json` identyczny z R16-RC2 | OK |
+| Zasoby z innych hostów w `index.html` i `catalog.html`; żądania poza 127.0.0.1 przy renderze 4 stanów strony × 5 targetów (lista zamknięta i otwarta) | **0** zasobów, **0** żądań (jedyny adres zewnętrzny to nawigacyjny `href` polityki) |
+| `noindex` w `index.html` i `catalog.html`; półpauza (—) i „beta” we fragmencie `vt-landing` | OK; **0** i **0** |
+| Macierz capture: 101 stanów × 5 targetów (jedna kotwica, `data-prototype-ready="true"`, rozmiar = target, bez przewijania w bok, 0 błędów konsoli) | **505/505**, 0 błędów |
+| ID, DOM i geometria względem R16-RC2 (101 stanów × 5, lista zamknięta) | **505/505 identyczne** (zmiany tylko w stylu i skrypcie listy) |
+| Nagłówek listy, `capture_scenario=landing-language-menu-open`, pl/de/ja/th × 5 targetów: panel się nie przewija (`scrollTop` 0), nagłówek w całości nad listą, bieżący język widoczny; po End i Home z klawiatury nagłówek nadal 15 px od górnej krawędzi panelu | **20/20** OK (R16-RC2 dla porównania: galaxy-s20 po End/Home panel przewinięty o 37 px, nagłówek 22 px nad krawędzią) |
+| Lista przewijana wewnątrz tylko tam, gdzie się nie mieści (iphone-16, galaxy-s20); mac-wide 600 × 583 bez przewijania | OK |
+| Grubość i kolor nazw (styl obliczony): łacińskie 500, el/ru/uk/vi 450, ja/zh/ko/th/hi 400, wszystkie `rgb(29, 26, 22)`; bieżący 700/600 | OK |
+| Brak przewijania w bok i ucięć tekstu: pl, de, ja, th × 360 / 393 / 412 / 440 / 1440 px, lista zamknięta i otwarta | **40/40** OK; jedyne zgłoszenie sondy jak wcześniej: ja 440 px, końcowy „）” przycinany przez Chrome - artefakt pomiaru |
+| Wysokość strony vs R16-RC2 | identyczna (pl, de, ja, th × 5 targetów) |
+| Widoczność treści bez przewinięcia skryptem: strona złożona ze stylu i fragmentu (jak do publikacji), 1440 px bez JS z `prefers-reduced-motion: reduce`, 1440 px z JS w trybie druku, 393 px bez JS | 0 elementów z `opacity` < 1 lub `visibility:hidden`; ukryte (`display:none`) tylko 3 linki nawigacji na telefonie - z założenia |
+| Klawiatura (de mac-wide, ja galaxy-s20, pl iphone-16, th pixel-8): Tab, Enter, Spacja, strzałki, End, Escape z powrotem fokusu, strzałka w dół na bieżący język, kliknięcie obok; `aria-expanded` zgodny | OK 4/4 |
+| Wybór języka: capture `navigate:/timelesstalks/pt-pt/`; podgląd: Deutsch → `landing-de`, Polski → `landing-default`, 繁體中文 → komunikat z `/timelesstalks/zh-hant/`; 0 żądań, 0 błędów | OK |
+| Błędy adresu (zły scenariusz, scenariusz poza stroną, nieznany parametr) i determinizm scenariusza | OK 3/3; identyczny DOM przy dwóch otwarciach |
+| `catalog.html`: 0 błędów konsoli, bez przewijania w bok na 1440 i 360 px; wpis `landing-language-switcher` zaktualizowany | OK |
+| Pierwsze otwarcie podglądu: pobrania `index.html` (log serwera HTTP) | **1** (18 żądań, każdy plik raz, manifest 2×) |
+| Transfer pierwszego otwarcia po gzip, 17 plików; czas przy 0,8 MB/s | **≈ 0,59 MB** (`index.html` 0,342 MB z 0,99 MB), limit 3 MB; **≈ 0,73 s** (obliczony) |
+| Przełączanie w podglądzie (mac-wide): 26 przełączeń, 17 stanów (w tym 4 stany strony), listą, strzałkami i zmianą 5 targetów | **0 nowych żądań**, najdłuższe **119 ms** |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `landing-ja`, iphone-16, lista otwarta: nagłówek „サイトの言語” z globusem w całości nad linią, lista od Bahasa Indonesia, 日本語 z ✓ widoczny; nazwy greckie, cyrylickie, wietnamska i azjatyckie w tej samej grubości co łacińskie.
+- `landing-de`, mac-wide, lista otwarta (oraz powiększenie 2×): trzecia kolumna (Ελληνικά, Русский, Українська, हिन्दी, ไทย, 日本語) optycznie tej samej grubości i koloru co Nederlands, Polski, Română.
+- `landing-de`, mac-wide, okno 1440 × 2400 w `mode=capture`: pod powierzchnią 900 px puste tło - potwierdzona przyczyna pustych sekcji na zrzucie Lidera (rozmiar powierzchni capture, nie animacja).
+- Strona złożona do publikacji, 1440 px bez JS i z ograniczeniem ruchu: wszystkie sekcje widoczne od nawigacji do stopki (portrety w tym teście bez obrazów, bo plik złożono poza katalogiem `prototype/`).
+
+**Nie sprawdzono:** pozostałe 27 języków w treści; Safari i Firefox (Chrome 140); VoiceOver (rola, nazwa i stan w drzewie dostępności); czas przy 0,8 MB/s obliczony; pomiar na GitHub Pages - po publikacji.
+
+## Raport kontroli R16-RC2 (2026-12-18, poprzednia rewizja)
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki; `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2`, `id_migrations: []`, 5 targetów, 102 wpisy `states[]`, każdy `fixture_id` istnieje; poza `revision_id` identyczny z R16-RC1 | OK |
+| Zasoby z innych hostów w `index.html` i `catalog.html`; żądania poza 127.0.0.1 przy renderze 4 stanów strony × 5 targetów (lista zamknięta i otwarta) | **0** zasobów, **0** żądań (jedyny adres zewnętrzny to nawigacyjny `href` polityki) |
+| `<meta name="robots" content="noindex">` w `index.html` i `catalog.html`; półpauza (—) i „beta” we fragmencie `vt-landing` | OK; **0** i **0** |
+| Macierz capture: 101 stanów × 5 targetów, świeże otwarcie `?mode=capture`: jedna kotwica `element.product-work-surface`, `data-prototype-ready="true"`, rozmiar = target, zgodny stan, bez przewijania w bok, 0 błędów konsoli | **505/505**, 0 błędów |
+| ID, DOM i geometria względem R16-RC1 (101 stanów × 5) | ID **505/505 identyczne**; DOM 485/505 identyczny - różnią się tylko 4 stany strony (autonimy chińskie, 4 adresy, pigułka pl); prostokąty wszystkich `data-element-id` identyczne |
+| Adresy 31 opcji: `/timelesstalks/<tag>/` małymi literami, `pt-br`, `pt-pt`, `zh-hans`, `zh-hant`, pozostałe dwuliterowe, `pl` → `/timelesstalks/pl/`; `hreflang`/`lang` bez zmian | OK 31/31 |
+| Pokrycie: pigułka ucznia w pl „Anna · 34 lata · średnio zaawansowany”; w de/ja/th tłumaczenia z fixture działają na nowym kluczu | OK |
+| Brak przewijania w bok i ucięć tekstu: pl, de, ja, th × 360 / 393 / 412 / 440 / 1440 px, lista zamknięta i otwarta (`capture_scenario=landing-language-menu-open`) | **40/40** OK; jedyne zgłoszenie sondy jak w R16-RC1: ja 440 px, końcowy pełnoszerokościowy „）” przycinany przez Chrome - artefakt pomiaru, bez ucięcia na zrzucie |
+| Wysokość strony vs R16-RC1 | identyczna dla pl, de, ja, th na 5 targetach |
+| Scenariusz i błędy adresu: zły scenariusz, scenariusz dla stanu spoza strony, nieznany parametr → stan błędu; dwa otwarcia tego samego adresu → identyczny DOM | OK 3/3; deterministyczny |
+| Klawiatura (de mac-wide, ja galaxy-s20, pl iphone-16, th pixel-8): Tab do przycisku, Enter i Spacja otwierają, strzałki ±1 i między kolumnami, End, Escape zamyka z powrotem fokusu, strzałka w dół otwiera na bieżącym języku, kliknięcie obok zamyka; `aria-expanded` zgodny | OK 4/4 |
+| Wybór języka: capture `navigate:/timelesstalks/pt-pt/`, lista zamknięta; podgląd: Deutsch → `landing-de`, Polski → `landing-default`, 繁體中文 → komunikat „Przejście pod /timelesstalks/zh-hant/”; 0 żądań, 0 błędów | OK |
+| `catalog.html`: wczytuje się, 0 błędów konsoli, bez przewijania w bok na 1440 i 360 px; wpis `landing-language-switcher` z nowymi autonimami i opisem tagów adresów | OK |
+| Pierwsze otwarcie podglądu: pobrania `index.html` (log serwera HTTP) | **1** (18 żądań, każdy plik raz, manifest 2×) |
+| Transfer pierwszego otwarcia po gzip, 17 plików; czas przy 0,8 MB/s | **≈ 0,59 MB** (`index.html` 0,341 MB z 0,99 MB), limit 3 MB; **≈ 0,73 s** (obliczony) |
+| Przełączanie w podglądzie (mac-wide): 26 przełączeń, 17 stanów (w tym `landing-default`, `landing-de`, `landing-ja`, `landing-th`), listą, strzałkami i zmianą 5 targetów | **0 nowych żądań**, najdłuższe **77 ms** |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `landing-default`, mac-wide: pigułka „Anna · 34 lata · średnio zaawansowany” w jednym wierszu (277 px) obok „Wyczyść rozmowę” i „Zakończ rozmowę”; opis tutora skraca się po 2 wierszach jak wcześniej.
+- `landing-default`, galaxy-s20 (360 px): pigułka w jednym wierszu (264 px) pod nazwą tutora, bez ucięcia.
+- `landing-de`, mac-wide, otwarta lista: 简体中文 i 繁體中文 w trzeciej kolumnie krojem PingFang, wyrównane z pozostałymi.
+- Stany `landing-de/ja/th` na 393 i 1440 px nie zmieniły treści poza listą języków; całe strony obejrzane w R16-RC1 (sekcja niżej).
+
+**Nie sprawdzono:** pozostałe 27 języków w treści; Safari i Firefox (Chrome 140); VoiceOver (sprawdzono rolę, nazwę i stan w drzewie dostępności); czas przy 0,8 MB/s obliczony, nie zmierzony z ograniczeniem łącza; pomiar na GitHub Pages - po publikacji.
+
+## Raport kontroli R16-RC1 (2026-12-18, poprzednia rewizja)
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki; `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC1`, `id_migrations: []`, 5 targetów, 102 wpisy `states[]` (101 + `catalog`), każdy `fixture_id` istnieje w `assets/fixtures.json` (3 nowe `fx-landing-de/ja/th`; `fx-landing-default` bez zmian) | OK |
+| Zasoby z innych hostów (`src`/`url()`/`@import` z `http(s)://`) w `index.html` i `catalog.html`; żądania poza 127.0.0.1 przy renderze 4 stanów strony × 5 targetów, zamkniętej i z otwartą listą | **0** zasobów, **0** żądań; jedyny adres zewnętrzny to nawigacyjny `href` polityki |
+| `<meta name="robots" content="noindex">` w `index.html` i `catalog.html` | OK |
+| Półpauza (—) i słowo „beta” we fragmencie `vt-landing` i w fixture de/ja/th | **0** |
+| Macierz capture: 101 stanów × 5 targetów, świeże otwarcie `?mode=capture&state=…&target=…`: jedna kotwica `element.product-work-surface`, `data-prototype-ready="true"`, rozmiar = target, zgodny stan, bez przewijania w bok, 0 błędów konsoli | **505/505**, 0 błędów |
+| ID i DOM względem R15-RC1 (98 wspólnych stanów × 5) | **485/490 identyczne**; 5 różnic = `landing-default` na 5 targetach: tylko dodane `landing-language-switcher`, `landing-language-list`, 31 × `landing-language-option-*`; usuniętych 0 |
+| Scenariusz `capture_scenario=landing-language-menu-open`: 4 stany × 5 targetów; lista otwarta, `data-capture-scenario-id` na kotwicy; zły scenariusz, scenariusz dla stanu spoza strony i nieznany parametr → stan błędu; dwa otwarcia tego samego adresu → identyczny DOM | OK 20/20; 3/3 błędy adresu; deterministyczny |
+| Brak przewijania w bok (`#vt-landing.scrollWidth` = szerokość, żaden tekst poza swoim pudełkiem): pl, de, ja, th × 360 / 393 / 412 / 440 / 1440 px, lista zamknięta i otwarta | **40/40** OK. Jedno zgłoszenie sondy: ja 440 px, parametr „Głos” - prostokąt tekstu wychodzi 7 px za wiersz przez końcowy pełnoszerokościowy nawias „）”, który Chrome przycina (`text-spacing-trim`); na zrzucie brak ucięcia - artefakt pomiaru |
+| Panel listy: mac-wide 600 × 579, 3 kolumny, bez przewijania, wyrównany do prawej krawędzi przycisku; telefony od 16 do 16 px, `top` 68, wysokość ≤ ekran - 84 px, przewijanie w pionie wewnątrz na 360 i 393 px | OK |
+| Klawiatura (de mac-wide, ja galaxy-s20, pl iphone-16, th pixel-8): Tab dochodzi do przycisku; Enter i Spacja otwierają (`aria-expanded` true); Tab → pierwsza opcja; strzałka w dół/w górę ±1, w prawo/w lewo między kolumnami, End → ostatnia; Escape zamyka, fokus wraca na przycisk (`aria-expanded` false); strzałka w dół na przycisku otwiera i ustawia fokus na bieżącym języku; kliknięcie poza panelem zamyka | OK 4/4 |
+| Drzewo dostępności przycisku: rola `button`, nazwa „Język strony: Polski” / „Sprache der Website: Deutsch” / „サイトの言語: 日本語” / „ภาษาของเว็บไซต์: ไทย”; bieżąca opcja `aria-current="page"`; opcje z `lang` i `hreflang` | OK |
+| Wybór języka: w capture `data-prototype-last-action="navigate:/timelesstalks/fr/"` i lista zamknięta; w podglądzie (zakładka „Strona WWW”) Deutsch → stan `landing-de`, Polski → `landing-default`, 한국어 → komunikat z adresem `/timelesstalks/ko/`; 0 żądań, 0 błędów | OK |
+| Link polityki: pl → `https://bialobrzeg.pl/timelesstalks/privacy/`; de, ja, th → `…/privacy/#en` (sekcja `id="en"` istnieje na opublikowanej stronie) | OK |
+| Pokrycie tłumaczeń de/ja/th: 158 węzłów tekstu i nazw dostępnych jak w pl; bez zmian zostają tylko nazwy własne, liczby, „English US”, „Ava”, „macOS”, „iPhone”, „Android”, nazwa pliku i stopka praw autorskich | OK |
+| Wysokość polskiej strony vs R15-RC1 | telefony identyczne (393, 412, 360, 440); 1440: -22 px (parametry wersji Maca w `subgrid`) |
+| `catalog.html`: wczytuje się, 0 błędów konsoli, bez przewijania w bok na 1440 i 360 px; nowy wpis `landing-language-switcher` (statyczna lista 31 opcji, 3 wiersze kontraktu), makieta nawigacji z działającym przełącznikiem | OK |
+| Kontrast | tekst przycisku i opcji `#1d1a16` na `#fdfbf7` 16,8:1; bieżąca opcja na `primary-soft` 14,6:1; nagłówek panelu `#1d1a16` 16,8:1; cele 44 px |
+| Pierwsze otwarcie podglądu (`index.html` bez parametrów): pobrania `index.html` (log serwera HTTP) | **1** (18 żądań, każdy plik raz, manifest 2×) |
+| Łączny transfer pierwszego otwarcia po gzip, 17 plików | **≈ 0,59 MB** (`index.html` 0,341 MB z 0,99 MB); limit 3 MB |
+| Czas pierwszego otwarcia przy 0,8 MB/s | **≈ 0,73 s** transferu (obliczony z rozmiarów po gzip) |
+| Przełączanie w podglądzie (mac-wide): 26 przełączeń, 17 różnych stanów (w tym `landing-de`, `landing-ja`, `landing-th`, `landing-default`), listą (14), strzałkami (6), zmianą profilu (5 targetów) | w tym samym dokumencie, **0 nowych żądań**, najdłuższe **76 ms** |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `landing-de`, 1440 i 393 px, cała strona: nagłówek w 4 wierszach na telefonie bez dzielenia słów, „Herunterladen” w nawigacji w jednym wierszu obok pigułki `DE`; długie etykiety stylu („Herrscherin und Strategin”) zawijają się wyśrodkowane; parametry wersji Maca w jednej kolumnie; sekcja prywatności i stopka bez ucięć.
+- `landing-ja`, 1440 i 393 px: nagłówki łamią się na granicach fraz (自然と / 身につく。), opisy tutorów w 3-4 wierszach; wypowiedzi po angielsku i marka w kroju Instrument Sans (wcześniej Hiragino rozpychał zdania treningu).
+- `landing-th`, 1440 i 393 px: wysokie znaki tajskie nie nachodzą na wiersze nad nimi (interlinia strony wystarcza), przyciski w podglądzie aplikacji mieszczą tekst.
+- Otwarta lista: ja na iphone-16 (arkusz, przewijanie, ✓ przy 日本語, każdy autonim swoim krojem - po poprawce greka i cyrylica nie dostają już kroju japońskiego), th na mac-wide (3 kolumny, panel pod przyciskiem), de na mac-wide.
+- `catalog.html`, 1440 px, wpis `landing-language-switcher`.
+
+**Nie sprawdzono:** pozostałe 27 języków w treści (lista ich autonimów obejrzana w kroju każdego pisma, układ strony sprawdzony na de/ja/th); podgląd na macOS w Safari i Firefoksie (Popover API i `word-break:auto-phrase` w Chrome 140; bez `auto-phrase` japoński łamie się po znaku, bez ucięć; pozycjonowanie kotwiczone ma zapasową pozycję `right`); czytnik ekranu (VoiceOver) - sprawdzono rolę, nazwę i stan w drzewie dostępności; czas przy 0,8 MB/s obliczony, nie zmierzony z ograniczeniem łącza; pomiar na GitHub Pages - po publikacji.
+
+## Raport kontroli R15-RC1 (2026-12-18, poprzednia rewizja)
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki (8 plików standardu + `assets/fixtures.json`, `assets/voice_help/*.png` ×2, `assets/tutors/*.webp` ×12); `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R15-RC1`, `id_migrations: []`, 5 targetów, 99 wpisów `states[]` (98 + `catalog`), każdy `fixture_id` istnieje; poza `revision_id` identyczny z R14-RC1; `assets/fixtures.json` identyczny z R14-RC1 | OK |
+| Zasoby z innych hostów (`src`/`url()`/`@import` z `http(s)://`), `index.html` i `catalog.html`; żądania sieciowe poza 127.0.0.1 podczas renderu `landing-default` (5 targetów × 2 ustawienia ruchu) | **0** zasobów, **0** żądań; jedyny adres zewnętrzny to nawigacyjny `href` nowego linku |
+| `<meta name="robots" content="noindex">` w `index.html` i `catalog.html` | OK |
+| Macierz capture: 98 stanów × 5 targetów, świeże otwarcie `index.html?mode=capture&state=…&target=…`: jeden nieinteraktywny `element.product-work-surface`, `data-prototype-ready="true"`, rozmiar = target, zgodny `data-prototype-state`, brak przewijania w bok, 0 błędów konsoli | **490/490**, 0 błędów |
+| ID względem R14-RC1 (zbiór `data-screen/state/component/element/interaction-id` i `data-testid` w DOM, 490 par) | **485/490 identyczne**; 5 różnic = `landing-default` na 5 targetach, tylko dodany `landing-privacy-policy-link`; usuniętych 0 |
+| Wygląd chronionych stanów: DOM `product-surface` R15-RC1 vs R14-RC1 i prostokąty wszystkich `data-element-id` / `data-testid` | DOM **485/490 identyczne** (różni się tylko `landing-default`); geometria: przesunięte tylko `landing-privacy` (karty, link) i elementy poniżej (`landing-footer`, wysokość `landing-page`) |
+| Treść `landing-privacy` vs brief (dosłownie, `textContent` po renderze: nagłówek, lead, 3 tytuły, 3 teksty) | **8/8** zgodne na 5 targetach |
+| Link `landing-privacy-policy-link`: jeden `<a>`, `href` = https://bialobrzeg.pl/timelesstalks/privacy/, bez `target` i `rel` (ta sama karta), nazwa dostępna „Polityka prywatności”, wysokość 44 px, pod kartami; podkreślony; przy najechaniu strzałka +3 px, przy `prefers-reduced-motion` bez przejść i przesunięcia | OK na 5 targetach |
+| Brak przewijania w bok: dokument, `#vt-landing` (`scrollWidth` = szerokość) i żaden element sekcji poza jej krawędzią, 360 / 393 / 412 / 440 / 1440 px | OK 5/5 |
+| Drugi widok strony: zakładka „Strona WWW” w podglądzie (`index.html`, mac-wide) pokazuje nową treść i link; 0 błędów konsoli | OK |
+| `catalog.html`: wczytuje się, 0 błędów konsoli, brak przewijania w bok na 1440 i 360 px; wpis `landing-privacy` z oznaczeniem „zmieniony · R15-RC1”, nowa semantyka, wiersz kontraktu linku (3 wiersze tabeli), makieta z linkiem | OK |
+| Kontrast nowych elementów | tekst linku `#1d1a16` na `#f4efe6` 15,1:1; podkreślenie `#6a645a` 5,1:1; teksty kart bez zmiany koloru (`#57524a` na `#f8f4ed` 7,1:1) |
+| Pierwsze otwarcie podglądu (`index.html` bez parametrów): pobrania `index.html` z serwera (log serwera HTTP) | **1** (ramka: ten sam adres po `#`, z pamięci podręcznej) |
+| Łączny transfer pierwszego otwarcia (po gzip, jak na GitHub Pages), 17 plików | **≈ 0,56 MB** (`index.html` 0,335 MB z 1,0 MB); limit 3 MB |
+| Czas pierwszego otwarcia przy 0,8 MB/s | **≈ 0,70 s** transferu (obliczony z rozmiarów po gzip) |
+| Przełączanie w podglądzie (mac-wide): 23 przełączenia, 14 różnych stanów (w tym `landing-default`, `welcome`, `privacy-consent`, `chat-idle`, `characters`, `training-active`), listą (12), strzałkami (6), zmianą profilu na 5 targetów (5) | w tym samym dokumencie, **0 nowych żądań do serwera** (log serwera: 18 żądań, wszystkie przy pierwszym otwarciu, każdy plik raz, manifest 2×), najdłuższy **91 ms** |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `landing-default`, mac-wide, sekcja prywatności: trzy karty równej wysokości (259 px) z nową treścią i ikoną serwera w trzeciej, link „Polityka prywatności →” pod pierwszą kartą wyrównany do lewej krawędzi kart, czytelnie oddzielony od stopki.
+- `landing-default`, galaxy-s20 (360 px, najwęższy): karty jedna pod drugą, tekst „Co zapisuje serwer” w 6 wierszach bez ucięć, link w jednym wierszu z wyraźnym podkreśleniem, bez przewijania w bok.
+- `catalog.html`, 1440 px, wpis `landing-privacy`: makieta wczytana z `index.html` z nową treścią i linkiem, semantyka i tabela kontraktów z nowym wierszem.
+
+**Nie sprawdzono:** treść opublikowanej polityki (brief podaje tekst jako decyzję Lidera; paczka nie pobierała strony polityki); podgląd na macOS z systemowymi krojami (kroje przeglądarki z paczki); czytnik ekranu (VoiceOver) - sprawdzono tylko rolę i nazwę dostępną w DOM; czas przy 0,8 MB/s obliczony, nie zmierzony z ograniczeniem łącza; pomiar na GitHub Pages - po publikacji.
+
+## Raport kontroli R14-RC1 (2026-12-17, poprzednia rewizja)
 
 | Kontrola | Wynik |
 | --- | --- |
@@ -175,11 +310,11 @@ Pisma: nagłówek powitania, karta korekty i dock sprawdzone z tymczasowo wstawi
 
 | Plik | Rola |
 | --- | --- |
-| `index.html` | Produkt (R14-RC1): 98 stanów (97 aplikacji + `landing-default`), tryby `capture` i `user_preview`; zawiera kod strony WWW do publikacji (wygląd Porcelana, treść jak w RC11 poza Amelią Earhart) |
+| `index.html` | Produkt (R16-RC1): 101 stanów (97 aplikacji + `landing-default`, `landing-de`, `landing-ja`, `landing-th`), tryby `capture` i `user_preview`; zawiera kod strony WWW do publikacji (wygląd Porcelana, treść jak w RC11 poza Amelią Earhart) |
 | `catalog.html` | Katalog komponentów (R13-RC1: 53 `component_id`, nowa sekcja §13 Język aplikacji); nowy wpis „Jakość głosu, głosy do pobrania i zgoda” w sekcji wyboru głosu |
-| `prototype-manifest.json` | Manifest v3; 96 wpisów `states[]` (z `catalog`) |
+| `prototype-manifest.json` | Manifest v3; 102 wpisy `states[]` (z `catalog`) |
 | `responsive-spec.md` | Specyfikacja responsywności (nowy §5.21) |
-| `assets/fixtures.json` | 95 wpisów; R13-RC1: 3 nowe `fx-ui-language-*` |
+| `assets/fixtures.json` | R16-RC1: 3 nowe `fx-landing-de/ja/th` (`landingLocale`) |
 | `assets/voice_help/*.png` | bez zmian |
 | `changelog.md` | Zmiany R12-RC1 (wygląd Porcelana, tabela B, poprawki po uwagach Lidera 2026-11-15), historia |
 | `checksums.sha256` | SHA-256 pozostałych 9 plików |
