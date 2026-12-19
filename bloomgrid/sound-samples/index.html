@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Bloomgrid — próbki muzyki z nagrania</title>
+<link rel="stylesheet" href="../assets/bloomgrid.css?v=r106">
+<style>
+/* Próbki muzyki z gotowego nagrania (Tomasz 2026-12-19: muzyka jako gotowy zapętlony utwór, efekty generowane osobno). 75 s każdego utworu nagrane offline z tej samej syntezy co gra (MusicPlayer, ziarno 1001), w czterech jakościach. Poza manifestem. */
+body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
+.ss{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+.ss h1{margin:0 0 8px;font-size:26px}
+.ss p{margin:0 0 16px;color:var(--ink-2);font-size:15px;line-height:1.45}
+.ss-piece{background:#FFF8E8;border-radius:18px;box-shadow:inset 0 0 0 2px #E2C690;padding:14px 16px;margin:0 0 18px}
+.ss-piece h2{margin:0 0 10px;font-size:18px}
+.ss-item{margin:0 0 12px}
+.ss-head{display:flex;gap:10px;align-items:baseline;margin:0 0 4px}
+.ss-head b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2F6B2A;color:#fff;font-size:15px}
+.ss-head span{font-size:14px;color:var(--ink-2)}
+audio{width:100%}
+</style>
+</head>
+<body>
+<main class="ss">
+  <h1>Próbki muzyki z nagrania</h1>
+  <p>Muzyka gry jako gotowe nagranie zamiast liczenia nut na telefonie. Każdy utwór w czterech jakościach, po 75 s. Posłuchaj na telefonie w słuchawkach i w głośniku; wybierz najmniejszą wersję, w której nie słyszysz różnicy od A.</p>
+    <section class="ss-piece">
+      <h2>Poziom 1 · „Królewski ogród” (Łąka o świcie)</h2>
+      <div class="ss-item"><div class="ss-head"><b>A</b><span>AAC 96 kb/s — odniesienie · ok. 2.2 MB na 3 min</span></div><audio controls preload="none" src="dawn-meadow-viva-A.m4a"></audio></div>
+      <div class="ss-item"><div class="ss-head"><b>B</b><span>HE-AAC 48 kb/s · ok. 1.1 MB na 3 min</span></div><audio controls preload="none" src="dawn-meadow-viva-B.m4a"></audio></div>
+      <div class="ss-item"><div class="ss-head"><b>C</b><span>HE-AAC 32 kb/s · ok. 0.7 MB na 3 min</span></div><audio controls preload="none" src="dawn-meadow-viva-C.m4a"></audio></div>
+      <div class="ss-item"><div class="ss-head"><b>D</b><span>HE-AAC v2 24 kb/s · ok. 0.6 MB na 3 min</span></div><audio controls preload="none" src="dawn-meadow-viva-D.m4a"></audio></div>
+    </section>
+    <section class="ss-piece">
+      <h2>Poziom 6 · „Nocny funk świetlików” (Noc świetlików)</h2>
+      <div class="ss-item"><div class="ss-head"><b>A</b><span>AAC 96 kb/s — odniesienie · ok. 2.2 MB na 3 min</span></div><audio controls preload="none" src="firefly-night-funk-A.m4a"></audio></div>
+      <div class="ss-item"><div class="ss-head"><b>B</b><span>HE-AAC 48 kb/s · ok. 1.1 MB na 3 min</span></div><audio controls preload="none" src="firefly-night-funk-B.m4a"></audio></div>
+      <div class="ss-item"><div class="ss-head"><b>C</b><span>HE-AAC 32 kb/s · ok. 0.7 MB na 3 min</span></div><audio controls preload="none" src="firefly-night-funk-C.m4a"></audio></div>
+      <div class="ss-item"><div class="ss-head"><b>D</b><span>HE-AAC v2 24 kb/s · ok. 0.6 MB na 3 min</span></div><audio controls preload="none" src="firefly-night-funk-D.m4a"></audio></div>
+    </section>
+</main>
+</body>
+</html>
