@@ -9267,7 +9267,12 @@
             "Pseudonimowy identyfikator urządzenia i adres IP do dziennego limitu (3 dni) oraz zgłoszenia błędów z wersją aplikacji, macOS i modelem Maca (90 dni). Bez konta, reklam śledzących i sprzedaży danych.": "Eine pseudonyme Gerätekennung und die IP-Adresse für das Tageslimit (3 Tage) sowie Fehlerberichte mit App-Version, macOS-Version und Mac-Modell (90 Tage). Kein Konto, kein Werbetracking, kein Verkauf von Daten.",
             "Polityka prywatności": "Datenschutzerklärung",
             "Ciekawe rozmowy po angielsku z tutorami-postaciami.": "Spannende Gespräche auf Englisch mit Tutoren, die echte Persönlichkeiten sind.",
-            "Język strony": "Sprache der Website"
+            "Język strony": "Sprache der Website",
+            "Kontakt": "Kontakt",
+            "Masz pytanie, problem z aplikacją albo uwagę? Napisz do nas na adres poniżej. Każda opinia pomaga nam ulepszać Timeless Talks.": "Du hast eine Frage, ein Problem mit der App oder eine Anregung? Schreib uns an die Adresse unten. Jede Rückmeldung hilft uns, Timeless Talks weiter zu verbessern.",
+            "Napisz e-mail na adres support@bialobrzeg.pl": "E-Mail an support@bialobrzeg.pl schreiben",
+            "Kopiuj adres": "Adresse kopieren",
+            "Skopiowano": "Kopiert"
           }
         }
       }
@@ -9411,7 +9416,12 @@
             "Pseudonimowy identyfikator urządzenia i adres IP do dziennego limitu (3 dni) oraz zgłoszenia błędów z wersją aplikacji, macOS i modelem Maca (90 dni). Bez konta, reklam śledzących i sprzedaży danych.": "1日の利用上限のための仮名化された端末 ID と IP アドレス（3日間）、およびアプリのバージョン・macOS・Mac のモデルを含むエラー報告（90日間）。アカウント、追跡型広告、データの販売はありません。",
             "Polityka prywatności": "プライバシーポリシー",
             "Ciekawe rozmowy po angielsku z tutorami-postaciami.": "歴史上の人物たちと、英語で楽しく会話。",
-            "Język strony": "サイトの言語"
+            "Język strony": "サイトの言語",
+            "Kontakt": "お問い合わせ",
+            "Masz pytanie, problem z aplikacją albo uwagę? Napisz do nas na adres poniżej. Każda opinia pomaga nam ulepszać Timeless Talks.": "ご質問、アプリの不具合、ご意見などがありましたら、下記のアドレスまでお気軽にご連絡ください。いただいた声は Timeless Talks の改善に役立てます。",
+            "Napisz e-mail na adres support@bialobrzeg.pl": "support@bialobrzeg.pl にメールを送る",
+            "Kopiuj adres": "アドレスをコピー",
+            "Skopiowano": "コピーしました"
           }
         }
       }
@@ -9555,7 +9565,12 @@
             "Pseudonimowy identyfikator urządzenia i adres IP do dziennego limitu (3 dni) oraz zgłoszenia błędów z wersją aplikacji, macOS i modelem Maca (90 dni). Bez konta, reklam śledzących i sprzedaży danych.": "ตัวระบุอุปกรณ์แบบนามแฝงและที่อยู่ IP สำหรับขีดจำกัดรายวัน (3 วัน) และรายงานข้อผิดพลาดพร้อมเวอร์ชันแอป macOS และรุ่นของ Mac (90 วัน) ไม่ต้องมีบัญชี ไม่มีโฆษณาติดตาม และไม่ขายข้อมูล",
             "Polityka prywatności": "นโยบายความเป็นส่วนตัว",
             "Ciekawe rozmowy po angielsku z tutorami-postaciami.": "บทสนทนาภาษาอังกฤษสนุก ๆ กับติวเตอร์ที่เป็นบุคคลในประวัติศาสตร์และตัวละครชื่อดัง",
-            "Język strony": "ภาษาของเว็บไซต์"
+            "Język strony": "ภาษาของเว็บไซต์",
+            "Kontakt": "ติดต่อเรา",
+            "Masz pytanie, problem z aplikacją albo uwagę? Napisz do nas na adres poniżej. Każda opinia pomaga nam ulepszać Timeless Talks.": "มีคำถาม พบปัญหาในการใช้งานแอป หรืออยากเสนอแนะอะไร เขียนถึงเราได้ที่อีเมลด้านล่าง ทุกความคิดเห็นช่วยให้เราพัฒนา Timeless Talks ให้ดียิ่งขึ้น",
+            "Napisz e-mail na adres support@bialobrzeg.pl": "ส่งอีเมลถึง support@bialobrzeg.pl",
+            "Kopiuj adres": "คัดลอกอีเมล",
+            "Skopiowano": "คัดลอกแล้ว"
           }
         }
       }

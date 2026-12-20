@@ -1,11 +1,11 @@
-# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3
+# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
-- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2` (dalej R16-RC1, R15-RC1).
-- **Brief:** `VT-DESIGNER-BRIEF-R16` - strona produktu w 31 językach (wymaganie `VT-LANDING-MULTILINGUAL-001`) oraz decyzje Lidera do otwartych punktów R16-RC1: nazwy chińskie jak w aplikacji, adresy w BCP 47 małymi literami, polska wersja pod `/timelesstalks/pl/`, polska pigułka ucznia po polsku; uwagi do R16-RC2: nagłówek listy języków zawsze widoczny na telefonie, jednakowa grubość nazw języków.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
+- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (zaakceptowana).
+- **Brief:** `VT-DESIGNER-BRIEF-018` - kontakt na stronie produktu (strona jest Support URL w App Store); adres wsparcia `support@bialobrzeg.pl` (decyzja Użytkownika 2026-12-20).
 - **Standard:** minimalny manifest v3; paczka: 8 plików standardu + `assets/` (`fixtures.json`, `voice_help/*.png`, `tutors/*.webp`), razem 22 pliki.
 - **Status:** kandydat do odbioru, niezaakceptowany.
-- **Zakres R16 (RC1 + RC2):** wyłącznie blok `vt-landing` (komponent `landing-language-switcher`, typografia i układ wielojęzyczny, link polityki według języka) oraz chrom podglądu dla stanów `landing-de`, `landing-ja`, `landing-th`. Ekrany aplikacji bez zmian. Szczegóły i uzasadnienie: `changelog.md` (sekcje R16-RC3, R16-RC2 i R16-RC1); układ: `responsive-spec.md` (§5.20, sekcje R16-RC3, R16-RC2 i R16-RC1); katalog: wpis `landing-language-switcher`, zmienione `landing-nav` i `landing-app-preview` (język tekstów).
+- **Zakres R17-RC1:** wyłącznie blok `vt-landing`: nowa sekcja `landing-contact` (`#contact`) po sekcji Prywatność, przed stopką; link „Kontakt” w `landing-nav`; adres w `landing-footer`; przycisk kopiowania w `script#vt-landing-script`; teksty de/ja/th w fixture. Ekrany aplikacji, ich stany, komponenty i ID bez zmian. Szczegóły: `changelog.md` (R17-RC1), `responsive-spec.md` (§5.20 i sekcja R17-RC1), katalog: wpis `landing-contact`, zmienione `landing-nav`, `landing-footer`.
 
 ## Uruchomienie podglądu
 
@@ -21,11 +21,49 @@ Adresy stanów: `index.html?mode=capture&state=<landing-default|landing-de|landi
 - Wersja językowa: `<html lang="<tag>">` (albo `lang` na `#vt-landing`), teksty z ARB strony; w przycisku `.vtl-lang-name` autonim, `.vtl-lang-code` kod, `aria-label` = „<Język strony>: <autonim>”; `aria-current="page"` na bieżącej opcji listy; `href` polityki: pl bez kotwicy, pozostałe `#en`. Prototyp robi to w `landingLocalize` (podgląd), produkcja - składanie stron.
 - Adresy wersji: `/timelesstalks/<tag>/`, tag BCP 47 małymi literami: `pt-br`, `pt-pt`, `zh-hans`, `zh-hant`, pozostałe dwuliterowo (`pl`, `de`, `ja`…). Polska wersja ma własny adres `/timelesstalks/pl/`; adres główny `/timelesstalks/` wybiera język przeglądarki (domyślnie en) przy składaniu stron - poza prototypem.
 - Nazwy języków (autonimy) z tego samego źródła co lista języków aplikacji (`UI_LANGUAGES`), m.in. `简体中文`, `繁體中文`.
+- **R17-RC1 - kontakt:** adres `support@bialobrzeg.pl` w HTML fragmentu (link `mailto:` i `data-copy` przycisku) jest stały we wszystkich językach; tłumaczone są: „Kontakt” (link nawigacji i nagłówek), zdanie sekcji, `aria-label` obu linków („Napisz e-mail na adres support@bialobrzeg.pl” - adres zostaje w nazwie), „Kopiuj adres” i „Skopiowano” (obie etykiety są w HTML, skrypt tylko przełącza `data-state`). Kotwica `#contact` jest taka sama we wszystkich wersjach (Support URL może wskazywać `https://bialobrzeg.pl/timelesstalks/#contact`).
 
 ## Otwarte
 
-- **Teksty de/ja/th** są przykładami realistycznej długości do kontroli układu, nie tłumaczeniem do publikacji.
-- Otwarte punkty R16-RC1 (nazwy chińskie, ścieżki adresów, adres polskiej wersji, pigułka ucznia) rozstrzygnięte decyzjami Lidera i wprowadzone w R16-RC2. Poprzednie otwarte punkty R15-RC1 bez zmian.
+- **Teksty de/ja/th** (także nowe teksty kontaktu) są przykładami realistycznej długości do kontroli układu, nie tłumaczeniem do publikacji.
+- **Pierwsze otwarcie podglądu - 2 pobrania `index.html` w moim pomiarze** (Chrome 159 headless, lokalny HTTP, także z `Cache-Control: max-age=600` jak na Pages): ramka podglądu pobiera `index.html#mode=capture…` z sieci drugi raz. Tak samo zachowuje się zaakceptowana baza R16-RC3 zmierzona tą samą metodą (jej raport podaje 1). Chrom podglądu nie był zmieniany w tej rewizji (poza komunikatem `mailto:`), więc to nie regresja R17-RC1, ale niezgodność ze standardem do decyzji Lidera; transfer nawet z drugim pobraniem jest w limicie (≈ 0,96 MB). Przy okazji: przed pierwszym renderem przeglądarka żąda adresu `/{{ shellSrc }}` (404, surowy szablon atrybutu `src` ramki) - jak w bazie.
+
+## Raport kontroli R17-RC1 (2026-12-20)
+
+Narzędzia: Chrome 159 (Playwright 1.62, `/Applications/Google Chrome.app`), serwer `python3 -m http.server --bind 127.0.0.1`; baza R16-RC3 serwowana równolegle do porównań.
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki; `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1`, `id_migrations: []`, 5 targetów, 102 wpisy `states[]` (bez zmian poza `revision_id`), każdy `fixture_id` istnieje | OK |
+| Zasoby z innych hostów w `index.html` i `catalog.html` (`src`/`url()`/`@import` z `http(s)://`); linki zewnętrzne we fragmencie `vt-landing` | **0** zasobów; linki zewnętrzne: polityka prywatności (jak w bazie) i nowy `mailto:support@bialobrzeg.pl` (2×: sekcja, stopka) |
+| `noindex` w `index.html` i `catalog.html`; półpauza (—) i „beta” we fragmencie i w nowych tekstach fixture; `@media` z szerokością w stylu strony | OK; **0**, **0**, **0** (układ tylko `@container vtl`) |
+| Znaczniki składania `<style id="vt-landing-style">`, `<!-- vt-landing:start/end -->`, `<script id="vt-landing-script">` | zachowane |
+| Macierz capture: 102 stany × dozwolone targety = 510 otwarć `?mode=capture`: jedna kotwica `element.product-work-surface`, `data-prototype-ready="true"`, rozmiar = target, bez przewijania w bok, 0 błędów konsoli (poza 404 `favicon.ico`) | **510/510** (2 otwarcia przekroczyły 15 s przy 10 równoległych kartach; ponowione pojedynczo: OK) |
+| DOM powierzchni capture względem R16-RC3 (te same 510 otwarć, hash `outerHTML`) | **510/510 identyczne** (strona WWW renderuje się w hoście `landing-host`, sprawdzona osobno niżej) |
+| Strona: ID i geometria względem R16-RC3, 4 stany × 5 targetów | dodane dokładnie 6 ID (`landing-contact`, `-text`, `-email`, `-copy`, `landing-nav-link-contact`, `landing-footer-contact`), usunięte 0; zmienione prostokąty: tylko `landing-footer` oraz na mac-wide 3 linki nawigacji; pozostałe sekcje identyczne |
+| Brak przewijania w bok: pl, de, ja, th × 360 / 393 / 412 / 440 / 1440 px (`#vt-landing.scrollWidth` = szerokość, żaden element poza krawędzią) | **20/20** OK |
+| Kolejność i nagłówki: sekcja po `#vtl-prywatnosc`, następna `footer`; h2 „Kontakt” / „Kontakt” / „お問い合わせ” / „ติดต่อเรา” nazywa region (`aria-labelledby`) | OK 20/20 |
+| Kotwica `#contact` z nawigacji (mac-wide, 4 języki): kliknięcie „Kontakt” → `location.hash` `#contact`, strona przewinięta do końca, karta kontaktu w całości widoczna (góra ok. 406-433 px od góry hosta, bo sekcja jest tuż nad stopką) | OK 4/4; na ≤ 1000 px link ukryty jak pozostałe linki sekcji |
+| Link `mailto:`: `href` = `mailto:support@bialobrzeg.pl` w sekcji i stopce, tekst = adres, `user-select: text`; nazwa dostępna zawiera adres (pl „Napisz e-mail na adres support@bialobrzeg.pl”, de, ja, th przetłumaczone z adresem) | OK 20/20; w podglądzie kliknięcie daje `data-prototype-last-action="mailto:support@bialobrzeg.pl:landing-contact-email"` i komunikat w pasku |
+| Przycisk kopiowania (20 stanów × targetów): widoczny, 44 px; kliknięcie → schowek = `support@bialobrzeg.pl`, `data-state="copied"`, etykieta i status „Skopiowano” / „Kopiert” / „コピーしました” / „คัดลอกแล้ว”, po 2 s `idle` | OK 20/20 |
+| Cele dotyku i kontrast | adres, przycisk, link stopki 44 px; adres `#1d1a16` na `#fdfbf7` 16,8:1; „Skopiowano” `#2f6b45` na `#e8f1e9` 5,9:1; link stopki `#fdfbf7` na `#1d1a16` 16,8:1 |
+| `catalog.html` (1440 i 360 px): 0 błędów konsoli, bez przewijania w bok; wpis `landing-contact` z przykładem sekcji i wariantem „Skopiowano”, wpisy `landing-nav` i `landing-footer` z nowymi elementami | OK |
+| Pierwsze otwarcie podglądu (`index.html` bez parametrów): pobrania `index.html` (log serwera) | **2** - patrz „Otwarte”; baza R16-RC3 w tym samym pomiarze również 2 |
+| Transfer pierwszego otwarcia po gzip (17 różnych plików, każdy liczony raz); czas przy 0,8 MB/s | **≈ 0,62 MB** (z drugim pobraniem `index.html` ≈ 0,96 MB), limit 3 MB; **≈ 0,77 s** (≈ 1,2 s z drugim pobraniem; obliczone) |
+| Przełączanie w podglądzie (mac-wide): 23 przełączenia, 14 różnych stanów (w tym 4 stany strony) listą (12), strzałkami (6) i zmianą 5 targetów | **0 nowych żądań**, najdłuższe **199 ms** (powtórzone: 236 ms) |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `landing-default`, mac-wide, sekcja kontaktu: nagłówek i zdanie po lewej, kafel z monetą, adresem 24 px i „Kopiuj adres” w jednym wierszu po prawej, złota poświata w rogu bez ucięć.
+- `landing-de`, mac-wide, sekcja, nawigacja i stopka: zdanie de w 4 wierszach, „Adresse kopieren” w jednej linii; nawigacja z „Kontakt” mieści się obok „Deutsch” i „Herunterladen”; stopka w jednym wierszu (marka, zdanie, adres, ©).
+- `landing-default`, iphone-16 (393 px): kafel na całą szerokość, moneta, adres w jednym wierszu (211 px), przycisk pod adresem; karta kończy się przed stopką.
+- `landing-de`, iphone-16, sekcja i stopka: zdanie de w 4 wierszach, adres w jednym wierszu; stopka po poprawce wyrównana do lewej (pierwsza wersja środkowała elementy - poprawione przed kontrolą końcową).
+- `landing-th`, iphone-16, sekcja: nagłówek „ติดต่อเรา”, zdanie łamane przez przeglądarkę bez ucięć, „คัดลอกอีเมล” w jednej linii.
+- `catalog.html`, mac-wide: przykład sekcji i przycisku w stanie „Skopiowano” (zielony, ptaszek).
+
+**Nie sprawdzono:** zrzuty ja (wszystkie profile) i th poza iphone-16 sprawdzone tylko liczbowo (bez przewijania w bok, nagłówki, przyciski); pozostałe 27 języków; Safari i Firefox; VoiceOver (sprawdzono role i nazwy w DOM); zachowanie `mailto:` na prawdziwym Macu z i bez programu pocztowego; czas przy 0,8 MB/s obliczony; pomiar na GitHub Pages - po publikacji.
+
+## Poprzednie raporty (R16-RC3 i starsze)
 
 ## Raport kontroli R16-RC3 (2026-12-18)
 

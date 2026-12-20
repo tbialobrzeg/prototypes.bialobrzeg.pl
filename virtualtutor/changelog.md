@@ -1,8 +1,41 @@
-# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3
+# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2` · **Status:** kandydat do odbioru, niezaakceptowany.
-- **Brief:** `VT-DESIGNER-BRIEF-R16` + uwagi Lidera do R16-RC2 (2026-12-18). Bramka pytań: brak pytań.
-- **`id_migrations`:** `[]`. Dodanych i usuniętych ID: brak.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (zaakceptowana) · **Status:** kandydat do odbioru, niezaakceptowany.
+- **Brief:** `VT-DESIGNER-BRIEF-018` - kontakt na stronie produktu (Support URL w App Store); decyzja Użytkownika 2026-12-20: adres wsparcia `support@bialobrzeg.pl`. Bramka pytań: brak pytań.
+- **`id_migrations`:** `[]`. Usuniętych ID: brak. Zmienionej semantyki ID: brak.
+
+## R17-RC1 (względem R16-RC3) - kontakt
+
+### Dodane ID
+
+| `element_id` | `component_id` | Rola, nazwa dostępna | `action` | `expected_effect` |
+| --- | --- | --- | --- | --- |
+| `landing-contact` | `landing-contact` (nowy) | region nazwany nagłówkiem h2 „Kontakt”; kotwica `id="contact"` | brak | - |
+| `landing-contact-text` | - | akapit: pytania, problemy, opinie - napisz na adres poniżej | brak | - |
+| `landing-contact-email` | `landing-contact` | link `mailto:support@bialobrzeg.pl`, tekst = adres, nazwa „Napisz e-mail na adres support@bialobrzeg.pl” | kliknięcie, Enter | nowa wiadomość do support@bialobrzeg.pl w programie pocztowym (w podglądzie prototypu: komunikat w pasku, `data-prototype-last-action="mailto:support@bialobrzeg.pl:<element_id>"`) |
+| `landing-contact-copy` | `landing-contact` [`idle` / `copied`] | button „Kopiuj adres” (pokazywany przez skrypt, gdy schowek jest dostępny) | kliknięcie, Enter, Spacja | kopiuje adres; „Skopiowano” z ptaszkiem na 2 s i komunikat `role="status"`; przy błędzie schowka zaznacza adres |
+| `landing-nav-link-contact` | `landing-nav` | link „Kontakt” → `#contact` | kliknięcie, Enter | przewija stronę do sekcji kontaktu (widoczny jak pozostałe linki sekcji: > 1000 px) |
+| `landing-footer-contact` | `landing-footer` | link `mailto:support@bialobrzeg.pl` z adresem, nazwa jak wyżej | kliknięcie, Enter | jak `landing-contact-email` |
+
+### Zmienione
+
+- **`landing-nav`:** czwarty link sekcji „Kontakt” po „Jak zacząć”. Na mac-wide trzy istniejące linki przesuwają się w lewo; na ≤ 1000 px nawigacja bez zmian.
+- **`landing-footer`:** adres e-mail z ikoną między zdaniem a ©; na szerokim ekranie siatka jednego wiersza zamiast `flex` z `space-between` (zdanie zajmuje środek, adres i © przy prawej krawędzi, bez przypadkowego zawijania długich zdań de); ≤ 1000 px jak dotąd.
+- **`script#vt-landing-script`:** `init` wywołuje też `initContact` (pokazanie przycisku kopiowania, zapis do schowka, stan `copied`, status). Przełącznik języka bez zmian.
+- **`assets/fixtures.json`:** w `fx-landing-de/ja/th` 5 nowych kluczy (Kontakt, zdanie, nazwa linku, „Kopiuj adres”, „Skopiowano”) - przykłady realistycznej długości, nie tłumaczenie do publikacji. Adres nie jest tłumaczony.
+- **Podgląd (chrom prototypu, poza fragmentem strony):** kliknięcie linku `mailto:` nie otwiera programu pocztowego, tylko pokazuje komunikat w pasku - jak pobranie.
+- Katalog: nowy wpis `landing-contact` (z wariantem przycisku po skopiowaniu), zmienione `landing-nav` i `landing-footer`; licznik komponentów 54.
+
+### Decyzje wizualne i uzasadnienie
+
+- **Adres jako główny element sekcji, dużym tekstem (24 px), nie przycisk „Napisz do nas”.** Odwiedzający z App Store szuka kontaktu wzrokiem; widoczny adres działa także, gdy klikanie `mailto:` nic nie daje, i spełnia wymóg realnego kontaktu.
+- **Przycisk „Kopiuj adres” (decyzja formy w zakresie sekcji).** Wiele osób używa poczty w przeglądarce, gdzie `mailto:` nie otwiera nic; jedno kliknięcie i potwierdzenie „Skopiowano” w miejscu etykiety rozwiązuje to bez formularza i bez danych osobowych. Bez skryptu przycisk się nie pojawia, więc strona statyczna nie ma martwego elementu.
+- **Kafel z ikoną koperty na złotej monecie.** Ta sama moneta co ikona żetonu w podglądzie aplikacji (`vtl-app-chip-ico`): sekcja należy do tej samej rodziny wizualnej co aplikacja (porcelana, złoto, atrament), a nie wygląda jak doklejony szablon.
+- **Karta zamykająca stronę przed ciemną stopką.** Spokojny, jasny akcent po sekcji Prywatność; głębia (cień, poświata) oddziela kontakt od kart prywatności o podobnym tle.
+- **Sam nagłówek „Kontakt” bez nadtytułu.** Brief wymaga krótkiego tytułu; zdanie pod nim mówi, w jakich sprawach pisać - jeden tekst do przetłumaczenia na 31 języków, bez gry słów.
+- **Link w nawigacji widoczny tylko na szerokim ekranie,** jak pozostałe linki sekcji; na telefonie nawigacja zostaje bez zmian (marka, język, „Pobierz”), a kontakt jest na końcu strony i w stopce - bez przewijania w bok i bez nowego menu.
+
+## Poprzednia rewizja: VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3
 
 ## R16-RC3 (względem R16-RC2) - poprawki listy języków
 

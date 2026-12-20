@@ -1,6 +1,6 @@
-# VirtualTutor V4 - responsive-spec R10 (R16-RC3)
+# VirtualTutor V4 - responsive-spec R10 (R17-RC1)
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2` (R16-RC3: panel listy języków - nagłówek stały, przewija się tylko lista; R16-RC2: bez zmian układu - nazwy chińskie, adresy wersji językowych, polska pigułka ucznia w podglądzie aplikacji; R16-RC1: strona WWW w 31 językach - przełącznik języka w `landing-nav`, stany `landing-de`, `landing-ja`, `landing-th`, typografia wielojęzyczna §5.20; R15-RC1: treść sekcji `landing-privacy` strony WWW i link „Polityka prywatności” pod kartami §5.20; R14-RC1: okno „Prywatność i AI” `privacy-notice` §5.24, zdanie i odnośnik na `welcome` §5.24, stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`; R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (R17-RC1: sekcja `landing-contact` przed stopką, link „Kontakt” w `landing-nav`, adres w `landing-footer` §5.20; R16-RC3: panel listy języków - nagłówek stały, przewija się tylko lista; R16-RC2: bez zmian układu - nazwy chińskie, adresy wersji językowych, polska pigułka ucznia w podglądzie aplikacji; R16-RC1: strona WWW w 31 językach - przełącznik języka w `landing-nav`, stany `landing-de`, `landing-ja`, `landing-th`, typografia wielojęzyczna §5.20; R15-RC1: treść sekcji `landing-privacy` strony WWW i link „Polityka prywatności” pod kartami §5.20; R14-RC1: okno „Prywatność i AI” `privacy-notice` §5.24, zdanie i odnośnik na `welcome` §5.24, stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`; R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
 - **Target (R10):** `target_id` = `targets[].target_id`. W `mode=capture` klasa układu (§2) wynika z `targets[].width` jawnego targetu, nie z okna przeglądarki; środowisko capture ustawia viewport na `targets[].width × height` targetu.
 - **Zakres R9:** (1) `advertisement-screen` pełnoekranowy (§5.13); (2) komponenty dynamiczne z regułami ruchu i klatką capture (§5.16); (3) własne ikony SVG zamiast znaków Unicode/emoji (§5.17); (4) usunięte wejście ekranu (fade 0,4–0,5 s). Pozostała geometria, kolejność, widoczność i minima bez zmian względem R8-RC2. `capture_surface` bez zmian (§1.1).
 - **Targety:** `targets[]` manifestu zawiera pięć targetów produktu (`target_id`, `width`, `height`).
@@ -217,7 +217,7 @@ Strona nie korzysta z klas układu §2 ani z atrybutów profilu. Jedynym wejści
 
 | Sekcja / komponent | `mac-wide` 1440 (> 1000) | 601–1000 | `iphone-16` 393 · `pixel-8` 412 · `galaxy-s20` 360 · `iphone-16-pro-max` 440 (≤ 600) |
 | --- | --- | --- | --- |
-| `landing-nav` | sticky 64 px; marka, Tutorzy, Co potrafi, Jak zacząć, „Pobierz” | marka + „Pobierz” | 60 px; marka + „Pobierz” |
+| `landing-nav` | sticky 64 px; marka, Tutorzy, Co potrafi, Jak zacząć, Kontakt (R17-RC1), „Pobierz” | marka + „Pobierz” | 60 px; marka + „Pobierz” |
 | `landing-hero` | wyśrodkowany; wachlarz 7 + 5 portretów 118 px; h1 `clamp(38px, 4.6cqi, 64px)` (64 px); przyciski obok siebie 56 px | portrety 88 px | portrety 52 px; h1 33/1.12; przyciski jeden pod drugim na pełną szerokość |
 | `landing-app-preview` + `landing-showcase-captions` | okno Maca max 1040 px na przejściu tła w `#1f5053`; pełny ekran rozmowy (powitanie, uczeń, tutor, tłumaczenie, korekta, wiersz trybu, mikrofon, pole, „Wyślij”); objaśnienia 1–4 w 4 kolumnach | padding okna 24 px; akcje rozmowy pod nazwą tutora; objaśnienia w 2 kolumnach | układ mobilny aplikacji w ramce telefonu (max 420 px): bez paska okna, powitania i tłumaczenia; pole nad mikrofonem i „Wyślij”; objaśnienia w 1 kolumnie |
 | `landing-tutor-card` | 4 kolumny, portret 112 px, opis i styl | 3 kolumny | 2 kolumny; portret 76 px; imię + styl (bez opisu) |
@@ -225,7 +225,8 @@ Strona nie korzysta z klas układu §2 ani z atrybutów profilu. Jedynym wejści
 | `landing-install-step` | obok nagłówka (0.8fr / 1.2fr) | pod nagłówkiem | numer 36 px; ścieżka zawija się |
 | `landing-platform-tile` | 3 kolumny, wyrównanie do góry | macOS na całą szerokość, „Wkrótce” 2 × | 1 kolumna; parametry jeden pod drugim |
 | `landing-privacy` | 3 kolumny; pod kartami link `landing-privacy-policy-link` wyrównany do lewej, odstęp 24 px, wysokość 44 px | 1 kolumna; link jw. | 1 kolumna; link jw. |
-| `landing-footer` | 1 wiersz | zawija się | jeden pod drugim |
+| `landing-contact` (R17-RC1) | karta: 2 kolumny `1fr / auto` (tekst, kafel adresu), padding 48/56, promień 28; kafel: ikona 52, adres 24 px, „Kopiuj adres” w jednym wierszu | 1 kolumna, kafel pod tekstem (szerokość treści), padding 40 | padding 28/20, promień 24; kafel na całą szerokość: ikona 44, adres 20 px, przycisk pod adresem |
+| `landing-footer` | 1 wiersz siatki: marka, zdanie (`1fr`), adres, © | zawija się | jeden pod drugim, do lewej |
 | `landing-language-switcher` (R16-RC1) | pigułka 40 px: globus, autonim, strzałka; panel 600 px pod przyciskiem, wyrównany do jego prawej krawędzi, 3 kolumny × 11, bez przewijania | panel 440 px, 2 kolumny × 16 | pigułka z kodem języka; panel od 16 do 16 px, `top` 68 px, `max-height` 100dvh - 84 px, 2 kolumny, przewijanie w pionie wewnątrz, przyciemnienie tła |
 | Sekcje | padding 96 px, `scroll-margin-top` 64 px | jw. | 64 px, 60 px |
 
@@ -375,6 +376,23 @@ Układ ekranów, rozmiary `element.product-work-surface` i progi bez zmian. Zmie
 - **Nowy komponent `privacy-notice`** (§5.24): okno na mac-wide, arkusz od dołu na telefonach; ta sama treść w wariantach `consent` i `info`.
 - **`welcome`:** nowy akapit `welcome-privacy-note` z odnośnikiem `welcome-privacy-link` pod przyciskiem startu (§5.24). Pozostała geometria `welcome` bez zmian poza przesunięciem w pionie wynikającym z wyśrodkowania.
 - **Pozostałe ekrany i stany:** bez zmian geometrii (porównanie prostokątów wszystkich `data-element-id` z R13-RC2: 94 stany × 5 targetów identyczne).
+
+## R17-RC1 - kontakt (brief 018)
+
+- **Kolejność:** … `landing-privacy` → `landing-contact` (`id="contact"`) → `landing-footer`. Sekcja kontaktu ma `padding-top:0` (odstęp daje dolny padding sekcji Prywatność), dolny padding jak sekcje (96 / 64 px). `scroll-margin-top` 96 px (> 600) i 84 px (≤ 600): po skoku z nawigacji karta stoi 32 px pod lepką nawigacją; sekcja jest blisko końca strony, więc na mac-wide strona dochodzi do końca przewijania i karta stoi niżej (ok. 430 px od góry), w całości widoczna razem ze stopką.
+- **Karta:** tło `#fdfbf7 → #f8f1e4` (135°), obramowanie `--vtl-line`, cień 0 30 60 -40; złota poświata w prawym górnym rogu (dekoracja, `overflow:hidden`). Kafel: `--vtl-surface`, promień 22, padding 20. Adres: 24 / 20 px, 600, podkreślenie 1,5 px odsunięte 6 px, `user-select:text`, łamie się (`overflow-wrap:anywhere`) tylko, gdy nie mieści się w wierszu (na 360 px mieści się: 211 px). Przycisk kopiowania 44 px, ukryty bez skryptu albo bez schowka.
+- **Nawigacja:** „Kontakt” jako czwarty link sekcji; widoczność jak pozostałe linki (tylko > 1000 px). Na mac-wide nawigacja de mieści się w jednym wierszu (Tutoren, Was die App kann, Erste Schritte, Kontakt | Deutsch, Herunterladen). Na telefonie kontakt jest dostępny przez sekcję i stopkę; nawigacja bez zmian, bez przewijania w bok.
+- **Stopka:** > 1000 px siatka `auto 1fr auto auto` (marka | zdanie | adres | ©), ≤ 1000 px flex z zawijaniem, ≤ 600 px kolumna do lewej. Adres 14 px / 600 z ikoną koperty 16 px, obszar 44 px.
+- **Wysokość strony** (`#vt-landing`, `mode=capture`, R16-RC3 → R17-RC1; w nawiasie wysokość sekcji kontaktu):
+
+| Stan | 1440 | 393 | 412 | 360 | 440 |
+| --- | --- | --- | --- | --- | --- |
+| `landing-default` (pl) | 6634 → 6989 (351) | 8664 → 9216 (496) | 8520 → 9046 (470) | 8990 → 9542 (496) | 8321 → 8847 (470) |
+| `landing-de` | 7010 → 7392 (378) | 9132 → 9684 (496) | 8862 → 9413 (496) | 9452 → 10029 (521) | 8639 → 9191 (496) |
+| `landing-ja` | 6785 → 7140 (351) | 8784 → 9335 (496) | 8645 → 9196 (496) | 9025 → 9602 (521) | 8427 → 8979 (496) |
+| `landing-th` | 6520 → 6875 (351) | 8322 → 8873 (496) | 8277 → 8828 (496) | 8531 → 9082 (496) | 8001 → 8527 (470) |
+
+- **Geometria pozostałych sekcji:** prostokąty wszystkich `data-element-id` strony powyżej sekcji kontaktu identyczne z R16-RC3; na mac-wide przesuwają się tylko trzy linki nawigacji (miejsce na „Kontakt”), zmienia się stopka (nowy element). Ekrany aplikacji bez zmian.
 
 ## R16-RC3 - lista języków
 

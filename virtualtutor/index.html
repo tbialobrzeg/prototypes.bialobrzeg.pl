@@ -1,4 +1,5 @@
-<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R16-RC2
+<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3
+     R17-RC1 (brief 018): kontakt na stronie WWW - sekcja landing-contact (#contact) przed stopką z adresem support@bialobrzeg.pl (mailto, tekst do zaznaczenia, przycisk kopiowania), link „Kontakt” w nawigacji, adres w stopce.
      R16-RC3 (uwagi Lidera do R16-RC2): nagłówek panelu języków zawsze widoczny (przewija się tylko lista); jednakowa grubość i kolor nazw języków we wszystkich pismach.
      R16-RC2 (decyzje Lidera do R16-RC1): nazwy chińskie jak w aplikacji (简体中文, 繁體中文); adresy wersji /timelesstalks/<tag BCP 47 małymi literami>/ (pt-br, pt-pt, zh-hans, zh-hant); pigułka ucznia w podglądzie aplikacji po polsku.
      R16-RC1 (brief R16): strona WWW w 31 językach - przełącznik języka landing-language-switcher w nagłówku (popover, script#vt-landing-script), układ odporny na długie teksty i pisma bez spacji, stany podglądu landing-de, landing-ja, landing-th (teksty z assets/fixtures.json → landingLocale), capture_scenario landing-language-menu-open.
@@ -366,6 +367,46 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
 #vt-landing .vtl-lang-list .vtl-lang-option:not([lang|="en"]):is([lang|="el"],[lang|="ru"],[lang|="uk"],[lang|="vi"],[lang|="ja"],[lang|="zh"],[lang|="ko"],[lang|="th"],[lang|="hi"]){font-weight:400;color:var(--vtl-ink)}
 #vt-landing .vtl-lang-list .vtl-lang-option:not([aria-current="page"]):is([lang|="el"],[lang|="ru"],[lang|="uk"],[lang|="vi"]){font-weight:450}
 #vt-landing .vtl-lang-list .vtl-lang-option[aria-current="page"]:is([lang|="el"],[lang|="ru"],[lang|="uk"],[lang|="vi"],[lang|="ja"],[lang|="zh"],[lang|="ko"],[lang|="th"],[lang|="hi"]){font-weight:600}
+/* R17-RC1 (brief 018): kontakt (landing-contact). Karta przed stopką: nagłówek i zdanie po lewej, kafel adresu po prawej (ikona-moneta jak w aplikacji, adres jako link mailto do zaznaczenia, przycisk kopiowania pokazywany przez skrypt, gdy schowek jest dostępny). Link „Kontakt” w nawigacji (jak pozostałe: tylko > 1000 px) i adres w stopce. */
+#vt-landing .vtl-section.vtl-contact{padding-top:0;scroll-margin-top:96px}
+#vt-landing .vtl-contact-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px 56px;padding:48px 56px;overflow:hidden;border:1px solid var(--vtl-line);border-radius:28px;background:linear-gradient(135deg,#fdfbf7 0%,#f8f1e4 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 30px 60px -40px rgba(80,55,25,.45)}
+#vt-landing .vtl-contact-card::after{content:"";position:absolute;top:-96px;right:-96px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(220,185,109,.24) 0%,rgba(220,185,109,0) 70%);pointer-events:none}
+#vt-landing .vtl-contact-head{position:relative;z-index:1;min-width:0}
+#vt-landing .vtl-contact-head .vtl-h2{margin-top:0}
+#vt-landing .vtl-contact-mail{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,auto) auto;align-items:center;gap:14px 20px;min-width:0;padding:20px 20px 20px 18px;border:1px solid var(--vtl-line);border-radius:22px;background:var(--vtl-surface);box-shadow:0 14px 30px -22px rgba(80,55,25,.55)}
+#vt-landing .vtl-contact-ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 28%,#fdf3cf 0%,#ecd08c 38%,#c99c50 72%,#a87c34 100%);box-shadow:inset 0 0 0 1px #a8813c,0 4px 10px -4px rgba(110,75,20,.55);color:#1d1a16}
+#vt-landing .vtl-contact-email{display:inline-flex;align-items:center;min-height:44px;min-width:0;font-size:24px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--vtl-ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:var(--vtl-ink-3);overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;transition:text-decoration-color .15s ease}
+#vt-landing a.vtl-contact-email:hover{color:var(--vtl-ink);text-decoration-color:var(--vtl-ink)}
+#vt-landing .vtl-contact-email:focus-visible{border-radius:8px}
+#vt-landing .vtl-contact-copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:1.5px solid var(--vtl-line-strong);border-radius:var(--vtl-radius-pill);background:var(--vtl-surface);color:var(--vtl-ink);font:inherit;font-size:14.5px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+#vt-landing .vtl-contact-copy[hidden]{display:none}
+#vt-landing .vtl-contact-copy:hover{border-color:var(--vtl-primary)}
+#vt-landing .vtl-contact-copy:focus-visible{border-radius:var(--vtl-radius-pill)}
+#vt-landing .vtl-contact-copy .vtl-copy-done,#vt-landing .vtl-contact-copy .vtl-ico-done{display:none}
+#vt-landing .vtl-contact-copy[data-state="copied"]{border-color:var(--vtl-success);background:var(--vtl-success-soft);color:var(--vtl-success)}
+#vt-landing .vtl-contact-copy[data-state="copied"] .vtl-copy-idle,#vt-landing .vtl-contact-copy[data-state="copied"] .vtl-ico-idle{display:none}
+#vt-landing .vtl-contact-copy[data-state="copied"] .vtl-copy-done{display:inline}
+#vt-landing .vtl-contact-copy[data-state="copied"] .vtl-ico-done{display:block;animation:vtl-pop .22s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes vtl-pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+#vt-landing .vtl-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#vt-landing .vtl-footer-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center}
+#vt-landing .vtl-footer-contact{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:var(--vtl-on-primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(253,251,247,.45);overflow-wrap:anywhere;transition:text-decoration-color .15s ease}
+#vt-landing a.vtl-footer-contact:hover{color:var(--vtl-on-primary);text-decoration-color:var(--vtl-on-primary)}
+#vt-landing .vtl-footer :focus-visible{outline-color:var(--vtl-on-primary)}
+@container vtl (max-width: 1000px){
+  #vt-landing .vtl-contact-card{grid-template-columns:minmax(0,1fr);gap:28px;padding:40px}
+  #vt-landing .vtl-contact-mail{justify-self:start}
+  #vt-landing .vtl-footer-inner{display:flex}
+}
+@container vtl (max-width: 600px){
+  #vt-landing .vtl-section.vtl-contact{scroll-margin-top:84px}
+  #vt-landing .vtl-contact-card{gap:24px;padding:28px 20px;border-radius:24px}
+  #vt-landing .vtl-contact-mail{justify-self:stretch;grid-template-columns:minmax(0,1fr);justify-items:start;gap:12px;padding:18px}
+  #vt-landing .vtl-contact-ico{width:44px;height:44px}
+  #vt-landing .vtl-contact-email{font-size:20px}
+  #vt-landing .vtl-footer-inner{align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){#vt-landing .vtl-contact-email,#vt-landing .vtl-contact-copy,#vt-landing .vtl-footer-contact{transition:none}#vt-landing .vtl-contact-copy[data-state="copied"] .vtl-ico-done{animation:none}}
 </style>
 </head>
 <body>
@@ -1732,7 +1773,7 @@ class Component extends DCLogic {
       if (qs !== null && !Object.prototype.hasOwnProperty.call(STATE_SCREEN, qs)) { this.failStartup('state', 'Nieznane ID stanu: "' + qs + '".', 'Dostępne ID: prototype-manifest.json → states[].', Object.keys(STATE_SCREEN)); return; }
       if (qt !== null && !PROFILES.some(p => p.id === qt)) { this.failStartup('target', 'Nieznane ID targetu: "' + qt + '".', 'target_id = targets[].target_id: ' + PROFILES.map(p => p.id).join(', ') + '.'); return; }
       this.setState({ shell: true, shellProfile: qt || 'mac-wide', shellState: qs, shellFixture: '' });
-      window.addEventListener('message', (e) => { if (e.data && (e.data.vtPreviewStep === 1 || e.data.vtPreviewStep === -1)) this.shellStep(e.data.vtPreviewStep); if (e.data && e.data.vtLandingLanguage) { const want = e.data.vtLandingLanguage === 'pl' ? 'landing-default' : 'landing-' + e.data.vtLandingLanguage; clearTimeout(this._toastT); if (Object.prototype.hasOwnProperty.call(STATE_SCREEN, want)) this.setState({ shellState: want, shellFixture: '', shellToast: '' }); else { this.setState({ shellToast: 'Przejście pod ' + e.data.vtLandingHref + ' (prototyp pokazuje wersje pl, de, ja, th)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } } if (e.data && e.data.vtLandingDownload) { clearTimeout(this._toastT); this.setState({ shellToast: 'Pobranie VirtualTutor.dmg (prototyp: plik nie jest pobierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } });
+      window.addEventListener('message', (e) => { if (e.data && (e.data.vtPreviewStep === 1 || e.data.vtPreviewStep === -1)) this.shellStep(e.data.vtPreviewStep); if (e.data && e.data.vtLandingLanguage) { const want = e.data.vtLandingLanguage === 'pl' ? 'landing-default' : 'landing-' + e.data.vtLandingLanguage; clearTimeout(this._toastT); if (Object.prototype.hasOwnProperty.call(STATE_SCREEN, want)) this.setState({ shellState: want, shellFixture: '', shellToast: '' }); else { this.setState({ shellToast: 'Przejście pod ' + e.data.vtLandingHref + ' (prototyp pokazuje wersje pl, de, ja, th)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } } if (e.data && e.data.vtLandingMailto) { clearTimeout(this._toastT); this.setState({ shellToast: 'Nowa wiadomość do ' + e.data.vtLandingMailto + ' w programie pocztowym (prototyp: program nie jest otwierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } if (e.data && e.data.vtLandingDownload) { clearTimeout(this._toastT); this.setState({ shellToast: 'Pobranie VirtualTutor.dmg (prototyp: plik nie jest pobierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } });
       window.addEventListener('keydown', (e) => { if (e.target && /SELECT|INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') { e.preventDefault(); this.shellStep(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); this.shellStep(-1); } });
       fetch(MANIFEST_URL, { cache: 'no-store' }).then(r => r.json()).then(m => this.setState(st => ({ shellStates: m.states.map(s => ({ id: s.state_id, label: (STATE_SCREEN[s.state_id] || '') + ' · ' + s.state_id })), shellState: st.shellState || INITIAL_STATE }))).catch(() => {});
       return;
@@ -1985,6 +2026,15 @@ class Component extends DCLogic {
       document.body.setAttribute('data-prototype-last-action', 'navigate:' + href);
       const p = opt.closest('.vtl-lang-panel'); if (p && p.hidePopover) { try { p.hidePopover(); } catch (er) { /* już zamknięty */ } }
       if (window.parent !== window) window.parent.postMessage({ vtLandingLanguage: lang, vtLandingHref: href }, '*');
+      return;
+    }
+    // R17-RC1: link mailto (landing-contact-email, landing-footer-contact) - w podglądzie bez otwierania programu pocztowego.
+    const ml = t.closest('a[href^="mailto:"]');
+    if (ml) {
+      e.preventDefault();
+      const to = ml.getAttribute('href').slice(7);
+      document.body.setAttribute('data-prototype-last-action', 'mailto:' + to + ':' + (ml.getAttribute('data-element-id') || ''));
+      if (window.parent !== window) window.parent.postMessage({ vtLandingMailto: to }, '*');
       return;
     }
     const a = t.closest('a[href="[[VT_DOWNLOAD_URL_MAC]]"]');
@@ -3267,6 +3317,7 @@ class Component extends DCLogic {
         <a class="vtl-nav-link" href="#vtl-tutorzy" data-element-id="landing-nav-link-tutors">Tutorzy</a>
         <a class="vtl-nav-link" href="#vtl-co-potrafi" data-element-id="landing-nav-link-features">Co potrafi</a>
         <a class="vtl-nav-link" href="#vtl-jak-zaczac" data-element-id="landing-nav-link-install">Jak zacząć</a>
+        <a class="vtl-nav-link" href="#contact" data-element-id="landing-nav-link-contact">Kontakt</a>
         <span class="vtl-nav-sep" aria-hidden="true"></span>
         <div class="vtl-lang" data-component-id="landing-language-switcher">
           <button type="button" class="vtl-lang-btn" data-element-id="landing-language-switcher" popovertarget="vtl-lang-panel" aria-controls="vtl-lang-panel" aria-expanded="false" aria-label="Język strony: Polski"><span class="vtl-lang-pill"><span class="vtl-lang-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"></path></svg></span><span class="vtl-lang-name" lang="pl">Polski</span><span class="vtl-lang-code" lang="pl" aria-hidden="true">PL</span><span class="vtl-lang-chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></span></span></button>
@@ -3497,10 +3548,28 @@ class Component extends DCLogic {
     </div>
   </section>
 
+  <section class="vtl-section vtl-contact" id="contact" data-component-id="landing-contact" data-element-id="landing-contact" aria-labelledby="vtl-contact-title">
+    <div class="vtl-wrap">
+      <div class="vtl-contact-card">
+        <div class="vtl-contact-head">
+          <h2 class="vtl-h2" id="vtl-contact-title">Kontakt</h2>
+          <p class="vtl-section-copy" data-element-id="landing-contact-text">Masz pytanie, problem z aplikacją albo uwagę? Napisz do nas na adres poniżej. Każda opinia pomaga nam ulepszać Timeless Talks.</p>
+        </div>
+        <div class="vtl-contact-mail">
+          <span class="vtl-contact-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg></span>
+          <a class="vtl-contact-email" href="mailto:support@bialobrzeg.pl" data-element-id="landing-contact-email" aria-label="Napisz e-mail na adres support@bialobrzeg.pl" translate="no">support@bialobrzeg.pl</a>
+          <button type="button" class="vtl-contact-copy" data-element-id="landing-contact-copy" data-copy="support@bialobrzeg.pl" data-state="idle" hidden><svg class="vtl-ico-idle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="vtl-ico-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="vtl-copy-idle">Kopiuj adres</span><span class="vtl-copy-done">Skopiowano</span></button>
+          <span class="vtl-sr vtl-contact-status" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="vtl-footer" data-component-id="landing-footer" data-element-id="landing-footer">
     <div class="vtl-wrap vtl-footer-inner">
       <span class="vtl-brand vtl-brand-invert" lang="en" translate="no">TIMELESS TALKS</span>
       <p>Ciekawe rozmowy po angielsku z tutorami-postaciami.</p>
+      <a class="vtl-footer-contact" href="mailto:support@bialobrzeg.pl" data-element-id="landing-footer-contact" aria-label="Napisz e-mail na adres support@bialobrzeg.pl" translate="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>support@bialobrzeg.pl</a>
       <p>© 2026 Tomasz Białobrzeg Cyber IT</p>
     </div>
   </footer>
@@ -3513,7 +3582,28 @@ class Component extends DCLogic {
   // R16-RC1 (brief R16): przełącznik języka strony (landing-language-switcher). Panel to natywny popover
   // (Escape i kliknięcie obok zamykają go bez skryptu); skrypt tylko synchronizuje aria-expanded,
   // przywraca fokus na przycisk i dodaje strzałki, Home i End w liście. Bez sieci, czasu i losowości.
+  // R17-RC1 (brief 018): kontakt. Przycisk „Kopiuj adres” pojawia się tylko, gdy schowek jest dostępny (bez skryptu zostaje
+  // adres jako link mailto i tekst do zaznaczenia). Po skopiowaniu etykieta zmienia się na „Skopiowano” na 2 s i komunikat
+  // trafia do role="status"; gdy zapis do schowka się nie uda, skrypt zaznacza adres. Teksty obu etykiet są w HTML (tłumaczone).
+  function initContact(root) {
+    if (!root || root.__vtlContact) return;
+    root.__vtlContact = true;
+    var b = root.querySelector('.vtl-contact-copy'); if (!b) return;
+    var addr = b.getAttribute('data-copy'), st = root.querySelector('.vtl-contact-status'), mail = root.querySelector('.vtl-contact-email'), t = 0;
+    if (!addr || !navigator.clipboard || !window.isSecureContext) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(addr).then(function () {
+        b.setAttribute('data-state', 'copied');
+        var d = b.querySelector('.vtl-copy-done'); if (st && d) st.textContent = d.textContent;
+        clearTimeout(t); t = setTimeout(function () { b.setAttribute('data-state', 'idle'); if (st) st.textContent = ''; }, 2000);
+      }, function () {
+        if (mail && window.getSelection) { var r = document.createRange(); r.selectNodeContents(mail); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+      });
+    });
+  }
   function init(root) {
+    initContact(root);
     if (!root || root.__vtlLang) return;
     var btn = root.querySelector('.vtl-lang-btn'), panel = root.querySelector('.vtl-lang-panel');
     if (!btn || !panel || typeof panel.showPopover !== 'function') return;
