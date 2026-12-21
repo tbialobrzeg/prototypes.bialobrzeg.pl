@@ -1,5 +1,13 @@
 # Changelog
 
+## r10.7 „Niskie okna laptopa” (2026-12-21)
+
+- Rewizja bazowa: `r10.6`. Rewizja docelowa: `r10.7`.
+- Wejście: decyzje Reprezentanta produktu Q-BLG167-4 i Q-BLG167-5 (okna szerokie niższe niż ekran gry, komunikat zapisu przy 1440×800) i Q-LW-1 (2026-12-21): „W układzie szerokim, gdy ekran startowy nie mieści się w oknie, obowiązuje ta sama reguła co na telefonie. Najpierw maleją odstępy, potem karta mapy podróży, z zachowaną proporcją obrazka i obrazkiem nie niższym niż ok. 240 px. Przyciski menu się nie zmieniają.”
+- Nowe targety manifestu: `mac-laptop` 1440×800 (laptop z paskiem przeglądarki) i `mac-low` 1280×720. Geometria gry na nich wynika z istniejącej reguły r10.5 (`BG.fitHeight`): pole planszy z wysokości okna, gniazdo karty ruchu 150–216 px, komunikat błędu zapisu na wierszu wyniku, gdy nie mieści się w kolumnie (`saveOver`: 1440×800 i 1280×720 tak, 1440×900 nie).
+- Ekran startowy w układzie szerokim (`index.html`, `fitWideHome`; `assets/bloomgrid.css`: `.bg-wide .bg-home` ma wysokość okna): gdy treść wychodzi poza okno, górny odstęp maleje z 40 do 16 px, potem karta mapy podróży maleje razem z obrazkiem w jego proporcji 1376:768 (szerokość z wysokości obrazka, obrazek ≥ 240 px); przyciski menu bez zmian; poniżej minimum ekran się przewija. Odstęp między kartą mapy a menu nie mniejszy niż między przyciskami (12 px), pod ostatnim przyciskiem co najmniej 16 px (Reprezentant Q-LW-2). Zrzuty `home.resume-available`: `mac-wide` bez zmian wobec r10.5; `mac-laptop` i `mac-low` bez przewijania (mac-low z obrazkiem 430×240, na minimum); ekran startowy przewija się w oknie szerokim niższym niż ok. 715 px.
+- Znacznik wersji plików `?v=r106` → `?v=r107`. ID bez zmian.
+
 ## r10.6 „Poziom 5: widoczna ziemia” (2026-12-18)
 
 - Rewizja bazowa: `r10.5`. Rewizja docelowa: `r10.6`.

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r106">
-<script src="assets/bloomgrid-rules.js?v=r106"></script>
-<script src="assets/bloomgrid-ui.js?v=r106"></script>
-<script src="assets/bloomgrid-levels.js?v=r106"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r107">
+<script src="assets/bloomgrid-rules.js?v=r107"></script>
+<script src="assets/bloomgrid-ui.js?v=r107"></script>
+<script src="assets/bloomgrid-levels.js?v=r107"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -267,7 +267,20 @@
       alertText.style.fontSize = ''; var fs = parseFloat(getComputedStyle(alertText).fontSize);
       while (alertText.scrollWidth > alertText.clientWidth && fs > 11.5) { fs -= 0.5; alertText.style.fontSize = fs + 'px'; }
       if (alertText.scrollWidth > alertText.clientWidth && box.getAttribute('data-variant') === 'game-code-error') box.classList.add('is-snug'); };
-    return { layout: function () { fitAlert(); jmap.layout(); }, images: [jmap.pos.land.map.img] };
+    /* r10.7 (Reprezentant Q-LW-1, 2026-12-21): w układzie szerokim, gdy ekran startowy nie mieści się w oknie, jak na telefonie — najpierw
+       maleją odstępy u góry (odstęp znaku 40 → 16 px, potem margines ekranu 32 → 16 px), potem karta mapy podróży razem z obrazkiem w jego proporcji (szerokość z wysokości, obrazek ≥ 240 px);
+       przyciski menu bez zmian; poniżej tego minimum ekran się przewija; odstęp karta – menu ≥ 12 px i ≥ 16 px pod menu (Q-LW-2). */
+    var fitWideHome = function () {
+      if (!wide) return; var top = screen.querySelector('.bg-home-top'), view = jmap.querySelector('.bg-jmap-view');
+      top.style.marginTop = ''; jmap.style.maxWidth = ''; screen.style.paddingTop = ''; screen.classList.remove('is-fit');
+      /* Q-LW-2: odstęp karta mapy – menu nie mniejszy niż między przyciskami (12 px), pod ostatnim przyciskiem co najmniej 16 px. */
+      var over = function () { return actions.getBoundingClientRect().bottom + 16 - screen.parentNode.getBoundingClientRect().bottom; };
+      if (over() <= 0 && actions.getBoundingClientRect().top - jmap.getBoundingClientRect().bottom >= 12) return;
+      screen.classList.add('is-fit'); var o = over(); if (o <= 0) return;
+      var cut = Math.min(o, 24); top.style.marginTop = (40 - cut) + 'px'; o -= cut; if (o <= 0) return;
+      cut = Math.min(o, 16); screen.style.paddingTop = (32 - cut) + 'px'; o -= cut; if (o <= 0) return;
+      var vh = Math.max(240, view.getBoundingClientRect().height - o); jmap.style.maxWidth = Math.floor(vh * 1376 / 768) + 'px'; };
+    return { layout: function () { fitWideHome(); fitAlert(); jmap.layout(); }, images: [jmap.pos.land.map.img] };
   }
 
   /* screen.level-map (r9, Q-N4-9; r9.7, Q-N4-36): mapa poziomów do oglądania podróży — nagłówek z powrotem do ekranu startowego, mapa

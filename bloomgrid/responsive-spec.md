@@ -1,5 +1,12 @@
 # Bloomgrid r9 — specyfikacja responsywności i ruchu
 
+## r10.7 „Niskie okna laptopa” (Reprezentant Q-BLG167-4, Q-BLG167-5, Q-LW-1, 2026-12-21)
+
+Tylko układ szeroki (okno ≥ 1024 px). Nowe targety: `mac-laptop` 1440×800, `mac-low` 1280×720.
+
+- Ekran gry: bez zmian reguły r10.5 (`BG.fitHeight`, gałąź `wide`): pole planszy = min(pole naturalne, ⌊(okno − 156 − 9·odstęp − 2·rama) / 8⌋) — przy oknie niższym niż 720 px plansza maleje (1440×680: 59 px, 1440×620: 51, 1024×700: 61, 1024×640: 54); pole w trójce i slot z szerokości i wysokości kolumny (okno − 120); gniazdo karty ruchu 150–216 px. Komunikat błędu zapisu (88 px z odstępem) leży na wierszu wyniku (`saveOver`, wyśrodkowany na karcie wyniku, 380 px), gdy kolumna z nim nie mieści się w oknie: kolumna 79 + 76 + 72 + slot + gniazdo + 88 > okno − 120 (1440×800, 1280×800, 1280×720 tak; 1440×900, 1024×768 nie).
+- Ekran startowy: wysokość ekranu = okno; gdy treść wychodzi poza okno, najpierw odstępy u góry (odstęp znaku 40 → 16 px, margines ekranu 32 → 16 px), potem karta mapy podróży maleje razem z obrazkiem w proporcji 1376:768 (szerokość karty z wysokości obrazka, obrazek ≥ 240 px); przyciski menu bez zmian (400 px, 70,6 px, odstęp 12); poniżej minimum ekran się przewija. Odstęp karta mapy – menu co najmniej 12 px (jak między przyciskami), pod ostatnim przyciskiem co najmniej 16 px (Q-LW-2). `home.resume-available`: mac-wide bez zmian (obrazek 560×313), mac-laptop i mac-low bez przewijania (mac-low: obrazek 430×240, minimum); przewijanie od okna niższego niż ok. 715 px.
+
 ## r10.5 „Tablet w pionie” (decyzja Reprezentanta produktu 2026-12-18, zasada 6 „wykorzystać dostępne miejsce”)
 
 Na `tablet-narrow` (820×1180) plansza miała pole 46 px w kolumnie 440 px, a nad grupą gry zostawało ok. 400 px pustego tła.

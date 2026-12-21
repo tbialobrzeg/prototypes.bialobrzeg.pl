@@ -908,6 +908,10 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-jmap{position:relative;display:flex;flex-direction:column;width:100%;max-width:400px;margin-top:18px;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:pointer;font:inherit;text-align:left;
   background:#FFF8E6;box-shadow:0 0 0 2px #C99A3E,0 0 0 5px rgba(255,248,230,.75),0 10px 22px rgba(30,18,6,.4)}
 .bg-wide .bg-jmap{max-width:560px}
+/* r10.7: wysokość ekranu startowego w układzie szerokim = okno (karta mapy maleje w fitWideHome, index.html). */
+.bg-wide .bg-home{height:100%;min-height:0}
+.bg-wide .bg-home.is-fit .bg-home-mid{padding-top:12px}
+.bg-wide .bg-home.is-fit .bg-home-actions{margin:0}
 .bg-jmap-view{position:relative;aspect-ratio:1376/768;overflow:hidden}
 .bg-jmap-view::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -18px 18px -12px rgba(40,24,8,.35)}
 .bg-jmap-world{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;--inv:1}
