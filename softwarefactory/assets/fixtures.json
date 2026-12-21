@@ -1,0 +1,1014 @@
+{
+ "fixtures": {
+  "default": {
+   "now": "2026-12-21T14:30",
+   "refreshed_at": "2026-12-21T14:28",
+   "previous_refresh": "2026-12-21T14:20",
+   "labels": {
+    "states": {
+     "open": "otwarte",
+     "implementing": "realizacja",
+     "awaiting_verification": "odbiór",
+     "suspended": "wstrzymane",
+     "closed": "zamknięte",
+     "cancelled": "anulowane"
+    },
+    "categories": {
+     "implementation": "kod",
+     "tests": "testy (pisanie)",
+     "test_run": "uruchamianie testów",
+     "process": "proces",
+     "analysis": "analiza"
+    },
+    "actors": {
+     "lead": "Lider",
+     "executor": "Wykonawca",
+     "reviewer": "Recenzent"
+    },
+    "results": {
+     "pass": "zielony",
+     "fail": "czerwony",
+     "not_run": "nieuruchomiony",
+     "stale": "nieaktualny",
+     "no_test": "bez testu",
+     "planned": "zaplanowany",
+     "running": "w toku"
+    },
+    "levels": {
+     "unit": "jednostkowy",
+     "integration": "integracyjny",
+     "e2e": "ścieżka użytkownika",
+     "measurement": "pomiar",
+     "manual": "ręczny"
+    }
+   },
+   "products": [
+    {
+     "id": "atlas",
+     "name": "Atlas",
+     "prefix": "ATL",
+     "active_task": {
+      "id": "ATL-47",
+      "title": "Legenda mapy tras",
+      "state": "implementing",
+      "started": "2026-12-21T13:22",
+      "states": [
+       {
+        "state": "open",
+        "start": "2026-12-21T13:02",
+        "end": "2026-12-21T13:22",
+        "reason": "Utworzenie zadania"
+       },
+       {
+        "state": "implementing",
+        "start": "2026-12-21T13:22",
+        "end": null,
+        "reason": "Start po akceptacji briefu"
+       }
+      ]
+     },
+     "open_tasks": 3,
+     "closed_last_7_days": 4,
+     "last_full_run": {
+      "result": "fail",
+      "passed": 9,
+      "failed": 1,
+      "at": "2026-12-21T07:00"
+     },
+     "case_gaps": 2,
+     "signal": "critical"
+    },
+    {
+     "id": "kompas",
+     "name": "Kompas",
+     "prefix": "KMP",
+     "active_task": {
+      "id": "KMP-18",
+      "title": "Import kontaktów z pliku",
+      "state": "awaiting_verification",
+      "started": "2026-12-21T10:20",
+      "states": [
+       {
+        "state": "open",
+        "start": "2026-12-21T10:00",
+        "end": "2026-12-21T10:20",
+        "reason": "Utworzenie zadania"
+       },
+       {
+        "state": "implementing",
+        "start": "2026-12-21T10:20",
+        "end": "2026-12-21T11:05",
+        "reason": "Start po akceptacji briefu"
+       },
+       {
+        "state": "awaiting_verification",
+        "start": "2026-12-21T11:05",
+        "end": null,
+        "reason": "Zgłoszenie kandydata"
+       }
+      ]
+     },
+     "open_tasks": 2,
+     "closed_last_7_days": 3,
+     "last_full_run": {
+      "result": "pass",
+      "passed": 41,
+      "failed": 0,
+      "at": "2026-12-21T06:30"
+     },
+     "case_gaps": 0,
+     "signal": "warning"
+    },
+    {
+     "id": "sygnal",
+     "name": "Sygnał",
+     "prefix": "SYG",
+     "active_task": null,
+     "open_tasks": 0,
+     "closed_last_7_days": 1,
+     "last_full_run": {
+      "result": "pass",
+      "passed": 17,
+      "failed": 0,
+      "at": "2026-12-20T22:10"
+     },
+     "case_gaps": 0,
+     "signal": "good"
+    },
+    {
+     "id": "proces",
+     "name": "Proces",
+     "prefix": "PROC",
+     "active_task": {
+      "id": "PROC-raport-tygodnia",
+      "title": "Tygodniowe podsumowanie pracy",
+      "state": "implementing",
+      "started": "2026-12-21T09:15",
+      "states": [
+       {
+        "state": "open",
+        "start": "2026-12-21T08:40",
+        "end": "2026-12-21T09:15",
+        "reason": "Utworzenie zadania"
+       },
+       {
+        "state": "implementing",
+        "start": "2026-12-21T09:15",
+        "end": "2026-12-21T11:50",
+        "reason": "Start po akceptacji briefu"
+       },
+       {
+        "state": "awaiting_verification",
+        "start": "2026-12-21T11:50",
+        "end": "2026-12-21T12:10",
+        "reason": "Zgłoszenie kandydata"
+       },
+       {
+        "state": "implementing",
+        "start": "2026-12-21T12:10",
+        "end": null,
+        "reason": "Zwrot: bramka review_requirement, przyczyna ambiguous_requirement"
+       }
+      ]
+     },
+     "open_tasks": 1,
+     "closed_last_7_days": 6,
+     "last_full_run": {
+      "result": "pass",
+      "passed": 312,
+      "failed": 0,
+      "at": "2026-12-21T12:40"
+     },
+     "case_gaps": 1,
+     "signal": "good"
+    }
+   ],
+   "tasks": {
+    "atlas": [
+     {
+      "id": "ATL-47",
+      "title": "Legenda mapy tras",
+      "state": "implementing",
+      "created": "2026-12-21T13:02",
+      "started": "2026-12-21T13:22",
+      "closed": null,
+      "duration_minutes": 68,
+      "returns": 0,
+      "user_questions": 0,
+      "commit": null,
+      "requirement_refs": [
+       "R-5"
+      ]
+     },
+     {
+      "id": "ATL-46",
+      "title": "Eksport trasy do pliku",
+      "state": "open",
+      "created": "2026-12-20T16:40",
+      "started": null,
+      "closed": null,
+      "duration_minutes": null,
+      "returns": 0,
+      "user_questions": 0,
+      "commit": null,
+      "requirement_refs": [
+       "R-6"
+      ]
+     },
+     {
+      "id": "ATL-45",
+      "title": "Ostrzeżenie o korku na trasie",
+      "state": "suspended",
+      "created": "2026-12-19T10:00",
+      "started": "2026-12-19T10:30",
+      "closed": null,
+      "duration_minutes": 3120,
+      "returns": 0,
+      "user_questions": 1,
+      "commit": null,
+      "requirement_refs": [
+       "R-4"
+      ]
+     },
+     {
+      "id": "ATL-44",
+      "title": "Kolejność przystanków przeciąganiem",
+      "state": "closed",
+      "created": "2026-12-19T08:05",
+      "started": "2026-12-19T08:20",
+      "closed": "2026-12-19T13:47",
+      "duration_minutes": 327,
+      "returns": 2,
+      "user_questions": 1,
+      "commit": "9be0d17",
+      "requirement_refs": [
+       "R-2"
+      ]
+     },
+     {
+      "id": "ATL-43",
+      "title": "Szybsze wczytywanie mapy",
+      "state": "cancelled",
+      "created": "2026-12-18T14:00",
+      "started": "2026-12-18T14:10",
+      "closed": "2026-12-18T15:02",
+      "duration_minutes": 52,
+      "returns": 0,
+      "user_questions": 0,
+      "commit": null,
+      "requirement_refs": [
+       "R-5"
+      ]
+     },
+     {
+      "id": "ATL-42",
+      "title": "Trasa omija zamknięte przystanki",
+      "state": "closed",
+      "created": "2026-12-18T09:10",
+      "started": "2026-12-18T09:40",
+      "closed": "2026-12-18T12:55",
+      "duration_minutes": 195,
+      "returns": 1,
+      "user_questions": 1,
+      "commit": "4f2a9c1",
+      "requirement_refs": [
+       "R-3"
+      ]
+     },
+     {
+      "id": "ATL-41",
+      "title": "Godziny otwarcia przystanku",
+      "state": "closed",
+      "created": "2026-12-17T09:00",
+      "started": "2026-12-17T09:12",
+      "closed": "2026-12-17T10:31",
+      "duration_minutes": 79,
+      "returns": 0,
+      "user_questions": 0,
+      "commit": "a17c3e8",
+      "requirement_refs": [
+       "R-3"
+      ]
+     },
+     {
+      "id": "ATL-40",
+      "title": "Dodawanie przystanku z wyszukiwarki",
+      "state": "closed",
+      "created": "2026-12-16T11:20",
+      "started": "2026-12-16T11:35",
+      "closed": "2026-12-16T15:58",
+      "duration_minutes": 263,
+      "returns": 1,
+      "user_questions": 2,
+      "commit": "0c94bb2",
+      "requirement_refs": [
+       "R-1"
+      ]
+     },
+     {
+      "id": "ATL-39",
+      "title": "Szacowany czas przejazdu",
+      "state": "closed",
+      "created": "2026-12-15T13:00",
+      "started": "2026-12-15T13:05",
+      "closed": "2026-12-15T14:12",
+      "duration_minutes": 67,
+      "returns": 0,
+      "user_questions": 0,
+      "commit": "77d1f05",
+      "requirement_refs": [
+       "R-2"
+      ]
+     },
+     {
+      "id": "ATL-38",
+      "title": "Usuwanie przystanku",
+      "state": "closed",
+      "created": "2026-12-14T10:00",
+      "started": "2026-12-14T10:08",
+      "closed": "2026-12-14T10:49",
+      "duration_minutes": 41,
+      "returns": 0,
+      "user_questions": 0,
+      "commit": "e3b6a90",
+      "requirement_refs": [
+       "R-1"
+      ]
+     }
+    ]
+   },
+   "task_details": {
+    "ATL-42": {
+     "states": [
+      {
+       "state": "open",
+       "start": "2026-12-18T09:10",
+       "end": "2026-12-18T09:40",
+       "reason": "Utworzenie zadania"
+      },
+      {
+       "state": "implementing",
+       "start": "2026-12-18T09:40",
+       "end": "2026-12-18T11:41",
+       "reason": "Start po akceptacji briefu"
+      },
+      {
+       "state": "awaiting_verification",
+       "start": "2026-12-18T11:41",
+       "end": "2026-12-18T12:00",
+       "reason": "Zgłoszenie kandydata"
+      },
+      {
+       "state": "implementing",
+       "start": "2026-12-18T12:00",
+       "end": "2026-12-18T12:32",
+       "reason": "Zwrot: bramka requirement_tests, przyczyna implementation_defect"
+      },
+      {
+       "state": "awaiting_verification",
+       "start": "2026-12-18T12:32",
+       "end": "2026-12-18T12:55",
+       "reason": "Ponowne zgłoszenie kandydata"
+      },
+      {
+       "state": "closed",
+       "start": "2026-12-18T12:55",
+       "end": null,
+       "reason": "Odbiór i zamknięcie"
+      }
+     ],
+     "segments": [
+      {
+       "actor": "lead",
+       "category": "process",
+       "start": "2026-12-18T09:10",
+       "end": "2026-12-18T09:22",
+       "tool_calls": 9,
+       "files": [
+        "tmp/tasks/ATL-42/specification.md"
+       ]
+      },
+      {
+       "actor": "lead",
+       "category": "analysis",
+       "start": "2026-12-18T09:22",
+       "end": "2026-12-18T09:36",
+       "tool_calls": 21,
+       "files": [
+        "src/routes/planner.ts",
+        "requirements/requirements.json"
+       ]
+      },
+      {
+       "actor": "lead",
+       "category": "process",
+       "start": "2026-12-18T09:36",
+       "end": "2026-12-18T09:40",
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "category": "analysis",
+       "start": "2026-12-18T09:41",
+       "end": "2026-12-18T09:59",
+       "tool_calls": 34,
+       "files": [
+        "src/routes/planner.ts",
+        "src/domain/route.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "process",
+       "start": "2026-12-18T09:59",
+       "end": "2026-12-18T10:05",
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "category": "analysis",
+       "start": "2026-12-18T10:05",
+       "end": "2026-12-18T10:10",
+       "tool_calls": 4,
+       "files": [
+        "requirements/requirements.json"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "implementation",
+       "start": "2026-12-18T10:41",
+       "end": "2026-12-18T11:03",
+       "tool_calls": 17,
+       "files": [
+        "src/domain/route.ts",
+        "src/domain/stop.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "tests",
+       "start": "2026-12-18T11:03",
+       "end": "2026-12-18T11:15",
+       "tool_calls": 6,
+       "files": [
+        "tests/unit/route.test.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "test_run",
+       "start": "2026-12-18T11:15",
+       "end": "2026-12-18T11:24",
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "category": "implementation",
+       "start": "2026-12-18T11:24",
+       "end": "2026-12-18T11:32",
+       "tool_calls": 5,
+       "files": [
+        "src/routes/planner.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "test_run",
+       "start": "2026-12-18T11:32",
+       "end": "2026-12-18T11:38",
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "category": "process",
+       "start": "2026-12-18T11:38",
+       "end": "2026-12-18T11:41",
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "category": "test_run",
+       "start": "2026-12-18T11:42",
+       "end": "2026-12-18T11:49",
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "category": "analysis",
+       "start": "2026-12-18T11:49",
+       "end": "2026-12-18T11:55",
+       "tool_calls": 11,
+       "files": [
+        "src/domain/route.ts"
+       ]
+      },
+      {
+       "actor": "reviewer",
+       "category": "analysis",
+       "start": "2026-12-18T11:50",
+       "end": "2026-12-18T11:59",
+       "tool_calls": 26,
+       "files": [
+        "src/domain/route.ts",
+        "tests/unit/route.test.ts"
+       ]
+      },
+      {
+       "actor": "lead",
+       "category": "process",
+       "start": "2026-12-18T11:59",
+       "end": "2026-12-18T12:02",
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "category": "implementation",
+       "start": "2026-12-18T12:03",
+       "end": "2026-12-18T12:17",
+       "tool_calls": 9,
+       "files": [
+        "src/domain/route.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "tests",
+       "start": "2026-12-18T12:17",
+       "end": "2026-12-18T12:22",
+       "tool_calls": 3,
+       "files": [
+        "tests/unit/route.test.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "test_run",
+       "start": "2026-12-18T12:22",
+       "end": "2026-12-18T12:30",
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "category": "process",
+       "start": "2026-12-18T12:30",
+       "end": "2026-12-18T12:32",
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "category": "test_run",
+       "start": "2026-12-18T12:33",
+       "end": "2026-12-18T12:39",
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "category": "analysis",
+       "start": "2026-12-18T12:40",
+       "end": "2026-12-18T12:47",
+       "tool_calls": 18,
+       "files": [
+        "src/domain/route.ts"
+       ]
+      },
+      {
+       "actor": "lead",
+       "category": "process",
+       "start": "2026-12-18T12:48",
+       "end": "2026-12-18T12:55",
+       "tool_calls": 6,
+       "files": []
+      }
+     ],
+     "events": [
+      {
+       "id": "e1",
+       "type": "created",
+       "at": "2026-12-18T09:10",
+       "actor": "lead",
+       "title": "Utworzenie zadania",
+       "detail": "Kontrakt z 4 kryteriami, wymaganie R-3."
+      },
+      {
+       "id": "e2",
+       "type": "started",
+       "at": "2026-12-18T09:40",
+       "actor": "lead",
+       "title": "Start realizacji",
+       "detail": "Brief zaakceptowany: „tak”."
+      },
+      {
+       "id": "e3",
+       "type": "question_user",
+       "at": "2026-12-18T10:05",
+       "end": "2026-12-18T10:40",
+       "actor": "lead",
+       "title": "Pytanie do Tomasza",
+       "detail": "Czy przystanek bez godziny otwarcia jest dostępny całą dobę? Odpowiedź po 35 min: „tak, całą dobę”."
+      },
+      {
+       "id": "e4",
+       "type": "test_run",
+       "at": "2026-12-18T11:15",
+       "actor": "executor",
+       "title": "Testy jednostkowe trasy",
+       "detail": "Kontrola unit-route: zielona, 48 testów, 1 min 12 s.",
+       "result": "pass"
+      },
+      {
+       "id": "e5",
+       "type": "candidate",
+       "at": "2026-12-18T11:41",
+       "actor": "executor",
+       "title": "Zgłoszenie kandydata",
+       "detail": "Zmienione 3 pliki, 2 testy dodane."
+      },
+      {
+       "id": "e6",
+       "type": "test_run",
+       "at": "2026-12-18T11:42",
+       "actor": "lead",
+       "title": "Testy wymagań R-3",
+       "detail": "Kontrola requirement-tests: czerwona, R-3.2-b: trasa z przystankiem zamkniętym nie jest odrzucana.",
+       "result": "fail"
+      },
+      {
+       "id": "e7",
+       "type": "review",
+       "at": "2026-12-18T11:50",
+       "actor": "reviewer",
+       "title": "Recenzja: zwrot",
+       "detail": "Punkt widzenia requirement: R-3.2 niespełnione."
+      },
+      {
+       "id": "e8",
+       "type": "return",
+       "at": "2026-12-18T12:00",
+       "actor": "lead",
+       "title": "Zwrot do Wykonawcy",
+       "detail": "Bramka requirement_tests, przyczyna implementation_defect: brak odrzucenia zamkniętego przystanku.",
+       "gate": "requirement_tests",
+       "cause": "implementation_defect"
+      },
+      {
+       "id": "e9",
+       "type": "candidate",
+       "at": "2026-12-18T12:32",
+       "actor": "executor",
+       "title": "Ponowne zgłoszenie kandydata",
+       "detail": "Poprawka w route.ts, test R-3.2-b dodany."
+      },
+      {
+       "id": "e10",
+       "type": "test_run",
+       "at": "2026-12-18T12:33",
+       "actor": "lead",
+       "title": "Testy wymagań R-3",
+       "detail": "Kontrola requirement-tests: zielona, 6 przypadków, 2 min 4 s.",
+       "result": "pass"
+      },
+      {
+       "id": "e11",
+       "type": "review",
+       "at": "2026-12-18T12:40",
+       "actor": "reviewer",
+       "title": "Recenzja: przyjęte",
+       "detail": "Punkty widzenia requirement i architecture: bez uwag."
+      },
+      {
+       "id": "e12",
+       "type": "commit",
+       "at": "2026-12-18T12:54",
+       "actor": "lead",
+       "title": "Commit 4f2a9c1",
+       "detail": "Odrzucanie trasy przez zamknięty przystanek (ATL-42)."
+      },
+      {
+       "id": "e13",
+       "type": "closed",
+       "at": "2026-12-18T12:55",
+       "actor": "lead",
+       "title": "Zamknięcie",
+       "detail": "Odbiór bez uwag Tomasza."
+      }
+     ]
+    },
+    "ATL-47": {
+     "states": [
+      {
+       "state": "open",
+       "start": "2026-12-21T13:02",
+       "end": "2026-12-21T13:22",
+       "reason": "Utworzenie zadania"
+      },
+      {
+       "state": "implementing",
+       "start": "2026-12-21T13:22",
+       "end": null,
+       "reason": "Start po akceptacji briefu"
+      }
+     ],
+     "segments": [
+      {
+       "actor": "lead",
+       "category": "process",
+       "start": "2026-12-21T13:02",
+       "end": "2026-12-21T13:12",
+       "tool_calls": 8,
+       "files": [
+        "tmp/tasks/ATL-47/specification.md"
+       ]
+      },
+      {
+       "actor": "lead",
+       "category": "analysis",
+       "start": "2026-12-21T13:12",
+       "end": "2026-12-21T13:21",
+       "tool_calls": 15,
+       "files": [
+        "src/ui/map.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "analysis",
+       "start": "2026-12-21T13:24",
+       "end": "2026-12-21T13:40",
+       "tool_calls": 29,
+       "files": [
+        "src/ui/map.ts",
+        "prototype/index.html"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "implementation",
+       "start": "2026-12-21T13:40",
+       "end": "2026-12-21T14:06",
+       "tool_calls": 21,
+       "files": [
+        "src/ui/map.ts",
+        "src/ui/legend.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "tests",
+       "start": "2026-12-21T14:06",
+       "end": "2026-12-21T14:17",
+       "tool_calls": 5,
+       "files": [
+        "tests/e2e/map.spec.ts"
+       ]
+      },
+      {
+       "actor": "executor",
+       "category": "test_run",
+       "start": "2026-12-21T14:17",
+       "end": "2026-12-21T14:26",
+       "tool_calls": 2,
+       "files": []
+      }
+     ],
+     "events": [
+      {
+       "id": "e1",
+       "type": "created",
+       "at": "2026-12-21T13:02",
+       "actor": "lead",
+       "title": "Utworzenie zadania",
+       "detail": "Kontrakt z 3 kryteriami, wymaganie R-5."
+      },
+      {
+       "id": "e2",
+       "type": "started",
+       "at": "2026-12-21T13:22",
+       "actor": "lead",
+       "title": "Start realizacji",
+       "detail": "Brief zaakceptowany: „ok”."
+      },
+      {
+       "id": "e3",
+       "type": "test_run",
+       "at": "2026-12-21T14:17",
+       "actor": "executor",
+       "title": "Test ścieżki mapy",
+       "detail": "Kontrola e2e-map: w toku.",
+       "result": "running"
+      }
+     ]
+    }
+   },
+   "requirements": {
+    "atlas": [
+     {
+      "id": "R-1",
+      "title": "Przystanki trasy",
+      "kind": "functional",
+      "tasks": [
+       "ATL-38",
+       "ATL-40"
+      ],
+      "criteria": [
+       {
+        "id": "R-1.1",
+        "text": "Użytkownik dodaje przystanek z wyszukiwarki; przystanek trafia na koniec trasy.",
+        "cases": [
+         {
+          "id": "R-1.1-a",
+          "level": "unit",
+          "file": "tests/unit/stops.test.ts",
+          "result": "pass",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-40"
+         },
+         {
+          "id": "R-1.1-b",
+          "level": "e2e",
+          "file": "tests/e2e/search.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-40"
+         }
+        ]
+       },
+       {
+        "id": "R-1.2",
+        "text": "Usunięcie przystanku przelicza trasę bez niego.",
+        "cases": [
+         {
+          "id": "R-1.2-a",
+          "level": "unit",
+          "file": "tests/unit/stops.test.ts",
+          "result": "pass",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-38"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "R-2",
+      "title": "Kolejność i czas przejazdu",
+      "kind": "functional",
+      "tasks": [
+       "ATL-39",
+       "ATL-44"
+      ],
+      "criteria": [
+       {
+        "id": "R-2.1",
+        "text": "Przeciągnięcie przystanku zmienia kolejność trasy.",
+        "cases": [
+         {
+          "id": "R-2.1-a",
+          "level": "e2e",
+          "file": "tests/e2e/reorder.spec.ts",
+          "result": "fail",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-44"
+         }
+        ]
+       },
+       {
+        "id": "R-2.2",
+        "text": "Trasa pokazuje szacowany czas przejazdu z dokładnością do minuty.",
+        "cases": [
+         {
+          "id": "R-2.2-a",
+          "level": "unit",
+          "file": "tests/unit/eta.test.ts",
+          "result": "pass",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-39"
+         },
+         {
+          "id": "R-2.2-b",
+          "level": "measurement",
+          "file": "tests/measure/eta.measure.ts",
+          "result": "stale",
+          "ran": "2026-12-14T07:00",
+          "task": "ATL-39"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "R-3",
+      "title": "Zamknięte przystanki",
+      "kind": "functional",
+      "tasks": [
+       "ATL-41",
+       "ATL-42"
+      ],
+      "criteria": [
+       {
+        "id": "R-3.1",
+        "text": "Przystanek ma godziny otwarcia; bez godzin jest dostępny całą dobę (Q12).",
+        "cases": [
+         {
+          "id": "R-3.1-a",
+          "level": "unit",
+          "file": "tests/unit/hours.test.ts",
+          "result": "pass",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-41"
+         }
+        ]
+       },
+       {
+        "id": "R-3.2",
+        "text": "Trasa przez przystanek zamknięty o planowanej godzinie jest odrzucana z komunikatem.",
+        "cases": [
+         {
+          "id": "R-3.2-a",
+          "level": "unit",
+          "file": "tests/unit/route.test.ts",
+          "result": "pass",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-42"
+         },
+         {
+          "id": "R-3.2-b",
+          "level": "integration",
+          "file": "tests/integration/planner.test.ts",
+          "result": "pass",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-42"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "R-4",
+      "title": "Ostrzeżenia o ruchu",
+      "kind": "functional",
+      "tasks": [
+       "ATL-45"
+      ],
+      "criteria": [
+       {
+        "id": "R-4.1",
+        "text": "Korek na trasie pokazuje ostrzeżenie z opóźnieniem w minutach.",
+        "cases": [],
+        "planned": "ATL-45"
+       },
+       {
+        "id": "R-4.2",
+        "text": "Ostrzeżenie znika, gdy opóźnienie spadnie poniżej 2 minut.",
+        "cases": []
+       }
+      ]
+     },
+     {
+      "id": "R-5",
+      "title": "Mapa tras",
+      "kind": "functional",
+      "tasks": [
+       "ATL-43",
+       "ATL-47"
+      ],
+      "criteria": [
+       {
+        "id": "R-5.1",
+        "text": "Mapa pokazuje trasę i przystanki z numerami kolejności.",
+        "cases": [
+         {
+          "id": "R-5.1-a",
+          "level": "e2e",
+          "file": "tests/e2e/map.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-21T07:00",
+          "task": "ATL-47"
+         },
+         {
+          "id": "R-5.1-b",
+          "level": "manual",
+          "file": "—",
+          "result": "not_run",
+          "ran": null,
+          "task": "ATL-47"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

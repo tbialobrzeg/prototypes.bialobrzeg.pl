@@ -1,0 +1,62 @@
+{
+ "schema_version": 3,
+ "revision_id": "r1",
+ "id_migrations": [],
+ "targets": [
+  {
+   "target_id": "mac-wide",
+   "width": 1440,
+   "height": 900
+  }
+ ],
+ "states": [
+  {
+   "state_id": "overview.ready",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "overview.refreshing",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "overview.refresh-error",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "tasks.ready",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "tasks.filtered-closed",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "tasks.empty",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "task-detail.closed",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "task-detail.segment-selected",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "task-detail.in-progress",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "requirements.ready",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "requirement-detail.ready",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "requirement-detail.gap",
+   "fixture_id": "default"
+  }
+ ]
+}

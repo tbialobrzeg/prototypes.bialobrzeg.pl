@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Centrum dowodzenia — katalog komponentów</title>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/components.js"></script>
+<script src="assets/toolbar.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(async function () {
+  const C = window.CC, h = C.h;
+  const params = new URLSearchParams(location.search);
+  const [fx, manifest] = await Promise.all([fetch('assets/fixtures.json').then((r) => r.json()), fetch('prototype-manifest.json').then((r) => r.json())]);
+  const D = fx.fixtures.default; C.setLabels(D.labels);
+  const target = params.get('target') || manifest.targets[0].target_id;
+  const noop = () => {};
+  const atl42 = D.task_details['ATL-42'], atl47 = D.task_details['ATL-47'];
+
+  function entry(name, id, semantics, variants, contract) {
+    return h('section', { class: 'cat-entry', 'data-catalog-entry': id },
+      h('header', {}, h('h2', {}, name), h('code', {}, id), h('p', {}, semantics)),
+      h('div', { class: 'cat-body' }, variants.map(([vname, el, w]) => h('div', { class: 'cat-var', style: w ? `width:${w}px` : null }, h('span', { class: 'vname' }, vname), el))),
+      contract ? h('div', { class: 'cat-contract' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Element'), h('th', {}, 'action'), h('th', {}, 'expected_effect'), h('th', {}, 'Rola i nazwa'), h('th', {}, 'Przełącznik'))),
+        h('tbody', {}, contract.map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))))) : null);
+  }
+  const box = (el, w, extra) => h('div', { style: `width:${w}px;${extra || ''}` }, el);
+  const p = D.products;
+  const tasks = D.tasks.atlas;
+  const req = D.requirements.atlas;
+  const tlStart = atl42.states[0].start, tlEnd = atl42.states[atl42.states.length - 1].start;
+  const tasksColumns = [
+    { key: 'id', label: 'ID', cell: (r) => h('span', { class: 'mono' }, r.id) },
+    { key: 'title', label: 'Tytuł', cell: (r) => r.title },
+    { key: 'state', label: 'Stan', cell: (r) => C.stateBadge(r.state, `element.catalog.table.${r.id}.state`) },
+    { key: 'duration', label: 'Czas trwania', right: true, cell: (r) => C.dur(r.duration_minutes) },
+  ];
+
+  const root = document.getElementById('root');
+  root.append(h('div', { class: 'cat' },
+    h('h1', {}, 'Katalog komponentów — Centrum dowodzenia'),
+    h('p', {}, 'Rewizja r1. Każdy komponent jest rysowany raz (assets/components.js); ekrany używają tylko tych komponentów. Kolory rodzajów pracy to sloty 1–5 walidowanej palety w stałej kolejności; stan, wynik i sygnał zawsze mają etykietę albo ikonę, nigdy sam kolor. Dane fikcyjne.'),
+
+    entry('Rama aplikacji', 'component.app-shell', 'Nawigacja produktów po lewej, pasek z okruszkami, zakładkami i odświeżeniem, obszar treści; opcjonalny panel szczegółów po prawej (360 px).',
+      [['mac-wide, pomniejszona ×0,5', box(h('div', { style: 'width:1440px;height:900px;transform:scale(.5);transform-origin:0 0;pointer-events:none' },
+        C.appShell({ products: p, currentProduct: 'atlas', crumbs: [h('a', {}, 'Przegląd'), h('span', { class: 'sep' }, '/'), h('span', { class: 'here' }, 'Atlas')],
+          tabs: [h('button', { class: 'tab', 'aria-current': 'page' }, 'Zadania'), h('button', { class: 'tab' }, 'Wymagania')],
+          refresh: C.refreshStatus({ status: 'idle', refreshedAt: D.refreshed_at, onRefresh: noop, elementId: 'element.catalog.shell.refresh' }),
+          content: h('div', { class: 'muted' }, 'obszar treści'), onProduct: noop, onHome: noop })), 720, 'height:450px;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px var(--ring)')]],
+      [['element.nav.overview', 'klik', 'Przegląd wszystkich produktów', 'button „Przegląd”', 'nie'], ['zakładka Zadania / Wymagania', 'klik', 'Lista zadań albo wymagań produktu', 'tab „Zadania” / „Wymagania”', 'nie (aria-current)'], ['okruszek', 'klik', 'Powrót do poziomu okruszka', 'link', 'nie']]),
+
+    entry('Pozycja produktu w nawigacji', 'component.product-nav-item', 'Produkt z sygnałem stanu: ✓ w porządku, ! wymaga uwagi (np. kandydat czeka na odbiór, zadanie wstrzymane), ✕ czerwone testy.',
+      [['zwykła — w porządku', box(C.navItem(p[2], { elementId: 'element.catalog.nav.1' }), 208)], ['zwykła — uwaga', box(C.navItem(p[1], { elementId: 'element.catalog.nav.2' }), 208)],
+        ['aktywna — czerwone', box(C.navItem(p[0], { current: true, elementId: 'element.catalog.nav.3' }), 208)]],
+      [['element.nav.product.<id>', 'klik', 'Zadania produktu (tasks)', 'button z nazwą produktu i sygnałem', 'nie (aria-current)']]),
+
+    entry('Status odświeżenia', 'component.refresh-status', 'Czas ostatniego odświeżenia danych z komendy process i akcja „Odśwież”.',
+      [['idle', C.refreshStatus({ status: 'idle', refreshedAt: D.refreshed_at, onRefresh: noop, elementId: 'element.catalog.refresh.idle' })],
+        ['busy', C.refreshStatus({ status: 'busy', refreshedAt: D.refreshed_at, onRefresh: noop, elementId: 'element.catalog.refresh.busy' })],
+        ['error', C.refreshStatus({ status: 'error', refreshedAt: D.previous_refresh, onRefresh: noop, elementId: 'element.catalog.refresh.error' })]],
+      [['….button', 'klik', 'Stan busy (przycisk disabled), potem idle z nowym czasem albo error z banerem', 'button „Odśwież”', 'nie']]),
+
+    entry('Karta produktu', 'component.product-card', 'Stan produktu na przeglądzie: sygnał, wynik ostatniego pełnego przebiegu testów wymagań, liczby i zadanie w toku z czasem trwania („trwa …”) i paskiem faz (kompaktowa oś stanów).',
+      [['z zadaniem w realizacji', box(C.productCard(p[0], { elementId: 'element.catalog.card.1', now: D.now }), 560)], ['z kandydatem w odbiorze', box(C.productCard(p[1], { elementId: 'element.catalog.card.3', now: D.now }), 560)], ['bez zadania w toku', box(C.productCard(p[2], { elementId: 'element.catalog.card.2', now: D.now }), 560)]],
+      [['element.overview.card.<id>', 'klik', 'Zadania produktu (tasks)', 'button „<produkt>: otwórz zadania”', 'nie']]),
+
+    entry('Liczba', 'component.metric', 'Liczba z etykietą; ton ostrzegawczy i czerwony tylko dla wartości wymagających uwagi. Wariant fakt: etykieta nad mniejszą wartością (nagłówek zadania).',
+      [['neutralna', C.metric({ value: 3, label: 'otwarte', elementId: 'element.catalog.metric.1' })], ['ostrzegawcza', C.metric({ value: 2, label: 'przypadki bez testu', tone: 'warning', elementId: 'element.catalog.metric.2' })],
+        ['czerwona', C.metric({ value: '9/10', label: 'testy zielone', tone: 'critical', elementId: 'element.catalog.metric.3' })],
+        ['fakt (nagłówek zadania)', C.metric({ variant: 'fact', value: '3 h 15 min', label: 'Czas trwania', elementId: 'element.catalog.metric.4' })]]),
+
+    entry('Stan zadania', 'component.task-state-badge', 'Sześć stanów maszyny stanów procesu; kropka w kolorze stanu i polska etykieta.',
+      Object.keys(D.labels.states).map((s) => [s, C.stateBadge(s, `element.catalog.state.${s}`)])),
+
+    entry('Wynik testu', 'component.test-result-badge', 'Wynik przypadku albo kryterium; ikona i etykieta, kolor statusu tylko jako wzmocnienie.',
+      Object.keys(D.labels.results).map((r) => [r, C.resultBadge(r, `element.catalog.result.${r}`, r === 'pass' ? '21.12 07:00' : null)])),
+
+    entry('Pasek filtrów', 'component.filter-bar', 'Filtr stanów (trwałe przełączniki) i wyszukiwanie po ID albo tytule.',
+      [['default', box(C.filterBar({ states: Object.keys(D.labels.states), counts: { open: 1, implementing: 1, suspended: 1, closed: 6, cancelled: 1 }, selected: [], onToggle: noop, onQuery: noop, elementId: 'element.catalog.filters.1' }), 1100)],
+        ['active — zamknięte', box(C.filterBar({ states: Object.keys(D.labels.states), counts: { open: 1, implementing: 1, suspended: 1, closed: 6, cancelled: 1 }, selected: ['closed'], query: '', onToggle: noop, onQuery: noop, elementId: 'element.catalog.filters.2' }), 1100)]],
+      [['….<stan>', 'klik', 'Włącza/wyłącza stan w filtrze; tabela pokazuje tylko wybrane stany (bez wyboru — wszystkie)', 'button z nazwą stanu, aria-pressed', 'tak'], ['….search', 'wpisanie', 'Tabela pokazuje wiersze z ID albo tytułem zawierającym tekst', 'searchbox „Szukaj zadania”', 'nie']]),
+
+    entry('Tabela danych', 'component.data-table', 'Wiersze z sortowaniem kolumn; wiersz z dostępnymi szczegółami prowadzi do zadania.',
+      [['default, sortowanie po czasie malejąco', box(C.dataTable({ columns: tasksColumns, rows: tasks.slice(3, 7), sort: { key: 'duration', dir: 'desc' }, onSort: noop, onRow: noop, rowNavigable: (r) => r.id === 'ATL-42', elementId: 'element.catalog.table' }), 640)],
+        ['empty', box(C.dataTable({ columns: tasksColumns, rows: [], onSort: noop, onRow: noop, rowNavigable: () => false, elementId: 'element.catalog.table-empty',
+          emptyEl: C.emptyState({ title: 'Brak zadań', body: 'Żadne zadanie nie pasuje do filtra.', elementId: 'element.catalog.table-empty.empty' }) }), 640)]],
+      [['….sort.<kolumna>', 'klik', 'Sortuje rosnąco, ponowny klik malejąco; strzałka przy nagłówku', 'button w columnheader, aria-sort', 'nie'], ['….row.<id>', 'klik / Enter', 'Ekran zadania (task-detail)', 'link „Otwórz <id>”', 'nie']]),
+
+    entry('Oś stanów zadania', 'component.state-timeline', 'Przedziały stanów na wspólnej osi czasu; kreskowanie = czekanie na Tomasza, czerwony znacznik = zwrot do poprawy; zadanie w toku ma przedział otwarty do „teraz”. Wariant kompaktowy (karta produktu): sam pasek faz od startu realizacji do teraz (bez czekania w backlogu), z czasami faz pod spodem; suma faz = „trwa”.',
+      [['zamknięte (ATL-42)', box(C.stateTimeline({ detail: atl42, start: tlStart, end: tlEnd, now: D.now, onSelect: noop, elementId: 'element.catalog.states.1' }), 1100)],
+        ['w toku (ATL-47)', box(C.stateTimeline({ detail: atl47, start: atl47.states[0].start, end: '2026-12-21T14:45', now: D.now, onSelect: noop, elementId: 'element.catalog.states.2' }), 1100)],
+        ['kompaktowy — karta produktu, bez osi i interakcji (KMP-18)', box(C.stateTimeline({ detail: { states: p[1].active_task.states.filter((x) => x.state !== 'open') }, start: p[1].active_task.started, end: D.now, now: D.now, compact: true, elementId: 'element.catalog.states.3' }), 520)]],
+      [['….state.<n>', 'klik', 'Panel szczegółów stanu: początek, koniec, czas, przyczyna wejścia', 'button z opisem stanu i czasu, aria-pressed', 'nie (zaznaczenie)'], ['….state.<n>', 'najechanie', 'Podpowiedź: stan, godziny, czas', '—', '—']]),
+
+    entry('Oś pracy aktorów', 'component.work-timeline', 'Wiersz na aktora, odcinki w kolorze rodzaju pracy na tej samej osi co stany; puste miejsce = bez pracy (między turami).',
+      [['zamknięte (ATL-42)', box(C.workTimeline({ detail: atl42, start: tlStart, end: tlEnd, now: D.now, onSelect: noop, elementId: 'element.catalog.work.1' }), 1100)],
+        ['zaznaczony odcinek', box(C.workTimeline({ detail: atl42, start: tlStart, end: tlEnd, now: D.now, selected: 'element.catalog.work.2.segment.6', onSelect: noop, elementId: 'element.catalog.work.2' }), 1100)]],
+      [['….segment.<n>', 'klik', 'Panel szczegółów odcinka: aktor, rodzaj pracy, czas, wywołania narzędzi, pliki', 'button z opisem odcinka, aria-pressed', 'nie (zaznaczenie)'], ['….segment.<n>', 'najechanie', 'Podpowiedź: aktor, rodzaj pracy, godziny, czas', '—', '—']]),
+
+    entry('Podział czasu pracy', 'component.category-breakdown', 'Suma czasu odcinków na rodzaj pracy z udziałem i jawnym mianownikiem („suma pracy aktorów”), pasek i tabela.',
+      [['ATL-42', box(C.categoryBreakdown({ detail: atl42, elementId: 'element.catalog.breakdown' }), 360)]]),
+
+    entry('Lista zdarzeń', 'component.event-list', 'Zdarzenia zadania w kolejności czasu: ikona typu, tytuł, aktor, wynik testu.',
+      [['default z zaznaczeniem', box(C.eventList({ events: atl42.events.slice(2, 9), selected: 'element.catalog.events.event.e8', onSelect: noop, elementId: 'element.catalog.events' }), 520)]],
+      [['….event.<id>', 'klik', 'Zaznacza zdarzenie, kursor na obu osiach w jego czasie i panel szczegółów zdarzenia', 'button z tytułem zdarzenia, aria-pressed', 'nie (zaznaczenie)']]),
+
+    entry('Panel szczegółów', 'component.detail-panel', 'Szczegóły wybranego odcinka, stanu, zdarzenia albo przypadku testu; zamknięcie ukrywa panel.',
+      [['odcinek', box(C.detailPanel({ selection: { kind: 'segment', data: atl42.segments[6] }, onClose: noop, elementId: 'element.catalog.detail.1' }), 360, 'box-shadow:0 0 0 1px var(--ring)')],
+        ['zdarzenie (zwrot)', box(C.detailPanel({ selection: { kind: 'event', data: atl42.events[7] }, onClose: noop, elementId: 'element.catalog.detail.2' }), 360, 'box-shadow:0 0 0 1px var(--ring)')],
+        ['przypadek testu', box(C.detailPanel({ selection: { kind: 'case', data: req[1].criteria[0].cases[0] }, onClose: noop, onOpenTask: noop, elementId: 'element.catalog.detail.3' }), 360, 'box-shadow:0 0 0 1px var(--ring)')]],
+      [['….close', 'klik', 'Panel znika, zaznaczenie zdjęte', 'button „Zamknij szczegóły”', 'nie'], ['….task-link', 'klik', 'Ekran zadania', 'link z ID zadania', 'nie']]),
+
+    entry('Wymaganie', 'component.requirement-row', 'Wymaganie z liczbą kryteriów i podsumowaniem wyników; rozwinięte pokazuje kryteria z wynikiem i zadania.',
+      [['zwinięte', box(C.requirementRow(req[0], { expanded: false, onToggle: noop, elementId: 'element.catalog.req.1' }), 900)],
+        ['rozwinięte z luką', box(C.requirementRow(req[3], { expanded: true, onToggle: noop, onOpen: noop, onOpenTask: noop, elementId: 'element.catalog.req.2' }), 900)]],
+      [['….toggle', 'klik', 'Rozwija albo zwija kryteria', 'button z ID i tytułem, aria-expanded', 'nie (rozwinięcie)'], ['….open', 'klik', 'Ekran wymagania (requirement-detail)', 'link „Szczegóły wymagania”', 'nie'], ['….task.<id>', 'klik', 'Ekran zadania', 'link z ID', 'nie']]),
+
+    entry('Przypadek testu', 'component.test-case-row', 'ID, poziom, plik testu, wynik i data ostatniego przebiegu.',
+      [['zielony', box(C.testCaseRow(req[2].criteria[1].cases[0], { onSelect: noop, elementId: 'element.catalog.case.1' }), 760)], ['czerwony, zaznaczony', box(C.testCaseRow(req[1].criteria[0].cases[0], { selected: true, onSelect: noop, elementId: 'element.catalog.case.2' }), 760)],
+        ['nieaktualny', box(C.testCaseRow(req[1].criteria[1].cases[1], { onSelect: noop, elementId: 'element.catalog.case.3' }), 760)]],
+      [['element.…case.<id>', 'klik', 'Panel szczegółów przypadku', 'button z ID przypadku, aria-pressed', 'nie (zaznaczenie)']]),
+
+    entry('Pusty wynik', 'component.empty-state', 'Brak danych do pokazania z wyjaśnieniem i opcjonalną akcją.',
+      [['filtr bez wyników', box(C.emptyState({ title: 'Brak zadań', body: 'Żadne zadanie nie pasuje do filtra.', elementId: 'element.catalog.empty', action: h('button', { class: 'btn' }, 'Wyczyść filtr') }), 520, 'background:var(--surface);border-radius:8px')]],
+      [['….clear', 'klik', 'Zdejmuje filtr i wyszukiwanie; tabela pokazuje wszystkie zadania', 'button „Wyczyść filtr”', 'nie']]),
+
+    entry('Błąd odświeżenia', 'component.error-banner', 'Odświeżenie danych nie powiodło się; poprzednie dane zostają widoczne z czasem ich pobrania.',
+      [['default', box(C.errorBanner({ refreshedAt: D.previous_refresh, onRetry: noop, elementId: 'element.catalog.banner.1' }), 900)], ['retrying', box(C.errorBanner({ refreshedAt: D.previous_refresh, onRetry: noop, status: 'retrying', elementId: 'element.catalog.banner.2' }), 900)]],
+      [['….retry', 'klik', 'Stan retrying (przycisk disabled), potem baner znika i dane są świeże albo baner wraca', 'button „Ponów”', 'nie']])
+  ));
+  if (params.get('mode') !== 'capture') {
+    document.body.append(window.PreviewToolbar({ manifest, state: null, target, catalog: true, onState: () => {}, onTarget: (t) => { params.set('target', t); location.search = params; } }));
+  }
+})();
+</script>
+</body>
+</html>
