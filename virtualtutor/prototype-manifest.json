@@ -1,7 +1,18 @@
 {
   "schema_version": 3,
-  "revision_id": "VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1",
-  "id_migrations": [],
+  "revision_id": "VT-VIRTUALTUTOR-PROTOTYPE-R18-RC3",
+  "id_migrations": [
+    {
+      "from": "chat-time-exhausted",
+      "to": "chat-subscription-limit-reached",
+      "kind": "state_id"
+    },
+    {
+      "from": "training-time-exhausted",
+      "to": "training-subscription-limit-reached",
+      "kind": "state_id"
+    }
+  ],
   "targets": [
     {
       "target_id": "mac-wide",
@@ -277,20 +288,12 @@
       "fixture_id": "fx-privacy-info-over-chat"
     },
     {
-      "state_id": "chat-time-unknown",
-      "fixture_id": "fx-chat-time-unknown"
-    },
-    {
-      "state_id": "chat-time-low",
-      "fixture_id": "fx-chat-time-low"
-    },
-    {
-      "state_id": "chat-time-exhausted",
-      "fixture_id": "fx-chat-time-exhausted"
-    },
-    {
       "state_id": "chat-service-unavailable",
       "fixture_id": "fx-chat-service-unavailable"
+    },
+    {
+      "state_id": "chat-subscription-limit-reached",
+      "fixture_id": "fx-chat-subscription-limit-reached"
     },
     {
       "state_id": "chat-mode-topic-known",
@@ -421,8 +424,8 @@
       "fixture_id": "fx-training-tutor-reply-error"
     },
     {
-      "state_id": "training-time-exhausted",
-      "fixture_id": "fx-training-time-exhausted"
+      "state_id": "training-subscription-limit-reached",
+      "fixture_id": "fx-training-subscription-limit-reached"
     },
     {
       "state_id": "landing-default",
@@ -439,6 +442,62 @@
     {
       "state_id": "landing-th",
       "fixture_id": "fx-landing-th"
+    },
+    {
+      "state_id": "subscription-loading",
+      "fixture_id": "fx-subscription-loading"
+    },
+    {
+      "state_id": "subscription-ready",
+      "fixture_id": "fx-subscription-ready"
+    },
+    {
+      "state_id": "subscription-ready-usd",
+      "fixture_id": "fx-subscription-ready-usd"
+    },
+    {
+      "state_id": "subscription-ready-eur",
+      "fixture_id": "fx-subscription-ready-eur"
+    },
+    {
+      "state_id": "subscription-ready-jpy",
+      "fixture_id": "fx-subscription-ready-jpy"
+    },
+    {
+      "state_id": "subscription-purchasing",
+      "fixture_id": "fx-subscription-purchasing"
+    },
+    {
+      "state_id": "subscription-pending",
+      "fixture_id": "fx-subscription-pending"
+    },
+    {
+      "state_id": "subscription-store-error",
+      "fixture_id": "fx-subscription-store-error"
+    },
+    {
+      "state_id": "subscription-cancelled",
+      "fixture_id": "fx-subscription-cancelled"
+    },
+    {
+      "state_id": "subscription-success",
+      "fixture_id": "fx-subscription-success"
+    },
+    {
+      "state_id": "subscription-restoring",
+      "fixture_id": "fx-subscription-restoring"
+    },
+    {
+      "state_id": "subscription-restore-nothing",
+      "fixture_id": "fx-subscription-restore-nothing"
+    },
+    {
+      "state_id": "subscription-unavailable-country",
+      "fixture_id": "fx-subscription-unavailable-country"
+    },
+    {
+      "state_id": "chat-reply-free-start",
+      "fixture_id": "fx-chat-reply-free-start"
     }
   ]
 }

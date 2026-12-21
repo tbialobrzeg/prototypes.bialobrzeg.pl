@@ -1,6 +1,347 @@
-# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1
+# changelog - VT-VIRTUALTUTOR-PROTOTYPE-R18-RC3
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (zaakceptowana) · **Status:** kandydat do odbioru, niezaakceptowany.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R18-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` (zaakceptowana; `base_revision`) · **Baza designu:** kandydat `VT-VIRTUALTUTOR-PROTOTYPE-R18-RC2` (projekt przyjęty przez Użytkownika z poprawkami z briefu 021) · **Status:** kandydat do odbioru, niezaakceptowany.
+- **Brief:** `VT-DESIGNER-BRIEF-021` - subskrypcja nie obiecuje czasu rozmowy; serwer liczy zużycie subskrybenta w okresie miesięcznym od daty zakupu (także w planie rocznym); bez liczników i ostrzeżeń; po wyczerpaniu limitu spokojna informacja, z którym dniem się odnowi; nowe ceny roczne. Bramka pytań: brak pytań blokujących.
+- **`id_migrations`:** 2 świadome zastąpienia stanów względem R17-RC1: `chat-time-exhausted` → `chat-subscription-limit-reached`, `training-time-exhausted` → `training-subscription-limit-reached` (ten sam moment produktu, czyli limit wyczerpany i kompozytor zablokowany, z nową semantyką: limit okresu subskrypcji zamiast limitu na dobę). Pozostałe usunięcia nie mają następcy (lista niżej).
+- **Manifest:** `base_revision` nie jest polem manifestu v3 (standard: „Nie zapisuje się: `base_revision`”), dlatego baza R17-RC1 jest zapisana tutaj, w `README.md` i w komentarzu `index.html`.
+
+## R18-RC3 (względem R17-RC1) - subskrypcja z limitem w okresie, darmowy start bez liczników, cena na stronie
+
+Ta sekcja jest pełną listą różnic względem zaakceptowanej R17-RC1. Różnice względem kandydata R18-RC2 są osobno w sekcji „Zmiany względem R18-RC2”.
+
+### Stany dodane względem R17-RC1 (16; manifest: 102 → 114 wpisów)
+
+| `state_id` | ekran (`data-screen-id`) | co pokazuje |
+| --- | --- | --- |
+| `subscription-loading` | `subscription` | wczytywanie cen: szkielet dwóch planów i przycisku (`role="status"`) |
+| `subscription-ready` | `subscription` | ceny gotowe (PLN: 229,99 zł/rok ≈ 19,17 zł miesięcznie, „Oszczędzasz 36%”; 29,99 zł/miesiąc), plan roczny wybrany; ekran po progu darmowego startu: „Za Tobą pierwsze rozmowy z wielkimi postaciami”, „Wybierz plan, żeby rozmawiać dalej…”, „Historia rozmów”, „Subskrybuj” |
+| `subscription-ready-usd` / `-eur` / `-jpy` | `subscription` | te same plany: USD $73.00/rok ≈ $6.08, 39%, $9.99/miesiąc; EUR 73,00 €/rok ≈ 6,08 €, 39%, 9,99 €/miesiąc; JPY ¥9,790/rok ≈ ¥816, 37%, ¥1,300/miesiąc |
+| `subscription-purchasing` | `subscription` | zakup w toku: przycisk zajęty („Czekam na App Store…”), plany i przywracanie zablokowane |
+| `subscription-pending` | `subscription` | czeka na zgodę (Ask to Buy) albo potwierdzenie płatności |
+| `subscription-store-error` | `subscription` | błąd sklepu z „Spróbuj ponownie” zamiast planów |
+| `subscription-cancelled` | `subscription` | uczeń anulował w arkuszu Apple: jak `ready`, bez komunikatu |
+| `subscription-success` | `subscription` | „Gotowe, możesz rozmawiać dalej”, „{Plan} jest aktywny. Odnawia się {data}. …”, „Wróć do rozmowy” |
+| `subscription-restoring` | `subscription` | przywracanie w toku |
+| `subscription-restore-nothing` | `subscription` | „Nie znaleźliśmy subskrypcji” nad planami |
+| `subscription-unavailable-country` | `subscription` | kraj bez sprzedaży po progu: informacja, że subskrypcji jeszcze tam nie ma; bez cen, zakupu, „Przywróć zakupy” i warunków Apple; „Historia rozmów” |
+| `chat-reply-free-start` | `chat-reply` | rozmowa w czasie darmowego startu: jak zwykła rozmowa, bez licznika i bez wzmianki o opłacie; po progu próba wysłania albo nagrania otwiera `subscription-ready` |
+| `chat-subscription-limit-reached` | `chat-reply` | **nowy w R18-RC3.** Subskrybent (plan roczny, odnowienie planu 8 listopada 2027) próbował wysłać wiadomość po wyczerpaniu limitu w okresie: szkic zostaje w polu, nad wierszem trybu komunikat „**Limit rozmów w tym okresie został wykorzystany.** Odnowi się 8 stycznia 2027.” z przyciskiem „Zarządzaj subskrypcją”; historia do czytania; wysłanie, nagrywanie, tryb, temat i „Przetłumacz” zablokowane. Po otwarciu profilu: „Limit rozmów odnowi się 8 stycznia 2027”. Zastępuje `chat-time-exhausted` (`id_migrations`) |
+| `training-subscription-limit-reached` | `training` | **nowy w R18-RC3.** Ten sam komunikat w treningu wymowy (nagranie i wysłanie zablokowane). Zastępuje `training-time-exhausted` (`id_migrations`) |
+
+### Stany usunięte względem R17-RC1 (4)
+
+| `state_id` | powód | następca |
+| --- | --- | --- |
+| `chat-time-exhausted` | limit na dobę i „Zostało dziś: 0 min” nie istnieją (brief 021, decyzje 1 i 2) | `chat-subscription-limit-reached` |
+| `training-time-exhausted` | jw., w treningu | `training-subscription-limit-reached` |
+| `chat-time-low` | ostrzeżenie „mało czasu” nie istnieje (decyzja 2) | brak |
+| `chat-time-unknown` | stan pokazywał wyłącznie nieznaną wartość licznika („Zostało dziś: -”); bez licznika byłby identyczny z `chat-composer` | brak |
+
+### Stany zmienione względem R17-RC1
+
+- **`chat-profile-popover`:** fixture `access: subscribed` (plan roczny, odnowienie 21 grudnia 2027); pod polami profilu sekcja `learner-subscription-status`: „Subskrypcja”, „Plan roczny”, „Odnawia się {data}”, „Zarządzaj subskrypcją”; bez licznika zużycia.
+- **Wszystkie stany rozmowy i treningu (`chat-*`, `training-*`, `privacy-info-over-chat`, `ui-language-menu-open`):** bez `composer-time-left` („Zostało dziś: 1 h 52 min”) i bez ukrytego ogłoszenia `composer-time-announcement`. W wierszu pod polem zostaje podpowiedź i licznik znaków. Poza tym DOM bez zmian (Raport kontroli).
+- **`chat-service-unavailable`:** bez zmian widoku; w danych zamiast `timeLeft: {status: "service", min: 64}` jest `chatLimit: "service"` (bez minut).
+
+### Komponenty względem R17-RC1 (katalog: 46 → 52 wpisy)
+
+- **Dodane (7):** `subscription-screen`, `subscription-hero`, `plan-option`, `subscription-terms`, `store-status-notice`, `subscription-status` (warianty `subscribed`, `subscribed-limit-reached`), `landing-pricing`.
+- **Usunięte (1):** `time-left-indicator` (warianty `normal`, `low`, `unknown`, `exhausted`).
+- **Zmienione (1):** `limit-notice` - wariant `personal-exhausted` („Dzisiejszy czas rozmowy się skończył. Limit odnowi się o północy.”, ikona `vt-moon`) zastąpiony wariantem `subscription-limit-reached` (ikona `vt-calendar`, data odnowienia, przycisk „Zarządzaj subskrypcją”); `service-unavailable` bez zmian.
+
+### ID dodane względem R17-RC1
+
+| `element_id` | `component_id` [wariant] | Rola, nazwa dostępna | `action` (`data-interaction-id`) | `expected_effect` |
+| --- | --- | --- | --- | --- |
+| `subscription-screen` | `subscription-screen` [`threshold`] | korzeń ekranu, `data-state` = stan sklepu | - | - |
+| `subscription-back-to-history` | `pill-button` | button „Historia rozmów” (ukryty w `success`) | kliknięcie, Enter (`subscription-back-to-history-press`) | powrót do rozmowy (`chat-reply-free-start`): historia do czytania, kompozytor jak zwykle; kolejna próba wysłania albo nagrania otwiera ekran ponownie |
+| `subscription-wordmark` | - | tekst marki | - | - |
+| `subscription-hero`, `subscription-eyebrow`, `subscription-lede`, `subscription-benefits`, `subscription-benefit-1..3` | `subscription-hero` | region nazwany h1, tekst, lista korzyści | - | - |
+| `subscription-offer` | - | region „Wybór planu”, `aria-busy` w czasie zakupu/przywracania | - | - |
+| `subscription-plans-loading` | `plan-option` [`loading`] | `role="status"` „Wczytywanie cen z App Store” | - | - |
+| `subscription-plan-group` | `plan-option` | `role="radiogroup"` „Plan subskrypcji” | strzałki | przenosi wybór i fokus na drugi plan |
+| `subscription-plan-yearly`, `subscription-plan-monthly` | `plan-option` [`yearly`/`monthly`; `selected`/`default`] | `role="radio"`, `aria-checked`, nazwa z ceną i okresem (roczny z ceną miesięczną i oszczędnością z danych) | kliknięcie, Spacja, Enter, strzałki (`subscription-plan-select`) | zaznacza plan; warunki pokazują cenę i okres wybranego planu; zablokowane w czasie zakupu, przywracania, oczekiwania |
+| `subscription-plan-saving` | `plan-option` | odznaka „Oszczędzasz {procent}” (procent z danych) | - | - |
+| `subscription-purchase` | `primary-cta` [`enabled`/`busy`/`disabled`] | button „Subskrybuj”; `aria-busy` | kliknięcie, Enter, Spacja (`subscription-purchase-press`) | otwiera systemowy arkusz zakupu Apple; przycisk zajęty do wyniku (sukces / oczekuje / błąd / anulowano) |
+| `subscription-purchase-hint` | - | `role="status"` „Dokończ zakup w oknie App Store.” | - | - |
+| `subscription-terms`, `subscription-terms-text` | `subscription-terms` | „{cena}/{okres}, płatne od razu. Odnawia się automatycznie. Zrezygnujesz w każdej chwili w ustawieniach Apple.” | - | - |
+| `subscription-restore` | `pill-button` [`link`; `enabled`/`busy`/`disabled`] | button „Przywróć zakupy” / „Przywracanie…” | kliknięcie, Enter (`subscription-restore-press`) | `AppStore.sync`; wynik: sukces albo „Nie znaleźliśmy subskrypcji” |
+| `subscription-terms-link` | - | link „Warunki korzystania (Apple)” | kliknięcie, Enter (`subscription-terms-link-open`) | otwiera stronę w przeglądarce; aplikacja zostaje na ekranie |
+| `subscription-privacy-link` | - | link „Polityka prywatności” | kliknięcie, Enter (`subscription-privacy-link-open`) | jw. |
+| `subscription-store-notice`, `-title`, `-body` | `store-status-notice` [`error`/`pending`/`info`/`unavailable`] | `role="alert"` (błąd) albo `role="status"` | - | - |
+| `subscription-retry` | `pill-button` | button „Spróbuj ponownie” | kliknięcie, Enter (`subscription-retry-press`) | ponowne pobranie cen: szkielet, potem plany |
+| `subscription-success`, `subscription-success-text` | `store-status-notice` [`success`] | `role="status"`, h1 | - | - |
+| `subscription-success-continue` | `primary-cta` | button „Wróć do rozmowy” | kliknięcie, Enter (`subscription-success-continue-press`) | powrót do rozmowy z aktywnym dostępem (`chat-idle`) |
+| `learner-subscription-status`, `-value`, `-detail` | `subscription-status` [`subscribed`/`subscribed-limit-reached`] | tekst w popoverze profilu | - | - |
+| `learner-subscription-limit` | `subscription-status` [`subscribed-limit-reached`] | tekst „Limit rozmów odnowi się {data}” (**R18-RC3**) | - | - |
+| `learner-subscription-manage` | `pill-button` | button „Zarządzaj subskrypcją” | kliknięcie, Enter (`subscription-manage-press`) | otwiera systemowe zarządzanie subskrypcjami Apple; aplikacja zostaje w rozmowie |
+| `composer-limit-notice-date` | `limit-notice` [`subscription-limit-reached`] | `<time datetime>` z datą odnowienia limitu (**R18-RC3**) | - | - |
+| `composer-limit-notice-manage` | `pill-button` [`action`] | button „Zarządzaj subskrypcją”, min. 44 px (**R18-RC3**) | kliknięcie, Enter, Spacja (`limit-notice-manage-press`) | otwiera systemowe zarządzanie subskrypcjami Apple; aplikacja zostaje w rozmowie z komunikatem i szkicem; widok zmienia się dopiero, gdy serwer zgłosi odnowienie limitu |
+| `landing-pricing`, `landing-pricing-path`, `landing-pricing-step-free`, `landing-pricing-step-plan`, `landing-pricing-note` | `landing-pricing` | region nazwany h2 (kotwica `#pricing`), lista dwóch kroków, nota | - | - |
+
+### ID usunięte względem R17-RC1
+
+| Rodzaj | ID |
+| --- | --- |
+| stany | `chat-time-exhausted` (→ `chat-subscription-limit-reached`), `training-time-exhausted` (→ `training-subscription-limit-reached`), `chat-time-low`, `chat-time-unknown` |
+| komponenty | `time-left-indicator`; wariant `personal-exhausted` komponentu `limit-notice` |
+| elementy | `composer-time-left`, `composer-time-announcement` |
+| interakcje | brak (wskaźnik był nieinteraktywny) |
+| fixture | `fx-chat-time-unknown`, `fx-chat-time-low`, `fx-chat-time-exhausted`, `fx-training-time-exhausted`; pole `timeLeft` we wszystkich fixture (limit usługi: `chatLimit: "service"`) |
+| teksty | „Zostało dziś: {czas}”, „Zostało dziś: -”, „Pozostały czas rozmowy dzisiaj: …”, „Zostało mniej niż 10 minut rozmowy na dziś.”, „Dzisiejszy czas rozmowy się skończył. Limit odnowi się o północy.” |
+
+### Zachowanie zmienione w istniejących elementach (bez zmiany ID)
+
+- **`chat-send`, przycisk nagrywania, wybór trybu i „Zmień temat” w rozmowie i treningu:**
+  - darmowy start po progu: próba wysłania (także zmiany trybu lub tematu) albo nagrania nie wysyła nic i otwiera `subscription-ready`; szkic zostaje w polu (jak w R18-RC2);
+  - subskrybent po wyczerpaniu limitu w okresie (R18-RC3): próba wysłania albo nagrania nie wysyła nic; w kompozytorze pojawia się `composer-limit-notice` [`subscription-limit-reached`], szkic zostaje w polu, pole, „Wyślij”, mikrofon, tryb, temat i „Przetłumacz” są zablokowane; historia zostaje do czytania. Tak samo dla planu miesięcznego i rocznego;
+  - przed limitem i progiem: bez zmian, bez licznika i bez ostrzeżeń.
+- **`composer-limit-notice` (`limit-notice`):** wariant `subscription-limit-reached` zamiast `personal-exhausted`; siatka na mac-wide `auto 1fr auto` (przycisk po prawej), na telefonie `auto 1fr` (przycisk pod tekstem).
+- **`composer-limit-notice-text`:** nowa treść „**Limit rozmów w tym okresie został wykorzystany.** Odnowi się {data}.” (data z danych, format języka).
+- **Wiersz pod polem (`composer-status`):** tylko licznik znaków (`composer-char-counter`), gdy pole ma tekst.
+- **Strona WWW:** sekcja `landing-pricing` (`#pricing`) między „Jak zacząć” a „Pobierz” (bez zmian względem R18-RC2): bez czasu rozmów, okresu próbnego i kwot.
+
+### Decyzje wizualne i uzasadnienie (R18-RC3)
+
+- **Komunikat o limicie w tym samym miejscu i tej samej formie co dotychczasowe komunikaty o niedostępnej rozmowie (pierwszy element kompozytora).** Uczeń widzi przyczynę dokładnie tam, gdzie próbował pisać; spójność z limitem usługi oznacza jeden wzorzec do nauczenia i jedną implementację z wariantami.
+- **Jedno zdanie bezosobowe i data jako główna informacja („Limit rozmów w tym okresie został wykorzystany. Odnowi się 8 stycznia 2027.”).** Brief podał „Wykorzystałeś…” jako przykład; forma męska byłaby błędna dla Anny i 30 języków z rodzajem, a forma bezosobowa brzmi spokojnie i nie obwinia. Data w `<time>` z `white-space:nowrap`, żeby „8 stycznia 2027” nigdy nie łamało się w środku.
+- **Ikona kalendarza z ptaszkiem zamiast księżyca.** Księżyc oznaczał „o północy”; teraz odnowienie następuje w konkretnym dniu, a ptaszek mówi „to wróci samo”, bez wykrzyknika i koloru ostrzegawczego (bez poczucia kary).
+- **„Zarządzaj subskrypcją” jako cichy przycisk obrysowany (jak w profilu), nie złoty.** To jedyna aktywna akcja w zablokowanym kompozytorze, ale nie zachęta do zakupu; złoto w tej aplikacji oznacza akcję główną. Na telefonie przycisk przechodzi pod tekst (wyrównany do tekstu, nie do ikony), żeby zdanie nie łamało się na 3-4 krótkie wiersze.
+- **Szkic zostaje w polu (tylko do odczytu, „Wyczyść” działa).** Uczeń nie traci napisanej wiadomości i może ją skopiować; wzorzec znany z limitu usługi.
+- **Profil: wiersz „Limit rozmów odnowi się {data}” z małym złotobrązowym kalendarzem, pogrubiony 600, pod datą odnowienia planu.** Dwie daty o różnym znaczeniu (opłata planu i odnowienie limitu) są rozróżnione ikoną i wagą, bez dodatkowej etykiety; wiersz pojawia się tylko po wyczerpaniu limitu.
+- **Ekran subskrypcji bez noty o czasie rozmowy.** Nie obiecujemy czasu, którego koszt zależy od sposobu rozmowy; lista trzech korzyści kończy część wartości, a karta oferty zostaje w tym samym miejscu (mac-wide bez przewijania).
+- **Cena miesięczna planu rocznego i procent oszczędności jako dane.** Widok ich nie wylicza; zaokrąglenie ustala źródło danych (brief: 6,08, nie 6,09).
+- **Ruch:** bez nowych animacji (komunikat jest stanem po odpowiedzi serwera, nie wydarzeniem do celebrowania); przycisk „Zarządzaj subskrypcją”: zmiana obrysu i tła 150 ms przy najechaniu, fokus bez animacji; `mode=capture` statyczny.
+
+## Zmiany względem R18-RC2
+
+| Rodzaj | Zmiana |
+| --- | --- |
+| stany usunięte | `chat-time-unknown`, `chat-time-low`, `chat-time-exhausted`, `training-time-exhausted` (w R18-RC2 bez zmian względem R17-RC1) |
+| stany dodane | `chat-subscription-limit-reached`, `training-subscription-limit-reached` |
+| `id_migrations` | `[]` → 2 wpisy (`chat-time-exhausted` → `chat-subscription-limit-reached`, `training-time-exhausted` → `training-subscription-limit-reached`) |
+| komponenty | usunięty `time-left-indicator`; `limit-notice`: `personal-exhausted` → `subscription-limit-reached`; `subscription-status`: nowy wariant `subscribed-limit-reached`; katalog 53 → 52 wpisy, sekcja 11 „Limit rozmów” |
+| elementy usunięte | `subscription-daily-note` („Subskrypcja obejmuje do 2 h rozmowy dziennie.”), `composer-time-left`, `composer-time-announcement` |
+| elementy dodane | `composer-limit-notice-date`, `composer-limit-notice-manage` (interakcja `limit-notice-manage-press`), `learner-subscription-limit` |
+| ceny (fixture) | roczne: PLN 199,00 → 229,99 zł (16,59 → 19,17 zł/mies., 44% → 36%); USD $59.99 → $73.00 ($5.00 → $6.08, 49% → 39%); EUR 59,99 → 73,00 € (5,00 → 6,08 €, 49% → 39%); JPY ¥7,500 → ¥9,790 (¥625 → ¥816, 47% → 37%); miesięczne bez zmian poza JPY ¥1,200 → ¥1,300 (wg briefu). Nowe pola `yearly.perMonthDisplay` i `yearly.savingsPercent`; widok nie liczy już tych wartości |
+| dane | pole `timeLeft` usunięte; limit usługi `chatLimit: "service"`; subskrybent: `access.limitReached`, `access.limitRenews` |
+| bez zmian | ekran subskrypcji poza notą i cenami, `chat-reply-free-start`, `chat-profile-popover`, strona WWW (wszystkie ID, sekcja „Cena”), pozostałe ekrany |
+
+## Do wiadomości Lidera (nie blokowały pracy)
+
+1. **`chat-service-unavailable` (wspólny limit usługi) zostaje bez zmian** - ma słowa „dziś” i „jutro”, ale nie dotyczy limitu ucznia ani subskrypcji; brief go nie wymienia. Wyszukiwane słowa „2 h”, „godzin”, „dziennie”, „Zostało” w nim nie występują.
+2. **`chat-time-unknown` usunięty razem z licznikiem** - nie był wymieniony w briefie, ale pokazywał wyłącznie nieznaną wartość licznika; bez licznika jego widok byłby identyczny z `chat-composer`.
+3. **Trening:** `training-time-exhausted` zastąpiony `training-subscription-limit-reached` (ten sam komunikat), bo stary tekst mówił o czasie na dobę.
+4. **Treść komunikatu bezosobowa** („został wykorzystany”) zamiast przykładu z briefu „Wykorzystałeś…”, z powodu rodzaju gramatycznego ucznia.
+5. **Zaokrąglenie ceny miesięcznej planu rocznego:** wartości z briefu (19,17 zł, $6.08, 6,08 €) są zaokrągleniem zwykłym; reguła z R18-RC1 („w górę”) dałaby $6.09. Prototyp pokazuje dane; regułę liczenia ustala źródło danych (aplikacja albo serwer). Dla JPY przyjąłem ¥816 (9790 / 12 = 815,83).
+6. **Strona WWW: „Jak zacząć” i „Pobierz” nadal opisują plik DMG** i zdanie „aplikacja nie jest jeszcze w App Store”, a „Cena” odsyła do App Store - poza zakresem briefów 019-021, bez zmian.
+
+---
+
+## Poprzedni kandydat: R18-RC2 (względem R17-RC1, baza designu R18-RC3) - subskrypcja bez okresu próbnego, darmowy start bez liczników, cena na stronie
+
+### Stany dodane względem R17-RC1 (14; manifest: 102 → 116 wpisów)
+
+| `state_id` | ekran (`data-screen-id`) | co pokazuje |
+| --- | --- | --- |
+| `subscription-loading` | `subscription` | wczytywanie cen: szkielet dwóch planów i przycisku (`role="status"`) |
+| `subscription-ready` | `subscription` | ceny gotowe (PLN), plan roczny wybrany; ekran po progu darmowego startu: „Za Tobą pierwsze rozmowy z wielkimi postaciami”, „Wybierz plan, żeby rozmawiać dalej…”, „Historia rozmów”, „Subskrybuj” |
+| `subscription-ready-usd` / `-eur` / `-jpy` | `subscription` | te same plany w USD, EUR i JPY |
+| `subscription-purchasing` | `subscription` | zakup w toku: przycisk zajęty („Czekam na App Store…”), plany i przywracanie zablokowane |
+| `subscription-pending` | `subscription` | czeka na zgodę (Ask to Buy) albo potwierdzenie płatności |
+| `subscription-store-error` | `subscription` | błąd sklepu z „Spróbuj ponownie” zamiast planów |
+| `subscription-cancelled` | `subscription` | uczeń anulował w arkuszu Apple: jak `ready`, bez komunikatu |
+| `subscription-success` | `subscription` | „Gotowe, możesz rozmawiać dalej”, „{Plan} jest aktywny. Odnawia się {data}. …”, „Wróć do rozmowy” |
+| `subscription-restoring` | `subscription` | przywracanie w toku |
+| `subscription-restore-nothing` | `subscription` | „Nie znaleźliśmy subskrypcji” nad planami |
+| `subscription-unavailable-country` | `subscription` | kraj bez sprzedaży po progu: informacja, że subskrypcji jeszcze tam nie ma; bez cen, zakupu, „Przywróć zakupy” i warunków Apple; „Historia rozmów” |
+| `chat-reply-free-start` | `chat-reply` | **nowy w R18-RC2.** Rozmowa w czasie darmowego startu: wygląda jak zwykła rozmowa (jak `chat-reply-plain`), bez „Zostało dziś”, bez licznika i bez wzmianki o opłacie. Dane: darmowy start z osiągniętym progiem (widok przed progiem i po nim jest identyczny); w podglądzie próba wysłania albo nagrania otwiera `subscription-ready`. Cel docelowy „Historia rozmów” |
+
+### Stan zmieniony względem R17-RC1
+
+- **`chat-profile-popover`:** fixture `access: subscribed` (plan roczny, odnowienie 21 grudnia 2027); pod polami profilu sekcja `learner-subscription-status`: „Subskrypcja”, „Plan roczny”, „Odnawia się {data}”, „Zarządzaj subskrypcją”. Pozostałe elementy bez zmian. Profil ucznia bez subskrypcji (darmowy start) nie ma tej sekcji i wygląda jak w R17-RC1.
+- Pozostałe 101 stanów R17-RC1: DOM powierzchni capture identyczny (porównanie z R18-RC1, które było identyczne z R17-RC1; Raport kontroli). Stany bez danych `access` (np. `chat-idle`, `chat-time-low`, `chat-time-exhausted`) przedstawiają subskrybenta: limit dzienny i „Zostało dziś” dotyczą tylko subskrybentów, bez zmian.
+
+### Komponenty dodane względem R17-RC1 (katalog: 46 → 53 wpisy)
+
+`subscription-screen`, `subscription-hero`, `plan-option`, `subscription-terms`, `store-status-notice`, `subscription-status` (tylko wariant `subscribed`), `landing-pricing`.
+
+### ID dodane względem R17-RC1
+
+| `element_id` | `component_id` [wariant] | Rola, nazwa dostępna | `action` (`data-interaction-id`) | `expected_effect` |
+| --- | --- | --- | --- | --- |
+| `subscription-screen` | `subscription-screen` [`threshold`] | korzeń ekranu, `data-state` = stan sklepu | - | - |
+| `subscription-back-to-history` | `pill-button` | button „Historia rozmów” (ukryty w `success`) | kliknięcie, Enter (`subscription-back-to-history-press`) | powrót do rozmowy (`chat-reply-free-start`): historia do czytania, kompozytor jak zwykle; kolejna próba wysłania albo nagrania otwiera ekran ponownie |
+| `subscription-wordmark` | - | tekst marki | - | - |
+| `subscription-hero`, `subscription-eyebrow`, `subscription-lede`, `subscription-benefits`, `subscription-benefit-1..3`, `subscription-daily-note` | `subscription-hero` | region nazwany h1, tekst, lista korzyści | - | - |
+| `subscription-offer` | - | region „Wybór planu”, `aria-busy` w czasie zakupu/przywracania | - | - |
+| `subscription-plans-loading` | `plan-option` [`loading`] | `role="status"` „Wczytywanie cen z App Store” | - | - |
+| `subscription-plan-group` | `plan-option` | `role="radiogroup"` „Plan subskrypcji” | strzałki | przenosi wybór i fokus na drugi plan |
+| `subscription-plan-yearly`, `subscription-plan-monthly` | `plan-option` [`yearly`/`monthly`; `selected`/`default`] | `role="radio"`, `aria-checked`, nazwa z ceną i okresem (roczny z ceną miesięczną i oszczędnością) | kliknięcie, Spacja, Enter, strzałki (`subscription-plan-select`) | zaznacza plan; warunki pokazują cenę i okres wybranego planu; zablokowane w czasie zakupu, przywracania, oczekiwania |
+| `subscription-plan-saving` | `plan-option` | odznaka „Oszczędzasz {procent}” | - | - |
+| `subscription-purchase` | `primary-cta` [`enabled`/`busy`/`disabled`] | button „Subskrybuj”; `aria-busy` | kliknięcie, Enter, Spacja (`subscription-purchase-press`) | otwiera systemowy arkusz zakupu Apple; przycisk zajęty do wyniku (sukces / oczekuje / błąd / anulowano) |
+| `subscription-purchase-hint` | - | `role="status"` „Dokończ zakup w oknie App Store.” | - | - |
+| `subscription-terms`, `subscription-terms-text` | `subscription-terms` | „{cena}/{okres}, płatne od razu. Odnawia się automatycznie. Zrezygnujesz w każdej chwili w ustawieniach Apple.” | - | - |
+| `subscription-restore` | `pill-button` [`link`; `enabled`/`busy`/`disabled`] | button „Przywróć zakupy” / „Przywracanie…” | kliknięcie, Enter (`subscription-restore-press`) | `AppStore.sync`; wynik: sukces albo „Nie znaleźliśmy subskrypcji” |
+| `subscription-terms-link` | - | link „Warunki korzystania (Apple)” | kliknięcie, Enter (`subscription-terms-link-open`) | otwiera stronę w przeglądarce; aplikacja zostaje na ekranie |
+| `subscription-privacy-link` | - | link „Polityka prywatności” | kliknięcie, Enter (`subscription-privacy-link-open`) | jw. |
+| `subscription-store-notice`, `-title`, `-body` | `store-status-notice` [`error`/`pending`/`info`/`unavailable`] | `role="alert"` (błąd) albo `role="status"` | - | - |
+| `subscription-retry` | `pill-button` | button „Spróbuj ponownie” | kliknięcie, Enter (`subscription-retry-press`) | ponowne pobranie cen: szkielet, potem plany |
+| `subscription-success`, `subscription-success-text` | `store-status-notice` [`success`] | `role="status"`, h1 | - | - |
+| `subscription-success-continue` | `primary-cta` | button „Wróć do rozmowy” | kliknięcie, Enter (`subscription-success-continue-press`) | powrót do rozmowy z aktywnym dostępem (`chat-idle`) |
+| `learner-subscription-status`, `-value`, `-detail` | `subscription-status` [`subscribed`] | tekst w popoverze profilu | - | - |
+| `learner-subscription-manage` | `pill-button` | button „Zarządzaj subskrypcją” | kliknięcie, Enter (`subscription-manage-press`) | otwiera systemowe zarządzanie subskrypcjami Apple; aplikacja zostaje w rozmowie |
+| `landing-pricing`, `landing-pricing-path`, `landing-pricing-step-free`, `landing-pricing-step-plan`, `landing-pricing-note` | `landing-pricing` | region nazwany h2 (kotwica `#pricing`), lista dwóch kroków, nota | - | - |
+
+### Zachowanie zmienione w istniejących elementach (bez zmiany ID)
+
+- **`chat-send`, przycisk nagrywania, wybór trybu i „Zmień temat” w rozmowie:** gdy uczeń korzysta z darmowego startu i serwer zgłosi osiągnięcie progu, próba wysłania wiadomości (także zmiany trybu lub tematu) albo rozpoczęcia nagrania nie wysyła nic i otwiera `subscription-ready`; szkic zostaje w polu. Przed progiem i u subskrybenta zachowanie bez zmian.
+- **`composer-time-left` („Zostało dziś”):** w czasie darmowego startu ukryty; u subskrybenta bez zmian.
+- **Strona WWW:** sekcja `landing-pricing` (`#pricing`) między „Jak zacząć” a „Pobierz”: nadtytuł „Cena”, h2 „Zacznij za darmo, bez karty”, zdanie, dwa kroki („Na start / Poznaj tutorów / Bez karty i bez zakładania konta…”, „Dalej / Plan miesięczny albo roczny / Gdy zechcesz rozmawiać dalej, wybierz plan w App Store. Rezygnacja w każdej chwili w ustawieniach Apple.”), nota o cenie w App Store. Bez liczby godzin, okresu próbnego i kwot. Teksty de/ja/th w fixture (przykłady realistycznej długości).
+
+### Usunięte względem kandydata R18-RC1 (nie istniały w R17-RC1)
+
+| Rodzaj | ID |
+| --- | --- |
+| stany | `chat-free-start`, `chat-free-start-low`, `chat-free-start-ended`, `chat-trial-ending-banner`, `chat-profile-popover-free-start`, `chat-profile-popover-trial`, `subscription-ready-no-trial`, `subscription-free-start-ended` (ten ostatni: ekran po progu jest teraz jedynym wejściem, więc pokrywał się z `subscription-ready`) |
+| komponenty | `free-start-indicator`, `free-start-ended-notice`, `trial-reminder-banner`; warianty `menu`, `free-start-ended` (`subscription-screen`), `free`, `none`, `trial` (`subscription-status`) |
+| elementy | `composer-free-start`, `composer-free-start-plans`, `composer-free-start-ended`, `composer-free-start-ended-text`, `composer-free-start-ended-plans`, `trial-reminder-banner`, `trial-reminder-text`, `trial-reminder-manage`, `trial-reminder-dismiss`, `learner-subscription-meter`, `learner-subscription-see-plans`, `subscription-close`, `subscription-first-charge`, `landing-pricing-step-trial` |
+| interakcje | `free-start-see-plans`, `free-start-ended-see-plans`, `trial-reminder-manage-press`, `trial-reminder-dismiss-press`, `subscription-see-plans-press`, `subscription-close-press` |
+| fixture | `fx-` każdego usuniętego stanu; pola `entry`, `trialEligible`, `trialDays`, `firstCharge` w `sub`; `price` w `access` |
+| teksty | „Wypróbuj 7 dni za darmo”, „7 dni za darmo, potem …”, „Pierwsza opłata …”, „Darmowy start wykorzystany”, „Darmowy start: zostało …”, „Okres próbny kończy się …”, „Okres próbny do …”, „Możesz dalej korzystać z darmowego startu”, na stronie „2 godziny rozmów za darmo”, „7 dni za darmo w App Store” |
+
+### Zmienione względem kandydata R18-RC1 (ID zachowane)
+
+- `subscription-ready`: teraz ekran po progu (wcześniej wariant z menu); „Historia rozmów” zamiast „Zamknij”; nagłówek „Za Tobą pierwsze rozmowy z wielkimi postaciami”, zdanie „Wybierz plan, żeby rozmawiać dalej. Twoje rozmowy są zapisane i czekają w historii.”, nadtytuł „Subskrypcja Timeless Talks”.
+- Wszystkie stany `subscription-*`: przycisk „Subskrybuj”, warunki „{cena}/{okres}, płatne od razu. …”, bez daty pierwszej opłaty; `pending`: „Możesz w tym czasie czytać historię rozmów.”; `unavailable-country`: „Gdy subskrypcja pojawi się w Twoim kraju, zobaczysz tu plany i ceny. Historia rozmów zostaje do przeczytania.”, zdanie pod tytułem „Twoje rozmowy są zapisane w historii.”; `success`: data odnowienia zamiast końca okresu próbnego.
+- `subscription-back-to-history`: cel `chat-reply-free-start` (było `chat-free-start-ended`).
+- `landing-pricing-step-free`: „Poznaj tutorów” zamiast „2 godziny rozmów za darmo”; `landing-pricing-step-plan`: nowe zdanie; siatka dwóch kart.
+
+### Decyzje wizualne i uzasadnienie (R18-RC2)
+
+- **Ekran po progu mówi o tym, co uczeń już przeżył, nie o tym, co stracił.** „Za Tobą pierwsze rozmowy z wielkimi postaciami” zamiast „Darmowy start wykorzystany”: uczeń zna wartość, więc ekran ją przypomina i spokojnie prosi o decyzję; forma bezosobowa nie wymaga rodzaju gramatycznego ucznia (Anna, „Rozmawiałeś” byłoby błędne) i lokalizuje się naturalnie.
+- **Nadtytuł neutralny („Subskrypcja Timeless Talks”), bez słowa „wykorzystany”, bez licznika i bez daty.** Brak fałszywej pilności i poczucia kary (brief).
+- **„Historia rozmów” zawsze w lewym górnym rogu, poza `success`.** Wyjście jest jawne i zawsze w tym samym miejscu; po zakupie jest jedna jasna akcja „Wróć do rozmowy”.
+- **Rozmowa w czasie darmowego startu identyczna ze zwykłą, bez pustego miejsca po wskaźniku.** Uczeń ma poznać aplikację bez myślenia o opłacie; wiersz pod polem pokazuje tylko podpowiedź.
+- **Próg wykrywany przy próbie wysłania, szkic zostaje w polu.** Uczeń nie traci napisanej wiadomości; po subskrypcji wysyła ją jednym kliknięciem.
+- **Jeden przycisk „Subskrybuj” i jedno zdanie warunków z „płatne od razu” bezpośrednio pod nim.** Cena, moment opłaty, odnowienie i rezygnacja są widoczne przed kliknięciem (UE, Apple 3.1.2); bez drugiego akapitu z datą, bo opłata jest od razu.
+- **Strona: dwa kroki zamiast trzech, plan wyróżniony ciepłym tłem.** Ścieżka jest teraz prostsza (start za darmo → plan, gdy zechcesz), więc dwie karty o maks. 880 px czytają się jednym spojrzeniem; liczby godzin i okresu próbnego nie ma, bo próg zależy od kosztu rozmów.
+- **Ruch bez zmian względem R18-RC1** (zaznaczenie planu, szkielet, potwierdzenie, wskaźnik zajętości; wyłączone przy `prefers-reduced-motion` i w `mode=capture`).
+
+### Do wiadomości Lidera (nie blokowały pracy)
+
+1. **Strona WWW: „Jak zacząć” i „Pobierz” nadal opisują plik DMG i zdanie „aplikacja nie jest jeszcze w App Store”**, a „Cena” odsyła do App Store - poza zakresem briefu 020, bez zmian (jak w R18-RC1).
+2. **Trening wymowy w czasie darmowego startu** stosuje tę samą regułę (bez „Zostało dziś”, nagranie po progu otwiera ekran subskrypcji); osobnego stanu nie dodałem (prototyp minimalny).
+3. **JPY:** ¥1,200 / ¥7,500 to przykładowy próg Apple; prawdziwe kwoty przyjdą ze StoreKit.
+
+---
+
+## Poprzedni kandydat: R18-RC1 (względem R17-RC1, nieprzyjęty) - subskrypcja, darmowy start, cena na stronie
+
+### Dodane stany (21; manifest: 102 → 123 wpisy)
+
+| `state_id` | ekran (`data-screen-id`) | co pokazuje |
+| --- | --- | --- |
+| `subscription-loading` | `subscription` | wczytywanie cen ze sklepu: szkielet dwóch planów i przycisku (`role="status"`) |
+| `subscription-ready` | `subscription` | otwarty z profilu: plany PLN, okres próbny przysługuje, plan roczny wybrany, „Zamknij” |
+| `subscription-ready-no-trial` | `subscription` | okres próbny wykorzystany na tym Apple ID: „Subskrybuj”, warunki bez wzmianki o 7 dniach, pierwsza opłata dziś |
+| `subscription-free-start-ended` | `subscription` | otwarty automatycznie po końcu darmowego startu: nadtytuł „Darmowy start wykorzystany”, „Historia rozmów” zamiast „Zamknij” |
+| `subscription-ready-usd` / `-eur` / `-jpy` | `subscription` | te same plany w USD, EUR i JPY (kontrola długości i formatu cen) |
+| `subscription-purchasing` | `subscription` | zakup w toku: przycisk zajęty („Czekam na App Store…”), plany i przywracanie zablokowane, „Dokończ zakup w oknie App Store.” Systemowy arkusz Apple jest poza aplikacją i poza powierzchnią capture |
+| `subscription-pending` | `subscription` | czeka na zgodę (Ask to Buy) albo potwierdzenie płatności: komunikat, przycisk nieaktywny „Czeka na zatwierdzenie” |
+| `subscription-store-error` | `subscription` | błąd sklepu (cen nie udało się pobrać): komunikat z „Spróbuj ponownie” zamiast planów |
+| `subscription-cancelled` | `subscription` | uczeń anulował w arkuszu Apple: widok jak `subscription-ready`, bez komunikatu błędu (`data-state="cancelled"`) |
+| `subscription-success` | `subscription` | potwierdzenie: „Gotowe, możesz rozmawiać dalej”, data końca okresu próbnego, zapowiedź przypomnienia, „Wróć do rozmowy” |
+| `subscription-restoring` | `subscription` | przywracanie w toku: „Przywracanie…”, zakup zablokowany |
+| `subscription-restore-nothing` | `subscription` | nic do przywrócenia: komunikat informacyjny nad planami, plany dostępne |
+| `subscription-unavailable-country` | `subscription` | kraj bez sprzedaży: komunikat, darmowy start działa; bez cen, bez przycisku zakupu, bez „Przywróć zakupy” i warunków Apple |
+| `chat-free-start` | `chat-composer` | darmowy start w toku: „Darmowy start: zostało 1 h 12 min” z pierścieniem postępu w miejscu „Zostało dziś” |
+| `chat-free-start-low` | `chat-composer` | mało darmowego startu (< 15 min): wartość w kolorze ostrzeżenia, link „Zobacz plany”, komunikat dla czytnika ekranu |
+| `chat-free-start-ended` | `chat-reply` | powrót do historii po końcu darmowego startu: historia do czytania, kompozytor zastąpiony komunikatem z „Zobacz plany” |
+| `chat-trial-ending-banner` | `chat-composer` | ostatnie 2 dni okresu próbnego: baner „Okres próbny kończy się {data}. Potem {cena}/{okres}.”, „Zarządzaj subskrypcją”, ukrycie do jutra |
+| `chat-profile-popover-free-start` | `chat-profile-popover` | profil: darmowy start, pozostały czas z paskiem, „Zobacz plany” |
+| `chat-profile-popover-trial` | `chat-profile-popover` | profil: plan roczny, „Okres próbny do {data}”, „Zarządzaj subskrypcją” |
+
+### Zmieniony stan
+
+- **`chat-profile-popover`:** fixture dostaje `access: subscribed` (plan roczny, odnowienie 21 grudnia 2027); w popoverze pod polami profilu pojawia się sekcja `learner-subscription-status` z „Odnawia się {data}” i „Zarządzaj subskrypcją”. Pozostałe elementy, ich ID i położenie bez zmian. Pozostałe 101 dotychczasowych stanów nie ma pola `access` i renderuje się identycznie jak w R17-RC1 (sprawdzone hashem DOM, Raport kontroli).
+
+### Dodane komponenty (katalog: 10 wpisów)
+
+`subscription-screen`, `subscription-hero`, `plan-option`, `subscription-terms`, `store-status-notice`, `free-start-indicator`, `free-start-ended-notice`, `trial-reminder-banner`, `subscription-status`, `landing-pricing`.
+
+### Dodane ID
+
+| `element_id` | `component_id` [wariant] | Rola, nazwa dostępna | `action` (`data-interaction-id`) | `expected_effect` |
+| --- | --- | --- | --- | --- |
+| `subscription-screen` | `subscription-screen` [`menu` / `free-start-ended`] | korzeń ekranu, `data-state` = stan sklepu | - | - |
+| `subscription-close` | `pill-button` | button „Zamknij” | kliknięcie, Enter (`subscription-close-press`) | zamyka ekran, powrót do rozmowy (`chat-free-start`) |
+| `subscription-back-to-history` | `pill-button` | button „Historia rozmów” | kliknięcie, Enter (`subscription-back-to-history-press`) | powrót do historii rozmów tylko do czytania (`chat-free-start-ended`) |
+| `subscription-wordmark` | - | tekst marki | - | - |
+| `subscription-hero` | `subscription-hero` | region nazwany h1 | - | - |
+| `subscription-eyebrow`, `subscription-lede`, `subscription-benefits`, `subscription-benefit-1..3`, `subscription-daily-note` | `subscription-hero` | tekst, lista korzyści | - | - |
+| `subscription-offer` | - | region „Wybór planu”, `aria-busy` w czasie zakupu/przywracania | - | - |
+| `subscription-plans-loading` | `plan-option` [`loading`] | `role="status"` „Wczytywanie cen z App Store” | - | - |
+| `subscription-plan-group` | `plan-option` | `role="radiogroup"` „Plan subskrypcji” | strzałki | przenosi wybór i fokus na drugi plan |
+| `subscription-plan-yearly`, `subscription-plan-monthly` | `plan-option` [`yearly` / `monthly`; `selected` / `default`] | `role="radio"`, `aria-checked`; nazwa z ceną i okresem, roczny także z ceną miesięczną i oszczędnością | kliknięcie, Spacja, Enter, strzałki (`subscription-plan-select`) | zaznacza plan; zmienia cenę w warunkach; zablokowane w czasie zakupu, przywracania, oczekiwania |
+| `subscription-plan-saving` | `plan-option` | odznaka „Oszczędzasz {procent}” (część nazwy radia) | - | - |
+| `subscription-purchase` | `primary-cta` [`enabled` / `busy` / `disabled`] | button „Wypróbuj 7 dni za darmo” albo „Subskrybuj”; `aria-busy` | kliknięcie, Enter, Spacja (`subscription-purchase-press`) | otwiera systemowy arkusz zakupu Apple; przycisk zajęty do wyniku (sukces / oczekuje / błąd / anulowano) |
+| `subscription-purchase-hint` | - | `role="status"` „Dokończ zakup w oknie App Store.” | - | - |
+| `subscription-terms`, `subscription-terms-text`, `subscription-first-charge` | `subscription-terms` | tekst warunków i data pierwszej opłaty | - | - |
+| `subscription-restore` | `pill-button` [`link`; `enabled` / `busy` / `disabled`] | button „Przywróć zakupy” / „Przywracanie…” | kliknięcie, Enter (`subscription-restore-press`) | `AppStore.sync`; wynik: sukces albo „Nie znaleźliśmy subskrypcji” |
+| `subscription-terms-link` | - | link „Warunki korzystania (Apple)” → standardowa umowa licencyjna Apple | kliknięcie, Enter (`subscription-terms-link-open`) | otwiera stronę w przeglądarce; aplikacja zostaje na ekranie |
+| `subscription-privacy-link` | - | link „Polityka prywatności” → `https://bialobrzeg.pl/timelesstalks/privacy/` | kliknięcie, Enter (`subscription-privacy-link-open`) | jw. |
+| `subscription-store-notice`, `-title`, `-body` | `store-status-notice` [`error` / `pending` / `info` / `unavailable`] | `role="alert"` (błąd) albo `role="status"` | - | - |
+| `subscription-retry` | `pill-button` | button „Spróbuj ponownie” | kliknięcie, Enter (`subscription-retry-press`) | ponowne pobranie cen: szkielet, potem plany |
+| `subscription-success`, `subscription-success-text` | `store-status-notice` [`success`] | `role="status"`, nagłówek h1 | - | - |
+| `subscription-success-continue` | `primary-cta` | button „Wróć do rozmowy” | kliknięcie, Enter (`subscription-success-continue-press`) | powrót do rozmowy z aktywnym dostępem (`chat-idle`) |
+| `composer-free-start` | `free-start-indicator` [`normal` / `low`] | `role="timer"`, nazwa „Pozostały czas darmowego startu: {czas}” | - | - |
+| `composer-free-start-plans` | `free-start-indicator` [`link`] | button „Zobacz plany” (tylko `low`) | kliknięcie, Enter (`free-start-see-plans`) | otwiera ekran subskrypcji z menu (`subscription-ready`) |
+| `composer-free-start-ended`, `composer-free-start-ended-text` | `free-start-ended-notice` | `role="status"` | - | - |
+| `composer-free-start-ended-plans` | `primary-cta` | button „Zobacz plany” | kliknięcie, Enter (`free-start-ended-see-plans`) | otwiera ekran subskrypcji w wariancie końca darmowego startu |
+| `trial-reminder-banner`, `trial-reminder-text` | `trial-reminder-banner` | `role="region"` „Przypomnienie o pierwszej opłacie” | - | - |
+| `trial-reminder-manage` | `pill-button` | button „Zarządzaj subskrypcją” | kliknięcie, Enter (`trial-reminder-manage-press`) | otwiera systemowe zarządzanie subskrypcjami Apple; aplikacja zostaje w rozmowie |
+| `trial-reminder-dismiss` | `pill-button` [`icon`] | button „Ukryj do jutra” | kliknięcie, Enter (`trial-reminder-dismiss-press`) | baner znika do następnego dnia (zapis lokalny daty ukrycia) |
+| `learner-subscription-status`, `-value`, `-detail`, `-meter` | `subscription-status` [`free` / `none` / `trial` / `subscribed`] | tekst w popoverze profilu | - | - |
+| `learner-subscription-manage` | `pill-button` | button „Zarządzaj subskrypcją” (`trial`, `subscribed`) | kliknięcie, Enter (`subscription-manage-press`) | jak `trial-reminder-manage` |
+| `learner-subscription-see-plans` | `pill-button` | button „Zobacz plany” (`free`, `none`) | kliknięcie, Enter (`subscription-see-plans-press`) | otwiera ekran subskrypcji (`subscription-ready`; przy `none` wariant końca darmowego startu) |
+| `landing-pricing` | `landing-pricing` (nowy) | region nazwany h2; kotwica `id="pricing"` | - | - |
+| `landing-pricing-path`, `landing-pricing-step-free`, `-trial`, `-plan`, `landing-pricing-note` | `landing-pricing` | lista uporządkowana trzech kroków, nota o cenie w App Store | - | - |
+
+### Zmienione (bez zmiany istniejących ID)
+
+- **Ekran rozmowy:** w miejscu `composer-time-left` pokazuje się `composer-free-start`, gdy uczeń korzysta z darmowego startu; po jego końcu kompozytor (pasek trybu i pole) jest zastąpiony `composer-free-start-ended`, przyciski „Przetłumacz” są nieaktywne jak przy wyczerpanym limicie dziennym. Dzienny limit i komunikat `composer-limit-notice` bez zmian i nadal działają dla subskrybentów.
+- **Strona WWW:** nowa sekcja `landing-pricing` (`#pricing`) między „Jak zacząć” a „Pobierz”; style w `style#vt-landing-style` (tylko `@container vtl`), bez zmian skryptu i znaczników składania. Teksty de/ja/th w fixture (przykłady realistycznej długości, nie tłumaczenie do publikacji). Link w nawigacji nie został dodany (zob. niżej).
+- **Podgląd (chrom):** nowy komunikat `vtToast` w pasku dla akcji zewnętrznych (zarządzanie subskrypcją, linki prawne).
+- `assets/fixtures.json`: 21 nowych fixture `fx-<state_id>`, pole `access` w `fx-chat-profile-popover`, 13 nowych kluczy w `fx-landing-de/ja/th`.
+
+### Decyzje wizualne i uzasadnienie
+
+- **Ekran planów jako pełna powierzchnia z dwiema kolumnami (wartość po lewej, oferta po prawej) zamiast arkusza nad rozmową.** Gdy darmowy start się kończy, to jest jedyne sensowne następne działanie; pełny ekran daje miejsce na cenę i warunki bez drobnego druku, a na telefonie układa się w jedną kolumnę bez przewijania w bok.
+- **Portrety pięciu tutorów i tytuł krojem znaku (Instrument Serif).** Wartością są rozmowy z postaciami; twarze mówią to szybciej niż lista funkcji, a ten sam krój co znak TIMELESS TALKS sprawia, że ekran należy do aplikacji, nie do sklepu.
+- **Plan roczny pierwszy i wybrany domyślnie, z ceną miesięczną i odznaką oszczędności; cena miesięczna zaokrąglana w górę, oszczędność w dół.** Uczeń porównuje plany jednym spojrzeniem, a liczby nigdy nie przesadzają na korzyść droższego planu (uczciwość, wymóg briefu „bez ciemnych wzorców”). Ceny, waluta i format pochodzą ze sklepu (fixture), wyliczenia z liczb, nie z tekstu.
+- **Warunki bezpośrednio pod przyciskiem, tą samą wielkością co reszta treści karty, data pierwszej opłaty pogrubiona.** Cena po okresie próbnym, automatyczne odnowienie i sposób rezygnacji są czytelne przed kliknięciem (UE, Apple 3.1.2); kontrast 7:1 i więcej.
+- **„Zamknij” zawsze w tym samym miejscu, pełnym przyciskiem z etykietą; bez liczników, bez wyszarzonego „X”.** Zamknięcie nie jest ukryte; po końcu darmowego startu ta sama pozycja prowadzi do „Historia rozmów”, bo zamknięcie bez planu nie ma dokąd wrócić poza historią.
+- **„Subskrypcja obejmuje do 2 h rozmowy dziennie” w części wartości.** Dzienny limit obowiązuje też subskrybentów (wymaganie); zatajenie go byłoby mylące. Wartość z danych (`SUB_DAILY_LIMIT_MIN`).
+- **Zakup w toku bez własnej imitacji okna Apple.** Aplikacja pokazuje tylko zajęty przycisk i krótką wskazówkę; systemowy arkusz Apple rysuje macOS nad oknem, poza powierzchnią capture - prototyp nie podrabia cudzego interfejsu, a porównanie aplikacji z prototypem dotyczy tylko UI aplikacji.
+- **Wskaźnik darmowego startu w miejscu „Zostało dziś”, z małym pierścieniem postępu.** Uczeń widzi zasób tam, gdzie pisze; ostrzeżenie (kolor, pogrubienie, „Zobacz plany”) dopiero poniżej 15 min, żeby nie naciskać przez całe 2 godziny.
+- **Koniec darmowego startu: komunikat w kompozytorze z jedną złotą akcją, historia nietknięta.** Brief: historia zostaje do czytania. Zamiast martwego, wyszarzonego pola - jasne zdanie, co się stało i co dalej.
+- **Baner przed pierwszą opłatą: ciepły, jasny pas nad rozmową z ikoną kalendarza, „Zarządzaj subskrypcją” jako przycisk drugorzędny, ukrycie ikoną 44 pt.** Informuje spokojnie (nie kolorem błędu), a rezygnacja jest jednym kliknięciem (wymóg UE).
+- **Sekcja „Cena” na stronie jako trzy kroki z łącznikami (2 h za darmo → 7 dni w App Store → plan).** Odwiedzający od razu widzi, że zaczyna bez karty i kiedy zaczyna płacić; brak kwot jest wyjaśniony zdaniem, nie przemilczany. Ostatni krok wyróżniony ciepłym tłem jak karta kontaktu.
+- **Ruch:** zaznaczenie planu (kropka radia skaluje się 200 ms, obramowanie i poświata 180 ms), szkielet cen z łagodnym połyskiem, wejście potwierdzenia (450 ms), obrót wskaźnika zajętości; wszystko wyłączone przy `prefers-reduced-motion`, a w `mode=capture` zatrzymane w klatce.
+
+### Do potwierdzenia przez Lidera (nie blokowały pracy)
+
+1. **Wskaźnik darmowego startu zastępuje „Zostało dziś” w czasie darmowego startu.** Darmowy start (2 h jednorazowo) zawsze kończy się nie później niż dzienny limit urządzenia (2 h na dobę), więc pozostały darmowy czas jest zawsze mniejszą, wiążącą wartością; pokazanie obu liczb naraz myliłoby ucznia. Dzienny limit pozostaje osobnym, istniejącym komunikatem (`composer-limit-notice`, „Zostało dziś”) dla subskrybentów. Wyjątek: limit IP / globalny (`chat-service-unavailable`) działa jak dotąd.
+2. **Strona WWW sekcji „Jak zacząć” i „Pobierz” nadal opisuje instalację z pliku DMG i zdanie „aplikacja nie jest jeszcze w App Store”**, a nowa sekcja „Cena” mówi o okresie próbnym w App Store. Poza zakresem briefu - nie zmieniałem; przed publikacją razem z wydaniem App Store te sekcje wymagają osobnej decyzji.
+3. **Link „Cena” w nawigacji strony nie został dodany** (na mac-wide de/ja nawigacja ma już cztery linki obok języka i „Pobierz”); sekcja ma kotwicę `#pricing` do linków z App Store lub innych stron.
+4. **JPY:** fixture ¥1,200 / ¥7,500 jako przykładowy próg Apple najbliższy 7,99 / 47,99 USD; prawdziwe kwoty przyjdą ze StoreKit.
+
+---
+
+## Poprzednia rewizja: R17-RC1 (baza)
+
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (zaakceptowana) · **Status:** zaakceptowana, baza R18-RC1.
 - **Brief:** `VT-DESIGNER-BRIEF-018` - kontakt na stronie produktu (Support URL w App Store); decyzja Użytkownika 2026-12-20: adres wsparcia `support@bialobrzeg.pl`. Bramka pytań: brak pytań.
 - **`id_migrations`:** `[]`. Usuniętych ID: brak. Zmienionej semantyki ID: brak.
 

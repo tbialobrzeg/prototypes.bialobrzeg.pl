@@ -1,34 +1,154 @@
-# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1
+# VirtualTutor V4 (Timeless Talks) - prototyp VT-VIRTUALTUTOR-PROTOTYPE-R18-RC3
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
-- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (zaakceptowana).
-- **Brief:** `VT-DESIGNER-BRIEF-018` - kontakt na stronie produktu (strona jest Support URL w App Store); adres wsparcia `support@bialobrzeg.pl` (decyzja Użytkownika 2026-12-20).
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R18-RC3` (ta sama w `prototype-manifest.json → revision_id`, `index.html`, `catalog.html`, `responsive-spec.md` i `changelog.md`).
+- **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` (zaakceptowana). Baza designu: kandydat `VT-VIRTUALTUTOR-PROTOTYPE-R18-RC2` (projekt przyjęty przez Użytkownika z poprawkami z briefu 021).
+- **Brief:** `VT-DESIGNER-BRIEF-021` - subskrypcja bez obietnicy czasu rozmowy; limit subskrybenta liczony przez serwer w okresie miesięcznym od daty zakupu (także w planie rocznym); bez liczników i ostrzeżeń; po wyczerpaniu limitu spokojna informacja z datą odnowienia; nowe ceny roczne jako dane.
 - **Standard:** minimalny manifest v3; paczka: 8 plików standardu + `assets/` (`fixtures.json`, `voice_help/*.png`, `tutors/*.webp`), razem 22 pliki.
 - **Status:** kandydat do odbioru, niezaakceptowany.
-- **Zakres R17-RC1:** wyłącznie blok `vt-landing`: nowa sekcja `landing-contact` (`#contact`) po sekcji Prywatność, przed stopką; link „Kontakt” w `landing-nav`; adres w `landing-footer`; przycisk kopiowania w `script#vt-landing-script`; teksty de/ja/th w fixture. Ekrany aplikacji, ich stany, komponenty i ID bez zmian. Szczegóły: `changelog.md` (R17-RC1), `responsive-spec.md` (§5.20 i sekcja R17-RC1), katalog: wpis `landing-contact`, zmienione `landing-nav`, `landing-footer`.
+- **Zakres R18-RC3 (względem R17-RC1):** wszystko z R18-RC2 (ekran `subscription` po progu darmowego startu, `chat-reply-free-start`, sekcja subskrypcji w profilu, `landing-pricing`) oraz: usunięty wskaźnik pozostałego czasu i 4 stany limitu na dobę, nowe `chat-subscription-limit-reached` i `training-subscription-limit-reached` (komunikat w kompozytorze z datą odnowienia i „Zarządzaj subskrypcją”), wiersz „Limit rozmów odnowi się {data}” w profilu, ekran subskrypcji bez noty o czasie rozmowy, ceny roczne, cena miesięczna planu rocznego i „Oszczędzasz X%” z danych. 114 wpisów `states[]`, 52 wpisy katalogu, `id_migrations`: 2 wpisy. Szczegóły: `changelog.md` (sekcje „R18-RC3” i „Zmiany względem R18-RC2”), `responsive-spec.md` (§5.19, §5.25, sekcja R18-RC3).
 
 ## Uruchomienie podglądu
 
-`python3 -m http.server 8765 --bind 127.0.0.1` w katalogu `prototype/`, potem `http://127.0.0.1:8765/index.html` i przełącznik widoku „Strona WWW”. Wybór języka na stronie przełącza wersję (pl, de, ja, th); dla pozostałych 27 języków podgląd pokazuje adres, pod który prowadzi link. Nie przez `file://`.
+`python3 -m http.server 8765 --bind 127.0.0.1` w katalogu `prototype/`, potem `http://127.0.0.1:8765/index.html`. Subskrypcja: na liście ekranów stany `subscription-*`, `chat-reply-free-start` (darmowy start), `chat-profile-popover` (subskrybent), `chat-subscription-limit-reached` i `training-subscription-limit-reached` (limit subskrybenta wyczerpany). Strona WWW: przełącznik widoku „Strona WWW”; wybór języka na stronie przełącza wersję (pl, de, ja, th). Nie przez `file://`.
 
-Zrzut całej strony w `mode=capture`: powierzchnia ma rozmiar targetu, a strona przewija się wewnątrz niej - wyższe okno nie pokaże dalszych sekcji; trzeba rozwinąć `[data-testid="landing-host"]` (`height:auto; overflow:visible`).
+W podglądzie: w `chat-subscription-limit-reached` pole ze szkicem, „Wyślij”, mikrofon, tryb, temat i „Przetłumacz” są zablokowane; „Zarządzaj subskrypcją” pokazuje komunikat w pasku podglądu i zapisuje `data-prototype-last-action="open:apple-manage-subscriptions"`; pigułka profilu otwiera popover z wierszem „Limit rozmów odnowi się 8 stycznia 2027”. W `chat-reply-free-start` próba wysłania albo nagrania otwiera `subscription-ready`. Ekran subskrypcji: wybór planu (klik, strzałki), „Subskrybuj” → zakup w toku (1,6 s) → potwierdzenie → „Wróć do rozmowy”; „Przywróć zakupy” → przywracanie (1,4 s) → „Nie znaleźliśmy subskrypcji”; „Spróbuj ponownie” po błędzie sklepu → wczytywanie → plany; „Historia rozmów” → `chat-reply-free-start`.
 
-Adresy stanów: `index.html?mode=capture&state=<landing-default|landing-de|landing-ja|landing-th>&target=<target_id>`; otwarta lista języków: dodatkowo `&capture_scenario=landing-language-menu-open`.
+Zrzut całej strony w `mode=capture`: powierzchnia ma rozmiar targetu, a strona przewija się wewnątrz niej; trzeba rozwinąć `[data-testid="landing-host"]` (`height:auto; overflow:visible`). Ekran subskrypcji na telefonach przewija się w pionie wewnątrz `.vts-host` (zob. `responsive-spec.md` §5.25).
+
+Adresy stanów: `index.html?mode=capture&state=<state_id>&target=<target_id>`; otwarta lista języków strony: dodatkowo `&capture_scenario=landing-language-menu-open`.
 
 ## Publikacja wersji językowych
 
-- Bloki do skopiowania: styl `<style id="vt-landing-style">`, fragment `<!-- vt-landing:start -->…<!-- vt-landing:end -->` oraz `<script id="vt-landing-script">` (wstawić przed `</body>`; obsługuje `aria-expanded`, powrót fokusu i strzałki w liście; bez skryptu lista nadal działa jako popover HTML z linkami).
-- Wersja językowa: `<html lang="<tag>">` (albo `lang` na `#vt-landing`), teksty z ARB strony; w przycisku `.vtl-lang-name` autonim, `.vtl-lang-code` kod, `aria-label` = „<Język strony>: <autonim>”; `aria-current="page"` na bieżącej opcji listy; `href` polityki: pl bez kotwicy, pozostałe `#en`. Prototyp robi to w `landingLocalize` (podgląd), produkcja - składanie stron.
-- Adresy wersji: `/timelesstalks/<tag>/`, tag BCP 47 małymi literami: `pt-br`, `pt-pt`, `zh-hans`, `zh-hant`, pozostałe dwuliterowo (`pl`, `de`, `ja`…). Polska wersja ma własny adres `/timelesstalks/pl/`; adres główny `/timelesstalks/` wybiera język przeglądarki (domyślnie en) przy składaniu stron - poza prototypem.
-- Nazwy języków (autonimy) z tego samego źródła co lista języków aplikacji (`UI_LANGUAGES`), m.in. `简体中文`, `繁體中文`.
-- **R17-RC1 - kontakt:** adres `support@bialobrzeg.pl` w HTML fragmentu (link `mailto:` i `data-copy` przycisku) jest stały we wszystkich językach; tłumaczone są: „Kontakt” (link nawigacji i nagłówek), zdanie sekcji, `aria-label` obu linków („Napisz e-mail na adres support@bialobrzeg.pl” - adres zostaje w nazwie), „Kopiuj adres” i „Skopiowano” (obie etykiety są w HTML, skrypt tylko przełącza `data-state`). Kotwica `#contact` jest taka sama we wszystkich wersjach (Support URL może wskazywać `https://bialobrzeg.pl/timelesstalks/#contact`).
+- Bloki do skopiowania: styl `<style id="vt-landing-style">`, fragment `<!-- vt-landing:start -->…<!-- vt-landing:end -->` oraz `<script id="vt-landing-script">` (wstawić przed `</body>`). W R18-RC3 wszystkie trzy bloki są bajt w bajt takie same jak w R18-RC2.
+- Wersja językowa: `<html lang="<tag>">` (albo `lang` na `#vt-landing`), teksty z ARB strony; adresy `/timelesstalks/<tag>/` (tag BCP 47 małymi literami); autonimy z `UI_LANGUAGES`; kontakt `support@bialobrzeg.pl` stały; kotwice `#contact` i `#pricing` takie same we wszystkich wersjach. Szczegóły jak w R17-RC1 i R18-RC2 (sekcje raportów niżej).
+- **Teksty aplikacji R18-RC3 do lokalizacji (31 języków):** „Limit rozmów w tym okresie został wykorzystany.”, „Odnowi się {data}.”, „Zarządzaj subskrypcją”, „Limit rozmów odnowi się {data}”. Data w formacie języka interfejsu (pl: „8 stycznia 2027”); zdania bezosobowe, bez rodzaju gramatycznego ucznia.
 
 ## Otwarte
 
-- **Teksty de/ja/th** (także nowe teksty kontaktu) są przykładami realistycznej długości do kontroli układu, nie tłumaczeniem do publikacji.
-- **Pierwsze otwarcie podglądu - 2 pobrania `index.html` w moim pomiarze** (Chrome 159 headless, lokalny HTTP, także z `Cache-Control: max-age=600` jak na Pages): ramka podglądu pobiera `index.html#mode=capture…` z sieci drugi raz. Tak samo zachowuje się zaakceptowana baza R16-RC3 zmierzona tą samą metodą (jej raport podaje 1). Chrom podglądu nie był zmieniany w tej rewizji (poza komunikatem `mailto:`), więc to nie regresja R17-RC1, ale niezgodność ze standardem do decyzji Lidera; transfer nawet z drugim pobraniem jest w limicie (≈ 0,96 MB). Przy okazji: przed pierwszym renderem przeglądarka żąda adresu `/{{ shellSrc }}` (404, surowy szablon atrybutu `src` ramki) - jak w bazie.
+- **Strona WWW: sekcje „Jak zacząć” i „Pobierz” nadal opisują instalację z pliku DMG i mówią, że aplikacja nie jest jeszcze w App Store**, a sekcja „Cena” odsyła do App Store. Poza zakresem briefów 019-021.
+- **Manifest bez `base_revision`:** brief prosi o `base_revision` w manifeście, ale standard paczki (minimalny manifest v3) wymienia ten klucz wśród pól, których się nie zapisuje; baza R17-RC1 jest w `changelog.md`, tutaj i w komentarzu `index.html`.
+- **Pierwsze otwarcie podglądu - 2 pobrania `index.html`** (ramka podglądu ładuje `index.html#mode=capture…` jako drugi dokument), bez zmian względem zaakceptowanej R17-RC1, R18-RC1 i R18-RC2; chrom podglądu poza zakresem briefu. Transfer także z drugim pobraniem w limicie 3 MB (niżej).
+- **`chat-service-unavailable`** (wspólny limit usługi, „dziś … jutro”) bez zmian - nie dotyczy limitu ucznia.
+- **Zaokrąglenie ceny miesięcznej planu rocznego** pochodzi z danych (brief: $6.08; reguła „w górę” z R18-RC1 dałaby $6.09); JPY ¥816 obliczone jako 9790 / 12 zaokrąglone zwykle. Kwoty JPY są przykładowym progiem Apple.
+- **Obrys przycisku „Zarządzaj subskrypcją”** `#d9cfbd` ma kontrast 1,4:1 z tłem komunikatu - jak wszystkie przyciski obrysowane aplikacji (`learner-subscription-manage`, „Anuluj”); przycisk rozpoznaje się po tekście 16,8:1 i kształcie wypełnienia `#fdfbf7`, fokus 15,8:1.
 
-## Raport kontroli R17-RC1 (2026-12-20)
+## Raport kontroli R18-RC3 (2026-12-21)
+
+Narzędzia: Chrome (Playwright, `/Applications/Google Chrome.app`, headless), serwer `python3 -m http.server --bind 127.0.0.1`; R18-RC2 serwowany równolegle do porównań. Serwery zatrzymane po kontroli.
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki; `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a do pustego katalogu | OK |
+| `prototype-manifest.json` parsuje się, dokładnie pola `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R18-RC3`, `id_migrations` (2 wpisy `state_id`), `targets` (5), `states` (114: 116 z R18-RC2 − 4 + 2); każdy `fixture_id` istnieje w `assets/fixtures.json` (113 fixture, brak osieroconych) | OK |
+| Macierz capture: 113 stanów ekranów × 5 targetów = 565 otwarć `?mode=capture`: jedna nieinteraktywna kotwica `element.product-work-surface`, `data-prototype-ready="true"`, stan zgodny, rozmiar = target, bez przewijania w bok, 0 błędów konsoli (poza 404 `favicon.ico`) | **565/565** |
+| DOM powierzchni capture względem R18-RC2 (111 wspólnych stanów × 5 = 555; z R18-RC2 usunięto przed porównaniem tylko `composer-time-left` i `composer-time-announcement`; strona porównana osobno) | różni się tylko 12 stanów `subscription-*` (nota o czasie usunięta, nowe ceny; `subscription-success` identyczny); wszystkie stany rozmowy i treningu, w tym `chat-service-unavailable` i `chat-profile-popover`, identyczne |
+| Strona WWW: bloki `vt-landing-style`, `vt-landing:start…end`, `vt-landing-script` i fixture `landing-*` względem R18-RC2 | bajt w bajt identyczne (ID, `@container`, brak półpauzy i „beta” bez zmian) |
+| Wyszukanie słów w całej paczce: „2 h”, „godzin”, „dziennie”, „Zostało” | `index.html`, `catalog.html`, `assets/fixtures.json`, `prototype-manifest.json`, `responsive-spec.md`: **0 / 0 / 0 / 0**. Trafienia tylko w dokumentacji historii: `changelog.md` (listy usuniętych tekstów i sekcje poprzednich rewizji) i `README.md` (ten raport, który cytuje szukane słowa, oraz raporty poprzednich rewizji niżej) |
+| Usunięcia w `index.html`: `time-left-indicator`, `composer-time-left`, `composer-time-announcement`, `subscription-daily-note`, `vts-daily`, `personal-exhausted`, `vt-moon`, `timeLeft`, `DAILY_LIMIT`, `chat-time-*`, `training-time-*` | 0 wystąpień poza komentarzem rewizji (lista usuniętych stanów) |
+| Zasoby z innych hostów w `index.html` i `catalog.html`; `noindex` | **0**; linki zewnętrzne jak w R18-RC2 (warunki Apple, polityka prywatności); `noindex` w obu plikach HTML |
+| Kompletność interakcji: elementy interaktywne nowych i zmienionych stanów (`chat-subscription-limit-reached`, `training-subscription-limit-reached`, popover w stanie limitu, ekran subskrypcji) | każdy ma `data-element-id`; nowy przycisk `composer-limit-notice-manage` ma `data-interaction-id="limit-notice-manage-press"` z `action` i `expected_effect` w `changelog.md` i `catalog.html` |
+| Interakcje w podglądzie (kliknięcia w ramce) | `chat-subscription-limit-reached`: komunikat `role="status"`, wariant `subscription-limit-reached`, „Limit rozmów w tym okresie został wykorzystany. Odnowi się 8 stycznia 2027.”, `<time datetime="2027-01-08">`; szkic „We fed the ducks…” w polu; „Wyślij” `disabled`, wymuszone kliknięcie i „Rozpocznij nagrywanie” nie zmieniają stanu ani historii; „Zarządzaj subskrypcją” → `open:apple-manage-subscriptions`, stan bez zmian; popover profilu: „Subskrypcja / Plan roczny / Odnawia się 8 listopada 2027 / Limit rozmów odnowi się 8 stycznia 2027 / Zarządzaj subskrypcją”; `training-subscription-limit-reached`: ten sam komunikat; `chat-idle`: 0 `composer-time-left`, 0 ogłoszeń, 0 komunikatów; `chat-profile-popover`: bez wiersza limitu. Ekran subskrypcji (pełny scenariusz R18-RC2 powtórzony): warunki „229,99 zł/rok, płatne od razu. …”, miesięczny „29,99 zł/miesiąc …”, strzałki, zakup → sukces → `chat-idle`, przywracanie → „Nie znaleźliśmy subskrypcji”, „Historia rozmów” → `chat-reply-free-start` i stamtąd wysłanie/nagranie → `subscription-ready`, ponowienie po błędzie, kraj bez sprzedaży bez zakupu; 0 błędów |
+| Dane cen (nazwa dostępna planu rocznego) | „Plan roczny, 73,00 € na rok, 6,08 € miesięcznie, oszczędzasz 39%”; USD „$73.00 na rok, $6.08 miesięcznie, oszczędzasz 39%”; JPY „¥9,790 na rok, ¥816 miesięcznie, oszczędzasz 37%”, miesięczny „¥1,300 na miesiąc”; PLN „229,99 zł”, „19,17 zł miesięcznie”, „Oszczędzasz 36%” |
+| Dostępność | kolejność Tab w stanie limitu: „Zarządzaj subskrypcją” → pigułka trybu → „Zmień temat” → pole (tylko do odczytu) → „Wyczyść” (jak w `chat-service-unavailable`; pigułka i temat `aria-disabled`); na ekranie subskrypcji bez zmian względem R18-RC2. Kontrast: tekst komunikatu `#1d1a16` na `#f8f4ed` 15,8:1, przycisk 16,8:1, ikona w kole 14,6:1, ikona w profilu `#6b4b16` na `#fdfbf7` 7,7:1, fokus 15,8:1 (obrys przycisku: „Otwarte”); przycisk 177 × 44 px na wszystkich targetach |
+| Geometria komunikatu (`composer-limit-notice`) | mac-wide 70 px (1 linia, przycisk po prawej); iphone-16, pixel-8, galaxy-s20 143 px, iphone-16-pro-max 122 px (przycisk pod tekstem); tekst wydłużony o ok. 40 % (de): mac-wide 2 linie z przyciskiem po prawej, telefony 4 linie, bez wychodzenia poza komunikat i bez przewijania w bok |
+| Wysokość ekranu subskrypcji (`.vts-host` scrollHeight) | mac-wide 900/900 we wszystkich stanach; iphone-16 `ready` 936/852, `pending` 1110, `restore-nothing` 1068; pixel-8 `ready` bez przewijania; galaxy-s20 `ready` 980/800, `pending` 1154, `restore-nothing` 1112, `store-error` 828, `loading` 889; przewijanie w pionie wewnątrz ekranu, nigdy w bok |
+| `catalog.html` (1440 i 360 px): 52 wpisy (53 − `time-left-indicator`), 0 błędów konsoli poza `favicon.ico`, bez przewijania w bok, bez nierozwiniętych `{{ }}`, bez słów „Zostało”, „dziennie”, „godzin”, „2 h” w tekście strony | OK |
+| Pierwsze otwarcie podglądu: pobrania `index.html` | **2** - patrz „Otwarte”; gotowe w ok. 0,38 s lokalnie |
+| Transfer pierwszego otwarcia po gzip (17 plików, każdy raz): `index.html` 1 087 799 B → 369 814 B | **638 638 B ≈ 0,64 MB** (z drugim pobraniem `index.html` ≈ 1,01 MB), limit 3 MB; **≈ 0,80 s** przy 0,8 MB/s (≈ 1,26 s z drugim pobraniem; obliczone) |
+| Przełączanie w podglądzie (mac-wide): 27 przełączeń, 17 różnych stanów (subskrypcja, rozmowa, stan limitu, trening, popover, strona, welcome) listą, strzałkami i zmianą 5 targetów | **0 nowych żądań**, najdłuższe **127 ms** |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `chat-subscription-limit-reached`, mac-wide: historia rozmowy nad kompozytorem; komunikat w jednej linii z ikoną kalendarza, pogrubionym zdaniem, datą i obrysowanym „Zarządzaj subskrypcją” po prawej; szkic w szarym polu, „Wyślij” i mikrofon wygaszone; pod polem tylko licznik znaków.
+- `chat-subscription-limit-reached`, galaxy-s20 i iphone-16: komunikat w 3 liniach, data w całości w ostatniej, przycisk pod tekstem wyrównany do tekstu; kompozytor i szkic widoczne, historia przewijana wyżej.
+- `chat-subscription-limit-reached` z otwartym profilem, mac-wide i galaxy-s20: „Odnawia się 8 listopada 2027”, pod nim pogrubiony wiersz z kalendarzem „Limit rozmów odnowi się / 8 stycznia 2027” (data nie łamie się), potem „Zarządzaj subskrypcją”.
+- `training-subscription-limit-reached`, mac-wide: ten sam komunikat na zielonym kompozytorze treningu, karta zadania i podpowiedź tutora bez zmian.
+- `subscription-ready` (PLN), mac-wide i galaxy-s20: trzy korzyści bez noty o czasie; „229,99 zł /rok”, „Oszczędzasz 36%”, „19,17 zł miesięcznie”, warunki „229,99 zł/rok, płatne od razu…”; na 360 px ceny w jednej linii.
+- `subscription-ready-usd`, mac-wide i galaxy-s20: „$73.00 /rok”, „Oszczędzasz 39%”, „$6.08 miesięcznie”, „$9.99 /miesiąc”.
+- `chat-profile-popover` (subskrybent bez wyczerpanego limitu), galaxy-s20: „Subskrypcja · Plan roczny · Odnawia się 21 grudnia 2027 · Zarządzaj subskrypcją”, bez wiersza limitu i bez licznika.
+- `catalog.html`, mac-wide: `limit-notice` (wide na całą szerokość, telefon i limit usługi obok), `subscription-status` w dwóch wariantach.
+
+**Nie sprawdzono:** systemowe zarządzanie subskrypcjami Apple (poza aplikacją); VoiceOver (sprawdzono role, nazwy, `role="status"` i kolejność w DOM); Safari i Firefox; pozostałe 30 języków i prawdziwe tłumaczenia (tylko symulacja +40 % po niemiecku); prawdziwe ceny i daty ze StoreKit i serwera; logika limitu (serwer, poza prototypem); czas przy 0,8 MB/s obliczony; pomiar na GitHub Pages - po publikacji.
+
+## Raport kontroli R18-RC2 (2026-12-21, poprzedni kandydat)
+
+Narzędzia: Chrome (Playwright, `/Applications/Google Chrome.app`, headless), serwer `python3 -m http.server --bind 127.0.0.1`; R18-RC1 i zaakceptowana R17-RC1 serwowane równolegle do porównań; dodatkowo serwer z `Cache-Control: max-age=600` (jak GitHub Pages).
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki; `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R18-RC2`, `id_migrations: []`, 5 targetów, 116 wpisów `states[]` (102 z R17-RC1 + 13 `subscription-*` + `chat-reply-free-start`), każdy `fixture_id` istnieje w `assets/fixtures.json` (115 fixture, brak osieroconych) | OK |
+| Macierz capture: 115 stanów ekranów × 5 targetów = 575 otwarć `?mode=capture`: jedna nieinteraktywna kotwica `element.product-work-surface`, `data-prototype-ready="true"`, stan zgodny, rozmiar = target, bez przewijania w bok, 0 błędów konsoli (poza 404 `favicon.ico`) | **575/575** |
+| DOM powierzchni capture względem zaakceptowanej R17-RC1 (102 stany × 5 = 510, normalizacja numerów szablonu, klas `scp*` i pustych węzłów; strona porównana osobno) | **505/510 identyczne**; różni się tylko `chat-profile-popover` (sekcja subskrypcji subskrybenta, zamierzone) |
+| DOM względem kandydata R18-RC1 (stany wspólne, 115 × 5) | różni się tylko 13 stanów `subscription-*` (zamierzone); `chat-profile-popover` identyczny z R18-RC1 |
+| Usunięcia: w `index.html` 0 wystąpień `free-start-indicator`, `free-start-ended-notice`, `trial-reminder-*`, `subscription-close`, `subscription-first-charge`, „Wypróbuj”, okresu próbnego; w `catalog.html` brak usuniętych wpisów i tekstów okresu próbnego | OK |
+| Strona: ID i geometria względem R18-RC1, 4 języki × 5 targetów | usunięty dokładnie 1 ID (`landing-pricing-step-trial`), dodane 0; elementy powyżej „Ceny” bez zmian, poniżej przesunięte w pionie; sekcja między `#vtl-jak-zaczac` a `#vtl-pobierz`, h2 nazywa region (pl, de, ja, th) |
+| Brak przewijania w bok na stronie: pl, de, ja, th × 360 / 393 / 412 / 440 / 1440 px | **20/20** OK |
+| Zasoby z innych hostów w `index.html` i `catalog.html` | **0**; linki zewnętrzne jak w R18-RC1 (warunki Apple, polityka prywatności) |
+| `noindex`; półpauza (—) i „beta” we fragmencie `vt-landing`; półpauza w `fixtures.json`; `@media` z szerokością w stylu strony; znaczniki składania | OK; **0**, **0**, **0**, **0** (tylko `@container vtl`); `vt-landing-style`, `vt-landing:start/end`, `vt-landing-script` zachowane |
+| Kompletność interakcji: 76 elementów interaktywnych w 13 stanach `subscription-*` i w sekcji subskrypcji `chat-profile-popover` | każdy ma `data-element-id` i `data-interaction-id` (0 braków); kontrakty w `changelog.md` i `catalog.html` |
+| Interakcje w podglądzie (kliknięcia w ramce) | `subscription-ready`: „Subskrybuj”, warunki „199,00 zł/rok, płatne od razu. …”; plan miesięczny → „29,99 zł/miesiąc, płatne od razu. …”; strzałka w górę → roczny z fokusem; zakup → `purchasing` (`aria-busy`) → `success` „Plan roczny jest aktywny. Odnawia się 21 grudnia 2027. …” (miesięczny: 21 stycznia 2027), bez „Historia rozmów” → „Wróć do rozmowy” → `chat-idle`; przywracanie → `restoring` → `nothing-to-restore`; „Historia rozmów” → `chat-reply-free-start` bez „Zostało dziś”; tam wysłanie wpisanej wiadomości i „Rozpocznij nagrywanie” → `subscription-ready`; w `chat-reply-plain` (bez danych dostępu) wysłanie działa jak dotąd; „Spróbuj ponownie” → `loading` → plany; `unavailable-country`: 0 przycisków zakupu, planów i przywracania, „Historia rozmów” jest; popover subskrybenta „Subskrypcja / Plan roczny / Odnawia się 21 grudnia 2027 / Zarządzaj subskrypcją” → `open:apple-manage-subscriptions`; link warunków → `open:https://www.apple.com/legal/…`, ramka zostaje; 0 błędów |
+| Dostępność | kolejność Tab: „Historia rozmów” → grupa planów (jeden przystanek) → „Subskrybuj” → „Przywróć zakupy” → „Warunki korzystania (Apple)” → „Polityka prywatności”; nazwa radia np. „Plan roczny, 59,99 € na rok, 5,00 € miesięcznie, oszczędzasz 49%”; kolory bez zmian względem R18-RC1: warunki `#57524a` na `#fdfbf7` 7,5:1, ceny `#1d1a16` 16,8:1, odznaka 14,2:1, przycisk zakupu ≥ 10,7:1; cele dotyku ≥ 44 pt |
+| Wysokość ekranu subskrypcji (`.vts-host` scrollHeight) | mac-wide 900/900 we wszystkich 6 sprawdzonych stanach; iphone-16 `ready` 968/852, `pending` 1141, `restore-nothing` 1100, pozostałe bez przewijania; galaxy-s20 `ready` 1012/800, `pending` 1185: przewijanie w pionie wewnątrz ekranu, nigdy w bok |
+| `catalog.html` (1440 i 360 px): 53 wpisy (56 − 3 usunięte), 0 błędów konsoli poza `favicon.ico`, bez przewijania w bok, bez nierozwiniętych `{{ }}`, bez tekstów okresu próbnego | OK |
+| Pierwsze otwarcie podglądu: pobrania `index.html` (log serwera) | **2** - patrz „Otwarte” (tak samo z nagłówkiem `max-age=600`); gotowe w ok. 0,23 s lokalnie |
+| Transfer pierwszego otwarcia po gzip (17 plików, każdy raz): `index.html` 1 089 532 B → 369 993 B | **638 840 B ≈ 0,64 MB** (z drugim pobraniem `index.html` ≈ 1,01 MB), limit 3 MB; **≈ 0,8 s** przy 0,8 MB/s (≈ 1,26 s z drugim pobraniem; obliczone) |
+| Przełączanie w podglądzie (mac-wide): 26 przełączeń, 16 różnych stanów (subskrypcja, rozmowa, popover, strona, welcome) listą, strzałkami i zmianą 5 targetów | **0 nowych żądań**, najdłuższe **83 ms** (serwer jak Pages: 95 ms) |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `subscription-ready`, mac-wide: dwie kolumny; nadtytuł „Subskrypcja Timeless Talks”, tytuł „Za Tobą pierwsze rozmowy z wielkimi postaciami” w dwóch wierszach, zdanie o historii; karta z planem rocznym wybranym, „Subskrybuj”, jedno zdanie warunków „199,00 zł/rok, płatne od razu…” w dwóch wierszach, linki; „Historia rozmów” w lewym górnym rogu.
+- `subscription-ready`, galaxy-s20 (360 px): jedna kolumna, „Historia rozmów” i znak w jednym wierszu, korzyści zawijają się, ceny w jednej linii, przycisk i warunki razem pod planami.
+- `subscription-unavailable-country`, mac-wide: zdanie „Twoje rozmowy są zapisane w historii.”, w karcie tylko komunikat o braku subskrypcji w kraju i polityka prywatności; bez cen i zakupu.
+- `chat-reply-free-start`, mac-wide i galaxy-s20: zwykła rozmowa z historią, pasek trybu i pole; pod polem tylko podpowiedź, bez „Zostało dziś” i bez wzmianki o opłacie.
+- `chat-profile-popover`, galaxy-s20: sekcja „Subskrypcja · Plan roczny · Odnawia się 21 grudnia 2027 · Zarządzaj subskrypcją” nad przyciskami zmiany profilu.
+- `subscription-success`, iphone-16: złota moneta z ptaszkiem, „Gotowe, możesz rozmawiać dalej”, data odnowienia, jeden przycisk; pasek bez „Historia rozmów”.
+- Strona, sekcja „Cena”: pl i de na mac-wide (dwie karty z szewronem, plan na ciepłym tle, nota pod kartami), de na iphone-16 (jedna kolumna, szewron w dół, bez ucięć).
+- `catalog.html`, mac-wide: wpis `subscription-screen` (gotowy i zakup w toku, „Subskrybuj”, nowe warunki, tabela bez `subscription-close`).
+
+**Nie sprawdzono:** systemowy arkusz zakupu Apple i zarządzanie subskrypcjami (poza aplikacją); VoiceOver (sprawdzono role, nazwy i kolejność w DOM); Safari i Firefox; strona ja i th tylko liczbowo (bez przewijania w bok, nagłówki, ID); pozostałe 27 języków i prawdziwe tłumaczenia; ceny i daty z prawdziwego StoreKit; próg kosztu (logika serwera, poza prototypem); czas przy 0,8 MB/s obliczony; pomiar na GitHub Pages - po publikacji.
+
+## Raport kontroli R18-RC1 (2026-12-21, poprzedni kandydat)
+
+Narzędzia: Chrome (Playwright 1.62, `/Applications/Google Chrome.app`, headless), serwer `python3 -m http.server --bind 127.0.0.1`; baza R17-RC1 serwowana równolegle do porównań.
+
+| Kontrola | Wynik |
+| --- | --- |
+| Struktura ZIP: katalog `prototype/` w korzeniu, 22 pliki; `checksums.sha256` (21 plików) zgodne po rozpakowaniu ZIP-a | OK |
+| `prototype-manifest.json` parsuje się, `schema_version` 3, `revision_id` = `VT-VIRTUALTUTOR-PROTOTYPE-R18-RC1`, `id_migrations: []`, 5 targetów, 123 wpisy `states[]` (102 z bazy bez zmian + 21 nowych), każdy `fixture_id` istnieje w `assets/fixtures.json` | OK |
+| Macierz capture: 122 stany ekranów × 5 targetów = 610 otwarć `?mode=capture`: jedna kotwica `element.product-work-surface`, `data-prototype-ready="true"`, `data-prototype-state` = stan, rozmiar = target, bez przewijania w bok, 0 błędów konsoli (poza 404 `favicon.ico`) | **610/610** |
+| DOM powierzchni capture względem R17-RC1: 102 dotychczasowe stany × 5 targetów = 510 otwarć, `outerHTML` bez numerów szablonu `data-dc-tpl`, wygenerowanych nazw klas `scp*` i pustych węzłów tekstu (przesunięte przez nowe fragmenty szablonu, bez wpływu na wygląd); strona WWW porównana osobno niżej | **505/510 identyczne**; różni się tylko `chat-profile-popover` (5 targetów) - zamierzona nowa sekcja subskrypcji |
+| Strona: ID i geometria względem R17-RC1, 4 języki × 5 targetów | dodane dokładnie 6 ID (`landing-pricing`, `-path`, `-step-free`, `-step-trial`, `-step-plan`, `-note`), usunięte 0; przesunięte w pionie tylko elementy poniżej nowej sekcji (Pobierz, Prywatność, Kontakt, stopka); sekcja między `#vtl-jak-zaczac` a `#vtl-pobierz`, h2 nazywa region (pl „Zacznij za darmo, bez karty”, de, ja, th) |
+| Brak przewijania w bok na stronie: pl, de, ja, th × 360 / 393 / 412 / 440 / 1440 px (`#vt-landing.scrollWidth` = szerokość, żaden element poza krawędzią) | **20/20** OK |
+| Zasoby z innych hostów w `index.html` i `catalog.html` (`src`/`url()`/`@import` z `http(s)://`) | **0**; linki zewnętrzne: warunki Apple i polityka prywatności na ekranie subskrypcji (otwierane w przeglądarce), na stronie bez nowych |
+| `noindex`; półpauza (—) i „beta” we fragmencie `vt-landing` i jego stylu; półpauza w `fixtures.json`; `@media` z szerokością w stylu strony | OK; **0**, **0**, **0**, **0** (tylko `@container vtl`); znaczniki składania `vt-landing-style`, `vt-landing:start/end`, `vt-landing-script` zachowane |
+| Interakcje w podglądzie (kliknięcia w ramce): wybór planu miesięcznego → `aria-checked`, warunki „… potem 29,99 zł/miesiąc …”; strzałka w górę → plan roczny wybrany i z fokusem; zakup → `purchasing` (`aria-busy`) → `success` → „Wróć do rozmowy” → `chat-idle`; przywracanie → `restoring` → `nothing-to-restore`; „Zamknij” → `chat-free-start`; „Spróbuj ponownie” → `loading` → `ready` z planami; „Historia rozmów” → `chat-free-start-ended` → „Zobacz plany” → `subscription-free-start-ended`; „Zobacz plany” przy `low` i w popoverze → `subscription-ready`; baner: „Zarządzaj subskrypcją” → `data-prototype-last-action="open:apple-manage-subscriptions"` i komunikat w pasku, „Ukryj do jutra” → baner znika; link warunków → `open:https://www.apple.com/legal/…`, ramka zostaje na prototypie | **wszystkie OK** |
+| Dostępność ekranu subskrypcji: kolejność Tab | „Zamknij” → grupa planów (jeden przystanek, wybrany plan) → zakup → „Przywróć zakupy” → „Warunki korzystania (Apple)” → „Polityka prywatności”; nazwa radia np. „Plan roczny, 59,99 € na rok, 5,00 € miesięcznie, oszczędzasz 49%”; komunikat `aria-live` przy mało darmowego startu: „Zostało mniej niż 15 minut darmowego startu.” |
+| Kontrast (WCAG, obliczony z kolorów CSS) | warunki, cena miesięczna, „/rok” `#57524a` na `#fdfbf7` **7,5:1**; data pierwszej opłaty i ceny `#1d1a16` **16,8:1**; odznaka `#f8e8b6` na `#1d1a16` **14,2:1**; ostrzeżenie darmowego startu `#9a3413` na `#fffdf9` **7,2:1**; baner `#1d1a16` na `#fffaf0` **16,7:1**; przycisk zakupu `#1d1a16` na złocie (najjaśniejszy punkt `#e9c77b`) **10,7:1**; cele dotyku ≥ 44 pt |
+| Wysokość ekranu subskrypcji (`.vts-host` scrollHeight / wysokość) | mac-wide: wszystkie 8 sprawdzonych stanów 900/900 (bez przewijania); iphone-16: `ready` 1014/852, `pending` 1167/852, `store-error` i `success` bez przewijania; galaxy-s20: `ready` 1058/800 - przewijanie w pionie wewnątrz ekranu, nigdy w bok |
+| `catalog.html` (1440 i 360 px): 56 wpisów (46 + 10 nowych), 0 błędów konsoli poza `favicon.ico`, bez przewijania w bok, bez nierozwiniętych `{{ }}`; wpis `landing-pricing` z przykładem z `index.html` | OK |
+| Pierwsze otwarcie podglądu (`index.html` bez parametrów): pobrania `index.html` | **2** - patrz „Otwarte”; pierwsze otwarcie gotowe w ok. 0,37 s lokalnie |
+| Transfer pierwszego otwarcia po gzip (17 różnych plików, każdy raz): `index.html` 1 103 062 B → 371 901 B gzip; pozostałe pliki (obrazy, manifest, fixture) jak w bazie plus 7 kB fixture | **641 816 B ≈ 0,64 MB** (z drugim pobraniem `index.html` 1 013 717 B ≈ 1,01 MB), limit 3 MB; **≈ 0,8 s** przy 0,8 MB/s (≈ 1,27 s z drugim pobraniem; obliczone) |
+| Przełączanie w podglądzie (mac-wide): 26 przełączeń, 16 różnych stanów (subskrypcja, rozmowa, strona) listą, strzałkami i zmianą 5 targetów | **0 nowych żądań**, najdłuższe **112 ms** |
+
+**Przegląd wizualny (obejrzane zrzuty):**
+- `subscription-ready`, mac-wide: dwie kolumny wyśrodkowane w pionie; portrety, tytuł krojem znaku, 3 korzyści, nota o 2 h dziennie; karta z planem rocznym wybranym (złote obramowanie, „Oszczędzasz 44%”, 16,59 zł miesięcznie), złoty przycisk, warunki z pogrubioną datą 28 grudnia 2026, linki.
+- `subscription-ready`, iphone-16: jedna kolumna, znak po prawej, „Zamknij” po lewej; cena w jednej linii; karta oferty pod wartością.
+- `subscription-free-start-ended`, mac-wide: nadtytuł „Darmowy start wykorzystany” w kolorze akcentu, „Historia rozmów” zamiast „Zamknij”.
+- `subscription-ready-no-trial`, galaxy-s20: „Subskrybuj”, warunki bez wzmianki o 7 dniach, „Pierwsza opłata dziś, 21 grudnia 2026.”.
+- `subscription-unavailable-country`, mac-wide: komunikat zamiast planów, bez przycisku zakupu i warunków Apple, tylko polityka prywatności.
+- `subscription-ready-jpy`, iphone-16: ¥7,500 / ¥1,200, ¥625 miesięcznie, 47% - bez łamania cen.
+- `subscription-purchasing`, `-loading`, `-success`, `-store-error` (iphone-16): zajęty przycisk z wskazówką; szkielet planów; potwierdzenie ze złotą monetą; komunikat z „Spróbuj ponownie”.
+- `chat-free-start-low`, mac-wide: pierścień i tekst w kolorze ostrzeżenia, „Zobacz plany” obok.
+- `chat-free-start-ended`, mac-wide i galaxy-s20: historia rozmowy nad komunikatem; kompozytor zastąpiony zdaniem i złotym „Zobacz plany” (na telefonie pod zdaniem).
+- `chat-trial-ending-banner`, mac-wide (jeden wiersz, 66 px) i galaxy-s20 (przyciski pod tekstem, 116 px).
+- `chat-profile-popover-free-start` (mac-wide) i `chat-profile-popover-trial` (iphone-16): sekcja z paskiem pozostałego czasu / datą końca okresu próbnego.
+- Strona, sekcja „Cena”: pl i de na mac-wide (3 karty w wierszu z szewronami, ostatnia na ciepłym tle), de i th na iphone-16 (jedna kolumna, szewrony w dół, bez ucięć).
+- `catalog.html`: wpisy `subscription-screen` (stan gotowy i zakup w toku) i `subscription-status` (4 warianty).
+
+**Nie sprawdzono:** systemowy arkusz zakupu Apple i zarządzanie subskrypcjami (poza aplikacją, prototyp ich nie rysuje); VoiceOver (sprawdzono role, nazwy i kolejność w DOM); Safari i Firefox; zrzuty ja i pozostałych profili strony tylko liczbowo (bez przewijania w bok, nagłówki, ID); pozostałe 27 języków i prawdziwe tłumaczenia; ceny i daty z prawdziwego StoreKit; czas przy 0,8 MB/s obliczony; pomiar na GitHub Pages - po publikacji.
+
+## Poprzednie raporty (R17-RC1 i starsze)
+
+## Raport kontroli R17-RC1 (2026-12-20, poprzednia rewizja)
 
 Narzędzia: Chrome 159 (Playwright 1.62, `/Applications/Google Chrome.app`), serwer `python3 -m http.server --bind 127.0.0.1`; baza R16-RC3 serwowana równolegle do porównań.
 
@@ -63,7 +183,6 @@ Narzędzia: Chrome 159 (Playwright 1.62, `/Applications/Google Chrome.app`), ser
 
 **Nie sprawdzono:** zrzuty ja (wszystkie profile) i th poza iphone-16 sprawdzone tylko liczbowo (bez przewijania w bok, nagłówki, przyciski); pozostałe 27 języków; Safari i Firefox; VoiceOver (sprawdzono role i nazwy w DOM); zachowanie `mailto:` na prawdziwym Macu z i bez programu pocztowego; czas przy 0,8 MB/s obliczony; pomiar na GitHub Pages - po publikacji.
 
-## Poprzednie raporty (R16-RC3 i starsze)
 
 ## Raport kontroli R16-RC3 (2026-12-18)
 

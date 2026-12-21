@@ -1,6 +1,6 @@
-# VirtualTutor V4 - responsive-spec R10 (R17-RC1)
+# VirtualTutor V4 - responsive-spec R10 (R18-RC3)
 
-- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3` (R17-RC1: sekcja `landing-contact` przed stopką, link „Kontakt” w `landing-nav`, adres w `landing-footer` §5.20; R16-RC3: panel listy języków - nagłówek stały, przewija się tylko lista; R16-RC2: bez zmian układu - nazwy chińskie, adresy wersji językowych, polska pigułka ucznia w podglądzie aplikacji; R16-RC1: strona WWW w 31 językach - przełącznik języka w `landing-nav`, stany `landing-de`, `landing-ja`, `landing-th`, typografia wielojęzyczna §5.20; R15-RC1: treść sekcji `landing-privacy` strony WWW i link „Polityka prywatności” pod kartami §5.20; R14-RC1: okno „Prywatność i AI” `privacy-notice` §5.24, zdanie i odnośnik na `welcome` §5.24, stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`; R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
+- **Rewizja:** `VT-VIRTUALTUTOR-PROTOTYPE-R18-RC3` · **Baza:** `VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1` (R18-RC3: bez wskaźnika pozostałego czasu, komunikat `limit-notice[subscription-limit-reached]` z datą odnowienia i przyciskiem, wiersz limitu w profilu, ekran subskrypcji bez noty o czasie - §5.19, §5.25, sekcja „R18-RC3”; R18-RC2: darmowy start bez wskaźników, ekran `subscription` tylko po progu, bez okresu próbnego, `landing-pricing` w dwóch krokach - sekcja „R18-RC2” i §5.25, §5.26; R18-RC1: nowy ekran `subscription`, wskaźnik darmowego startu, komunikat końca darmowego startu, baner przed pierwszą opłatą, sekcja subskrypcji w popoverze profilu §5.25; sekcja `landing-pricing` strony §5.26; R17-RC1: sekcja `landing-contact` przed stopką, link „Kontakt” w `landing-nav`, adres w `landing-footer` §5.20; R16-RC3: panel listy języków - nagłówek stały, przewija się tylko lista; R16-RC2: bez zmian układu - nazwy chińskie, adresy wersji językowych, polska pigułka ucznia w podglądzie aplikacji; R16-RC1: strona WWW w 31 językach - przełącznik języka w `landing-nav`, stany `landing-de`, `landing-ja`, `landing-th`, typografia wielojęzyczna §5.20; R15-RC1: treść sekcji `landing-privacy` strony WWW i link „Polityka prywatności” pod kartami §5.20; R14-RC1: okno „Prywatność i AI” `privacy-notice` §5.24, zdanie i odnośnik na `welcome` §5.24, stany `privacy-consent`, `privacy-info-over-chat`, `welcome-privacy-open`; R13-RC2: nazwa widoczna Timeless Talks - wordmark `top-header` §5.1, miara nagłówka `welcome` §6, znak w podglądzie aplikacji na stronie WWW §5.20; R13-RC1: nowy ekran `ui-language` §5.22, wybór języka aplikacji w wierszu pigułek §5.23, teksty tutorów z `app_pl.arb`; pozostała geometria bez zmian) (geometria targetów bez zmian; RC11: §5.21 jakość głosu; RC7: §5.2 meta, §5.7 licznik, §5.8 szerokości; RC8: §5.18 tryb i temat w kompozytorze; RC9: §5.19 dzienny czas rozmowy; RC10: §5.20 strona WWW `landing`) · **Status:** kandydat do odbioru.
 - **Target (R10):** `target_id` = `targets[].target_id`. W `mode=capture` klasa układu (§2) wynika z `targets[].width` jawnego targetu, nie z okna przeglądarki; środowisko capture ustawia viewport na `targets[].width × height` targetu.
 - **Zakres R9:** (1) `advertisement-screen` pełnoekranowy (§5.13); (2) komponenty dynamiczne z regułami ruchu i klatką capture (§5.16); (3) własne ikony SVG zamiast znaków Unicode/emoji (§5.17); (4) usunięte wejście ekranu (fade 0,4–0,5 s). Pozostała geometria, kolejność, widoczność i minima bez zmian względem R8-RC2. `capture_surface` bez zmian (§1.1).
 - **Targety:** `targets[]` manifestu zawiera pięć targetów produktu (`target_id`, `width`, `height`).
@@ -201,16 +201,17 @@ Wiersz jest pierwszym elementem `composer-dock`, nad polem wiadomości. Tylko ro
 | Disabled | krycie 0,55, bez otwierania listy — warunki jak „Wyślij” (`catalog.html#conversation-focus-bar`). | jw. | jw. |
 | Minima | „Zmień temat” 32 px wysokości; obszar trafienia pigułki i linku 44 px na telefonie (§3.4). | jw. | jw. |
 
-### 5.19 `time-left-indicator`, `limit-notice` (RC9, brief 009)
-Rozmowa główna i trening (`chat-*`, `training-*`); brak w pytaniach o profil i edycji profilu. Bez stałych szerokości i wysokości — teksty zawijają się (aplikacja docelowo wielojęzyczna).
+### 5.19 `limit-notice` (RC9, brief 009; R18-RC3, brief 021)
+Rozmowa główna i trening (`chat-*`, `training-*`); brak w pytaniach o profil i edycji profilu. Bez stałych szerokości i wysokości - teksty zawijają się (aplikacja docelowo wielojęzyczna). **R18-RC3:** `time-left-indicator` (wskaźnik pozostałego czasu) jest usunięty na wszystkich targetach; wiersz pod polem zawiera podpowiedź po lewej i licznik znaków po prawej (gdy pole ma tekst). Rozmowa nie pokazuje licznika ani ostrzeżeń przed wyczerpaniem limitu.
 
 | Oś | `wide` | `mobile` | `compact` |
 | --- | --- | --- | --- |
-| Wskaźnik — położenie | Wiersz pod polem: podpowiedź po lewej, grupa `composer-status` (`margin-left:auto`, flex-wrap, gap 4/14) po prawej: wskaźnik, potem licznik znaków. Zwykle 1 linia. | Grupa zawija się pod podpowiedź, do prawej. +ok. 18 px wysokości kompozytora, gdy podpowiedź zajmuje całą szerokość. | jw. |
-| Wskaźnik — pole ukryte | Oczekiwanie na tutora, błąd odpowiedzi: wskaźnik sam w wierszu pod wierszem trybu, do prawej. | jw. | jw. |
-| Wskaźnik — typografia | 12,5/1.4, cyfry tabelaryczne; `low`: 700 `#8a4b00` + ikona 13 px, gap 5. | jw. | jw. |
-| Komunikat — położenie | Pierwszy element `composer-dock` (nad wierszem trybu i polem), pełna szerokość; padding 12/16, promień 14, ikona 34 px. Tekst 14/1.5, zwykle 1 linia. | 1–3 linie. Kompozytor rośnie o wysokość komunikatu + 12 px; historia odpowiednio niższa. | jw. |
-| Kompozytor przy blokadzie | Układ bez zmian (§5.7); pole `#f8f5f1` / ramka `#e3ddd5`, mikrofon szary (`#f5f1ec`, tekst `#6d7178`), „Wyślij” krycie 0,5; podpowiedź ukryta. | jw. | jw. |
+| Komunikat - położenie | Pierwszy element `composer-dock` (nad wierszem trybu i polem), pełna szerokość; padding 12/16, promień 14, ikona w kole 34 px. Tekst 14/1.5. | jw. | jw. |
+| `subscription-limit-reached` - siatka | `auto minmax(0,1fr) auto`, odstęp kolumn 12: ikona `vt-calendar` \| tekst (1 linia) \| „Zarządzaj subskrypcją” do prawej (wysokość 44, padding 6/16, szerokość z treści). Wysokość komunikatu 70 px. | `auto minmax(0,1fr)`, odstęp wierszy 10: tekst 2-3 linie, przycisk w 2. wierszu w kolumnie tekstu, do lewej. Wysokość: iphone-16, pixel-8 143 px; iphone-16-pro-max 122 px. | galaxy-s20 143 px. |
+| `service-unavailable` - siatka | `auto minmax(0,1fr)` bez przycisku (bez zmian): 60 px. | 89-110 px. | 110 px. |
+| Data odnowienia | `<time datetime>`, `white-space:nowrap` - „8 stycznia 2027” nie łamie się; dłuższy format w innym języku przenosi się w całości do kolejnej linii. | jw. | jw. |
+| Kompozytor przy blokadzie | Układ bez zmian (§5.7); pole `#f8f5f1` / ramka `#e3ddd5`, szkic zostaje (tylko do odczytu, „Wyczyść” działa), mikrofon szary (`#f5f1ec`, tekst `#6d7178`), „Wyślij” krycie 0,5; podpowiedź ukryta; licznik znaków widoczny przy szkicu. | Kompozytor rośnie o wysokość komunikatu + 12 px; historia odpowiednio niższa i przewijana. | jw. |
+| Długie tłumaczenia (+40 %) | Tekst zawija się do 2 linii, przycisk zostaje po prawej (wyśrodkowany w pionie). | Tekst do 4 linii, przycisk pod nim; bez przewijania w bok. | jw. |
 
 ### 5.20 Strona WWW — ekran `landing`, stan `landing-default` (RC10, brief 010)
 Strona nie korzysta z klas układu §2 ani z atrybutów profilu. Jedynym wejściem jest **szerokość kontenera** `#vt-landing` (`container: vtl / inline-size`, reguły `@container vtl (max-width: …)`): w zakładce — szerokość powierzchni targetu, po publikacji — szerokość okna. Progi: **> 1000 px** szeroki, **601–1000 px** pośredni, **≤ 600 px** telefon. Strona przewija się w pionie wewnątrz `product-surface`; `element.product-work-surface` ma rozmiar targetu. Kolumna: `min(1180px, 100% − 48px)`, telefon `100% − 32px`. Bez poziomego przewijania na żadnym profilu.
@@ -282,6 +283,38 @@ Okno leży nad bieżącym widokiem (warstwa `position: fixed` na całej powierzc
 - **Długie tłumaczenia (+30-40 %):** tekst punktów zawija się bez obcinania; sprawdzone z każdym tekstem okna wydłużonym o 40 %: mac-wide - karta osiąga target − 80 px i wnętrze przewija się o ok. 35 px; telefony - przewija się wnętrze; na wszystkich 5 targetach przycisk w całości widoczny, brak przewijania w bok. Zdanie zgody zawija się w kolumnie stopki; na mac-wide przycisk zgody zachowuje szerokość z treści, a zdanie ma resztę wiersza.
 - **`welcome-privacy-note` (na `welcome`):** akapit pod `welcome-start`, odstęp 28 px na mac-wide (gap ekranu + 2 px), 18 px na telefonach; 13/1,55, `#6a645a`, wyśrodkowany, `text-wrap: balance`; ikona tarczy 14 px przed zdaniem; odnośnik `welcome-privacy-link` w tym samym wierszu po zdaniu. mac-wide: miara 78 ch (jeden wiersz). Telefony: miara 42 ch (2-3 wiersze), obszar trafienia odnośnika 44 px przez padding 12 px z ujemnym marginesem (wiersz nie rośnie). Pozostałe elementy `welcome` przesuwają się w górę, bo hero jest wyśrodkowane w pionie: mac-wide −25 px (1 wiersz), iphone-16 / pixel-8 / iphone-16-pro-max −30/−31/−30 px (2 wiersze), galaxy-s20 −40 px (3 wiersze); pod akapitem zostaje 112-230 px wolnego miejsca.
 
+### 5.25 Subskrypcja: ekran `subscription` i `subscription-status` (R18-RC1, brief 019; R18-RC2, brief 020)
+
+Ekran `subscription` zajmuje całą powierzchnię produktu (jak `characters-select`), host `vts-host` przewija się w pionie wewnątrz powierzchni (`overflow-y:auto`, `overflow-x:hidden`); układ według szerokości hosta (`@container vts`), nie okna.
+
+| Komponent | ≥ 900 px (mac-wide) | 600-899 px | &lt; 600 px (telefony) |
+| --- | --- | --- | --- |
+| pasek | siatka `1fr auto 1fr`: „Historia rozmów” po lewej (ukryte w `success`), znak 21 px na środku; padding 22/40 | jak ≥ 900, padding 16/24 | `auto 1fr`: przycisk po lewej, znak 17 px po prawej; padding 12/16 |
+| `subscription-main` | 2 kolumny `1,05fr / 0,95fr`, odstęp 64, maks. 1120 px, wyśrodkowane w pionie (`align-content:center`), padding 16/56/56 | 1 kolumna, odstęp 24, padding 12/20/28 | 1 kolumna, odstęp 20, padding 8/16/24 |
+| `subscription-hero` | portrety 56 px (nachodzą o 12), tytuł 46 px / 1,12 `text-wrap:balance`, zdanie 17 px, 3 korzyści; bez noty o czasie rozmowy (R18-RC3) | portrety 46, tytuł 34 px | portrety 40, tytuł 29 px, zdanie 15,5 px |
+| karta oferty | padding 28, promień 28, odstęp 16 | padding 20, promień 24, odstęp 14 | padding 16, promień 22 |
+| `plan-option` | siatka `22px 1fr auto`, min. 76 px, promień 18; cena 22 px nie łamie się, nazwa i odznaka zawijają się | jw. | padding 12/14, cena 20 px |
+| `subscription-purchase` | 100 % szerokości karty, min. 56 px | jw. | jw. |
+| warunki, linki | 13 px wyśrodkowane, `text-wrap:pretty`; linki w jednym wierszu zawijanym, cele 44 px | jw. | jw.; linki zawijają się w 2 wiersze |
+| `store-status-notice` | siatka `36px 1fr`, padding 14/16, promień 16 | jw. | jw. |
+| `subscription-success` | wyśrodkowane, maks. 520 px, w obu kolumnach | jw. | jw. |
+
+- **Przewijanie:** mac-wide 1440×900: wszystkie stany sklepu mieszczą się bez przewijania. Telefony: treść jest wyższa niż ekran (wartość nad ofertą); ekran przewija się w pionie, przycisk zakupu i warunki są zawsze razem w karcie (warunki nigdy nie są odcięte od przycisku). Bez przewijania w bok na 5 targetach (macierz capture).
+- **Rozmowa (R18-RC2, R18-RC3):** w czasie darmowego startu i u subskrybenta rozmowa ma układ zwykłej rozmowy bez żadnego licznika (`time-left-indicator` usunięty w R18-RC3); wiersz pod polem zawiera podpowiedź i licznik znaków. Po wyczerpaniu limitu subskrybenta: `limit-notice[subscription-limit-reached]` (§5.19). Komponenty `free-start-indicator`, `free-start-ended-notice` i `trial-reminder-banner` z R18-RC1 są usunięte.
+- **Profil:** `subscription-status` (tylko subskrybent) w `learner-profile-popover` pod polami profilu, nad przyciskami; szerokość popovera bez zmian. Wariant `subscribed-limit-reached` (R18-RC3): dodatkowy wiersz „Limit rozmów odnowi się {data}” pod datą odnowienia planu - ikona `vt-calendar` 14 px `#6b4b16`, tekst 12,5/1.45 600, do prawej; data bez łamania (na mac-wide 240 px: „Limit rozmów odnowi się” / „8 stycznia 2027”). Bez subskrypcji sekcji nie ma, popover jak w R17-RC1.
+- **Ruch:** przejścia 150-200 ms, szkielet cen 1,6 s, potwierdzenie 450 ms, wskaźnik zajętości 0,9 s; `prefers-reduced-motion` i `mode=capture` bez ruchu.
+
+### 5.26 `landing-pricing` - sekcja „Cena” strony WWW (R18-RC1, brief 019; R18-RC2, brief 020)
+
+| Element | > 1000 px | 601-1000 px | ≤ 600 px |
+| --- | --- | --- | --- |
+| `landing-pricing` (`#pricing`) | nagłówek sekcji jak „Jak zacząć” (nadtytuł, h2, zdanie); padding sekcji 96 px | jw.; 64 px | jw. |
+| `landing-pricing-path` | 2 karty w wierszu (`repeat(2, 1fr)`, odstęp 28, maks. 880 px, do lewej jak nagłówek), szewron między kartami (dekoracja) | 1 kolumna, odstęp 16, szewron w dół | 1 kolumna; padding karty 20 |
+| krok `landing-pricing-step-plan` | ciepłe tło akcentu (jak kafel kontaktu) | jw. | jw. |
+| `landing-pricing-note` | ikona + zdanie, maks. 720 px, pod kartami | jw. | jw. |
+
+Tylko `@container vtl`, bez `@media` z szerokością. `scroll-margin-top` jak sekcja kontaktu (96 / 84 px).
+
 ## 6. Typografia zmieniana responsywnie
 
 | Styl | `wide` | `mobile` | `compact` |
@@ -305,7 +338,7 @@ Okno leży nad bieżącym widokiem (warstwa `position: fixed` na całej powierzc
 | `variant-gate` | `system-check-panel`, `primary-cta` |
 | `profile-ask-*`, `profile-edit-*` | strumień §5.8, `text-composer[profile]` §5.7 |
 | `profile-level`, `profile-edit-level` | §5.15 |
-| `chat-*`, `training-*` | `top-header`, `secondary-conversation-header` / `training-header` §5.2, `conversation-focus-bar` w kompozytorze §5.18 (tylko `chat-*`, nie `training-*`), `time-left-indicator` / `limit-notice` §5.19, strumień §5.8, `text-composer` §5.7 |
+| `chat-*`, `training-*` | `top-header`, `secondary-conversation-header` / `training-header` §5.2, `conversation-focus-bar` w kompozytorze §5.18 (tylko `chat-*`, nie `training-*`), `limit-notice` §5.19, strumień §5.8, `text-composer` §5.7 |
 | `chat-mode-menu` (`chat-mode-menu-open`) | `anchored-menu[mode-menu]` §5.18 |
 | `chat-profile-popover`, `variant-popover-open` | `anchored-menu` §5.4 |
 | `chat-new-conversation-confirm` | `confirmation-dialog` §5.5 |
@@ -332,7 +365,7 @@ Kadr każdego zrzutu = prostokąt `element.product-work-surface` o rozmiarze `wi
 8. `voice-selector`: pierwszy element listy `voice-download-callout` (`voice-add-voices`) z instrukcją i ilustracjami, bez `sticky` (§5.12).
 9. `welcome-tutors`: 12 portretów w układzie 7 + 5 (124 px wide, 56/50 px mobile).
 10. Menu i potwierdzenia na telefonie jako popovery pod wyzwalaczem, bez arkusza i przyciemnienia (§5.4, §5.5).
-11. Dzienny czas rozmowy (RC9): wskaźnik w prawej grupie wiersza pod polem (z licznikiem znaków), komunikat o wyczerpaniu jako pierwszy element `composer-dock`; na telefonie komunikat zabiera wysokość historii (§5.19). Forma D5 do oceny Użytkownika.
+11. Limit rozmów (RC9, R18-RC3): bez wskaźnika pozostałego czasu; komunikat o wyczerpaniu limitu subskrybenta z datą odnowienia i „Zarządzaj subskrypcją” jako pierwszy element `composer-dock`; na telefonie komunikat zabiera wysokość historii (§5.19).
 12. Strona WWW (RC10): kolejność sekcji i podgląd aplikacji wg D3 (zaakceptowane 26.10.2026); układ telefonu ≤ 600 px, pośredni ≤ 1000 px (§5.20).
 
 
@@ -376,6 +409,45 @@ Układ ekranów, rozmiary `element.product-work-surface` i progi bez zmian. Zmie
 - **Nowy komponent `privacy-notice`** (§5.24): okno na mac-wide, arkusz od dołu na telefonach; ta sama treść w wariantach `consent` i `info`.
 - **`welcome`:** nowy akapit `welcome-privacy-note` z odnośnikiem `welcome-privacy-link` pod przyciskiem startu (§5.24). Pozostała geometria `welcome` bez zmian poza przesunięciem w pionie wynikającym z wyśrodkowania.
 - **Pozostałe ekrany i stany:** bez zmian geometrii (porównanie prostokątów wszystkich `data-element-id` z R13-RC2: 94 stany × 5 targetów identyczne).
+
+## R18-RC3 - limit subskrybenta w okresie, bez liczników, nowe ceny roczne (brief 021)
+
+- **Rozmowa i trening:** `time-left-indicator` usunięty na 5 targetach; poza tym DOM wszystkich stanów rozmowy i treningu identyczny z R18-RC2 (Raport kontroli). Nowe stany `chat-subscription-limit-reached` (`chat-reply`) i `training-subscription-limit-reached` (`training`): komunikat §5.19, kompozytor zablokowany, szkic w polu (rozmowa), historia przewijana nad kompozytorem.
+- **Ekran `subscription`:** bez `subscription-daily-note`; część wartości niższa o jeden wiersz (ok. 32 px). Wysokość `.vts-host` (scrollHeight, R18-RC2 → R18-RC3): mac-wide 900/900 bez zmian we wszystkich stanach; iphone-16 `ready` 968 → 936, `pending` 1141 → 1110, `restore-nothing` 1100 → 1068; pixel-8 `ready` 930 → 915 (bez przewijania); galaxy-s20 `ready` 1012 → 980, `pending` 1185 → 1154, `restore-nothing` 1144 → 1112, `store-error` 860 → 828, `loading` 889; `unavailable-country`, `success` bez przewijania. Ceny roczne dłuższe o 1 znak („229,99 zł”, „$73.00”, „¥9,790”) mieszczą się w kolumnie ceny w jednej linii na 360 px. Bez przewijania w bok.
+- **Profil:** §5.25 „Profil” - wiersz limitu tylko w wariancie `subscribed-limit-reached`.
+- **Strona:** bez zmian względem R18-RC2.
+
+## R18-RC2 - darmowy start bez liczników, subskrypcja bez okresu próbnego (brief 020)
+
+- **Rozmowa w czasie darmowego startu** (`chat-reply-free-start`, dane `access.kind = free`): układ identyczny z `chat-reply-plain`, bez `time-left-indicator` i bez żadnej wzmianki o opłacie. Ten sam widok przed progiem i po nim; po progu próba wysłania (także zmiana trybu i tematu) albo nagrania otwiera `subscription-ready`, a szkic zostaje w polu.
+- **Ekran `subscription`:** jeden wariant wejścia (`threshold`); pasek tylko z „Historia rozmów” (ukryte w `success`); karta oferty bez daty pierwszej opłaty, więc niższa. Wysokość `.vts-host` (scrollHeight): mac-wide 900/900 we wszystkich stanach; iphone-16 `ready` 968/852, `pending` 1141, `restore-nothing` 1100, `store-error`, `unavailable-country`, `success` bez przewijania; galaxy-s20 `ready` 1012/800, `pending` 1185, `restore-nothing` 1144, `store-error` 860, `unavailable-country` i `success` bez przewijania. Bez przewijania w bok.
+- **Profil:** `chat-profile-popover` (subskrybent) bez zmian względem R18-RC1.
+- **Strona:** `landing-pricing` ma dwa kroki (`landing-pricing-step-free`, `landing-pricing-step-plan`); `landing-pricing-step-trial` usunięty. Wysokość strony (`#vt-landing`, `mode=capture`, R18-RC1 → R18-RC2; w nawiasie wysokość sekcji „Cena”):
+
+| Stan | 1440 | 393 | 412 | 360 | 440 |
+| --- | --- | --- | --- | --- | --- |
+| `landing-default` (pl) | 7677 → 7701 (712) | 10319 → 10108 (892) | 10124 → 9912 (866) | 10709 → 10473 (931) | 9926 → 9714 (866) |
+| `landing-de` | 8080 → 8104 (712) | 10851 → 10615 (931) | 10517 → 10305 (892) | 11220 → 10984 (955) | 10295 → 10083 (892) |
+| `landing-ja` | 7913 → 7889 (750) | 10502 → 10266 (931) | 10339 → 10127 (931) | 10769 → 10533 (931) | 10122 → 9910 (931) |
+| `landing-th` | 7539 → 7539 (664) | 9927 → 9692 (818) | 9883 → 9647 (818) | 10136 → 9924 (842) | 9534 → 9322 (794) |
+
+- **Geometria pozostałych sekcji:** elementy powyżej „Ceny” bez zmian, poniżej przesunięte w pionie o różnicę wysokości sekcji. Bez przewijania w bok 20/20.
+
+## R18-RC1 - subskrypcja i cena (brief 019, poprzedni kandydat)
+
+- **Ekrany aplikacji:** nowy ekran `subscription` (§5.25) na pełnej powierzchni produktu, 15 stanów; w rozmowie `free-start-indicator` w miejscu `time-left-indicator`, `free-start-ended-notice` w miejscu paska trybu i pola, `trial-reminder-banner` nad strumieniem; `subscription-status` w popoverze profilu. Pozostałe ekrany i stany: DOM identyczny z R17-RC1 (505/510 otwarć; wyjątek `chat-profile-popover` z nową sekcją).
+- **Wysokość ekranu subskrypcji** (`.vts-host`, scrollHeight / wysokość targetu): mac-wide 900/900 we wszystkich sprawdzonych stanach; iphone-16 `ready` 1014/852, `ready-no-trial` 974, `pending` 1167, `restore-nothing` 1146, `store-error`, `unavailable-country`, `success` bez przewijania; galaxy-s20 `ready` 1058/800, `pending` 1232, `store-error` 860.
+- **Baner przed pierwszą opłatą:** mac-wide jeden wiersz 66 px (tekst, „Zarządzaj subskrypcją”, X); iphone-16 i galaxy-s20 116 px, przyciski pod tekstem.
+- **Strona:** sekcja `landing-pricing` (`id="pricing"`) między „Jak zacząć” (`#vtl-jak-zaczac`) a „Pobierz” (`#vtl-pobierz`). Wysokość strony (`#vt-landing`, `mode=capture`, R17-RC1 → R18-RC1; w nawiasie wysokość sekcji „Cena”):
+
+| Stan | 1440 | 393 | 412 | 360 | 440 |
+| --- | --- | --- | --- | --- | --- |
+| `landing-default` (pl) | 6989 → 7677 (688) | 9216 → 10319 (1104) | 9046 → 10124 (1078) | 9542 → 10709 (1167) | 8847 → 9926 (1078) |
+| `landing-de` | 7392 → 8080 (688) | 9684 → 10851 (1167) | 9413 → 10517 (1104) | 10029 → 11220 (1191) | 9191 → 10295 (1104) |
+| `landing-ja` | 7140 → 7913 (774) | 9335 → 10502 (1167) | 9196 → 10339 (1143) | 9602 → 10769 (1167) | 8979 → 10122 (1143) |
+| `landing-th` | 6875 → 7539 (664) | 8873 → 9927 (1054) | 8828 → 9883 (1054) | 9082 → 10136 (1054) | 8527 → 9534 (1006) |
+
+- **Geometria pozostałych sekcji:** prostokąty elementów strony powyżej sekcji „Cena” identyczne z R17-RC1; elementy poniżej przesunięte w pionie o wysokość sekcji. Bez przewijania w bok 20/20.
 
 ## R17-RC1 - kontakt (brief 018)
 

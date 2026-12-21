@@ -1,4 +1,7 @@
-<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R16-RC3
+<!-- REVISION: VT-VIRTUALTUTOR-PROTOTYPE-R18-RC3 | status: kandydat do odbioru | baza: VT-VIRTUALTUTOR-PROTOTYPE-R17-RC1
+     R18-RC3 (brief 021): limit subskrybenta liczony przez serwer w okresie miesięcznym od daty zakupu, bez liczników i bez obietnicy czasu; usunięte: wskaźnik pozostałego czasu, limit na dobę (chat-time-unknown, chat-time-low, chat-time-exhausted, training-time-exhausted), nota o czasie rozmowy na ekranie subskrypcji; nowe: chat-subscription-limit-reached, training-subscription-limit-reached (komunikat w kompozytorze z datą odnowienia i „Zarządzaj subskrypcją”), wiersz „Limit rozmów odnowi się {data}” w profilu; ceny roczne, cena miesięczna planu rocznego i oszczędność jako dane fixture.
+     R18-RC2 (brief 020): darmowy start bez liczników i bez wzmianek o opłacie do progu (koszt liczony na serwerze); po progu próba wysłania albo nagrania otwiera ekran subscription; subskrypcja bez okresu próbnego (jeden przycisk „Subskrybuj”, „płatne od razu”); usunięte: wskaźnik darmowego startu, komunikat końca darmowego startu w rozmowie, baner przed pierwszą opłatą, sekcja darmowego startu i okresu próbnego w profilu; strona WWW: sekcja landing-pricing w dwóch krokach, bez podawania czasu rozmów i okresu próbnego.
+     R18-RC1 (brief 019): subskrypcja na Macu - ekran subscription (plany, warunki, zakup, przywracanie, stany sklepu, kraj bez sprzedaży), wskaźnik darmowego startu, komunikat końca darmowego startu, baner przed pierwszą opłatą, stan subskrypcji w profilu; strona WWW: sekcja landing-pricing (#pricing).
      R17-RC1 (brief 018): kontakt na stronie WWW - sekcja landing-contact (#contact) przed stopką z adresem support@bialobrzeg.pl (mailto, tekst do zaznaczenia, przycisk kopiowania), link „Kontakt” w nawigacji, adres w stopce.
      R16-RC3 (uwagi Lidera do R16-RC2): nagłówek panelu języków zawsze widoczny (przewija się tylko lista); jednakowa grubość i kolor nazw języków we wszystkich pismach.
      R16-RC2 (decyzje Lidera do R16-RC1): nazwy chińskie jak w aplikacji (简体中文, 繁體中文); adresy wersji /timelesstalks/<tag BCP 47 małymi literami>/ (pt-br, pt-pt, zh-hans, zh-hant); pigułka ucznia w podglądzie aplikacji po polsku.
@@ -407,6 +410,118 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
   #vt-landing .vtl-footer-inner{align-items:flex-start}
 }
 @media (prefers-reduced-motion: reduce){#vt-landing .vtl-contact-email,#vt-landing .vtl-contact-copy,#vt-landing .vtl-footer-contact{transition:none}#vt-landing .vtl-contact-copy[data-state="copied"] .vtl-ico-done{animation:none}}
+#vt-landing .vtl-pricing .vtl-price-path{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:880px}
+#vt-landing .vtl-price-step{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:24px;border-radius:var(--vtl-radius-card);background:var(--vtl-surface);border:1px solid var(--vtl-line);box-shadow:0 18px 40px -34px rgba(80,55,25,.55)}
+#vt-landing .vtl-price-step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-19px;width:9px;height:9px;border-top:2px solid var(--vtl-line-strong);border-right:2px solid var(--vtl-line-strong);transform:translateY(-50%) rotate(45deg)}
+#vt-landing .vtl-price-step-plan{background:linear-gradient(135deg,#fdfbf7 0%,#f8f1e4 100%);border-color:#e8d6ad}
+#vt-landing .vtl-price-tag{display:inline-flex;padding:3px 10px;border-radius:100px;background:var(--vtl-accent-soft);color:var(--vtl-accent);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+#vt-landing .vtl-price-step h3{font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
+#vt-landing .vtl-price-step p{font-size:15px;line-height:1.6;color:var(--vtl-ink-2);text-wrap:pretty}
+#vt-landing .vtl-price-note{display:flex;align-items:flex-start;gap:10px;margin-top:24px;max-width:72ch;font-size:15px;line-height:1.6;color:var(--vtl-ink-2);text-wrap:pretty}
+#vt-landing .vtl-price-note svg{flex:none;margin-top:3px;color:var(--vtl-ink-3)}
+@container vtl (max-width: 1000px){
+  #vt-landing .vtl-pricing .vtl-price-path{grid-template-columns:minmax(0,1fr);gap:22px}
+  #vt-landing .vtl-price-step:not(:last-child)::after{top:auto;right:auto;bottom:-15px;left:50%;transform:translateX(-50%) rotate(135deg)}
+}
+@container vtl (max-width: 600px){
+  #vt-landing .vtl-pricing .vtl-price-path{margin-top:32px}
+  #vt-landing .vtl-price-step{padding:20px}
+}
+</style>
+<style id="vt-sub-style">
+/* R18-RC1 (brief 019): ekran subskrypcji. Układ zależy od szerokości powierzchni (container queries), nie od okna. */
+.vts-host{container:vts / inline-size;overflow-x:hidden;overflow-y:auto;box-sizing:border-box;font-family:'Instrument Sans','SF Pro Text',-apple-system,BlinkMacSystemFont,'Hiragino Sans','PingFang SC','Apple SD Gothic Neo',Thonburi,'Kohinoor Devanagari',sans-serif;color:#1d1a16;background:radial-gradient(900px 520px at 12% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 62%),radial-gradient(700px 480px at 100% 100%,rgba(220,185,109,.16),rgba(220,185,109,0) 70%),#f4efe6;-webkit-font-smoothing:antialiased}
+.vts-host *,.vts-host *::before,.vts-host *::after{box-sizing:border-box}
+.vts-host p,.vts-host h1,.vts-host ul{margin:0;padding:0}
+.vts-page{min-height:100%;display:flex;flex-direction:column}
+.vts-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:16px 24px 6px}
+.vts-bar-side{display:flex;min-width:0}
+.vts-bar-end{justify-content:flex-end}
+.vts-bar-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px 0 12px;display:inline-flex;align-items:center;gap:8px;border-radius:100px;border:1px solid #d9cfbd;background:rgba(253,251,247,.85);color:#1d1a16;font-size:13.5px;font-weight:600;line-height:1.3;transition:border-color .15s ease,background-color .15s ease}
+.vts-bar-btn:hover{border-color:#a39b8b;background:#fdfbf7}
+.vts-wordmark{font-family:'Instrument Serif','New York','SF Pro Display',-apple-system,'Hiragino Mincho ProN','Songti SC',AppleMyungjo,Thonburi,'Kohinoor Devanagari',Georgia,serif;font-size:22px;letter-spacing:.12em;white-space:nowrap;line-height:1.3}
+.vts-main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:12px 20px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-content:start}
+.vts-hero{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vts-faces{display:flex;padding-left:10px;margin-bottom:4px}
+.vts-face{width:46px;height:46px;margin-left:-10px;border-radius:50%;object-fit:cover;border:2.5px solid #fdfbf7;box-shadow:0 6px 14px -8px rgba(60,40,15,.7);background:#e8dfcf}
+.vts-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9a3413}
+.vts-title{font-family:'Instrument Serif','New York','SF Pro Display',-apple-system,'Hiragino Mincho ProN','Songti SC',AppleMyungjo,Thonburi,'Kohinoor Devanagari',Georgia,serif;font-weight:400;font-size:34px;line-height:1.12;letter-spacing:-.005em;text-wrap:balance}
+.vts-lede{font-size:15.5px;line-height:1.55;color:#57524a;text-wrap:pretty;max-width:46ch}
+.vts-benefits{list-style:none;display:grid;gap:10px;margin-top:4px}
+.vts-benefit{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:12px;font-size:14.5px;line-height:1.45;text-wrap:pretty}
+.vts-benefit-ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f1ebe0;color:#6b4b16;box-shadow:inset 0 0 0 1px #e1d8c8}
+.vts-offer{position:relative;min-width:0;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:24px;background:#fdfbf7;border:1px solid #e1d8c8;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(60,40,15,.06),0 30px 60px -38px rgba(80,55,25,.55)}
+.vts-plans{display:grid;gap:10px}
+.vts-plan{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:6px 14px;min-height:76px;padding:14px 16px;border-radius:18px;border:1.5px solid #d9cfbd;background:#fffdf9;transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+.vts-plan:hover{border-color:#b9ad97}
+.vts-plan[aria-checked="true"]{border-color:#a8813c;background:#fffaf0;box-shadow:0 0 0 3px rgba(220,185,109,.32),0 12px 24px -18px rgba(120,85,30,.8)}
+.vts-plan[aria-disabled="true"]{cursor:default;opacity:.6}
+.vts-radio{width:22px;height:22px;border-radius:50%;border:2px solid #a39b8b;background:#fdfbf7;display:flex;align-items:center;justify-content:center;transition:border-color .18s ease}
+.vts-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#b4873b,#dcb96d);transform:scale(0);transition:transform .2s cubic-bezier(.2,.8,.3,1.2)}
+.vts-plan[aria-checked="true"] .vts-radio{border-color:#a8813c}
+.vts-plan[aria-checked="true"] .vts-radio::after{transform:scale(1)}
+.vts-plan-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vts-plan-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15.5px;font-weight:700;line-height:1.35}
+.vts-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:100px;background:#1d1a16;color:#f8e8b6;font-size:11.5px;font-weight:700;letter-spacing:.01em;line-height:1.5;white-space:nowrap}
+.vts-plan-note{font-size:13px;line-height:1.4;color:#57524a;font-variant-numeric:tabular-nums}
+.vts-plan-price{display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.vts-amount{font-size:18px;font-weight:700;line-height:1.3;white-space:nowrap}
+.vts-per{font-size:12.5px;color:#57524a;line-height:1.3}
+.vts-cta{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:56px;padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;border-radius:100px;background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;font-size:16px;font-weight:700;line-height:1.3;transition:filter .15s ease,transform .12s ease}
+.vts-cta:hover{background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.12) 100%),linear-gradient(90deg,#c39648 0%,#e6c67c 20%,#fff3cc 50%,#e6c67c 80%,#c39648 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(110,75,20,.3),0 0 0 1px #b08840,0 16px 30px -12px rgba(120,85,30,.9);color:#1d1a16;}
+.vts-cta:active{transform:scale(.985)}
+.vts-cta[disabled]{cursor:default;filter:saturate(.55);opacity:.72;transform:none}
+.vts-cta[data-state="busy"]{opacity:1;filter:none}
+.vts-cta-auto{width:auto;min-width:240px}
+.vts-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(29,26,22,.25);border-top-color:#1d1a16;animation:vts-spin .9s linear infinite;flex:none}
+@keyframes vts-spin{to{transform:rotate(360deg)}}
+.vts-hint{margin-top:-6px;text-align:center;font-size:13px;font-weight:600;color:#57524a}
+.vts-terms{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.55;color:#57524a;text-wrap:pretty;text-align:center}
+.vts-charge{font-weight:600;color:#1d1a16}
+.vts-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;margin-top:-4px}
+.vts-link{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:#57524a;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .15s ease}
+.vts-link:hover{color:#1d1a16}
+.vts-link[disabled]{cursor:default;opacity:.55}
+.vts-link[data-state="busy"]{text-decoration:none}
+.vts-notice{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-radius:16px;background:#f8f4ed;border:1px solid #e1d8c8}
+.vts-notice[data-variant="error"]{background:#fbf1e9;border-color:#edcdbd}
+.vts-notice-ico{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f1ebe0;color:#1d1a16}
+.vts-notice[data-variant="error"] .vts-notice-ico{background:#f6e0d3;color:#9a3413}
+.vts-notice-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.vts-notice-title{font-size:15px;font-weight:700;line-height:1.4;text-wrap:pretty}
+.vts-notice-body{font-size:13.5px;line-height:1.55;color:#57524a;text-wrap:pretty}
+.vts-ghost{all:unset;box-sizing:border-box;cursor:pointer;margin-top:6px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:100px;border:1px solid #cfc3ad;background:#fdfbf7;font-size:13.5px;font-weight:700;color:#1d1a16}
+.vts-ghost:hover{border-color:#a39b8b}
+.vts-skel{height:76px;border-radius:18px;background:linear-gradient(100deg,#f1ebe0 30%,#f8f4ed 50%,#f1ebe0 70%);background-size:300% 100%;animation:vts-shimmer 1.6s ease-in-out infinite}
+.vts-skel-cta{height:56px;border-radius:100px;margin-top:4px}
+@keyframes vts-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+.vts-success{grid-column:1 / -1;justify-self:center;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 24px;margin-top:4vh;animation:vts-rise .45s cubic-bezier(.2,.8,.2,1) both}
+.vts-success-ico{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;}
+.vts-success-title{font-family:'Instrument Serif','New York','SF Pro Display',-apple-system,'Hiragino Mincho ProN','Songti SC',AppleMyungjo,Thonburi,'Kohinoor Devanagari',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;text-wrap:balance}
+.vts-success-body{font-size:15.5px;line-height:1.6;color:#57524a;text-wrap:pretty}
+@keyframes vts-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vts-host button:focus-visible,.vts-host a:focus-visible{outline:2px solid #1d1a16;outline-offset:3px}
+@container vts (max-width: 599px){
+  .vts-bar{grid-template-columns:auto minmax(0,1fr);padding:12px 16px 4px}
+  .vts-bar-end{display:none}
+  .vts-wordmark{justify-self:end;font-size:17px}
+  .vts-main{padding:8px 16px 24px;gap:20px}
+  .vts-title{font-size:29px}
+  .vts-face{width:40px;height:40px}
+  .vts-offer{padding:16px;border-radius:22px}
+  .vts-plan{padding:12px 14px;gap:4px 12px}
+}
+@container vts (min-width: 900px){
+  .vts-bar{padding:22px 40px 8px}
+  .vts-main{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;align-content:center;gap:64px;padding:16px 56px 56px}
+  .vts-title{font-size:46px}
+  .vts-face{width:56px;height:56px;margin-left:-12px}
+  .vts-faces{padding-left:12px}
+  .vts-lede{font-size:17px}
+  .vts-benefit{font-size:15.5px}
+  .vts-offer{padding:28px;gap:16px;border-radius:28px}
+}
+@media (prefers-reduced-motion: reduce){.vts-host *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -485,6 +600,40 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
     <sc-if value="{{ landingVisible }}" hint-placeholder-val="{{ false }}">
       <div data-element-id="element.product-work-surface" data-capture-surface="product-work-surface" data-product-ui="false" aria-hidden="true" data-prototype-ready="{{ wsReady }}" style="position:fixed;top:0;left:0;width:{{ wsW }};height:{{ wsH }};margin:0;padding:0;border:0;background:transparent;pointer-events:none;"></div>
       <div data-testid="landing-host" data-component-id="product-surface" data-element-id="product-surface" data-screen-id="landing" data-state-id="{{ stateId }}" data-fixture-id="{{ fixtureId }}" data-variant="landing" ref="{{ landingHostRef }}" style="position:fixed;top:0;left:0;width:{{ wsW }};height:{{ wsH }};overflow-x:hidden;overflow-y:auto;background:#f4efe6;"></div>
+    </sc-if>
+    <!-- R18-RC1 (brief 019), R18-RC2 (brief 020): ekran subscription - własna powierzchnia produktu, otwierany tylko po progu darmowego startu; styl w style#vt-sub-style (klasy vts-, container queries). -->
+    <sc-if value="{{ subVisible }}" hint-placeholder-val="{{ false }}">
+      <div data-element-id="element.product-work-surface" data-capture-surface="product-work-surface" data-product-ui="false" aria-hidden="true" data-prototype-ready="{{ wsReady }}" style="position:fixed;top:0;left:0;width:{{ wsW }};height:{{ wsH }};margin:0;padding:0;border:0;background:transparent;pointer-events:none;"></div>
+      <div data-testid="subscription-host" class="vts-host" data-component-id="product-surface" data-element-id="product-surface" data-screen-id="subscription" data-state-id="{{ stateId }}" data-fixture-id="{{ fixtureId }}" data-variant="{{ sv.layout }}" style="position:fixed;top:0;left:0;width:{{ wsW }};height:{{ wsH }};">
+        <div class="vts-page" data-component-id="subscription-screen" data-element-id="subscription-screen" data-testid="subscription-screen" data-state="{{ sv.status }}" data-variant="{{ sv.entry }}">
+          <header class="vts-bar">
+            <div class="vts-bar-side"><sc-if value="{{ sv.showBack }}" hint-placeholder-val="{{ true }}"><button class="vts-bar-btn" data-component-id="pill-button" data-element-id="subscription-back-to-history" data-testid="subscription-back-to-history" data-interaction-id="subscription-back-to-history-press" data-variant="action" onClick="{{ sv.backToHistory }}"><svg data-icon="vt-arrow-left" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg><span>Historia rozmów</span></button></sc-if></div>
+            <div class="vts-wordmark" data-element-id="subscription-wordmark">TIMELESS TALKS</div>
+            <div class="vts-bar-side vts-bar-end" aria-hidden="true"></div>
+          </header>
+          <main class="vts-main">
+            <sc-if value="{{ sv.isSuccess }}" hint-placeholder-val="{{ false }}">
+              <section class="vts-success" data-component-id="store-status-notice" data-element-id="subscription-success" data-testid="subscription-success" data-variant="success" role="status" aria-labelledby="vts-success-title"><span class="vts-success-ico" aria-hidden="true"><svg data-icon="vt-check" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;stroke-width:2.4;"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><h1 class="vts-success-title" id="vts-success-title">{{ sv.successTitle }}</h1><p class="vts-success-body" data-element-id="subscription-success-text">{{ sv.successBody }}</p><button class="vts-cta vts-cta-auto" data-component-id="primary-cta" data-element-id="subscription-success-continue" data-testid="subscription-success-continue" data-interaction-id="subscription-success-continue-press" data-variant="primary" onClick="{{ sv.continueChat }}"><span>Wróć do rozmowy</span></button></section>
+            </sc-if>
+            <sc-if value="{{ sv.notSuccess }}" hint-placeholder-val="{{ true }}">
+              <section class="vts-hero" data-component-id="subscription-hero" data-element-id="subscription-hero" aria-labelledby="vts-title">
+                <div class="vts-faces" aria-hidden="true"><img class="vts-face" src="assets/tutors/curie.webp" alt="" width="56" height="56"><img class="vts-face" src="assets/tutors/davinci.webp" alt="" width="56" height="56"><img class="vts-face" src="assets/tutors/cleopatra.webp" alt="" width="56" height="56"><img class="vts-face" src="assets/tutors/sherlock.webp" alt="" width="56" height="56"><img class="vts-face" src="assets/tutors/austen.webp" alt="" width="56" height="56"></div>
+                <p class="vts-eyebrow" data-element-id="subscription-eyebrow">{{ sv.eyebrow }}</p>
+                <h1 class="vts-title" id="vts-title">{{ sv.title }}</h1>
+                <p class="vts-lede" data-element-id="subscription-lede">{{ sv.lede }}</p>
+                <ul class="vts-benefits" data-element-id="subscription-benefits"><li class="vts-benefit" data-element-id="subscription-benefit-1"><span class="vts-benefit-ico" aria-hidden="true"><svg data-icon="vt-chat" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V16.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"></path><path d="M8 10h8M8 13h5"></path></svg></span><span>Rozmowy z dwunastoma postaciami o tym, co Cię ciekawi</span></li><li class="vts-benefit" data-element-id="subscription-benefit-2"><span class="vts-benefit-ico" aria-hidden="true"><svg data-icon="vt-pen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"></path><path d="M13.5 6.5l3 3"></path></svg></span><span>Łagodna korekta błędów i naturalniejsze sformułowania</span></li><li class="vts-benefit" data-element-id="subscription-benefit-3"><span class="vts-benefit-ico" aria-hidden="true"><svg data-icon="vt-mic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><rect x="9" y="3.5" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg></span><span>Ćwiczenie wymowy z tutorem i odsłuchiwanie odpowiedzi</span></li></ul>
+              </section>
+              <section class="vts-offer" data-element-id="subscription-offer" aria-label="Wybór planu" aria-busy="{{ sv.lockedStr }}">
+                <sc-if value="{{ sv.showNotice }}" hint-placeholder-val="{{ false }}"><div class="vts-notice" data-component-id="store-status-notice" data-element-id="subscription-store-notice" data-testid="subscription-store-notice" data-variant="{{ sv.noticeKind }}" role="{{ sv.noticeRole }}"><span class="vts-notice-ico" aria-hidden="true"><sc-if value="{{ sv.noticeIsError }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-warning" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><path d="M10.27 4.5a2 2 0 0 1 3.46 0l7.36 12.75A2 2 0 0 1 19.36 20.25H4.64a2 2 0 0 1-1.73-3z"></path><path d="M12 10v4"></path><path d="M12 17.2v.05"></path></svg></sc-if><sc-if value="{{ sv.noticeIsPending }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-clock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></sc-if><sc-if value="{{ sv.noticeIsInfo }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-info" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg></sc-if></span><div class="vts-notice-text"><p class="vts-notice-title" data-element-id="subscription-store-notice-title">{{ sv.noticeTitle }}</p><p class="vts-notice-body" data-element-id="subscription-store-notice-body">{{ sv.noticeBody }}</p><sc-if value="{{ sv.noticeRetry }}" hint-placeholder-val="{{ false }}"><button class="vts-ghost" data-component-id="pill-button" data-element-id="subscription-retry" data-testid="subscription-retry" data-interaction-id="subscription-retry-press" data-variant="action" onClick="{{ sv.retry }}">Spróbuj ponownie</button></sc-if></div></div></sc-if>
+                <sc-if value="{{ sv.isLoading }}" hint-placeholder-val="{{ false }}"><div class="vts-plans" data-element-id="subscription-plans-loading" data-testid="subscription-plans-loading" role="status" aria-label="Wczytywanie cen z App Store"><div class="vts-skel"></div><div class="vts-skel"></div><div class="vts-skel vts-skel-cta"></div></div></sc-if>
+                <sc-if value="{{ sv.showPlans }}" hint-placeholder-val="{{ false }}"><div class="vts-plans" role="radiogroup" aria-label="Plan subskrypcji" data-element-id="subscription-plan-group" data-testid="subscription-plan-group" onKeyDown="{{ sv.planKey }}"><sc-for list="{{ sv.plans }}" as="p" hint-placeholder-count="2"><button class="vts-plan" role="radio" aria-checked="{{ p.checked }}" aria-label="{{ p.a11y }}" aria-disabled="{{ sv.lockedStr }}" tabIndex="{{ p.tab }}" data-component-id="plan-option" data-element-id="subscription-plan-{{ p.id }}" data-testid="subscription-plan-{{ p.id }}" data-interaction-id="subscription-plan-select" data-variant="{{ p.id }}" data-state="{{ p.state }}" onClick="{{ p.pick }}"><span class="vts-radio" aria-hidden="true"></span><span class="vts-plan-main" aria-hidden="true"><span class="vts-plan-name">{{ p.name }}<sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="vts-badge" data-element-id="subscription-plan-saving">{{ p.badge }}</span></sc-if></span><span class="vts-plan-note">{{ p.note }}</span></span><span class="vts-plan-price" aria-hidden="true"><b class="vts-amount">{{ p.price }}</b><span class="vts-per">{{ p.per }}</span></span></button></sc-for></div></sc-if>
+                <sc-if value="{{ sv.showCta }}" hint-placeholder-val="{{ false }}"><button class="vts-cta" data-component-id="primary-cta" data-element-id="subscription-purchase" data-testid="subscription-purchase" data-interaction-id="subscription-purchase-press" data-variant="primary" data-state="{{ sv.ctaState }}" aria-busy="{{ sv.ctaBusy }}" aria-disabled="{{ sv.lockedStr }}" disabled="{{ sv.ctaDisabled }}" onClick="{{ sv.purchase }}"><sc-if value="{{ sv.ctaSpin }}" hint-placeholder-val="{{ false }}"><span class="vts-spin" aria-hidden="true"></span></sc-if><span>{{ sv.ctaLabel }}</span></button><sc-if value="{{ sv.purchaseHint }}" hint-placeholder-val="{{ false }}"><p class="vts-hint" data-element-id="subscription-purchase-hint" role="status">Dokończ zakup w oknie App Store.</p></sc-if><div class="vts-terms" data-component-id="subscription-terms" data-element-id="subscription-terms" data-testid="subscription-terms"><p data-element-id="subscription-terms-text">{{ sv.terms }}</p></div></sc-if>
+                <nav class="vts-links" aria-label="Zakupy i informacje prawne"><sc-if value="{{ sv.showRestore }}" hint-placeholder-val="{{ true }}"><button class="vts-link" data-component-id="pill-button" data-element-id="subscription-restore" data-testid="subscription-restore" data-interaction-id="subscription-restore-press" data-variant="link" data-state="{{ sv.restoreState }}" aria-busy="{{ sv.restoreBusy }}" disabled="{{ sv.restoreDisabled }}" onClick="{{ sv.restore }}">{{ sv.restoreLabel }}</button></sc-if><sc-if value="{{ sv.showTermsLink }}" hint-placeholder-val="{{ true }}"><a class="vts-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-element-id="subscription-terms-link" data-testid="subscription-terms-link" data-interaction-id="subscription-terms-link-open" onClick="{{ sv.linkClick }}">Warunki korzystania (Apple)</a></sc-if><a class="vts-link" href="https://bialobrzeg.pl/timelesstalks/privacy/" data-element-id="subscription-privacy-link" data-testid="subscription-privacy-link" data-interaction-id="subscription-privacy-link-open" onClick="{{ sv.linkClick }}">Polityka prywatności</a></nav>
+              </section>
+            </sc-if>
+          </main>
+        </div>
+      </div>
     </sc-if>
     <sc-if value="{{ productVisible }}" hint-placeholder-val="{{ true }}">
     <div data-testid="app-viewport" data-ui-type="app_frame" data-ui-variant="viewport" style="background-image:radial-gradient(1100px 700px at 0% 0%,rgba(255,255,255,.85),transparent 60%),url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27180%27%20height=%27180%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.85%27%20numOctaves=%272%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%20.35%200%200%200%200%20.27%200%200%200%200%20.18%200%200%200%20.09%200%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23n)%27/%3E%3C/svg%3E');--color-text-primary:#1d1a16;--color-text-secondary:#57524a;--color-text-tertiary:#6a645a;--color-text-subtle:#6a645a;--color-text-accent:#9a3413;--color-text-success:#2f6b45;--color-action-primary-background:#1d1a16;--color-action-primary-background-hover:#38332a;--color-action-primary-text:#fdfbf7;--color-action-destructive-background:#b3261e;--color-surface-default:#fdfbf7;--color-surface-sunken:#f8f4ed;--color-surface-muted:#f8f4ed;--color-surface-primary-soft:#f1ebe0;--color-surface-primary-tint:#f1ebe0;--color-surface-primary-selected:#f1ebe0;--color-surface-accent-soft:#fbf1e9;--color-surface-success-soft:#e8f1e9;--color-surface-warning-icon:#fbf1e9;--color-surface-error-icon:#fbf1e9;--color-mic-active:#b3261e;--color-border-default:#e1d8c8;--color-border-strong:#d9cfbd;--color-border-radio:#a39b8b;--color-step-completed:#1d1a16;--color-step-future:#ece5d8;--color-action-primary-disabled:#b9b2a4;--color-shadow:oklch(30% 0.02 260);--radius-pill:100px;--radius-circle:50%;--radius-workarea:28px;--radius-card-tutor:20px;--radius-choice-card:16px;--radius-container-md:14px;--radius-container-sm:12px;--radius-container-xs:10px;--radius-bubble:18px;--radius-meter-bar:3px;--border-width-hairline:1px;--border-width-emphasis:1.5px;--border-width-radio:2px;--border-width-avatar:4px;--shadow-workarea:0 24px 60px -20px color-mix(in oklch, var(--color-shadow) 18%, transparent);--shadow-popover-menu:0 12px 28px -10px color-mix(in oklch, var(--color-shadow) 25%, transparent);--shadow-popover-confirm:0 14px 30px -10px color-mix(in oklch, var(--color-shadow) 25%, transparent);--shadow-cta-glow:0 10px 24px -10px oklch(40.0% 0.019 75 / 0.5);--width-copy-standard:55ch;--width-copy-narrow:42ch;--width-copy-compact:40ch;--width-chat-bubble:64ch;--type-kicker-size:13px;--type-kicker-weight:700;--type-kicker-tracking:.06em;--type-screen-title-size:22px;--type-screen-description-size:14.5px;--type-screen-description-line-height:1.6;width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;font-family:'Instrument Sans','SF Pro Text',-apple-system,BlinkMacSystemFont,'Hiragino Sans','PingFang SC','Apple SD Gothic Neo',Thonburi,'Kohinoor Devanagari',sans-serif;box-sizing:border-box;color:var(--color-text-primary);background:#f4efe6;" data-variant="{{ layoutClass }}" data-component-id="app-shell" data-element-id="app-shell">
@@ -948,7 +1097,7 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
                   <sc-if value="{{ c6.profilePopoverWide }}" hint-placeholder-val="{{ false }}">
                     <div data-component-id="anchored-menu" data-element-id="learner-profile-popover" data-testid="learner-profile-popover" data-variant="popover" data-option="profile" role="dialog" aria-label="Twój profil" style="position:absolute;top:100%;right:{{ c6.popRight }};left:{{ c6.popLeft }};margin-top:6px;z-index:20;width:{{ c6.popW266 }};box-sizing:border-box;background:#fdfbf7;border:1px solid #e1d8c8;border-radius:14px;box-shadow:0 12px 28px -10px rgba(27,31,39,.25);padding:12px 13px;display:flex;flex-direction:column;gap:6px;">
                       <sc-for list="{{ c6.fields }}" as="lf" hint-placeholder-count="3"><div data-testid="learner-field-{{ lf.key }}" data-element-id="learner-field-{{ lf.key }}" style="display:flex;justify-content:space-between;gap:12px;font-size:13px;"><span style="color:#57524a;">{{ lf.label }}</span><b data-element-id="learner-field-{{ lf.key }}-value" data-testid="learner-field-{{ lf.key }}-value">{{ lf.value }}</b></div></sc-for>
-                      <div style="height:12px;"></div>
+                      <div style="height:12px;"></div><sc-if value="{{ c6.subSection }}" hint-placeholder-val="{{ false }}"><div data-component-id="subscription-status" data-element-id="learner-subscription-status" data-testid="learner-subscription-status" data-variant="{{ c6.subKind }}" style="margin:-4px 0 12px;padding:12px 0 0;border-top:1px solid #ece5d8;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;"><span style="color:#57524a;">{{ c6.subLabel }}</span><b data-element-id="learner-subscription-value" style="text-align:right;font-variant-numeric:tabular-nums;">{{ c6.subValue }}</b></div><sc-if value="{{ c6.subSection }}" hint-placeholder-val="{{ false }}"><div data-element-id="learner-subscription-detail" style="font-size:12.5px;line-height:1.45;color:#57524a;text-align:right;">{{ c6.subDetail }}</div></sc-if><sc-if value="{{ c6.subLimitShown }}" hint-placeholder-val="{{ false }}"><div data-element-id="learner-subscription-limit" data-testid="learner-subscription-limit" style="display:flex;align-items:flex-start;justify-content:flex-end;gap:6px;font-size:12.5px;line-height:1.45;color:#1d1a16;font-weight:600;text-align:right;"><svg data-icon="vt-calendar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;margin-top:2px;color:#6b4b16;"><rect x="4" y="5.5" width="16" height="14.5" rx="3"></rect><path d="M8 3.5v4"></path><path d="M16 3.5v4"></path><path d="M4 10.5h16"></path><path d="M9.5 15.2l1.8 1.8 3.4-3.6"></path></svg><span>{{ c6.subLimitLead }} <time datetime="{{ c6.limitRenewsIso }}" style="white-space:nowrap;">{{ c6.limitRenewsText }}</time></span></div></sc-if><sc-if value="{{ c6.subSection }}" hint-placeholder-val="{{ false }}"><button data-component-id="pill-button" data-element-id="learner-subscription-manage" data-testid="learner-subscription-manage" data-interaction-id="subscription-manage-press" data-variant="action" onClick="{{ c6.manageSub }}" style="all:unset;cursor:pointer;box-sizing:border-box;min-height:{{ c6.popBtnH }};display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 14px;border-radius:100px;background:#fdfbf7;border:1px solid #d9cfbd;color:#1d1a16;font-size:13px;font-weight:700;" style-hover="border-color:#a39b8b;" style-focus="outline:2px solid #1d1a16;outline-offset:3px;">Zarządzaj subskrypcją</button></sc-if></div></sc-if>
                       <button data-element-id="learner-profile-edit-name" data-testid="learner-profile-edit-name" onClick="{{ startProfileEditName }}" style="all:unset;cursor:pointer;height:{{ c6.popBtnH }};display:flex;align-items:center;justify-content:center;border-radius:100px;background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;font-size:13px;font-weight:700;" style-hover="background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.12) 100%),linear-gradient(90deg,#c39648 0%,#e6c67c 20%,#fff3cc 50%,#e6c67c 80%,#c39648 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(110,75,20,.3),0 0 0 1px #b08840,0 16px 30px -12px rgba(120,85,30,.9);color:#1d1a16;">Zmień imię</button>
                       <button data-element-id="learner-profile-edit-age" data-testid="learner-profile-edit-age" onClick="{{ startProfileEditAge }}" style="all:unset;cursor:pointer;height:{{ c6.popBtnH }};display:flex;align-items:center;justify-content:center;border-radius:100px;background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;font-size:13px;font-weight:700;" style-hover="background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.12) 100%),linear-gradient(90deg,#c39648 0%,#e6c67c 20%,#fff3cc 50%,#e6c67c 80%,#c39648 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(110,75,20,.3),0 0 0 1px #b08840,0 16px 30px -12px rgba(120,85,30,.9);color:#1d1a16;">Zmień wiek</button>
                       <button data-element-id="learner-profile-edit-level" data-testid="learner-profile-edit-level" onClick="{{ startProfileEditLevel }}" style="all:unset;cursor:pointer;height:{{ c6.popBtnH }};display:flex;align-items:center;justify-content:center;border-radius:100px;background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.06) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.2) 100%),linear-gradient(90deg,#b4873b 0%,#dcb96d 20%,#f8e8b6 50%,#dcb96d 80%,#b4873b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(110,75,20,.35),0 0 0 1px #a8813c,0 12px 24px -12px rgba(120,85,30,.85);color:#1d1a16;font-size:13px;font-weight:700;" style-hover="background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 46%,rgba(110,70,15,0) 54%,rgba(110,70,15,.12) 100%),linear-gradient(90deg,#c39648 0%,#e6c67c 20%,#fff3cc 50%,#e6c67c 80%,#c39648 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(110,75,20,.3),0 0 0 1px #b08840,0 16px 30px -12px rgba(120,85,30,.9);color:#1d1a16;">Zmień poziom</button> <button data-component-id="primary-cta" data-element-id="profile-menu-cancel" data-testid="profile-menu-cancel" data-ui-type="button" data-ui-variant="secondary" onClick="{{ closeLearnerPopover }}" style="all:unset;cursor:pointer;box-sizing:border-box;height:{{ c6.popBtnH }};display:flex;align-items:center;justify-content:center;border-radius:100px;border:var(--border-width-emphasis) solid var(--color-border-strong);background:var(--color-surface-default);color:var(--color-text-secondary);font-size:13px;font-weight:700;" style-hover="border-color:oklch(60.0% 0.019 75);">Anuluj</button> </div> </sc-if>
@@ -1123,9 +1272,10 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
 
           <div data-part="composer-dock" style="flex:none;position:relative;z-index:5;margin:0 {{ c6.pad }} 16px;border-radius:24px;padding:{{ c6.dockPad }} 18px;display:flex;flex-direction:column;gap:12px;background:{{ c6.dockBg }};box-shadow:inset 0 1px 0 #fff,0 0 0 1px #e3d9c7,0 24px 44px -26px rgba(80,55,25,.55);">
             <sc-if value="{{ c6.limitPanel }}" hint-placeholder-val="{{ false }}">
-              <div data-component-id="limit-notice" data-element-id="composer-limit-notice" data-testid="composer-limit-notice" data-variant="{{ c6.limitVariant }}" data-state="shown" role="status" style="display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:#f8f4ed;border:1px solid #e1d8c8;">
-                <span data-ui-part="icon" aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#f1ebe0;color:#1d1a16;display:flex;align-items:center;justify-content:center;"><sc-if value="{{ c6.limitIsPersonal }}" hint-placeholder-val="{{ true }}"><svg data-icon="vt-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if><sc-if value="{{ c6.limitIsService }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-info" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg></sc-if></span>
-                <sc-if value="{{ c6.limitIsPersonal }}" hint-placeholder-val="{{ true }}"><p data-element-id="composer-limit-notice-text" data-ui-part="text" style="margin:0;min-width:0;font-size:14px;line-height:1.5;color:#1d1a16;text-wrap:pretty;"><b style="font-weight:700;">Dzisiejszy czas rozmowy się skończył.</b> Limit odnowi się o północy.</p></sc-if>
+              <div data-component-id="limit-notice" data-element-id="composer-limit-notice" data-testid="composer-limit-notice" data-variant="{{ c6.limitVariant }}" data-state="shown" role="status" style="display:grid;grid-template-columns:{{ c6.limitCols }};{{ c6.limitGap }};align-items:center;padding:12px 16px;border-radius:14px;background:#f8f4ed;border:1px solid #e1d8c8;">
+                <span data-ui-part="icon" aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#f1ebe0;color:#1d1a16;display:flex;align-items:center;justify-content:center;"><sc-if value="{{ c6.limitIsSubscription }}" hint-placeholder-val="{{ true }}"><svg data-icon="vt-calendar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><rect x="4" y="5.5" width="16" height="14.5" rx="3"></rect><path d="M8 3.5v4"></path><path d="M16 3.5v4"></path><path d="M4 10.5h16"></path><path d="M9.5 15.2l1.8 1.8 3.4-3.6"></path></svg></sc-if><sc-if value="{{ c6.limitIsService }}" hint-placeholder-val="{{ false }}"><svg data-icon="vt-info" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg></sc-if></span>
+                <sc-if value="{{ c6.limitIsSubscription }}" hint-placeholder-val="{{ true }}"><p data-element-id="composer-limit-notice-text" data-ui-part="text" style="margin:0;min-width:0;font-size:14px;line-height:1.5;color:#1d1a16;text-wrap:pretty;"><b style="font-weight:700;">Limit rozmów w tym okresie został wykorzystany.</b> Odnowi się <time data-element-id="composer-limit-notice-date" datetime="{{ c6.limitRenewsIso }}" style="white-space:nowrap;">{{ c6.limitRenewsText }}</time>.</p></sc-if>
+                <sc-if value="{{ c6.limitIsSubscription }}" hint-placeholder-val="{{ true }}"><button data-component-id="pill-button" data-element-id="composer-limit-notice-manage" data-testid="composer-limit-notice-manage" data-interaction-id="limit-notice-manage-press" data-variant="action" onClick="{{ c6.manageSub }}" style="all:unset;cursor:pointer;box-sizing:border-box;grid-column:{{ c6.limitBtnCol }};justify-self:{{ c6.limitBtnJustify }};min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 16px;border-radius:100px;background:#fdfbf7;border:1px solid #d9cfbd;color:#1d1a16;font-size:13.5px;font-weight:700;line-height:1.4;transition:border-color .15s ease,background-color .15s ease;" style-hover="border-color:#a39b8b;background:#fffdf9;" style-focus="outline:2px solid #1d1a16;outline-offset:3px;">Zarządzaj subskrypcją</button></sc-if>
                 <sc-if value="{{ c6.limitIsService }}" hint-placeholder-val="{{ false }}"><p data-element-id="composer-limit-notice-text" data-ui-part="text" style="margin:0;min-width:0;font-size:14px;line-height:1.5;color:#1d1a16;text-wrap:pretty;"><b style="font-weight:700;">Rozmowy są dziś chwilowo niedostępne z powodu dużego zainteresowania.</b> Spróbuj ponownie jutro.</p></sc-if>
               </div>
             </sc-if>
@@ -1161,7 +1311,7 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
                 </div>
               </div>
             </sc-if>
-            <sc-if value="{{ showComposer }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ c6.showComposerDock }}" hint-placeholder-val="{{ true }}">
               <div data-component-id="text-composer" data-element-id="text-composer" data-testid="{{ composerStateTestId }}" data-variant="{{ c6.composerVariant }}" data-state="{{ c6.composerState }}" data-ui-type="voice_composer" style="display:flex;flex-direction:column;gap:10px;">
                 <div data-part="row" style="display:{{ c6.rowDisplay }};align-content:center;grid-template-columns:{{ c6.rowCols }};flex-wrap:{{ c6.rowWrap }};align-items:center;gap:{{ c6.rowGap }};min-height:{{ c6.rowMinH }};">
                   <sc-if value="{{ composerIsTranscribed }}" hint-placeholder-val="{{ false }}">
@@ -1205,7 +1355,6 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
                     <div data-testid="composer-hint" data-element-id="composer-hint" style="font-size:12.5px;line-height:1.4;min-height:{{ c6.hintMinH }};color:#57524a;"><sc-if value="{{ composerHintStop }}" hint-placeholder-val="{{ false }}">Mów teraz - naciśnij <svg data-icon="vt-stop" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;display:inline-block;vertical-align:-2px;margin:0 -2px;color:#b3261e;"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"></rect></svg>, gdy skończysz.</sc-if><sc-if value="{{ composerHintText }}" hint-placeholder-val="{{ true }}">{{ composerHint }}</sc-if></div>
                   </sc-if>
                   <div data-part="composer-status" style="margin-left:auto;display:flex;align-items:flex-start;justify-content:flex-end;flex-wrap:wrap;gap:4px 14px;min-width:0;">
-                    <sc-if value="{{ c6.timeInline }}" hint-placeholder-val="{{ false }}"><div data-component-id="time-left-indicator" data-element-id="composer-time-left" data-testid="composer-time-left" data-variant="{{ c6.timeState }}" data-state="{{ c6.timeState }}" role="timer" aria-label="{{ c6.timeA11y }}" style="display:flex;align-items:center;gap:5px;min-width:0;font-size:12.5px;line-height:1.4;font-weight:{{ c6.timeWeight }};color:{{ c6.timeColor }};font-variant-numeric:tabular-nums;"><sc-if value="{{ c6.timeLow }}" hint-placeholder-val="{{ false }}"><span data-ui-part="icon" aria-hidden="true" style="display:flex;"><svg data-icon="vt-clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span></sc-if><span data-ui-part="label" aria-hidden="true" style="text-wrap:pretty;">{{ c6.timeText }}</span></div></sc-if>
                     <sc-if value="{{ c6.counterVisible }}" hint-placeholder-val="{{ false }}">
                     <div data-component-id="char-counter" data-element-id="composer-char-counter" data-testid="composer-char-counter" data-state="{{ c6.counterState }}" aria-label="{{ c6.counterA11y }}" style="margin-left:auto;flex:none;font-size:12.5px;line-height:1.4;font-weight:{{ c6.counterWeight }};color:{{ c6.counterColor }};font-variant-numeric:tabular-nums;white-space:nowrap;">{{ c6.counterText }}</div>
                   </sc-if>
@@ -1217,8 +1366,6 @@ position:absolute;top:0;left:0;right:0;min-height:100%;display:block;margin:0;pa
               </div>
             </sc-if>
             
-            <sc-if value="{{ c6.timeStandalone }}" hint-placeholder-val="{{ false }}"><div data-part="composer-status" style="display:flex;justify-content:flex-end;"><div data-component-id="time-left-indicator" data-element-id="composer-time-left" data-testid="composer-time-left" data-variant="{{ c6.timeState }}" data-state="{{ c6.timeState }}" role="timer" aria-label="{{ c6.timeA11y }}" style="display:flex;align-items:center;gap:5px;min-width:0;font-size:12.5px;line-height:1.4;font-weight:{{ c6.timeWeight }};color:{{ c6.timeColor }};font-variant-numeric:tabular-nums;"><sc-if value="{{ c6.timeLow }}" hint-placeholder-val="{{ false }}"><span data-ui-part="icon" aria-hidden="true" style="display:flex;"><svg data-icon="vt-clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span></sc-if><span data-ui-part="label" aria-hidden="true" style="text-wrap:pretty;">{{ c6.timeText }}</span></div></div></sc-if>
-            <div data-element-id="composer-time-announcement" data-testid="composer-time-announcement" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;">{{ c6.timeAnnounce }}</div>
             <sc-if value="{{ showSentStatus }}" hint-placeholder-val="{{ false }}">
               <div data-element-id="chat-sent-label" data-testid="chat-sent-label" role="status" style="font-size:13.5px;color:#6a645a;font-style:normal;">Wiadomość wysłana</div>
             </sc-if>
@@ -1610,7 +1757,7 @@ const PROFILES = [
   { id: 'galaxy-s20', w: 360, h: 800 }, { id: 'iphone-16-pro-max', w: 440, h: 956 }
 ];
 const CAPTURE_SCENARIOS = { "landing-language-menu-open": ["landing-default", "landing-de", "landing-ja", "landing-th"] };
-const STATE_SCREEN = {"landing-default":"landing","landing-de":"landing","landing-ja":"landing","landing-th":"landing","privacy-consent":"privacy-consent","privacy-info-over-chat":"privacy-info","welcome-privacy-open":"privacy-info","ui-language-select":"ui-language","ui-language-select-de":"ui-language","ui-language-menu-open":"ui-language-menu-open","chat-reply-plain-translation-loading":"chat-reply","chat-reply-plain-translation-ready":"chat-reply","chat-reply-plain-translation-error":"chat-reply","welcome":"welcome","characters":"characters-select","characters-returning":"characters-select","wizard-choose-variant":"wizard-choose-variant","wizard-mic-intro":"wizard-mic-intro","wizard-mic-active":"wizard-mic-measure","wizard-mic-quiet-live":"wizard-mic-measure","wizard-mic-result":"wizard-mic-result","wizard-mic-error":"wizard-check-error","wizard-mic-error-device":"wizard-check-error","wizard-mic-error-no-signal":"wizard-check-error","wizard-mic-error-too-quiet":"wizard-check-error","wizard-stt-intro":"wizard-stt-intro","wizard-stt-active":"wizard-stt-active","wizard-stt-result-success":"wizard-stt-result","wizard-stt-result-mismatch":"wizard-stt-result","wizard-stt-error":"wizard-check-error","wizard-stt-error-permission":"wizard-check-error","wizard-stt-error-empty":"wizard-check-error","wizard-voice-f":"wizard-voice-select","wizard-voice-m":"wizard-voice-select","wizard-voice-sample-playing":"wizard-voice-select","wizard-voice-sample-error":"wizard-voice-select","wizard-voice-basic-only":"wizard-voice-select","wizard-voice-quality-mixed":"wizard-voice-select","wizard-voice-basic-selected":"wizard-voice-select","wizard-voice-basic-consented":"wizard-voice-select","wizard-voice-premium-installed":"wizard-voice-select","wizard-voice-all-better-installed":"wizard-voice-select","wizard-voice-unavailable-with-fallbacks":"wizard-voice-unavailable","wizard-voice-unavailable-empty":"wizard-voice-unavailable","wizard-summary":"wizard-summary","variant-gate":"variant-gate","profile-level":"profile-level","profile-edit-level":"profile-edit-level","chat-idle":"chat-composer","chat-recording":"chat-composer","chat-processing":"chat-composer","chat-transcribed":"chat-composer","chat-typing":"chat-typing","chat-reply-plain":"chat-reply","chat-reply-correction":"chat-reply","chat-reply-dialect":"chat-reply","chat-reply-both":"chat-reply","chat-reply-error":"chat-reply","chat-mode-topic-known":"chat-composer","chat-mode-menu-open":"chat-mode-menu","chat-mode-switch-sent":"chat-typing","chat-topic-change-sent":"chat-reply","chat-message-too-long":"chat-composer","chat-time-unknown":"chat-composer","chat-time-low":"chat-composer","chat-time-exhausted":"chat-reply","chat-service-unavailable":"chat-reply","training-time-exhausted":"training","chat-reply-correction-natural":"chat-reply","chat-new-conversation-confirm":"chat-new-conversation-confirm","chat-profile-popover":"chat-profile-popover","variant-popover-open":"variant-popover-open","chat-variant-switched":"chat-variant-switched","wizard-voice-change-only":"wizard-voice-change","wizard-voice-change-only-selected":"wizard-voice-change","chat-ad-active":"chat-ad-active","training-active":"training","training-recording":"training","training-processing":"training","training-transcribed":"training","training-tutor-reply-error":"training","profile-name":"profile-ask-name","profile-edit-name":"profile-edit-name","profile-name-recording":"profile-ask-name","profile-edit-name-recording":"profile-edit-name","profile-name-processing":"profile-ask-name","profile-edit-name-processing":"profile-edit-name","profile-name-transcribed":"profile-ask-name","profile-edit-name-transcribed":"profile-edit-name","profile-name-error":"profile-ask-name","profile-edit-name-error":"profile-edit-name","profile-age":"profile-ask-age","profile-edit-age":"profile-edit-age","profile-age-recording":"profile-ask-age","profile-edit-age-recording":"profile-edit-age","profile-age-processing":"profile-ask-age","profile-edit-age-processing":"profile-edit-age","profile-age-transcribed":"profile-ask-age","profile-edit-age-transcribed":"profile-edit-age","profile-age-error":"profile-ask-age","profile-edit-age-error":"profile-edit-age"};
+const STATE_SCREEN = {"subscription-loading":"subscription","subscription-ready":"subscription","subscription-ready-usd":"subscription","subscription-ready-eur":"subscription","subscription-ready-jpy":"subscription","subscription-purchasing":"subscription","subscription-pending":"subscription","subscription-store-error":"subscription","subscription-cancelled":"subscription","subscription-success":"subscription","subscription-restoring":"subscription","subscription-restore-nothing":"subscription","subscription-unavailable-country":"subscription","chat-reply-free-start":"chat-reply","landing-default":"landing","landing-de":"landing","landing-ja":"landing","landing-th":"landing","privacy-consent":"privacy-consent","privacy-info-over-chat":"privacy-info","welcome-privacy-open":"privacy-info","ui-language-select":"ui-language","ui-language-select-de":"ui-language","ui-language-menu-open":"ui-language-menu-open","chat-reply-plain-translation-loading":"chat-reply","chat-reply-plain-translation-ready":"chat-reply","chat-reply-plain-translation-error":"chat-reply","welcome":"welcome","characters":"characters-select","characters-returning":"characters-select","wizard-choose-variant":"wizard-choose-variant","wizard-mic-intro":"wizard-mic-intro","wizard-mic-active":"wizard-mic-measure","wizard-mic-quiet-live":"wizard-mic-measure","wizard-mic-result":"wizard-mic-result","wizard-mic-error":"wizard-check-error","wizard-mic-error-device":"wizard-check-error","wizard-mic-error-no-signal":"wizard-check-error","wizard-mic-error-too-quiet":"wizard-check-error","wizard-stt-intro":"wizard-stt-intro","wizard-stt-active":"wizard-stt-active","wizard-stt-result-success":"wizard-stt-result","wizard-stt-result-mismatch":"wizard-stt-result","wizard-stt-error":"wizard-check-error","wizard-stt-error-permission":"wizard-check-error","wizard-stt-error-empty":"wizard-check-error","wizard-voice-f":"wizard-voice-select","wizard-voice-m":"wizard-voice-select","wizard-voice-sample-playing":"wizard-voice-select","wizard-voice-sample-error":"wizard-voice-select","wizard-voice-basic-only":"wizard-voice-select","wizard-voice-quality-mixed":"wizard-voice-select","wizard-voice-basic-selected":"wizard-voice-select","wizard-voice-basic-consented":"wizard-voice-select","wizard-voice-premium-installed":"wizard-voice-select","wizard-voice-all-better-installed":"wizard-voice-select","wizard-voice-unavailable-with-fallbacks":"wizard-voice-unavailable","wizard-voice-unavailable-empty":"wizard-voice-unavailable","wizard-summary":"wizard-summary","variant-gate":"variant-gate","profile-level":"profile-level","profile-edit-level":"profile-edit-level","chat-idle":"chat-composer","chat-recording":"chat-composer","chat-processing":"chat-composer","chat-transcribed":"chat-composer","chat-typing":"chat-typing","chat-reply-plain":"chat-reply","chat-reply-correction":"chat-reply","chat-reply-dialect":"chat-reply","chat-reply-both":"chat-reply","chat-reply-error":"chat-reply","chat-mode-topic-known":"chat-composer","chat-mode-menu-open":"chat-mode-menu","chat-mode-switch-sent":"chat-typing","chat-topic-change-sent":"chat-reply","chat-message-too-long":"chat-composer","chat-service-unavailable":"chat-reply","chat-subscription-limit-reached":"chat-reply","training-subscription-limit-reached":"training","chat-reply-correction-natural":"chat-reply","chat-new-conversation-confirm":"chat-new-conversation-confirm","chat-profile-popover":"chat-profile-popover","variant-popover-open":"variant-popover-open","chat-variant-switched":"chat-variant-switched","wizard-voice-change-only":"wizard-voice-change","wizard-voice-change-only-selected":"wizard-voice-change","chat-ad-active":"chat-ad-active","training-active":"training","training-recording":"training","training-processing":"training","training-transcribed":"training","training-tutor-reply-error":"training","profile-name":"profile-ask-name","profile-edit-name":"profile-edit-name","profile-name-recording":"profile-ask-name","profile-edit-name-recording":"profile-edit-name","profile-name-processing":"profile-ask-name","profile-edit-name-processing":"profile-edit-name","profile-name-transcribed":"profile-ask-name","profile-edit-name-transcribed":"profile-edit-name","profile-name-error":"profile-ask-name","profile-edit-name-error":"profile-edit-name","profile-age":"profile-ask-age","profile-edit-age":"profile-edit-age","profile-age-recording":"profile-ask-age","profile-edit-age-recording":"profile-edit-age","profile-age-processing":"profile-ask-age","profile-edit-age-processing":"profile-edit-age","profile-age-transcribed":"profile-ask-age","profile-edit-age-transcribed":"profile-edit-age","profile-age-error":"profile-ask-age","profile-edit-age-error":"profile-edit-age"};
 const LEVEL_EN = { beginner: 'Beginner', elementary: 'Elementary', intermediate: 'Intermediate', advanced: 'Advanced' };
 const CORR_EN = { correction: 'Yesterday I went to the park with my sister.', natural: 'Yesterday I took a lot of photos in the park with my sister.', both: 'Yesterday I went to the shop and bought this {w} of blue.' };
 const REPLY_PL = { 'That sounds lovely! What did you two do there?': 'Brzmi uroczo! Co tam razem robiłyście?', 'Blue is a calm choice! Where do you notice it most?': 'Niebieski to spokojny wybór! Gdzie zauważasz go najczęściej?', 'A good find! What will you use it for?': 'Dobre znalezisko! Do czego go użyjesz?', 'Lovely! Which photo do you like best?': 'Uroczo! Które zdjęcie podoba Ci się najbardziej?' };
@@ -1618,9 +1765,7 @@ const NOTICE_EN = 'I may not recognise names or place names in your language cor
 const NOTICE_PL = 'Mogę nie rozpoznać poprawnie imion ani nazw miejsc w Twoim języku. Jeśli to możliwe, używaj ich angielskich nazw albo popraw tekst przed wysłaniem.';
 // VT-MESSAGE-LENGTH-LIMIT-001: limit wiadomości ucznia (pole, nagrywanie i strażnik wysyłki).
 const CHAR_LIMIT = 9000;
-// Brief 009: dzienny limit czasu rozmowy (widoczny jako czas; liczony z kosztu po stronie serwera).
-const DAILY_LIMIT_MIN = 112, TURN_COST_MIN = 3, LOW_TIME_MIN = 10;
-const fmtTimeLeft = (min) => { if (min < 1) return 'mniej niż 1 min'; const r = Math.floor(min), h = Math.floor(r / 60), m = r % 60; return h ? (m ? h + ' h ' + m + ' min' : h + ' h') : m + ' min'; };
+// R18-RC3 (brief 021): bez limitu na dobę i bez licznika czasu. Limit subskrybenta liczy serwer (koszt rozmów w okresie miesięcznym od daty zakupu); UI pokazuje tylko datę odnowienia po wyczerpaniu.
 const fmtThousands = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 // Brief 008: pięć trybów rozmowy. Nazwy PL = decyzja Użytkownika; message = wypowiedź ucznia wysyłana po wyborze.
 const CONV_MODES = [
@@ -1637,6 +1782,17 @@ const DEMO_RECOGNITION = { mode: 'chat', topic: 'A day in the park with my siste
 const TRAINING_FIXTURE = () => ({ source: 'correction', english: CORR_EN.correction, attempts: [], error: false });
 const qPl = (q) => q.replace(/^Hello! I am (.+)\. What is your name\?$/, 'Cześć! Jestem $1. Jak masz na imię?').replace(/^Nice to meet you, (.+)\. How old are you\?$/, 'Miło Cię poznać, $1. Ile masz lat?').replace(/^How old are you\?$/, 'Ile masz lat?').replace(/^Thank you\. What is your level of English\?$/, 'Dziękuję. Jaki jest Twój poziom angielskiego?').replace(/^Your name\?$/, 'Twoje imię?').replace(/^Your age\?$/, 'Twój wiek?').replace(/^Your level of English\?$/, 'Twój poziom angielskiego?');
 const layoutOf = (w) => (w >= 900 ? 'wide' : w <= 374 ? 'compact' : 'mobile');
+// R18-RC1 (brief 019): subskrypcja i darmowy start. Ceny (StoreKit) i daty (Worker) przychodzą z danych; tu wyłącznie formatowanie.
+// R18-RC2 (brief 020): darmowy start nie ma w UI ani limitu, ani licznika (próg kosztu liczy serwer); bez okresu próbnego.
+const SUB_PERIOD = { yearly: 'rok', monthly: 'miesiąc' };
+const SUB_PLAN_NAME = { yearly: 'Plan roczny', monthly: 'Plan miesięczny' };
+const subAddPeriod = (iso, plan) => { const d = new Date(iso + 'T00:00:00Z'); if (plan === 'yearly') d.setUTCFullYear(d.getUTCFullYear() + 1); else d.setUTCMonth(d.getUTCMonth() + 1); return d.toISOString().slice(0, 10); };
+const subDate = (iso) => new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+const subFmt = (p) => new Intl.NumberFormat(p.locale, { style: 'currency', currency: p.currency });
+// R18-RC3 (brief 021): cena miesięczna planu rocznego i oszczędność są danymi (fixture: yearly.perMonthDisplay, yearly.savingsPercent); procent formatowany wg języka.
+const subYearlyMath = (p) => ({ perMonth: p.yearly.perMonthDisplay, save: new Intl.NumberFormat('pl-PL', { style: 'percent' }).format(p.yearly.savingsPercent / 100) });
+const SUB_FACES = ['curie', 'davinci', 'cleopatra', 'sherlock', 'austen'];
+
 
 // Shared error-panel definitions — one generic renderer, 8 deterministic variants.
 const ERROR_DEFS = {
@@ -1741,8 +1897,10 @@ class Component extends DCLogic {
     tr: {}, finishConfirmOpen: false, moreOpen: false, training: null, trainingReturn: null,
     // Brief 008: tryb i temat rozpoznane przez tutora (null = jeszcze nieznane), wcześniejsze tury i oczekujące sterowanie.
     convMode: null, convTopic: null, modeMenuOpen: false, topicExpanded: false, history: [], pendingSwitch: null, replyOverride: null,
-    // Brief 009: pozostały czas rozmowy — status known | unknown | exhausted (limit osobisty) | service (limit usługi).
-    timeLeft: { status: 'known', min: DAILY_LIMIT_MIN },
+    // Brief 009 / R18-RC3: limit usługi (chatLimit: 'service'); limit subskrybenta w access.limitReached (+ access.limitRenews).
+    chatLimit: null,
+    // R18-RC2: dostęp (access: free {thresholdReached} | subscribed {plan, renews, limitReached, limitRenews}) i dane ekranu subskrypcji (sub); null = brak informacji (stany sprzed R18, widok jak u subskrybenta).
+    access: null, sub: null, subStatus: null, subSelected: null,
     // Global, tutor-independent learning-variant configuration. `variant` is the ACTIVE
     // one; the other may or may not be configured yet — see switchPlan().
     appConfig: {
@@ -1773,7 +1931,7 @@ class Component extends DCLogic {
       if (qs !== null && !Object.prototype.hasOwnProperty.call(STATE_SCREEN, qs)) { this.failStartup('state', 'Nieznane ID stanu: "' + qs + '".', 'Dostępne ID: prototype-manifest.json → states[].', Object.keys(STATE_SCREEN)); return; }
       if (qt !== null && !PROFILES.some(p => p.id === qt)) { this.failStartup('target', 'Nieznane ID targetu: "' + qt + '".', 'target_id = targets[].target_id: ' + PROFILES.map(p => p.id).join(', ') + '.'); return; }
       this.setState({ shell: true, shellProfile: qt || 'mac-wide', shellState: qs, shellFixture: '' });
-      window.addEventListener('message', (e) => { if (e.data && (e.data.vtPreviewStep === 1 || e.data.vtPreviewStep === -1)) this.shellStep(e.data.vtPreviewStep); if (e.data && e.data.vtLandingLanguage) { const want = e.data.vtLandingLanguage === 'pl' ? 'landing-default' : 'landing-' + e.data.vtLandingLanguage; clearTimeout(this._toastT); if (Object.prototype.hasOwnProperty.call(STATE_SCREEN, want)) this.setState({ shellState: want, shellFixture: '', shellToast: '' }); else { this.setState({ shellToast: 'Przejście pod ' + e.data.vtLandingHref + ' (prototyp pokazuje wersje pl, de, ja, th)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } } if (e.data && e.data.vtLandingMailto) { clearTimeout(this._toastT); this.setState({ shellToast: 'Nowa wiadomość do ' + e.data.vtLandingMailto + ' w programie pocztowym (prototyp: program nie jest otwierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } if (e.data && e.data.vtLandingDownload) { clearTimeout(this._toastT); this.setState({ shellToast: 'Pobranie VirtualTutor.dmg (prototyp: plik nie jest pobierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } });
+      window.addEventListener('message', (e) => { if (e.data && (e.data.vtPreviewStep === 1 || e.data.vtPreviewStep === -1)) this.shellStep(e.data.vtPreviewStep); if (e.data && e.data.vtLandingLanguage) { const want = e.data.vtLandingLanguage === 'pl' ? 'landing-default' : 'landing-' + e.data.vtLandingLanguage; clearTimeout(this._toastT); if (Object.prototype.hasOwnProperty.call(STATE_SCREEN, want)) this.setState({ shellState: want, shellFixture: '', shellToast: '' }); else { this.setState({ shellToast: 'Przejście pod ' + e.data.vtLandingHref + ' (prototyp pokazuje wersje pl, de, ja, th)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } } if (e.data && e.data.vtLandingMailto) { clearTimeout(this._toastT); this.setState({ shellToast: 'Nowa wiadomość do ' + e.data.vtLandingMailto + ' w programie pocztowym (prototyp: program nie jest otwierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } if (e.data && e.data.vtToast) { clearTimeout(this._toastT); this.setState({ shellToast: e.data.vtToast }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } if (e.data && e.data.vtLandingDownload) { clearTimeout(this._toastT); this.setState({ shellToast: 'Pobranie VirtualTutor.dmg (prototyp: plik nie jest pobierany)' }); this._toastT = setTimeout(() => this.setState({ shellToast: '' }), 5000); } });
       window.addEventListener('keydown', (e) => { if (e.target && /SELECT|INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') { e.preventDefault(); this.shellStep(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); this.shellStep(-1); } });
       fetch(MANIFEST_URL, { cache: 'no-store' }).then(r => r.json()).then(m => this.setState(st => ({ shellStates: m.states.map(s => ({ id: s.state_id, label: (STATE_SCREEN[s.state_id] || '') + ' · ' + s.state_id })), shellState: st.shellState || INITIAL_STATE }))).catch(() => {});
       return;
@@ -2063,7 +2221,7 @@ class Component extends DCLogic {
   };
   debugApply = (id) => {
     this.markNotReady();
-    clearTimeout(this._t); clearInterval(this._micTimer); clearInterval(this._sttTimer);
+    clearTimeout(this._t); clearTimeout(this._subT); clearInterval(this._micTimer); clearInterval(this._sttTimer);
     clearInterval(this._composerTimer); clearTimeout(this._procTimer); clearTimeout(this._sampleTimer); clearTimeout(this._ttsTimer);
     const m = this.state.manifest;
     const st = m && m.states.find(x => x.state_id === id);
@@ -2076,6 +2234,59 @@ class Component extends DCLogic {
     const s = this.state;
     const keep = { manifest: s.manifest, fixtureData: s.fixtureData, targetId: s.targetId, vw: s.vw, wsW: s.wsW, wsH: s.wsH, fixture: '' };
     this.setState({ ...this._initialState, ...keep, ...data, debugStateId: id, debugPendingId: id }, () => this.markReady(id));
+  };
+
+  // R18-RC1: przejścia między ekranem subskrypcji a rozmową w podglądzie - ten sam wynik co adres capture stanu docelowego.
+  subGo = (id) => { if (!this.vtGo(id, this.state.targetId)) this.debugApply(id); };
+  subExternal = (action, label) => { document.body.setAttribute('data-prototype-last-action', action); if (window.parent !== window) window.parent.postMessage({ vtToast: label }, '*'); };
+  subManage = () => this.subExternal('open:apple-manage-subscriptions', 'Systemowe zarządzanie subskrypcjami Apple (prototyp: okno nie jest otwierane)');
+  subStatus = (s) => s.subStatus || (s.sub && s.sub.status) || 'ready';
+  subLocked = (s) => { const st = this.subStatus(s); return st === 'purchasing' || st === 'restoring' || st === 'pending' || st === 'loading'; };
+  subPick = (id) => { if (this.subLocked(this.state)) return; this.setState({ subSelected: id }); };
+  subPlanKey = (e) => { if (!/^Arrow(Up|Down|Left|Right)$/.test(e.key)) return; e.preventDefault(); const s = this.state; const cur = s.subSelected || (s.sub && s.sub.selected) || 'yearly'; const next = cur === 'yearly' ? 'monthly' : 'yearly'; this.subPick(next); setTimeout(() => { const b = document.querySelector('[data-element-id="subscription-plan-' + next + '"]'); if (b) b.focus(); }, 0); };
+  subPurchase = () => { if (this.subLocked(this.state)) return; clearTimeout(this._subT); this.setState({ subStatus: 'purchasing' }); this._subT = setTimeout(() => this.setState({ subStatus: 'success' }), 1600); };
+  subRestore = () => { if (this.subLocked(this.state)) return; clearTimeout(this._subT); this.setState({ subStatus: 'restoring' }); this._subT = setTimeout(() => this.setState({ subStatus: 'nothing-to-restore' }), 1400); };
+  subRetry = () => { clearTimeout(this._subT); this.setState(st => ({ subStatus: 'loading', sub: { ...st.sub, prices: st.sub.prices || st.sub.retryPrices } })); this._subT = setTimeout(() => this.setState({ subStatus: 'ready' }), 1000); };
+  buildSubVals = (s) => {
+    const sub = s.sub || {}; const st = this.subStatus(s); const entry = 'threshold';
+    const p = sub.prices || null; const sel = s.subSelected || sub.selected || 'yearly';
+    const locked = this.subLocked(s);
+    const unavailable = st === 'unavailable', success = st === 'success', loading = st === 'loading', error = st === 'error';
+    const offer = !!p && !unavailable && !success && !loading && !error;
+    const ym = p ? subYearlyMath(p) : null; const per = (id) => '/' + SUB_PERIOD[id];
+    const plans = offer ? ['yearly', 'monthly'].map(id => { const on = id === sel; const price = p[id].display; const note = id === 'yearly' ? ym.perMonth + ' miesięcznie' : 'Płatność co miesiąc';
+      return { id, name: id === 'yearly' ? 'Roczny' : 'Miesięczny', price, per: per(id), note, hasBadge: id === 'yearly', badge: 'Oszczędzasz ' + ym.save,
+        checked: String(on), state: on ? 'selected' : 'default', tab: on ? '0' : '-1',
+        a11y: id === 'yearly' ? 'Plan roczny, ' + price + ' na rok, ' + note + ', oszczędzasz ' + ym.save : 'Plan miesięczny, ' + price + ' na miesiąc',
+        pick: () => this.subPick(id) }; }) : [];
+    const selPrice = p && p[sel] ? p[sel].display + per(sel) : '';
+    const N = {
+      error: { kind: 'error', role: 'alert', title: 'Nie udało się połączyć z App Store', body: 'Sprawdź połączenie z internetem i spróbuj ponownie.', retry: true },
+      pending: { kind: 'pending', role: 'status', title: 'Zakup czeka na zatwierdzenie', body: 'Gdy płatność albo zgoda osoby zarządzającej rodziną Apple zostanie potwierdzona, rozmowy odblokują się same. Możesz w tym czasie czytać historię rozmów.' },
+      'nothing-to-restore': { kind: 'info', role: 'status', title: 'Nie znaleźliśmy subskrypcji', body: 'To Apple ID nie ma aktywnej subskrypcji Timeless Talks. Możesz wybrać plan poniżej.' },
+      unavailable: { kind: 'unavailable', role: 'status', title: 'Subskrypcja nie jest jeszcze dostępna w Twoim kraju', body: 'Gdy subskrypcja pojawi się w Twoim kraju, zobaczysz tu plany i ceny. Historia rozmów zostaje do przeczytania.' } };
+    const n = N[st] || null;
+    return {
+      layout: layoutOf(s.vw || 1440), status: st, entry, showBack: !success,
+      isSuccess: success, notSuccess: !success, isLoading: loading, showPlans: offer, plans, planKey: this.subPlanKey, locked, lockedStr: String(locked),
+      showNotice: !!n, noticeKind: n ? n.kind : '', noticeRole: n ? n.role : 'status', noticeTitle: n ? n.title : '', noticeBody: n ? n.body : '',
+      noticeRetry: !!(n && n.retry), noticeIsError: !!n && n.kind === 'error', noticeIsPending: !!n && n.kind === 'pending', noticeIsInfo: !!n && (n.kind === 'info' || n.kind === 'unavailable'),
+      eyebrow: 'Subskrypcja Timeless Talks',
+      title: 'Za Tobą pierwsze rozmowy z wielkimi postaciami',
+      lede: unavailable ? 'Twoje rozmowy są zapisane w historii.' : 'Wybierz plan, żeby rozmawiać dalej. Twoje rozmowy są zapisane i czekają w historii.',
+      faces: SUB_FACES.map(f => ({ id: f, src: 'assets/tutors/' + f + '.webp' })),
+      showCta: offer, ctaLabel: st === 'purchasing' ? 'Czekam na App Store…' : st === 'pending' ? 'Czeka na zatwierdzenie' : 'Subskrybuj',
+      ctaState: st === 'purchasing' ? 'busy' : locked ? 'disabled' : 'enabled', ctaBusy: String(st === 'purchasing'), ctaDisabled: locked, ctaSpin: st === 'purchasing',
+      purchaseHint: st === 'purchasing',
+      terms: selPrice + ', płatne od razu. Odnawia się automatycznie. Zrezygnujesz w każdej chwili w ustawieniach Apple.',
+      showRestore: !unavailable && !success, restoreLabel: st === 'restoring' ? 'Przywracanie…' : 'Przywróć zakupy', restoreBusy: String(st === 'restoring'), restoreState: st === 'restoring' ? 'busy' : locked ? 'disabled' : 'enabled', restoreDisabled: locked && st !== 'restoring',
+      showTermsLink: !unavailable && !success, showLinks: !success,
+      successTitle: 'Gotowe, możesz rozmawiać dalej',
+      successBody: SUB_PLAN_NAME[sel] + ' jest aktywny. Odnawia się ' + subDate(subAddPeriod(sub.today, sel)) + '. Zrezygnujesz w każdej chwili w ustawieniach Apple.',
+      backToHistory: () => this.subGo('chat-reply-free-start'), continueChat: () => this.subGo('chat-idle'),
+      purchase: this.subPurchase, restore: this.subRestore, retry: this.subRetry,
+      linkClick: (e) => { e.preventDefault(); const h = e.currentTarget.getAttribute('href'); this.subExternal('open:' + h, 'Otwarcie ' + h + ' w przeglądarce (prototyp: strona nie jest otwierana)'); }
+    };
   };
 
   goToCharacters = () => this.setState({ screen: 'characters' });
@@ -2124,6 +2335,7 @@ class Component extends DCLogic {
 
   composerStartRecording = () => {
     if (this.limitBlocked(this.state)) return;
+    if (this.freeThreshold(this.state)) { this.subGo('subscription-ready'); return; }
     clearInterval(this._composerTimer); clearTimeout(this._procTimer);
     this.setState({ composerMode: 'recording', composerText: '', profileError: null, composerLevels: new Array(20).fill(6) });
     this._composerTimer = setInterval(() => {
@@ -2279,15 +2491,16 @@ class Component extends DCLogic {
   };
   // Sterowanie trybem i tematem: niedostępne tam, gdzie niedostępne jest wysłanie wiadomości.
   steerDisabled = (s) => this.limitBlocked(s) || s.chatStep === 1 || s.composerMode === 'recording' || s.composerMode === 'processing' || !!s.adStage || (s.chatStep === 3 && s.chatFlow === 'error' && s.errorEdit !== 'chat');
-  // Brief 009: limit wyczerpany (osobisty albo usługi) blokuje wysłanie, nagrywanie, sterowanie i tłumaczenie.
-  limitBlocked = (s) => !s.profileStep && !s.profileEdit && !!s.timeLeft && (s.timeLeft.status === 'exhausted' || s.timeLeft.status === 'service');
-  // Czas zmienia się wyłącznie po odpowiedzi serwera (tutora); pierwsza odpowiedź dnia ujawnia nieznaną wartość.
-  spendTime = (st) => { const t = st.timeLeft || { status: 'known', min: DAILY_LIMIT_MIN }; if (t.status === 'exhausted' || t.status === 'service') return {}; const min = Math.max(0, (t.status === 'unknown' ? DAILY_LIMIT_MIN : t.min) - TURN_COST_MIN); return { timeLeft: min <= 0 ? { status: 'exhausted', min: 0 } : { status: 'known', min } }; };
+  // Brief 009 / R18-RC3: limit usługi albo wyczerpany limit subskrybenta w okresie blokuje wysłanie, nagrywanie, sterowanie i tłumaczenie; historia zostaje do czytania.
+  subLimit = (s) => !!s.access && s.access.kind === 'subscribed' && !!s.access.limitReached;
+  limitBlocked = (s) => !s.profileStep && !s.profileEdit && (s.chatLimit === 'service' || this.subLimit(s));
   toggleModeMenu = () => { if (this.steerDisabled(this.state)) return; this.setState(s => ({ modeMenuOpen: !s.modeMenuOpen })); };
   pickMode = (id) => { const s = this.state; if (this.steerDisabled(s)) return; if (id === s.convMode) { this.setState({ modeMenuOpen: false }); return; } const m = CONV_MODES.find(x => x.id === id); this.beginSend(m.message, { kind: 'mode', mode: id }); };
   changeTopic = () => { if (this.steerDisabled(this.state)) return; this.beginSend(TOPIC_CHANGE_MSG, { kind: 'topic' }); };
 
-  beginSend = (text, pending) => { const ee = this.state.errorEdit; this.setState(st => ({ history: this.archiveExchange(st), replyOverride: null, pendingSwitch: pending || null, modeMenuOpen: false, topicExpanded: false, tr: { ...st.tr, reply: undefined }, sentText: text, adStage: null, chatStep: 1, ...(pending ? {} : { composerMode: 'idle', composerText: '' }), chatFreshStart: false, errorEdit: null, ...(ee === 'chat' ? { chatFlow: 'happy' } : {}), ...(ee === 'training' && st.training ? { training: { ...st.training, error: false } } : {}) }));
+  // R18-RC2 (brief 020): po progu darmowego startu próba wysłania (także zmiana trybu i tematu) albo nagrania otwiera ekran subskrypcji; szkic zostaje w polu.
+  freeThreshold = (s) => !!s.access && s.access.kind === 'free' && !!s.access.thresholdReached && !s.profileStep && !s.profileEdit;
+  beginSend = (text, pending) => { if (this.freeThreshold(this.state)) { this.setState({ modeMenuOpen: false }); this.subGo('subscription-ready'); return; } const ee = this.state.errorEdit; this.setState(st => ({ history: this.archiveExchange(st), replyOverride: null, pendingSwitch: pending || null, modeMenuOpen: false, topicExpanded: false, tr: { ...st.tr, reply: undefined }, sentText: text, adStage: null, chatStep: 1, ...(pending ? {} : { composerMode: 'idle', composerText: '' }), chatFreshStart: false, errorEdit: null, ...(ee === 'chat' ? { chatFlow: 'happy' } : {}), ...(ee === 'training' && st.training ? { training: { ...st.training, error: false } } : {}) }));
     clearTimeout(this._t);
     this._t = setTimeout(() => {
       this._t = setTimeout(() => {
@@ -2297,7 +2510,7 @@ class Component extends DCLogic {
           // licznik osiaga wielokrotnosc dziesieciu — wprost ekran reklamy.
           // Bledy i ponowienia nie zwiekszaja licznika.
           const turnsDone = st.turnsDone + 1;
-          return { chatStep: 2, turnsDone, ...this.recognize(st), ...this.spendTime(st),
+          return { chatStep: 2, turnsDone, ...this.recognize(st),
             savedOrder: [st.selectedIdx, ...st.savedOrder.filter(id => id !== st.selectedIdx)],
             adStage: adRequired(turnsDone) ? 'active' : null };
         });
@@ -2309,7 +2522,7 @@ class Component extends DCLogic {
     this.setState({ chatStep: 1 });
     this._t = setTimeout(() => this.setState(st => {
       const turnsDone = st.turnsDone + 1;
-      return { chatStep: 2, chatFlow: 'happy', turnsDone, ...this.recognize(st), ...this.spendTime(st),
+      return { chatStep: 2, chatFlow: 'happy', turnsDone, ...this.recognize(st),
         savedOrder: [st.selectedIdx, ...st.savedOrder.filter(id => id !== st.selectedIdx)],
         adStage: adRequired(turnsDone) ? 'active' : null };
     }), 1000);
@@ -2404,11 +2617,11 @@ class Component extends DCLogic {
     const topicLong = topic.length > (wide ? 260 : 110), topicOpen = topicLong && !!s.topicExpanded;
     const draftLen = (s.composerText || '').length, countable = !training && !inProfile && !!cv.conversationActive;
     const tooLong = countable && draftLen > CHAR_LIMIT;
-    const tl = s.timeLeft || { status: 'known', min: DAILY_LIMIT_MIN };
     const limitShown = !inProfile && !!cv.conversationActive && !s.profileEdit, limOff = limitShown && this.limitBlocked(s);
-    const tState = tl.status === 'unknown' ? 'unknown' : tl.status === 'exhausted' ? 'exhausted' : tl.status === 'service' ? 'service' : tl.min <= LOW_TIME_MIN ? 'low' : 'normal';
-    const tValue = tState === 'unknown' ? null : tState === 'exhausted' ? '0 min' : fmtTimeLeft(tl.min);
-    const tShow = limitShown && tState !== 'service';
+    const svcLimit = s.chatLimit === 'service';
+    // R18-RC2 (brief 020) / R18-RC3 (brief 021): rozmowa nie pokazuje żadnego licznika; profil pokazuje sekcję subskrypcji tylko subskrybentowi, a po wyczerpaniu limitu także datę jego odnowienia.
+    const acc = s.access || null, freeOn = !!acc && acc.kind === 'free', subOn = !!acc && acc.kind === 'subscribed';
+    const limReached = subOn && !!acc.limitReached && !!acc.limitRenews;
     return {
       focusVisible: !training && !!cv.conversationActive && !s.profileEdit,
       focusLayout: wide ? 'inline' : 'stacked', focusState: mode ? 'known' : 'unknown',
@@ -2429,11 +2642,14 @@ class Component extends DCLogic {
       counterVisible: countable && draftLen > 0, tooLong, counterState: tooLong ? 'over-limit' : 'within-limit',
       counterText: fmtThousands(draftLen) + ' / ' + fmtThousands(CHAR_LIMIT) + ' znaków', counterA11y: 'Długość wiadomości: ' + draftLen + ' z ' + CHAR_LIMIT + ' znaków',
       counterColor: tooLong ? '#b3261e' : '#57524a', counterWeight: tooLong ? '700' : '500',
-      limitPanel: limOff, limitVariant: tState === 'service' ? 'service-unavailable' : 'personal-exhausted', limitIsPersonal: tState !== 'service', limitIsService: tState === 'service',
-      timeInline: tShow && !!cv.showComposer, timeStandalone: tShow && !cv.showComposer && !s.adStage, timeState: tState, timeLow: tState === 'low',
-      timeText: 'Zostało dziś: ' + (tValue === null ? '-' : tValue), timeA11y: 'Pozostały czas rozmowy dzisiaj: ' + (tValue === null ? 'jeszcze nieznany' : tValue),
-      timeColor: tState === 'low' ? '#9a3413' : (tState === 'unknown' || tState === 'exhausted') ? '#6a645a' : '#57524a', timeWeight: tState === 'low' ? '700' : '500',
-      timeAnnounce: tState === 'low' ? 'Zostało mniej niż 10 minut rozmowy na dziś.' : '',
+      limitPanel: limOff, limitVariant: svcLimit ? 'service-unavailable' : 'subscription-limit-reached', limitIsSubscription: !svcLimit, limitIsService: svcLimit,
+      limitCols: (!svcLimit && wide) ? 'auto minmax(0,1fr) auto' : 'auto minmax(0,1fr)', limitGap: svcLimit ? 'column-gap:12px' : 'column-gap:12px;row-gap:10px', limitBtnCol: wide ? 'auto' : '2', limitBtnJustify: wide ? 'end' : 'start',
+      limitRenewsIso: limReached ? acc.limitRenews : '', limitRenewsText: limReached ? subDate(acc.limitRenews) : '',
+      showComposerDock: !!cv.showComposer,
+      manageSub: this.subManage,
+      subSection: subOn, subKind: subOn ? (limReached ? 'subscribed-limit-reached' : 'subscribed') : '', subLabel: 'Subskrypcja',
+      subLimitShown: limReached, subLimitLead: 'Limit rozmów odnowi się',
+      subValue: subOn ? SUB_PLAN_NAME[acc.plan] : '', subDetail: subOn ? 'Odnawia się ' + subDate(acc.renews) : '',
       fieldBg: limOff ? '#f8f4ed' : '#fdfbf7', fieldDisabledStr: String(limOff), micOffStr: String(limOff || proc),
       isTraining: !!training, isChatHdr: !training, hdrComponent: training ? 'training-header' : 'secondary-conversation-header',
       hdrVariant: training ? 'training' : (s.profileEdit || inProfile) ? 'profile-edit' : 'chat', hdrBg: 'transparent', sceneBg: 'transparent', dockBg: training ? '#e8f1e9' : 'linear-gradient(180deg,#fffdf9,#f8f3eb)', dockBorder: training ? '#b8d3bd' : '#e1d8c8', trainPlaceholder: limOff ? '' : training ? 'Powiedz albo wpisz zdanie…' : (cv.composerPlaceholder || ''),
@@ -2794,7 +3010,7 @@ class Component extends DCLogic {
     return base;
   }
 
-  componentWillUnmount() { clearTimeout(this._t); clearInterval(this._micTimer); clearInterval(this._sttTimer); clearTimeout(this._availTimer); clearInterval(this._composerTimer); clearTimeout(this._procTimer); clearTimeout(this._sampleTimer); clearTimeout(this._ttsTimer); }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._subT); clearInterval(this._micTimer); clearInterval(this._sttTimer); clearTimeout(this._availTimer); clearInterval(this._composerTimer); clearTimeout(this._procTimer); clearTimeout(this._sampleTimer); clearTimeout(this._ttsTimer); }
 
   // ---- Per-screen render helpers ----
 
@@ -3255,7 +3471,7 @@ class Component extends DCLogic {
         (s.manifest ? s.manifest.states : []).map(d => ({ id: d.state_id, label: d.description || d.state_id }))),
       startupError: !!s.startupError,
       startupOk: !s.startupError,
-      isShell: !!s.shell, productVisible: !s.shell && !s.startupError && s.screen !== 'landing', landingVisible: !s.shell && !s.startupError && s.screen === 'landing', landingHostRef: this.landingHostRef,
+      isShell: !!s.shell, productVisible: !s.shell && !s.startupError && s.screen !== 'landing' && s.screen !== 'subscription', subVisible: !s.shell && !s.startupError && s.screen === 'subscription', sv: s.screen === 'subscription' ? this.buildSubVals(s) : {}, landingVisible: !s.shell && !s.startupError && s.screen === 'landing', landingHostRef: this.landingHostRef,
       shellView: isLandingState(s.shellState) ? 'landing' : 'app', shellViewAppOn: String(!isLandingState(s.shellState)), shellViewLandingOn: String(isLandingState(s.shellState)),
       shellViewAppBg: !isLandingState(s.shellState) ? '#fdfbf7' : 'transparent', shellViewAppFg: !isLandingState(s.shellState) ? '#1d1a16' : '#fdfbf7',
       shellViewLandingBg: isLandingState(s.shellState) ? '#fdfbf7' : 'transparent', shellViewLandingFg: isLandingState(s.shellState) ? '#1d1a16' : '#fdfbf7',
@@ -3497,6 +3713,20 @@ class Component extends DCLogic {
     </div>
   </section>
 
+  <section class="vtl-section vtl-pricing" id="pricing" data-component-id="landing-pricing" data-element-id="landing-pricing" aria-labelledby="vtl-pricing-title">
+    <div class="vtl-wrap">
+      <div class="vtl-section-head">
+        <p class="vtl-kicker">Cena</p>
+        <h2 class="vtl-h2" id="vtl-pricing-title">Zacznij za darmo, bez karty</h2>
+        <p class="vtl-section-copy">Najpierw sprawdzasz, czy rozmowy z tutorami są dla Ciebie. Płacisz dopiero wtedy, gdy zdecydujesz.</p>
+      </div>
+      <ol class="vtl-price-path" data-element-id="landing-pricing-path">
+        <li class="vtl-price-step" data-element-id="landing-pricing-step-free"><span class="vtl-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="9" width="16" height="11" rx="1.5"></rect><path d="M3 9h18v3H3z"></path><path d="M12 9v11"></path><path d="M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"></path></svg></span><span class="vtl-price-tag">Na start</span><h3>Poznaj tutorów</h3><p>Bez karty i bez zakładania konta. Wystarczy pobrać aplikację.</p></li>
+        <li class="vtl-price-step vtl-price-step-plan" data-element-id="landing-pricing-step-plan"><span class="vtl-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 3.5l3 3-3 3"></path><path d="M4 11.5v-1a4 4 0 0 1 4-4h12"></path><path d="M7 20.5l-3-3 3-3"></path><path d="M20 12.5v1a4 4 0 0 1-4 4H4"></path></svg></span><span class="vtl-price-tag">Dalej</span><h3>Plan miesięczny albo roczny</h3><p>Gdy zechcesz rozmawiać dalej, wybierz plan w App Store. Rezygnacja w każdej chwili w ustawieniach Apple.</p></li>
+      </ol>
+      <p class="vtl-price-note" data-element-id="landing-pricing-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"></path></svg><span>Cenę w Twojej walucie zobaczysz w App Store przed zakupem. Zależy od kraju, dlatego nie podajemy jej tutaj.</span></p>
+    </div>
+  </section>
   <section class="vtl-section vtl-download" id="vtl-pobierz" data-element-id="landing-versions" aria-labelledby="vtl-versions-title">
     <div class="vtl-wrap">
       <div class="vtl-download-head">

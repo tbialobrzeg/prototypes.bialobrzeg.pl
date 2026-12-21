@@ -212,10 +212,6 @@
         "chatStep": 0,
         "chatOpenedViaContinue": false,
         "chatFreshStart": false,
-        "timeLeft": {
-          "status": "known",
-          "min": 112
-        },
         "uiLanguage": "pl",
         "deviceLanguage": "pl",
         "uiLangMenuOpen": true
@@ -5338,11 +5334,7 @@
         "profileStep": null,
         "chatStep": 0,
         "chatOpenedViaContinue": false,
-        "chatFreshStart": false,
-        "timeLeft": {
-          "status": "known",
-          "min": 112
-        }
+        "chatFreshStart": false
       }
     },
     "fx-privacy-info-over-chat": {
@@ -5408,249 +5400,8 @@
         "chatStep": 0,
         "chatOpenedViaContinue": false,
         "chatFreshStart": false,
-        "timeLeft": {
-          "status": "known",
-          "min": 112
-        },
         "privacy": "info",
         "privacyConsented": true
-      }
-    },
-    "fx-chat-time-unknown": {
-      "data": {
-        "variantPopoverOpen": false,
-        "newConvoConfirmOpen": false,
-        "adStage": null,
-        "profileError": null,
-        "composerMode": "idle",
-        "composerText": "",
-        "sampleVoiceId": null,
-        "sampleFailedId": null,
-        "ttsPlaying": null,
-        "variantGate": null,
-        "chatVariantNote": null,
-        "correctionOpen": true,
-        "chatFlow": "happy",
-        "pendingCharIdx": null,
-        "learnerPopoverOpen": false,
-        "profileEdit": false,
-        "learnerBeforeEdit": null,
-        "feedbackKind": "correction",
-        "sentText": null,
-        "turnsDone": 0,
-        "profileEditField": null,
-        "levelDraft": null,
-        "tr": {},
-        "finishConfirmOpen": false,
-        "moreOpen": false,
-        "training": null,
-        "trainingReturn": null,
-        "addVoicesOpen": null,
-        "screen": "chat",
-        "appConfig": {
-          "variant": "US",
-          "micDone": true,
-          "sttDone": {
-            "US": true,
-            "UK": false
-          },
-          "voices": {
-            "US_F": {
-              "id": "us-f-ava",
-              "name": "Ava",
-              "q": "enhanced"
-            },
-            "US_M": {
-              "id": "us-m-evan",
-              "name": "Evan",
-              "q": "enhanced"
-            },
-            "UK_F": null,
-            "UK_M": null
-          }
-        },
-        "selectedIdx": 1,
-        "learner": {
-          "name": "Anna",
-          "age": 34,
-          "level": "intermediate"
-        },
-        "profileStep": null,
-        "chatStep": 0,
-        "chatOpenedViaContinue": false,
-        "chatFreshStart": false,
-        "timeLeft": {
-          "status": "unknown",
-          "min": null
-        }
-      }
-    },
-    "fx-chat-time-low": {
-      "data": {
-        "variantPopoverOpen": false,
-        "newConvoConfirmOpen": false,
-        "adStage": null,
-        "profileError": null,
-        "composerMode": "idle",
-        "composerText": "",
-        "sampleVoiceId": null,
-        "sampleFailedId": null,
-        "ttsPlaying": null,
-        "variantGate": null,
-        "chatVariantNote": null,
-        "correctionOpen": true,
-        "chatFlow": "happy",
-        "pendingCharIdx": null,
-        "learnerPopoverOpen": false,
-        "profileEdit": false,
-        "learnerBeforeEdit": null,
-        "feedbackKind": "plain",
-        "sentText": null,
-        "turnsDone": 1,
-        "profileEditField": null,
-        "levelDraft": null,
-        "tr": {},
-        "finishConfirmOpen": false,
-        "moreOpen": false,
-        "training": null,
-        "trainingReturn": null,
-        "addVoicesOpen": null,
-        "screen": "chat",
-        "appConfig": {
-          "variant": "US",
-          "micDone": true,
-          "sttDone": {
-            "US": true,
-            "UK": false
-          },
-          "voices": {
-            "US_F": {
-              "id": "us-f-ava",
-              "name": "Ava",
-              "q": "enhanced"
-            },
-            "US_M": {
-              "id": "us-m-evan",
-              "name": "Evan",
-              "q": "enhanced"
-            },
-            "UK_F": null,
-            "UK_M": null
-          }
-        },
-        "selectedIdx": 1,
-        "learner": {
-          "name": "Anna",
-          "age": 34,
-          "level": "intermediate"
-        },
-        "profileStep": null,
-        "chatStep": 0,
-        "chatOpenedViaContinue": false,
-        "chatFreshStart": false,
-        "convMode": "learn",
-        "convTopic": "Designing a feedback-loop based software development process with Claude Code, with quality gates for architecture, best practices and requirements",
-        "history": [
-          {
-            "role": "learner",
-            "text": "I want to design a software development process with Claude Code that uses feedback loops and quality gates."
-          },
-          {
-            "role": "tutor",
-            "text": "Great idea! Let’s start with the loop itself: what should Claude Code check before a change is accepted - the architecture, best practices or the requirements?",
-            "pl": "Świetny pomysł! Zacznijmy od samej pętli: co Claude Code powinien sprawdzić, zanim zmiana zostanie przyjęta - architekturę, dobre praktyki czy wymagania?"
-          }
-        ],
-        "timeLeft": {
-          "status": "known",
-          "min": 8
-        }
-      }
-    },
-    "fx-chat-time-exhausted": {
-      "data": {
-        "variantPopoverOpen": false,
-        "newConvoConfirmOpen": false,
-        "adStage": null,
-        "profileError": null,
-        "composerMode": "idle",
-        "composerText": "",
-        "sampleVoiceId": null,
-        "sampleFailedId": null,
-        "ttsPlaying": null,
-        "variantGate": null,
-        "chatVariantNote": null,
-        "correctionOpen": true,
-        "chatFlow": "happy",
-        "pendingCharIdx": null,
-        "learnerPopoverOpen": false,
-        "profileEdit": false,
-        "learnerBeforeEdit": null,
-        "feedbackKind": "plain",
-        "sentText": null,
-        "turnsDone": 2,
-        "profileEditField": null,
-        "levelDraft": null,
-        "tr": {},
-        "finishConfirmOpen": false,
-        "moreOpen": false,
-        "training": null,
-        "trainingReturn": null,
-        "addVoicesOpen": null,
-        "screen": "chat",
-        "appConfig": {
-          "variant": "US",
-          "micDone": true,
-          "sttDone": {
-            "US": true,
-            "UK": false
-          },
-          "voices": {
-            "US_F": {
-              "id": "us-f-ava",
-              "name": "Ava",
-              "q": "enhanced"
-            },
-            "US_M": {
-              "id": "us-m-evan",
-              "name": "Evan",
-              "q": "enhanced"
-            },
-            "UK_F": null,
-            "UK_M": null
-          }
-        },
-        "selectedIdx": 1,
-        "learner": {
-          "name": "Anna",
-          "age": 34,
-          "level": "intermediate"
-        },
-        "profileStep": null,
-        "chatStep": 2,
-        "chatOpenedViaContinue": false,
-        "chatFreshStart": false,
-        "translationPanel": {
-          "state": "ready",
-          "target": "chat-bubble-reply (ostatnia wypowiedź tutora)"
-        },
-        "convMode": "chat",
-        "convTopic": "A day in the park with my sister",
-        "timeLeft": {
-          "status": "exhausted",
-          "min": 0
-        },
-        "history": [
-          {
-            "role": "learner",
-            "text": "I had a really nice weekend with my family."
-          },
-          {
-            "role": "tutor",
-            "text": "That’s great to hear! What made it so nice?",
-            "pl": "Świetnie to słyszeć! Co sprawiło, że był taki miły?"
-          }
-        ]
       }
     },
     "fx-chat-service-unavailable": {
@@ -5718,10 +5469,7 @@
         "chatFreshStart": false,
         "convMode": "chat",
         "convTopic": "A day in the park with my sister",
-        "timeLeft": {
-          "status": "service",
-          "min": 64
-        },
+        "chatLimit": "service",
         "history": [
           {
             "role": "learner",
@@ -5733,6 +5481,91 @@
             "pl": "Świetnie to słyszeć! Co sprawiło, że był taki miły?"
           }
         ]
+      }
+    },
+    "fx-chat-subscription-limit-reached": {
+      "data": {
+        "variantPopoverOpen": false,
+        "newConvoConfirmOpen": false,
+        "adStage": null,
+        "profileError": null,
+        "composerMode": "idle",
+        "composerText": "We fed the ducks and then we had ice cream by the lake.",
+        "sampleVoiceId": null,
+        "sampleFailedId": null,
+        "ttsPlaying": null,
+        "variantGate": null,
+        "chatVariantNote": null,
+        "correctionOpen": true,
+        "chatFlow": "happy",
+        "pendingCharIdx": null,
+        "learnerPopoverOpen": false,
+        "profileEdit": false,
+        "learnerBeforeEdit": null,
+        "feedbackKind": "plain",
+        "sentText": null,
+        "turnsDone": 2,
+        "profileEditField": null,
+        "levelDraft": null,
+        "tr": {},
+        "finishConfirmOpen": false,
+        "moreOpen": false,
+        "training": null,
+        "trainingReturn": null,
+        "addVoicesOpen": null,
+        "screen": "chat",
+        "appConfig": {
+          "variant": "US",
+          "micDone": true,
+          "sttDone": {
+            "US": true,
+            "UK": false
+          },
+          "voices": {
+            "US_F": {
+              "id": "us-f-ava",
+              "name": "Ava",
+              "q": "enhanced"
+            },
+            "US_M": {
+              "id": "us-m-evan",
+              "name": "Evan",
+              "q": "enhanced"
+            },
+            "UK_F": null,
+            "UK_M": null
+          }
+        },
+        "selectedIdx": 1,
+        "learner": {
+          "name": "Anna",
+          "age": 34,
+          "level": "intermediate"
+        },
+        "profileStep": null,
+        "chatStep": 2,
+        "chatOpenedViaContinue": false,
+        "chatFreshStart": false,
+        "convMode": "chat",
+        "convTopic": "A day in the park with my sister",
+        "history": [
+          {
+            "role": "learner",
+            "text": "I had a really nice weekend with my family."
+          },
+          {
+            "role": "tutor",
+            "text": "That’s great to hear! What made it so nice?",
+            "pl": "Świetnie to słyszeć! Co sprawiło, że był taki miły?"
+          }
+        ],
+        "access": {
+          "kind": "subscribed",
+          "plan": "yearly",
+          "renews": "2027-11-08",
+          "limitReached": true,
+          "limitRenews": "2027-01-08"
+        }
       }
     },
     "fx-chat-mode-topic-known": {
@@ -7263,7 +7096,12 @@
         "chatOpenedViaContinue": false,
         "chatFreshStart": false,
         "convMode": "chat",
-        "convTopic": "A day in the park with my sister"
+        "convTopic": "A day in the park with my sister",
+        "access": {
+          "kind": "subscribed",
+          "plan": "yearly",
+          "renews": "2027-12-21"
+        }
       }
     },
     "fx-variant-popover-open": {
@@ -8016,7 +7854,7 @@
         "chatFreshStart": false
       }
     },
-    "fx-training-time-exhausted": {
+    "fx-training-subscription-limit-reached": {
       "data": {
         "variantPopoverOpen": false,
         "newConvoConfirmOpen": false,
@@ -8084,9 +7922,12 @@
         "chatStep": 2,
         "chatOpenedViaContinue": false,
         "chatFreshStart": false,
-        "timeLeft": {
-          "status": "exhausted",
-          "min": 0
+        "access": {
+          "kind": "subscribed",
+          "plan": "yearly",
+          "renews": "2027-11-08",
+          "limitReached": true,
+          "limitRenews": "2027-01-08"
         }
       }
     },
@@ -9272,7 +9113,17 @@
             "Masz pytanie, problem z aplikacją albo uwagę? Napisz do nas na adres poniżej. Każda opinia pomaga nam ulepszać Timeless Talks.": "Du hast eine Frage, ein Problem mit der App oder eine Anregung? Schreib uns an die Adresse unten. Jede Rückmeldung hilft uns, Timeless Talks weiter zu verbessern.",
             "Napisz e-mail na adres support@bialobrzeg.pl": "E-Mail an support@bialobrzeg.pl schreiben",
             "Kopiuj adres": "Adresse kopieren",
-            "Skopiowano": "Kopiert"
+            "Skopiowano": "Kopiert",
+            "Cena": "Preis",
+            "Zacznij za darmo, bez karty": "Kostenlos starten, ohne Karte",
+            "Najpierw sprawdzasz, czy rozmowy z tutorami są dla Ciebie. Płacisz dopiero wtedy, gdy zdecydujesz.": "Zuerst findest du heraus, ob die Gespräche mit den Tutoren etwas für dich sind. Du zahlst erst, wenn du dich entscheidest.",
+            "Na start": "Zum Start",
+            "Bez karty i bez zakładania konta. Wystarczy pobrać aplikację.": "Ohne Karte und ohne Konto. Du musst nur die App herunterladen.",
+            "Dalej": "Weiter",
+            "Plan miesięczny albo roczny": "Monats- oder Jahresabo",
+            "Cenę w Twojej walucie zobaczysz w App Store przed zakupem. Zależy od kraju, dlatego nie podajemy jej tutaj.": "Den Preis in deiner Währung siehst du vor dem Kauf im App Store. Er hängt vom Land ab, deshalb nennen wir ihn hier nicht.",
+            "Poznaj tutorów": "Lerne die Tutoren kennen",
+            "Gdy zechcesz rozmawiać dalej, wybierz plan w App Store. Rezygnacja w każdej chwili w ustawieniach Apple.": "Wenn du weiter sprechen möchtest, wählst du ein Abo im App Store. Kündigung jederzeit in den Apple-Einstellungen."
           }
         }
       }
@@ -9421,7 +9272,17 @@
             "Masz pytanie, problem z aplikacją albo uwagę? Napisz do nas na adres poniżej. Każda opinia pomaga nam ulepszać Timeless Talks.": "ご質問、アプリの不具合、ご意見などがありましたら、下記のアドレスまでお気軽にご連絡ください。いただいた声は Timeless Talks の改善に役立てます。",
             "Napisz e-mail na adres support@bialobrzeg.pl": "support@bialobrzeg.pl にメールを送る",
             "Kopiuj adres": "アドレスをコピー",
-            "Skopiowano": "コピーしました"
+            "Skopiowano": "コピーしました",
+            "Cena": "料金",
+            "Zacznij za darmo, bez karty": "カード不要で無料から始めましょう",
+            "Najpierw sprawdzasz, czy rozmowy z tutorami są dla Ciebie. Płacisz dopiero wtedy, gdy zdecydujesz.": "まずは、チューターとの会話が自分に合うかどうかを確かめてください。お支払いは、続けると決めてからです。",
+            "Na start": "はじめに",
+            "Bez karty i bez zakładania konta. Wystarczy pobrać aplikację.": "カードもアカウント登録も不要です。アプリをダウンロードするだけです。",
+            "Dalej": "それ以降",
+            "Plan miesięczny albo roczny": "月額プランまたは年額プラン",
+            "Cenę w Twojej walucie zobaczysz w App Store przed zakupem. Zależy od kraju, dlatego nie podajemy jej tutaj.": "お住まいの国の通貨での価格は、購入前にApp Storeで確認できます。国によって異なるため、ここでは表示していません。",
+            "Poznaj tutorów": "チューターと知り合う",
+            "Gdy zechcesz rozmawiać dalej, wybierz plan w App Store. Rezygnacja w każdej chwili w ustawieniach Apple.": "会話を続けたくなったら、App Storeでプランを選んでください。Appleの設定からいつでも解約できます。"
           }
         }
       }
@@ -9570,8 +9431,401 @@
             "Masz pytanie, problem z aplikacją albo uwagę? Napisz do nas na adres poniżej. Każda opinia pomaga nam ulepszać Timeless Talks.": "มีคำถาม พบปัญหาในการใช้งานแอป หรืออยากเสนอแนะอะไร เขียนถึงเราได้ที่อีเมลด้านล่าง ทุกความคิดเห็นช่วยให้เราพัฒนา Timeless Talks ให้ดียิ่งขึ้น",
             "Napisz e-mail na adres support@bialobrzeg.pl": "ส่งอีเมลถึง support@bialobrzeg.pl",
             "Kopiuj adres": "คัดลอกอีเมล",
-            "Skopiowano": "คัดลอกแล้ว"
+            "Skopiowano": "คัดลอกแล้ว",
+            "Cena": "ราคา",
+            "Zacznij za darmo, bez karty": "เริ่มฟรี ไม่ต้องใช้บัตร",
+            "Najpierw sprawdzasz, czy rozmowy z tutorami są dla Ciebie. Płacisz dopiero wtedy, gdy zdecydujesz.": "ลองดูก่อนว่าการสนทนากับติวเตอร์เหมาะกับคุณหรือไม่ คุณจะจ่ายเงินก็ต่อเมื่อตัดสินใจแล้วเท่านั้น",
+            "Na start": "เริ่มต้น",
+            "Bez karty i bez zakładania konta. Wystarczy pobrać aplikację.": "ไม่ต้องใช้บัตรและไม่ต้องสร้างบัญชี เพียงดาวน์โหลดแอป",
+            "Dalej": "ต่อไป",
+            "Plan miesięczny albo roczny": "แผนรายเดือนหรือรายปี",
+            "Cenę w Twojej walucie zobaczysz w App Store przed zakupem. Zależy od kraju, dlatego nie podajemy jej tutaj.": "คุณจะเห็นราคาในสกุลเงินของคุณใน App Store ก่อนซื้อ ราคาขึ้นอยู่กับประเทศ เราจึงไม่ระบุไว้ที่นี่",
+            "Poznaj tutorów": "ทำความรู้จักติวเตอร์",
+            "Gdy zechcesz rozmawiać dalej, wybierz plan w App Store. Rezygnacja w każdej chwili w ustawieniach Apple.": "เมื่ออยากสนทนาต่อ ให้เลือกแผนใน App Store ยกเลิกได้ทุกเมื่อในการตั้งค่าของ Apple"
           }
+        }
+      }
+    },
+    "fx-subscription-loading": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "loading",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": null,
+          "retryPrices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-ready": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "ready",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-ready-usd": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "ready",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "USD",
+            "locale": "en-US",
+            "monthly": {
+              "price": 9.99,
+              "display": "$9.99"
+            },
+            "yearly": {
+              "price": 73.0,
+              "display": "$73.00",
+              "perMonthDisplay": "$6.08",
+              "savingsPercent": 39
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-ready-eur": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "ready",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "EUR",
+            "locale": "de-DE",
+            "monthly": {
+              "price": 9.99,
+              "display": "9,99 €"
+            },
+            "yearly": {
+              "price": 73.0,
+              "display": "73,00 €",
+              "perMonthDisplay": "6,08 €",
+              "savingsPercent": 39
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-ready-jpy": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "ready",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "JPY",
+            "locale": "en-JP",
+            "monthly": {
+              "price": 1300,
+              "display": "¥1,300"
+            },
+            "yearly": {
+              "price": 9790,
+              "display": "¥9,790",
+              "perMonthDisplay": "¥816",
+              "savingsPercent": 37
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-purchasing": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "purchasing",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-pending": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "pending",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-store-error": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "error",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": null,
+          "retryPrices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-cancelled": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "cancelled",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-success": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "success",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-restoring": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "restoring",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-restore-nothing": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "nothing-to-restore",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": {
+            "currency": "PLN",
+            "locale": "pl-PL",
+            "monthly": {
+              "price": 29.99,
+              "display": "29,99 zł"
+            },
+            "yearly": {
+              "price": 229.99,
+              "display": "229,99 zł",
+              "perMonthDisplay": "19,17 zł",
+              "savingsPercent": 36
+            }
+          }
+        }
+      }
+    },
+    "fx-subscription-unavailable-country": {
+      "data": {
+        "screen": "subscription",
+        "sub": {
+          "status": "unavailable",
+          "selected": "yearly",
+          "today": "2026-12-21",
+          "prices": null
+        }
+      }
+    },
+    "fx-chat-reply-free-start": {
+      "data": {
+        "variantPopoverOpen": false,
+        "newConvoConfirmOpen": false,
+        "adStage": null,
+        "profileError": null,
+        "composerMode": "idle",
+        "composerText": "",
+        "sampleVoiceId": null,
+        "sampleFailedId": null,
+        "ttsPlaying": null,
+        "variantGate": null,
+        "chatVariantNote": null,
+        "correctionOpen": true,
+        "chatFlow": "happy",
+        "pendingCharIdx": null,
+        "learnerPopoverOpen": false,
+        "profileEdit": false,
+        "learnerBeforeEdit": null,
+        "feedbackKind": "plain",
+        "sentText": null,
+        "turnsDone": 2,
+        "profileEditField": null,
+        "levelDraft": null,
+        "tr": {},
+        "finishConfirmOpen": false,
+        "moreOpen": false,
+        "training": null,
+        "trainingReturn": null,
+        "addVoicesOpen": null,
+        "screen": "chat",
+        "appConfig": {
+          "variant": "US",
+          "micDone": true,
+          "sttDone": {
+            "US": true,
+            "UK": false
+          },
+          "voices": {
+            "US_F": {
+              "id": "us-f-ava",
+              "name": "Ava",
+              "q": "enhanced"
+            },
+            "US_M": {
+              "id": "us-m-evan",
+              "name": "Evan",
+              "q": "enhanced"
+            },
+            "UK_F": null,
+            "UK_M": null
+          }
+        },
+        "selectedIdx": 1,
+        "learner": {
+          "name": "Anna",
+          "age": 34,
+          "level": "intermediate"
+        },
+        "profileStep": null,
+        "chatStep": 2,
+        "chatOpenedViaContinue": false,
+        "chatFreshStart": false,
+        "convMode": "chat",
+        "convTopic": "A day in the park with my sister",
+        "history": [
+          {
+            "role": "learner",
+            "text": "I had a really nice weekend with my family."
+          },
+          {
+            "role": "tutor",
+            "text": "That’s great to hear! What made it so nice?",
+            "pl": "Świetnie to słyszeć! Co sprawiło, że był taki miły?"
+          }
+        ],
+        "access": {
+          "kind": "free",
+          "thresholdReached": true
         }
       }
     }
