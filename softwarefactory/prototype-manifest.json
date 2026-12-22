@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "revision_id": "r1",
+ "revision_id": "r2",
  "id_migrations": [],
  "targets": [
   {
@@ -57,6 +57,34 @@
   {
    "state_id": "requirement-detail.gap",
    "fixture_id": "default"
+  },
+  {
+   "state_id": "overview.real",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "tasks.process",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "task-detail.process",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "task-detail.planning",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "requirements.process",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "requirement-detail.process",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "requirement-detail.manual",
+   "fixture_id": "real"
   }
  ]
 }

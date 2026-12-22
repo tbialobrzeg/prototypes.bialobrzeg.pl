@@ -5,6 +5,7 @@
 <title>Centrum dowodzenia — prototyp</title>
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/components.js"></script>
+<script src="assets/screens.js"></script>
 <script src="assets/toolbar.js"></script>
 </head>
 <body>
@@ -35,14 +36,26 @@
   if (st.target_ids && !st.target_ids.includes(targetId)) return fail(`Niedozwolona para: ${stateId} × ${targetId}`);
   const D = fx.fixtures[st.fixture_id];
   if (!D) return fail(`Brak fixture: ${st.fixture_id}`);
-  C.setLabels(D.labels);
   document.body.classList.add(`mode-${mode === 'capture' ? 'capture' : 'preview'}`);
 
   /* Stan interfejsu wyprowadzony ze stanu manifestu; interakcje w podglądzie zmieniają go lokalnie. */
   const screen = stateId.split('.')[0];
   const variant = stateId.split('.')[1];
+  /* Nawigacja między stanami manifestu: fixture default (Atlas, r1) i real (prawdziwe dane procesu, r2). */
+  const ROUTES = {
+    default: { screens: { atlas: { overview: 'overview.ready', tasks: 'tasks.ready', requirements: 'requirements.ready' } },
+      tasks: { 'ATL-42': 'task-detail.closed', 'ATL-47': 'task-detail.in-progress' }, requirements: { 'R-2': 'requirement-detail.ready', 'R-4': 'requirement-detail.gap' },
+      openEnd: '2026-12-21T14:45' },
+    real: { screens: { proces: { overview: 'overview.real', tasks: 'tasks.process', requirements: 'requirements.process' }, kio: { overview: 'overview.real' },
+      bloomgrid: { overview: 'overview.real' }, openwebui: { overview: 'overview.real' } },
+      tasks: { 'PROC-centrum-dane': 'task-detail.process', 'KIO-1': 'task-detail.planning' }, requirements: { 'P-1': 'requirement-detail.process', 'R-8': 'requirement-detail.manual' },
+      openEnd: D.now },
+  };
+  const REAL_UI = { 'task-detail.planning': { product: 'kio', task: 'KIO-1' }, 'requirement-detail.manual': { product: 'bloomgrid', requirement: 'R-8' },
+    'requirement-detail.process': { requirement: 'P-1' } };
+  const route = ROUTES[st.fixture_id];
   const ui = {
-    product: 'atlas',
+    product: st.fixture_id === 'real' ? 'proces' : 'atlas',
     refresh: variant === 'refreshing' ? 'busy' : variant === 'refresh-error' ? 'error' : 'idle',
     bannerStatus: 'default',
     filter: variant === 'filtered-closed' || variant === 'empty' ? ['closed'] : [],
@@ -53,163 +66,33 @@
     expanded: ['R-2'],
     requirement: variant === 'gap' ? 'R-4' : 'R-2',
   };
+  if (st.fixture_id === 'real') Object.assign(ui, { task: 'PROC-centrum-dane', expanded: [], requirement: 'P-1' }, REAL_UI[stateId] || {});
   if (stateId === 'task-detail.segment-selected') {
     const segs = D.task_details['ATL-42'].segments;
     ui.selection = { kind: 'segment', id: 'element.task-detail.work.segment.6', data: segs[6] };
   }
 
   const goState = (s) => { if (mode !== 'capture') { params.set('state', s); params.set('target', targetId); location.search = params; } };
-  const product = D.products.find((p) => p.id === ui.product);
 
-  function crumbs(parts) {
-    const out = [];
-    parts.forEach(([label, onClick], i) => {
-      if (i) out.push(h('span', { class: 'sep', 'aria-hidden': 'true' }, '/'));
-      out.push(onClick ? h('a', { role: 'link', tabindex: '0', 'data-element-id': `element.crumb.${i}`, 'data-interaction-id': 'interaction.navigate-crumb', onclick: onClick }, label) : h('span', { class: 'here' }, label));
-    });
-    return out;
-  }
-  function tabs(active) {
-    return [['tasks', 'Zadania', 'tasks.ready'], ['requirements', 'Wymagania', 'requirements.ready']].map(([k, label, target]) =>
-      h('button', { class: 'tab', role: 'tab', 'aria-current': active === k ? 'page' : null, 'aria-selected': active === k ? 'true' : 'false',
-        'data-element-id': `element.tab.${k}`, 'data-interaction-id': 'interaction.open-product-view', onclick: () => goState(target) }, label));
-  }
-  function refresh() {
-    return C.refreshStatus({ status: ui.refresh, refreshedAt: ui.refresh === 'error' ? D.previous_refresh : D.refreshed_at, elementId: 'element.refresh',
-      onRefresh: () => { ui.refresh = 'busy'; render(); setTimeout(() => { ui.refresh = 'idle'; render(); }, 1200); } });
-  }
-  function banner() {
-    if (ui.refresh !== 'error') return null;
-    return C.errorBanner({ refreshedAt: D.previous_refresh, status: ui.bannerStatus, elementId: 'element.refresh-error',
-      onRetry: () => { ui.bannerStatus = 'retrying'; render(); setTimeout(() => { ui.refresh = 'idle'; ui.bannerStatus = 'default'; render(); }, 1200); } });
-  }
-  const openProduct = (id) => { if (id === 'atlas') goState('tasks.ready'); };
-  const openTask = (id) => { if (id === 'ATL-42') goState('task-detail.closed'); else if (id === 'ATL-47') goState('task-detail.in-progress'); };
-  const hasDetail = (id) => id === 'ATL-42' || id === 'ATL-47';
-
-  /* Ekran: Przegląd */
-  function overview() {
-    const content = h('div', { 'data-screen-id': 'overview' },
-      h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Przegląd'), h('div', { class: 'sub' }, `${D.products.length} produkty · stan na ${C.dm(ui.refresh === 'error' ? D.previous_refresh : D.refreshed_at)}`))),
-      h('div', { class: 'cards' }, D.products.map((p) => C.productCard(p, { elementId: `element.overview.card.${p.id}`, now: D.now, onOpen: () => openProduct(p.id) }))));
-    return { crumbs: crumbs([['Przegląd']]), content };
-  }
-
-  /* Ekran: Zadania produktu */
-  const TASK_STATES = ['open', 'implementing', 'awaiting_verification', 'suspended', 'closed', 'cancelled'];
-  function tasks() {
-    const all = D.tasks[ui.product];
-    const counts = {}; all.forEach((t) => { counts[t.state] = (counts[t.state] || 0) + 1; });
-    let rows = all.filter((t) => !ui.filter.length || ui.filter.includes(t.state));
-    const q = ui.query.trim().toLowerCase();
-    if (q) rows = rows.filter((t) => t.id.toLowerCase().includes(q) || t.title.toLowerCase().includes(q));
-    const key = { id: (t) => Number(t.id.split('-')[1]), title: (t) => t.title, state: (t) => TASK_STATES.indexOf(t.state), started: (t) => t.started || '', closed: (t) => t.closed || '',
-      duration: (t) => t.duration_minutes ?? -1, returns: (t) => t.returns, questions: (t) => t.user_questions }[ui.sort.key];
-    rows = rows.slice().sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * (ui.sort.dir === 'desc' ? -1 : 1); });
-    const num = (v) => v ? String(v) : h('span', { class: 'zero' }, '0');
-    const columns = [
-      { key: 'id', label: 'ID', cell: (r) => h('span', { class: 'mono' }, r.id) },
-      { key: 'title', label: 'Tytuł', cell: (r) => r.title },
-      { key: 'state', label: 'Stan', cell: (r) => C.stateBadge(r.state, `element.tasks.row.${r.id}.state`) },
-      { key: 'started', label: 'Start', cell: (r) => r.started ? h('span', { class: 'num' }, C.dm(r.started)) : h('span', { class: 'zero' }, '—') },
-      { key: 'closed', label: 'Zamknięcie', cell: (r) => r.closed ? h('span', { class: 'num' }, C.dm(r.closed)) : h('span', { class: 'zero' }, '—') },
-      { key: 'duration', label: 'Czas trwania', right: true, cell: (r) => r.duration_minutes === null ? h('span', { class: 'zero' }, '—') : (r.closed ? C.dur(r.duration_minutes) : `${C.dur(r.duration_minutes)} …`) },
-      { key: 'returns', label: 'Zwroty', right: true, cell: (r) => num(r.returns) },
-      { key: 'questions', label: 'Pytania do Tomasza', right: true, cell: (r) => num(r.user_questions) },
-    ];
-    const clear = () => { ui.filter = []; ui.query = ''; render(); };
-    const content = h('div', { 'data-screen-id': 'tasks' },
-      h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, `Zadania · ${product.name}`), h('div', { class: 'sub' }, `${all.length} zadań, ${rows.length} widocznych`))),
-      C.filterBar({ states: TASK_STATES, counts, selected: ui.filter, query: ui.query, elementId: 'element.tasks.filters',
-        onToggle: (s) => { ui.filter = ui.filter.includes(s) ? ui.filter.filter((x) => x !== s) : [...ui.filter, s]; render(); },
-        onQuery: (v) => { ui.query = v; render(); document.querySelector('[data-element-id="element.tasks.filters.search"]').focus(); } }),
-      C.dataTable({ columns, rows, sort: ui.sort, elementId: 'element.tasks.table', rowNavigable: (r) => hasDetail(r.id), onRow: (r) => openTask(r.id),
-        onSort: (k) => { ui.sort = { key: k, dir: ui.sort.key === k && ui.sort.dir === 'desc' ? 'asc' : 'desc' }; render(); },
-        emptyEl: C.emptyState({ title: 'Brak zadań', body: 'Żadne zadanie nie pasuje do filtra i wyszukiwania.', elementId: 'element.tasks.empty',
-          action: h('button', { class: 'btn', 'data-element-id': 'element.tasks.empty.clear', 'data-interaction-id': 'interaction.clear-filters', onclick: clear }, 'Wyczyść filtr') }) }));
-    return { crumbs: crumbs([['Przegląd', () => goState('overview.ready')], [product.name]]), tabs: tabs('tasks'), content };
-  }
-
-  /* Ekran: Zadanie */
-  function taskDetail() {
-    const t = D.tasks[ui.product].find((x) => x.id === ui.task);
-    const d = D.task_details[ui.task];
-    const start = d.states[0].start;
-    const last = d.states[d.states.length - 1];
-    const open = !last.end && !['closed', 'cancelled'].includes(last.state);
-    const end = open ? '2026-12-21T14:45' : last.start;
-    const cursorAt = ui.selection && ui.selection.kind === 'event' ? ui.selection.data.at : null;
-    const select = (sel) => { ui.selection = ui.selection && ui.selection.id === sel.id ? null : sel; render(); };
-    const selId = ui.selection ? ui.selection.id : null;
-    const fact = (label, value, id) => C.metric({ variant: 'fact', label, value, elementId: id });
-    const content = h('div', { 'data-screen-id': 'task-detail' },
-      h('div', { class: 'page-head' },
-        h('div', {}, h('h1', {}, h('span', { class: 'mono head-id' }, t.id), t.title),
-          h('div', { class: 'sub' }, C.stateBadge(t.state, 'element.task-detail.state'), `wymaganie ${t.requirement_refs.join(', ')}`, t.commit ? h('span', { class: 'mono' }, `commit ${t.commit}`) : null)),
-        h('div', { class: 'facts' },
-          fact('Start', C.dm(t.started), 'element.task-detail.fact.start'),
-          fact(open ? 'Trwa' : 'Zamknięcie', open ? 'teraz' : C.dm(t.closed), 'element.task-detail.fact.end'),
-          fact('Czas trwania', open ? `${C.dur(t.duration_minutes)} …` : C.dur(t.duration_minutes), 'element.task-detail.fact.duration'),
-          fact('Zwroty', String(t.returns), 'element.task-detail.fact.returns'),
-          fact('Pytania do Tomasza', String(t.user_questions), 'element.task-detail.fact.questions'))),
-      h('section', { class: 'panel', 'aria-label': 'Przebieg zadania' },
-        h('h2', {}, 'Przebieg', h('span', { class: 'muted' }, open ? `od ${C.hm(start)} do teraz` : `${C.hm(start)}–${C.hm(end)}, ${C.dm(start).slice(0, 5)}`)),
-        C.stateTimeline({ detail: d, start, end, now: D.now, selected: selId, onSelect: select, elementId: 'element.task-detail.states' }),
-        h('div', { class: 'tl-gap' }),
-        C.workTimeline({ detail: d, start, end, now: D.now, selected: selId, onSelect: select, cursorAt, elementId: 'element.task-detail.work' })),
-      h('div', { class: 'detail-grid' },
-        h('section', { class: 'panel', 'aria-label': 'Zdarzenia' }, h('h2', {}, 'Zdarzenia', h('span', { class: 'muted' }, String(d.events.length))),
-          C.eventList({ events: d.events, selected: selId, onSelect: select, elementId: 'element.task-detail.events' })),
-        h('section', { class: 'panel', 'aria-label': 'Podział czasu pracy' }, h('h2', {}, 'Podział czasu pracy'),
-          C.categoryBreakdown({ detail: d, elementId: 'element.task-detail.breakdown' }))));
-    const panel = ui.selection ? C.detailPanel({ selection: ui.selection, onClose: () => { ui.selection = null; render(); }, onOpenTask: openTask, elementId: 'element.task-detail.detail' }) : null;
-    return { crumbs: crumbs([['Przegląd', () => goState('overview.ready')], [product.name, () => goState('tasks.ready')], [t.id]]), tabs: tabs('tasks'), content, panel };
-  }
-
-  /* Ekran: Wymagania produktu */
-  function requirements() {
-    const reqs = D.requirements[ui.product];
-    const crit = reqs.flatMap((r) => r.criteria);
-    const res = crit.map(C.criterionResult);
-    const n = (k) => res.filter((x) => x === k).length;
-    const content = h('div', { 'data-screen-id': 'requirements' },
-      h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, `Wymagania · ${product.name}`), h('div', { class: 'sub' }, `${reqs.length} wymagań, ${crit.length} kryteriów · ostatni pełny przebieg ${C.dm(product.last_full_run.at)}`)),
-        h('div', { class: 'facts four' },
-          C.metric({ value: n('pass'), label: 'kryteria zielone', elementId: 'element.requirements.metric.pass' }),
-          C.metric({ value: n('fail'), label: 'kryteria czerwone', tone: n('fail') ? 'critical' : null, elementId: 'element.requirements.metric.fail' }),
-          C.metric({ value: n('stale') + n('not_run'), label: 'nieaktualne', tone: n('stale') ? 'warning' : null, elementId: 'element.requirements.metric.stale' }),
-          C.metric({ value: n('no_test') + n('planned'), label: 'bez testu', tone: n('no_test') ? 'warning' : null, elementId: 'element.requirements.metric.gaps' }))),
-      h('div', { class: 'reqs' }, reqs.map((r) => C.requirementRow(r, { expanded: ui.expanded.includes(r.id), elementId: `element.requirements.req.${r.id}`,
-        onToggle: () => { ui.expanded = ui.expanded.includes(r.id) ? ui.expanded.filter((x) => x !== r.id) : [...ui.expanded, r.id]; render(); },
-        onOpen: () => { if (r.id === 'R-2') goState('requirement-detail.ready'); else if (r.id === 'R-4') goState('requirement-detail.gap'); },
-        onOpenTask: openTask }))));
-    return { crumbs: crumbs([['Przegląd', () => goState('overview.ready')], [product.name]]), tabs: tabs('requirements'), content };
-  }
-
-  /* Ekran: Wymaganie */
-  function requirementDetail() {
-    const r = D.requirements[ui.product].find((x) => x.id === ui.requirement);
-    const selId = ui.selection ? ui.selection.id : null;
-    const content = h('div', { 'data-screen-id': 'requirement-detail' },
-      h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, h('span', { class: 'mono head-id' }, r.id), r.title),
-        h('div', { class: 'sub' }, `${r.criteria.length} kryteria · zadania:`, r.tasks.map((t) => h('a', { class: 'link mono', role: 'link', tabindex: '0', 'data-element-id': `element.requirement-detail.task.${t}`,
-          'data-interaction-id': 'interaction.open-task', onclick: () => openTask(t) }, t))))),
-      r.criteria.map((c) => h('section', { class: 'panel', 'aria-label': `Kryterium ${c.id}`, 'data-element-id': `element.requirement-detail.criterion.${c.id}` },
-        h('h2', {}, h('span', { class: 'mono' }, c.id), h('span', { class: 'crit-text' }, c.text), C.resultBadge(C.criterionResult(c), `element.requirement-detail.criterion.${c.id}.result`)),
-        c.cases.length ? c.cases.map((k) => C.testCaseRow(k, { selected: selId === `element.requirement-detail.case.${k.id}`, elementId: `element.requirement-detail.case.${k.id}`,
-          onSelect: () => { const id = `element.requirement-detail.case.${k.id}`; ui.selection = selId === id ? null : { kind: 'case', id, data: k }; render(); } }))
-          : C.emptyState({ title: c.planned ? `Test zaplanowany w ${c.planned}` : 'Brak testu', body: c.planned ? 'Luka ma otwarte zadanie, które doda test.' : 'Kryterium nie ma przypadku testu ani zadania, które go doda.', elementId: `element.requirement-detail.criterion.${c.id}.empty` }))));
-    const panel = ui.selection ? C.detailPanel({ selection: ui.selection, onClose: () => { ui.selection = null; render(); }, onOpenTask: openTask, elementId: 'element.requirement-detail.detail' }) : null;
-    return { crumbs: crumbs([['Przegląd', () => goState('overview.ready')], [product.name, () => goState('requirements.ready')], [r.id]]), tabs: tabs('requirements'), content, panel };
-  }
-
-  const SCREENS = { overview, tasks, 'task-detail': taskDetail, requirements, 'requirement-detail': requirementDetail };
+  const to = (s) => { if (s) goState(s); };
+  const ctx = {
+    data: D, ui, product: D.products.find((p) => p.id === ui.product), openEnd: route.openEnd,
+    get tasks() { return D.tasks[ui.product] || []; }, get detail() { return D.task_details[ui.task]; },
+    get requirements() { return D.requirements[ui.product] || []; },
+    go: (screenId) => to((route.screens[ui.product] || {})[screenId] || (screenId === 'overview' ? Object.values(route.screens)[0].overview : null)),
+    openProduct: (id) => to((route.screens[id] || {}).tasks),
+    openTask: (id) => to(route.tasks[id]),
+    canOpenTask: (id) => id in route.tasks,
+    openRequirement: (id) => to(route.requirements[id]),
+    onRefresh: () => { ui.refresh = 'busy'; render(); setTimeout(() => { ui.refresh = 'idle'; render(); }, 1200); },
+    onRetry: () => { ui.bannerStatus = 'retrying'; render(); setTimeout(() => { ui.refresh = 'idle'; ui.bannerStatus = 'default'; render(); }, 1200); },
+    render: () => render(),
+  };
+  const SCREENS = window.CCScreens(ctx);
   const tgt = targets[targetId];
 
   function render() {
-    const s = SCREENS[screen]();
-    const shell = C.appShell({ products: D.products, currentProduct: screen === 'overview' ? null : ui.product, crumbs: s.crumbs, tabs: s.tabs, refresh: refresh(), banner: banner(),
-      content: s.content, panel: s.panel, onProduct: openProduct, onHome: () => goState('overview.ready') });
+    const shell = SCREENS.frame(screen);
     const surface = h('div', { class: 'work-surface', 'data-element-id': 'element.product-work-surface', 'data-state-id': stateId, 'data-screen-id': screen,
       'data-target-id': targetId, style: `width:${tgt.width}px;height:${tgt.height}px` }, shell);
     if (mode === 'capture') {

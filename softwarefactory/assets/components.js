@@ -20,7 +20,8 @@
   }
 
   const pad = (n) => String(n).padStart(2, '0');
-  const parse = (s) => new Date(s + ':00');
+  /* Czas lokalny RRRR-MM-DDTGG:MM albo RRRR-MM-DDTGG:MM:SS (dane procesu mają sekundy). */
+  const parse = (s) => new Date(s.length === 16 ? s + ':00' : s);
   const minutesBetween = (a, b) => Math.round((parse(b) - parse(a)) / 60000);
   function dur(min) {
     if (min === null || min === undefined) return '—';
@@ -29,11 +30,22 @@
     if (d) return `${d} d ${hh} h`;
     return mm ? `${hh} h ${mm} min` : `${hh} h`;
   }
+  /* Czas w sekundach: poniżej minuty w sekundach, dalej jak dur. */
+  const durS = (sec) => sec < 60 ? `${Math.round(sec)} s` : dur(Math.round(sec / 60));
   const hm = (s) => { const d = parse(s); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
   const dm = (s) => { const d = parse(s); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${hm(s)}`; };
 
-  let L = null; // etykiety z fixture
-  function setLabels(labels) { L = labels; }
+  /* Etykiety interfejsu: jedno źródło dla prototypu i aplikacji. */
+  const L = {
+    states: { open: 'otwarte', planning: 'planowanie', awaiting_plan_approval: 'plan do oceny', implementing: 'realizacja', awaiting_verification: 'odbiór',
+      suspended: 'wstrzymane', closed: 'zamknięte', cancelled: 'anulowane' },
+    categories: { implementation: 'kod', tests: 'testy (pisanie)', test_run: 'uruchamianie testów', process: 'proces', analysis: 'analiza' },
+    actors: { lead: 'Lider', executor: 'Wykonawca', reviewer: 'Recenzent', other: 'Inni' },
+    results: { pass: 'zielony', fail: 'czerwony', not_run: 'nieuruchomiony', stale: 'nieaktualny', no_test: 'bez testu', planned: 'zaplanowany', running: 'w toku', manual: 'ręczny' },
+    levels: { unit: 'jednostkowy', integration: 'integracyjny', e2e: 'ścieżka użytkownika', measurement: 'pomiar', manual: 'ręczny', visual: 'wizualny', schema: 'schemat danych',
+      property: 'własności' },
+  };
+  const level = (k) => L.levels[k] || k;
 
   /* component.task-state-badge */
   function stateBadge(state, elementId) {
@@ -42,7 +54,7 @@
   }
 
   /* component.test-result-badge */
-  const RESULT_ICON = { pass: '✓', fail: '✕', stale: '!', no_test: '–', not_run: '○', planned: '◷', running: '↻' };
+  const RESULT_ICON = { pass: '✓', fail: '✕', stale: '!', no_test: '–', not_run: '○', planned: '◷', running: '↻', manual: '✎' };
   function resultBadge(result, elementId, extra) {
     return h('span', { class: `result ${result}`, 'data-component-id': 'component.test-result-badge', 'data-element-id': elementId,
       'data-variant': result }, h('span', { class: 'ico', 'aria-hidden': 'true' }, RESULT_ICON[result]), L.results[result],
@@ -86,19 +98,23 @@
     const active = p.active_task
       ? h('div', { class: 'card-active' }, h('span', { class: 'label' }, 'W toku'),
         h('div', { class: 'row' }, h('span', { class: 'mono' }, p.active_task.id), stateBadge(p.active_task.state, `${elementId}.active-state`),
-          h('span', { class: 'elapsed num', 'data-element-id': `${elementId}.elapsed` }, `trwa ${dur(minutesBetween(p.active_task.started, now))}`)),
+          h('span', { class: 'elapsed num', 'data-element-id': `${elementId}.elapsed` }, p.active_task.started ? `trwa ${dur(minutesBetween(p.active_task.started, now))}` : 'bez startu')),
         h('span', { class: 'title' }, p.active_task.title),
-        stateTimeline({ detail: { states: p.active_task.states.filter((x) => x.state !== 'open') }, start: p.active_task.started, end: now, now, compact: true, elementId: `${elementId}.phases` }))
+        p.active_task.started ? stateTimeline({ detail: { states: p.active_task.states.filter((x) => x.state !== 'open') }, start: p.active_task.started, end: now, now, compact: true, elementId: `${elementId}.phases` }) : null)
       : h('div', { class: 'card-active none' }, h('span', { class: 'label' }, 'W toku'), 'Brak zadania w toku');
     return h('button', { class: 'card', 'data-component-id': 'component.product-card', 'data-element-id': elementId,
       'data-variant': p.active_task ? 'with-active' : 'idle', 'data-interaction-id': 'interaction.open-product', onclick: onOpen,
       'aria-label': `${p.name}: otwórz zadania` },
-    h('div', { class: 'card-head' }, signal(p.signal), h('h3', {}, p.name), resultBadge(run.result, `${elementId}.last-run`, dm(run.at))),
+    h('div', { class: 'card-head' }, signal(p.signal), h('h3', {}, p.name),
+      run ? resultBadge(run.result, `${elementId}.last-run`, dm(run.at)) : h('span', { class: 'result none muted', 'data-element-id': `${elementId}.last-run`, 'data-variant': 'none' }, 'bez pełnego przebiegu')),
     h('div', { class: 'metrics' },
       metric({ value: p.open_tasks, label: 'otwarte', elementId: `${elementId}.open` }),
       metric({ value: p.closed_last_7_days, label: 'zamknięte w 7 dni', elementId: `${elementId}.closed7` }),
-      metric({ value: `${run.passed}/${run.passed + run.failed}`, label: 'testy zielone', tone: run.failed ? 'critical' : null, elementId: `${elementId}.tests` }),
-      metric({ value: p.case_gaps, label: 'przypadki bez testu', tone: p.case_gaps ? 'warning' : null, elementId: `${elementId}.gaps` })),
+      run ? metric({ value: `${run.passed}/${run.passed + run.failed}`, label: 'testy zielone', tone: run.failed ? 'critical' : null, elementId: `${elementId}.tests` })
+        : metric({ value: '—', label: 'testy zielone', elementId: `${elementId}.tests` }),
+      'stale_cases' in p
+        ? metric({ value: `${p.case_gaps} / ${p.stale_cases}`, label: 'bez testu / nieaktualne', tone: p.case_gaps || p.stale_cases ? 'warning' : null, elementId: `${elementId}.gaps` })
+        : metric({ value: p.case_gaps, label: 'przypadki bez testu', tone: p.case_gaps ? 'warning' : null, elementId: `${elementId}.gaps` })),
     active);
   }
 
@@ -135,12 +151,13 @@
     return { total, pct: (s) => (minutesBetween(start, s) / total) * 100 };
   }
   function axisTicks(start, end, scale) {
-    const step = scale.total <= 90 ? 15 : scale.total <= 240 ? 30 : scale.total <= 720 ? 60 : 180;
-    const first = parse(start); first.setMinutes(Math.ceil(first.getMinutes() / step) * step, 0, 0);
+    const step = scale.total <= 90 ? 15 : scale.total <= 240 ? 30 : scale.total <= 720 ? 60 : scale.total <= 2160 ? 180 : scale.total <= 4320 ? 360 : 1440;
+    const first = parse(start);
+    first.setHours(0, Math.ceil((first.getHours() * 60 + first.getMinutes() + first.getSeconds() / 60) / step) * step, 0, 0);
     const ticks = [];
     for (let d = first; d <= parse(end); d = new Date(d.getTime() + step * 60000)) {
       const s = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      ticks.push(h('span', { class: 'tl-tick num', style: `left:${scale.pct(s)}%` }, hm(s)));
+      ticks.push(h('span', { class: 'tl-tick num', style: `left:${scale.pct(s)}%` }, step >= 1440 ? dm(s).slice(0, 5) : hm(s)));
     }
     return h('div', { class: 'tl-axis', 'aria-hidden': 'true' }, ticks);
   }
@@ -182,7 +199,8 @@
     }
     return h('div', { class: 'tl', 'data-component-id': 'component.state-timeline', 'data-element-id': elementId, 'data-variant': isOpen ? 'in-progress' : 'closed' },
       h('div', { class: 'tl-grid' }, h('span', { class: 'tl-lane-label' }, 'Stan'), lane, h('span', {}), axisTicks(start, end, scale)),
-      h('div', { class: 'tl-legend' }, ['open', 'implementing', 'awaiting_verification'].map((s) => h('span', {}, h('i', { class: 'sw', style: `background:var(--st-${s})` }), L.states[s])),
+      h('div', { class: 'tl-legend' }, ['open', 'implementing', 'awaiting_verification', ...['planning', 'awaiting_plan_approval', 'suspended'].filter((s) => detail.states.some((x) => x.state === s))]
+        .map((s) => h('span', {}, h('i', { class: 'sw', style: `background:var(--st-${s})` }), L.states[s])),
         h('span', {}, h('i', { class: 'sw wait' }), 'czekanie na Tomasza'), h('span', {}, h('i', { class: 'sw mark' }), 'zwrot do poprawy')));
   }
 
@@ -190,7 +208,7 @@
   const CATS = ['implementation', 'tests', 'test_run', 'process', 'analysis'];
   function workTimeline({ detail, start, end, now, selected, onSelect, elementId, cursorAt }) {
     const scale = axisScale(start, end);
-    const actors = ['lead', 'executor', 'reviewer'].filter((a) => detail.segments.some((s) => s.actor === a));
+    const actors = ['lead', 'executor', 'reviewer', 'other'].filter((a) => detail.segments.some((s) => s.actor === a));
     const rows = [];
     actors.forEach((a) => {
       const lane = h('div', { class: 'tl-lane' });
@@ -218,7 +236,8 @@
   /* component.category-breakdown */
   function categoryBreakdown({ detail, elementId }) {
     const sums = Object.fromEntries(CATS.map((c) => [c, 0]));
-    detail.segments.forEach((s) => { sums[s.category] += minutesBetween(s.start, s.end); });
+    if (detail.work_totals) CATS.forEach((c) => { sums[c] = Math.round((detail.work_totals[c] || 0) / 60); }); // dane procesu: sumy w sekundach
+    else detail.segments.forEach((s) => { sums[s.category] += minutesBetween(s.start, s.end); });
     const total = Object.values(sums).reduce((a, b) => a + b, 0);
     const bar = h('div', { class: 'bd-bar', role: 'img', 'aria-label': 'Podział czasu pracy na kategorie' },
       CATS.filter((c) => sums[c]).map((c) => h('div', { style: `flex:${sums[c]};background:var(--cat-${c})`, title: `${L.categories[c]}: ${dur(sums[c])}` })));
@@ -230,7 +249,8 @@
   }
 
   /* component.event-list */
-  const EV_ICON = { created: '+', started: '▶', question_user: '?', question_lead: '?', test_run: '⧗', candidate: '↑', return: '↩', review: '◎', commit: '●', closed: '✓', suspended: '‖', resumed: '▶' };
+  const EV_ICON = { created: '+', started: '▶', question_user: '?', question_lead: '?', question: '?', answer: '↪', test_run: '⧗', gates: '⧗', candidate: '↑', return: '↩', review: '◎',
+    user_acceptance: '★', plan: '☰', commit: '●', closed: '✓', suspended: '‖', resumed: '▶', cancelled: '✕' };
   function eventList({ events, selected, onSelect, elementId }) {
     return h('ul', { class: 'events', 'data-component-id': 'component.event-list', 'data-element-id': elementId },
       events.map((e) => {
@@ -249,7 +269,7 @@
     if (s.kind === 'segment') {
       const d = s.data;
       title = `${L.actors[d.actor]}: ${L.categories[d.category]}`;
-      rows = [['Początek', dm(d.start)], ['Koniec', dm(d.end)], ['Czas', dur(minutesBetween(d.start, d.end))], ['Kategoria', h('span', { style: 'display:inline-flex;gap:6px;align-items:center' }, h('i', { class: 'sw', style: `background:var(--cat-${d.category})` }), L.categories[d.category])],
+      rows = [['Początek', dm(d.start)], ['Koniec', dm(d.end)], ['Czas', d.seconds !== undefined ? durS(d.seconds) : dur(minutesBetween(d.start, d.end))], ['Kategoria', h('span', { style: 'display:inline-flex;gap:6px;align-items:center' }, h('i', { class: 'sw', style: `background:var(--cat-${d.category})` }), L.categories[d.category])],
         ['Wywołania narzędzi', String(d.tool_calls)], ['Pliki', d.files.length ? h('ul', { class: 'files mono' }, d.files.map((f) => h('li', {}, f))) : h('span', { class: 'muted' }, 'bez plików')]];
     } else if (s.kind === 'state') {
       const d = s.data;
@@ -264,8 +284,9 @@
     } else {
       const d = s.data;
       title = `Przypadek ${d.id}`;
-      rows = [['Poziom', L.levels[d.level]], ['Plik', h('span', { class: 'mono' }, d.file)], ['Wynik', resultBadge(d.result, `${elementId}.result`)], ['Ostatni przebieg', d.ran ? dm(d.ran) : '—'],
-        ['Zadanie', h('a', { class: 'link mono', 'data-element-id': `${elementId}.task-link`, 'data-interaction-id': 'interaction.open-task', onclick: () => onOpenTask(d.task), role: 'link', tabindex: '0' }, d.task)]];
+      rows = [['Poziom', level(d.level)], ['Plik', d.file ? h('span', { class: 'mono' }, d.file) : h('span', { class: 'muted' }, 'bez pliku')], ['Wynik', resultBadge(d.result, `${elementId}.result`)], ['Ostatni przebieg', d.ran ? dm(d.ran) : '—'],
+        d.task ? ['Zadanie', h('a', { class: 'link mono', 'data-element-id': `${elementId}.task-link`, 'data-interaction-id': 'interaction.open-task', onclick: () => onOpenTask(d.task), role: 'link', tabindex: '0' }, d.task)]
+          : ['Wpis katalogu', d.entry ? h('span', { class: 'mono' }, d.entry) : h('span', { class: 'muted' }, '—')]];
     }
     return h('aside', { class: 'detail', 'aria-label': 'Szczegóły', 'data-component-id': 'component.detail-panel', 'data-element-id': elementId, 'data-variant': s.kind },
       h('div', { class: 'detail-head' }, h('h3', {}, title), h('button', { class: 'close-x', 'aria-label': 'Zamknij szczegóły', 'data-element-id': `${elementId}.close`,
@@ -273,10 +294,11 @@
       h('dl', {}, rows.map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])));
   }
 
-  /* Wynik kryterium: najgorszy z przypadków, bez przypadków — bez testu albo zaplanowany. */
+  /* Wynik kryterium: najgorszy z przypadków, bez przypadków — bez testu albo zaplanowany; same przypadki ręczne — ręczny. */
   function criterionResult(c) {
     if (!c.cases.length) return c.planned ? 'planned' : 'no_test';
-    for (const r of ['fail', 'stale', 'not_run', 'running']) if (c.cases.some((k) => k.result === r)) return r;
+    for (const r of ['fail', 'stale', 'not_run', 'running', 'no_test', 'planned']) if (c.cases.some((k) => k.result === r)) return r;
+    if (c.cases.every((k) => k.result === 'manual')) return 'manual';
     return 'pass';
   }
 
@@ -284,25 +306,26 @@
   function requirementRow(r, { expanded, onToggle, onOpen, onOpenTask, elementId }) {
     const results = r.criteria.map(criterionResult);
     const n = (k) => results.filter((x) => x === k).length;
-    const tally = h('span', { class: 'tally' }, ['pass', 'fail', 'stale', 'not_run', 'no_test', 'planned'].filter((k) => n(k)).map((k) => resultBadge(k, `${elementId}.tally.${k}`, String(n(k)))));
+    const tally = r.status && !r.criteria.length ? h('span', { class: 'tally muted', 'data-element-id': `${elementId}.status` }, `stan: ${r.status}`)
+      : h('span', { class: 'tally' }, ['pass', 'fail', 'stale', 'not_run', 'no_test', 'planned', 'manual'].filter((k) => n(k)).map((k) => resultBadge(k, `${elementId}.tally.${k}`, String(n(k)))));
     const body = expanded ? h('div', { class: 'req-body' },
       r.criteria.map((c) => h('div', { class: 'crit' }, h('span', { class: 'mono' }, c.id), h('span', {}, c.text, h('div', { class: 'muted', style: 'font-size:12px;margin-top:2px' },
         c.cases.length ? `${c.cases.length} ${c.cases.length === 1 ? 'przypadek' : 'przypadki'} testów` : (c.planned ? `test zaplanowany w ${c.planned}` : 'brak testu'))),
       resultBadge(criterionResult(c), `${elementId}.${c.id}.result`))),
-      h('div', { class: 'req-tasks', style: 'padding-top:10px' }, 'Zadania:', r.tasks.map((t) => h('a', { class: 'link mono', role: 'link', tabindex: '0', 'data-element-id': `${elementId}.task.${t}`,
+      h('div', { class: 'req-tasks', style: 'padding-top:10px' }, r.tasks.length ? 'Zadania:' : 'Bez zadań', r.tasks.map((t) => h('a', { class: 'link mono', role: 'link', tabindex: '0', 'data-element-id': `${elementId}.task.${t}`,
         'data-interaction-id': 'interaction.open-task', onclick: () => onOpenTask(t) }, t)),
       h('span', { style: 'flex:1' }), h('a', { class: 'link', role: 'link', tabindex: '0', 'data-element-id': `${elementId}.open`, 'data-interaction-id': 'interaction.open-requirement', onclick: onOpen }, 'Szczegóły wymagania'))) : null;
     return h('div', { class: 'req', 'data-component-id': 'component.requirement-row', 'data-element-id': elementId, 'data-variant': expanded ? 'expanded' : 'collapsed', 'data-expanded': expanded ? 'true' : 'false' },
       h('button', { class: 'req-head', 'aria-expanded': expanded ? 'true' : 'false', 'data-element-id': `${elementId}.toggle`, 'data-interaction-id': 'interaction.toggle-requirement', onclick: onToggle },
         h('span', { class: 'chev', 'aria-hidden': 'true' }, '›'), h('span', { class: 'mono' }, r.id), h('span', { class: 'ttl' }, r.title),
-        h('span', { class: 'muted' }, `${r.criteria.length} kryt.`), tally), body);
+        r.status && !r.criteria.length ? null : h('span', { class: 'muted' }, `${r.criteria.length} kryt.`), tally), body);
   }
 
   /* component.test-case-row */
   function testCaseRow(k, { selected, onSelect, elementId }) {
     return h('button', { class: 'case', 'aria-pressed': selected ? 'true' : 'false', 'data-component-id': 'component.test-case-row', 'data-element-id': elementId,
       'data-interaction-id': 'interaction.select-test-case', onclick: onSelect },
-    h('span', { class: 'mono' }, k.id), h('span', {}, L.levels[k.level]), h('span', { class: 'mono muted' }, k.file), resultBadge(k.result, `${elementId}.result`), h('span', { class: 'muted num' }, k.ran ? dm(k.ran) : '—'));
+    h('span', { class: 'mono' }, k.id), h('span', {}, level(k.level)), h('span', { class: 'mono muted' }, k.file || '—'), resultBadge(k.result, `${elementId}.result`), h('span', { class: 'muted num' }, k.ran ? dm(k.ran) : '—'));
   }
 
   /* component.empty-state */
@@ -330,6 +353,6 @@
     return h('div', { class: 'shell', 'data-component-id': 'component.app-shell', 'data-element-id': 'element.app-shell' }, nav, h('div', { class: 'shell-main' }, top, main));
   }
 
-  window.CC = { h, dur, hm, dm, minutesBetween, setLabels, stateBadge, resultBadge, signal, navItem, refreshStatus, metric, productCard, filterBar, dataTable,
+  window.CC = { h, dur, durS, hm, dm, minutesBetween, labels: L, stateBadge, resultBadge, signal, navItem, refreshStatus, metric, productCard, filterBar, dataTable,
     stateTimeline, workTimeline, categoryBreakdown, eventList, detailPanel, requirementRow, testCaseRow, emptyState, errorBanner, appShell, criterionResult };
 })();

@@ -21,6 +21,8 @@
 
   /* Stany zadania. */
   --st-open: #9a9a9a;
+  --st-planning: #9b88ec;
+  --st-awaiting_plan_approval: #4f8a5b;
   --st-implementing: #6a4ce2;
   --st-awaiting_verification: #008a17;
   --st-suspended: #fbb315;
@@ -121,6 +123,7 @@ button { font: inherit; color: inherit; }
 .tl-gap { height: 18px; }
 .detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
 .facts.four { grid-template-columns: repeat(4, auto); }
+.facts.six { grid-template-columns: repeat(6, auto); column-gap: 22px; }
 .crit-text { flex: 1; font-weight: 400; }
 
 /* component.task-state-badge */
@@ -138,6 +141,7 @@ button { font: inherit; color: inherit; }
 .result.not_run .ico { background: #fff; color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--axis); }
 .result.planned .ico { background: #fff; color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--ink-3); border: 1px dashed transparent; }
 .result.running .ico { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.result.manual .ico { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-3); }
 .result .when { color: var(--ink-3); }
 
 /* component.filter-bar */
@@ -158,6 +162,7 @@ table.data th.r button, table.data td.r { text-align: right; justify-content: fl
 table.data th[aria-sort="descending"] button::after { content: "↓"; color: var(--ink); }
 table.data th[aria-sort="ascending"] button::after { content: "↑"; color: var(--ink); }
 table.data td { padding: 9px 12px; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+table.data td.r, table.data td .num, table.data td .mono, .nowrap { white-space: nowrap; }
 table.data tr:last-child td { border-bottom: 0; }
 table.data tbody tr.nav { cursor: pointer; }
 table.data tbody tr.nav:hover { background: var(--surface-2); }
@@ -228,7 +233,8 @@ table.bd tfoot td { border-top: 1px solid var(--hair); padding-top: 7px; color: 
 .detail-head h3 { margin: 0; font-size: 14px; flex: 1; }
 .detail dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; margin: 0; }
 .detail dt { color: var(--ink-2); }
-.detail dd { margin: 0; }
+.detail dd { margin: 0; white-space: pre-line; }
+.files li { overflow-wrap: anywhere; }
 .close-x { border: 0; background: none; cursor: pointer; font-size: 16px; color: var(--ink-2); width: 28px; height: 28px; border-radius: 6px; }
 .close-x:hover { background: var(--select); }
 .files { margin: 0; padding: 0; list-style: none; }

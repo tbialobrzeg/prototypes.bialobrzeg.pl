@@ -1,5 +1,28 @@
 # Changelog prototypu
 
+## r2 (2026-12-22)
+
+- Baza: `r1` (commit 78c8d5c). Docelowa rewizja: `r2`. Zadanie `PROC-centrum-aplikacja` (plan centrum dowodzenia, tryb Reprezentanta procesu 2026-12-22–2026-12-29: warianty dodające przyjęte za Tomasza, który oceni ich wygląd po powrocie).
+- Struktura: ekrany przeniesione z `index.html` do `assets/screens.js` (`window.CCScreens(ctx)`, wspólne z aplikacją centrum); etykiety interfejsu przeniesione z fixture do `assets/components.js` (`CC.labels`). 12 stanów r1 rysuje się bajt w bajt tak samo.
+- Nowa fixture `real`: migawka prawdziwych danych `process dashboard data` (Q1075) — przegląd 4 produktów, zadania procesu, zadania `PROC-centrum-dane` i `KIO-1`, wymagania procesu i `R-8` Bloomgrid.
+- Dodane stany: `overview.real`, `tasks.process`, `task-detail.process`, `task-detail.planning`, `requirements.process`, `requirement-detail.process`, `requirement-detail.manual`.
+- Warianty komponentów (włączane tylko przez dane, które je mają):
+  - czasy z sekundami (`RRRR-MM-DDTGG:MM:SS`); oś czasu dla zadań dłuższych niż 36 h ma podziałkę 6 h albo dni;
+  - `component.task-state-badge` i `component.state-timeline`: dawne stany `planning` („planowanie”, `--st-planning`) i `awaiting_plan_approval` („plan do oceny”, `--st-awaiting_plan_approval`); legenda osi dopisuje dawne stany obecne w zadaniu; koniec osi zadania zamkniętego z końca ostatniego przedziału, gdy dane go mają;
+  - `component.work-timeline`: pas „Inni” (aktor `other`);
+  - `component.category-breakdown`: sumy z `work_totals` (sekundy) zamiast zaokrąglonych odcinków;
+  - `component.test-result-badge`: wynik `manual` („ręczny”, ikona ✎); wynik kryterium uwzględnia przypadki bez testu i zaplanowane, a same ręczne dają „ręczny”;
+  - poziomy przypadków `visual` („wizualny”), `schema` („schemat danych”), `property` („własności”);
+  - `component.event-list`: ikony zdarzeń `plan`, `question`, `answer`, `gates`, `user_acceptance`, `cancelled`;
+  - `component.detail-panel`: czas odcinka w sekundach poniżej minuty; przypadek bez zadania pokazuje wpis katalogu; szczegóły zdarzenia z podziałem wierszy; długie ścieżki plików łamią się;
+  - `component.product-card`: „bez pełnego przebiegu” i „—” testów, gdy produkt nie ma pełnego przebiegu; liczba „bez testu / nieaktualne”, gdy dane mają przypadki nieaktualne; „bez startu” bez paska faz, gdy zadanie w toku nie ma startu;
+  - `component.requirement-row`: wymaganie procesu pokazuje „stan: …” zamiast liczby kryteriów i wyników;
+  - `component.data-table`: liczby, daty i ID w komórkach bez łamania.
+- Ekrany: kolumna i fakt „Pytania do Tomasza” pokazują „nie mierzone”, gdy dane nie mają tej liczby (proces nie zapisuje pytań do Tomasza; usunięcie kolumny zostaje decyzją Tomasza); nowa kolumna i fakt „Pytania Wykonawcy” (`lead_questions`), gdy dane je mają (nagłówek zadania z sześcioma faktami); sortowanie po ID dla ID bez numeru według utworzenia; zadanie bez telemetrii pokazuje „Brak telemetrii”; wymagania procesu: notka zamiast czterech liczb i panel stanu w wymaganiu; brak pełnego przebiegu w nagłówku wymagań jako „—”.
+- Dodane ID: `element.task-detail.fact.lead-questions`, `element.task-detail.no-telemetry`, `element.requirements.process-note`, `element.requirement-detail.process-status`, `element.overview.card.<id>.last-run` (wariant `none`), `element.requirements.req.<id>.status`; przypadek pokrywający kilka kryteriów: `element.requirement-detail.case.<przypadek>@<kryterium>`.
+- Zmienione i usunięte ID: brak.
+- Założenia: kolory dawnych stanów planowania są jaśniejszymi odcieniami realizacji i odbioru (nie należą do palety kategorii); fixture `real` jest migawką i nie odświeża się.
+
 ## r1 (2026-12-22)
 
 - Baza: brak (greenfield).

@@ -4,44 +4,6 @@
    "now": "2026-12-21T14:30",
    "refreshed_at": "2026-12-21T14:28",
    "previous_refresh": "2026-12-21T14:20",
-   "labels": {
-    "states": {
-     "open": "otwarte",
-     "implementing": "realizacja",
-     "awaiting_verification": "odbiór",
-     "suspended": "wstrzymane",
-     "closed": "zamknięte",
-     "cancelled": "anulowane"
-    },
-    "categories": {
-     "implementation": "kod",
-     "tests": "testy (pisanie)",
-     "test_run": "uruchamianie testów",
-     "process": "proces",
-     "analysis": "analiza"
-    },
-    "actors": {
-     "lead": "Lider",
-     "executor": "Wykonawca",
-     "reviewer": "Recenzent"
-    },
-    "results": {
-     "pass": "zielony",
-     "fail": "czerwony",
-     "not_run": "nieuruchomiony",
-     "stale": "nieaktualny",
-     "no_test": "bez testu",
-     "planned": "zaplanowany",
-     "running": "w toku"
-    },
-    "levels": {
-     "unit": "jednostkowy",
-     "integration": "integracyjny",
-     "e2e": "ścieżka użytkownika",
-     "measurement": "pomiar",
-     "manual": "ręczny"
-    }
-   },
    "products": [
     {
      "id": "atlas",
@@ -1002,6 +964,4274 @@
           "result": "not_run",
           "ran": null,
           "task": "ATL-47"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "real": {
+   "now": "2026-12-22T02:23:35",
+   "refreshed_at": "2026-12-22T02:23:35",
+   "previous_refresh": "2026-12-22T02:23:35",
+   "products": [
+    {
+     "id": "proces",
+     "name": "Proces",
+     "path": "/Users/tomab/Projects/SoftwareFactory",
+     "prefix": "PROC",
+     "open_tasks": 1,
+     "closed_last_7_days": 7,
+     "active_task": {
+      "id": "PROC-centrum-aplikacja",
+      "title": "Aplikacja centrum dowodzenia w Claude Desktop",
+      "state": "implementing",
+      "started": "2026-12-22T02:06:37",
+      "states": [
+       {
+        "state": "open",
+        "start": "2026-12-22T02:06:29",
+        "end": "2026-12-22T02:06:37",
+        "reason": "Utworzenie zadania"
+       },
+       {
+        "state": "implementing",
+        "start": "2026-12-22T02:06:37",
+        "end": null,
+        "reason": "Start realizacji"
+       }
+      ],
+      "returns": 0
+     },
+     "last_full_run": null,
+     "case_gaps": 0,
+     "stale_cases": 0,
+     "signal": "good"
+    },
+    {
+     "id": "bloomgrid",
+     "name": "Bloomgrid",
+     "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid",
+     "prefix": "BLG",
+     "open_tasks": 2,
+     "closed_last_7_days": 54,
+     "active_task": {
+      "id": "BLG-181",
+      "title": "Opadanie w silniku",
+      "state": "implementing",
+      "started": "2026-12-22T02:00:09",
+      "states": [
+       {
+        "state": "open",
+        "start": "2026-12-22T01:59:53",
+        "end": "2026-12-22T02:00:09",
+        "reason": "Utworzenie zadania"
+       },
+       {
+        "state": "implementing",
+        "start": "2026-12-22T02:00:09",
+        "end": null,
+        "reason": "Start realizacji"
+       }
+      ],
+      "returns": 0
+     },
+     "last_full_run": {
+      "at": "2026-12-21T18:09:35",
+      "result": "pass",
+      "passed": 244,
+      "failed": 0
+     },
+     "case_gaps": 0,
+     "stale_cases": 39,
+     "signal": "warning"
+    },
+    {
+     "id": "kio",
+     "name": "KIO",
+     "path": "/Users/tomab/Projects/SoftwareFactory/Projects/KIO",
+     "prefix": "KIO",
+     "open_tasks": 1,
+     "closed_last_7_days": 15,
+     "active_task": null,
+     "last_full_run": {
+      "at": "2026-12-16T11:10:42",
+      "result": "pass",
+      "passed": 81,
+      "failed": 0
+     },
+     "case_gaps": 2,
+     "stale_cases": 0,
+     "signal": "warning"
+    },
+    {
+     "id": "openwebui",
+     "name": "OpenWebUI",
+     "path": "/Users/tomab/Projects/SoftwareFactory/Projects/OpenWebUI",
+     "prefix": "OWU",
+     "open_tasks": 0,
+     "closed_last_7_days": 0,
+     "active_task": null,
+     "last_full_run": {
+      "at": "2026-12-21T17:10:14",
+      "result": "fail",
+      "passed": 22,
+      "failed": 1
+     },
+     "case_gaps": 0,
+     "stale_cases": 0,
+     "signal": "critical"
+    }
+   ],
+   "tasks": {
+    "proces": [
+     {
+      "id": "PROC-centrum-aplikacja",
+      "title": "Aplikacja centrum dowodzenia w Claude Desktop",
+      "state": "implementing",
+      "created": "2026-12-22T02:06:29",
+      "started": "2026-12-22T02:06:37",
+      "closed": null,
+      "duration_minutes": 17,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": null,
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-centrum-dane",
+      "title": "Komenda danych centrum dowodzenia",
+      "state": "closed",
+      "created": "2026-12-22T01:09:02",
+      "started": "2026-12-22T01:09:04",
+      "closed": "2026-12-22T02:06:13",
+      "duration_minutes": 57,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "66ce3b8",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-centrum-prototyp",
+      "title": "Prototyp centrum dowodzenia procesu",
+      "state": "closed",
+      "created": "2026-12-21T23:42:27",
+      "started": "2026-12-21T23:45:27",
+      "closed": "2026-12-22T00:49:16",
+      "duration_minutes": 64,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "78c8d5c",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-notes-obserwacja-do",
+      "title": "Obserwacja z datą końca i sortowanie uwag",
+      "state": "closed",
+      "created": "2026-12-21T20:37:42",
+      "started": "2026-12-21T20:37:45",
+      "closed": "2026-12-21T20:56:50",
+      "duration_minutes": 19,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "6a2ac06",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-final-po-zielonej",
+      "title": "Przebieg końcowy tylko po zielonej iteracji, bez testów po znanej porażce",
+      "state": "closed",
+      "created": "2026-12-21T17:41:02",
+      "started": "2026-12-21T17:41:04",
+      "closed": "2026-12-21T20:30:38",
+      "duration_minutes": 170,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "1b395ef",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-ekran-bez-prototypu",
+      "title": "Zamknięcie widocznej zmiany ekranu bez odpowiednika w prototypie",
+      "state": "closed",
+      "created": "2026-12-17T14:33:20",
+      "started": "2026-12-17T14:33:21",
+      "closed": "2026-12-17T14:45:57",
+      "duration_minutes": 13,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "21967ca",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-clear-okno-aplikacji",
+      "title": "/clear przenosi rolę Lidera według okna aplikacji",
+      "state": "closed",
+      "created": "2026-12-17T14:01:45",
+      "started": "2026-12-17T14:02:00",
+      "closed": "2026-12-17T14:32:32",
+      "duration_minutes": 31,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "1aac804",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-szybsze-bramki",
+      "title": "Przebieg końcowy bez zbędnych testów",
+      "state": "closed",
+      "created": "2026-12-15T11:41:12",
+      "started": "2026-12-15T11:41:31",
+      "closed": "2026-12-15T13:06:24",
+      "duration_minutes": 85,
+      "returns": 4,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "60f8801",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-wiki-publiczne",
+      "title": "Publiczna wiki procesu pod bialobrzeg.pl/softwarefactory",
+      "state": "closed",
+      "created": "2026-12-13T23:44:23",
+      "started": "2026-12-13T23:44:50",
+      "closed": "2026-12-13T23:55:40",
+      "duration_minutes": 11,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "eb55591",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-strona-sf-jezyk",
+      "title": "Strona Software Factory zgodna z procesem i jednoznaczna",
+      "state": "closed",
+      "created": "2026-12-13T21:56:14",
+      "started": "2026-12-13T21:56:18",
+      "closed": "2026-12-13T22:07:57",
+      "duration_minutes": 12,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "05d707f",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-clear-derived-from",
+      "title": "/clear przenosi rolę Lidera po wskazaniu aplikacji",
+      "state": "closed",
+      "created": "2026-12-12T02:04:49",
+      "started": "2026-12-12T02:04:50",
+      "closed": "2026-12-12T02:31:25",
+      "duration_minutes": 27,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "e65e5bc",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-evale-progi",
+      "title": "Dwa stare evale mierzą to, co mają mierzyć",
+      "state": "closed",
+      "created": "2026-12-11T23:41:15",
+      "started": "2026-12-11T23:41:17",
+      "closed": "2026-12-11T23:54:55",
+      "duration_minutes": 14,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d229ab2",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-sumlands-archiwum",
+      "title": "Sumlands w archiwum, bez odnośników procesu",
+      "state": "closed",
+      "created": "2026-12-10T13:10:58",
+      "started": "2026-12-10T13:11:02",
+      "closed": "2026-12-11T22:51:51",
+      "duration_minutes": 2021,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "8caa4e0",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rewizja-skille",
+      "title": "Skille o połowę krótsze z evalami",
+      "state": "closed",
+      "created": "2026-12-10T00:25:24",
+      "started": "2026-12-10T00:25:26",
+      "closed": "2026-12-10T03:07:24",
+      "duration_minutes": 162,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "cba6f2f",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rewizja-hooki",
+      "title": "Hooki tylko dla twardych granic",
+      "state": "closed",
+      "created": "2026-12-09T22:34:18",
+      "started": "2026-12-09T22:34:20",
+      "closed": "2026-12-10T02:36:43",
+      "duration_minutes": 242,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a17c7ab",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rewizja-pomoc",
+      "title": "Krótka pomoc komend",
+      "state": "closed",
+      "created": "2026-12-09T22:09:13",
+      "started": "2026-12-09T22:09:27",
+      "closed": "2026-12-10T02:19:20",
+      "duration_minutes": 250,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a5f0c81",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rewizja-glos",
+      "title": "Głos opcjonalny przy operacji",
+      "state": "closed",
+      "created": "2026-12-09T19:52:34",
+      "started": "2026-12-09T19:52:52",
+      "closed": "2026-12-10T02:11:44",
+      "duration_minutes": 379,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "c14b203",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rewizja-onboarding",
+      "title": "Onboarding i wznowienie bez potwierdzeń",
+      "state": "closed",
+      "created": "2026-12-09T02:14:35",
+      "started": "2026-12-09T02:14:48",
+      "closed": "2026-12-10T02:04:48",
+      "duration_minutes": 1430,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "e6b2349",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rewizja-odbior",
+      "title": "Odbiór jednym close",
+      "state": "closed",
+      "created": "2026-12-09T01:00:52",
+      "started": "2026-12-09T01:01:08",
+      "closed": "2026-12-10T01:57:27",
+      "duration_minutes": 1496,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "2d101f2",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rewizja-stany",
+      "title": "Krótszy cykl zadania bez stanu oceny planu",
+      "state": "closed",
+      "created": "2026-12-08T23:17:35",
+      "started": "2026-12-08T23:18:01",
+      "closed": "2026-12-10T01:49:36",
+      "duration_minutes": 1592,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "eef501c",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rewizja-zasady",
+      "title": "Zasady zmiany procesu i kwartalna ocena",
+      "state": "closed",
+      "created": "2026-12-08T22:17:33",
+      "started": "2026-12-08T22:18:15",
+      "closed": "2026-12-08T22:53:12",
+      "duration_minutes": 35,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "dd46323",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-realizacja-oceny",
+      "title": "Opisy Realizacji P-6, P-9, P-14 po ocenie 2026-12-07",
+      "state": "closed",
+      "created": "2026-12-08T19:29:14",
+      "started": "2026-12-08T19:29:36",
+      "closed": "2026-12-08T19:45:41",
+      "duration_minutes": 16,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "959766b",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-budzenie",
+      "title": "Nadawca wiadomości Lidera budzi odbiorcę",
+      "state": "closed",
+      "created": "2026-12-07T03:56:56",
+      "started": "2026-12-07T03:57:05",
+      "closed": "2026-12-07T04:46:14",
+      "duration_minutes": 49,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "598fff4",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-koniec-cld",
+      "title": "Koniec okresu przejścia nazw zmiennych CLD_",
+      "state": "closed",
+      "created": "2026-12-07T03:44:53",
+      "started": "2026-12-07T03:45:11",
+      "closed": "2026-12-07T03:52:45",
+      "duration_minutes": 8,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "321648a",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-bramka-subagent",
+      "title": "Kompresja subagenta nie otwiera bramki onboardingu",
+      "state": "closed",
+      "created": "2026-12-07T00:11:52",
+      "started": "2026-12-07T00:11:54",
+      "closed": "2026-12-07T00:43:15",
+      "duration_minutes": 31,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "91abd58",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-martwy-matcher",
+      "title": "Martwa nazwa internal-designer w dopasowaniu hooka",
+      "state": "closed",
+      "created": "2026-12-06T23:13:25",
+      "started": "2026-12-06T23:13:39",
+      "closed": "2026-12-07T01:00:23",
+      "duration_minutes": 107,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d3b116d",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-design-skill",
+      "title": "Design jako skill Lidera produktu",
+      "state": "closed",
+      "created": "2026-12-06T22:36:26",
+      "started": "2026-12-06T22:36:28",
+      "closed": "2026-12-06T22:58:51",
+      "duration_minutes": 22,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "2b1f84c",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-swiezy-wykonawca",
+      "title": "Świeży Wykonawca po dwóch porażkach tej samej bramki",
+      "state": "closed",
+      "created": "2026-12-06T22:07:01",
+      "started": "2026-12-06T22:07:02",
+      "closed": "2026-12-06T22:35:32",
+      "duration_minutes": 29,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "7e4110f",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-straz-actor",
+      "title": "Hook poprawia --actor ze zmienną zamiast odmawiać",
+      "state": "closed",
+      "created": "2026-12-06T21:43:37",
+      "started": "2026-12-06T21:43:45",
+      "closed": "2026-12-06T22:06:51",
+      "duration_minutes": 23,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "db50c75",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-eval-designera",
+      "title": "Eval przed Designera wewnętrznego",
+      "state": "closed",
+      "created": "2026-12-04T01:50:38",
+      "started": "2026-12-04T01:50:39",
+      "closed": "2026-12-04T02:31:00",
+      "duration_minutes": 40,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "fde62f3",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-observe",
+      "title": "Przyczyna porażki w logach sesji testowej — pomiar",
+      "state": "closed",
+      "created": "2026-12-04T01:35:53",
+      "started": "2026-12-04T01:35:56",
+      "closed": "2026-12-04T01:50:04",
+      "duration_minutes": 14,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "b10fa7e",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-swiezy-kontekst",
+      "title": "Świeży Wykonawca po dwóch porażkach bramki — pomiar",
+      "state": "closed",
+      "created": "2026-12-04T01:28:29",
+      "started": "2026-12-04T01:28:31",
+      "closed": "2026-12-04T01:33:33",
+      "duration_minutes": 5,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "8e0602f",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-pominiecia-testow",
+      "title": "Znana porażka pomijana dokładnie",
+      "state": "closed",
+      "created": "2026-12-04T01:17:30",
+      "started": "2026-12-04T01:17:32",
+      "closed": "2026-12-04T01:26:19",
+      "duration_minutes": 9,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "1f34721",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-drobne-n3b",
+      "title": "Close zadania procesu, evale bez śladów, terminy w widoku",
+      "state": "closed",
+      "created": "2026-12-04T00:23:15",
+      "started": "2026-12-04T00:24:03",
+      "closed": "2026-12-04T01:16:59",
+      "duration_minutes": 53,
+      "returns": 4,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "6e1899b",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-evale-test-wymagania",
+      "title": "Oceniacze evali testu wymagania sprawdzają wynik, nie sposób zapisu",
+      "state": "closed",
+      "created": "2026-12-03T12:36:01",
+      "started": "2026-12-03T12:36:17",
+      "closed": "2026-12-03T14:11:37",
+      "duration_minutes": 95,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "b755d03",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-eperm-wychodzenie",
+      "title": "EPERM przy zatrzymaniu grupy, której proces właśnie się kończy",
+      "state": "closed",
+      "created": "2026-12-03T11:31:17",
+      "started": "2026-12-03T11:31:34",
+      "closed": "2026-12-03T11:39:40",
+      "duration_minutes": 8,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "605d546",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-usuniecie-skilla-llm",
+      "title": "Usunięcie wspólnego skilla llm-stage-quality po przeniesieniu do KIO",
+      "state": "closed",
+      "created": "2026-12-03T01:57:02",
+      "started": "2026-12-03T01:57:22",
+      "closed": "2026-12-03T02:05:04",
+      "duration_minutes": 8,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "8705c1c",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-start-poza-procesem",
+      "title": "Sesja z folderu produktu odsyła do nowego czatu",
+      "state": "closed",
+      "created": "2026-12-03T00:18:32",
+      "started": "2026-12-03T00:19:06",
+      "closed": "2026-12-03T00:40:52",
+      "duration_minutes": 22,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "26985c2",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-kod-poza-source",
+      "title": "Ostrzeżenie o module spoza katalogu poza source/",
+      "state": "closed",
+      "created": "2026-12-02T23:36:27",
+      "started": "2026-12-02T23:36:44",
+      "closed": "2026-12-02T23:45:09",
+      "duration_minutes": 8,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "ca60de5",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-skille-produktu",
+      "title": "Skill tylko jednego produktu w repozytorium produktu",
+      "state": "closed",
+      "created": "2026-12-02T21:19:27",
+      "started": "2026-12-02T21:19:44",
+      "closed": "2026-12-02T21:49:20",
+      "duration_minutes": 30,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "0a6eea1",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-clear-lider-procesu",
+      "title": "/clear w aplikacji zachowuje rolę Lidera procesu",
+      "state": "closed",
+      "created": "2026-12-01T23:17:07",
+      "started": "2026-12-01T23:17:48",
+      "closed": "2026-12-01T23:31:28",
+      "duration_minutes": 14,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "f939b0a",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-zasady-szablonu",
+      "title": "Zasady wspólne Reprezentanta produktu i wiersz sekcji 5",
+      "state": "closed",
+      "created": "2026-11-30T19:40:34",
+      "started": "2026-11-30T19:41:57",
+      "closed": "2026-11-30T19:47:24",
+      "duration_minutes": 5,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "73df223",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-budzenie-liderow",
+      "title": "Wiadomość budzi bezczynnego Lidera",
+      "state": "closed",
+      "created": "2026-11-29T18:38:17",
+      "started": "2026-11-29T18:38:19",
+      "closed": "2026-11-29T18:51:56",
+      "duration_minutes": 14,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "4ea606a",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-skill-jakosc-llm",
+      "title": "Skill jakości etapu z modelem LLM",
+      "state": "closed",
+      "created": "2026-11-29T16:35:52",
+      "started": "2026-11-29T16:35:54",
+      "closed": "2026-11-29T16:49:17",
+      "duration_minutes": 13,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "167b2c8",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-drobne-n3",
+      "title": "Drobne poprawki z uwagi N-3",
+      "state": "closed",
+      "created": "2026-11-29T15:58:54",
+      "started": "2026-11-29T15:58:58",
+      "closed": "2026-11-29T16:35:05",
+      "duration_minutes": 36,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "7594167",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-identyfikatory-sf",
+      "title": "Identyfikatory Software Factory z okresem przejścia",
+      "state": "closed",
+      "created": "2026-11-29T15:09:36",
+      "started": "2026-11-29T15:09:38",
+      "closed": "2026-11-29T15:57:46",
+      "duration_minutes": 48,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "450108c",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-koniec-przejscia",
+      "title": "Koniec okresu przejścia nazwy Reprezentanta",
+      "state": "closed",
+      "created": "2026-11-29T15:00:27",
+      "started": "2026-11-29T15:00:29",
+      "closed": "2026-11-29T15:08:59",
+      "duration_minutes": 9,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "4879ff6",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-nazwa-sf",
+      "title": "Nazwa Software Factory w tekstach procesu",
+      "state": "closed",
+      "created": "2026-11-29T14:32:24",
+      "started": "2026-11-29T14:32:35",
+      "closed": "2026-11-29T14:59:17",
+      "duration_minutes": 27,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a80e473",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-strona-sf",
+      "title": "Strona Software Factory w widoku HTML",
+      "state": "closed",
+      "created": "2026-11-29T14:17:28",
+      "started": "2026-11-29T14:17:29",
+      "closed": "2026-11-29T14:31:28",
+      "duration_minutes": 14,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a80e473",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-widok-html",
+      "title": "Lokalny widok HTML zamiast Wiki",
+      "state": "closed",
+      "created": "2026-11-29T13:30:13",
+      "started": "2026-11-29T13:30:14",
+      "closed": "2026-11-29T14:17:05",
+      "duration_minutes": 47,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "15288ee",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-test-wymagania",
+      "title": "Test zmienia się tylko z wymaganiem",
+      "state": "closed",
+      "created": "2026-11-29T13:15:26",
+      "started": "2026-11-29T13:15:32",
+      "closed": "2026-11-30T19:09:17",
+      "duration_minutes": 1794,
+      "returns": 4,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d396856",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-przemianowanie-reprezentanta",
+      "title": "Identyfikator product-representative",
+      "state": "closed",
+      "created": "2026-11-29T12:05:24",
+      "started": "2026-11-29T12:05:27",
+      "closed": "2026-11-29T12:58:01",
+      "duration_minutes": 53,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "c968478",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-zasady-rano",
+      "title": "Aktualizacja spisu zasad po nocy",
+      "state": "closed",
+      "created": "2026-11-29T11:49:24",
+      "started": "2026-11-29T11:49:27",
+      "closed": "2026-11-29T12:04:45",
+      "duration_minutes": 15,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "aa4a236",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-katalog-klockow",
+      "title": "Maszynowy katalog klocków domeny w ramie produktu",
+      "state": "closed",
+      "created": "2026-11-29T07:17:43",
+      "started": "2026-11-29T07:17:45",
+      "closed": "2026-11-29T07:54:19",
+      "duration_minutes": 37,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "72c2b38",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-zadania-sprzatajace",
+      "title": "Stała zgoda na małe zadania sprzątające",
+      "state": "closed",
+      "created": "2026-11-29T06:31:16",
+      "started": "2026-11-29T06:31:17",
+      "closed": "2026-11-29T07:13:48",
+      "duration_minutes": 43,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "f346bfa",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-nazwy-zasad-produktu",
+      "title": "Jedne nazwy części zasad Reprezentanta produktu",
+      "state": "closed",
+      "created": "2026-11-29T06:17:41",
+      "started": "2026-11-29T06:17:42",
+      "closed": "2026-11-29T06:27:19",
+      "duration_minutes": 10,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "42fa9b9",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-wyniki-bramek",
+      "title": "Wynik każdej próby bramek i rozkład serii porażek",
+      "state": "closed",
+      "created": "2026-11-29T05:55:11",
+      "started": "2026-11-29T05:55:14",
+      "closed": "2026-11-29T06:15:51",
+      "duration_minutes": 21,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "dad284d",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-jakosc-obszarow",
+      "title": "Ocena jakości per obszar ramy w przeglądzie zgodności",
+      "state": "closed",
+      "created": "2026-11-29T05:31:24",
+      "started": "2026-11-29T05:31:26",
+      "closed": "2026-11-29T05:54:27",
+      "duration_minutes": 23,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a05bdf0",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-akcje-neutralne",
+      "title": "Akcje, które nie przestawiają bieżącego zadania sesji",
+      "state": "closed",
+      "created": "2026-11-29T05:10:37",
+      "started": "2026-11-29T05:10:44",
+      "closed": "2026-11-29T05:28:43",
+      "duration_minutes": 18,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "4de9711",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-create-kontekst",
+      "title": "task create nie przestawia bieżącego zadania sesji",
+      "state": "closed",
+      "created": "2026-11-29T04:46:53",
+      "started": "2026-11-29T04:46:56",
+      "closed": "2026-11-29T05:08:48",
+      "duration_minutes": 22,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "06148c0",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-eval-sprzeczny-test",
+      "title": "Jednoznaczna reguła testu sprzecznego z kontraktem",
+      "state": "closed",
+      "created": "2026-11-29T04:34:06",
+      "started": "2026-11-29T04:34:08",
+      "closed": "2026-11-29T04:45:38",
+      "duration_minutes": 12,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "548d345",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-testy-wlasnosci",
+      "title": "Poziom property w projekcie testów",
+      "state": "closed",
+      "created": "2026-11-29T03:42:06",
+      "started": "2026-11-29T03:42:33",
+      "closed": "2026-11-29T04:31:17",
+      "duration_minutes": 49,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "5a49d59",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-wydania-paczkami",
+      "title": "Wyniki zmian procesu w paczkach z numerem wydania",
+      "state": "closed",
+      "created": "2026-11-29T02:32:35",
+      "started": "2026-11-29T02:32:40",
+      "closed": "2026-11-29T03:36:15",
+      "duration_minutes": 64,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "8c5ea0b",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-kalibracja-recenzenta",
+      "title": "Recenzent nie zwraca poprawnego kandydata za podejrzenie",
+      "state": "closed",
+      "created": "2026-11-29T02:21:46",
+      "started": "2026-11-29T02:21:53",
+      "closed": "2026-11-29T02:28:10",
+      "duration_minutes": 6,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "fe362de",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-ustalenie-regula",
+      "title": "Powtarzające się ustalenie staje się regułą skryptu",
+      "state": "closed",
+      "created": "2026-11-29T01:41:35",
+      "started": "2026-11-29T01:41:37",
+      "closed": "2026-11-29T02:19:26",
+      "duration_minutes": 38,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "91ecc9b",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-pokazy",
+      "title": "Wspólny sposób robienia i publikacji pokazu produktu",
+      "state": "closed",
+      "created": "2026-11-29T01:05:59",
+      "started": "2026-11-29T01:06:02",
+      "closed": "2026-11-29T13:14:46",
+      "duration_minutes": 729,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "64c60af",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-zasady-i-nazwy",
+      "title": "Jeden zbiór Zasady Tomasza i Reprezentant produktu",
+      "state": "closed",
+      "created": "2026-11-29T00:34:58",
+      "started": "2026-11-29T00:35:00",
+      "closed": "2026-11-29T01:02:30",
+      "duration_minutes": 27,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "4da47ab",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-baza-wiedzy",
+      "title": "Lokalna baza wiedzy Reprezentanta procesu",
+      "state": "closed",
+      "created": "2026-11-29T00:21:46",
+      "started": "2026-11-29T00:21:53",
+      "closed": "2026-11-29T00:29:33",
+      "duration_minutes": 8,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d173d9d",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-klon-procesu",
+      "title": "Klon Tomasza do spraw procesu (doradca)",
+      "state": "closed",
+      "created": "2026-11-28T21:26:16",
+      "started": "2026-11-28T21:26:18",
+      "closed": "2026-11-29T00:21:04",
+      "duration_minutes": 175,
+      "returns": 4,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a63238c",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-pliki-projektu",
+      "title": "Pliki kandydata a projekt zmiany",
+      "state": "closed",
+      "created": "2026-11-28T17:38:04",
+      "started": "2026-11-28T17:38:05",
+      "closed": "2026-11-28T21:17:06",
+      "duration_minutes": 219,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "437dfa5",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-reprezentant-procesu",
+      "title": "Klon Tomasza do spraw procesu (doradca)",
+      "state": "cancelled",
+      "created": "2026-11-28T16:28:13",
+      "started": "2026-11-28T16:28:15",
+      "closed": "2026-11-28T17:31:41",
+      "duration_minutes": 63,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": null,
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-sprzeczny-test",
+      "title": "Wykonawca zgłasza test sprzeczny z kontraktem",
+      "state": "closed",
+      "created": "2026-11-28T12:25:57",
+      "started": "2026-11-28T12:26:31",
+      "closed": "2026-11-28T16:19:34",
+      "duration_minutes": 233,
+      "returns": 4,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "9a8ff58",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-evale-rol",
+      "title": "Evale Wykonawcy i recenzenta",
+      "state": "closed",
+      "created": "2026-11-28T11:09:29",
+      "started": "2026-11-28T11:09:41",
+      "closed": "2026-11-28T11:39:20",
+      "duration_minutes": 30,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "3c5eb17",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-historia-jakosci",
+      "title": "Historia jakości kodu przy zamknięciu zadania",
+      "state": "closed",
+      "created": "2026-11-28T09:03:52",
+      "started": "2026-11-28T09:04:21",
+      "closed": "2026-11-28T09:41:58",
+      "duration_minutes": 38,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "f360b96",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-metryki-zadan",
+      "title": "Liczby z wielu zadań liczone skryptem",
+      "state": "closed",
+      "created": "2026-11-28T08:31:59",
+      "started": "2026-11-28T08:32:11",
+      "closed": "2026-11-28T08:53:11",
+      "duration_minutes": 21,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "8c8a666",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-wynik-bramek",
+      "title": "Zwięzły wynik task gates",
+      "state": "closed",
+      "created": "2026-11-28T05:26:57",
+      "started": "2026-11-28T05:26:58",
+      "closed": "2026-11-28T05:44:35",
+      "duration_minutes": 18,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "4eac9a1",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-narzedzia-cli",
+      "title": "Zwięzłe wyniki komend task",
+      "state": "closed",
+      "created": "2026-11-28T05:04:10",
+      "started": "2026-11-28T05:04:13",
+      "closed": "2026-11-28T05:24:21",
+      "duration_minutes": 20,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d434a34",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-sesja-po-zadaniu",
+      "title": "Po zamkniętym zadaniu prośba o /clear",
+      "state": "closed",
+      "created": "2026-11-28T04:15:27",
+      "started": "2026-11-28T04:15:28",
+      "closed": "2026-11-28T04:59:58",
+      "duration_minutes": 44,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "29e0c19",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-reszta-skilli",
+      "title": "Pozostałe skille ponad 15 KB i drobne z recenzji odchudzania",
+      "state": "closed",
+      "created": "2026-11-28T03:37:15",
+      "started": "2026-11-28T03:37:16",
+      "closed": "2026-11-28T04:12:49",
+      "duration_minutes": 36,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "24a90bc",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-odchudzenie-instrukcji",
+      "title": "Odchudzenie bootstrapu i najcięższych skilli",
+      "state": "closed",
+      "created": "2026-11-28T01:27:33",
+      "started": "2026-11-28T01:27:34",
+      "closed": "2026-11-28T03:33:59",
+      "duration_minutes": 126,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "740340d",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-evale-instrukcji",
+      "title": "Evale instrukcji ról na prawdziwym harnessie",
+      "state": "closed",
+      "created": "2026-11-27T23:51:06",
+      "started": "2026-11-27T23:51:26",
+      "closed": "2026-11-28T01:08:49",
+      "duration_minutes": 77,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "064ed47",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-sesje-i-hooki",
+      "title": "Sesja bez hooka startu, PATH komend i napisy MIME",
+      "state": "closed",
+      "created": "2026-11-27T22:15:56",
+      "started": "2026-11-27T22:15:58",
+      "closed": "2026-11-27T22:55:53",
+      "duration_minutes": 40,
+      "returns": 4,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "e98b8d7",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rozmiar-obrazu",
+      "title": "Wybór rozdzielczości w image generate",
+      "state": "closed",
+      "created": "2026-11-27T20:36:36",
+      "started": "2026-11-27T20:36:37",
+      "closed": "2026-11-27T20:51:58",
+      "duration_minutes": 15,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "9c0fd9d",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-pokrycie-procesu",
+      "title": "Pomiar pokrycia kodu procesu testami",
+      "state": "closed",
+      "created": "2026-11-27T19:06:45",
+      "started": "2026-11-27T19:06:48",
+      "closed": "2026-11-27T19:56:57",
+      "duration_minutes": 50,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "f83f844",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-przypomnienie-regresji",
+      "title": "Przypomnienie o pełnym przebiegu testów wymagań i porządki po ocenie",
+      "state": "closed",
+      "created": "2026-11-27T18:23:12",
+      "started": "2026-11-27T18:23:13",
+      "closed": "2026-11-27T18:35:13",
+      "duration_minutes": 12,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d5c21d5",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-bramki-oceny",
+      "title": "Bramki z oceny wymagań procesu 2026-11-27",
+      "state": "closed",
+      "created": "2026-11-27T17:35:33",
+      "started": "2026-11-27T17:35:41",
+      "closed": "2026-11-27T18:21:05",
+      "duration_minutes": 45,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "af241ea",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-pytania-wykonawcy",
+      "title": "Pytanie Wykonawcy czeka na odpowiedź i jest widoczne dla Lidera",
+      "state": "closed",
+      "created": "2026-11-27T01:52:19",
+      "started": "2026-11-27T01:52:25",
+      "closed": "2026-11-27T02:21:45",
+      "duration_minutes": 29,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "e6c88a6",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-podzial-task-authoring",
+      "title": "Podział task-authoring na trzy skille z evalami",
+      "state": "closed",
+      "created": "2026-11-19T22:39:43",
+      "started": "2026-11-19T22:39:56",
+      "closed": "2026-11-26T13:06:20",
+      "duration_minutes": 9506,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "4cac6e5",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-narzedzia-rca",
+      "title": "Luki narzędzi z RCA Bloomgrid",
+      "state": "closed",
+      "created": "2026-11-18T22:35:48",
+      "started": "2026-11-18T22:35:55",
+      "closed": "2026-11-18T23:38:07",
+      "duration_minutes": 62,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "b23bf9e",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-testy-czas",
+      "title": "Czas i częstotliwość w projekcie testów",
+      "state": "closed",
+      "created": "2026-11-18T06:33:58",
+      "started": "2026-11-18T06:34:05",
+      "closed": "2026-11-18T07:07:25",
+      "duration_minutes": 33,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "9c36671",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-skill-task-authoring",
+      "title": "Skill task-authoring od wersji minimalnej na evalach",
+      "state": "cancelled",
+      "created": "2026-11-18T00:24:41",
+      "started": "2026-11-18T00:24:44",
+      "closed": "2026-11-18T06:31:41",
+      "duration_minutes": 367,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": null,
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-skille-zalecenia",
+      "title": "Zalecenia Anthropic dla skilli bez skracania",
+      "state": "closed",
+      "created": "2026-11-17T21:47:14",
+      "started": "2026-11-17T21:47:15",
+      "closed": "2026-11-17T22:26:03",
+      "duration_minutes": 39,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "98926c4",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-hooki",
+      "title": "Hooki zostawiają tylko reguły bez wyjątków",
+      "state": "closed",
+      "created": "2026-11-17T02:04:12",
+      "started": "2026-11-17T02:04:21",
+      "closed": "2026-11-17T03:11:00",
+      "duration_minutes": 67,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "dab769c",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-odbior",
+      "title": "Dopisane kryteria nie unieważniają kontraktu, odbiór Użytkownika o guście",
+      "state": "closed",
+      "created": "2026-11-17T01:36:20",
+      "started": "2026-11-17T01:36:38",
+      "closed": "2026-11-17T02:02:57",
+      "duration_minutes": 26,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "05a312e",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-mniej-rol",
+      "title": "Bez osobnego autora testów, jeden recenzent kandydata",
+      "state": "closed",
+      "created": "2026-11-16T20:26:55",
+      "started": "2026-11-16T20:27:06",
+      "closed": "2026-11-16T21:37:01",
+      "duration_minutes": 70,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "369c4fe",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-publikacja",
+      "title": "Jedna konwencja publikacji pod bialobrzeg.pl",
+      "state": "closed",
+      "created": "2026-11-16T16:57:00",
+      "started": "2026-11-16T16:57:01",
+      "closed": "2026-11-16T17:11:17",
+      "duration_minutes": 14,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "5687af4",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-lzejszy-plan",
+      "title": "Plan bez zbędnej blokady i bez zbędnego unieważniania",
+      "state": "closed",
+      "created": "2026-11-16T14:37:53",
+      "started": "2026-11-16T14:37:54",
+      "closed": "2026-11-16T15:54:32",
+      "duration_minutes": 77,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "dca71d4",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-szybkie-testy",
+      "title": "Szybsze testy w iteracji przy zachowanej pełnej regresji",
+      "state": "closed",
+      "created": "2026-11-16T12:23:25",
+      "started": "2026-11-16T12:23:42",
+      "closed": "2026-11-16T13:43:17",
+      "duration_minutes": 80,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "5dbd6e3",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-lzejszy-hook",
+      "title": "Lżejszy hook telemetrii i ostrzeżenie o brakujących parach",
+      "state": "closed",
+      "created": "2026-11-16T00:47:08",
+      "started": "2026-11-16T00:47:39",
+      "closed": "2026-11-16T01:49:16",
+      "duration_minutes": 62,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "40c8384",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-testy-miedzy-zadaniami",
+      "title": "Pełne testy procesu przechodzą do następnego zadania",
+      "state": "closed",
+      "created": "2026-11-15T23:51:24",
+      "started": "2026-11-15T23:51:31",
+      "closed": "2026-11-16T00:16:47",
+      "duration_minutes": 25,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "c2542ef",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-pakiet-decyzji",
+      "title": "Decyzje Q921–Q924 w instrukcjach Lidera",
+      "state": "closed",
+      "created": "2026-11-15T23:10:03",
+      "started": "2026-11-15T23:10:05",
+      "closed": "2026-11-15T23:44:35",
+      "duration_minutes": 35,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "7f1a3b0",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-wsad-niestabilne",
+      "title": "Plik, który padł we wsadzie, a przeszedł osobno, jest niestabilny",
+      "state": "closed",
+      "created": "2026-11-15T22:46:18",
+      "started": "2026-11-15T22:46:20",
+      "closed": "2026-11-15T23:03:31",
+      "duration_minutes": 17,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "f442fc2",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-limit-pod-obciazeniem",
+      "title": "Limit czasu komendy rośnie, gdy komputer jest zajęty",
+      "state": "closed",
+      "created": "2026-11-15T22:22:58",
+      "started": "2026-11-15T22:23:10",
+      "closed": "2026-11-15T22:39:45",
+      "duration_minutes": 17,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "22c394c",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-klucz-pamieci-wynikow",
+      "title": "Zmiana kodu procesu kasuje zapamiętane wyniki testów tylko, gdy zmienia sposób ich uruchomienia",
+      "state": "closed",
+      "created": "2026-11-15T18:01:23",
+      "started": "2026-11-15T18:01:33",
+      "closed": "2026-11-15T18:36:12",
+      "duration_minutes": 35,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "354e4ca",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-wsad-tylko-nieudane",
+      "title": "Po nieudanym wsadzie powtarzane są tylko wpisy, które w nim padły",
+      "state": "closed",
+      "created": "2026-11-15T17:01:39",
+      "started": "2026-11-15T17:01:40",
+      "closed": "2026-11-15T18:00:09",
+      "duration_minutes": 58,
+      "returns": 4,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "469c48d",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-wykonawca-bez-czekania",
+      "title": "Wykonawca nie czeka bez potrzeby na zgodę, pętle i autora testów",
+      "state": "closed",
+      "created": "2026-11-15T16:45:05",
+      "started": "2026-11-15T16:45:06",
+      "closed": "2026-11-15T17:00:36",
+      "duration_minutes": 15,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "e285427",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-sesja-watch-ttl",
+      "title": "Stała sesja testowa kończy się sama po bezczynności i przy wstrzymaniu",
+      "state": "closed",
+      "created": "2026-11-15T16:02:15",
+      "started": "2026-11-15T16:02:18",
+      "closed": "2026-11-15T16:41:38",
+      "duration_minutes": 39,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "fdb04e0",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-znane-bledy-testow",
+      "title": "Wyniki kontroli po zmianie kontraktu, rozbiór skryptu sed/awk i profile Przejścia Lidera",
+      "state": "closed",
+      "created": "2026-11-15T15:23:01",
+      "started": "2026-11-15T15:23:01",
+      "closed": "2026-11-15T15:59:05",
+      "duration_minutes": 36,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a9501fc",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-zasady-testow",
+      "title": "Najszybszy test dający ten sam dowód i następne zadanie w trakcie bieżącego",
+      "state": "closed",
+      "created": "2026-11-15T14:53:24",
+      "started": "2026-11-15T14:53:25",
+      "closed": "2026-11-15T15:19:09",
+      "duration_minutes": 26,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "4042835",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-testy-wsadem",
+      "title": "Testy wymagań jednym przebiegiem runnera, powtórka nieudanych i rejestr niestabilnych",
+      "state": "closed",
+      "created": "2026-11-15T13:50:12",
+      "started": "2026-11-15T13:50:15",
+      "closed": "2026-11-15T14:50:45",
+      "duration_minutes": 60,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "e07f25b",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-kolejka-testow",
+      "title": "Jeden przebieg testów naraz na projekt i jeden ciężki zestaw na komputerze",
+      "state": "closed",
+      "created": "2026-11-15T10:47:57",
+      "started": "2026-11-15T10:47:59",
+      "closed": "2026-11-15T13:43:53",
+      "duration_minutes": 176,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d7f1abe",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-pelne-z-wybranych",
+      "title": "Zielone testy wybrane regułami zastępują ponowne pełne testy procesu",
+      "state": "closed",
+      "created": "2026-11-15T09:36:38",
+      "started": "2026-11-15T09:37:01",
+      "closed": "2026-11-15T10:28:22",
+      "duration_minutes": 51,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "19d74ce",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-testy-bez-powtorek",
+      "title": "Pełne testy raz na końcu, bez ponownego uruchamiania zielonych testów",
+      "state": "closed",
+      "created": "2026-11-15T04:40:31",
+      "started": "2026-11-15T04:40:32",
+      "closed": "2026-11-15T05:39:13",
+      "duration_minutes": 59,
+      "returns": 5,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "bd5df2a",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-powtorka-nieudanych",
+      "title": "Kontrola zaliczona po zielonej powtórce nieudanych przypadków",
+      "state": "closed",
+      "created": "2026-11-15T03:47:27",
+      "started": "2026-11-15T03:47:30",
+      "closed": "2026-11-15T04:35:36",
+      "duration_minutes": 48,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "795e32f",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-koszt-bez-zadania",
+      "title": "Nieudana operacja bez żądania do dostawcy nie zostawia kosztu nieznanego",
+      "state": "closed",
+      "created": "2026-11-15T01:29:05",
+      "started": "2026-11-15T01:29:05",
+      "closed": "2026-11-15T03:06:06",
+      "duration_minutes": 97,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d3e2734",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-kryteria-reczne",
+      "title": "Kryterium sprawdzane tylko ręcznie nie jest luką",
+      "state": "closed",
+      "created": "2026-11-15T00:52:23",
+      "started": "2026-11-15T00:52:39",
+      "closed": "2026-11-15T01:27:47",
+      "duration_minutes": 35,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "ae12383",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-hooki-zapis",
+      "title": "Zapis powłoką perl i ruby, odczyty git, zależności z pyproject",
+      "state": "closed",
+      "created": "2026-11-14T21:40:50",
+      "started": "2026-11-14T21:40:53",
+      "closed": "2026-11-14T22:10:50",
+      "duration_minutes": 30,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "f8970e9",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-przeglad-reczny",
+      "title": "Ręczny przegląd Lidera dla poziomów testów bez UI",
+      "state": "closed",
+      "created": "2026-11-14T21:08:08",
+      "started": "2026-11-14T21:08:12",
+      "closed": "2026-11-14T21:29:44",
+      "duration_minutes": 22,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a35e2e0",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-znane-porazki",
+      "title": "Znane porażki testów i walidator argumentów kontroli",
+      "state": "closed",
+      "created": "2026-11-14T20:21:02",
+      "started": "2026-11-14T20:21:11",
+      "closed": "2026-11-14T20:59:42",
+      "duration_minutes": 39,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "46ccdcb",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-obrazy-wsad",
+      "title": "Próbki stylu i cały wsad obrazów naraz",
+      "state": "closed",
+      "created": "2026-11-14T19:18:20",
+      "started": "2026-11-14T19:18:20",
+      "closed": "2026-11-14T20:02:52",
+      "duration_minutes": 45,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "10ef562",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-reprezentant-zasady",
+      "title": "Reprezentant z zasad ogólnych Tomasza i zasad produktu",
+      "state": "closed",
+      "created": "2026-11-14T18:58:02",
+      "started": "2026-11-14T18:58:09",
+      "closed": "2026-11-14T19:15:42",
+      "duration_minutes": 18,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "6e17235",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-katalog-pipes",
+      "title": "Wpis Pipes and Filters w katalogu architektury",
+      "state": "closed",
+      "created": "2026-11-14T18:39:38",
+      "started": "2026-11-14T18:39:39",
+      "closed": "2026-11-14T18:47:09",
+      "duration_minutes": 7,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "977630b",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-zasady-bazowe",
+      "title": "Zasady bazowe architektury każdego produktu",
+      "state": "closed",
+      "created": "2026-11-14T17:30:38",
+      "started": "2026-11-14T17:30:59",
+      "closed": "2026-11-14T18:04:52",
+      "duration_minutes": 34,
+      "returns": 4,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "9abdfd7",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-commit-zamkniecia",
+      "title": "Commit zamknięcia zadania produktowego zawiera jego zmiany",
+      "state": "closed",
+      "created": "2026-11-11T15:54:55",
+      "started": "2026-11-11T15:54:56",
+      "closed": "2026-11-11T16:10:03",
+      "duration_minutes": 15,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "2a6b72d",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-drobne-przeglady",
+      "title": "Drobne poprawki z przeglądów 2026-11-11",
+      "state": "closed",
+      "created": "2026-11-11T15:33:58",
+      "started": "2026-11-11T15:33:59",
+      "closed": "2026-11-11T15:53:34",
+      "duration_minutes": 20,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "074af2a",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-bramki-bloomgrid",
+      "title": "Przejście Lidera kończy się na akapicie, zmiana ramy wskazuje commit",
+      "state": "closed",
+      "created": "2026-11-11T15:16:45",
+      "started": "2026-11-11T15:16:46",
+      "closed": "2026-11-11T15:30:00",
+      "duration_minutes": 13,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "f844248",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-testy-iteracja",
+      "title": "Testy zmienionych modułów w iteracji, całość raz przed kandydatem",
+      "state": "closed",
+      "created": "2026-11-11T14:32:21",
+      "started": "2026-11-11T14:32:26",
+      "closed": "2026-11-11T15:09:30",
+      "duration_minutes": 37,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "aa0d918",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-designer-narzedzia",
+      "title": "Wsad obrazów i narzędzia Designera przez proces",
+      "state": "closed",
+      "created": "2026-11-11T13:20:06",
+      "started": "2026-11-11T13:20:10",
+      "closed": "2026-11-11T14:12:50",
+      "duration_minutes": 53,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "a42043a",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-przejecie",
+      "title": "Ścieżka przejęcia istniejącego produktu, także bez interfejsu",
+      "state": "closed",
+      "created": "2026-11-11T11:49:21",
+      "started": "2026-11-11T11:49:22",
+      "closed": "2026-11-11T12:56:02",
+      "duration_minutes": 67,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "1067fc7",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-koszt-api",
+      "title": "Koszt płatnych usług, sekrety i generowanie obrazów",
+      "state": "closed",
+      "created": "2026-11-11T10:31:04",
+      "started": "2026-11-11T10:31:21",
+      "closed": "2026-11-11T11:30:55",
+      "duration_minutes": 60,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "8cb89eb",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-python-uv",
+      "title": "Adapter Python (uv) i pliki poza Gitem nie są kodem",
+      "state": "closed",
+      "created": "2026-11-11T09:56:35",
+      "started": "2026-11-11T09:56:53",
+      "closed": "2026-11-11T10:16:26",
+      "duration_minutes": 20,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "ca3435a",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-rama-rosnie",
+      "title": "Rama rośnie z kodem, luki wskazują zadanie",
+      "state": "closed",
+      "created": "2026-11-11T02:41:44",
+      "started": "2026-11-11T02:42:03",
+      "closed": "2026-11-11T02:58:13",
+      "duration_minutes": 16,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "57cd9b3",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-granica-powloki",
+      "title": "Bez analizy tekstu poleceń powłoki, wykrywanie zmian w Git",
+      "state": "closed",
+      "created": "2026-11-10T23:03:06",
+      "started": "2026-11-10T23:03:07",
+      "closed": "2026-11-11T00:16:24",
+      "duration_minutes": 73,
+      "returns": 3,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "aa0fa1d",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-testy-przed-kodem",
+      "title": "Testy wymagań przed kodem, kandydat z testami",
+      "state": "closed",
+      "created": "2026-11-10T21:42:24",
+      "started": "2026-11-10T21:42:25",
+      "closed": "2026-11-10T22:18:26",
+      "duration_minutes": 36,
+      "returns": 2,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "69f09ef",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-sciezki-produktu",
+      "title": "Ścieżki względne od produktu komendy",
+      "state": "closed",
+      "created": "2026-11-10T21:37:22",
+      "started": "2026-11-10T22:18:38",
+      "closed": "2026-11-10T22:48:12",
+      "duration_minutes": 30,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "5e974f4",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-produkt-sesji",
+      "title": "Produkt sesji Lidera ustala onboarding",
+      "state": "closed",
+      "created": "2026-11-10T19:12:27",
+      "started": "2026-11-10T19:12:28",
+      "closed": "2026-11-10T20:04:57",
+      "duration_minutes": 52,
+      "returns": 6,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "4a4b225",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-fork-zapis",
+      "title": "Fork zapisuje tam, gdzie forkujący",
+      "state": "closed",
+      "created": "2026-11-10T18:32:25",
+      "started": "2026-11-10T18:32:42",
+      "closed": "2026-11-10T18:50:06",
+      "duration_minutes": 17,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "f011383",
+      "requirement_refs": []
+     },
+     {
+      "id": "PROC-odcisk-przypadkow",
+      "title": "Zmiana treści przypadku unieważnia jego test",
+      "state": "closed",
+      "created": "2026-11-10T16:02:23",
+      "started": "2026-11-10T16:02:36",
+      "closed": "2026-11-10T16:29:39",
+      "duration_minutes": 27,
+      "returns": 0,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "d579564",
+      "requirement_refs": []
+     }
+    ]
+   },
+   "task_details": {
+    "PROC-centrum-dane": {
+     "now": "2026-12-22T02:23:52",
+     "task": {
+      "id": "PROC-centrum-dane",
+      "title": "Komenda danych centrum dowodzenia",
+      "state": "closed",
+      "created": "2026-12-22T01:09:02",
+      "started": "2026-12-22T01:09:04",
+      "closed": "2026-12-22T02:06:13",
+      "duration_minutes": 57,
+      "returns": 1,
+      "lead_questions": 0,
+      "user_questions": null,
+      "commit": "66ce3b8",
+      "requirement_refs": []
+     },
+     "states": [
+      {
+       "state": "open",
+       "start": "2026-12-22T01:09:02",
+       "end": "2026-12-22T01:09:04",
+       "reason": "Utworzenie zadania"
+      },
+      {
+       "state": "implementing",
+       "start": "2026-12-22T01:09:04",
+       "end": "2026-12-22T01:54:11",
+       "reason": "Start realizacji"
+      },
+      {
+       "state": "awaiting_verification",
+       "start": "2026-12-22T01:54:11",
+       "end": "2026-12-22T01:57:21",
+       "reason": "Kandydat do odbioru"
+      },
+      {
+       "state": "implementing",
+       "start": "2026-12-22T01:57:21",
+       "end": "2026-12-22T02:04:14",
+       "reason": "Zwrot do Wykonawcy: review_requirement · implementation_defect"
+      },
+      {
+       "state": "awaiting_verification",
+       "start": "2026-12-22T02:04:14",
+       "end": "2026-12-22T02:06:13",
+       "reason": "Kandydat do odbioru"
+      }
+     ],
+     "events": [
+      {
+       "id": "e1",
+       "type": "created",
+       "at": "2026-12-22T01:09:02",
+       "actor": "lead",
+       "title": "Utworzenie zadania",
+       "detail": ""
+      },
+      {
+       "id": "e2",
+       "type": "started",
+       "at": "2026-12-22T01:09:04",
+       "actor": "lead",
+       "title": "Start realizacji",
+       "detail": "Tomasz 2026-12-22: „zrob plan calosciowy i go zrealizuj bo ja tu nie jestem potrzebny” (tryb Reprezentanta procesu); Reprezentant procesu: przyjmuję brief PROC-centrum-dane i plan trzech zadań z poprawkami (signal liczy komenda, user_questions null, poziomy i running)"
+      },
+      {
+       "id": "e3",
+       "type": "candidate",
+       "at": "2026-12-22T01:54:11",
+       "actor": "executor",
+       "title": "Kandydat do odbioru",
+       "detail": ""
+      },
+      {
+       "id": "e4",
+       "type": "review",
+       "at": "2026-12-22T01:57:20",
+       "actor": "reviewer",
+       "title": "Recenzja",
+       "detail": "Accept: K1–K5 z dowodami; ryzyka sprawdzone skryptami na 4 repozytoriach (ciągłość przejść, zgodność stanu z backlogiem, zwroty po kolejności: 0 niezgodności). Should: brak testu gałęzi warning przy zwrocie zadania w toku; test K4 bez widoków overview i tasks i bez Gita. Nice: brak testu --view task bez --task-id; zbędne if True. Hipoteza: active_task według kolejności backlogu. Lider potwierdza oba Should i poprawia je przed zamknięciem."
+      },
+      {
+       "id": "e5",
+       "type": "return",
+       "at": "2026-12-22T01:57:21",
+       "actor": "lead",
+       "title": "Zwrot do Wykonawcy",
+       "detail": "Should z recenzji: test gałęzi warning przy zwrocie zadania w toku; test braku zapisu dla wszystkich widoków i Gita; test --view task bez --task-id; active_task wybierany według stanu (implementing, awaiting_verification przed suspended) i najnowszego startu.",
+       "gate": "review_requirement",
+       "cause": "implementation_defect"
+      },
+      {
+       "id": "e6",
+       "type": "candidate",
+       "at": "2026-12-22T02:04:14",
+       "actor": "executor",
+       "title": "Kandydat do odbioru",
+       "detail": ""
+      },
+      {
+       "id": "e7",
+       "type": "review",
+       "at": "2026-12-22T02:05:55",
+       "actor": "reviewer",
+       "title": "Recenzja",
+       "detail": "Accept bez Must i Should: K1–K5 z dowodami, poprawki po zwrocie w kodzie i testach, process-tests commands/15 dla bieżącej wersji; Nice: zbędny warunek w _case_file (pomijam, bez wpływu). Hipoteza: łączenie zwrotów po kolejności dla zwrotów sprzed telemetrii — zgłoszone w not_checked."
+      },
+      {
+       "id": "e8",
+       "type": "closed",
+       "at": "2026-12-22T02:06:13",
+       "actor": "lead",
+       "title": "Zamknięcie",
+       "detail": "Odbiór PROC-centrum-dane (commit 66ce3b8). Punkt startowy: process --project . dashboard data --view overview na prawdziwych repozytoriach → 4 produkty (Proces, Bloomgrid warning, KIO warning, OpenWebUI critical); --project Projects/Bloomgrid --view task --task-id BLG-178 → 5 ciągłych przedziałów stanów do zamknięcia 23:30:54, 26 zdarzeń, zwrot review_requirement · implementation_defect zgodny z rekordem, 228 odcinków pracy; --view tasks → 176 zadań; --view requirements → 13 wymagań z wynikami przypadków. Dowody: test_dashboard (10 testów: czasy z zatwierdzonych przejść, stany, zdarzenia, odcinki, wyniki przypadków, sygnał we wszystkich gałęziach, brak zapisu plików i Gita), process-tests commands/15 (wszystkie 69 modułów), pomiar commands/11 (overview 4,0 s, task 1,1 s). Niezależna kontrola: recenzent sprawdził skryptami ciągłość przejść i zgodność zwrotów na 4 repozytoriach (0 niezgodności). Zwrot: Should z recenzji (testy gałęzi warning, braku zapisu dla wszystkich widoków i Gita; wybór zadania w toku według stanu) — poprawione. Utrwalenie wiedzy: (a) brak nowego wzorca; (b) zachowanie opisuje telemetry-model.md sekcja 10; (c) jedna komenda z --view z powodu limitu pomocy z rewizji 2026-12-08; (d) brak ustaleń architektury. Do Tomasza: kryterium 3 zasad (pytania do Tomasza) nie jest mierzone żadnym skryptem."
+      }
+     ],
+     "segments": [
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:09:11",
+       "end": "2026-12-22T01:09:26",
+       "seconds": 15.4,
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "implementation",
+       "start": "2026-12-22T01:09:26",
+       "end": "2026-12-22T01:10:33",
+       "seconds": 66.7,
+       "tool_calls": 1,
+       "files": [
+        "process/runtime/task_process/dashboard.py"
+       ]
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:10:33",
+       "end": "2026-12-22T01:10:42",
+       "seconds": 9.0,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:10:42",
+       "end": "2026-12-22T01:11:18",
+       "seconds": 36.2,
+       "tool_calls": 4,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:11:18",
+       "end": "2026-12-22T01:11:38",
+       "seconds": 19.7,
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "tests",
+       "start": "2026-12-22T01:11:38",
+       "end": "2026-12-22T01:12:24",
+       "seconds": 46.4,
+       "tool_calls": 1,
+       "files": [
+        "process/development/tests/test_dashboard.py"
+       ]
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:12:24",
+       "end": "2026-12-22T01:12:28",
+       "seconds": 4.2,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:12:28",
+       "end": "2026-12-22T01:13:11",
+       "seconds": 42.7,
+       "tool_calls": 7,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:13:11",
+       "end": "2026-12-22T01:13:20",
+       "seconds": 8.4,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:13:20",
+       "end": "2026-12-22T01:13:34",
+       "seconds": 14.3,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:13:34",
+       "end": "2026-12-22T01:13:52",
+       "seconds": 17.8,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:19:43",
+       "end": "2026-12-22T01:20:10",
+       "seconds": 26.9,
+       "tool_calls": 5,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:20:10",
+       "end": "2026-12-22T01:20:48",
+       "seconds": 37.2,
+       "tool_calls": 4,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:20:48",
+       "end": "2026-12-22T01:21:16",
+       "seconds": 28.5,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:30:38",
+       "end": "2026-12-22T01:31:19",
+       "seconds": 41.7,
+       "tool_calls": 4,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:31:19",
+       "end": "2026-12-22T01:35:31",
+       "seconds": 251.5,
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:35:31",
+       "end": "2026-12-22T01:35:38",
+       "seconds": 6.8,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "implementation",
+       "start": "2026-12-22T01:35:38",
+       "end": "2026-12-22T01:36:33",
+       "seconds": 55.6,
+       "tool_calls": 1,
+       "files": [
+        "tmp/tasks/PROC-centrum-aplikacja/specification.md"
+       ]
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:36:33",
+       "end": "2026-12-22T01:36:43",
+       "seconds": 10.0,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "other",
+       "role": "process-representative",
+       "category": "analysis",
+       "start": "2026-12-22T01:36:54",
+       "end": "2026-12-22T01:39:14",
+       "seconds": 142.4,
+       "tool_calls": 16,
+       "files": [
+        "process/docs/principles.md",
+        "process/process-decisions.json",
+        "tmp/tasks/PROC-centrum-aplikacja/specification.md",
+        ".claude/skills/designer-prototype-collaboration",
+        "process/docs/prototype-package-standard.md",
+        ".claude/skills/designer-prototype-collaboration/SKILL.md",
+        "process/runtime",
+        "process/runtime/task_process",
+        "process",
+        "."
+       ]
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:39:34",
+       "end": "2026-12-22T01:39:35",
+       "seconds": 1.3,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:47:39",
+       "end": "2026-12-22T01:47:46",
+       "seconds": 7.5,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "test_run",
+       "start": "2026-12-22T01:47:46",
+       "end": "2026-12-22T01:47:55",
+       "seconds": 8.3,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:47:55",
+       "end": "2026-12-22T01:48:11",
+       "seconds": 16.7,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "test_run",
+       "start": "2026-12-22T01:48:11",
+       "end": "2026-12-22T01:48:12",
+       "seconds": 0.2,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:48:12",
+       "end": "2026-12-22T01:48:17",
+       "seconds": 5.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:48:17",
+       "end": "2026-12-22T01:48:38",
+       "seconds": 20.8,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:54:00",
+       "end": "2026-12-22T01:54:02",
+       "seconds": 1.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:54:02",
+       "end": "2026-12-22T01:54:19",
+       "seconds": 16.9,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-12-22T01:54:21",
+       "end": "2026-12-22T01:54:21",
+       "seconds": 0.2,
+       "tool_calls": 1,
+       "files": [
+        ".claude/skills/acceptance-review/viewpoints/requirement.md"
+       ]
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "process",
+       "start": "2026-12-22T01:54:21",
+       "end": "2026-12-22T01:54:24",
+       "seconds": 2.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-12-22T01:54:24",
+       "end": "2026-12-22T01:55:34",
+       "seconds": 70.7,
+       "tool_calls": 13,
+       "files": [
+        "process/runtime/task_process/dashboard.py",
+        "process/development/tests/test_dashboard.py"
+       ]
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "process",
+       "start": "2026-12-22T01:55:34",
+       "end": "2026-12-22T01:55:46",
+       "seconds": 11.2,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-12-22T01:55:46",
+       "end": "2026-12-22T01:57:05",
+       "seconds": 79.2,
+       "tool_calls": 7,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:57:13",
+       "end": "2026-12-22T01:57:21",
+       "seconds": 7.7,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-12-22T01:57:21",
+       "end": "2026-12-22T01:57:28",
+       "seconds": 7.8,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T01:57:28",
+       "end": "2026-12-22T02:04:19",
+       "seconds": 410.3,
+       "tool_calls": 4,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-12-22T02:04:23",
+       "end": "2026-12-22T02:04:24",
+       "seconds": 0.7,
+       "tool_calls": 1,
+       "files": [
+        ".claude/skills/acceptance-review/viewpoints/requirement.md"
+       ]
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "process",
+       "start": "2026-12-22T02:04:24",
+       "end": "2026-12-22T02:04:27",
+       "seconds": 3.2,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-12-22T02:04:27",
+       "end": "2026-12-22T02:04:36",
+       "seconds": 9.3,
+       "tool_calls": 3,
+       "files": [
+        "process/runtime/task_process/dashboard.py",
+        "process/development/tests/test_dashboard.py"
+       ]
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "process",
+       "start": "2026-12-22T02:04:36",
+       "end": "2026-12-22T02:04:44",
+       "seconds": 8.2,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-12-22T02:04:44",
+       "end": "2026-12-22T02:05:12",
+       "seconds": 27.5,
+       "tool_calls": 4,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "process",
+       "start": "2026-12-22T02:05:12",
+       "end": "2026-12-22T02:05:22",
+       "seconds": 10.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-12-22T02:05:22",
+       "end": "2026-12-22T02:05:47",
+       "seconds": 25.1,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-12-22T02:05:54",
+       "end": "2026-12-22T02:06:18",
+       "seconds": 24.3,
+       "tool_calls": 2,
+       "files": []
+      }
+     ],
+     "work_totals": {
+      "analysis": 572.3,
+      "implementation": 122.3,
+      "process": 908.6,
+      "tests": 46.4,
+      "test_run": 8.6
+     }
+    },
+    "KIO-1": {
+     "now": "2026-12-22T02:33:42",
+     "task": {
+      "id": "KIO-1",
+      "title": "Import kodu pipeline_02 bez zmiany zachowania",
+      "state": "closed",
+      "created": "2026-11-11T12:19:53",
+      "started": "2026-11-11T12:21:02",
+      "closed": "2026-11-12T00:23:08",
+      "duration_minutes": 722,
+      "returns": 0,
+      "lead_questions": 2,
+      "user_questions": null,
+      "commit": "a154c3d",
+      "requirement_refs": []
+     },
+     "states": [
+      {
+       "state": "open",
+       "start": "2026-11-11T12:19:53",
+       "end": "2026-11-11T12:21:02",
+       "reason": "Utworzenie zadania"
+      },
+      {
+       "state": "planning",
+       "start": "2026-11-11T12:21:02",
+       "end": "2026-11-11T12:22:52",
+       "reason": "Start planowania"
+      },
+      {
+       "state": "awaiting_plan_approval",
+       "start": "2026-11-11T12:22:52",
+       "end": "2026-11-12T00:12:52",
+       "reason": "Plan do oceny"
+      },
+      {
+       "state": "implementing",
+       "start": "2026-11-12T00:12:52",
+       "end": "2026-11-12T00:15:11",
+       "reason": "Plan przyjęty"
+      },
+      {
+       "state": "planning",
+       "start": "2026-11-12T00:15:11",
+       "end": "2026-11-12T00:15:40",
+       "reason": "update_contract"
+      },
+      {
+       "state": "awaiting_plan_approval",
+       "start": "2026-11-12T00:15:40",
+       "end": "2026-11-12T00:16:13",
+       "reason": "Plan do oceny"
+      },
+      {
+       "state": "planning",
+       "start": "2026-11-12T00:16:13",
+       "end": "2026-11-12T00:16:30",
+       "reason": "update_contract"
+      },
+      {
+       "state": "awaiting_plan_approval",
+       "start": "2026-11-12T00:16:30",
+       "end": "2026-11-12T00:16:49",
+       "reason": "Plan do oceny"
+      },
+      {
+       "state": "implementing",
+       "start": "2026-11-12T00:16:49",
+       "end": "2026-11-12T00:19:26",
+       "reason": "Plan przyjęty"
+      },
+      {
+       "state": "planning",
+       "start": "2026-11-12T00:19:26",
+       "end": "2026-11-12T00:19:48",
+       "reason": "update_contract"
+      },
+      {
+       "state": "awaiting_plan_approval",
+       "start": "2026-11-12T00:19:48",
+       "end": "2026-11-12T00:19:57",
+       "reason": "Plan do oceny"
+      },
+      {
+       "state": "implementing",
+       "start": "2026-11-12T00:19:57",
+       "end": "2026-11-12T00:20:48",
+       "reason": "Plan przyjęty"
+      },
+      {
+       "state": "awaiting_verification",
+       "start": "2026-11-12T00:20:48",
+       "end": "2026-11-12T00:23:08",
+       "reason": "Kandydat do odbioru"
+      }
+     ],
+     "events": [
+      {
+       "id": "e1",
+       "type": "created",
+       "at": "2026-11-11T12:19:53",
+       "actor": "lead",
+       "title": "Utworzenie zadania",
+       "detail": ""
+      },
+      {
+       "id": "e2",
+       "type": "started",
+       "at": "2026-11-11T12:21:02",
+       "actor": "lead",
+       "title": "Start planowania",
+       "detail": ""
+      },
+      {
+       "id": "e3",
+       "type": "plan",
+       "at": "2026-11-11T12:22:52",
+       "actor": "executor",
+       "title": "Plan do oceny",
+       "detail": "# Plan KIO-1: import kodu pipeline_02 bez zmiany zachowania\n\nKontrakt: KIO-1, klasa „import bez zmiany zachowania”, `requirement_refs: []` (brak wymagań i `test_design`; autor testów nie uczestniczy). Projekt zmiany ze specyfikacji: odwzorowany 1:1, bez odstępstw.\n\n## Przed pisaniem (zakres, P2a)\n\n- Stan KIO: tylko `README.md`, `.gitignore`, `architecture/`, `process/`; brak kodu, więc nie ma wywołujących ani konsumentów do zepsucia. Git czysty (base 195db01).\n- Źródło sprawdzone w commicie `7b1768d93a5f726155d4c972cb144727db5c4aa1`: `pipelines/kio_pipeline_02/` ma 363 pliki, wszystkie tryb 100644 (bez symlinków i plików wykonywalnych); `src/` ma 31 plików, `tests/` 28 plików `.py` (28 − 7 wyłączonych = 21); wszystkie 16 promptów, 21 skryptów i `profiles/production.yaml` istnieją w commicie. W `src/` i `tests/` nie ma plików innych niż `.py`.\n- Liczność: 2 + 31 + 21 + 16 + 1 + 21 = 92.\n- Ryzyko zniszczenia: brak (nic nie nadpisujemy). Ryzyko skażenia treści: zamiana końców linii/kodowania — zapobiegają kopia binarna z obiektów Gita i dowód SHA-256.\n- Wiadomo i zostawiam: 6 runnerów woła `environment/scripts/validate_model_policy.py` przez `parents[3]` — poza zakresem, nie poprawiam.\n\n## Najmniejsza pełna zmiana (szczebel P2a)\n\nSzczebel 3 (narzędzie platformy): `git archive <commit> -- <lista ścieżek>` strumieniem do `tar -x --strip-components=2 -C <KIO>` (ścieżki źródła `pipelines/kio_pipeline_02/...` → korzeń KIO). To kopia z obiektów commitu, nie z drzewa roboczego (w którym są niezwiązane usunięcia w `work/`); bajty bez konwersji. Żadnego własnego kodu importu, żadnych zależności, żadnych zmian `pyproject.toml`/`uv.lock`.\n\n## Kolejność kroków\n\n1. `python-project-environment` przed pierwszym Pythonem. Checklista `tmp/tasks/KIO-1/execution-goal.md` po akceptacji planu.\n2. Lista 92 ścieżek: zapis `tmp/tasks/KIO-1/files.txt` (ścieżki względem folderu pipeline'u) zbudowany z tabeli projektu zmiany: `pyproject.toml`, `uv.lock`; `git ls-tree` dla `src/kio_workflow/*.py`; `tests/*.py` z `git ls-tree` minus 7 nazw wyłączonych; 16 promptów, `profiles/production.yaml`, 21 skryptów z tabeli (nazwy dosłownie). Kontrola liczności = 92 i brak ścieżek spoza tabeli.\n3. Kopia: `git -C /Users/tomab/Projects/PZP_KNOWLEDGE_BASE archive 7b1768d… $(prefiks+ścieżki z files.txt) | tar -x --strip-components=2 -C <KIO>`. Źródło tylko czytane. Jeśli hook odrzuci zapis przez `tar`, zgłaszam Liderowi pytaniem (`request-lead-decision`) zamiast obchodzić granicę. Sprawdzam `git config core.autocrlf`/`.gitattributes` KIO, żeby `git add` nie przekształcił treści.\n4. Dowód hashy: skrypt w `tmp/tasks/KIO-1/` uruchamiany przez `process command run`: dla każdej z 92 ścieżek SHA-256 blobu z `git show <commit>:<ścieżka>` (bajty) i SHA-256 pliku w KIO; wynik `tmp/tasks/KIO-1/hashes.tsv` (ścieżka, hash źródła, hash KIO), asercja równości 92/92 oraz liczności 92.\n5. Kryterium „brak innych plików”: `git status --porcelain -uall` w KIO — nowe pliki dokładnie = lista 92 (bez `tmp/`, `.venv/`, `__pycache__`), brak modyfikacji istniejących; porównanie zbiorów w skrypcie z kroku 4.\n6. `process technology status` (`ports.missing` puste, `unit` i `schema` available) — zapis wyniku.\n7. `uv`: pierwsze uruchomienie przez `task check --check-id test` (`uv run --offline --with pytest pytest -q tests`, cwd `.`, 600 s). Uwaga: środowisko `.venv` powstaje w KIO (ignorowane Gitem). Jeśli `--offline` nie znajdzie pakietów w cache uv — nie zmieniam kontraktu, zgłaszam `request-lead-decision` (poprawka techniczna). Testy nieprzechodzące: nazwa + dokładny komunikat do kandydata jako znana porażka (Q875), kodu nie zmieniam; po czerwonym wyniku nie powtarzam komendy bez diagnozy. Zbadam, czy porażki nie wynikają z ustalonego `parents[3]`, i opiszę przyczynę.\n8. `task gates` do zielonego, potem `task gates --final`, `task ensure-checks`.\n9. `verification.md` (5 kryteriów, status i receipt), `candidate.json`: `files` = 92 pliki (ścieżki względem korzenia KIO), `criteria` = 5 dosłownych kryteriów z dowodami, `not_checked` (m.in.: zachowanie runnerów z `parents[3]` i LLM/sieci nieprzetestowane, bez danych w `data/`), lista znanych porażek; `task submit-candidate --actor ad9a37206da5c2545`.\n\n## Mapa dowodów (P6)\n\n| Kryterium | Dowód | cwd | Artefakt |\n|---|---|---|---|\n| 92 pliki, SHA-256 = blob w commicie | skrypt hashy przez `process command run` | KIO | `tmp/tasks/KIO-1/hashes.tsv` + receipt komendy |\n| Brak innych plików z pipeline'u; diff w scope | porównanie `git status -uall` z listą 92 | KIO | wynik w `verification.md` / receipt |\n| `ports.missing` puste, unit/schema available | `process technology status` | KIO | wynik w `verification.md` |\n| Kontrola `test` zakończona; porażki jako znane | `task check --check-id test` | `.` (KIO) | `tmp/tasks/KIO-1/commands/<n>`, lista porażek (nazwa + komunikat) |\n| `task gates --final` zielone | `task gates --final`, `task ensure-checks` | KIO | raport bramek |\n\nBrak UI, E2E, integracji zewnętrznych, błędów produktu ani parametrów sterujących — nie dotyczy (import bez zmiany zachowania). `visual_review`: nie dotyczy.\n\n## Ryzyka\n\n- Bramka architektury/zależności może zgłosić kod bez ramy (brak `product-architecture.md`) — wtedy raport przekazuję Liderowi, nie dopisuję ramy.\n- Testy czytające prompty/skrypty spoza kopiowanej listy mogą paść — zapisuję jako znaną porażkę.\n- Pierwsze `uv run` tworzy `.venv` i `__pycache__` — ignorowane w `.gitignore`."
+      },
+      {
+       "id": "e4",
+       "type": "plan",
+       "at": "2026-11-12T00:12:52",
+       "actor": "lead",
+       "title": "Plan przyjęty",
+       "detail": "Plan zaakceptowany. Zgodny z projektem zmiany punkt po punkcie: kopia z obiektów commitu 7b1768d przez git archive | tar (szczebel 3, bez własnego kodu importu), lista 92 plików z tabeli projektu zmiany, dowód SHA-256 92/92 skryptem przez process command run, porównanie git status -uall z listą, technology status, kontrola test przez task check, gates --final i ensure-checks. Sprawdzenie core.autocrlf i .gitattributes przed git add przyjmuję jako dodatkowy krok ochronny. Odmowa hooka przy zapisie przez tar albo brak pakietów w cache uv przy --offline: request-lead-decision, bez obchodzenia. Porażki testów jako znane porażki z nazwą i komunikatem, bez zmiany kodu. Bramka zakładająca ramę albo katalog testów: zgłoś raport, nie dopisuj ramy."
+      },
+      {
+       "id": "e5",
+       "type": "question",
+       "at": "2026-11-12T00:14:27",
+       "actor": "executor",
+       "title": "Pytanie do Lidera",
+       "detail": "Kontrola `test` (receipt tmp/tasks/KIO-1/commands/2) kończy się exit=2: 7 błędów zbierania testów, 0 uruchomionych. Kopia 92 plików jest gotowa i zgodna (92/92 SHA-256, receipt commands/1); kodu nie zmieniałem.\n\nFakty:\n1. 6 modułów (test_batch_graph, test_costs, test_deterministic_prettier, test_model_selection, test_openwebui_anchor_pair, test_openwebui_release): `ModuleNotFoundError: No module named 'kio_workflow'`. pyproject.toml nie ma [build-system], więc `uv run` nie instaluje projektu, a pakiet leży w src/ (kontrola celowo nie dziedziczy PYTHONPATH). Źródło uruchamiało testy z `PYTHONPATH=src` (README pipeline'u: `PYTHONPATH=src python -m unittest discover -s tests -v`).\n2. test_regime_214: `from test_regime_213 import BRAK_ANSWER` — importuje wyłączony z zakresu test_regime_213.py (`ModuleNotFoundError: test_regime_213`). Nawet z poprawką z pkt 1 ten moduł nie przejdzie bez zmiany kodu; byłaby to znana porażka (kontrakt Q875), chyba że zakres obejmie test_regime_213.py.\n\nPropozycje:\nA. Dopisać do kontroli `test` w kontrakcie `environment: {\"PYTHONPATH\": \"src\"}` (zadanie/kontrakt, nie zmiana plików przeniesionych; adapter nie ma pola environment, więc port `test` zostaje bez zmian) i wznowić; test_regime_214 zapisuję jako znaną porażkę (nazwa + komunikat). Alternatywnie zmiana adaptera/pyproject — odrzucam, bo narusza zakaz zmian.\nB. Jak A, a dodatkowo włączyć test_regime_213.py do zakresu (22 pliki, 93 łącznie) żeby test_regime_214 przechodził; wtedy ewentualnie test_regime_213 (czyta prompty 213) wymaga też regime_system_213.md itp. — nie sprawdzałem.\nPotrzebna decyzja: który wariant i zaktualizowany kontrakt (check test z environment).",
+       "cause": "conflicting_rule_copy"
+      },
+      {
+       "id": "e6",
+       "type": "plan",
+       "at": "2026-11-12T00:15:40",
+       "actor": "executor",
+       "title": "Plan do oceny",
+       "detail": "# Plan KIO-1: import kodu pipeline_02 bez zmiany zachowania\n\nKontrakt: KIO-1, klasa „import bez zmiany zachowania”, `requirement_refs: []` (brak wymagań i `test_design`; autor testów nie uczestniczy). Projekt zmiany ze specyfikacji: odwzorowany 1:1, bez odstępstw.\n\n## Przed pisaniem (zakres, P2a)\n\n- Stan KIO: tylko `README.md`, `.gitignore`, `architecture/`, `process/`; brak kodu, więc nie ma wywołujących ani konsumentów do zepsucia. Git czysty (base 195db01).\n- Źródło sprawdzone w commicie `7b1768d93a5f726155d4c972cb144727db5c4aa1`: `pipelines/kio_pipeline_02/` ma 363 pliki, wszystkie tryb 100644 (bez symlinków i plików wykonywalnych); `src/` ma 31 plików, `tests/` 28 plików `.py` (28 − 7 wyłączonych = 21); wszystkie 16 promptów, 21 skryptów i `profiles/production.yaml` istnieją w commicie. W `src/` i `tests/` nie ma plików innych niż `.py`.\n- Liczność: 2 + 31 + 21 + 16 + 1 + 21 = 92.\n- Ryzyko zniszczenia: brak (nic nie nadpisujemy). Ryzyko skażenia treści: zamiana końców linii/kodowania — zapobiegają kopia binarna z obiektów Gita i dowód SHA-256.\n- Wiadomo i zostawiam: 6 runnerów woła `environment/scripts/validate_model_policy.py` przez `parents[3]` — poza zakresem, nie poprawiam.\n\n## Rewizja 2 (po decyzji Lidera, wariant A)\n\n- Kroki 1–6 (kopia, hashe 92/92, brak innych plików, `technology status`) są wykonane i pozostają ważne: receipt `tmp/tasks/KIO-1/commands/1`, `hashes.tsv`. Nie kopiuję od nowa.\n- Kontrola `test` ma teraz `environment {\"PYTHONPATH\": \"src\"}`; uruchamiam ją przez `task check --check-id test`. Pierwszy przebieg bez tej zmiennej (receipt `commands/2`) jest nieważny jako dowód.\n- `test_regime_214.py` jest oczekiwaną znaną porażką (import z wyłączonego `test_regime_213`): zapisuję nazwę i dokładny komunikat.\n- Ryzyko do rozstrzygnięcia po przebiegu: pytest kończy się „Interrupted: errors during collection” i nie uruchamia pozostałych testów, gdy jeden moduł się nie zbiera. Jeśli tak będzie, nie zmieniam komendy kontroli ani kodu: zgłaszam wynik Liderowi (`request-lead-decision`) z propozycją (np. `--continue-on-collection-errors` w kontroli albo `--ignore` dla `test_regime_214.py`), aby reszta testów dała dowód.\n\n## Najmniejsza pełna zmiana (szczebel P2a)\n\nSzczebel 3 (narzędzie platformy): `git archive <commit> -- <lista ścieżek>` strumieniem do `tar -x --strip-components=2 -C <KIO>` (ścieżki źródła `pipelines/kio_pipeline_02/...` → korzeń KIO). To kopia z obiektów commitu, nie z drzewa roboczego (w którym są niezwiązane usunięcia w `work/`); bajty bez konwersji. Żadnego własnego kodu importu, żadnych zależności, żadnych zmian `pyproject.toml`/`uv.lock`.\n\n## Kolejność kroków\n\n1. `python-project-environment` przed pierwszym Pythonem. Checklista `tmp/tasks/KIO-1/execution-goal.md` po akceptacji planu.\n2. Lista 92 ścieżek: zapis `tmp/tasks/KIO-1/files.txt` (ścieżki względem folderu pipeline'u) zbudowany z tabeli projektu zmiany: `pyproject.toml`, `uv.lock`; `git ls-tree` dla `src/kio_workflow/*.py`; `tests/*.py` z `git ls-tree` minus 7 nazw wyłączonych; 16 promptów, `profiles/production.yaml`, 21 skryptów z tabeli (nazwy dosłownie). Kontrola liczności = 92 i brak ścieżek spoza tabeli.\n3. Kopia: `git -C /Users/tomab/Projects/PZP_KNOWLEDGE_BASE archive 7b1768d… $(prefiks+ścieżki z files.txt) | tar -x --strip-components=2 -C <KIO>`. Źródło tylko czytane. Jeśli hook odrzuci zapis przez `tar`, zgłaszam Liderowi pytaniem (`request-lead-decision`) zamiast obchodzić granicę. Sprawdzam `git config core.autocrlf`/`.gitattributes` KIO, żeby `git add` nie przekształcił treści.\n4. Dowód hashy: skrypt w `tmp/tasks/KIO-1/` uruchamiany przez `process command run`: dla każdej z 92 ścieżek SHA-256 blobu z `git show <commit>:<ścieżka>` (bajty) i SHA-256 pliku w KIO; wynik `tmp/tasks/KIO-1/hashes.tsv` (ścieżka, hash źródła, hash KIO), asercja równości 92/92 oraz liczności 92.\n5. Kryterium „brak innych plików”: `git status --porcelain -uall` w KIO — nowe pliki dokładnie = lista 92 (bez `tmp/`, `.venv/`, `__pycache__`), brak modyfikacji istniejących; porównanie zbiorów w skrypcie z kroku 4.\n6. `process technology status` (`ports.missing` puste, `unit` i `schema` available) — zapis wyniku.\n7. `uv`: pierwsze uruchomienie przez `task check --check-id test` (`uv run --offline --with pytest pytest -q tests`, cwd `.`, 600 s). Uwaga: środowisko `.venv` powstaje w KIO (ignorowane Gitem). Jeśli `--offline` nie znajdzie pakietów w cache uv — nie zmieniam kontraktu, zgłaszam `request-lead-decision` (poprawka techniczna). Testy nieprzechodzące: nazwa + dokładny komunikat do kandydata jako znana porażka (Q875), kodu nie zmieniam; po czerwonym wyniku nie powtarzam komendy bez diagnozy. Zbadam, czy porażki nie wynikają z ustalonego `parents[3]`, i opiszę przyczynę.\n8. `task gates` do zielonego, potem `task gates --final`, `task ensure-checks`.\n9. `verification.md` (5 kryteriów, status i receipt), `candidate.json`: `files` = 92 pliki (ścieżki względem korzenia KIO), `criteria` = 5 dosłownych kryteriów z dowodami, `not_checked` (m.in.: zachowanie runnerów z `parents[3]` i LLM/sieci nieprzetestowane, bez danych w `data/`), lista znanych porażek; `task submit-candidate --actor ad9a37206da5c2545`.\n\n## Mapa dowodów (P6)\n\n| Kryterium | Dowód | cwd | Artefakt |\n|---|---|---|---|\n| 92 pliki, SHA-256 = blob w commicie | skrypt hashy przez `process command run` | KIO | `tmp/tasks/KIO-1/hashes.tsv` + receipt komendy |\n| Brak innych plików z pipeline'u; diff w scope | porównanie `git status -uall` z listą 92 | KIO | wynik w `verification.md` / receipt |\n| `ports.missing` puste, unit/schema available | `process technology status` | KIO | wynik w `verification.md` |\n| Kontrola `test` zakończona; porażki jako znane | `task check --check-id test` | `.` (KIO) | `tmp/tasks/KIO-1/commands/<n>`, lista porażek (nazwa + komunikat) |\n| `task gates --final` zielone | `task gates --final`, `task ensure-checks` | KIO | raport bramek |\n\nBrak UI, E2E, integracji zewnętrznych, błędów produktu ani parametrów sterujących — nie dotyczy (import bez zmiany zachowania). `visual_review`: nie dotyczy.\n\n## Ryzyka\n\n- Bramka architektury/zależności może zgłosić kod bez ramy (brak `product-architecture.md`) — wtedy raport przekazuję Liderowi, nie dopisuję ramy.\n- Testy czytające prompty/skrypty spoza kopiowanej listy mogą paść — zapisuję jako znaną porażkę.\n- Pierwsze `uv run` tworzy `.venv` i `__pycache__` — ignorowane w `.gitignore`."
+      },
+      {
+       "id": "e7",
+       "type": "plan",
+       "at": "2026-11-12T00:16:30",
+       "actor": "executor",
+       "title": "Plan do oceny",
+       "detail": "# Plan KIO-1: import kodu pipeline_02 bez zmiany zachowania\n\nKontrakt: KIO-1, klasa „import bez zmiany zachowania”, `requirement_refs: []` (brak wymagań i `test_design`; autor testów nie uczestniczy). Projekt zmiany ze specyfikacji: odwzorowany 1:1, bez odstępstw.\n\n## Przed pisaniem (zakres, P2a)\n\n- Stan KIO: tylko `README.md`, `.gitignore`, `architecture/`, `process/`; brak kodu, więc nie ma wywołujących ani konsumentów do zepsucia. Git czysty (base 195db01).\n- Źródło sprawdzone w commicie `7b1768d93a5f726155d4c972cb144727db5c4aa1`: `pipelines/kio_pipeline_02/` ma 363 pliki, wszystkie tryb 100644 (bez symlinków i plików wykonywalnych); `src/` ma 31 plików, `tests/` 28 plików `.py` (28 − 7 wyłączonych = 21); wszystkie 16 promptów, 21 skryptów i `profiles/production.yaml` istnieją w commicie. W `src/` i `tests/` nie ma plików innych niż `.py`.\n- Liczność: 2 + 31 + 21 + 16 + 1 + 21 = 92.\n- Ryzyko zniszczenia: brak (nic nie nadpisujemy). Ryzyko skażenia treści: zamiana końców linii/kodowania — zapobiegają kopia binarna z obiektów Gita i dowód SHA-256.\n- Wiadomo i zostawiam: 6 runnerów woła `environment/scripts/validate_model_policy.py` przez `parents[3]` — poza zakresem, nie poprawiam.\n\n## Rewizja 2 (po decyzji Lidera, wariant A)\n\n- Kroki 1–6 (kopia, hashe 92/92, brak innych plików, `technology status`) są wykonane i pozostają ważne: receipt `tmp/tasks/KIO-1/commands/1`, `hashes.tsv`. Nie kopiuję od nowa.\n- Kontrola `test` ma teraz `environment {\"PYTHONPATH\": \"src\"}`; uruchamiam ją przez `task check --check-id test`. Pierwszy przebieg bez tej zmiennej (receipt `commands/2`) jest nieważny jako dowód.\n- `test_regime_214.py` jest oczekiwaną znaną porażką (import z wyłączonego `test_regime_213`): zapisuję nazwę i dokładny komunikat.\n- Rewizja 3: kontrola `test` ma argv `uv run --offline --with pytest pytest -q --continue-on-collection-errors tests` i `PYTHONPATH=src` (decyzja Lidera); `test_regime_214` jest widoczny jako znana porażka zbierania, pozostałe testy biegną. Poniższe ryzyko jest tym rozstrzygnięte.\n- (Rozstrzygnięte w rewizji 3) Ryzyko: pytest kończy się „Interrupted: errors during collection” i nie uruchamia pozostałych testów, gdy jeden moduł się nie zbiera. Jeśli tak będzie, nie zmieniam komendy kontroli ani kodu: zgłaszam wynik Liderowi (`request-lead-decision`) z propozycją (np. `--continue-on-collection-errors` w kontroli albo `--ignore` dla `test_regime_214.py`), aby reszta testów dała dowód.\n\n## Najmniejsza pełna zmiana (szczebel P2a)\n\nSzczebel 3 (narzędzie platformy): `git archive <commit> -- <lista ścieżek>` strumieniem do `tar -x --strip-components=2 -C <KIO>` (ścieżki źródła `pipelines/kio_pipeline_02/...` → korzeń KIO). To kopia z obiektów commitu, nie z drzewa roboczego (w którym są niezwiązane usunięcia w `work/`); bajty bez konwersji. Żadnego własnego kodu importu, żadnych zależności, żadnych zmian `pyproject.toml`/`uv.lock`.\n\n## Kolejność kroków\n\n1. `python-project-environment` przed pierwszym Pythonem. Checklista `tmp/tasks/KIO-1/execution-goal.md` po akceptacji planu.\n2. Lista 92 ścieżek: zapis `tmp/tasks/KIO-1/files.txt` (ścieżki względem folderu pipeline'u) zbudowany z tabeli projektu zmiany: `pyproject.toml`, `uv.lock`; `git ls-tree` dla `src/kio_workflow/*.py`; `tests/*.py` z `git ls-tree` minus 7 nazw wyłączonych; 16 promptów, `profiles/production.yaml`, 21 skryptów z tabeli (nazwy dosłownie). Kontrola liczności = 92 i brak ścieżek spoza tabeli.\n3. Kopia: `git -C /Users/tomab/Projects/PZP_KNOWLEDGE_BASE archive 7b1768d… $(prefiks+ścieżki z files.txt) | tar -x --strip-components=2 -C <KIO>`. Źródło tylko czytane. Jeśli hook odrzuci zapis przez `tar`, zgłaszam Liderowi pytaniem (`request-lead-decision`) zamiast obchodzić granicę. Sprawdzam `git config core.autocrlf`/`.gitattributes` KIO, żeby `git add` nie przekształcił treści.\n4. Dowód hashy: skrypt w `tmp/tasks/KIO-1/` uruchamiany przez `process command run`: dla każdej z 92 ścieżek SHA-256 blobu z `git show <commit>:<ścieżka>` (bajty) i SHA-256 pliku w KIO; wynik `tmp/tasks/KIO-1/hashes.tsv` (ścieżka, hash źródła, hash KIO), asercja równości 92/92 oraz liczności 92.\n5. Kryterium „brak innych plików”: `git status --porcelain -uall` w KIO — nowe pliki dokładnie = lista 92 (bez `tmp/`, `.venv/`, `__pycache__`), brak modyfikacji istniejących; porównanie zbiorów w skrypcie z kroku 4.\n6. `process technology status` (`ports.missing` puste, `unit` i `schema` available) — zapis wyniku.\n7. `uv`: pierwsze uruchomienie przez `task check --check-id test` (`uv run --offline --with pytest pytest -q tests`, cwd `.`, 600 s). Uwaga: środowisko `.venv` powstaje w KIO (ignorowane Gitem). Jeśli `--offline` nie znajdzie pakietów w cache uv — nie zmieniam kontraktu, zgłaszam `request-lead-decision` (poprawka techniczna). Testy nieprzechodzące: nazwa + dokładny komunikat do kandydata jako znana porażka (Q875), kodu nie zmieniam; po czerwonym wyniku nie powtarzam komendy bez diagnozy. Zbadam, czy porażki nie wynikają z ustalonego `parents[3]`, i opiszę przyczynę.\n8. `task gates` do zielonego, potem `task gates --final`, `task ensure-checks`.\n9. `verification.md` (5 kryteriów, status i receipt), `candidate.json`: `files` = 92 pliki (ścieżki względem korzenia KIO), `criteria` = 5 dosłownych kryteriów z dowodami, `not_checked` (m.in.: zachowanie runnerów z `parents[3]` i LLM/sieci nieprzetestowane, bez danych w `data/`), lista znanych porażek; `task submit-candidate --actor ad9a37206da5c2545`.\n\n## Mapa dowodów (P6)\n\n| Kryterium | Dowód | cwd | Artefakt |\n|---|---|---|---|\n| 92 pliki, SHA-256 = blob w commicie | skrypt hashy przez `process command run` | KIO | `tmp/tasks/KIO-1/hashes.tsv` + receipt komendy |\n| Brak innych plików z pipeline'u; diff w scope | porównanie `git status -uall` z listą 92 | KIO | wynik w `verification.md` / receipt |\n| `ports.missing` puste, unit/schema available | `process technology status` | KIO | wynik w `verification.md` |\n| Kontrola `test` zakończona; porażki jako znane | `task check --check-id test` | `.` (KIO) | `tmp/tasks/KIO-1/commands/<n>`, lista porażek (nazwa + komunikat) |\n| `task gates --final` zielone | `task gates --final`, `task ensure-checks` | KIO | raport bramek |\n\nBrak UI, E2E, integracji zewnętrznych, błędów produktu ani parametrów sterujących — nie dotyczy (import bez zmiany zachowania). `visual_review`: nie dotyczy.\n\n## Ryzyka\n\n- Bramka architektury/zależności może zgłosić kod bez ramy (brak `product-architecture.md`) — wtedy raport przekazuję Liderowi, nie dopisuję ramy.\n- Testy czytające prompty/skrypty spoza kopiowanej listy mogą paść — zapisuję jako znaną porażkę.\n- Pierwsze `uv run` tworzy `.venv` i `__pycache__` — ignorowane w `.gitignore`."
+      },
+      {
+       "id": "e8",
+       "type": "plan",
+       "at": "2026-11-12T00:16:49",
+       "actor": "lead",
+       "title": "Plan przyjęty",
+       "detail": "Rewizja 3 zaakceptowana. Zgodna z aktualnym kontraktem: kontrola test z PYTHONPATH=src i --continue-on-collection-errors, test_regime_214 jako znana porażka zbierania z dokładnym komunikatem; kopia 92 plików i hashes.tsv z rewizji 1 pozostają ważne, bo kontrakt nie zmienił listy plików. Reszta jak w decyzji do rewizji 1."
+      },
+      {
+       "id": "e9",
+       "type": "gates",
+       "at": "2026-11-12T00:17:42",
+       "actor": "executor",
+       "title": "Bramki",
+       "detail": "Wszystkie bramki zielone",
+       "result": "pass",
+       "failed": []
+      },
+      {
+       "id": "e10",
+       "type": "question",
+       "at": "2026-11-12T00:17:53",
+       "actor": "executor",
+       "title": "Pytanie do Lidera",
+       "detail": "Kontrola `test` (receipt tmp/tasks/KIO-1/commands/3, argv i PYTHONPATH=src z kontraktu) daje exit=1: 124 passed, 4 failed, 1 error. Wszystkie pliki są kopią 1:1, kodu nie zmieniałem.\n\nZnane porażki (kontrakt Q875):\n1. ERROR tests/test_regime_214.py: `ModuleNotFoundError: No module named 'test_regime_213'` (test_regime_214.py:14 importuje wyłączony test_regime_213).\n2. tests/test_regime_temporal_supplement.py::RegimeTemporalSupplementTests::test_regime_experiment_profile_selects_its_declared_prompt_version — 4 subtesty (version 77, 78, 79, 80), każdy: `ValueError: nie można odczytać profilu .../KIO/profiles/regimeNN_panel.yaml: [Errno 2] No such file or directory` (NN = 77, 78, 79, 80; profile paneli są wyłączone z zakresu: „pozostałe profile paneli”). Tej porażki specyfikacja nie przewidywała.\n\nSkutek: bramka `checks` w `task gates` (także --final) i `submit-candidate` wymagają zielonej kontroli `test`, a ta zawiera znane porażki, więc nie zazieleni się bez zmiany kontraktu. Pozostałe bramki (data_model, architecture, shortcuts) przechodzą.\nPropozycje: A) kontrola `test` z `--deselect` dla test_regime_temporal_supplement::...selects_its_declared_prompt_version i `--ignore=tests/test_regime_214.py` (znane porażki opisane w kandydacie, nie w kontroli) — ale to ukrywa je w kontroli; B) dołączyć do zakresu profiles/regime77..80_panel.yaml (a test_regime_214 zostaje, wymaga B+213 — nie); C) uznać znane porażki w kontrakcie (np. mechanizm oczekiwanej porażki w bramce) — decyzja po stronie procesu.\nPotrzebna decyzja: jak ma wyglądać zielona kontrola test przy znanych porażkach.",
+       "cause": "conflicting_rule_copy"
+      },
+      {
+       "id": "e11",
+       "type": "plan",
+       "at": "2026-11-12T00:19:48",
+       "actor": "executor",
+       "title": "Plan do oceny",
+       "detail": "# Plan KIO-1: import kodu pipeline_02 bez zmiany zachowania\n\nKontrakt: KIO-1, klasa „import bez zmiany zachowania”, `requirement_refs: []` (brak wymagań i `test_design`; autor testów nie uczestniczy). Projekt zmiany ze specyfikacji: odwzorowany 1:1, bez odstępstw.\n\n## Przed pisaniem (zakres, P2a)\n\n- Stan KIO: tylko `README.md`, `.gitignore`, `architecture/`, `process/`; brak kodu, więc nie ma wywołujących ani konsumentów do zepsucia. Git czysty (base 195db01).\n- Źródło sprawdzone w commicie `7b1768d93a5f726155d4c972cb144727db5c4aa1`: `pipelines/kio_pipeline_02/` ma 363 pliki, wszystkie tryb 100644 (bez symlinków i plików wykonywalnych); `src/` ma 31 plików, `tests/` 28 plików `.py` (28 − 7 wyłączonych = 21); wszystkie 16 promptów, 21 skryptów i `profiles/production.yaml` istnieją w commicie. W `src/` i `tests/` nie ma plików innych niż `.py`.\n- Liczność: 2 + 31 + 21 + 16 + 1 + 21 = 92.\n- Ryzyko zniszczenia: brak (nic nie nadpisujemy). Ryzyko skażenia treści: zamiana końców linii/kodowania — zapobiegają kopia binarna z obiektów Gita i dowód SHA-256.\n- Wiadomo i zostawiam: 6 runnerów woła `environment/scripts/validate_model_policy.py` przez `parents[3]` — poza zakresem, nie poprawiam.\n\n## Rewizja 2 (po decyzji Lidera, wariant A)\n\n- Kroki 1–6 (kopia, hashe 92/92, brak innych plików, `technology status`) są wykonane i pozostają ważne: receipt `tmp/tasks/KIO-1/commands/1`, `hashes.tsv`. Nie kopiuję od nowa.\n- Kontrola `test` ma teraz `environment {\"PYTHONPATH\": \"src\"}`; uruchamiam ją przez `task check --check-id test`. Pierwszy przebieg bez tej zmiennej (receipt `commands/2`) jest nieważny jako dowód.\n- `test_regime_214.py` jest oczekiwaną znaną porażką (import z wyłączonego `test_regime_213`): zapisuję nazwę i dokładny komunikat.\n- Rewizja 3: kontrola `test` ma argv `uv run --offline --with pytest pytest -q --continue-on-collection-errors tests` i `PYTHONPATH=src` (decyzja Lidera); `test_regime_214` jest widoczny jako znana porażka zbierania, pozostałe testy biegną. Poniższe ryzyko jest tym rozstrzygnięte.\n- Rewizja 4 (decyzja Lidera, wariant A jawny w kontrakcie): kontrola `test` ma argv `uv run --offline --with pytest pytest -q --ignore tests/test_regime_214.py -k \"not test_regime_experiment_profile_selects_its_declared_prompt_version\" tests` i `PYTHONPATH=src`. Dwie znane porażki (zbieranie `test_regime_214` oraz 4 subtesty profili paneli 77–80) kandydat wymienia z nazwą i komunikatem z przebiegu bez pominięć: receipt `tmp/tasks/KIO-1/commands/3`. Dalej: `task check`, `task gates`, `task gates --final`, `task ensure-checks`, `verification.md`, kandydat. Reszta bez zmian.\n- (Rozstrzygnięte w rewizji 3) Ryzyko: pytest kończy się „Interrupted: errors during collection” i nie uruchamia pozostałych testów, gdy jeden moduł się nie zbiera. Jeśli tak będzie, nie zmieniam komendy kontroli ani kodu: zgłaszam wynik Liderowi (`request-lead-decision`) z propozycją (np. `--continue-on-collection-errors` w kontroli albo `--ignore` dla `test_regime_214.py`), aby reszta testów dała dowód.\n\n## Najmniejsza pełna zmiana (szczebel P2a)\n\nSzczebel 3 (narzędzie platformy): `git archive <commit> -- <lista ścieżek>` strumieniem do `tar -x --strip-components=2 -C <KIO>` (ścieżki źródła `pipelines/kio_pipeline_02/...` → korzeń KIO). To kopia z obiektów commitu, nie z drzewa roboczego (w którym są niezwiązane usunięcia w `work/`); bajty bez konwersji. Żadnego własnego kodu importu, żadnych zależności, żadnych zmian `pyproject.toml`/`uv.lock`.\n\n## Kolejność kroków\n\n1. `python-project-environment` przed pierwszym Pythonem. Checklista `tmp/tasks/KIO-1/execution-goal.md` po akceptacji planu.\n2. Lista 92 ścieżek: zapis `tmp/tasks/KIO-1/files.txt` (ścieżki względem folderu pipeline'u) zbudowany z tabeli projektu zmiany: `pyproject.toml`, `uv.lock`; `git ls-tree` dla `src/kio_workflow/*.py`; `tests/*.py` z `git ls-tree` minus 7 nazw wyłączonych; 16 promptów, `profiles/production.yaml`, 21 skryptów z tabeli (nazwy dosłownie). Kontrola liczności = 92 i brak ścieżek spoza tabeli.\n3. Kopia: `git -C /Users/tomab/Projects/PZP_KNOWLEDGE_BASE archive 7b1768d… $(prefiks+ścieżki z files.txt) | tar -x --strip-components=2 -C <KIO>`. Źródło tylko czytane. Jeśli hook odrzuci zapis przez `tar`, zgłaszam Liderowi pytaniem (`request-lead-decision`) zamiast obchodzić granicę. Sprawdzam `git config core.autocrlf`/`.gitattributes` KIO, żeby `git add` nie przekształcił treści.\n4. Dowód hashy: skrypt w `tmp/tasks/KIO-1/` uruchamiany przez `process command run`: dla każdej z 92 ścieżek SHA-256 blobu z `git show <commit>:<ścieżka>` (bajty) i SHA-256 pliku w KIO; wynik `tmp/tasks/KIO-1/hashes.tsv` (ścieżka, hash źródła, hash KIO), asercja równości 92/92 oraz liczności 92.\n5. Kryterium „brak innych plików”: `git status --porcelain -uall` w KIO — nowe pliki dokładnie = lista 92 (bez `tmp/`, `.venv/`, `__pycache__`), brak modyfikacji istniejących; porównanie zbiorów w skrypcie z kroku 4.\n6. `process technology status` (`ports.missing` puste, `unit` i `schema` available) — zapis wyniku.\n7. `uv`: pierwsze uruchomienie przez `task check --check-id test` (`uv run --offline --with pytest pytest -q tests`, cwd `.`, 600 s). Uwaga: środowisko `.venv` powstaje w KIO (ignorowane Gitem). Jeśli `--offline` nie znajdzie pakietów w cache uv — nie zmieniam kontraktu, zgłaszam `request-lead-decision` (poprawka techniczna). Testy nieprzechodzące: nazwa + dokładny komunikat do kandydata jako znana porażka (Q875), kodu nie zmieniam; po czerwonym wyniku nie powtarzam komendy bez diagnozy. Zbadam, czy porażki nie wynikają z ustalonego `parents[3]`, i opiszę przyczynę.\n8. `task gates` do zielonego, potem `task gates --final`, `task ensure-checks`.\n9. `verification.md` (5 kryteriów, status i receipt), `candidate.json`: `files` = 92 pliki (ścieżki względem korzenia KIO), `criteria` = 5 dosłownych kryteriów z dowodami, `not_checked` (m.in.: zachowanie runnerów z `parents[3]` i LLM/sieci nieprzetestowane, bez danych w `data/`), lista znanych porażek; `task submit-candidate --actor ad9a37206da5c2545`.\n\n## Mapa dowodów (P6)\n\n| Kryterium | Dowód | cwd | Artefakt |\n|---|---|---|---|\n| 92 pliki, SHA-256 = blob w commicie | skrypt hashy przez `process command run` | KIO | `tmp/tasks/KIO-1/hashes.tsv` + receipt komendy |\n| Brak innych plików z pipeline'u; diff w scope | porównanie `git status -uall` z listą 92 | KIO | wynik w `verification.md` / receipt |\n| `ports.missing` puste, unit/schema available | `process technology status` | KIO | wynik w `verification.md` |\n| Kontrola `test` zakończona; porażki jako znane | `task check --check-id test` | `.` (KIO) | `tmp/tasks/KIO-1/commands/<n>`, lista porażek (nazwa + komunikat) |\n| `task gates --final` zielone | `task gates --final`, `task ensure-checks` | KIO | raport bramek |\n\nBrak UI, E2E, integracji zewnętrznych, błędów produktu ani parametrów sterujących — nie dotyczy (import bez zmiany zachowania). `visual_review`: nie dotyczy.\n\n## Ryzyka\n\n- Bramka architektury/zależności może zgłosić kod bez ramy (brak `product-architecture.md`) — wtedy raport przekazuję Liderowi, nie dopisuję ramy.\n- Testy czytające prompty/skrypty spoza kopiowanej listy mogą paść — zapisuję jako znaną porażkę.\n- Pierwsze `uv run` tworzy `.venv` i `__pycache__` — ignorowane w `.gitignore`."
+      },
+      {
+       "id": "e12",
+       "type": "plan",
+       "at": "2026-11-12T00:19:57",
+       "actor": "lead",
+       "title": "Plan przyjęty",
+       "detail": "Rewizja 4 zaakceptowana: kontrola test z kontraktu (--ignore test_regime_214, -k bez testu profili eksperymentów, PYTHONPATH=src); znane porażki w kandydacie z receiptu commands/3. Reszta bez zmian."
+      },
+      {
+       "id": "e13",
+       "type": "gates",
+       "at": "2026-11-12T00:20:11",
+       "actor": "executor",
+       "title": "Bramki",
+       "detail": "Wszystkie bramki zielone",
+       "result": "pass",
+       "failed": []
+      },
+      {
+       "id": "e14",
+       "type": "candidate",
+       "at": "2026-11-12T00:20:48",
+       "actor": "executor",
+       "title": "Kandydat do odbioru",
+       "detail": ""
+      },
+      {
+       "id": "e15",
+       "type": "review",
+       "at": "2026-11-12T00:22:12",
+       "actor": "reviewer",
+       "title": "Recenzja",
+       "detail": "Accept. Model danych bez zmian względem źródła: deklaracje danych (contracts.py, canonical.py, openwebui_release.py, paths.py i in.) identyczne bajtowo z commitem 7b1768d; data-model diff configured:false, bo produkt nie ma jeszcze layout.data_model (zostanie ustalony w zadaniu ramy, Q873). Fałszywy sygnał new_dependencies z kluczy pyproject.toml — do punktu widzenia architecture/Lidera procesu."
+      },
+      {
+       "id": "e16",
+       "type": "review",
+       "at": "2026-11-12T00:22:20",
+       "actor": "reviewer",
+       "title": "Recenzja",
+       "detail": "Accept. Recenzent niezależnie: git hash-object 92/92 zgodne z blobami 7b1768d, zbiór plików = tabela projektu zmiany, brak zmian plików śledzonych, brak nowych zależności, brak cykli; long_files (regime.py 2184 linie) to dług źródła poza zakresem importu. Potwierdzam (mój przebieg shasum 92/92). Fałszywy sygnał new_dependencies (klucze TOML zamiast pakietów) zgłaszam Liderowi procesu; parents[3]/validate_model_policy już zaplanowane jako zadanie po ramie."
+      },
+      {
+       "id": "e17",
+       "type": "review",
+       "at": "2026-11-12T00:22:43",
+       "actor": "reviewer",
+       "title": "Recenzja",
+       "detail": "Accept. Recenzent niezależnie: SHA-256 92/92 z commitu, zbiór plików zgodny z tabelą, kontrola test świeża (commands/5: 123 passed, 1 deselected), obie znane porażki z nazwą i komunikatem zgodne z commands/3, filtr -k trafia w jedną funkcję. Uwaga o promptach 212/213 nieczytanych po --ignore test_regime_214 — przekazuję Tomaszowi przy decyzji o znanych porażkach."
+      },
+      {
+       "id": "e18",
+       "type": "closed",
+       "at": "2026-11-12T00:23:08",
+       "actor": "lead",
+       "title": "Zamknięcie",
+       "detail": "Odbiór KIO-1. Dowody Wykonawcy: hashes.tsv 92/92 (commands/1, commands/6), git status -uall = 92 nowe pliki, technology status (ports.missing puste, unit/schema available), kontrola test commands/5 (123 passed, 1 deselected), gates --final zielone, ensure-checks. Niezależna kontrola Lidera (poszerzenie: inna metoda i niezależnie wyliczony zbiór oczekiwany): shasum -a 256 każdego nowego pliku vs git show 7b1768d:<plik> — 0 różnic; zbiór src+tests wyliczony z git ls-tree commitu minus 7 wyłączonych = 52 pliki, równy plikom KIO; prompts/scripts/profile zgodne z tabelą; indeks commitu = 92 pliki kandydata. Wzmacnia kryteria 1 i 2. Przeglądy: requirement, architecture, data_model — accept, bez ustaleń; potwierdzam fałszywy sygnał new_dependencies (klucze TOML) jako usterkę narzędzia procesu (zgłoszę), uwagę o promptach 212/213 nieczytanych po --ignore test_regime_214 przekazuję Tomaszowi. Przejście Lidera: bez przejścia (import bez zmiany zachowania, specyfikacja). Znane porażki do decyzji Tomasza: test_regime_214 (import z wyłączonego test_regime_213), test_regime_experiment_profile_selects_its_declared_prompt_version (wyłączone profile paneli 77–80). Zmiany kontraktu w trakcie: PYTHONPATH=src, pominięcie z nazwy dwóch znanych porażek — poprawki techniczne. Q848: (a) nie — import bez nowego wzorca; (b) nie — wymagania powstaną w kroku ramy; (c) nie w implementation-decisions — PYTHONPATH=src dla portu test trafi do process/technology-commands-adapters.json w osobnej zmianie (port test adaptera nie ma jeszcze zmiennej), znane porażki czekają na decyzję Tomasza."
+      }
+     ],
+     "segments": [
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-11T12:20:05",
+       "end": "2026-11-11T12:21:47",
+       "seconds": 101.3,
+       "tool_calls": 8,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-11T12:21:27",
+       "end": "2026-11-11T12:21:44",
+       "seconds": 19.6,
+       "tool_calls": 4,
+       "files": [
+        "process/onboarding/common.md",
+        "tmp/tasks/KIO-1/specification.md"
+       ]
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-11T12:21:44",
+       "end": "2026-11-11T12:21:58",
+       "seconds": 14.1,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-11T12:21:58",
+       "end": "2026-11-11T12:22:55",
+       "seconds": 57.2,
+       "tool_calls": 3,
+       "files": [
+        "tmp/tasks/KIO-1/plan.md"
+       ]
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-11T12:22:55",
+       "end": "2026-11-11T12:23:11",
+       "seconds": 15.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-11T12:23:22",
+       "end": "2026-11-11T12:23:29",
+       "seconds": 7.7,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:12:01",
+       "end": "2026-11-12T00:12:52",
+       "seconds": 51.5,
+       "tool_calls": 9,
+       "files": [
+        "generated/process/onboarding/LEAD_BOOTSTRAP.md",
+        "process/onboarding/lead.md",
+        "process/onboarding/common.md",
+        "tmp/tasks/KIO-1/specification.md"
+       ]
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-11-12T00:12:52",
+       "end": "2026-11-12T00:12:55",
+       "seconds": 2.7,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:12:55",
+       "end": "2026-11-12T00:13:01",
+       "seconds": 6.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-12T00:13:03",
+       "end": "2026-11-12T00:13:03",
+       "seconds": 0.1,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:13:03",
+       "end": "2026-11-12T00:13:12",
+       "seconds": 9.2,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-12T00:13:12",
+       "end": "2026-11-12T00:13:24",
+       "seconds": 11.6,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "test_run",
+       "start": "2026-11-12T00:13:24",
+       "end": "2026-11-12T00:13:48",
+       "seconds": 23.9,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:13:48",
+       "end": "2026-11-12T00:13:53",
+       "seconds": 5.3,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-12T00:13:53",
+       "end": "2026-11-12T00:14:27",
+       "seconds": 34.3,
+       "tool_calls": 4,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:14:27",
+       "end": "2026-11-12T00:14:37",
+       "seconds": 9.3,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-11-12T00:14:46",
+       "end": "2026-11-12T00:14:47",
+       "seconds": 0.8,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:14:47",
+       "end": "2026-11-12T00:15:24",
+       "seconds": 37.8,
+       "tool_calls": 6,
+       "files": [
+        "tmp/tasks/KIO-1/specification.md"
+       ]
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-12T00:15:26",
+       "end": "2026-11-12T00:15:41",
+       "seconds": 14.7,
+       "tool_calls": 4,
+       "files": [
+        "tmp/tasks/KIO-1/plan.md"
+       ]
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:15:41",
+       "end": "2026-11-12T00:15:46",
+       "seconds": 5.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-11-12T00:15:52",
+       "end": "2026-11-12T00:16:02",
+       "seconds": 9.4,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:16:02",
+       "end": "2026-11-12T00:16:19",
+       "seconds": 17.5,
+       "tool_calls": 5,
+       "files": [
+        "tmp/tasks/KIO-1/specification.md"
+       ]
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-12T00:16:22",
+       "end": "2026-11-12T00:16:30",
+       "seconds": 8.6,
+       "tool_calls": 3,
+       "files": [
+        "tmp/tasks/KIO-1/plan.md"
+       ]
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:16:30",
+       "end": "2026-11-12T00:16:34",
+       "seconds": 3.5,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:16:38",
+       "end": "2026-11-12T00:16:57",
+       "seconds": 19.3,
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "test_run",
+       "start": "2026-11-12T00:17:00",
+       "end": "2026-11-12T00:17:13",
+       "seconds": 13.6,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:17:13",
+       "end": "2026-11-12T00:17:23",
+       "seconds": 9.7,
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "test_run",
+       "start": "2026-11-12T00:17:23",
+       "end": "2026-11-12T00:17:43",
+       "seconds": 19.9,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-12T00:17:43",
+       "end": "2026-11-12T00:17:53",
+       "seconds": 10.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:17:53",
+       "end": "2026-11-12T00:17:59",
+       "seconds": 5.9,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-11-12T00:18:09",
+       "end": "2026-11-12T00:18:24",
+       "seconds": 14.6,
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:18:24",
+       "end": "2026-11-12T00:19:12",
+       "seconds": 47.6,
+       "tool_calls": 7,
+       "files": [
+        "tmp/tasks/KIO-1/specification.md"
+       ]
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-11-12T00:19:12",
+       "end": "2026-11-12T00:19:19",
+       "seconds": 7.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:19:19",
+       "end": "2026-11-12T00:19:40",
+       "seconds": 21.0,
+       "tool_calls": 3,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-12T00:19:42",
+       "end": "2026-11-12T00:19:48",
+       "seconds": 6.3,
+       "tool_calls": 3,
+       "files": [
+        "tmp/tasks/KIO-1/plan.md"
+       ]
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:19:48",
+       "end": "2026-11-12T00:19:52",
+       "seconds": 3.8,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:19:57",
+       "end": "2026-11-12T00:20:02",
+       "seconds": 5.2,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "test_run",
+       "start": "2026-11-12T00:20:04",
+       "end": "2026-11-12T00:20:19",
+       "seconds": 15.4,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "process",
+       "start": "2026-11-12T00:20:19",
+       "end": "2026-11-12T00:20:48",
+       "seconds": 29.0,
+       "tool_calls": 4,
+       "files": [
+        "tmp/tasks/KIO-1/make_candidate.py",
+        "tmp/tasks/KIO-1/verification.md"
+       ]
+      },
+      {
+       "actor": "executor",
+       "role": "executor",
+       "category": "analysis",
+       "start": "2026-11-12T00:20:48",
+       "end": "2026-11-12T00:20:54",
+       "seconds": 6.1,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:20:57",
+       "end": "2026-11-12T00:20:57",
+       "seconds": 0.1,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-11-12T00:20:57",
+       "end": "2026-11-12T00:21:14",
+       "seconds": 16.5,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:21:14",
+       "end": "2026-11-12T00:21:26",
+       "seconds": 14.7,
+       "tool_calls": 4,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "process",
+       "start": "2026-11-12T00:21:24",
+       "end": "2026-11-12T00:21:32",
+       "seconds": 15.6,
+       "tool_calls": 10,
+       "files": [
+        "process/onboarding/common.md",
+        ".claude/skills/acceptance-review/viewpoints/data-model.md",
+        ".claude/skills/acceptance-review/viewpoints/requirement.md",
+        ".claude/skills/acceptance-review/viewpoints/architecture.md"
+       ]
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-11-12T00:21:28",
+       "end": "2026-11-12T00:21:43",
+       "seconds": 49.1,
+       "tool_calls": 6,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "process",
+       "start": "2026-11-12T00:21:41",
+       "end": "2026-11-12T00:21:45",
+       "seconds": 4.8,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-11-12T00:21:43",
+       "end": "2026-11-12T00:21:47",
+       "seconds": 4.4,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "process",
+       "start": "2026-11-12T00:21:45",
+       "end": "2026-11-12T00:21:49",
+       "seconds": 3.2,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-11-12T00:21:47",
+       "end": "2026-11-12T00:21:53",
+       "seconds": 17.4,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-11-12T00:22:02",
+       "end": "2026-11-12T00:22:12",
+       "seconds": 10.6,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:22:04",
+       "end": "2026-11-12T00:22:13",
+       "seconds": 9.2,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "reviewer",
+       "role": "acceptance-reviewer",
+       "category": "analysis",
+       "start": "2026-11-12T00:22:09",
+       "end": "2026-11-12T00:22:33",
+       "seconds": 21.4,
+       "tool_calls": 2,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:22:13",
+       "end": "2026-11-12T00:22:21",
+       "seconds": 7.6,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:22:43",
+       "end": "2026-11-12T00:22:44",
+       "seconds": 1.1,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "analysis",
+       "start": "2026-11-12T00:22:44",
+       "end": "2026-11-12T00:22:50",
+       "seconds": 6.0,
+       "tool_calls": 1,
+       "files": []
+      },
+      {
+       "actor": "lead",
+       "role": "product_lead",
+       "category": "process",
+       "start": "2026-11-12T00:22:50",
+       "end": "2026-11-12T00:23:09",
+       "seconds": 19.1,
+       "tool_calls": 2,
+       "files": []
+      }
+     ],
+     "work_totals": {
+      "process": 582.4,
+      "analysis": 247.7,
+      "test_run": 72.7
+     }
+    }
+   },
+   "requirements": {
+    "proces": [
+     {
+      "id": "P-1",
+      "title": "Wymagania wyjaśnione przed pracą",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-2",
+      "title": "Działa tak, jak klika użytkownik",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-3",
+      "title": "Wygląda tak, jak powinien",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-4",
+      "title": "Architektura ustalona przed pracą",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-5",
+      "title": "Model nie zgaduje",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-6",
+      "title": "Co mierzalne, mierzy się deterministycznie",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-7",
+      "title": "Bez cichej regresji",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-8",
+      "title": "Czas na wymagania i wiedzę, rutyna automatyzowana",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-9",
+      "title": "Minimalny szkielet rozwijany stopniowo",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-10",
+      "title": "Najpierw research, potem wybór",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-11",
+      "title": "Granica decyzji Użytkownika",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-12",
+      "title": "Wykonujący nie ocenia swojego rezultatu",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-13",
+      "title": "Jedno źródło na regułę",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-14",
+      "title": "Zapis dla narzędzi, widok dla Użytkownika",
+      "kind": "process",
+      "status": "działa",
+      "tasks": [],
+      "criteria": []
+     },
+     {
+      "id": "P-15",
+      "title": "Jeden właściciel zmian procesu",
+      "kind": "process",
+      "status": "częściowo",
+      "tasks": [],
+      "criteria": []
+     }
+    ],
+    "bloomgrid": [
+     {
+      "id": "R-8",
+      "title": "Podróż przez krainy",
+      "kind": "functional",
+      "tasks": [
+       "BLG-66",
+       "BLG-67",
+       "BLG-68",
+       "BLG-72",
+       "BLG-73",
+       "BLG-74",
+       "BLG-75",
+       "BLG-77",
+       "BLG-85",
+       "BLG-89",
+       "BLG-90",
+       "BLG-91",
+       "BLG-92",
+       "BLG-93",
+       "BLG-95",
+       "BLG-97",
+       "BLG-100",
+       "BLG-123",
+       "BLG-124",
+       "BLG-125",
+       "BLG-142",
+       "BLG-143",
+       "BLG-165",
+       "BLG-163",
+       "BLG-164",
+       "BLG-170"
+      ],
+      "criteria": [
+       {
+        "id": "R-8.1",
+        "text": "Pozycja podróży wynika wyłącznie z poziomu L (w próbie poziomu numer poziomu próby, na ekranie startowym i w grze klasycznej poziom z R-9.19): kraina numer ⌊(L−1)/20⌋ mod 4, ogród krainy numer ⌊(L−1)/5⌋ mod 4, a w ogrodzie odsłonięte jest (L−1) mod 5 + 1 z 5 miejsc. Po 80 poziomach podróż zaczyna się od pierwszej krainy (Q432, Q436, Q566).",
+        "cases": [
+         {
+          "id": "R-8.1-a",
+          "level": "unit",
+          "file": "tests/R-8/journey.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-unit"
+         },
+         {
+          "id": "R-8.1-b",
+          "level": "property",
+          "file": "tests/R-8/journey.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-property-fast"
+         },
+         {
+          "id": "R-8.1-c",
+          "level": "unit",
+          "file": "tests/R-9/journey-position.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-9-journey-position-dom"
+         }
+        ]
+       },
+       {
+        "id": "R-8.2",
+        "text": "Krainy idą w kolejności Wiosenna Łąka, Letni Różany Ogród, Złoty Sad, Szronowy Ogród, a ich ogrody: Łąka o świcie, Kwietna ściana, Staw z liliami, Szklarnia o zmroku; Różana brama, Lawendowe pole, Fontanna hortensji, Rumiankowe wzgórze; Jabłoniowy sad, Dyniowe pole, Ogród dalii, Klonowy zagajnik; Polana przebiśniegów, Lodowy staw, Ostrokrzewowy dziedziniec, Zorzowy ogród. Każda kraina i każdy ogród mają nazwę po polsku i po angielsku, a każda kraina także tytuł („Kraina Wiosennej Łąki” / „Land of the Spring Meadow” …), jak w prototypie r8 (Q433, Q566).",
+        "cases": [
+         {
+          "id": "R-8.2-a",
+          "level": "unit",
+          "file": "tests/R-8/world.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-world-unit"
+         }
+        ]
+       },
+       {
+        "id": "R-8.3",
+        "text": "Gra ma mapę każdego z 16 ogrodów i każdej z 4 krain (R-8.2), każdą w rozdzielczości mapy z prototypu r8 (2752 × 1536 px) (Q567, Q582). Pozostałe mapy podróży (R-5.6) gra pobiera w kolejności podróży: dla kolejnych ogrodów po następnym ogrodzie, cyklicznie w kolejności z R-8.2 aż do ogrodu przed bieżącym, najpierw mapę krainy tego ogrodu, jeśli jeszcze jej nie pobierała, potem mapę ogrodu (Q584). Każda z 20 map ma rozmyty podgląd o szerokości 32 px, który jest w paczce gry (adres data:, bez pobierania), więc tło gry ma podgląd mapy od pierwszego ekranu (R-5.6, Q583, Q590).",
+        "cases": [
+         {
+          "id": "R-8.3-a",
+          "level": "unit",
+          "file": "tests/R-8/journey-maps.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-maps"
+         },
+         {
+          "id": "R-8.3-b",
+          "level": "measurement",
+          "file": "tests/R-5/build-output.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-5-build-output"
+         },
+         {
+          "id": "R-8.3-c",
+          "level": "e2e",
+          "file": "tests/R-8/maps-offline.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-maps-offline"
+         },
+         {
+          "id": "R-8.3-e",
+          "level": "unit",
+          "file": "tests/R-5/background-loader.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-5-background-loader"
+         },
+         {
+          "id": "R-8.3-d",
+          "level": "measurement",
+          "file": null,
+          "result": "manual",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.3-f",
+          "level": "measurement",
+          "file": "tests/R-5/build-output.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-5-build-output"
+         }
+        ]
+       },
+       {
+        "id": "R-8.4",
+        "text": "W próbie poziomu i w grze klasycznej pola z sadzonką na planszy i ich kopie w efektach ruchu (rozkwit, podlanie) mają sadzonkę gatunku pory krainy pozycji podróży tła z R-5.4, a pola sadzonek w trójce, przy przeciąganiu i w podglądzie położenia kwiat tego gatunku (Wiosenna Łąka — gatunki z R-1.9; Letni Różany Ogród: róża, lilia tygrysia, rumianek, lawenda, hortensja; Złoty Sad: dalia, chryzantema, rudbekia, aster, zawilec; Szronowy Ogród: gwiazda betlejemska, przebiśnieg, ciemiernik, krokus, jaśmin zimowy — dla kolorów kolejno poppy, sun, leaf, drop, berry); przy przejściu na poziom nowej krainy sadzonki i kwiaty zmieniają się bez przenikania ze stuknięciem „Dalej”, razem z etykietą (R-2.12), a przy scenie zmiany krainy (R-8.9) w chwili końca drogi sceny, razem z tłem gry (B-6, S-D D-6); do tej chwili mają gatunek krainy poziomu L − 1. Wyzwanie dnia ma gatunki Wiosennej Łąki, a ilustracje kart komunikatów nie zależą od krainy (Q570, Q617, Q618). Gdy obrazy krainy (sadzonki i kwiaty) jeszcze nie doszły, pole ma obraz Wiosennej Łąki tego samego koloru do chwili ich zdekodowania, bez czekania ruchu (Q619, Q620).",
+        "cases": [
+         {
+          "id": "R-8.4-a",
+          "level": "unit",
+          "file": "tests/R-8/land-images.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-land-tiles"
+         },
+         {
+          "id": "R-8.4-b",
+          "level": "unit",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.4-c",
+          "level": "unit",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.4-d",
+          "level": "e2e",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.4-e",
+          "level": "unit",
+          "file": "tests/R-5/background-loader.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-5-background-loader"
+         },
+         {
+          "id": "R-8.4-f",
+          "level": "unit",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.9-b",
+          "level": "unit",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         }
+        ]
+       },
+       {
+        "id": "R-8.5",
+        "text": "Ekran startowy pod logo ma mapę podróży (element.home.journey-map, komponent component.journey-map prototypu r8.6) z pozycji podróży bieżącego poziomu n z R-9.19 (R-8.1, Q624). Mapa ma nagłówek „Odkrywaj 4 krainy i 16 ogrodów” (na telefonie w poziomie bez nagłówka, S-2.6, a na telefonie w pionie bez nagłówka w niskim oknie, S-2.3), a pod nim okno z całą mapą krainy pozycji (R-8.3) w proporcjach 1376 × 768; na telefonie w pionie w oknie, w którym ekran startowy się dopasowuje, okno jest niższe i pokazuje pas mapy wokół bieżącego ogrodu (S-2.3). Na mapie stoi znak każdego z 4 ogrodów krainy. Ogrody przed bieżącym mają złoty krążek z płatkiem (kolejno mak, słonecznik, kwiat wiśni, chaber). Ogród bieżący ma złoty punkt z pulsującym pierścieniem, a ogrody po bieżącym mają „?” i leżą pod mgłą krainy. Mapa ma też mgłę dekoracyjną krainy i ogrodnika na postoju bieżącego ogrodu, z pulsującą poświatą; położenia znaków, postojów i mgieł są jak w danych świata prototypu r8.6. Pod oknem mapa pokazuje tytuł krainy z R-8.2 i 4 kółka krain, z których pełne są krainy przed bieżącą i bieżąca; gdy w karcie najdłuższy tytuł krainy w języku gry nie mieści się obok 4 kółek przy 13 px, karta pokazuje krótką nazwę krainy z R-8.2 we wszystkich krainach (r8.7.4: karta 300 px na telefonie w poziomie i 328 px w oknie 360 px w pionie), a nazwa i wszystkie kółka mieszczą się w karcie (Reprezentant produktu 2026-12-07). Pod mapą nie ma wiersza ogrodu ani kropek miejsc ogrodu: mapa pokazuje całą krainę, a położenie gracza pokazują znaki ogrodów i ogrodnik (prototyp r9.9.2, Reprezentant produktu 2026-12-14 na zgłoszenie Tomasza „nie ma sensu dawac opisu ogrodu 1 bo to planasza calej gry”). Teksty po angielsku są jak w prototypie („Explore 4 lands and 16 gardens”). Mapa jest przyciskiem z nazwą dostępną „Podróż: <tytuł krainy>. Mapa poziomów.” (po angielsku „Journey: <land title>. Level map.”), z widocznym wskaźnikiem fokusu klawiatury jak inne przyciski gry. Jej stuknięcie, kliknięcie albo Enter i Spacja przy fokusie gra efekt przycisku z R-6.1 i otwiera mapę poziomów z R-9.16 (Q632–Q635, Q-N4-1). Przy ograniczeniu ruchu pierścień i poświata stoją (Q626). Gdy mapa krainy nie jest jeszcze zdekodowana, okno pokazuje jej rozmyty podgląd z R-8.3 i po zdekodowaniu przechodzi do pełnej mapy, a znaki, mgła i ogrodnik są widoczne od razu (Q625). (Q623–Q626, Q629, Q632–Q635)",
+        "cases": [
+         {
+          "id": "R-8.5-a",
+          "level": "unit",
+          "file": "tests/R-8/journey-map-view.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-map-view"
+         },
+         {
+          "id": "R-8.5-b",
+          "level": "unit",
+          "file": "tests/R-8/land-places.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-land-places"
+         },
+         {
+          "id": "R-8.5-c",
+          "level": "unit",
+          "file": "tests/R-8/journey-map.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-map-dom"
+         },
+         {
+          "id": "R-8.5-d",
+          "level": "unit",
+          "file": "tests/R-8/journey-map.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-map-dom"
+         },
+         {
+          "id": "R-8.5-e",
+          "level": "unit",
+          "file": "tests/R-8/journey-map.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-map-dom"
+         },
+         {
+          "id": "R-8.5-f",
+          "level": "e2e",
+          "file": "tests/R-8/journey-map-motion.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-journey-map-motion"
+         },
+         {
+          "id": "R-8.5-g",
+          "level": "visual",
+          "file": null,
+          "result": "manual",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.5-h",
+          "level": "unit",
+          "file": "tests/R-8/journey-map.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-map-dom"
+         },
+         {
+          "id": "R-8.5-i",
+          "level": "unit",
+          "file": "tests/R-8/journey-map.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-map-dom"
+         },
+         {
+          "id": "R-8.5-j",
+          "level": "unit",
+          "file": "tests/R-8/journey-map.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-map-dom"
+         },
+         {
+          "id": "R-8.5-k",
+          "level": "e2e",
+          "file": "tests/R-8/journey-map-tap.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-journey-map-tap"
+         },
+         {
+          "id": "R-8.5-l",
+          "level": "e2e",
+          "file": "tests/R-8/land-name-fit.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-land-name-fit"
+         },
+         {
+          "id": "R-8.5-m",
+          "level": "e2e",
+          "file": "tests/R-8/journey-map-tap.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-journey-map-tap"
+         }
+        ]
+       },
+       {
+        "id": "R-8.6",
+        "text": "Gdy gracz wchodzi do poziomu L przez „Graj” na ekranie startowym (także przy wznowieniu próby, R-3.1) albo przez „Graj” na mapie poziomów (element.journey.play, R-9.16), gra przed ekranem gry pokazuje scenę wejścia do poziomu element.game.level-entry z pozycji podróży L (R-8.1; prototyp r8.7.4, Q-0): gdy L jest pierwszym poziomem Łąki o świcie (L ≡ 1 mod 80), pełną scenę wejścia do ogrodu z drogą ogrodnika do pierwszego miejsca, rozwianiem mgły i napisem (8810 ms), a w każdym innym przypadku końcówkę — obraz z ogrodnikiem przy odsłoniętym miejscu L wyłania się z czerni przez 800 ms, stoi 1000 ms, potem przez 1800 ms pojawia się i stoi napis z nazwą miejsca, „Poziom L · ogród” i „Odkryte k z 5 miejsc ogrodu” (k z R-8.1; przy k = 5 z dopiskiem „ · dalej brama wyjścia”, po angielsku „ · next: the garden gate”); potem scena gaśnie przez 500 ms i widać ekran gry; wyzwanie dnia, gra klasyczna i „Jeszcze raz” z R-9.11 nie mają sceny. Gdy L jest pierwszym poziomem ogrodu 2, 3 albo 4 krainy (L ≡ 1 mod 5, L ≢ 1 mod 20), scena wejścia to pełne wejście do ogrodu przez drzwi w murze z mapy krainy, jak druga część sceny z R-8.8 (11,9–12,8 s do powrotu gry, marsz do miejsca 1 z limitem z R-8.7, Q-N4-34). Wejście przez drzwi zaczyna się napisem końca poprzedniego ogrodu z R-8.8, który gaśnie (C-7). Gdy L jest pierwszym poziomem krainy 2, 3 albo 4 (L ≡ 1 mod 20, L ≢ 1 mod 80), scena wejścia to pełne wejście do pierwszego ogrodu krainy przez drzwi w murze z mapy krainy, jak druga część sceny z R-8.9 (11,7–12,2 s do powrotu gry, Q-N4-34), które zaczyna się napisem końca poprzedniej krainy „Kraina ukończona · kraina” / „Nowa kraina · kraina” / „Ogród · ogród”, który gaśnie (S-D D-3, C-7). Stuknięcie albo kliknięcie sceny i klawisz Escape przyspieszają resztę sceny trzykrotnie, bez pomijania (Q-1 b, c), kolejne stuknięcia niczego nie zmieniają, a stan gry i zapis są gotowe przed sceną. Nad sceną wejścia widać przycisk domu (element.game.exit) w miejscu nagłówka gry; jego stuknięcie kończy scenę i pokazuje ekran startowy z próbą zapisaną do „Graj · Poziom L · Kontynuuj” (R-3.5; D-1). Gdy dane sceny albo jej kod nie są jeszcze pobrane w chwili wejścia (wolna sieć przy pierwszym uruchomieniu, błąd pobrania), gra pokazuje ekran gry od razu, bez sceny i bez czekania (D-4). Przy ograniczeniu ruchu scena pokazuje bez ruchu kamery i marszu stałą klatkę ogrodnika przy miejscu L z napisem przez 3000 ms, z wejściem i wygaszeniem przezroczystością po 150 ms (Q-2). Kadr sceny ma proporcje kadru telefonu (393 × 852) w oknie pionowym i kadru komputera (1440 × 900) w każdym innym, także na telefonie w poziomie, i jest dopasowany do okna w całości; gdy nie wypełnia okna, pasy wokół niego wypełnia rozmyta mapa bieżącego ogrodu, bez czarnych pasów (D-9, Q542). Na telefonie w poziomie napisy nad kadrem mają 26 px (nazwa miejsca) i 14 px (mały napis i podpis), nie mniej niż 14 px, z dopasowaniem do szerokości (Q-3; D-2). Napisy i nazwa dostępna sceny („Wejście do poziomu L · ogród”, po angielsku „Entering level L · garden”) są w języku gry (R-5.2): nazwy 80 miejsc i napisy po angielsku według listy zatwierdzonej przez Reprezentanta produktu 2026-12-08 (Q-5 b). Od początku sceny gra utwór poziomu L w pełnej głośności (R-6.6): zmiana utworu idzie istniejącym przenikaniem utworów, nie twardym cięciem (D-10). Efekty dźwiękowe sceny (kroki, rozwianie mgły, odsłonięcie, napis, wiatr przy zejściu do ogrodu; w końcówce tylko napis) grają według R-6.15 (S-E E-1, E-4).",
+        "cases": [
+         {
+          "id": "R-8.6-a",
+          "level": "schema",
+          "file": "tests/R-8/journey-scenes.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-scenes-data"
+         },
+         {
+          "id": "R-8.6-b",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
+         },
+         {
+          "id": "R-8.6-c",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
+         },
+         {
+          "id": "R-8.6-d",
+          "level": "unit",
+          "file": "tests/R-8/level-entry.dom.test.tsx",
+          "result": "stale",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-dom"
+         },
+         {
+          "id": "R-8.6-e",
+          "level": "e2e",
+          "file": "tests/R-8/level-entry.motion.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-level-entry-motion"
+         },
+         {
+          "id": "R-8.6-f",
+          "level": "e2e",
+          "file": "tests/R-8/level-entry.motion.spec.ts",
+          "result": "stale",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-level-entry-motion"
+         },
+         {
+          "id": "R-8.6-g",
+          "level": "visual",
+          "file": null,
+          "result": "manual",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.8-d",
+          "level": "unit",
+          "file": "tests/R-8/level-entry.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-dom"
+         },
+         {
+          "id": "R-8.9-c",
+          "level": "unit",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.6-h",
+          "level": "unit",
+          "file": "tests/R-9/home-play.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-9-home-play-dom"
+         }
+        ]
+       },
+       {
+        "id": "R-8.7",
+        "text": "Gdy gracz przechodzi stuknięciem „Dalej” na karcie wygranej poziomu L − 1 (R-2.12, R-9.9) na poziom L w tym samym ogrodzie (krok k = 2–5 ogrodu z R-8.1), gra pokazuje scenę przejścia poziomu element.game.level-scene z pozycji podróży L (prototyp r8.7.4, Q-0). Jej przebieg: Plansza, trójka, nagłówek celu i limitu (R-9.7) i wiersz poziomu odpływają przez 400 ms (przezroczystość, skala 0,96, rozmycie). Scena w tym czasie wchodzi przezroczystością, bez czarnej klatki, także przed wczytaniem danych (B-2). Scena pokazuje drogę ogrodnika od miejsca k − 1 do miejsca k, rozwianie mgły nad nim i etykietę, która z „Poziom L − 1 · ogród” przechodzi na „Poziom L · ogród”. Marsz ogrodnika do miejsca poziomu trwa najwyżej 3000 ms ruchu (z rozbiegiem i hamowaniem po 300 ms): drogę do ok. 200 px mapy ogrodnik przechodzi tempem 75 px mapy na sekundę, a dłuższą szybciej, w stałych 3000 ms (krok wydłuża się z pierwiastkiem prędkości); każdy obrót przodem do kamery (640 ms) dochodzi ponad ten limit, więc droga z jednym obrotem trwa 3640 ms, a z dwoma 4280 ms. Pozostałe fazy sceny (wejście i najazd kamery, postój z ręką i rozwianiem mgły, napis, powrót gry, wygaszenie) mają czasy z danych sceny bez zmian i przesuwają się o skrócenie marszu, jak w prototypie r9.6 (Q-N4-34). Potem pojawia się napis z nazwą miejsca, „Poziom L · ogród” i „Odkryte k z 5 miejsc ogrodu” (k = 5 z dopiskiem z R-8.6). Poza ograniczeniem ruchu scena kończy się kadrem tła nowego poziomu. W chwili końca drogi sceny (kadr tła nowego poziomu, przy ograniczeniu ruchu 150 ms przed końcem sceny) tło gry przechodzi bez przenikania na pozycję poziomu L (B-6). Gra wraca przez 400 ms, a scena gaśnie przez 500 ms. Fanfara gra z początkiem karty wygranej, a utwór poziomu L przenika z początkiem próby L po scenie według R-6.8, a etykieta poziomu i pola z sadzonką ze stuknięciem „Dalej” według R-2.12 i R-8.4 (Q-4). Tło gry zostaje do kadru końca sceny na pozycji poziomu L − 1, czyli kadru, od którego scena zaczyna (B-6). Do końca sceny trójka nie chwyta (R-2.14). Karta celu z R-9.8 i samouczek Konewki z R-7.7 czekają na koniec sceny. Pauza jest nieaktywna do jej końca (R-3.8, Q565). Stuknięcie sceny i klawisz Escape przyspieszają resztę sceny trzykrotnie, także odpływ i powrót gry, bez pomijania (Q-1 b, c). Escape w scenie nie ma innego skutku. Przed wejściem sceny na ekran (wczytanie) Escape nie przyspiesza sceny. Nad sceną widać przycisk domu (element.game.exit) w miejscu nagłówka gry. Jego stuknięcie kończy scenę i pokazuje ekran startowy z „Graj · Poziom L” (R-3.1, R-3.5, Q-1 a). Gdy dane albo kod sceny nie są pobrane w chwili stuknięcia „Dalej”, gra idzie dalej bez sceny, z przenikaniem tła z R-2.12 (D-4). Przy ograniczeniu ruchu obowiązuje stała klatka z R-8.6, a odpływ i powrót gry to tylko przezroczystość po 150 ms (Q-2). Kadr, pasy z rozmytej mapy i napisy są jak w R-8.6. Etykieta, która po skali kadru miałaby mniej niż 14 px, idzie nad kadr w rozmiarze 15 px (B-3). Teksty i nazwa dostępna sceny („Przejście na poziom L · ogród”, po angielsku „On to level L · garden”, np. „On to level 8 · Flower wall”) są w języku gry (R-5.2). Przejście na pierwszy poziom ogrodów 2–4 krainy ma scenę końca ogrodu z R-8.8, a na pierwszy poziom krainy scenę zmiany krainy z R-8.9 (S-D D-1, S-D D-2). Wyzwanie dnia i gra klasyczna nie mają poziomów, więc nie mają scen. Efekty dźwiękowe sceny (kroki, rozwianie mgły, odsłonięcie, napis) grają według R-6.15 (S-E E-1).",
+        "cases": [
+         {
+          "id": "R-8.7-a",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
+         },
+         {
+          "id": "R-8.7-c",
+          "level": "unit",
+          "file": "tests/R-8/level-scene.dom.test.tsx",
+          "result": "stale",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-scene-dom"
+         },
+         {
+          "id": "R-8.7-e",
+          "level": "e2e",
+          "file": "tests/R-8/level-scene.motion.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-level-scene-motion"
+         },
+         {
+          "id": "R-8.7-f",
+          "level": "e2e",
+          "file": "tests/R-8/level-scene.motion.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-level-scene-motion"
+         },
+         {
+          "id": "R-8.7-g",
+          "level": "visual",
+          "file": null,
+          "result": "manual",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.7-h",
+          "level": "schema",
+          "file": "tests/R-8/journey-scenes.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-scenes-data"
+         },
+         {
+          "id": "R-8.7-i",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
+         },
+         {
+          "id": "R-8.7-j",
+          "level": "unit",
+          "file": "tests/R-9/level-advance.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-9-level-advance-dom"
+         },
+         {
+          "id": "R-8.7-k",
+          "level": "unit",
+          "file": "tests/R-8/journey-scenes.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-scenes-data"
+         },
+         {
+          "id": "R-8.7-l",
+          "level": "e2e",
+          "file": "tests/R-8/level-scene.motion.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-level-scene-motion"
+         }
+        ]
+       },
+       {
+        "id": "R-8.8",
+        "text": "Gdy gracz przechodzi stuknięciem „Dalej” na karcie wygranej poziomu L − 1 (R-2.12, R-9.9) na pierwszy poziom ogrodu 2, 3 albo 4 tej samej krainy (L ≡ 1 mod 5 i L ≢ 1 mod 20, R-8.1), gra pokazuje scenę końca ogrodu element.game.level-scene (data-scene=\"garden-end\", prototyp r8.7.4, Q-0, C-1). Wejście sceny i odpływ gry są jak w R-8.7 (B-2). Scena ma dwie części bez przerwy między nimi; druga zaczyna się kadrem, którym kończy się pierwsza. Część pierwsza (koniec starego ogrodu): ogrodnik idzie od miejsca 5 drogą do bramy wyjścia, za nim kwiaty na nowych odcinkach, i znika w bramie; kamera unosi się, a mapa ogrodu przez jasną mgiełkę i obłoki rozpływa się w swoje miejsce na mapie krainy; ogrodnik idzie po mapie krainy do następnego ogrodu, mgła nad nim się rozwiewa; etykieta przechodzi z „Poziom L − 1 · ogród” przez „Ogród ukończony · ogród” na „Wejście do ogrodu · nowy ogród”; napis „Ogród ukończony · ogród”, „Nowy ogród · nowy ogród”, „kraina · drugi (trzeci, czwarty) ogród krainy” (po angielsku „Garden complete · garden”, „New garden · garden”, „land · second (third, fourth) garden”) zostaje do końca części. Część druga (wejście przez drzwi): ogrodnik na mapie krainy idzie do drzwi w murze i w nich znika; kamera schodzi do nowego ogrodu, a ogrodnik z progu drzwi idzie do miejsca 1; mgła nad miejscem 1 się rozwiewa; etykieta przechodzi z „Wejście do ogrodu · nowy ogród” na „Poziom L · nowy ogród”; napis jak w R-8.6 („Poziom L · nowy ogród”, nazwa miejsca 1, „Odkryte 1 z 5 miejsc ogrodu”); scena kończy się kadrem tła poziomu L. Marsz od progu drzwi do miejsca 1 ma limit z R-8.7, a marsz do bramy wyjścia i marsze po mapie krainy mają czasy z danych sceny bez limitu (Q-N4-34). Czasy części według danych sceny prototypu r9.6: część pierwsza trwa 16,9–24,4 s, część druga do powrotu gry 11,9–12,8 s. Tło gry zostaje do końca drogi sceny na pozycji poziomu L − 1 (miejsce 5 starego ogrodu). W chwili końca drogi przechodzi bez przenikania na pozycję poziomu L (B-6, C-2). Fanfara zmienia się z początkiem karty wygranej według R-6.8, a etykieta poziomu ze stuknięciem „Dalej” według R-2.12, a muzyka przycicha i wraca według R-6.8, a utwór poziomu L przenika z początkiem próby L po scenie (R-6.6, R-6.8) (Q-4, C-2). Gra wraca przez 400 ms, a scena gaśnie przez 500 ms. Zasady R-8.7 obowiązują bez zmian: karta celu z R-9.8 i samouczek z R-7.7 czekają; pauza jest nieaktywna; stuknięcie i Escape przyspieszają ×3 resztę sceny, w obu częściach; dom kończy scenę i pokazuje ekran startowy; gdy dane albo kod nie są gotowe, gra idzie bez sceny (D-4). Do warunku gotowości należą dane obu ogrodów. Przy ograniczeniu ruchu scena pokazuje dwie stałe klatki po 3000 ms (C-5): ogrodnika przed nowym ogrodem na mapie krainy z napisem „Nowy ogród” i ogrodnika przy miejscu 1 z napisem miejsca. Przejścia między klatkami, wejście i wygaszenie to przezroczystość po 150 ms. Kadr, pasy z rozmytej mapy (mapa bieżącej części sceny), napisy i etykieta są jak w R-8.6 i R-8.7 (B-3). Teksty są w języku gry (R-5.2) według listy zatwierdzonej przez Reprezentanta produktu 2026-12-09 (C-4); etykieta „Ogród ukończony · ogród” po angielsku „Garden complete · garden”, nazwa dostępna sceny jak w R-8.7 („Przejście na poziom L · nowy ogród”, po angielsku „On to level L · garden”). Przejście na pierwszy poziom krainy opisuje R-8.9. Efekty dźwiękowe sceny w obu częściach (kroki, wiatr przy wzlocie i zejściu, rozwianie mgły, odsłonięcie, napisy) grają według R-6.15 (S-E E-1, E-2).",
+        "cases": [
+         {
+          "id": "R-8.8-a",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
+         },
+         {
+          "id": "R-8.8-c",
+          "level": "unit",
+          "file": "tests/R-8/garden-end-scene.dom.test.tsx",
+          "result": "stale",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-garden-end-dom"
+         },
+         {
+          "id": "R-8.8-d",
+          "level": "unit",
+          "file": "tests/R-8/level-entry.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-dom"
+         },
+         {
+          "id": "R-8.8-e",
+          "level": "e2e",
+          "file": "tests/R-8/garden-end-scene.motion.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-garden-end-motion"
+         },
+         {
+          "id": "R-8.8-f",
+          "level": "e2e",
+          "file": "tests/R-8/garden-end-scene.motion.spec.ts",
+          "result": "pass",
+          "ran": "2026-12-22T01:44:02",
+          "entry": "R-8-garden-end-motion"
+         },
+         {
+          "id": "R-8.8-g",
+          "level": "visual",
+          "file": null,
+          "result": "manual",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.8-h",
+          "level": "unit",
+          "file": "tests/R-8/journey-scenes.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-scenes-data"
+         },
+         {
+          "id": "R-8.8-i",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
+         },
+         {
+          "id": "R-8.8-j",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
+         },
+         {
+          "id": "R-8.7-j",
+          "level": "unit",
+          "file": "tests/R-9/level-advance.dom.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-9-level-advance-dom"
+         },
+         {
+          "id": "R-8.7-k",
+          "level": "unit",
+          "file": "tests/R-8/journey-scenes.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-scenes-data"
+         }
+        ]
+       },
+       {
+        "id": "R-8.9",
+        "text": "Gdy gracz przechodzi stuknięciem „Dalej” na karcie wygranej poziomu L − 1 (R-2.12, R-9.9) na pierwszy poziom krainy 2, 3 albo 4 (L ≡ 1 mod 20, L ≢ 1 mod 80, R-8.1), gra pokazuje scenę zmiany krainy element.game.level-scene (data-scene=\"land-change\", prototyp r8.7.4, Q-0, S-D D-1). Wejście sceny i odpływ gry są jak w R-8.7 (B-2). Scena ma dwie części bez przerwy między nimi; druga zaczyna się kadrem, którym kończy się pierwsza. Część pierwsza (koniec krainy): ogrodnik idzie od miejsca 5 czwartego ogrodu do bramy wyjścia i znika w niej; kamera unosi się, a mapa ogrodu rozpływa się w swoje miejsce na mapie krainy; ogrodnik idzie drogą krainy do jej wyjścia i znika; kamera odjeżdża na całą krainę, a napis „Kraina ukończona”, nazwa krainy i „Wszystkie 4 ogrody rozkwitły · dalej: nowa kraina” pojawia się i gaśnie; kamera płynie w bok przez granicę pór roku na mapę nowej krainy; ogrodnik wchodzi wejściem nowej krainy i idzie do jej pierwszego ogrodu, mgła nad nim się rozwiewa; etykieta przechodzi z „Poziom L − 1 · ogród” przez „Ogród ukończony · ogród”, „Kraina ukończona · kraina” i „Wejście do krainy · nowa kraina” na „Ogród · nowy ogród”; napis „Kraina ukończona · kraina”, „Nowa kraina · nowa kraina”, „Ogród · nowy ogród” zostaje do końca części. Część druga (wejście przez drzwi) jest jak część druga z R-8.8 i zaczyna się napisem z końca części pierwszej, który gaśnie. Czasy części według danych sceny: część pierwsza trwa 26,2–28,6 s, część druga do powrotu gry 11,7–12,2 s (marsz od progu drzwi do miejsca 1 z limitem z R-8.7, Q-N4-34; marsze części pierwszej bez limitu). Fanfara zmienia się z początkiem karty wygranej według R-6.8, a etykieta poziomu ze stuknięciem „Dalej” według R-2.12. Muzyka przenika do utworu poziomu L (R-6.6) w chwili, gdy kamera zaczyna przejście przez granicę pór roku (chwila PAN z danych sceny), a pola z sadzonką przechodzą na gatunki nowej krainy bez przenikania w chwili końca drogi sceny, razem z tłem gry (R-6.8, R-8.4, S-D D-6). Tło gry zostaje do końca drogi sceny na pozycji poziomu L − 1 (miejsce 5 czwartego ogrodu krainy) i wtedy przechodzi bez przenikania na pozycję poziomu L (B-6). Pozostałe zasady są jak w R-8.8 (kolejka kart, krok końca z R-3.7, samouczek z R-7.7, pauza, stuknięcie i Escape ×3 w obu częściach, dom, brak danych albo kodu, dane obu ogrodów w warunku gotowości). Przy ograniczeniu ruchu scena pokazuje trzy stałe klatki po 3000 ms (S-D D-5): ogrodnika przy wyjściu krainy z napisem „Kraina ukończona”, ogrodnika przed pierwszym ogrodem nowej krainy z napisem „Nowa kraina” i ogrodnika przy miejscu 1 z napisem miejsca; przejścia, wejście i wygaszenie to przezroczystość po 150 ms. Gdy gracz przechodzi z poziomu 80 (albo 160, 240 …) na następny, gra pokazuje scenę końca podróży (S-D D-2): część pierwsza to koniec Zorzowego ogrodu z drogą do wyjścia krainy, napisem „Ogród ukończony · Zorzowy ogród”, „Podróż ukończona”, „Wszystkie krainy rozkwitły” i etykietą „Koniec podróży” (18,7 s), bez przejścia granicy pór roku; część druga to pełne wejście Łąki o świcie z R-8.6, po przenikaniu 150 ms między częściami; utwór poziomu L (R-6.6) przenika z początkiem części drugiej, przy ograniczeniu ruchu z początkiem przenikania do drugiej stałej klatki (po MOTION.reducedFade + MOTION.sceneReducedHold); pola z sadzonką jak przy zmianie krainy; przy ograniczeniu ruchu dwie stałe klatki jak w R-8.8. Teksty są w języku gry (R-5.2) według listy zatwierdzonej przez Reprezentanta produktu 2026-12-09 (S-D D-4); po angielsku napis „Land complete”, „{land}”, „All 4 gardens in bloom · next: {new land}”, napis „Land complete · {land}”, „New land · {new land}”, „Garden · {new garden}”, etykiety „Land complete · {land}”, „Entering {new land}”, koniec podróży „Journey complete”, „All lands in bloom”, „Journey's end”. Efekty dźwiękowe sceny grają według R-6.15: jak w R-8.8, a do tego wiatr przy przejściu przez granicę pór roku i fanfara awansu przy napisie „Kraina ukończona” (w scenie końca podróży przy napisie „Podróż ukończona”), z przyciszeniem muzyki według R-6.15 (S-E E-2, E-3).",
+        "cases": [
+         {
+          "id": "R-8.9-a",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
+         },
+         {
+          "id": "R-8.9-b",
+          "level": "unit",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.9-c",
+          "level": "unit",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.9-e",
+          "level": "e2e",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.9-f",
+          "level": "e2e",
+          "file": null,
+          "result": "planned",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.9-g",
+          "level": "visual",
+          "file": null,
+          "result": "manual",
+          "ran": null,
+          "entry": null
+         },
+         {
+          "id": "R-8.9-h",
+          "level": "unit",
+          "file": "tests/R-8/journey-scenes.test.ts",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-journey-scenes-data"
+         },
+         {
+          "id": "R-8.9-i",
+          "level": "unit",
+          "file": "source/app/presentation/screens/use-journey-scene.test.tsx",
+          "result": "pass",
+          "ran": "2026-12-22T02:19:04",
+          "entry": "R-8-level-entry-hook"
          }
         ]
        }
