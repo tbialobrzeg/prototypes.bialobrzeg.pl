@@ -52,12 +52,12 @@ button { font: inherit; color: inherit; }
 .work-surface { position: relative; overflow: hidden; background: var(--plane); }
 
 /* component.app-shell */
-.shell { display: grid; grid-template-columns: 232px 1fr; height: 100%; }
+.shell { display: grid; grid-template-columns: 232px 1fr; grid-template-rows: minmax(0, 1fr); height: 100%; }
 .shell-nav { background: var(--surface-2); border-right: 1px solid var(--hair); display: flex; flex-direction: column; padding: 16px 12px; gap: 4px; }
 .shell-brand { font-weight: 650; font-size: 14px; padding: 4px 8px 14px; letter-spacing: -0.01em; }
 .shell-brand small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12px; }
 .shell-section { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); padding: 12px 8px 4px; }
-.shell-main { display: grid; grid-template-rows: 56px 1fr; min-width: 0; height: 100%; }
+.shell-main { display: grid; grid-template-rows: 56px minmax(0, 1fr); min-width: 0; min-height: 0; height: 100%; }
 .shell-top { display: flex; align-items: center; gap: 16px; padding: 0 24px; border-bottom: 1px solid var(--hair); background: var(--surface); }
 .shell-crumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
 .shell-crumbs a, .link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--axis); cursor: pointer; }
@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; }
 .tab[aria-current="page"] { background: var(--ink); color: #fff; }
 .shell-spacer { flex: 1; }
 .shell-content { overflow: auto; padding: 24px; min-height: 0; }
-.shell-content.with-panel { display: grid; grid-template-columns: 1fr 360px; gap: 0; padding: 0; overflow: hidden; }
+.shell-content.with-panel { display: grid; grid-template-columns: 1fr 360px; grid-template-rows: minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; }
 .shell-content.with-panel > .scroll { overflow: auto; padding: 24px; min-width: 0; }
 
 /* component.product-nav-item */

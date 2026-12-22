@@ -1,5 +1,11 @@
 # Changelog prototypu
 
+## r2.1 (2026-12-22)
+
+- Baza: `r2`. Zadanie `PROC-centrum-przewijanie` (zgłoszenie Tomasza: „skrolowanie gola dol nie dziala na liscie zadan, nie widze co jest na dole”).
+- `assets/styles.css`: wiersze siatki okna `.shell`, `.shell-main` i `.shell-content.with-panel` mają `minmax(0, 1fr)` (wcześniej `1fr`/auto rosły do wysokości treści, więc obszar treści nie przewijał się, a dół długich ekranów był ucięty). ID, stany i komponenty bez zmian.
+- Capture 19 stanów: 12 identycznych bajt w bajt z r2; 7 stanów z treścią dłuższą niż 900 px (`task-detail.closed`, `task-detail.segment-selected`, `tasks.process`, `task-detail.process`, `task-detail.planning`, `requirements.process`, `requirement-detail.manual`) różni się tylko tym, że treść jest teraz w przewijanym obszarze; pierwszy ekran wygląda tak samo.
+
 ## r2 (2026-12-22)
 
 - Baza: `r1` (commit 78c8d5c). Docelowa rewizja: `r2`. Zadanie `PROC-centrum-aplikacja` (plan centrum dowodzenia, tryb Reprezentanta procesu 2026-12-22–2026-12-29: warianty dodające przyjęte za Tomasza, który oceni ich wygląd po powrocie).

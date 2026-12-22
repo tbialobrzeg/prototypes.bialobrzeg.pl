@@ -1,4 +1,4 @@
-# Centrum dowodzenia Software Factory — prototyp `r2`
+# Centrum dowodzenia Software Factory — prototyp `r2.1`
 
 Prototyp UI centrum dowodzenia: przegląd produktów, zadania produktu, zadanie z osią stanów i pracy aktorów, wymagania produktu i wymaganie z przypadkami testów. Dane fikcyjne (produkty Atlas, Kompas, Sygnał, Proces) o kształcie danych procesu, a od `r2` także prawdziwe dane procesu (fixture `real`, migawka `process dashboard data` z 2026-12-22, Q1075). Projekt: Lider procesu (Designer wewnętrzny, Q1074), zadania `PROC-centrum-prototyp` (r1) i `PROC-centrum-aplikacja` (r2).
 
@@ -25,6 +25,10 @@ Budowa: `assets/components.js` rysuje każdy komponent raz i trzyma etykiety int
 | Po uwadze do przeglądu (pasek faz na karcie) | 12/12 stanów i katalog ponownie: jeden anchor, brak powtórzonych ID, brak zagnieżdżonych przycisków, brak błędów |
 | Interakcje w podglądzie | filtr stanu, wiersz tabeli → zadanie, wybór zdarzenia (panel i kursor na osiach), zamknięcie panelu — sprawdzone |
 | Capture procesu | `process capture full --source prototype` dla 12 stanów na `mac-wide`: 12/12 powodzenie, zrzuty obejrzane |
+
+### Rewizja r2.1 (2026-12-22)
+
+Długie ekrany przewijają się w obszarze treści (siatka okna z `minmax(0, 1fr)`). Capture 19 stanów: 12 identycznych z r2, 7 z treścią dłuższą niż 900 px różni się tylko przewijanym obszarem. Manifest `revision_id` `r2.1`, checksums przeliczone.
 
 ### Rewizja r2 (2026-12-22)
 
