@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Sheet of five separate loose flower petals for a cozy painted garden puzzle game, in exactly the same art style as the attached reference: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges.\n\nExactly five petals in ONE horizontal row, evenly spaced, each clearly separated by wide empty white space, all about the same size, each a single loose petal (not a whole flower), in this order from left to right: 1. a dark red dahlia petal, narrow and cupped; 2. a golden-yellow rudbeckia petal, long with a brown base; 3. a bronze-orange chrysanthemum petal, thin and curled; 4. a purple aster petal, very narrow; 5. a soft pink Japanese anemone petal, wide and rounded.\n\nPlain flat pure white background. No stems, no leaves, no text, no letters, no numbers, no watermark, no shadows on the background.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/prompts/petals-autumn.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/petals.png",
+      "sha256": "effbbd5e8895b9d3202ffd3bfc0042ef371aa99c372b3c53e40d0b1afeb02d8c"
+    }
+  ],
+  "aspect": "21:9",
+  "size": null,
+  "seconds": 18.858,
+  "cost_usd": 0.13956,
+  "at": "2026-12-23T14:36:20+01:00",
+  "images": [
+    "tmp/r11/prototype/assets/generated/petals-autumn.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r11/prototype/assets/generated/petals-autumn.png",
+      "width": 1584,
+      "height": 672
+    }
+  ],
+  "text": null
+}

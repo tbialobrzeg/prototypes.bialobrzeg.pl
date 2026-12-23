@@ -119,11 +119,11 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
    r10.3 (Tomasz 2026-12-18 „co do sadzonek podczas brania to tam powinny byc same kwiaty zeby bylo widac istote czyli korlol i ksztal kwiatu”): w trójce
    i przy przeciąganiu sam kwiat gatunku (assets/img/flower-<kolor>.webp, --flower) na ok. 90% pola, na ciemnym dnie pola z obwódką koloru kwiatu. --hx, --hy, --hs: środek
    i bok główki kwiatu na obrazie plant (0..1, z tmp/r10.3/cut2.mjs) — do wzrostu. Krainy lato, jesień, zima tak samo (niżej przy paletach krain). */
-.bg-cell[data-color=poppy]{--flower:url(img/flower-poppy.webp);--flower-s:url(img/flower-poppy-s.webp);--plant:url(img/plant-poppy.webp);--plant-s:url(img/plant-poppy-s.webp);--ring:rgba(232,70,30,.85);--hx:0.477;--hy:0.3;--hs:0.657}
-.bg-cell[data-color=sun]{--flower:url(img/flower-sun.webp);--flower-s:url(img/flower-sun-s.webp);--plant:url(img/plant-sun.webp);--plant-s:url(img/plant-sun-s.webp);--ring:rgba(242,184,28,.9);--hx:0.493;--hy:0.338;--hs:0.674}
-.bg-cell[data-color=leaf]{--flower:url(img/flower-leaf.webp);--flower-s:url(img/flower-leaf-s.webp);--plant:url(img/plant-leaf.webp);--plant-s:url(img/plant-leaf-s.webp);--ring:rgba(214,120,180,.9);--hx:0.482;--hy:0.232;--hs:0.342}
-.bg-cell[data-color=drop]{--flower:url(img/flower-drop.webp);--flower-s:url(img/flower-drop-s.webp);--plant:url(img/plant-drop.webp);--plant-s:url(img/plant-drop-s.webp);--ring:rgba(60,130,245,.9);--hx:0.483;--hy:0.315;--hs:0.665}
-.bg-cell[data-color=berry]{--flower:url(img/flower-berry.webp);--flower-s:url(img/flower-berry-s.webp);--plant:url(img/plant-berry.webp);--plant-s:url(img/plant-berry-s.webp);--ring:rgba(240,140,180,.9);--hx:0.492;--hy:0.416;--hs:0.811}
+.bg-cell[data-color=poppy],.bg-seedflower-img[data-color=poppy]{--flower:url(img/flower-poppy.webp);--flower-s:url(img/flower-poppy-s.webp);--plant:url(img/plant-poppy.webp);--plant-s:url(img/plant-poppy-s.webp);--ring:rgba(232,70,30,.85);--hx:0.477;--hy:0.3;--hs:0.657}
+.bg-cell[data-color=sun],.bg-seedflower-img[data-color=sun]{--flower:url(img/flower-sun.webp);--flower-s:url(img/flower-sun-s.webp);--plant:url(img/plant-sun.webp);--plant-s:url(img/plant-sun-s.webp);--ring:rgba(242,184,28,.9);--hx:0.493;--hy:0.338;--hs:0.674}
+.bg-cell[data-color=leaf],.bg-seedflower-img[data-color=leaf]{--flower:url(img/flower-leaf.webp);--flower-s:url(img/flower-leaf-s.webp);--plant:url(img/plant-leaf.webp);--plant-s:url(img/plant-leaf-s.webp);--ring:rgba(214,120,180,.9);--hx:0.482;--hy:0.232;--hs:0.342}
+.bg-cell[data-color=drop],.bg-seedflower-img[data-color=drop]{--flower:url(img/flower-drop.webp);--flower-s:url(img/flower-drop-s.webp);--plant:url(img/plant-drop.webp);--plant-s:url(img/plant-drop-s.webp);--ring:rgba(60,130,245,.9);--hx:0.483;--hy:0.315;--hs:0.665}
+.bg-cell[data-color=berry],.bg-seedflower-img[data-color=berry]{--flower:url(img/flower-berry.webp);--flower-s:url(img/flower-berry-s.webp);--plant:url(img/plant-berry.webp);--plant-s:url(img/plant-berry-s.webp);--ring:rgba(240,140,180,.9);--hx:0.492;--hy:0.416;--hs:0.811}
 .bg-slot .bg-cell[data-color],.bg-small-tiles .bg-cell[data-color]{--flower:var(--flower-s);--plant:var(--plant-s)}
 .bg-cell[data-variant=filled]{background:var(--plant) 50% 50%/90% 90% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%;border-radius:20%;box-shadow:inset 0 0 0 calc(var(--cell,40px) * .05) var(--ring)}
 .bg-cell[data-variant=filled][data-ground=soil]{background:var(--plant) 50% 50%/90% 90% no-repeat,url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
@@ -971,21 +971,21 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r10.3 (Reprezentant, decyzja A: jeden element ma jeden wygląd): w krainach lato, jesień i zima sadzonki ich gatunków jak w r10.2 —
    sam kwiat w trójce (--flower), podrośnięta na polu (--plant), obwódka w kolorze kwiatu (--ring; rumianek i przebiśnieg kremowo-białe, bez zieleni).
    r10.5 (Q-N4-62): kafle krainy (--tile) usunięte — podgląd położenia pokazuje kwiat (--flower). */
-[data-land=summer] .bg-cell[data-color=poppy]{--flower:url(img/flower-summer-rose.webp);--flower-s:url(img/flower-summer-rose-s.webp);--plant:url(img/plant-summer-rose.webp);--plant-s:url(img/plant-summer-rose-s.webp);--ring:rgba(214,40,50,.9);--hx:0.468;--hy:0.295;--hs:0.597}
-[data-land=summer] .bg-cell[data-color=sun]{--flower:url(img/flower-summer-lily.webp);--flower-s:url(img/flower-summer-lily-s.webp);--plant:url(img/plant-summer-lily.webp);--plant-s:url(img/plant-summer-lily-s.webp);--ring:rgba(240,150,190,.9);--hx:0.499;--hy:0.335;--hs:0.7}
-[data-land=summer] .bg-cell[data-color=leaf]{--flower:url(img/flower-summer-chamomile.webp);--flower-s:url(img/flower-summer-chamomile-s.webp);--plant:url(img/plant-summer-chamomile.webp);--plant-s:url(img/plant-summer-chamomile-s.webp);--ring:rgba(250,244,222,.95);--hx:0.501;--hy:0.282;--hs:0.763}
-[data-land=summer] .bg-cell[data-color=drop]{--flower:url(img/flower-summer-lavender.webp);--flower-s:url(img/flower-summer-lavender-s.webp);--plant:url(img/plant-summer-lavender.webp);--plant-s:url(img/plant-summer-lavender-s.webp);--ring:rgba(150,100,220,.9);--hx:0.483;--hy:0.318;--hs:0.608}
-[data-land=summer] .bg-cell[data-color=berry]{--flower:url(img/flower-summer-hydrangea.webp);--flower-s:url(img/flower-summer-hydrangea-s.webp);--plant:url(img/plant-summer-hydrangea.webp);--plant-s:url(img/plant-summer-hydrangea-s.webp);--ring:rgba(110,150,240,.9);--hx:0.484;--hy:0.314;--hs:0.65}
-[data-land=autumn] .bg-cell[data-color=poppy]{--flower:url(img/flower-autumn-dahlia.webp);--flower-s:url(img/flower-autumn-dahlia-s.webp);--plant:url(img/plant-autumn-dahlia.webp);--plant-s:url(img/plant-autumn-dahlia-s.webp);--ring:rgba(240,90,30,.9);--hx:0.491;--hy:0.305;--hs:0.602}
-[data-land=autumn] .bg-cell[data-color=sun]{--flower:url(img/flower-autumn-chrysanthemum.webp);--flower-s:url(img/flower-autumn-chrysanthemum-s.webp);--plant:url(img/plant-autumn-chrysanthemum.webp);--plant-s:url(img/plant-autumn-chrysanthemum-s.webp);--ring:rgba(205,125,45,.9);--hx:0.499;--hy:0.333;--hs:0.686}
-[data-land=autumn] .bg-cell[data-color=leaf]{--flower:url(img/flower-autumn-rudbeckia.webp);--flower-s:url(img/flower-autumn-rudbeckia-s.webp);--plant:url(img/plant-autumn-rudbeckia.webp);--plant-s:url(img/plant-autumn-rudbeckia-s.webp);--ring:rgba(245,190,20,.9);--hx:0.501;--hy:0.302;--hs:0.78}
-[data-land=autumn] .bg-cell[data-color=drop]{--flower:url(img/flower-autumn-aster.webp);--flower-s:url(img/flower-autumn-aster-s.webp);--plant:url(img/plant-autumn-aster.webp);--plant-s:url(img/plant-autumn-aster-s.webp);--ring:rgba(170,120,230,.9);--hx:0.501;--hy:0.29;--hs:0.777}
-[data-land=autumn] .bg-cell[data-color=berry]{--flower:url(img/flower-autumn-anemone.webp);--flower-s:url(img/flower-autumn-anemone-s.webp);--plant:url(img/plant-autumn-anemone.webp);--plant-s:url(img/plant-autumn-anemone-s.webp);--ring:rgba(240,140,190,.9);--hx:0.473;--hy:0.305;--hs:0.63}
-[data-land=winter] .bg-cell[data-color=poppy]{--flower:url(img/flower-winter-poinsettia.webp);--flower-s:url(img/flower-winter-poinsettia-s.webp);--plant:url(img/plant-winter-poinsettia.webp);--plant-s:url(img/plant-winter-poinsettia-s.webp);--ring:rgba(220,40,30,.9);--hx:0.5;--hy:0.335;--hs:0.7}
-[data-land=winter] .bg-cell[data-color=sun]{--flower:url(img/flower-winter-snowdrop.webp);--flower-s:url(img/flower-winter-snowdrop-s.webp);--plant:url(img/plant-winter-snowdrop.webp);--plant-s:url(img/plant-winter-snowdrop-s.webp);--ring:rgba(236,244,250,.95);--hx:0.501;--hy:0.324;--hs:0.881}
-[data-land=winter] .bg-cell[data-color=leaf]{--flower:url(img/flower-winter-hellebore.webp);--flower-s:url(img/flower-winter-hellebore-s.webp);--plant:url(img/plant-winter-hellebore.webp);--plant-s:url(img/plant-winter-hellebore-s.webp);--ring:rgba(190,110,160,.9);--hx:0.462;--hy:0.308;--hs:0.611}
-[data-land=winter] .bg-cell[data-color=drop]{--flower:url(img/flower-winter-crocus.webp);--flower-s:url(img/flower-winter-crocus-s.webp);--plant:url(img/plant-winter-crocus.webp);--plant-s:url(img/plant-winter-crocus-s.webp);--ring:rgba(140,80,220,.9);--hx:0.5;--hy:0.36;--hs:0.802}
-[data-land=winter] .bg-cell[data-color=berry]{--flower:url(img/flower-winter-jasmine.webp);--flower-s:url(img/flower-winter-jasmine-s.webp);--plant:url(img/plant-winter-jasmine.webp);--plant-s:url(img/plant-winter-jasmine-s.webp);--ring:rgba(250,210,40,.9);--hx:0.493;--hy:0.33;--hs:0.898}
+[data-land=summer] .bg-cell[data-color=poppy],[data-land=summer] .bg-seedflower-img[data-color=poppy]{--flower:url(img/flower-summer-rose.webp);--flower-s:url(img/flower-summer-rose-s.webp);--plant:url(img/plant-summer-rose.webp);--plant-s:url(img/plant-summer-rose-s.webp);--ring:rgba(214,40,50,.9);--hx:0.468;--hy:0.295;--hs:0.597}
+[data-land=summer] .bg-cell[data-color=sun],[data-land=summer] .bg-seedflower-img[data-color=sun]{--flower:url(img/flower-summer-lily.webp);--flower-s:url(img/flower-summer-lily-s.webp);--plant:url(img/plant-summer-lily.webp);--plant-s:url(img/plant-summer-lily-s.webp);--ring:rgba(240,150,190,.9);--hx:0.499;--hy:0.335;--hs:0.7}
+[data-land=summer] .bg-cell[data-color=leaf],[data-land=summer] .bg-seedflower-img[data-color=leaf]{--flower:url(img/flower-summer-chamomile.webp);--flower-s:url(img/flower-summer-chamomile-s.webp);--plant:url(img/plant-summer-chamomile.webp);--plant-s:url(img/plant-summer-chamomile-s.webp);--ring:rgba(250,244,222,.95);--hx:0.501;--hy:0.282;--hs:0.763}
+[data-land=summer] .bg-cell[data-color=drop],[data-land=summer] .bg-seedflower-img[data-color=drop]{--flower:url(img/flower-summer-lavender.webp);--flower-s:url(img/flower-summer-lavender-s.webp);--plant:url(img/plant-summer-lavender.webp);--plant-s:url(img/plant-summer-lavender-s.webp);--ring:rgba(150,100,220,.9);--hx:0.483;--hy:0.318;--hs:0.608}
+[data-land=summer] .bg-cell[data-color=berry],[data-land=summer] .bg-seedflower-img[data-color=berry]{--flower:url(img/flower-summer-hydrangea.webp);--flower-s:url(img/flower-summer-hydrangea-s.webp);--plant:url(img/plant-summer-hydrangea.webp);--plant-s:url(img/plant-summer-hydrangea-s.webp);--ring:rgba(110,150,240,.9);--hx:0.484;--hy:0.314;--hs:0.65}
+[data-land=autumn] .bg-cell[data-color=poppy],[data-land=autumn] .bg-seedflower-img[data-color=poppy]{--flower:url(img/flower-autumn-dahlia.webp);--flower-s:url(img/flower-autumn-dahlia-s.webp);--plant:url(img/plant-autumn-dahlia.webp);--plant-s:url(img/plant-autumn-dahlia-s.webp);--ring:rgba(240,90,30,.9);--hx:0.491;--hy:0.305;--hs:0.602}
+[data-land=autumn] .bg-cell[data-color=sun],[data-land=autumn] .bg-seedflower-img[data-color=sun]{--flower:url(img/flower-autumn-chrysanthemum.webp);--flower-s:url(img/flower-autumn-chrysanthemum-s.webp);--plant:url(img/plant-autumn-chrysanthemum.webp);--plant-s:url(img/plant-autumn-chrysanthemum-s.webp);--ring:rgba(205,125,45,.9);--hx:0.499;--hy:0.333;--hs:0.686}
+[data-land=autumn] .bg-cell[data-color=leaf],[data-land=autumn] .bg-seedflower-img[data-color=leaf]{--flower:url(img/flower-autumn-rudbeckia.webp);--flower-s:url(img/flower-autumn-rudbeckia-s.webp);--plant:url(img/plant-autumn-rudbeckia.webp);--plant-s:url(img/plant-autumn-rudbeckia-s.webp);--ring:rgba(245,190,20,.9);--hx:0.501;--hy:0.302;--hs:0.78}
+[data-land=autumn] .bg-cell[data-color=drop],[data-land=autumn] .bg-seedflower-img[data-color=drop]{--flower:url(img/flower-autumn-aster.webp);--flower-s:url(img/flower-autumn-aster-s.webp);--plant:url(img/plant-autumn-aster.webp);--plant-s:url(img/plant-autumn-aster-s.webp);--ring:rgba(170,120,230,.9);--hx:0.501;--hy:0.29;--hs:0.777}
+[data-land=autumn] .bg-cell[data-color=berry],[data-land=autumn] .bg-seedflower-img[data-color=berry]{--flower:url(img/flower-autumn-anemone.webp);--flower-s:url(img/flower-autumn-anemone-s.webp);--plant:url(img/plant-autumn-anemone.webp);--plant-s:url(img/plant-autumn-anemone-s.webp);--ring:rgba(240,140,190,.9);--hx:0.473;--hy:0.305;--hs:0.63}
+[data-land=winter] .bg-cell[data-color=poppy],[data-land=winter] .bg-seedflower-img[data-color=poppy]{--flower:url(img/flower-winter-poinsettia.webp);--flower-s:url(img/flower-winter-poinsettia-s.webp);--plant:url(img/plant-winter-poinsettia.webp);--plant-s:url(img/plant-winter-poinsettia-s.webp);--ring:rgba(220,40,30,.9);--hx:0.5;--hy:0.335;--hs:0.7}
+[data-land=winter] .bg-cell[data-color=sun],[data-land=winter] .bg-seedflower-img[data-color=sun]{--flower:url(img/flower-winter-snowdrop.webp);--flower-s:url(img/flower-winter-snowdrop-s.webp);--plant:url(img/plant-winter-snowdrop.webp);--plant-s:url(img/plant-winter-snowdrop-s.webp);--ring:rgba(236,244,250,.95);--hx:0.501;--hy:0.324;--hs:0.881}
+[data-land=winter] .bg-cell[data-color=leaf],[data-land=winter] .bg-seedflower-img[data-color=leaf]{--flower:url(img/flower-winter-hellebore.webp);--flower-s:url(img/flower-winter-hellebore-s.webp);--plant:url(img/plant-winter-hellebore.webp);--plant-s:url(img/plant-winter-hellebore-s.webp);--ring:rgba(190,110,160,.9);--hx:0.462;--hy:0.308;--hs:0.611}
+[data-land=winter] .bg-cell[data-color=drop],[data-land=winter] .bg-seedflower-img[data-color=drop]{--flower:url(img/flower-winter-crocus.webp);--flower-s:url(img/flower-winter-crocus-s.webp);--plant:url(img/plant-winter-crocus.webp);--plant-s:url(img/plant-winter-crocus-s.webp);--ring:rgba(140,80,220,.9);--hx:0.5;--hy:0.36;--hs:0.802}
+[data-land=winter] .bg-cell[data-color=berry],[data-land=winter] .bg-seedflower-img[data-color=berry]{--flower:url(img/flower-winter-jasmine.webp);--flower-s:url(img/flower-winter-jasmine-s.webp);--plant:url(img/plant-winter-jasmine.webp);--plant-s:url(img/plant-winter-jasmine-s.webp);--ring:rgba(250,210,40,.9);--hx:0.493;--hy:0.33;--hs:0.898}
 /* Małe rozmiary także w krainach: wersje -s (reguła powtórzona po paletach krain, bo te ustawiają --flower i --plant). */
 .bg-slot .bg-cell[data-color],.bg-small-tiles .bg-cell[data-color]{--flower:var(--flower-s);--plant:var(--plant-s)}
 
@@ -1449,3 +1449,113 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-nov-art svg{position:absolute;inset:0;width:100%;height:100%}
 .bg-nov-art.is-swirl{background:radial-gradient(circle at 38% 30%,#8FE0F5 0%,#3DA9D3 42%,#1D6E98 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(8,50,80,.45)}
 .bg-nov-art.is-fall{background:radial-gradient(circle at 50% 25%,#7A5A3E 0%,#4A2F1C 55%,#2C1A0E 100%);box-shadow:inset 0 2px 3px rgba(255,235,200,.35),inset 0 -3px 5px rgba(0,0,0,.45)}
+
+/* ===== r11: zasady krain 2–4 (Rozsiew, Krąg, Zbiór, Kępa, Ślizg, Zorza) ===== */
+.bg-rulelayer{position:absolute;inset:0;pointer-events:none}
+.bg-basin{position:absolute;border-radius:12px;background:radial-gradient(circle,#4A2A17 0%,#2E180C 100%)}
+.bg-basin img{position:absolute;inset:-2%;width:104%;height:104%;filter:drop-shadow(0 3px 4px rgba(20,8,0,.55))}
+.bg-basin i{position:absolute;inset:22%;border-radius:50%;border:2px solid rgba(235,252,255,.75);opacity:0;animation:bg-basin 3.6s ease-out infinite}
+.bg-basin i:nth-child(3){animation-delay:1.8s}
+@keyframes bg-basin{0%{transform:scale(.15);opacity:0}25%{opacity:.8}100%{transform:scale(1.2);opacity:0}}
+.bg-current{position:absolute;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2);transform:rotate(var(--a));background:#D8F5FF;filter:drop-shadow(0 1px 1px rgba(5,30,48,.9));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 4l6 6-6 6' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 4l6 6-6 6' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.bg-current.is-ice{background:#F4FCFF}
+.bg-board[data-rules~=slide] .bg-cell[data-variant=empty]:not([data-ground=soil]):not([data-preview]){background:url(img/cell-ice.webp) center/100% 100%;box-shadow:none}
+/* Podgląd na ziemi: reguła pustego pola z ziemią zakrywała kwiat podglądu. */
+.bg-cell[data-ground=soil][data-variant=empty][data-preview=place]{background:var(--flower) 50% 50%/90% 90% no-repeat,url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
+.fx-seedflower>i{display:block;width:100%;height:100%;transform:scale(1.15);background:var(--flower) center/90% 90% no-repeat}
+.bg-cell.is-slide-from{outline:2.5px dashed #1F5E93;outline-offset:-4px;border-radius:8px}
+/* Zorza w podglądzie: linia naprzeciwko, która też zakwitnie, leży w malowanej poświacie (jedna wstęga przez całą linię), bez ramek. */
+.bg-cell.is-aurora{box-shadow:0 0 12px 5px rgba(80,240,180,.5),0 0 22px 8px rgba(150,90,255,.35)!important}
+.bg-cell.is-aurora::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:screen;opacity:.8;background:linear-gradient(100deg,#1FA873,#46F2B0 22%,#2A7FB8 42%,#9A5BFF 62%,#46F2B0 84%,#1FA873);background-size:800% 800%;background-position:calc(var(--cx)*14.28%) calc(var(--cy)*14.28%)}
+.fx-seed{position:absolute;width:12px;height:12px;margin:-6px;border-radius:60% 40% 60% 40%;background:radial-gradient(circle at 35% 30%,#FFF6CF,#E3B04B 60%,#8A5A1C);box-shadow:0 0 8px 2px rgba(255,226,140,.75);animation:fx-seed ease-in-out forwards}
+@keyframes fx-seed{0%{transform:translate(0,0) scale(.4)}50%{transform:translate(calc(var(--dx) * .5),calc(var(--dy) * .5 + var(--up))) rotate(160deg) scale(1.15)}100%{transform:translate(var(--dx),var(--dy)) rotate(320deg) scale(.7)}}
+.fx-tile.fx-sprout{transform-origin:50% 96%;animation:fx-sprout cubic-bezier(.34,1.36,.64,1) both}
+@keyframes fx-sprout{0%{transform:scale(.34)}100%{transform:scale(1)}}
+.fx-tile.fx-flow{animation:fx-flow cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes fx-flow{from{transform:translate(0,0)}50%{transform:translate(calc(var(--dx) * .5),calc(var(--dy) * .5)) scale(.93)}to{transform:translate(var(--dx),var(--dy))}}
+.fx-ripple{position:absolute;border-radius:10px;background:radial-gradient(circle,rgba(205,244,255,.75),rgba(96,190,230,.35) 60%,transparent 75%);opacity:0;animation:fx-ripple .6s ease-out}
+@keyframes fx-ripple{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.fx-harvest{position:absolute;border-radius:14px;border:3px solid #FFD977;background:radial-gradient(circle,rgba(255,224,130,.5),rgba(255,190,60,.12) 75%);box-shadow:0 0 18px 4px rgba(255,205,90,.7),inset 0 0 12px rgba(255,236,170,.6);animation:fx-harvest .9s ease-out forwards}
+@keyframes fx-harvest{0%{transform:scale(.3);opacity:0}35%{transform:scale(1);opacity:1}75%{opacity:1}100%{opacity:0}}
+.fx-clump{position:absolute;border-radius:10px;box-shadow:inset 0 0 0 3px #FFE08A,0 0 14px 3px rgba(255,214,100,.75);animation:fx-clump .44s ease-out forwards}
+@keyframes fx-clump{0%{opacity:0}40%,100%{opacity:1}}
+.bg-cell.fx-clump-pop{animation:fx-clump-pop .38s ease-in-out}
+@keyframes fx-clump-pop{50%{transform:scale(1.1)}}
+.fx-aurora{position:absolute;border-radius:14px;background:linear-gradient(90deg,rgba(80,240,190,.15),rgba(120,255,205,.85),rgba(150,190,255,.8),rgba(205,140,255,.65),rgba(80,240,190,.15));box-shadow:0 0 22px 8px rgba(110,240,205,.55);animation:fx-aurora ease-in-out forwards}
+.fx-aurora.is-col{background:linear-gradient(180deg,rgba(80,240,190,.15),rgba(120,255,205,.85),rgba(150,190,255,.8),rgba(205,140,255,.65),rgba(80,240,190,.15))}
+@keyframes fx-aurora{0%{transform:translate(0,0);opacity:0}15%{opacity:1}62%{transform:translate(var(--dx),var(--dy));opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.fx-tile.fx-slide{z-index:3;animation:fx-slide linear both}
+@keyframes fx-slide{0%{transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.5,0,.9,.6)}80%{transform:translate(0,0)}90%{transform:translate(var(--bx),var(--by))}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.bg-basin i{animation:none}}
+.fx-basket{position:absolute;z-index:3;animation:fx-basket 1.24s ease-out both;filter:drop-shadow(0 4px 5px rgba(20,8,0,.6))}
+.fx-basket img{width:100%;height:100%;display:block}
+@keyframes fx-basket{0%{transform:scale(.2);opacity:0}18%{transform:scale(1.12);opacity:1}26%,56%{transform:scale(1)}66%{transform:scale(1.1,.94)}76%{transform:scale(1);opacity:1}100%{transform:translateY(-14%) scale(.9);opacity:0}}
+.fx-tile.fx-gather{z-index:4;animation:fx-gather .5s ease-in both}
+@keyframes fx-gather{0%{transform:translate(0,0) scale(1);opacity:1}45%{transform:translate(calc(var(--dx) * .5),calc(var(--dy) * .5 + var(--up))) scale(.8)}92%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.35);opacity:0}}
+.bg-nov-art img{position:absolute;filter:none}
+.bg-nov-basin{left:13px;top:13px;width:26px;height:26px}.bg-nov-basket{left:9px;top:15px;width:35px;height:35px}
+.bg-nov-art.is-spread,.bg-nov-art.is-clump,.bg-nov-art.is-harvest{background:radial-gradient(circle at 50% 25%,#7A5A3E 0%,#4A2F1C 55%,#2C1A0E 100%)}
+.bg-nov-art.is-ring{background:radial-gradient(circle at 38% 30%,#8FE0F5 0%,#3DA9D3 42%,#1D6E98 100%)}
+.bg-nov-art.is-slide{background:url(img/cell-ice.webp) center/100% 100%}
+.bg-nov-art.is-aurora{background:linear-gradient(180deg,#1B2B57,#2E4C86 50%,#1B2B57)}
+.bg-goalcard-new.is-two{display:block}
+.bg-goalcard-rule{display:flex;align-items:center;gap:12px;margin-top:8px}
+.bg-goalcard-rule>span{font-size:14px;line-height:1.28}
+.bg-goalcard-rules{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bg-goalcard-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 5px;border-radius:14px;background:#FFF;box-shadow:inset 0 0 0 2px #E2C690;font:800 15px/1 var(--font,inherit);color:#8A4326}
+.bg-goalcard-chip .bg-goalcard-newimg{width:52px;height:52px;zoom:.65;border-radius:10px;overflow:hidden}
+.bg-goalcard-chip .bg-goalcard-newimg>*{width:100%;height:100%;display:block}
+/* r11: koniec podróży (journey.end) */
+.bg-end{position:absolute;inset:0;overflow:hidden;background:#1B2B57}
+.bg-end-view{position:absolute;inset:0;overflow:hidden}
+.bg-end-cam{position:absolute;left:0;top:0;width:1376px;height:768px;transform-origin:0 0;background-size:100% 100%}
+.bg-end-aurora{position:absolute;left:-10%;right:-10%;top:-4%;height:38%;mix-blend-mode:screen;filter:blur(14px);-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.bg-end-aurora i{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(100deg,transparent 0 5%,#3FF0A8 9%,transparent 15%,#8C6BFF 20%,transparent 27%);background-size:140% 100%;animation:bg-end-aurora 11s ease-in-out infinite alternate}
+.bg-end-aurora i:nth-child(2){animation-duration:15s;animation-direction:alternate-reverse;opacity:.35;transform:scaleX(-1)}
+.bg-end-aurora i:nth-child(3){animation-duration:19s;opacity:.25}
+@keyframes bg-end-aurora{0%{background-position:0 0;transform:skewX(-6deg)}100%{background-position:60% 0;transform:skewX(8deg)}}
+.bg-end-petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bg-end-petals img{position:absolute;top:-30px;width:20px;height:20px;opacity:0}
+.is-live .bg-end-petals img{animation:bg-end-petal linear infinite}
+@keyframes bg-end-petal{0%{transform:translate(0,0) rotate(0);opacity:0}8%,85%{opacity:.95}100%{transform:translate(46px,105vh) rotate(420deg);opacity:0}}
+.bg-card.bg-end-card{position:absolute;left:14px;right:14px;bottom:calc(var(--pad-b,34px) + 4px);width:auto;max-width:none;margin:0;text-align:center}
+.bg-end.is-side .bg-end-card{left:4%;right:auto;bottom:auto;top:50%;width:min(440px,42%);transform:translateY(-50%)}
+.bg-end-lands{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
+.bg-end-land{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bg-end-land i{position:relative;display:block;width:64px;height:64px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 3px #F4C95B,0 0 0 5px #8A5320,0 4px 8px rgba(40,20,4,.4)}
+.bg-end-land .bg-lplace-tick{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px}
+.bg-end-land b{font:700 13px/1.15 var(--font,inherit)}
+.bg-end-text{margin:4px 0 12px;font:600 16px/1.35 var(--font,inherit)}
+.bg-end.is-live .bg-end-card{animation:bg-end-card .5s 1.1s cubic-bezier(.2,.9,.3,1.1) both}
+.bg-end.is-live .bg-end-land{animation:bg-end-land .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes bg-end-card{0%{opacity:0;translate:0 40px}100%{opacity:1;translate:0 0}}
+@keyframes bg-end-land{0%{opacity:0;scale:.3}100%{opacity:1;scale:1}}
+[data-layout=landscape] .bg-end-land i{width:44px;height:44px}[data-layout=landscape] .bg-end-lands{margin:4px 0}[data-layout=landscape] .bg-end-text{font-size:14px;margin:2px 0 6px}
+@media (prefers-reduced-motion:reduce){.bg-end-aurora i,.is-live .bg-end-petals img,.bg-end.is-live .bg-end-card,.bg-end.is-live .bg-end-land{animation:none}.bg-end-petals{display:none}}
+.bg-end:not(.is-side) .bg-end-cam{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+[data-layout=landscape] .bg-end-card .bg-actions{display:flex;flex-direction:row;gap:10px}[data-layout=landscape] .bg-end-card .bg-actions .bg-btn{flex:1;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px;font-size:16px}
+/* r11: obrazek zasady 52 px zmniejsza się razem z polem 40 px w telefonie w poziomie; „Dwie zasady” obok siebie */
+[data-layout=landscape] .bg-goalcard-new .bg-goalcard-newimg>.bg-nov-art{width:52px;height:52px;zoom:.769}
+[data-layout=landscape] .bg-goalcard:has(.is-two){width:min(690px,84%);max-width:none}
+[data-layout=landscape] .bg-goalcard-new.is-two{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}[data-layout=landscape] .bg-goalcard-new.is-two>b{grid-column:1/-1}
+[data-layout=landscape] .bg-goalcard-new.is-two .bg-goalcard-rule{margin-top:0;align-items:flex-start}
+[data-layout=landscape] .bg-goalcard-rules{margin-top:6px}
+/* r11: telefon w poziomie — dom na czas karty celu stoi w rogu ekranu, nie na obrazku celu */
+[data-layout=landscape] .bg-screen.is-goalcard [data-element-id="element.game.exit"]{position:fixed;left:calc(var(--pad-l,0px) + 12px);top:12px}
+[data-layout=landscape] .bg-screen.is-goalcard [data-element-id="element.game.exit"]+*{margin-left:56px}
+/* r11: Krąg — kanał z wodą */
+.bg-channel{position:absolute;background:url(img/rule-ring-channel.webp) center/100% 100%}
+.bg-channel b{position:absolute;inset:7%;overflow:hidden;border-radius:16%}
+.bg-channel i{position:absolute;inset:-25%;background:conic-gradient(rgba(190,250,255,0) 0 12%,rgba(190,250,255,.34) 23%,rgba(190,250,255,0) 25% 45%,rgba(190,250,255,.24) 56%,rgba(190,250,255,0) 58% 78%,rgba(190,250,255,.3) 89%,rgba(190,250,255,0) 91%);animation:bg-channel 9s linear infinite}
+@keyframes bg-channel{to{transform:rotate(360deg)}}
+.bg-cell.is-ring[data-variant=empty]:not([data-ground=soil]):not([data-preview]){background:rgba(120,225,235,.09);box-shadow:inset 0 0 0 1.5px rgba(190,245,250,.28)}
+@media (prefers-reduced-motion:reduce){.bg-channel i{animation:none}}
+.bg-nov-art.is-painted{background:#1A3A48}.bg-nov-art.is-painted img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bg-nov-art.is-ring.is-painted{background:radial-gradient(circle at 50% 40%,#7FB56A,#3F7A3C)}
+.bg-end.is-side .bg-end-card{width:min(600px,46%)}
+.bg-wide .bg-end-land i{width:92px;height:92px}.bg-wide .bg-end-land b{font-size:16px}.bg-wide .bg-end-text{font-size:19px;margin:10px 0 18px}.bg-wide .bg-end-card h2{font-size:34px}.bg-wide .bg-end-lands{margin:20px 0 14px}
+/* r11: karta z dwiema zasadami albo dwoma celami mieści się na najniższych telefonach: wiersze na pełną szerokość, w poziomie szersza karta i mniejsza ikona celu */
+.bg-goalcard-new.is-two span,.bg-goalcard-new.is-text span{text-wrap:wrap}
+.bg-phone .bg-goalcard:has(.is-two) .bg-goalcard-ic{width:56px;height:56px;margin-top:6px}
+[data-layout=landscape] .bg-goalcard:has(.is-text){width:min(620px,92%);max-width:none}
+[data-layout=landscape] .bg-goalcard:has(.is-two,.is-text) .bg-goalcard-ic{width:34px;height:34px;margin-top:2px;margin-bottom:2px}

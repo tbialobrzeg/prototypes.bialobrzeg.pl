@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "One square board tile for a cozy painted winter garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges.\n\nAn empty planting slot frozen over with natural pond ice, seen straight from above: a rounded square, medium cold blue ice (clearly bluer and deeper than white), a thick uneven rim of sparkling white hoarfrost crystals growing inward from all four edges and corners, a few delicate branching white cracks running from one corner toward the middle, two tiny trapped air bubbles and one soft curved glossy highlight. Hand-painted natural ice, not a window, not a glass button, not a flat gradient. The middle stays calm so that flowers placed on top are the brightest thing. Readable at 44 by 44 pixels.\n\nOne single tile, front view, centered, filling about 92 percent of the square picture, on a plain flat pure white background. No flowers, no snowflake symbols, no text, no letters, no numbers, no watermark, no shadow on the background.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/prompts/cell-ice-v2.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/ui-kit.png",
+      "sha256": "3588305d5be6600658033a69a1ecf5af1941092ead60f37683d237989926bec4"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 15.375,
+  "cost_usd": 0.137912,
+  "at": "2026-12-23T14:46:19+01:00",
+  "images": [
+    "tmp/r11/prototype/assets/generated/cell-ice-v2.jpg"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r11/prototype/assets/generated/cell-ice-v2.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

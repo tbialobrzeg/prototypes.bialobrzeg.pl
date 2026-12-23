@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Bloomgrid — sześć nowych zasad</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r109">
+<style>
+/* r11: jedna strona do oceny animacji i dźwięków zasad (poza manifestem). Ruch gra ramka prototypu; na znak `bg-rule` strona gra próbkę zasady. */
+body{margin:0;background:#E9E2CF;font-family:var(--font);color:var(--ink)}
+.zs{max-width:900px;margin:0 auto;padding:16px 12px 32px;display:grid;gap:12px;justify-items:center}
+.zs h1{margin:0;font-size:24px;text-align:center}
+.zs p{margin:0;max-width:46ch;text-align:center;font-size:16px;line-height:1.4;min-height:2.8em}
+.zs-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,460px)}
+.zs button{font:inherit;font-weight:700;border-radius:14px;border:2px solid #C9BB9A;background:#FFF8E8;color:var(--ink);cursor:pointer;min-height:48px}
+.zs-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;font-size:15px}
+.zs-tabs img{width:32px;height:32px}
+.zs button[aria-pressed=true],#again{background:#2F6B2A;border-color:#2F6B2A;color:#fff}
+.zs button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+#again{padding:8px 24px;font-size:17px}
+.zs-stage{position:relative;overflow:hidden;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.3);background:#2b3a22}
+.zs-stage iframe{width:480px;height:852px;border:0;display:block;transform-origin:0 0}
+</style>
+</head>
+<body>
+<main class="zs">
+  <h1>Sześć nowych zasad</h1>
+  <div class="zs-tabs" role="group" aria-label="Zasada"></div>
+  <p id="text" aria-live="polite">Włącz dźwięk i wybierz zasadę. Ruch zagra się sam.</p>
+  <button type="button" id="again" hidden>Pokaż jeszcze raz</button>
+  <div class="zs-stage" hidden><iframe title="Podgląd zasady"></iframe></div>
+</main>
+<script>
+(function () {
+  var RULES = [
+    ['spread', 'Rozsiew', 'game.level-21-spread', 'Gdy zakwitnie rabata, kwiaty się rozsiewają: puste pole między dwoma takimi samymi kwiatami dostaje taki sam kwiat.'],
+    ['ring', 'Krąg', 'game.level-31-ring', 'Gdy zakwitnie rabata, woda fontanny przesuwa wszystko w kręgu o jedno pole, zgodnie ze wskazówkami zegara.'],
+    ['harvest', 'Zbiór', 'game.level-41-harvest', 'Gdy rząd i kolumna zakwitną razem, do koszyka trafia cały kwadrat wokół ich skrzyżowania.'],
+    ['clump', 'Kępa', 'game.level-51-clump', 'Gdy zakwitnie rabata, zakwita też kępa co najmniej trzech takich samych kwiatów, która jej dotyka.'],
+    ['slide', 'Ślizg', 'game.level-61-slide', 'Na lodzie sadzonka sunie w stronę strzałek, aż na coś trafi.'],
+    ['aurora', 'Zorza', 'game.level-71-aurora', 'Gdy zakwitnie rabata, zorza odbija ją na drugiej połowie ogrodu: zakwita też linia naprzeciwko.']];
+  var ctx = null, sound = {}, now = null;
+  var tabs = document.querySelector('.zs-tabs'), text = document.getElementById('text'), again = document.getElementById('again'), stage = document.querySelector('.zs-stage'), frame = stage.querySelector('iframe');
+  /* Kadr: plansza z celem nad nią; reszta ekranu telefonu nie jest tu potrzebna. */
+  function fit() {
+    var d = frame.contentDocument, b = d && d.querySelector('[data-element-id="element.game.board"]'); if (!b) return false;
+    var box = b.getBoundingClientRect(), top = box.top - 104, h = box.height + 116, w = box.width + 12, left = box.left + box.width / 2 - w / 2;
+    var k = Math.min(1.3, (document.documentElement.clientWidth - 24) / w, Math.max(0.7, (innerHeight - 270) / h));
+    frame.style.transform = 'scale(' + k + ') translate(' + -left + 'px,' + -top + 'px)'; stage.style.width = w * k + 'px'; stage.style.height = h * k + 'px'; return true;
+  }
+  /* Dźwięk odblokowuje dotknięcie przycisku (Safari), a próbka gra dopiero ze znakiem animacji. */
+  function unlock() {
+    var A = window.AudioContext || window.webkitAudioContext; if (!A) return; if (!ctx) ctx = new A(); if (ctx.state !== 'running') ctx.resume();
+    RULES.forEach(function (r) { if (!sound[r[0]]) sound[r[0]] = fetch('sound-samples/zasady/' + r[0] + '.m4a').then(function (x) { return x.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { ctx.decodeAudioData(b, ok, no); }); }); });
+  }
+  function play(kind) { if (!ctx || !sound[kind]) return; sound[kind].then(function (b) { var s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(); document.body.dataset.played = (document.body.dataset.played || '') + kind + ' '; }); }
+  frame.addEventListener('load', function () {
+    var d = frame.contentDocument; if (!d || !now) return;
+    var css = d.createElement('style'); css.textContent = '[data-prototype-tool]{display:none!important} body{padding-bottom:0!important}'; d.head.append(css);
+    frame.contentWindow.dispatchEvent(new frame.contentWindow.Event('resize'));
+    (function wait() { if (!fit()) setTimeout(wait, 30); else frame.style.opacity = 1; })();
+    d.addEventListener('bg-rule', function (e) { if (e.detail === now[0]) play(e.detail); });
+  });
+  function show(r) {
+    now = r; unlock(); text.textContent = r[3]; again.hidden = false; stage.hidden = false; frame.style.opacity = 0;
+    [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.rule === r[0])); });
+    frame.src = 'index.html?mode=user_preview&state=' + r[2] + '&target=iphone-standard';
+  }
+  RULES.forEach(function (r) {
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.rule = r[0]; b.setAttribute('aria-pressed', 'false');
+    var i = document.createElement('img'); i.src = 'assets/img/rule-icon-' + r[0] + '.webp'; i.alt = ''; b.append(i, r[1]); b.addEventListener('click', function () { show(r); }); tabs.append(b);
+  });
+  again.addEventListener('click', function () { show(now); });
+  addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

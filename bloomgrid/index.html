@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r108">
-<script src="assets/bloomgrid-rules.js?v=r108"></script>
-<script src="assets/bloomgrid-ui.js?v=r108"></script>
-<script src="assets/bloomgrid-levels.js?v=r108"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r109">
+<script src="assets/bloomgrid-rules.js?v=r109"></script>
+<script src="assets/bloomgrid-ui.js?v=r109"></script>
+<script src="assets/bloomgrid-levels.js?v=r109"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -286,7 +286,37 @@
   /* screen.level-map (r9, Q-N4-9; r9.7, Q-N4-36): mapa poziomów do oglądania podróży — nagłówek z powrotem do ekranu startowego, mapa
      ogrodu bieżącego poziomu (r9.9.18: bez zakładek ogrodów; ukończone miejsca z ozdobą „ukończone”, ogrodnik przy bieżącym, mgła dalej) i przycisk
      „Graj · Poziom n”. Po poziomie 10 karta „Kolejne ogrody wkrótce” z przyciskiem Wolnej grządki. */
+  /* screen.level-map, stan journey.end (r11, Q-N4-110): koniec podróży po poziomie 80 — Zorzowy ogród z ogrodnikiem przy altanie, zorza,
+     przegląd 4 krain i karta „Wszystkie ogrody ożyły”. Kolejność: ogród sam 1,4 s, krainy po kolei co 260 ms, potem tekst i przyciski. */
+  function renderEnd(surface, ctx) {
+    var S = ctx.S, land = world.lands[3], g = land.gardens[3], W = 1376, H = 768, stand = GM[g.id].elements[4].stop;
+    surface.setAttribute('data-land', 'winter');
+    var cam = h('div', { 'class': 'bg-end-cam', style: { backgroundImage: 'url(' + g.img + ')' } },
+      h('span', { 'class': 'bg-lmap-gardener', 'data-element-id': 'element.journey.gardener', role: 'img', 'aria-label': S.end_gardener_sr, style: { left: stand[0] + 'px', top: stand[1] + 'px' } }, BG.gardener({ frame: 2, label: false })));
+    var view = h('div', { 'class': 'bg-end-view', 'data-element-id': 'element.journey.map', 'data-garden': g.id }, h('div', { 'class': 'bg-lmap-blur', 'aria-hidden': 'true', style: { backgroundImage: 'url(' + g.img + ')', backgroundPosition: '80% 100%' } }), cam, h('div', { 'class': 'bg-end-aurora', 'aria-hidden': 'true', html: '<i></i><i></i><i></i>' }));
+    var petals = h('div', { 'class': 'bg-end-petals', 'aria-hidden': 'true' }); ['', 'summer-', 'autumn-', 'winter-'].forEach(function (l, a) { ['poppy', 'sun', 'berry', 'drop'].forEach(function (c, b) { var k = a * 4 + b;
+      petals.append(h('img', { src: 'assets/img/petal-' + l + c + '.webp', alt: '', style: { left: (k * 37 + 5) % 100 + '%', animationDelay: 600 + (k * 431) % 4200 + 'ms', animationDuration: 5200 + (k * 317) % 2600 + 'ms' } })); }); });
+    var lands = h('div', { 'class': 'bg-end-lands', 'data-element-id': 'element.journey.end.lands', role: 'list' }, world.lands.map(function (l, i) {
+      return h('span', { 'class': 'bg-end-land', role: 'listitem', style: { animationDelay: 1400 + i * 260 + 'ms' } }, h('i', { style: { backgroundImage: 'url(' + l.map.img + ')' }, html: '<span class="bg-lplace-tick">' + BG.DONE_TICK + '</span>' }), h('b', {}, BG.landName(S, l))); }));
+    var free = BG.button({ elementId: 'element.journey.end.free', variant: 'primary', label: S.home_free, interactionId: 'interaction.journey.end.free', action: 'tap', expected: 'navigate game.classic-start: Wolna grządka', onClick: function () { ctx.nav.go('game.classic-start'); } });
+    var home = BG.button({ elementId: 'element.journey.end.home', variant: 'secondary', label: S.to_home, interactionId: 'interaction.journey.end.home', action: 'tap', expected: 'navigate screen.home (home.levels-complete)', onClick: function () { ctx.nav.go('home.levels-complete'); } });
+    var card = h('div', { 'class': 'bg-card bg-end-card', role: 'dialog', 'aria-labelledby': 'bg-end-title', 'data-component-id': 'component.panel', 'data-element-id': 'element.journey.end', 'data-variant': 'journey-end' },
+      h('h2', { id: 'bg-end-title', 'class': 'bg-result-title' }, S.end_title), lands, h('p', { 'class': 'bg-end-text', 'data-element-id': 'element.journey.end.text' }, S.end_text), h('div', { 'class': 'bg-actions' }, free, home));
+    var wrap = h('div', { 'class': 'bg-end' + (ctx.nav.live ? ' is-live' : '') }, view, petals, card);
+    surface.append(wrap);
+    return { layout: function () {
+      var vw = wrap.clientWidth, vh = wrap.clientHeight; if (!vw) return;
+      var side = ctx.geo.wide || ctx.geo.layout === 'landscape'; wrap.classList.toggle('is-side', side); /* najpierw układ karty, potem jej rozmiar */
+      var aw = side ? vw - card.offsetWidth - 40 : vw, ah = side ? vh : vh - card.offsetHeight - 20;
+      var k = side ? Math.max(vw / W, vh / H) : Math.max(vh * 0.62 / H, vw / W, ah / H); /* telefon: ogród wypełnia miejsce nad kartą */
+      var fx = side ? 1075 : 1120, fy = side ? 330 : 270;
+      var x = Math.min(0, Math.max(vw - W * k, (side ? vw - aw / 2 : aw / 2) - fx * k)), y = Math.min(0, Math.max((side ? vh : ah + 40) - H * k, ah / 2 - fy * k));
+      cam.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')'; cam.style.setProperty('--inv', String(1 / k)); },
+      images: [g.img].concat(world.lands.map(function (l) { return l.map.img; })) };
+  }
+
   function renderMap(surface, ctx) {
+    if (ctx.sc.end) return renderEnd(surface, ctx);
     var S = ctx.S, sc = ctx.sc, lv = sc.levels || { current: 1 }, land = world.lands[0];
     var LMAX = lv.max || 10; /* r10: stany etapu 2 (levels.max = 20) — mapa ogrodów 3 i 4; stany etapu 1 bez zmian (10) */
     var gi = Math.min(LMAX / 5 - 1, Math.floor((Math.min(lv.current, LMAX) - 1) / 5)); /* r9.9.18: zawsze ogród bieżącego poziomu */
@@ -315,9 +345,9 @@
     }
     if (lv.current > LMAX) {
       wrap.append(BG.panel({ componentId: 'component.panel', elementId: 'element.journey.coming-soon', variant: 'coming-soon', cls: 'bg-result bg-over', row: ctx.geo.layout === 'landscape' || ctx.geo.wide, title: S.coming_title, titleCls: 'bg-result-title',
-        body: [BG.goldFlowers(3, 'element.journey.coming-soon.art'), h('p', { 'class': 'bg-result-seeds', 'data-element-id': 'element.journey.coming-soon.text' }, S.coming_text)],
+        body: [BG.goldFlowers(3, 'element.journey.coming-soon.art'), h('p', { 'class': 'bg-result-seeds', 'data-element-id': 'element.journey.coming-soon.text' }, BG.fmt(S.coming_text, { land: S.land_title_gen[land.id] }))],
         actions: [BG.button({ elementId: 'element.journey.coming-soon.free', variant: 'primary', label: S.home_free, interactionId: 'interaction.journey.coming-soon.free', action: 'tap', expected: 'navigate game.classic-start: Wolna grządka', onClick: function () { ctx.nav.go('game.classic-start'); } }),
-          BG.button({ elementId: 'element.journey.coming-soon.close', variant: 'secondary', label: S.close, interactionId: 'interaction.journey.coming-soon.close', action: 'tap', expected: 'zamyka kartę; mapa z ukończonymi poziomami 1–10', onClick: function (e) { e.target.closest('.bg-scrim').remove(); } })] }));
+          BG.button({ elementId: 'element.journey.coming-soon.close', variant: 'secondary', label: S.close, interactionId: 'interaction.journey.coming-soon.close', action: 'tap', expected: 'zamyka kartę; mapa z ukończonymi poziomami ostatniego ogrodu', onClick: function (e) { e.target.closest('.bg-scrim').remove(); } })] }));
     }
     surface.append(wrap);
     return { layout: function () { mv.layout(); }, images: [mv.img] };
@@ -338,6 +368,9 @@
 
   /* screen.game */
   function renderGame(surface, ctx) {
+    /* r11: poziom krainy nazywa kwiaty jej nazwami (cel, brak do celu, opisy). */
+    var landLv = ctx.sc.mode === 'level' && ctx.sc.level, landS = landLv ? BG.landStrings(ctx.S, BG.journeyPos(world, landLv).landKey) : ctx.S;
+    ctx = Object.assign({}, ctx, { S: landS });
     var S = ctx.S, loc = ctx.loc, geo = ctx.geo, sc = ctx.sc, daily = sc.mode === 'daily';
     /* r9: poziom z celem (sc.mode = level, sc.level = n) — plansza, teren, cel i worek z danych poziomu (BGRules.LEVELS); scenariusz może
        nadpisać planszę (board), teren (ground), postęp celu (got), położone klocki (placed), wynik i trójkę, żeby pokazać chwilę próby.
@@ -871,6 +904,7 @@
     /* r9: stałe klatki poziomu (capture) i karta celu na starcie próby. */
     if (lvMode) {
       BG.shapeLayer(board, state.board);
+      BG.ruleLayer(board, BGRules.levelData(LVN)); /* r11 */
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(LVN).garden.img, location.href).href + '")');
       /* r10.1 (Q-N4-55): bez stałej zielonej obwódki świeżo ożywionych pól — zielony poblask tylko w animacji, stan stały = zwykłe pole. */
       if (sc.levelEnd === 'done') goalApi.done();

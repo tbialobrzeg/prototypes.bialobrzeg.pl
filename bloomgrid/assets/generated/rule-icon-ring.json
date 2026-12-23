@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Square game icon (a small illustrated scene that fills the WHOLE square picture edge to edge, no border, no frame, no white margin) for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges. Very simple bold shapes, only a few large objects, readable at 52 by 52 pixels. Movement is shown by the scene itself, never by arrows. No arrows, no text, no letters, no numbers, no symbols, no watermark.\n\nScene: a round stone garden fountain with turquoise water seen from slightly above, a swirling ring of water flows around it carrying three flowers along the current: a blue hydrangea, a pink lily and a violet lavender, with foam trails behind them showing they are drifting around the fountain.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/prompts/rule-icon-ring.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/ui-kit.png",
+      "sha256": "3588305d5be6600658033a69a1ecf5af1941092ead60f37683d237989926bec4"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/fountain-basin.jpg",
+      "sha256": "f27b59597358c05232d965ffa6f3231472ba74efbc44e58a0be86cfa17b6ab57"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 18.39,
+  "cost_usd": 0.139898,
+  "at": "2026-12-23T14:46:22+01:00",
+  "images": [
+    "tmp/r11/prototype/assets/generated/rule-icon-ring.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r11/prototype/assets/generated/rule-icon-ring.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

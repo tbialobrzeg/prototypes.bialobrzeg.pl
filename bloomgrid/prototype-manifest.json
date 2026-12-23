@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r10.8",
+  "revision_id": "r11",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -526,6 +526,14 @@
       "fixture_id": "default"
     },
     {
+      "state_id": "journey.end",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.end.en",
+      "fixture_id": "english"
+    },
+    {
       "state_id": "game.level-1",
       "fixture_id": "default"
     },
@@ -682,6 +690,46 @@
       "fixture_id": "default"
     },
     {
+      "state_id": "game.level-21-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-22-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-26-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-28-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-31-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-36-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-41-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-51-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-goal-card",
+      "fixture_id": "default"
+    },
+    {
       "state_id": "game.level-11",
       "fixture_id": "default"
     },
@@ -706,6 +754,70 @@
       "fixture_id": "default"
     },
     {
+      "state_id": "game.level-21",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-21-spread",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-31",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-31-ring",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-36",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-36-two",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-41",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-41-harvest",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-51",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-51-clump",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61-slide",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-aurora",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-drag",
+      "fixture_id": "default"
+    },
+    {
       "state_id": "journey.level-map-garden-3",
       "fixture_id": "default"
     },
@@ -719,6 +831,46 @@
     },
     {
       "state_id": "game.level-11-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-21-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-22-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-26-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-28-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-31-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-36-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-41-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-51-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-61-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-71-goal-card.en",
       "fixture_id": "english"
     },
     {

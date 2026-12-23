@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game icon for a cozy painted autumn garden puzzle game, in exactly the same art style as the attached reference: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges.\n\nA round woven wicker harvest basket seen from the front and slightly from above, warm honey-brown weave, a tall arched handle, a small deep orange ribbon tied on the handle, two maple leaves tucked at the side. The basket is EMPTY and open at the top, so flowers can visibly drop into it. Very simple bold shapes that stay readable at 32 by 32 pixels.\n\nOne object, centered, filling about 90 percent of a square picture, on a plain flat pure white background. No fruit, no flowers inside, no text, no letters, no numbers, no watermark, no shadow on the background.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/prompts/harvest-basket.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/ui-kit.png",
+      "sha256": "3588305d5be6600658033a69a1ecf5af1941092ead60f37683d237989926bec4"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 19.03,
+  "cost_usd": 0.139538,
+  "at": "2026-12-23T14:36:20+01:00",
+  "images": [
+    "tmp/r11/prototype/assets/generated/harvest-basket.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r11/prototype/assets/generated/harvest-basket.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

@@ -1,5 +1,13 @@
 # Bloomgrid r9 — specyfikacja responsywności i ruchu
 
+## r11 „Nowe krainy: sześć zasad i koniec podróży” (Reprezentant Q-R11-1…6, 2026-12-23)
+
+- **Karta z dwiema zasadami:** w pionie i na Macu jedna pod drugą; telefon w poziomie obok siebie.
+- **Telefon w poziomie, karta celu:** przycisk domu stoi w lewym górnym rogu okna, żeby nie zasłaniał obrazka zasady.
+- **Koniec podróży:** telefon w poziomie i Mac: karta po lewej, altana i ogrodnik widoczne po prawej; podpisy krain ≥ 11,5 px.
+- **Czasy zasad:** lot nasion 420 ms i wyrastanie 400 ms; Krąg 620 ms; Zbiór 700 ms; Kępa 380 ms i Zorza 420 ms przed rozkwitem; Ślizg: postój 160 ms, potem 75 ms na pole, razem najwyżej 860 ms; postój między zasadami 300 ms.
+- reduced-motion: każda zasada to przenikanie 150 ms, Ślizg bez ruchu.
+
 ## r10.8 „Sadzonka rośnie w całości” (Tomasz 2026-12-23 „wersja B”)
 
 - **Wzrost po posadzeniu** (każdy układ): Po posadzeniu kwiat z trójki do 20% czasu siada na ziemi jako kwiat małej sadzonki (34% pełnej wielkości), spod niego pokazuje się jej łodyga z liśćmi (12–20%), a od 20 do 92% cała roślina rośnie od dolnej krawędzi do pełnej wielkości z lekkim odbiciem. Sadzonka w żadnej chwili nie jest mniejsza niż 34% swojej pełnej wielkości, a pole ani przez klatkę nie jest puste. Czas 1000 ms, w polu czyszczonej linii 400 ms (potem rozkwit linii). Krzywe: siadanie `cubic-bezier(.215,.61,.355,1)`, wzrost `cubic-bezier(.34,1.36,.64,1)`. Kwiat z trójki znika od 20 do 32% nad tym samym kwiatem na obrazie rośliny.

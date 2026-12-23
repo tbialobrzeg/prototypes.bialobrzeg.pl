@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game object for a cozy painted garden puzzle game, in exactly the same art style as the attached reference: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges.\n\nA small round stone garden fountain seen STRAIGHT FROM ABOVE (perfect top-down view, a perfect circle, no perspective, no tilt): a ring of warm light sandstone blocks with a little moss and two or three tiny blue hydrangea petals on the rim, inside it clear turquoise water with soft concentric ripples, and in the very center a small carved stone flower-shaped spout with a short bubbling splash of white water. The ring is about one eighth of the diameter wide.\n\nOne object, centered, a perfect circle filling about 92 percent of a square picture, on a plain flat pure white background. No text, no letters, no numbers, no watermark, no shadow on the background.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/prompts/fountain-basin.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/ui-kit.png",
+      "sha256": "3588305d5be6600658033a69a1ecf5af1941092ead60f37683d237989926bec4"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 13.971,
+  "cost_usd": 0.138018,
+  "at": "2026-12-23T14:36:15+01:00",
+  "images": [
+    "tmp/r11/prototype/assets/generated/fountain-basin.jpg"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r11/prototype/assets/generated/fountain-basin.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Square game icon (a small illustrated scene that fills the WHOLE square picture edge to edge, no border, no frame, no white margin) for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges. Very simple bold shapes, only a few large objects, readable at 52 by 52 pixels. Movement is shown by the scene itself, never by arrows. No arrows, no text, no letters, no numbers, no symbols, no watermark.\n\nScene: a round honey-brown wicker basket with a tall handle on autumn soil, overflowing with a red dahlia, a golden rudbeckia and a pink anemone, with one more flower dropping in from above with a soft motion trail, warm golden light.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/prompts/rule-icon-harvest.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/ui-kit.png",
+      "sha256": "3588305d5be6600658033a69a1ecf5af1941092ead60f37683d237989926bec4"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/harvest-basket.png",
+      "sha256": "0f5d2ea3a7c1d37e98771ae8afd67eefe713282ca687119fcf7b40b1f55f77df"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 18.129,
+  "cost_usd": 0.140782,
+  "at": "2026-12-23T14:46:22+01:00",
+  "images": [
+    "tmp/r11/prototype/assets/generated/rule-icon-harvest.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r11/prototype/assets/generated/rule-icon-harvest.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

@@ -32,7 +32,7 @@
     "new_game": "Nowa gra",
     "continue": "Kontynuuj",
     "daily": "Wyzwanie dnia",
-    "meta_saved": "Zapisana gra\u00a0· kwiaty: {n}",
+    "meta_saved": "Zapisana gra · kwiaty: {n}",
     "meta_new_level": "Od poziomu {n}",
     "meta_daily": "Najwięcej kwiatów dnia: {n}",
     "play_again": "Zagraj ponownie",
@@ -72,8 +72,8 @@
     "praise_5": "Rajski ogród!",
     "praise_flowerbed": "Kolorowa rabata!",
     "level": "Poziom {n}",
-    "over_level": "Poziom {n}\u00a0· {name}",
-    "over_free": "Wolna grządka\u00a0· {name}",
+    "over_level": "Poziom {n} · {name}",
+    "over_free": "Wolna grządka · {name}",
     "motifs": {
      "blossom-wall": "Kwietna ściana",
      "lily-pond": "Staw z liliami",
@@ -90,7 +90,7 @@
      "berry": "kwiat wiśni"
     },
     "journey_head": "Odkrywaj {l} krainy i {g} ogrodów",
-    "journey_garden": "Ogród {n} z {m}\u00a0· {garden}",
+    "journey_garden": "Ogród {n} z {m} · {garden}",
     "journey_sr": "Podróż: {land}. Mapa poziomów.",
     "scene_entry_sr": "Wejście do poziomu {n} · {garden}",
     "scene_level_sr": "Przejście na poziom {n} · {garden}",
@@ -144,7 +144,7 @@
      "holly-court": "Ostrokrzewowy dziedziniec",
      "aurora-garden": "Zorzowy ogród"
     },
-    "meta_daily_saved": "Dzisiejsze podejście\u00a0· kwiaty: {n}",
+    "meta_daily_saved": "Dzisiejsze podejście · kwiaty: {n}",
     "level_n": "Poziom {n}",
     "and": " i ",
     "field_1": "pole ziemi",
@@ -203,15 +203,15 @@
     "novelty_stone_name": "Kamień",
     "novelty_stone": "Korzenie kwitnącej rabaty kruszą stary gruz. Kamień najpierw pęka.",
     "novelty_swirl_name": "Wir",
-    "novelty_swirl": "Po każdej rabacie kwiaty tuż obok niej zmieniają kolor na następny w kole.",
+    "novelty_swirl": "Gdy zakwitnie rabata, kwiaty tuż obok niej zmieniają kolor na następny w kole.",
     "novelty_fall_name": "Opadanie",
     "novelty_fall": "Gdy zakwitnie rząd, kwiaty nad nim opadają. Może zakwitnąć następny rząd.",
     "win_title": "Poziom {n} ukończony!",
     "next": "Dalej",
     "again": "Jeszcze raz",
     "map": "Mapa",
-    "map_play": "Graj\u00a0· Poziom {n}",
-    "map_play_saved": "Graj\u00a0· Poziom {n}\u00a0· Kontynuuj",
+    "map_play": "Graj · Poziom {n}",
+    "map_play_saved": "Graj · Poziom {n} · Kontynuuj",
     "play": "Graj",
     "close": "Zamknij",
     "fail_almost": "Prawie!",
@@ -232,10 +232,10 @@
     "pause_restart": "Zacznij poziom od nowa",
     "home_play": "Graj",
     "meta_play": "Poziom {n}",
-    "meta_play_saved": "Poziom {n}\u00a0· Kontynuuj",
+    "meta_play_saved": "Poziom {n} · Kontynuuj",
     "home_free": "Wolna grządka",
     "meta_free": "Gra bez końca",
-    "meta_free_saved": "Kontynuuj\u00a0· kwiaty: {n}",
+    "meta_free_saved": "Kontynuuj · kwiaty: {n}",
     "lmap_sub": "Poziomy {a}–{b}",
     "lmap_garden": "Ogród {n}",
     "soon": "Wkrótce",
@@ -244,7 +244,7 @@
     "pin_current_sr": "Poziom {n}, bieżący — graj",
     "pin_locked_sr": "Poziom {n}, zamknięty",
     "coming_title": "Kolejne ogrody wkrótce",
-    "coming_text": "Wszystkie poziomy dwóch pierwszych ogrodów są ukończone. Nowe ogrody są w drodze — do tego czasu czeka Wolna grządka.",
+    "coming_text": "Wszystkie poziomy {land} są ukończone. Nowe krainy są w drodze — do tego czasu czeka Wolna grządka.",
     "saved_attempt_note": "Zapisana próba poziomu {m} zostanie usunięta.",
     "pause_restart_free": "Zacznij od nowa",
     "card_flowers": "+{n} {w}",
@@ -258,7 +258,108 @@
     "card_soil_revive": "Ziemia pod nimi ożywa",
     "win_sub_green": "Ogród ożywiony!",
     "win_sub_color": "Bukiet zebrany!",
-    "win_sub_empty": "Grządka uprzątnięta!"
+    "win_sub_empty": "Grządka uprzątnięta!",
+    "novelty_spread_name": "Rozsiew",
+    "novelty_spread": "Gdy zakwitnie rabata, kwiaty się rozsiewają: puste pole między dwoma takimi samymi kwiatami dostaje taki sam kwiat.",
+    "novelty_ring_name": "Krąg",
+    "novelty_ring": "Gdy zakwitnie rabata, woda fontanny przesuwa wszystko w kręgu o jedno pole, zgodnie ze wskazówkami zegara.",
+    "novelty_harvest_name": "Zbiór",
+    "novelty_harvest": "Gdy jednym ruchem zakwitną rząd i kolumna, zbierasz też plony wokół ich skrzyżowania (3 × 3).",
+    "novelty_clump_name": "Kępa",
+    "novelty_clump": "Gdy zakwitnie rabata, zakwita też kępa co najmniej trzech takich samych kwiatów, która jej dotyka.",
+    "novelty_slide_name": "Ślizg",
+    "novelty_slide": "Na lodzie sadzonka sunie w stronę strzałek, aż na coś trafi.",
+    "novelty_aurora_name": "Zorza",
+    "novelty_aurora": "Gdy zakwitnie rabata, zorza odbija ją na drugiej połowie ogrodu: zakwita też linia naprzeciwko.",
+    "novelty_two_head": "Dwie zasady naraz",
+    "goal_both": "Ożyw {n} {w} i zbierz bukiet: {list}",
+    "novelty_back": "Wraca {r}",
+    "novelty_goals_name": "dwa cele naraz",
+    "novelty_goals": "Poziom kończy się, gdy ziemia ożyje i bukiet będzie gotowy.",
+    "win_sub_both": "Ogród ożywiony, bukiet zebrany!",
+    "card_story_21": "Lato. Kwiaty same się tu rozsiewają. Pomóż im.",
+    "card_story_41": "Jesień. Sad czeka na zbiór.",
+    "card_story_61": "Zima. Polana skuta lodem.",
+    "land_colors": {
+     "summer": {
+      "colors": {
+       "poppy": "róża",
+       "sun": "lilia",
+       "leaf": "rumianek",
+       "drop": "lawenda",
+       "berry": "hortensja"
+      },
+      "colors_gen": {
+       "poppy": "róż",
+       "sun": "lilii",
+       "leaf": "rumianków",
+       "drop": "lawend",
+       "berry": "hortensji"
+      },
+      "colors_gen_one": {
+       "poppy": "róży",
+       "sun": "lilii",
+       "leaf": "rumianku",
+       "drop": "lawendy",
+       "berry": "hortensji"
+      }
+     },
+     "autumn": {
+      "colors": {
+       "poppy": "dalia",
+       "sun": "chryzantema",
+       "leaf": "rudbekia",
+       "drop": "aster",
+       "berry": "zawilec"
+      },
+      "colors_gen": {
+       "poppy": "dalii",
+       "sun": "chryzantem",
+       "leaf": "rudbekii",
+       "drop": "asterów",
+       "berry": "zawilców"
+      },
+      "colors_gen_one": {
+       "poppy": "dalii",
+       "sun": "chryzantemy",
+       "leaf": "rudbekii",
+       "drop": "astra",
+       "berry": "zawilca"
+      }
+     },
+     "winter": {
+      "colors": {
+       "poppy": "gwiazda betlejemska",
+       "sun": "przebiśnieg",
+       "leaf": "ciemiernik",
+       "drop": "krokus",
+       "berry": "jaśmin"
+      },
+      "colors_gen": {
+       "poppy": "gwiazd betlejemskich",
+       "sun": "przebiśniegów",
+       "leaf": "ciemierników",
+       "drop": "krokusów",
+       "berry": "jaśminów"
+      },
+      "colors_gen_one": {
+       "poppy": "gwiazdy betlejemskiej",
+       "sun": "przebiśniegu",
+       "leaf": "ciemiernika",
+       "drop": "krokusa",
+       "berry": "jaśminu"
+      }
+     }
+    },
+    "end_title": "Wszystkie ogrody ożyły!",
+    "end_text": "Dziękujemy, ogrodniku. Cztery krainy znów kwitną, a w Wolnej grządce zawsze coś urośnie.",
+    "end_gardener_sr": "Ogrodnik przy kryształowej altanie w Zorzowym ogrodzie",
+    "land_title_gen": {
+     "spring-meadow": "Krainy Wiosennej Łąki",
+     "summer-rose-garden": "Krainy Letniego Różanego Ogrodu",
+     "golden-orchard": "Krainy Złotego Sadu",
+     "frost-garden": "Krainy Szronowego Ogrodu"
+    }
    },
    "scenarios": {
     "home.first-run": {
@@ -2816,18 +2917,29 @@
      },
      "notice": null,
      "levels": {
-      "current": 11,
+      "current": 21,
+      "max": 20,
       "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
+       "1": 1,
+       "2": 1,
+       "3": 1,
        "4": 1,
-       "5": 3,
-       "6": 2,
-       "7": 2,
-       "8": 3,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
        "9": 1,
-       "10": 2
+       "10": 1,
+       "11": 1,
+       "12": 1,
+       "13": 1,
+       "14": 1,
+       "15": 1,
+       "16": 1,
+       "17": 1,
+       "18": 1,
+       "19": 1,
+       "20": 1
       }
      },
      "saved": {
@@ -2871,18 +2983,29 @@
       "daily": 298
      },
      "levels": {
-      "current": 11,
+      "current": 21,
+      "max": 20,
       "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
+       "1": 1,
+       "2": 1,
+       "3": 1,
        "4": 1,
-       "5": 3,
-       "6": 2,
-       "7": 2,
-       "8": 3,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
        "9": 1,
-       "10": 2
+       "10": 1,
+       "11": 1,
+       "12": 1,
+       "13": 1,
+       "14": 1,
+       "15": 1,
+       "16": 1,
+       "17": 1,
+       "18": 1,
+       "19": 1,
+       "20": 1
       }
      }
     },
@@ -4141,6 +4264,735 @@
        "15": 1
       }
      }
+    },
+    "game.level-21": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 21,
+     "seed": 1121,
+     "board": [
+      "........",
+      "........",
+      ".p.pp.p.",
+      "...slbds",
+      ".p.pp.p.",
+      "l......d",
+      "........",
+      "..s....."
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6
+    },
+    "game.level-21-spread": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 21,
+     "seed": 1121,
+     "board": [
+      "........",
+      "........",
+      ".p.pp.p.",
+      "...slbds",
+      ".p.pp.p.",
+      "l......d",
+      "........",
+      "..s....."
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 3,
+      "col": 0
+     }
+    },
+    "game.level-31": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 31,
+     "seed": 1131,
+     "board": [
+      "........",
+      ".s......",
+      "..b.b...",
+      "..bxx...",
+      "...xxb..",
+      "..Bb.b..",
+      "........",
+      "slds...p"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "leaf"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6
+    },
+    "game.level-31-ring": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 31,
+     "seed": 1131,
+     "board": [
+      "........",
+      ".s......",
+      "..b.b...",
+      "..bxx...",
+      "...xxb..",
+      "..Bb.b..",
+      "........",
+      "slds...p"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "leaf"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 7,
+      "col": 4
+     }
+    },
+    "game.level-36": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 36,
+     "seed": 1136,
+     "board": [
+      "...slbds",
+      "........",
+      "..p.p...",
+      "..bxx...",
+      "...xxb..",
+      "..s.s...",
+      "........",
+      ".l....d."
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6
+    },
+    "game.level-36-two": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 36,
+     "seed": 1136,
+     "board": [
+      "...slbds",
+      "........",
+      "..p.p...",
+      "..bxx...",
+      "...xxb..",
+      "..s.s...",
+      "........",
+      ".l....d."
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 0,
+      "col": 0
+     }
+    },
+    "game.level-41": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 41,
+     "seed": 1141,
+     "board": [
+      "...p....",
+      "...s....",
+      "..lbd...",
+      "pls..dbs",
+      "..d.s...",
+      "...l....",
+      "...b....",
+      "...d...."
+     ],
+     "tray": [
+      {
+       "shape": "corner3-tl",
+       "color": "poppy"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6
+    },
+    "game.level-41-harvest": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 41,
+     "seed": 1141,
+     "board": [
+      "...p....",
+      "...s....",
+      "..lbd...",
+      "pls..dbs",
+      "..d.s...",
+      "...l....",
+      "...b....",
+      "...d...."
+     ],
+     "tray": [
+      {
+       "shape": "corner3-tl",
+       "color": "poppy"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 3,
+      "col": 3
+     }
+    },
+    "game.level-51": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "board": [
+      "........",
+      "........",
+      "..b.....",
+      ".bb...d.",
+      "slp...ds",
+      "....bb..",
+      "....b.l.",
+      "........"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "sun"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6
+    },
+    "game.level-51-clump": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "board": [
+      "........",
+      "........",
+      "..b.....",
+      ".bb...d.",
+      "slp...ds",
+      "....bb..",
+      "....b.l.",
+      "........"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "sun"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 4,
+      "col": 3
+     }
+    },
+    "game.level-61": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "board": [
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      ".......d",
+      "p......s",
+      "slp...db"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6
+    },
+    "game.level-61-slide": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "board": [
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      ".......d",
+      "p......s",
+      "slp...db"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 1,
+      "col": 3
+     }
+    },
+    "game.level-61-drag": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "board": [
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      ".......d",
+      "p......s",
+      "slp...db"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "drag": {
+      "slot": 0,
+      "row": 1,
+      "col": 3
+     }
+    },
+    "game.level-71": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "board": [
+      "........",
+      "slpd...b",
+      "........",
+      ".s......",
+      ".....l..",
+      "........",
+      ".p..l.b.",
+      "........"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6
+    },
+    "game.level-71-aurora": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "board": [
+      "........",
+      "slpd...b",
+      "........",
+      ".s......",
+      ".....l..",
+      "........",
+      ".p..l.b.",
+      "........"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 1,
+      "col": 4
+     }
+    },
+    "game.level-71-drag": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "board": [
+      "........",
+      "slpd...b",
+      "........",
+      ".s......",
+      ".....l..",
+      "........",
+      ".p..l.b.",
+      "........"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "drag": {
+      "slot": 0,
+      "row": 1,
+      "col": 4
+     }
+    },
+    "game.level-21-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 21,
+     "seed": 1121,
+     "goalCard": true
+    },
+    "game.level-22-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 22,
+     "seed": 1122,
+     "goalCard": true
+    },
+    "game.level-26-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 26,
+     "seed": 1126,
+     "goalCard": true
+    },
+    "game.level-28-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 28,
+     "seed": 1128,
+     "goalCard": true
+    },
+    "game.level-31-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 31,
+     "seed": 1131,
+     "goalCard": true
+    },
+    "game.level-36-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 36,
+     "seed": 1136,
+     "goalCard": true
+    },
+    "game.level-41-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 41,
+     "seed": 1141,
+     "goalCard": true
+    },
+    "game.level-51-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "goalCard": true
+    },
+    "game.level-61-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "goalCard": true
+    },
+    "game.level-71-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "goalCard": true
+    },
+    "journey.end": {
+     "screen": "map",
+     "end": true,
+     "records": {
+      "daily": 298
+     }
     }
    },
    "catalog": {
@@ -4214,7 +5066,7 @@
     "new_game": "New game",
     "continue": "Continue",
     "daily": "Daily challenge",
-    "meta_saved": "Saved game\u00a0· flowers: {n}",
+    "meta_saved": "Saved game · flowers: {n}",
     "meta_new_level": "From level {n}",
     "meta_daily": "Most flowers today: {n}",
     "play_again": "Play again",
@@ -4254,8 +5106,8 @@
     "praise_5": "Paradise!",
     "praise_flowerbed": "Flower bed!",
     "level": "Level {n}",
-    "over_level": "Level {n}\u00a0· {name}",
-    "over_free": "Free garden\u00a0· {name}",
+    "over_level": "Level {n} · {name}",
+    "over_free": "Free garden · {name}",
     "motifs": {
      "blossom-wall": "Flower wall",
      "lily-pond": "Lily pond",
@@ -4272,7 +5124,7 @@
      "berry": "cherry blossom"
     },
     "journey_head": "Explore {l} lands and {g} gardens",
-    "journey_garden": "Garden {n} of {m}\u00a0· {garden}",
+    "journey_garden": "Garden {n} of {m} · {garden}",
     "journey_sr": "Journey: {land}. Level map.",
     "scene_entry_sr": "Entering level {n} · {garden}",
     "scene_level_sr": "On to level {n} · {garden}",
@@ -4326,7 +5178,7 @@
      "holly-court": "Holly court",
      "aurora-garden": "Aurora garden"
     },
-    "meta_daily_saved": "Today's attempt\u00a0· flowers: {n}",
+    "meta_daily_saved": "Today's attempt · flowers: {n}",
     "level_n": "Level {n}",
     "and": " and ",
     "field_1": "soil tile",
@@ -4381,15 +5233,15 @@
     "novelty_stone_name": "Stone",
     "novelty_stone": "Roots of a blooming bed break up old rubble. A Stone cracks first.",
     "novelty_swirl_name": "Whirl",
-    "novelty_swirl": "After each bed, the flowers right next to it turn to the next colour on the wheel.",
+    "novelty_swirl": "When a bed blooms, the flowers right next to it turn to the next colour on the wheel.",
     "novelty_fall_name": "Falling",
     "novelty_fall": "When a row blooms, the flowers above it fall down. The next row may bloom.",
     "win_title": "Level {n} complete!",
     "next": "Next",
     "again": "Try again",
     "map": "Map",
-    "map_play": "Play\u00a0· Level {n}",
-    "map_play_saved": "Play\u00a0· Level {n}\u00a0· Continue",
+    "map_play": "Play · Level {n}",
+    "map_play_saved": "Play · Level {n} · Continue",
     "play": "Play",
     "close": "Close",
     "fail_almost": "So close!",
@@ -4410,10 +5262,10 @@
     "pause_restart": "Restart level",
     "home_play": "Play",
     "meta_play": "Level {n}",
-    "meta_play_saved": "Level {n}\u00a0· Continue",
+    "meta_play_saved": "Level {n} · Continue",
     "home_free": "Free garden",
     "meta_free": "Endless game",
-    "meta_free_saved": "Continue\u00a0· flowers: {n}",
+    "meta_free_saved": "Continue · flowers: {n}",
     "lmap_sub": "Levels {a}–{b}",
     "lmap_garden": "Garden {n}",
     "soon": "Coming soon",
@@ -4422,7 +5274,7 @@
     "pin_current_sr": "Level {n}, current — play",
     "pin_locked_sr": "Level {n}, locked",
     "coming_title": "More gardens coming soon",
-    "coming_text": "Every level of the first two gardens is complete. New gardens are on the way — until then, the Free garden is waiting.",
+    "coming_text": "Every level in {land} is complete. New lands are on the way — until then, the Free garden is waiting.",
     "saved_attempt_note": "Your saved level {m} attempt will be removed.",
     "pause_restart_free": "Start over",
     "card_flowers": "+{n} {w}",
@@ -4435,7 +5287,108 @@
     "card_soil_revive": "The soil beneath them comes alive",
     "win_sub_green": "Garden revived!",
     "win_sub_color": "Bouquet picked!",
-    "win_sub_empty": "Bed cleared!"
+    "win_sub_empty": "Bed cleared!",
+    "novelty_spread_name": "Self-seeding",
+    "novelty_spread": "When a bed blooms, flowers seed themselves: an empty tile between two matching flowers gets the same flower.",
+    "novelty_ring_name": "Ring",
+    "novelty_ring": "When a bed blooms, the fountain's water moves everything in the ring one tile clockwise.",
+    "novelty_harvest_name": "Harvest",
+    "novelty_harvest": "When one move makes a row and a column bloom, you also harvest the 3 × 3 around where they cross.",
+    "novelty_clump_name": "Clump",
+    "novelty_clump": "When a bed blooms, a clump of three or more matching flowers touching it blooms too.",
+    "novelty_slide_name": "Slide",
+    "novelty_slide": "On the ice, a seedling slides towards the arrows until it hits something.",
+    "novelty_aurora_name": "Aurora",
+    "novelty_aurora": "When a bed blooms, the aurora mirrors it on the other half of the garden: the opposite line blooms too.",
+    "novelty_two_head": "Two rules at once",
+    "goal_both": "Revive {n} {w} and pick a bouquet: {list}",
+    "novelty_back": "{r} is back",
+    "novelty_goals_name": "two goals at once",
+    "novelty_goals": "The level ends when the soil is alive and the bouquet is ready.",
+    "win_sub_both": "Garden revived, bouquet picked!",
+    "card_story_21": "Summer. Flowers seed themselves here. Help them.",
+    "card_story_41": "Autumn. The orchard is ready for harvest.",
+    "card_story_61": "Winter. The glade is locked in ice.",
+    "land_colors": {
+     "summer": {
+      "colors": {
+       "poppy": "rose",
+       "sun": "lily",
+       "leaf": "chamomile",
+       "drop": "lavender",
+       "berry": "hydrangea"
+      },
+      "colors_gen": {
+       "poppy": "roses",
+       "sun": "lilies",
+       "leaf": "chamomiles",
+       "drop": "lavenders",
+       "berry": "hydrangeas"
+      },
+      "colors_gen_one": {
+       "poppy": "rose",
+       "sun": "lily",
+       "leaf": "chamomile",
+       "drop": "lavender",
+       "berry": "hydrangea"
+      }
+     },
+     "autumn": {
+      "colors": {
+       "poppy": "dahlia",
+       "sun": "chrysanthemum",
+       "leaf": "rudbeckia",
+       "drop": "aster",
+       "berry": "anemone"
+      },
+      "colors_gen": {
+       "poppy": "dahlias",
+       "sun": "chrysanthemums",
+       "leaf": "rudbeckias",
+       "drop": "asters",
+       "berry": "anemones"
+      },
+      "colors_gen_one": {
+       "poppy": "dahlia",
+       "sun": "chrysanthemum",
+       "leaf": "rudbeckia",
+       "drop": "aster",
+       "berry": "anemone"
+      }
+     },
+     "winter": {
+      "colors": {
+       "poppy": "poinsettia",
+       "sun": "snowdrop",
+       "leaf": "hellebore",
+       "drop": "crocus",
+       "berry": "jasmine"
+      },
+      "colors_gen": {
+       "poppy": "poinsettias",
+       "sun": "snowdrops",
+       "leaf": "hellebores",
+       "drop": "crocuses",
+       "berry": "jasmines"
+      },
+      "colors_gen_one": {
+       "poppy": "poinsettia",
+       "sun": "snowdrop",
+       "leaf": "hellebore",
+       "drop": "crocus",
+       "berry": "jasmine"
+      }
+     }
+    },
+    "end_title": "Every garden is alive!",
+    "end_text": "Thank you, gardener. All four lands are in bloom again, and something will always grow in the Free garden.",
+    "end_gardener_sr": "The gardener by the crystal gazebo in the Aurora garden",
+    "land_title_gen": {
+     "spring-meadow": "the Land of the Spring Meadow",
+     "summer-rose-garden": "the Land of the Summer Rose Garden",
+     "golden-orchard": "the Land of the Golden Orchard",
+     "frost-garden": "the Land of the Frost Garden"
+    }
    },
    "scenarios": {
     "home.first-run": {
@@ -4979,6 +5932,123 @@
      "level": 16,
      "seed": 1616,
      "goalCard": true
+    },
+    "game.level-21-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 21,
+     "seed": 1121,
+     "goalCard": true
+    },
+    "game.level-22-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 22,
+     "seed": 1122,
+     "goalCard": true
+    },
+    "game.level-26-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 26,
+     "seed": 1126,
+     "goalCard": true
+    },
+    "game.level-28-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 28,
+     "seed": 1128,
+     "goalCard": true
+    },
+    "game.level-31-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 31,
+     "seed": 1131,
+     "goalCard": true
+    },
+    "game.level-36-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 36,
+     "seed": 1136,
+     "goalCard": true
+    },
+    "game.level-41-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 41,
+     "seed": 1141,
+     "goalCard": true
+    },
+    "game.level-51-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "goalCard": true
+    },
+    "game.level-61-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "goalCard": true
+    },
+    "game.level-71-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "goalCard": true
+    },
+    "journey.end": {
+     "screen": "map",
+     "end": true,
+     "records": {
+      "daily": 298
+     }
     }
    },
    "catalog": {

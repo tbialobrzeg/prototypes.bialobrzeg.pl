@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Square game icon (a small illustrated scene that fills the WHOLE square picture edge to edge, no border, no frame, no white margin) for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges. Very simple bold shapes, only a few large objects, readable at 52 by 52 pixels. Movement is shown by the scene itself, never by arrows. No arrows, no text, no letters, no numbers, no symbols, no watermark.\n\nScene: dark garden soil seen from the front, two big matching red roses standing left and right, and between them a small young red rose just sprouting from the soil in a soft golden glow, with a few glowing seeds floating from the two big roses toward the middle.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/prompts/rule-icon-spread.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/generated/ui-kit.png",
+      "sha256": "3588305d5be6600658033a69a1ecf5af1941092ead60f37683d237989926bec4"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r11/prototype/assets/img/flower-summer-rose.webp",
+      "sha256": "2c3b66bf4588baf364f95f4e8eb04ef5e8ef84341bc8308460339d7e64fd01b4"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.987,
+  "cost_usd": 0.14016,
+  "at": "2026-12-23T14:46:22+01:00",
+  "images": [
+    "tmp/r11/prototype/assets/generated/rule-icon-spread.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r11/prototype/assets/generated/rule-icon-spread.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

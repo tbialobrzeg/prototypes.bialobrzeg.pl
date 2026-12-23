@@ -1,0 +1,5 @@
+Single game object for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges.
+
+A shallow garden water channel seen STRAIGHT FROM ABOVE (perfect top-down view, no perspective): it forms a closed SQUARE ring with softly rounded outer corners. The ring is exactly one quarter of the picture wide on every side, so the empty square in the middle is exactly half of the picture wide. The channel is a dark, calm, deep teal water bed with fine lighter ripple lines following the ring clockwise, bordered on its outer and inner edge by a THIN rim of small warm sandstone pebbles with a little moss. Water is dark and low contrast so that colorful flower tiles placed on it stay the brightest thing.
+
+The middle square is empty, plain flat pure white. The ring touches almost the edges of the picture; outside it plain flat pure white. No fountain, no flowers, no arrows, no text, no letters, no numbers, no watermark, no shadow on the background.

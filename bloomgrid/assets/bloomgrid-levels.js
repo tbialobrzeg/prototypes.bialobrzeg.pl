@@ -70,6 +70,7 @@
   BG.goalText = function (S, goal) {
     if (goal.kind === 'green') return BG.fmt(S.goal_green, { n: goal.n, w: BG.plural(S, goal.n, 'field') });
     if (goal.kind === 'empty') return S.goal_empty;
+    if (goal.kind === 'both') return BG.fmt(S.goal_both, { n: goal.n, w: BG.plural(S, goal.n, 'field'), list: Object.keys(goal.colors).map(function (c) { return goal.colors[c] + '\u00a0' + S.colors_gen[c]; }).join(S.and) }); /* r11: cel złożony */
     return BG.fmt(S.goal_color, { list: Object.keys(goal.colors).map(function (c) { return goal.colors[c] + '\u00a0' + S.colors_gen[c]; }).join(S.and) }); /* r9.4: liczba nie odrywa się od nazwy kwiatu */
   };
   /* Brakująca część celu („Zostały 3 pola ziemi do ożywienia”, „Do bukietu brakuje 3 maków”, „Na grządce zostało 5 kafli”). */
@@ -159,10 +160,17 @@
     brick: '<img src="assets/levels/brick.svg?v=r93" alt="">', stone: '<img src="assets/levels/stone.svg" alt="">',
     /* r10 P3 (Reprezentant 2026-12-17): ikony z prawdziwych kafli gry (malowane webp) — Wir: pięć kafli w kolejności koła wokół strzałki zgodnej ze wskazówkami zegara na wodzie; Opadanie: kafel spada ze smugami nad rząd kafli. */
     swirl: '<div class="bg-nov-art bg-small-tiles is-swirl"><svg viewBox="0 0 52 52"><path d="M26 19a7 7 0 1 1-6.66 4.84" fill="none" stroke="#0E3248" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 19a7 7 0 1 1-6.66 4.84" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.4 21.6l3.1 2.9 2.6-3.7" fill="none" stroke="#0E3248" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.4 21.6l3.1 2.9 2.6-3.7" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bg-cell" data-variant="filled" data-color="poppy" style="--cell:15px;left:18.5px;top:0.5px"></span><span class="bg-cell" data-variant="filled" data-color="sun" style="--cell:15px;left:35.6px;top:12.9px"></span><span class="bg-cell" data-variant="filled" data-color="leaf" style="--cell:15px;left:29.1px;top:33.1px"></span><span class="bg-cell" data-variant="filled" data-color="drop" style="--cell:15px;left:7.9px;top:33.1px"></span><span class="bg-cell" data-variant="filled" data-color="berry" style="--cell:15px;left:1.4px;top:12.9px"></span></div>',
-    fall: '<div class="bg-nov-art bg-small-tiles is-fall"><svg viewBox="0 0 52 52"><path d="M19 3v6M26 1.5v7M33 3v6" stroke="#F4E3B8" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/><path d="M20.5 26.5l5.5 5 5.5-5" fill="none" stroke="#2C1A0E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 26.5l5.5 5 5.5-5" fill="none" stroke="#FFE9A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bg-cell" data-variant="filled" data-color="drop" style="--cell:20px;left:16px;top:5px"></span><span class="bg-cell" data-variant="filled" data-color="sun" style="--cell:15px;left:2px;top:35px"></span><span class="bg-cell" data-variant="filled" data-color="poppy" style="--cell:15px;left:18.5px;top:35px"></span><span class="bg-cell" data-variant="filled" data-color="leaf" style="--cell:15px;left:35px;top:35px"></span></div>' };
+    fall: '<div class="bg-nov-art bg-small-tiles is-fall"><svg viewBox="0 0 52 52"><path d="M19 3v6M26 1.5v7M33 3v6" stroke="#F4E3B8" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/><path d="M20.5 26.5l5.5 5 5.5-5" fill="none" stroke="#2C1A0E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 26.5l5.5 5 5.5-5" fill="none" stroke="#FFE9A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bg-cell" data-variant="filled" data-color="drop" style="--cell:20px;left:16px;top:5px"></span><span class="bg-cell" data-variant="filled" data-color="sun" style="--cell:15px;left:2px;top:35px"></span><span class="bg-cell" data-variant="filled" data-color="poppy" style="--cell:15px;left:18.5px;top:35px"></span><span class="bg-cell" data-variant="filled" data-color="leaf" style="--cell:15px;left:35px;top:35px"></span></div>',
+    /* r11: obrazki sześciu nowych zasad z kwiatów krainy */
+    spread: '<div class="bg-nov-art is-painted is-spread"><img src="assets/img/rule-icon-spread.webp" alt=""></div>',
+    ring: '<div class="bg-nov-art is-painted is-ring"><img src="assets/img/rule-icon-ring.webp" alt=""></div>',
+    harvest: '<div class="bg-nov-art is-painted is-harvest"><img src="assets/img/rule-icon-harvest.webp" alt=""></div>',
+    clump: '<div class="bg-nov-art is-painted is-clump"><img src="assets/img/rule-icon-clump.webp" alt=""></div>',
+    slide: '<div class="bg-nov-art is-painted is-slide"><img src="assets/img/rule-icon-slide.webp" alt=""></div>',
+    aurora: '<div class="bg-nov-art is-painted is-aurora"><img src="assets/img/rule-icon-aurora.webp" alt=""></div>' };
   BG.levelGoalCard = function (o) {
     var S = o.S, d = o.data, goal = o.goal, p = 'element.game.level-goal-card';
-    var items = goal.kind === 'color' ? Object.keys(goal.colors).map(function (c) { return { kind: 'color', color: c }; }) : [{ kind: goal.kind }];
+    var items = goal.kind === 'color' || goal.kind === 'both' ? (goal.kind === 'both' ? [{ kind: 'green' }] : []).concat(Object.keys(goal.colors).map(function (c) { return { kind: 'color', color: c }; })) : [{ kind: goal.kind }];
     var ics = items.length > 1 ? h('div', { 'class': 'bg-goalcard-ics' }, items.map(function (it) { return h('div', { 'class': 'bg-goalcard-ic' }, BG.goalIcon(it, null)); }))
       : h('div', { 'class': 'bg-goalcard-ic', 'data-element-id': p + '.icon' }, BG.goalIcon(items[0], null));
     var nov = d.novelty || (goal.kind === 'color' && d.n === 6 ? 'color' : null);
@@ -170,13 +178,21 @@
     if (nov) {
       var art = h('div', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true' });
       if (nov === 'color') art.append(h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': Object.keys(goal.colors)[0], style: { '--cell': '52px' } }));
-      else art.innerHTML = BG.NOVELTY_ART[nov];
+      else if (BG.NOVELTY_ART[nov]) art.innerHTML = BG.NOVELTY_ART[nov];
       newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, art, h('div', {}, h('b', {}, S.novelty_head + ': ' + S['novelty_' + nov + '_name']), h('span', {}, S['novelty_' + nov])));
     }
-    var story = (d.n === 1 || d.n === 5) && S['card_story_' + d.n]; /* r10.6 (Reprezentant 2026-12-18): drugi wiersz historii także na poziomie 5 — sadzonki startowe ktoś posadził */
+    /* r11: zasady krain 2–4 — „Dwie zasady” (dwa obrazki, dwa zdania), „Wraca …” (obrazek i zdanie), a na kolejnych poziomach sam znak i nazwa zasady. */
+    var ruleArt = function (k) { return h('div', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true', html: BG.NOVELTY_ART[k] }); };
+    var kinds = (d.rules || []).map(function (r) { return r.kind; });
+    if (d.back) newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, ruleArt(d.back), h('div', {}, h('b', {}, BG.fmt(S.novelty_back, { r: S['novelty_' + d.back + '_name'] })), h('span', {}, S['novelty_' + d.back])));
+    else if (nov === 'two') newRow = h('div', { 'class': 'bg-goalcard-new is-two', 'data-element-id': p + '.novelty' }, h('b', {}, S.novelty_two_head),
+      kinds.map(function (k) { return h('div', { 'class': 'bg-goalcard-rule' }, ruleArt(k), h('span', {}, h('strong', {}, S['novelty_' + k + '_name'] + '. '), S['novelty_' + k])); }));
+    else if (nov === 'goals') newRow = h('div', { 'class': 'bg-goalcard-new is-text', 'data-element-id': p + '.novelty' }, h('div', {}, h('b', {}, S.novelty_head + ': ' + S.novelty_goals_name), h('span', {}, S.novelty_goals)));
+    if (kinds.length && (!newRow || nov === 'goals')) { var chips = h('div', { 'class': 'bg-goalcard-rules', 'data-element-id': p + '.rules' }, kinds.map(function (k) { return h('span', { 'class': 'bg-goalcard-chip' }, ruleArt(k), S['novelty_' + k + '_name']); })); newRow = newRow ? h('div', {}, newRow, chips) : chips; }
+    var story = S['card_story_' + d.n]; /* r10.6 (Reprezentant 2026-12-18): drugi wiersz historii także na poziomie 5 — sadzonki startowe ktoś posadził */
     var next = BG.button({ elementId: p + '.start', variant: 'primary', label: S.card_start, interactionId: 'interaction.game.level-goal-card.start', action: 'tap / Enter / spacja',
       expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta nie zamyka się sama ani stuknięciem w tło, r9.9.18)', onClick: function () { close(); } });
-    var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov ? 'novelty' : story ? 'story' : 'plain', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': p + '.title' },
+    var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov || d.back ? 'novelty' : story ? 'story' : 'plain', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': p + '.title' },
       h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, BG.fmt(S.level_n, { n: d.n })),
       ics,
       h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
@@ -222,7 +238,7 @@
     function flower(i, still) {
       var b = board.cellBox(i), col = colors[((i % 8) * 2 + Math.floor(i / 8)) % colors.length];
       var f = h('div', { 'class': still ? 'fx-seedflower is-still' : 'fx-seedflower', style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', animationDuration: still ? '0s' : null } },
-        h('img', { src: 'assets/img/petal-' + col + '.webp', alt: '', style: { transform: 'scale(1.15)' } }));
+        h('i', { 'class': 'bg-seedflower-img', 'data-color': col }));
       board.fx.append(f);
       return f; /* r9.9.7: bez „+80” — Rozkwit nie pokazuje liczby kwiatów ani punktów (R-9.9). */
     }
@@ -300,6 +316,7 @@
      Widok mapy jednego ogrodu (obraz mapy ogrodu z prototypu r8). r9.7 (Q-N4-36): podróż do oglądania, bez wybierania poziomów — ukończone
      miejsca z ozdobą kwiatów oceny, ogrodnik przy bieżącym, mgła nad dalszymi; ogrody 3–4 krainy przygaszone, we mgle, „Wkrótce” przy miejscu 11.
      o: { S, world, GM, gardenIndex, progress: { current }, elementId } */
+  BG.DONE_TICK = DONE_TICK;
   BG.levelMapView = function (o) {
     var S = o.S, land = o.world.lands[0], g = land.gardens[o.gardenIndex], gm = o.GM[g.id], W = 1376, H = 768;
     var soon = o.gardenIndex >= (o.progress.max || 10) / 5, base = o.gardenIndex * 5; /* r10: levels.max = 20 — ogrody 3 i 4 mają poziomy */

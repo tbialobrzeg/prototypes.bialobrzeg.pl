@@ -1,5 +1,19 @@
 # Changelog
 
+## r11 „Nowe krainy: sześć zasad i koniec podróży” (2026-12-23)
+
+- Rewizja bazowa: `r10.8`. Rewizja docelowa: `r11`.
+- Wejście: plan N-4 (Tomasz 2026-12-21 „akceptuje plan”, Q-N4-100…119; Q-N4-116: jedna rewizja z wszystkimi zasadami). Wygląd i teksty: Reprezentant produktu Q-R11-1…6 (2026-12-23). Gust animacji i dźwięków ocenia Tomasz na `zasady.html`.
+- **Sześć zasad** (`assets/bloomgrid-rules.js`, `BG.fx.ruleSteps`, `BG.fx.slide`): Rozsiew (`spread`, poziom 21), Krąg (`ring`, 31), Zbiór (`harvest`, 41), Kępa (`clump`, 51), Ślizg (`slide`, 61), Zorza (`aurora`, 71). Zasady jednego ruchu grają po kolei z postojem 300 ms. Podgląd przy przeciąganiu pokazuje miejsce zatrzymania na lodzie i linię naprzeciwko, którą zbije Zorza.
+- Plansza: fontanna 2×2 z malowanym kanałem na 12 polach (Krąg), malowany lód i strzałki kierunku na ramie (Ślizg).
+- **Karty zasad**: nowość z malowaną ikoną, „Dwie zasady naraz”, „Wraca …”; mały znak zasady na pozostałych poziomach; cel podwójny (ziemia i kolor); nazwy kwiatów krainy w celach (pl i en). Tekst Wiru z R-9.8.
+- **Koniec podróży** (`journey.end`, `.en`) po poziomie 80; po 20 poziomach: `journey.level-map-complete`, `home.levels-complete`.
+- Poziomy 11–20 i worki 6 i 8 takie jak w grze. Worek 24 na poziomach 21 i dalszych to liczba do pokazu; właściwą da strojenie w zadaniach krain.
+- Telefon w poziomie: przycisk domu w rogu na czas karty celu, dwie zasady obok siebie.
+- Obrazy z generatora: fontanna, kanał, lód, koszyk, płatki lata, jesieni i zimy, 6 ikon zasad (`assets/generated/`, prompty `assets/prompts/`).
+- **Dźwięki zasad** (`sound-samples/zasady/`, próbki do oceny): każdy w odległości co najmniej 40 od każdego efektu gry i od pozostałych pięciu (miara S-4.1, minimum z 6 ogrodów). Strona `zasady.html` (poza manifestem) gra próbkę na znak animacji `bg-rule`.
+- ID istniejące bez zmian; nowe stany w `prototype-manifest.json`. Znacznik wersji plików `?v=r108` → `?v=r109`.
+
 ## r10.8 „Sadzonka rośnie w całości” (2026-12-23)
 
 - Rewizja bazowa: `r10.7`. Rewizja docelowa: `r10.8`.

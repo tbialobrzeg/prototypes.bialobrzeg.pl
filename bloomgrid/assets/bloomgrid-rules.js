@@ -137,7 +137,8 @@
   function play(state, slot, r, c, next, opts) {
     var p = state.tray[slot];
     if (!p) return null;
-    var sh = BY_ID[p.shape], a = analyze(state.board, sh, p.color, r, c);
+    var ld = opts && opts.levelN ? levelData(opts.levelN) : null, sh = BY_ID[p.shape], dir = slideDir(ld), end = dir ? slideEnd(state.board, sh, r, c, dir) : { r: r, c: c };
+    var a = analyze(state.board, sh, p.color, end.r, end.c);
     if (!a) return null;
     var board = a.next.slice(), cleared = {};
     a.lines.forEach(function (l) { l.cells.forEach(function (i) { cleared[i] = true; }); });
@@ -173,9 +174,9 @@
     if (bag) s2.bag = bag;
     if (state.goal) { s2.goal = state.goal; s2.got = addGot(state.got, greened.length, colorCount); }
     /* r10 (etap 2, Q-N4-45…47, Tomasz 2026-12-17 „dokladnie tak”): zasada poziomu po zbiciu linii — Wir (ogród 3) albo Opadanie (ogród 4). */
-    var ruleOut = null, ld = opts && opts.levelN ? levelData(opts.levelN) : null;
-    if (ld && ld.rule && a.lines.length) {
-      ruleOut = applyRule(ld.rule, board, s2.ground || null, a.lines);
+    var ruleOut = null;
+    if (ld && (ld.rule || ld.rules) && a.lines.length) {
+      ruleOut = ld.rules ? applyRules(ld.rules, board, s2.ground || null, a.lines, cracked) : applyRule(ld.rule, board, s2.ground || null, a.lines);
       if (ruleOut.flowers) { s2.score = Math.min(9999999, s2.score + ruleOut.flowers); pts.flowers += ruleOut.flowers; pts.total = pts.flowers; }
       if (state.goal) s2.got = addGot(s2.got, ruleOut.greened, ruleOut.colorCount);
       if (ruleOut.lines) { /* linie łańcucha liczą się do Podlewania jak kolejne linie tego samego ruchu (Reprezentant 2026-12-17) */
@@ -186,7 +187,7 @@
     }
     s2.over = isOver(board, tray) && !(opts && opts.cans && cans > 0);
     pts.cansGain = cansGain; pts.emptyCan = emptyCan;
-    return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, dealtSlot: dealtSlot, placedBoard: a.next, crumbled: crumbled, cracked: cracked, greened: greened, rule: ruleOut } };
+    return { state: s2, move: { cells: a.cells, lines: a.lines, clearedCells: Object.keys(cleared).map(Number), points: pts, dealt: dealt, dealtSlot: dealtSlot, placedBoard: a.next, crumbled: crumbled, cracked: cracked, greened: greened, rule: ruleOut, slide: dir && (end.r !== r || end.c !== c) ? { from: { r: r, c: c }, to: end } : null } };
   }
 
   /* ===== r10: zasady etapu 2 (Q-N4-45…47; warunki Reprezentanta 2026-12-17) =====
@@ -263,6 +264,94 @@
     return out;
   }
 
+  /* ===== r11: zasady krain 2–4 (Q-N4-100…105, tmp/n4/plan-11-80/propozycja.md sekcje 2–3) =====
+     Poziom ma `rules`: 0–2 zasady { kind, direction? }. Kolejność ogniwa: Zbiór, Kępa, Zorza (dodatkowe zakwitnięcia z linii ogniwa) → Wir → Rozsiew
+     → Krąg → Opadanie → sprawdzenie linii; pełna linia to następne ogniwo (najwyżej 8). Dodatkowe zakwitnięcie działa na polu jak rabata, ale nie jest
+     linią. Kamień dostaje najwyżej jedno uderzenie na ruch od dodatkowych zakwitnięć i linii razem. Bez losowania.
+     Wynik: steps — kolejne kroki do pokazania { kind, before, after, … }; plansza i ziemia zmieniane w miejscu. */
+  var STEP = { down: [1, 0], up: [-1, 0], left: [0, -1], right: [0, 1] }, RULE_ORDER = ['harvest', 'clump', 'aurora', 'swirl', 'spread', 'ring', 'fall'];
+  var RING = [[2, 2], [2, 3], [2, 4], [2, 5], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [5, 2], [4, 2], [3, 2]].map(function (p) { return p[0] * N + p[1]; });
+  function slideDir(ld) { var s = ld && ld.rules && ld.rules.filter(function (r) { return r.kind === 'slide'; })[0]; return s ? s.direction : null; }
+  /* Ślizg: ostatnie położenie w kierunku lodu, zanim klocek na coś trafi; null, gdy klocek nie mieści się w miejscu chwycenia. */
+  function slideEnd(board, sh, r, c, dir) {
+    var d = STEP[dir]; if (!canPlace(board, sh, r, c)) return { r: r, c: c };
+    while (canPlace(board, sh, r + d[0], c + d[1])) { r += d[0]; c += d[1]; }
+    return { r: r, c: c };
+  }
+  function near(i) { var y = Math.floor(i / N), x = i % N, o = []; if (y) o.push(i - N); if (y < N - 1) o.push(i + N); if (x) o.push(i - 1); if (x < N - 1) o.push(i + 1); return o; }
+  function uniq(a) { var m = {}; a.forEach(function (i) { m[i] = true; }); return Object.keys(m).map(Number); }
+  function harvestCells(lines) {
+    var rows = lines.filter(function (l) { return l.kind === 'row'; }), cols = lines.filter(function (l) { return l.kind === 'col'; }), out = [], at = [];
+    rows.forEach(function (r) { cols.forEach(function (c) { at.push(r.index * N + c.index);
+      for (var y = Math.max(0, r.index - 1); y <= Math.min(N - 1, r.index + 1); y++) for (var x = Math.max(0, c.index - 1); x <= Math.min(N - 1, c.index + 1); x++) out.push(y * N + x); }); });
+    return { cells: uniq(out), at: at };
+  }
+  function clumpCells(board, lineCells) {
+    var inLine = {}, seen = {}, groups = []; lineCells.forEach(function (i) { inLine[i] = true; });
+    lineCells.forEach(function (l) { near(l).forEach(function (s0) {
+      if (inLine[s0] || seen[s0] || !isColor(board[s0])) return;
+      var q = [s0], g = []; seen[s0] = true;
+      while (q.length) { var i = q.pop(); g.push(i); near(i).forEach(function (j) { if (!inLine[j] && !seen[j] && board[j] === board[s0]) { seen[j] = true; q.push(j); } }); }
+      if (g.length >= 3) groups.push(g);
+    }); });
+    return groups;
+  }
+  function auroraLines(board, lines) {
+    var own = {}; lines.forEach(function (l) { own[l.kind + l.index] = true; });
+    return lines.filter(function (l) { return !own[l.kind + (N - 1 - l.index)]; }).map(function (l) {
+      var k = N - 1 - l.index, cells = []; for (var t = 0; t < N; t++) { var i = l.kind === 'row' ? k * N + t : t * N + k; if (board[i] !== 'void') cells.push(i); }
+      return { kind: l.kind, index: k, from: l.index, cells: cells };
+    });
+  }
+  function spreadCells(board) {
+    var out = [];
+    for (var i = 0; i < N * N; i++) {
+      if (board[i] !== null) continue;
+      var y = Math.floor(i / N), x = i % N;
+      var h = x > 0 && x < N - 1 && isColor(board[i - 1]) && board[i - 1] === board[i + 1] ? board[i - 1] : null;
+      var v = y > 0 && y < N - 1 && isColor(board[i - N]) && board[i - N] === board[i + N] ? board[i - N] : null;
+      if ((h || v) && !(h && v && h !== v)) out.push({ i: i, v: h || v, from: (h ? [i - 1, i + 1] : []).concat(v ? [i - N, i + N] : []) });
+    }
+    return out;
+  }
+  function applyRules(rules, board, ground, lines, hitStones) {
+    var on = {}, out = { rules: rules, swirl: [], chain: [], steps: [], flowers: 0, lines: 0, greened: 0, colorCount: {} }, hit = {};
+    rules.forEach(function (r) { on[r.kind] = true; }); (hitStones || []).forEach(function (i) { hit[i] = true; });
+    function bloomAt(step, cells, extra) {
+      step.cleared = []; step.crumbled = []; step.cracked = []; step.greened = [];
+      cells.forEach(function (i) {
+        var v = board[i]; if (v === 'void') return;
+        if (v === 'stone' || v === 'stone-cracked') {
+          if (extra && hit[i]) { /* już uderzony w tym ruchu */ }
+          else if (v === 'stone') { board[i] = 'stone-cracked'; step.cracked.push(i); hit[i] = true; }
+          else { board[i] = null; step.crumbled.push(i); hit[i] = true; }
+        } else if (v === 'brick') { board[i] = null; step.crumbled.push(i); }
+        else if (isColor(v)) { board[i] = null; step.cleared.push(i); out.colorCount[v] = (out.colorCount[v] || 0) + 1; out.flowers++; }
+        if (ground && ground[i] === 'soil') { ground[i] = 'grass'; step.greened.push(i); }
+      });
+    }
+    function push(step, fn) { step.before = board.slice(); fn(step); step.after = board.slice(); out.steps.push(step); }
+    for (var link = 0; link < 8 && lines.length; link++) {
+      var now = lines, lineCells = uniq([].concat.apply([], now.map(function (l) { return l.cells; })));
+      RULE_ORDER.forEach(function (kind) {
+        if (!on[kind]) return;
+        if (kind === 'harvest') { var hc = harvestCells(now); if (hc.at.length) push({ kind: kind, link: link, at: hc.at, cells: hc.cells }, function (s) { bloomAt(s, hc.cells, true); }); }
+        if (kind === 'clump') { var gs = clumpCells(board, lineCells); if (gs.length) push({ kind: kind, link: link, groups: gs }, function (s) { bloomAt(s, [].concat.apply([], gs), true); }); }
+        if (kind === 'aurora') { var al = auroraLines(board, now); if (al.length) push({ kind: kind, link: link, lines: al }, function (s) { bloomAt(s, uniq([].concat.apply([], al.map(function (l) { return l.cells; }))), true); }); }
+        if (kind === 'swirl') { var b0 = board.slice(), sw = swirl(board, now); if (sw.length) out.steps.push({ kind: kind, link: link, swirl: sw, before: b0, after: board.slice() }); }
+        if (kind === 'spread') { var sp = spreadCells(board); if (sp.length) push({ kind: kind, link: link, seeds: sp }, function () { sp.forEach(function (c) { board[c.i] = c.v; }); }); }
+        if (kind === 'ring') { var moves = RING.map(function (i, k) { return { from: i, to: RING[(k + 1) % RING.length], v: board[i] }; }), some = moves.filter(function (m) { return m.v !== null; });
+          if (some.length) push({ kind: kind, link: link, moves: some }, function () { moves.forEach(function (m) { board[m.to] = m.v; }); }); }
+        if (kind === 'fall') { var freed = {}; now.forEach(function (l) { if (l.kind === 'row') freed[l.index] = true; }); var b1 = board.slice(), fm = Object.keys(freed).length ? fall(board, freed) : [];
+          if (fm.length) out.steps.push({ kind: kind, link: link, moves: fm, before: b1, after: board.slice() }); }
+      });
+      lines = fullLines(board);
+      if (lines.length) { out.lines += lines.length; push({ kind: 'line', link: link + 1, lines: lines }, function (s) { bloomAt(s, uniq([].concat.apply([], lines.map(function (l) { return l.cells; }))), false); }); }
+    }
+    out.greened = out.steps.reduce(function (n, s) { return n + (s.greened ? s.greened.length : 0); }, 0);
+    return out;
+  }
+
   /* ===== r9: poziomy z celem, etap 1 (poziomy 1–10; Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10) =====
      Cel: green (zazieleń n pól ziemi), color (zbierz n kafli koloru; kilka kolorów naraz), empty (Pusta grządka: zdejmij wszystkie kafle).
      Plansza poziomu jest stała; klocki losowe przy każdej próbie (ziarno próby). Worek nasion = liczba klocków próby (z pierwszą trójką);
@@ -284,9 +373,9 @@
     lv(3, 'twist', { kind: 'green', n: 12 }, 12, /* r9.9.14 (Reprezentant 2026-12-16): 12 pól ziemi (blok w kolumnach 2–5, rzędy 3–5) = cel, worek 22 (r9.9.15: 12); wcześniej 20 pól */ ['xx....xx', 'x......x', '........', '..ssss..', '..ssss..', '..ssss..', 'x......x', 'xx....xx'], FLOWER_VOID, { novelty: 'shape' }),
     lv(4, 'trial', { kind: 'green', n: 64 }, 26, ['ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], E8),
     lv(5, 'feast', { kind: 'green', n: 24 }, 20, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', /* r10.6 (Tomasz 2026-12-18 „plansza jest slaba, nie do konca zrozumiala”, Reprezentant wariant A): ziemia w rzędach 6–8 widoczna — po 2 sadzonki startowe w rzędach 6–8 (6 pól, 18 pól suchej ziemi widać), rzędy 1–5 puste; worek 20 ze strojenia botem R-9.18 (tmp/tasks/draft-level5/tuning-result.json); wcześniej 30 kafli w rzędach 4–8, worek 13 */ '........', '........', '........', '........', '.p....d.', '...ls...', 'b......s']),
-    lv(6, 'intro', { kind: 'color', colors: { poppy: 12 } }, 27, E8, E8, { novelty: 'color' }),
+    lv(6, 'intro', { kind: 'color', colors: { poppy: 12 } }, 12, E8, E8, { novelty: 'color' }),
     lv(7, 'develop', { kind: 'green', n: 20 }, 33, ['.s....s.', 's.s..s.s', '.s.s....', '..s..s..', '..s..s..', '....s.s.', 's.s..s.s', '.s....s.'], ['........', '.B....B.', '..B.....', '........', '........', '.....B..', '.B....B.', '........'], { novelty: 'brick' }),
-    lv(8, 'twist', { kind: 'color', colors: { poppy: 8, drop: 8 } }, 26, E8, ['........', '........', '........', '...BBB..', '...B.B..', '...BBB..', '........', '........']),
+    lv(8, 'twist', { kind: 'color', colors: { poppy: 8, drop: 8 } }, 16, E8, ['........', '........', '........', '...BBB..', '...B.B..', '...BBB..', '........', '........']),
     lv(9, 'trial', { kind: 'green', n: 28 }, 22, ['ssssssss', 'ssssssss', '........', '........', '........', '........', '..ssssss', '..ssssss'], ['........', '........', '........', '...KK...', '...KK...', '........', '........', '........'], { novelty: 'stone' }),
     /* r9.9 (Q-BLG136-4 A, Q-BLG136-5): serce szersze o rząd (48 pól), cel 16, worek 13; r9.9.14 (Reprezentant 2026-12-16): ziemia w kształcie serca, 16 pól = cel (wcześniej 38);
        r9.9.15 (Reprezentant 2026-12-16, BLG-147 wariant M1): ziemia w rzędach 2–4 — .ss..ss. / ..ssss.. / ssssssss (16 pól = cel), rzędy 1, 5–7 bez ziemi; cegły i kształt bez zmian */
@@ -296,22 +385,43 @@
   /* r10 (etap 2, przykład do pokazu zasad — układy, cele i worki poziomów 11–20 ustali tabela poziomów etapu 2; założenie Lidera):
      poziom 11 — Wprowadzenie ogrodu 3, nowość Wir, cel bukiet 14 jagód (Wir bez celu kolorowego byłby ozdobą — warunek Reprezentanta);
      poziom 16 — Wprowadzenie ogrodu 4, nowość Opadanie, cel ziemi 16 pól (rzędy 6–7), dwie cegły zatrzymujące kafle. */
-  LEVELS[10] = lv(11, 'intro', { kind: 'color', colors: { berry: 14 } }, 24, E8, E8, { novelty: 'swirl', rule: 'swirl' });
-  LEVELS[15] = lv(16, 'intro', { kind: 'green', n: 16 }, 24, ['........', '........', '........', '........', '........', '........', 'ssssssss', 'ssssssss'],
-    ['........', '........', '........', '........', '......B.', '........', '........', '.B......'], { novelty: 'fall', rule: 'fall' });
+  /* r11: poziomy 11–20 przepisane z levels-stage-2.json gry (układy, cele i worki po strojeniu). */
+  LEVELS[10] = lv(11, 'intro', { kind: 'color', colors: { poppy: 12 } }, 15, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '........', '........', '........', '........', '........'], { novelty: 'swirl', rule: 'swirl' });
+  LEVELS[11] = lv(12, 'develop', { kind: 'color', colors: { drop: 16 } }, 18, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '.B....B.', '..B.....', '........', '........', '.....B..', '.B....B.', '........'], { rule: 'swirl' });
+  LEVELS[12] = lv(13, 'twist', { kind: 'color', colors: { poppy: 8, sun: 8 } }, 10, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x......x', 'psld.bpl', 'dbp.lsdb', 'lsd.pbs.', '........', 'x......x', 'xx....xx'], { rule: 'swirl' });
+  LEVELS[13] = lv(14, 'trial', { kind: 'color', colors: { poppy: 11, leaf: 10 } }, 12, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '...KK...', '...KK...', '........', '........', '........'], { rule: 'swirl' });
+  LEVELS[14] = lv(15, 'feast', { kind: 'green', n: 24 }, 11, ['x..xx..x', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'x......x', 'xx....xx', 'xxx..xxx'], ['x..xx..x', '........', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx'], { rule: 'swirl' });
+  LEVELS[15] = lv(16, 'intro', { kind: 'green', n: 15 }, 24, ['........', '........', '........', '........', '........', '........', 'ssssssss', 's.ssssss'], ['........', '........', '........', '........', '......B.', '........', '........', '.B......'], { novelty: 'fall', rule: 'fall' });
+  LEVELS[16] = lv(17, 'develop', { kind: 'green', n: 24 }, 28, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', '........', '........', '.BB..BB.', '........', '........', '........', '........'], { rule: 'fall' });
+  LEVELS[17] = lv(18, 'twist', { kind: 'color', colors: { berry: 12 } }, 11, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x......x', '..K..K..', '........', '........', '........', 'x......x', 'xx....xx'], { rule: 'fall' });
+  LEVELS[18] = lv(19, 'trial', { kind: 'green', n: 32 }, 18, ['........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', '.B..B.B.', '..BB.B..', '........', '........', '........', '........', '........'], { rule: 'fall' });
+  LEVELS[19] = lv(20, 'feast', { kind: 'green', n: 20 }, 18, ['x..xx..x', '........', '........', '........', 'ssssssss', 'xssssssx', 'xxssssxx', 'xxxssxxx'], ['x..xx..x', '........', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx'], { rule: 'fall' });
+  /* r11: poziomy z nowymi zasadami (układy, cele i role z tabeli planu; worek 24 to liczba do pokazu, właściwe worki ze strojenia botem R-9.18). */
+  var FOUNTAIN = ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], RS = 'ssssssss';
+  function at(n, role, goal, ground, board, extra) { LEVELS[n - 1] = lv(n, role, goal, 24, ground, board, extra); }
+  at(21, 'intro', { kind: 'green', n: 16 }, ['........', '........', '........', RS, RS, '........', '........', '........'], ['........', '........', '.p.pp.p.', '........', '........', '.p.pp.p.', '........', '........'], { novelty: 'spread', rules: [{ kind: 'spread' }] });
+  at(22, 'develop', { kind: 'color', colors: { poppy: 14 } }, E8, E8, { rules: [{ kind: 'spread' }] });
+  at(26, 'intro', { kind: 'both', n: 16, colors: { drop: 8 } }, ['ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......'], E8, { novelty: 'goals', rules: [{ kind: 'spread' }] });
+  at(28, 'twist', { kind: 'color', colors: { drop: 10, poppy: 10 } }, E8, E8, { back: 'swirl', rules: [{ kind: 'swirl' }] });
+  at(31, 'intro', { kind: 'color', colors: { berry: 10 } }, FOUNTAIN, ['........', '........', '..b.b...', '..bxx...', '...xxb..', '...b.b..', '........', '........'], { novelty: 'ring', rules: [{ kind: 'ring' }] });
+  at(36, 'intro', { kind: 'green', n: 16 }, [RS, '........', '........', '...xx...', '...xx...', '........', '........', RS], FOUNTAIN, { novelty: 'two', rules: [{ kind: 'spread' }, { kind: 'ring' }] });
+  at(41, 'intro', { kind: 'green', n: 15 }, ['...s....', '...s....', '...s....', RS, '...s....', '...s....', '...s....', '...s....'], ['...p....', '...s....', '...b....', 'pls..dbs', '........', '...l....', '...b....', '...d....'], { novelty: 'harvest', rules: [{ kind: 'harvest' }] });
+  at(51, 'intro', { kind: 'color', colors: { poppy: 15 } }, E8, ['........', '........', '........', '.pp..pp.', '........', '..pp..p.', '........', '........'], { novelty: 'clump', rules: [{ kind: 'clump' }] });
+  at(61, 'intro', { kind: 'green', n: 16 }, ['........', '........', '........', '........', '........', '........', RS, RS], E8, { novelty: 'slide', rules: [{ kind: 'slide', direction: 'down' }] });
+  at(71, 'intro', { kind: 'green', n: 16 }, ['........', RS, '........', '........', '........', '........', RS, '........'], E8, { novelty: 'aurora', rules: [{ kind: 'aurora' }] });
   /* Ziemia: 's'; pole spoza kształtu: 'x' w warstwie terenu i planszy. */
   function parseGround(rows) {
     var g = []; for (var i = 0; i < N * N; i++) { var c = (rows[Math.floor(i / N)] || '')[i % N]; g.push(c === 's' ? 'soil' : c === 'g' ? 'grass' : null); }
     return g;
   }
   function levelData(n) { return LEVELS[n - 1] || null; }
-  function goalTotal(goal) { if (goal.kind === 'green') return goal.n; if (goal.kind === 'color') return Object.keys(goal.colors).reduce(function (a, c) { return a + goal.colors[c]; }, 0); return goal.tiles || 0; }
+  function goalTotal(goal) { if (goal.kind === 'green') return goal.n; if (goal.kind === 'both') return goal.n + goalTotal({ kind: 'color', colors: goal.colors }); if (goal.kind === 'color') return Object.keys(goal.colors).reduce(function (a, c) { return a + goal.colors[c]; }, 0); return goal.tiles || 0; }
   /* Postęp celu: { items: [{ kind, color?, left, total }], done, ratio }. Pusta grządka liczy kafle i przeszkody, które zostały na planszy. */
   function goalProgress(s) {
     var goal = s.goal, items = [];
-    if (goal.kind === 'green') items.push({ kind: 'green', total: goal.n, left: Math.max(0, goal.n - ((s.got && s.got.green) || 0)) });
-    else if (goal.kind === 'color') Object.keys(goal.colors).forEach(function (c) { items.push({ kind: 'color', color: c, total: goal.colors[c], left: Math.max(0, goal.colors[c] - ((s.got && s.got.colors && s.got.colors[c]) || 0)) }); });
-    else { var left = s.board.filter(function (v) { return v !== null && v !== 'void'; }).length; items.push({ kind: 'empty', total: goal.tiles, left: left }); }
+    if (goal.kind === 'green' || goal.kind === 'both') items.push({ kind: 'green', total: goal.n, left: Math.max(0, goal.n - ((s.got && s.got.green) || 0)) });
+    if (goal.kind === 'color' || goal.kind === 'both') Object.keys(goal.colors).forEach(function (c) { items.push({ kind: 'color', color: c, total: goal.colors[c], left: Math.max(0, goal.colors[c] - ((s.got && s.got.colors && s.got.colors[c]) || 0)) }); });
+    if (goal.kind === 'empty') { var left = s.board.filter(function (v) { return v !== null && v !== 'void'; }).length; items.push({ kind: 'empty', total: goal.tiles, left: left }); }
     var tot = items.reduce(function (a, it) { return a + it.total; }, 0), left = items.reduce(function (a, it) { return a + it.left; }, 0);
     return { items: items, done: left === 0, ratio: tot ? (tot - left) / tot : 1 };
   }
@@ -338,6 +448,6 @@
     N: N, COLORS: COLORS, SHAPES: SHAPES, shape: function (id) { return BY_ID[id]; },
     parseBoard: parseBoard, canPlace: canPlace, fitsAnywhere: fitsAnywhere, analyze: analyze,
     score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, FLOWERS_PER_LEVEL: FLOWERS_PER_LEVEL, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
-    LEVELS: LEVELS, levelData: levelData, applyRule: applyRule, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
+    LEVELS: LEVELS, levelData: levelData, applyRule: applyRule, applyRules: applyRules, slideDir: slideDir, slideEnd: slideEnd, RING: RING, auroraLines: auroraLines, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
   };
 })();
