@@ -40,7 +40,7 @@ html{background:#E9E2CF} body{margin:0;background:#E9E2CF;font-family:var(--font
     var d = BG.RULE_DEMOS[rule] || BG.IDEA_DEMOS[rule]; host.setAttribute('data-land', d.land); host.style.backgroundImage = 'url(assets/lands/garden-' + GARDEN[d.land] + '.webp)';
     tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.rule === rule)); });
     var all = [].concat.apply([], GROUPS.map(function (g) { return g[1]; })), i = all.findIndex(function (x) { return x[0] === rule; }), quiet = false;
-    var demo = BG.ruleDemo({ host: host, S: S, rule: rule, closeLabel: 'Następny', onClose: function () { if (!quiet) { now = null; show(all[(i + 1) % all.length][0]); } } });
+    var demo = BG.ruleDemo({ host: host, S: S, rule: rule, closeLabel: 'Dalej', onClose: function () { if (!quiet) { now = null; show(all[(i + 1) % all.length][0]); } } });
     now = { close: function () { quiet = true; demo.close(); } }; document.body.dataset.ready = rule;
   }
   GROUPS.forEach(function (g) { var s = document.createElement('section'), t = document.createElement('h2'); t.textContent = g[0]; s.append(t);
