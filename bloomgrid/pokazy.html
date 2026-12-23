@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bloomgrid — pokazy zasad</title>
+<link rel="stylesheet" href="assets/r12.css?v=r12b">
+<script src="assets/r12-rules.js?v=r12b"></script>
+<script src="assets/r12-ui.js?v=r12b"></script>
+<script src="assets/r12-levels.js?v=r12b"></script>
+<script src="assets/r12-demo.js?v=r12b"></script>
+<style>
+html{background:#E9E2CF} body{margin:0;background:#E9E2CF;font-family:var(--font);color:var(--ink)}
+.pk{padding:14px 12px 28px;display:grid;gap:14px;justify-items:center}
+.pk h1{margin:0;font-size:24px;text-align:center}
+.pk-tabs{display:grid;gap:10px;width:min(100%,560px)}
+.pk-tabs section{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.pk-tabs h2{flex-basis:100%;margin:0;font-size:16px;text-align:center}
+.pk-tabs button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:4px 14px;border-radius:14px;border:2px solid #C9BB9A;background:#FFF8E8;color:var(--ink);cursor:pointer}
+.pk-tabs button[aria-pressed=true]{background:#2F6B2A;border-color:#2F6B2A;color:#fff}
+.pk-stage{width:min(calc(100vw - 24px),393px);height:600px;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.3);background:#2b3a22 center/cover;overflow:hidden}
+</style>
+</head>
+<body>
+<main class="pk">
+  <h1>Pokazy zasad</h1>
+  <div class="pk-stage bg-surface bg-phone is-portrait bg-anim"></div>
+  <div class="pk-tabs"></div>
+</main>
+<script>
+(async function () {
+  var GROUPS = [['Sad: wybierz jedną', [['bees', 'Pszczoły'], ['hedgehog', 'Jeż'], ['rake', 'Grabie']]], ['Zima: wybierz jedną', [['sunray', 'Promień słońca'], ['bullfinch', 'Gil'], ['snowball', 'Śnieżna kula']]],
+    ['Zasady, które już mamy', [['spread', 'Rozsiew'], ['ring', 'Krąg'], ['swirl', 'Wir'], ['fall', 'Opadanie'], ['harvest', 'Zbiór'], ['slide', 'Ślizg']]]];
+  var GARDEN = { spring: 'lily-pond', summer: 'rose-arch', autumn: 'apple-orchard', winter: 'snowdrop-glade' }, q = new URLSearchParams(location.search), now = null;
+  var f = await (await fetch('assets/r12-fixtures.json')).json(), S = Object.assign({}, f.fixtures['default'].strings, BG.IDEA_TEXTS), host = document.querySelector('.pk-stage'), tabs = document.querySelector('.pk-tabs');
+  if (q.get('h')) host.style.height = q.get('h') + 'px';
+  function show(rule) {
+    if (now) now.close(); host.replaceChildren(); delete document.body.dataset.ready;
+    var d = BG.RULE_DEMOS[rule] || BG.IDEA_DEMOS[rule]; host.setAttribute('data-land', d.land); host.style.backgroundImage = 'url(assets/lands/garden-' + GARDEN[d.land] + '.webp)';
+    tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.rule === rule)); });
+    var all = [].concat.apply([], GROUPS.map(function (g) { return g[1]; })), i = all.findIndex(function (x) { return x[0] === rule; }), quiet = false;
+    var demo = BG.ruleDemo({ host: host, S: S, rule: rule, closeLabel: 'Następny', onClose: function () { if (!quiet) { now = null; show(all[(i + 1) % all.length][0]); } } });
+    now = { close: function () { quiet = true; demo.close(); } }; document.body.dataset.ready = rule;
+  }
+  GROUPS.forEach(function (g) { var s = document.createElement('section'), t = document.createElement('h2'); t.textContent = g[0]; s.append(t);
+    g[1].forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.rule = r[0]; b.textContent = r[1]; b.addEventListener('click', function () { show(r[0]); scrollTo({ top: 0, behavior: 'smooth' }); }); s.append(b); }); tabs.append(s); });
+  show(q.get('zasada') || 'bees');
+})();
+</script>
+</body>
+</html>
