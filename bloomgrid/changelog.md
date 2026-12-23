@@ -1,5 +1,13 @@
 # Changelog
 
+## r10.8 „Sadzonka rośnie w całości” (2026-12-23)
+
+- Rewizja bazowa: `r10.7`. Rewizja docelowa: `r10.8`.
+- Wejście: Tomasz 2026-12-19 „poprawic animacj wzrosu sadzonki po posadneniu bo nie sa poprawne”; po obejrzeniu trzech wersji Tomasz 2026-12-23 „wersja B”. Przyczyna: kwiat malał i wisiał nad przerwą, liście były ucięte poziomą krawędzią, a reszta rośliny pojawiała się skokiem.
+- Wzrost (`BG.fx.plantGrow`, keyframes `gpl`, `gpl-in`, `gfl`, `gfl-out`): Po posadzeniu kwiat z trójki do 20% czasu siada na ziemi jako kwiat małej sadzonki (34% pełnej wielkości), spod niego pokazuje się jej łodyga z liśćmi (12–20%), a od 20 do 92% cała roślina rośnie od dolnej krawędzi do pełnej wielkości z lekkim odbiciem. Sadzonka w żadnej chwili nie jest mniejsza niż 34% swojej pełnej wielkości, a pole ani przez klatkę nie jest puste. Czasy bez zmian: 1000 ms, w czyszczonej linii 400 ms; przy ograniczeniu ruchu bez wzrostu.
+- Szybkie ruchy (Reprezentant Q-WZR-2, Q-WZR-4): gdy ruch zbija pole, na którym sadzonka jeszcze rośnie, jej kopia znika w chwili, w której zaczyna się rozkwit tego pola (`BG.fx.plantGrowEnd`).
+- Znacznik wersji plików `?v=r107` → `?v=r108`. ID bez zmian.
+
 ## r10.7 „Niskie okna laptopa” (2026-12-21)
 
 - Rewizja bazowa: `r10.6`. Rewizja docelowa: `r10.7`.

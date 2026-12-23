@@ -844,20 +844,26 @@
     fade: function (el) { BG.fx.play(el, 'fx-fade', BG.MOTION.fade); },
     /* (1) Osadzenie: położone pola lekko sprężynują, 150 ms. */
     settle: function (cells, reduced) { cells.forEach(function (c) { if (reduced) BG.fx.fade(c); else BG.fx.play(c, 'fx-settle', BG.MOTION.settle); }); },
-    /* r10.2 (Q-N4-67, Tomasz 2026-12-18 „jest ok, wzrost dluzszy 1 sekunda”), r10.3 (Reprezentant 2026-12-18): kwiat z trójki zostaje główką rosnącej
-       sadzonki — główka (flower) unosi się do miejsca i rozmiaru kwiatu na obrazie plant, spod niej od dołu wyrasta łodyga z liśćmi (plant), na końcu
-       główka przechodzi płynnie w obraz plant (CSS gfl/gpl). Poza czyszczoną linią 1000 ms, w czyszczonej linii 400 ms przed sekwencją linii; warstwa
-       rośliny pola ukryta na czas wzrostu (is-growing). Bez wzrostu przy ograniczeniu ruchu; wejście gracza nie jest blokowane. */
+    /* r10.8 (Tomasz 2026-12-23 „wersja B”): kwiat z trójki siada na ziemi jako mała sadzonka, a potem cała roślina rośnie do pełnej wielkości (CSS gfl/gpl).
+       Poza czyszczoną linią 1000 ms, w czyszczonej linii 400 ms przed sekwencją linii; warstwa rośliny pola ukryta na czas wzrostu (is-growing). Bez wzrostu przy
+       ograniczeniu ruchu; wejście gracza nie jest blokowane. Kopia pola zbijanego następnym ruchem znika z początkiem jego rozkwitu (plantGrowEnd, Q-WZR-2). */
+    plantGrowEnd: function (board, cells) {
+      cells.forEach(function (i) {
+        board.fx.querySelectorAll('.fx-plant-grow[data-cell="' + i + '"]').forEach(function (g) { g.remove(); });
+        if (board.cells[i]) board.cells[i].classList.remove('is-growing');
+      });
+    },
     plantGrow: function (board, cells, colorOf, cleared) {
       var M = BG.MOTION;
       cells.forEach(function (i) {
         var b = board.cellBox(i), col = colorOf(i), ms = cleared[i] ? M.growLine : M.growPlant, cell = board.cells[i];
         if (!col) return;
-        var g = h('div', { 'class': 'bg-cell fx-tile fx-plant-grow', 'data-color': col, style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px', '--grow': ms + 'ms' } },
+        BG.fx.plantGrowEnd(board, [i]); /* nowa sadzonka zastępuje kopię wcześniejszej na tym polu */
+        var g = h('div', { 'class': 'bg-cell fx-tile fx-plant-grow', 'data-cell': i, 'data-color': col, style: { left: b.x + 'px', top: b.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px', '--grow': ms + 'ms' } },
           h('div', { 'class': 'fx-grow-pl' }), h('div', { 'class': 'fx-grow-fl' }));
         board.fx.append(g);
         if (cell) cell.classList.add('is-growing'); /* warstwa rośliny pola ukryta na czas wzrostu (także w czyszczonej linii) */
-        setTimeout(function () { g.remove(); if (cell) cell.classList.remove('is-growing'); }, ms + 30);
+        setTimeout(function () { if (g.parentNode) BG.fx.plantGrowEnd(board, [i]); }, ms + 30);
       });
     },
     /* (2) Rozkwit: kopia kafla na warstwie efektów rozchyla się i znika, 3 płatki w kolorze kafla opadają; 450 ms. */
@@ -1696,7 +1702,7 @@
       var clearedSet = {}; mv.clearedCells.forEach(function (i) { clearedSet[i] = true; });
       if (anim && !reduced) BG.fx.plantGrow(board, mv.cells, function (i) { return (mv.placedBoard || st.board)[i]; }, clearedSet);
       /* Sekwencja linii startuje po wzroście (growLag); do tej chwili plansza pokazuje stan po położeniu. */
-      var lineFx = function (fn) { if (!growLag) { fn(); return; } setTimeout(function () { board.render(afterBoard, {}); fn(); }, growLag); };
+      var lineFx = function (fn) { if (!growLag) { fn(); return; } setTimeout(function () { board.render(afterBoard, {}); BG.fx.plantGrowEnd(board, mv.clearedCells); fn(); }, growLag); };
       if (anim && emptyPts) {
         /* r7 / korekta Q366, r7.4: Pusta grządka (premia z reguły R-2.10 w R.play) — komunikat to karta 4; nowa trójka po 1900 ms albo po stuknięciu (od 600 ms). */
         var hid = tray.pieces.filter(Boolean); hid.forEach(function (pe) { pe.style.visibility = 'hidden'; });

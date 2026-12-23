@@ -137,15 +137,20 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-bag.is-tight .bg-seedling-ic{background-image:url(img/seedling-tray-icon-s.webp)}
 .bg-bag-w{font:700 calc(var(--bn,24px) * .5)/1 var(--font, inherit);margin-left:2px;align-self:center;white-space:nowrap}
 .bg-bag.is-tight .bg-bag-w{font-size:11.5px;margin-left:1px} /* r10.5 (Reprezentant): zwarta plakietka — słowo nie mniejsze niż 11,5 px (minimum tekstu drugorzędnego, r9.9.13) */
-/* Wzrost po posadzeniu (r10.3, Reprezentant 2026-12-18): kwiat z trójki zostaje główką rosnącej sadzonki — od pola (90%, środek) przesuwa się w górę
-   i dopasowuje do miejsca i rozmiaru kwiatu na obrazie plant (do 70% czasu); spod niej od dołu odsłania się łodyga z liśćmi (plant do dołu główki), a od 70%
-   cały obraz plant jest pod główką, która znika (70–100%) — te same piksele w tym samym miejscu, więc przejście jest płynne. Czas z --grow: 1000 ms, w czyszczonej linii 400 ms. */
-.fx-plant-grow{--hl:calc((5% + (var(--hx) - var(--hs) / 2) * 90%));--ht:calc((5% + (var(--hy) - var(--hs) / 2) * 90%));--hw:calc(var(--hs) * 90%)}
-.fx-grow-pl,.fx-grow-fl{position:absolute;pointer-events:none;background:center/100% 100% no-repeat}
-.fx-grow-pl{left:5%;top:5%;width:90%;height:90%;background-image:var(--plant);clip-path:inset(100% 0 0 0);animation:gpl var(--grow,1000ms) ease-out forwards}
-.fx-grow-fl{left:5%;top:5%;width:90%;height:90%;background-image:var(--flower);animation:gfl var(--grow,1000ms) cubic-bezier(.3,.9,.4,1) forwards}
-@keyframes gpl{0%{clip-path:inset(100% 0 0 0)}69.9%{clip-path:inset(calc((var(--hy) + var(--hs) / 2) * 100%) 0 0 0)}70%,100%{clip-path:inset(0 0 0 0)}}
-@keyframes gfl{0%{left:5%;top:5%;width:90%;height:90%;opacity:1}70%{left:var(--hl);top:var(--ht);width:var(--hw);height:var(--hw);opacity:1}100%{left:var(--hl);top:var(--ht);width:var(--hw);height:var(--hw);opacity:0}}
+/* Wzrost po posadzeniu (r10.8, Tomasz 2026-12-23 „wersja B”): do 20% czasu kwiat z trójki siada na ziemi jako kwiat małej sadzonki (34% pełnej wielkości, --q),
+   od 12% pokazuje się pod nim jej łodyga z liśćmi (plant), a od 20 do 92% cała roślina rośnie od dolnej krawędzi do pełnej wielkości z lekkim odbiciem.
+   Kwiat z trójki (flower) rośnie razem z nią i znika od 20 do 32% nad tym samym kwiatem na obrazie plant. Miejsce i rozmiar kwiatu: --hx, --hy, --hs gatunku.
+   Czas z --grow: 1000 ms, w czyszczonej linii 400 ms. */
+.fx-plant-grow{--q:.34}
+.fx-grow-pl,.fx-grow-fl{position:absolute;left:5%;top:5%;width:90%;height:90%;pointer-events:none;background:center/100% 100% no-repeat}
+.fx-grow-pl{background-image:var(--plant);transform-origin:50% 100%;animation:gpl var(--grow,1000ms) both,gpl-in var(--grow,1000ms) linear both}
+.fx-grow-fl{background-image:var(--flower);animation:gfl var(--grow,1000ms) both,gfl-out var(--grow,1000ms) linear both}
+@keyframes gpl{0%,20%{transform:scale(var(--q));animation-timing-function:cubic-bezier(.34,1.36,.64,1)}92%,100%{transform:scale(1)}}
+@keyframes gpl-in{0%,12%{opacity:0}20%,100%{opacity:1}}
+@keyframes gfl{0%{transform:translate(0%,0%) scale(1);animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  20%{transform:translate(calc((var(--hx) - .5) * var(--q) * 100%),calc((.5 - (1 - var(--hy)) * var(--q)) * 100%)) scale(calc(var(--hs) * var(--q)));animation-timing-function:cubic-bezier(.34,1.36,.64,1)}
+  92%,100%{transform:translate(calc((var(--hx) - .5) * 100%),calc((var(--hy) - .5) * 100%)) scale(var(--hs))}}
+@keyframes gfl-out{0%,20%{opacity:1}32%,100%{opacity:0}}
 .bg-cell.is-growing[data-variant=filled]{--plant:linear-gradient(transparent,transparent)}
 .bg-fx .fx-plant-grow.bg-cell{background:none;box-shadow:none;border-radius:0}
 

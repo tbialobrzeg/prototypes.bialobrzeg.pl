@@ -1,5 +1,11 @@
 # Bloomgrid r9 — specyfikacja responsywności i ruchu
 
+## r10.8 „Sadzonka rośnie w całości” (Tomasz 2026-12-23 „wersja B”)
+
+- **Wzrost po posadzeniu** (każdy układ): Po posadzeniu kwiat z trójki do 20% czasu siada na ziemi jako kwiat małej sadzonki (34% pełnej wielkości), spod niego pokazuje się jej łodyga z liśćmi (12–20%), a od 20 do 92% cała roślina rośnie od dolnej krawędzi do pełnej wielkości z lekkim odbiciem. Sadzonka w żadnej chwili nie jest mniejsza niż 34% swojej pełnej wielkości, a pole ani przez klatkę nie jest puste. Czas 1000 ms, w polu czyszczonej linii 400 ms (potem rozkwit linii). Krzywe: siadanie `cubic-bezier(.215,.61,.355,1)`, wzrost `cubic-bezier(.34,1.36,.64,1)`. Kwiat z trójki znika od 20 do 32% nad tym samym kwiatem na obrazie rośliny.
+- Pole zbite następnym ruchem w czasie wzrostu: kopia znika z początkiem rozkwitu pola.
+- reduced-motion: bez wzrostu.
+
 ## r10.7 „Niskie okna laptopa” (Reprezentant Q-BLG167-4, Q-BLG167-5, Q-LW-1, 2026-12-21)
 
 Tylko układ szeroki (okno ≥ 1024 px). Nowe targety: `mac-laptop` 1440×800, `mac-low` 1280×720.
