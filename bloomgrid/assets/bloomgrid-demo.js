@@ -40,7 +40,7 @@
   BG.IDEA_TEXTS = {
     novelty_bees_name: 'Pszczoły', demo_bees_1: 'Zamykasz linię, w której są cztery takie same kwiaty.', demo_bees_2: 'Pszczoły lecą do wszystkich takich samych kwiatów w ogrodzie.', demo_bees_3: 'One też zakwitają.',
     novelty_hedgehog_name: 'Jeż', demo_hedgehog_1: 'Jeż stoi przy jednym rzędzie. Ty zamykasz dowolną linię.', demo_hedgehog_2: 'Jeż zbiera trzy kwiaty ze swojego rzędu.', demo_hedgehog_3: 'Potem przechodzi do następnego rzędu.',
-    novelty_rake_name: 'Grabie', demo_rake_1: 'Zamykasz rząd i rabata zakwita.', demo_rake_2: 'Grabie zsuwają kwiaty z rzędów obok do brzegu.', demo_rake_3: 'Znikają luki i robi się miejsce na duże klocki.',
+    novelty_rake_name: 'Grabie', demo_rake_1: 'Zamykasz rząd i rabata zakwita.', demo_rake_2: 'Grabie zsuwają kwiaty z rzędów obok do brzegu.', demo_rake_3: 'Znikają luki i robi się miejsce na duże sadzonki.',
     novelty_sunray_name: 'Promień słońca', demo_sunray_1: 'Słońce oświetla jeden rząd. Po każdym ruchu schodzi niżej.', demo_sunray_2: 'Zamknij rząd, na który właśnie świeci.', demo_sunray_3: 'Zakwitają też kwiaty w rzędach obok.',
     novelty_bullfinch_name: 'Gil', demo_bullfinch_1: 'Gil siedzi na jednym kwiecie.', demo_bullfinch_2: 'Gdy ten kwiat zakwitnie, zakwitają też wszystkie dookoła niego.', demo_bullfinch_3: 'Potem gil przelatuje na inny kwiat.',
     novelty_snowball_name: 'Śnieżna kula', demo_snowball_1: 'Zamykasz linię i rabata zakwita.', demo_snowball_2: 'Cały ogród obraca się o ćwierć obrotu.', demo_snowball_3: 'Kwiaty z rzędów trafiają do kolumn.'
@@ -77,17 +77,17 @@
         h('span', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true', html: BG.NOVELTY_ART[k] }), h('span', {}, BG.demoLabel(S, k)), h('i', { 'class': 'bg-rule-play', 'aria-hidden': 'true' })); }));
   };
 
-  /* o: { S, host, rule, cell, still, closeLabel (domyślnie „Graj”; „Dalej” przed następnym pokazem, „Wróć” z karty i z pauzy), onClose }. still — ograniczenie ruchu: dwie klatki „Przed” i „Po” z ostatnim podpisem zasady. */
+  /* o: { S, host, rule, cell, still, pose, pose — stała klatka początku pokazu (capture); closeLabel (domyślnie „Graj”; „Dalej” przed następnym pokazem, „Wróć” z karty i z pauzy), onClose }. still — ograniczenie ruchu: dwie klatki „Przed” i „Po” z ostatnim podpisem zasady. */
   BG.ruleDemo = function (o) {
     var d = BG.RULE_DEMOS[o.rule] || BG.IDEA_DEMOS[o.rule], S = o.S, T = S, timers = [], M = BG.MOTION, st, busy = 0;
     var still = !d.idea && (o.still || BG.fx.reduced()), cell = o.cell || size();
     /* Pole planszy pokazu: najwyżej 46 px (6 rzędów 40), mniej w niskim oknie i przy dwóch klatkach, żeby karta mieściła się bez przewijania. */
     function size() {
-      var n = d.rows.length, rows = still ? d.crop[1] - d.crop[0] + 1 : n, H = o.host.clientHeight, W = o.host.clientWidth, flat = W > H, max = n > 5 ? 40 : 46;
-      var extra = 35 + 3 * rows + (d.wheel ? 44 : 0) + (d.direction ? 24 : 0) + (still && flat ? 26 : 0), high = flat ? H - 64 : H - (still ? (H < 600 ? 315 : 255) : 290);
+      var n = d.rows.length, rows = still ? d.crop[1] - d.crop[0] + 1 : n, H = o.host.clientHeight || parseFloat(o.host.style.height), W = o.host.clientWidth || parseFloat(o.host.style.width) /* capture: ekran jeszcze poza dokumentem */, wide = !!o.host.closest('.bg-wide'), flat = W > H && !wide, max = (n > 5 ? 40 : 46) + (wide ? 8 : 0);
+      var extra = 35 + 3 * rows + (d.wheel ? 44 : 0) + (d.direction ? 24 : 0) + (still && flat ? 26 : 0), high = flat ? H - 64 : H - (still ? (H < 600 ? 315 : wide ? 310 : 255) : 290);
       if (still && !flat) high = (high - (d.wheel ? 44 : 0) - 26) / 2 + (d.wheel ? 44 : 0); /* klatki jedna pod drugą */
-      var wide = still && flat ? (420 - 40) / 2 - 35 - 3 * n : Math.min(W - 32, 380) - 44 - 35 - 3 * n - (still ? 116 : 0);
-      return Math.max(18, Math.min(max, Math.floor((high - extra) / rows), Math.floor(wide / n)));
+      var fit = still && flat ? (420 - 40) / 2 - 35 - 3 * n : Math.min(W - 32, wide ? 460 : 380) - 44 - 35 - 3 * n - (still ? 116 : 0);
+      return Math.max(18, Math.min(max, Math.floor((high - extra) / rows), Math.floor(fit / n)));
     }
     var caption = h('p', { 'class': 'bg-tut-caption', 'aria-live': 'polite', 'data-element-id': 'element.game.rule-demo.caption' });
     var stage = h('div', { 'class': 'bg-tut-stage bg-demo-stage', 'data-land': d.land });
@@ -213,6 +213,7 @@
     overlay.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
     o.host.append(overlay);
     if (still) stillFrames();
+    else if (o.pose) { reset(); caption.textContent = T[d.steps[0].say]; } /* capture: plansza startowa i pierwszy podpis, bez ruchu */
     else { if (beam) mini.box.append(beam); if (sprite) mini.box.append(sprite); mini.box.append(held, hand); BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250); run(); }
 
     /* Klatka „Przed”: rabata zakwitła, zasada jeszcze nie zadziałała; „Po”: skutek zasady. Dla Ślizgu: miejsce położenia i miejsce końcowe. */

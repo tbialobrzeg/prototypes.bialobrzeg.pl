@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r109">
-<script src="assets/bloomgrid-rules.js?v=r109"></script>
-<script src="assets/bloomgrid-ui.js?v=r109"></script>
-<script src="assets/bloomgrid-levels.js?v=r109"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r12">
+<script src="assets/bloomgrid-rules.js?v=r12"></script>
+<script src="assets/bloomgrid-ui.js?v=r12"></script>
+<script src="assets/bloomgrid-levels.js?v=r12"></script>
+<script src="assets/bloomgrid-demo.js?v=r12"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -410,9 +411,18 @@
     function closeOverlay() { if (overlay) { overlay.remove(); overlay = null; } }
     /* Pauza (r8): panel component.panel; „Ekran główny” wraca bez pytania — gra klasyczna z zapisaną grą, wyzwanie dnia z zapisanym podejściem
        (r8.1; r8.5, Q544: dialog „Zakończyć podejście?” usunięty z produktu). */
+    /* r12: pokazy zasad (component.rule-demo) — jeden po drugim; po ostatnim wraca karta albo pauza, z której je otwarto. */
+    function openDemos(kinds, back) {
+      var k = kinds.filter(function (x) { return BG.RULE_DEMOS[x]; }), prev = overlay;
+      (function next() {
+        if (!k.length) { overlay = prev && prev.isConnected ? prev : null; return; }
+        var demo = BG.ruleDemo({ S: S, host: surface, rule: k.shift(), closeLabel: k.length ? S.demo_next : back ? S.demo_done : null, still: !ctx.nav.live, onClose: next }); overlay = demo.el;
+      })();
+    }
+    var lvKinds = lvMode ? (BGRules.levelData(LVN).rules || []).map(function (x) { return x.kind; }) : [];
     function openPause(focus, live) {
       closeOverlay();
-      overlay = BG.pausePanel({ S: S, daily: daily, level: lvMode, restart: !daily, row: geo.wide || geo.layout === 'landscape',
+      overlay = BG.pausePanel({ S: S, daily: daily, level: lvMode, rules: lvKinds.filter(function (x) { return BG.RULE_DEMOS[x]; }), onRule: function (k) { openDemos([k], true); }, restart: !daily, row: geo.wide || geo.layout === 'landscape',
         onRestart: function () { if (lvMode) lvRestart(false); else ctx.nav.go('game.classic-start'); },
         onResume: function () { closeOverlay(); },
         onHome: function () { ctx.nav.go(daily ? 'home.daily-in-progress' : 'home.resume-available'); } });
@@ -917,15 +927,20 @@
       }
       if (sc.levelEnd === 'fail') lvEnd(sc.reason || 'bag', 'panel');
       if (sc.levelEnd === 'step') lvEnd(sc.reason || 'bag', 'step');
-      var wantCard = sc.goalCard || (ctx.nav.live && !sc.levelEnd && !sc.resumed && !sc.overlay && !sc.replay);
+      var wantCard = sc.goalCard || (ctx.nav.live && !sc.levelEnd && !sc.resumed && !sc.overlay && !sc.replay && !sc.ruleDemo);
       if (wantCard) {
         var gc = BG.levelGoalCard({ S: S, data: BGRules.levelData(LVN), goal: state.goal, seeds: state.bag && state.bag.size ? state.bag.size : 0, still: !ctx.nav.live,
-          flyTo: function () { return goalApi.el.querySelector('.bg-goal-ic'); }, onClose: function () { if (overlay === gc.el) overlay = null; goalCardEl = null; screen.classList.remove('is-goalcard'); } });
+          flyTo: function () { return goalApi.el.querySelector('.bg-goal-ic'); }, onRule: function (k) { openDemos([k], true); },
+          onClose: function () { if (overlay === gc.el) overlay = null; goalCardEl = null; screen.classList.remove('is-goalcard');
+            /* r12: po „Start” pokaz zasad, których to urządzenie jeszcze nie widziało (w prototypie: w tym otwarciu strony). */
+            var seen = BG.demoSeen = BG.demoSeen || {}, fresh = ctx.nav.live ? lvKinds.filter(function (x) { return !seen[x]; }) : [];
+            fresh.forEach(function (x) { seen[x] = true; }); if (fresh.length) openDemos(fresh); } });
         surface.append(gc.el); overlay = gc.el; goalCardEl = gc.el; screen.classList.add('is-goalcard');
       }
     }
     if (sc.aiming) game.aim(true);
     if (sc.overlay === 'pause') openPause(false, false);
+    if (sc.ruleDemo) overlay = BG.ruleDemo({ S: S, host: surface, rule: sc.ruleDemo, still: !sc.ruleDemoStart, pose: !!sc.ruleDemoStart && !ctx.nav.live, onClose: function () { overlay = null; } }).el; /* r12 */
     if (sc.tutorial) { tutApi = BG.canTutorial({ S: S, host: surface, still: !ctx.nav.live, onClose: function () { overlay = null; } }); overlay = tutApi.el; }
     if (sc.over) openOver({ score: sc.score, record: sc.over.record, newRecord: daily && !!sc.over.newRecord, dailyInfo: sc.over.dailyInfo, drops: sc.drops || 0 }, false, false);
     if (moveRes && moveRes.move.points.empty && !replay && view.card && view.card.step === 'points') tray.pieces.filter(Boolean).forEach(function (pe) { pe.style.visibility = 'hidden'; });

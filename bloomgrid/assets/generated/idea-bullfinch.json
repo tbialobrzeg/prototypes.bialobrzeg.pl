@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: a cute round bullfinch bird sitting, seen from the side facing right, bright red-orange breast, black cap, grey back, small thick beak, two small feet.",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/r12/img/bullfinch.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/rule-harvest-basket.webp",
+      "sha256": "32ddaa1b7a102db5e2f8b9435c80d64b516f7b544d0faa87c88e917e59d50956"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/rule-icon-harvest.webp",
+      "sha256": "c09dc15752801f131cfd00d00cebb3ad605c26d9afcac6632bbc4a0573c36ab8"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 12.006,
+  "cost_usd": 0.13819,
+  "at": "2026-12-24T00:12:49+01:00",
+  "images": [
+    "tmp/r12/img/bullfinch.jpg"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/r12/img/bullfinch.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

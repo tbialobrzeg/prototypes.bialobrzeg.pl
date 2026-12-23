@@ -1,5 +1,15 @@
 # Changelog
 
+## r12 „Pokazy zasad i nowy Ślizg” (2026-12-24)
+
+- Rewizja bazowa: `r11`. Rewizja docelowa: `r12`.
+- Wejście: Tomasz 2026-12-23 „reszta ok ale wymaga wyjaśnienia userowi tj pokazania tych animacji co się dzieje z opisem słownym jako konewka”; o Ślizgu: „można położyć kwiaty i zakwitnie linia ale jeśli nie ma linii to się ześlizgną”. Wygląd i teksty: Reprezentant produktu 2026-12-24.
+- **component.rule-demo** (`assets/bloomgrid-demo.js`): okno pokazu zasady wzorem samouczka Konewki — mała plansza w kwiatach krainy, ręka sadzi, rabata zakwita, zasada działa animacjami gry, trzy podpisy. Rozsiew, Krąg, Wir, Opadanie, Zbiór, Ślizg. Po „Start” każda zasada raz na urządzenie, dwie zasady jedna po drugiej; ponownie ze znaku zasady na karcie celu i z „Jak działa …” w pauzie. Ograniczenie ruchu: klatki „Przed” i „Po” z jednym zdaniem.
+- **Ślizg**: sadzonka, która zamyka linię tam, gdzie ją położono, zostaje; inna zjeżdża, aż na coś trafi (`slideEnd`, tak samo podgląd). Tekst `novelty_slide` pl i en.
+- Nowe stany: `game.rule-demo-<zasada>` (klatki), `game.rule-demo-<zasada>-start` (początek pokazu), `game.level-36-pause`, każdy pl i en. Nowe ID: `element.game.rule-demo` (`.board`, `.caption`, `.replay`, `.play`), `element.game.level-goal-card.rule-<zasada>`, `element.game.pause.rules`, `element.game.pause.rule-<zasada>`. ID istniejące bez zmian.
+- `pokazy.html` (poza manifestem): pokazy do oceny Tomasza i sześć pomysłów do wyboru (`BG.IDEA_DEMOS`, `assets/img/idea-*.webp`); po wyborze niewybrane znikają razem z Kępą i Zorzą.
+- Znacznik wersji plików `?v=r109` → `?v=r12`.
+
 ## r11 „Nowe krainy: sześć zasad i koniec podróży” (2026-12-23)
 
 - Rewizja bazowa: `r10.8`. Rewizja docelowa: `r11`.

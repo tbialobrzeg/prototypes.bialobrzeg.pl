@@ -1,0 +1,3 @@
+Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.
+
+Object: a wooden garden rake standing upright, long honey-brown wooden handle at the top, wide fan of golden wooden teeth at the bottom.

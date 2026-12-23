@@ -272,9 +272,10 @@
   var STEP = { down: [1, 0], up: [-1, 0], left: [0, -1], right: [0, 1] }, RULE_ORDER = ['harvest', 'clump', 'aurora', 'swirl', 'spread', 'ring', 'fall'];
   var RING = [[2, 2], [2, 3], [2, 4], [2, 5], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [5, 2], [4, 2], [3, 2]].map(function (p) { return p[0] * N + p[1]; });
   function slideDir(ld) { var s = ld && ld.rules && ld.rules.filter(function (r) { return r.kind === 'slide'; })[0]; return s ? s.direction : null; }
-  /* Ślizg: ostatnie położenie w kierunku lodu, zanim klocek na coś trafi; null, gdy klocek nie mieści się w miejscu chwycenia. */
+  /* Ślizg (r12, Tomasz 2026-12-23): sadzonka, która zamyka linię tam, gdzie ją położono, zostaje; inna zjeżdża w kierunku lodu, aż na coś trafi. */
   function slideEnd(board, sh, r, c, dir) {
     var d = STEP[dir]; if (!canPlace(board, sh, r, c)) return { r: r, c: c };
+    if (analyze(board, sh, 'poppy', r, c).lines.length) return { r: r, c: c };
     while (canPlace(board, sh, r + d[0], c + d[1])) { r += d[0]; c += d[1]; }
     return { r: r, c: c };
   }
@@ -448,6 +449,6 @@
     N: N, COLORS: COLORS, SHAPES: SHAPES, shape: function (id) { return BY_ID[id]; },
     parseBoard: parseBoard, canPlace: canPlace, fitsAnywhere: fitsAnywhere, analyze: analyze,
     score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, FLOWERS_PER_LEVEL: FLOWERS_PER_LEVEL, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
-    LEVELS: LEVELS, levelData: levelData, applyRule: applyRule, applyRules: applyRules, slideDir: slideDir, slideEnd: slideEnd, RING: RING, auroraLines: auroraLines, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
+    wheelNext: wheelNext, LEVELS: LEVELS, levelData: levelData, applyRule: applyRule, applyRules: applyRules, slideDir: slideDir, slideEnd: slideEnd, RING: RING, auroraLines: auroraLines, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
   };
 })();

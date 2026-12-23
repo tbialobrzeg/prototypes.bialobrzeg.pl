@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bloomgrid — pokazy zasad</title>
-<link rel="stylesheet" href="assets/r12.css?v=r12b">
-<script src="assets/r12-rules.js?v=r12b"></script>
-<script src="assets/r12-ui.js?v=r12b"></script>
-<script src="assets/r12-levels.js?v=r12b"></script>
-<script src="assets/r12-demo.js?v=r12b"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r12b">
+<script src="assets/bloomgrid-rules.js?v=r12b"></script>
+<script src="assets/bloomgrid-ui.js?v=r12b"></script>
+<script src="assets/bloomgrid-levels.js?v=r12b"></script>
+<script src="assets/bloomgrid-demo.js?v=r12b"></script>
 <style>
 html{background:#E9E2CF} body{margin:0;background:#E9E2CF;font-family:var(--font);color:var(--ink)}
 .pk{padding:14px 12px 28px;display:grid;gap:14px;justify-items:center}
@@ -33,7 +33,7 @@ html{background:#E9E2CF} body{margin:0;background:#E9E2CF;font-family:var(--font
   var GROUPS = [['Sad: wybierz jedną', [['bees', 'Pszczoły'], ['hedgehog', 'Jeż'], ['rake', 'Grabie']]], ['Zima: wybierz jedną', [['sunray', 'Promień słońca'], ['bullfinch', 'Gil'], ['snowball', 'Śnieżna kula']]],
     ['Zasady, które już mamy', [['spread', 'Rozsiew'], ['ring', 'Krąg'], ['swirl', 'Wir'], ['fall', 'Opadanie'], ['harvest', 'Zbiór'], ['slide', 'Ślizg']]]];
   var GARDEN = { spring: 'lily-pond', summer: 'rose-arch', autumn: 'apple-orchard', winter: 'snowdrop-glade' }, q = new URLSearchParams(location.search), now = null;
-  var f = await (await fetch('assets/r12-fixtures.json')).json(), S = Object.assign({}, f.fixtures['default'].strings, BG.IDEA_TEXTS), host = document.querySelector('.pk-stage'), tabs = document.querySelector('.pk-tabs');
+  var f = await (await fetch('assets/fixtures.json')).json(), S = Object.assign({}, f.fixtures['default'].strings, BG.IDEA_TEXTS), host = document.querySelector('.pk-stage'), tabs = document.querySelector('.pk-tabs');
   if (q.get('h')) host.style.height = q.get('h') + 'px';
   function show(rule) {
     if (now) now.close(); host.replaceChildren(); delete document.body.dataset.ready;

@@ -1559,3 +1559,70 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-phone .bg-goalcard:has(.is-two) .bg-goalcard-ic{width:56px;height:56px;margin-top:6px}
 [data-layout=landscape] .bg-goalcard:has(.is-text){width:min(620px,92%);max-width:none}
 [data-layout=landscape] .bg-goalcard:has(.is-two,.is-text) .bg-goalcard-ic{width:34px;height:34px;margin-top:2px;margin-bottom:2px}
+
+/* r12: component.rule-demo — pokaz zasady wzorem samouczka Konewki. */
+.bg-demo-title{display:inline-flex;align-items:center;gap:10px}
+.bg-demo-icon{width:52px;height:52px;zoom:.8;border-radius:10px;overflow:hidden;flex:none}
+.bg-demo-icon>*{width:100%;height:100%;display:block}
+.bg-demo .bg-tut-caption{min-height:66px;display:flex;align-items:center;justify-content:center;margin:0}
+.bg-demo-stage{padding:0 0 30px}
+.bg-demo-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.bg-demo-board{position:relative;flex:none}
+.bg-demo-board .bg-board{filter:none}
+.bg-demo-held{position:absolute;left:0;top:0;z-index:7;opacity:0;pointer-events:none;transition:transform .85s cubic-bezier(.4,0,.2,1),opacity .15s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.bg-demo-held.is-on{opacity:1}
+.bg-demo-hand{transition:transform .85s cubic-bezier(.4,0,.2,1),opacity .3s}
+.bg-demo-arrow{position:absolute}
+.bg-demo-wheel{display:flex;align-items:center;gap:3px}
+.bg-demo-wheel .bg-cell{--cell:30px;width:30px;height:30px}
+.bg-demo-wheel i{width:8px;height:8px;border:solid #8A4326;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);margin:0 4px 0 0}
+.bg-demo-frames{display:flex;align-items:center;gap:10px}
+.bg-demo-frames figure{margin:0;display:grid;justify-items:center;gap:8px}
+.bg-demo-frames figcaption{font-weight:800;font-size:14px;color:var(--ink)}
+.bg-demo-next{width:12px;height:12px;border:solid #8A4326;border-width:3px 3px 0 0;transform:rotate(45deg);flex:none;margin-right:6px}
+.bg-demo-board .bg-demo-arrow.is-ice{background:#1F5E93;filter:none}
+.bg-demo[data-variant=slide] .bg-demo-stage{padding-bottom:30px}
+.bg-demo:not([data-variant=slide]) .bg-demo-stage{padding-bottom:6px}
+.bg-surface[data-layout=landscape] .bg-card.bg-demo{padding:12px 20px}
+.bg-surface[data-layout=landscape] .bg-demo[data-variant=slide] .bg-demo-stage{padding-bottom:20px}
+.bg-demo .bg-demo-stage:has(.bg-demo-frames){flex-direction:column;gap:12px}
+.bg-card.bg-demo{overflow:clip}
+.bg-demo .bg-demo-stage.is-frames{display:flex;flex-direction:column;align-items:center;gap:12px}
+.bg-demo[data-variant=slide] .bg-demo-frames figure{gap:26px}
+.bg-demo[data-variant] .bg-demo-stage.is-frames{padding-bottom:6px}
+.bg-surface[data-layout=landscape] .bg-card.bg-demo:has(.is-frames){grid-template-columns:minmax(0,1fr) auto}
+.bg-surface[data-layout=landscape] .bg-tut.bg-demo > .bg-demo-stage.is-frames{flex-direction:column;gap:10px}
+/* r12: znak zasady otwierający pokaz (karta celu, pauza). */
+.bg-rule-watch{position:relative;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;flex:none;text-align:inherit;-webkit-tap-highlight-color:transparent}
+.bg-rule-watch:focus-visible{outline:3px solid #2F6B2A;outline-offset:3px;border-radius:14px}
+.bg-rule-watch:active{transform:scale(.96)}
+.bg-rule-play{width:22px;height:22px;border-radius:50%;background:#5FA62B;box-shadow:0 0 0 2px #FFF,0 2px 4px rgba(60,30,0,.4);display:inline-block;flex:none;position:relative}
+.bg-rule-play::after{content:"";position:absolute;left:8px;top:6px;border:5px solid transparent;border-left:8px solid #FFF;border-right:0}
+.bg-rule-watch.is-art{width:52px}
+.bg-rule-watch.is-art .bg-rule-play{position:absolute;right:-7px;bottom:-7px}
+.bg-rule-watch:not(.is-art):not(.is-link){display:inline-flex;align-items:center;min-height:44px}
+.bg-rule-watch .bg-goalcard-chip{padding-right:36px}
+.bg-rule-watch:not(.is-art):not(.is-link) .bg-rule-play{position:absolute;right:8px}
+.bg-demo-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bg-rule-watch.is-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:14px;background:#FFF;box-shadow:inset 0 0 0 2px #E2C690;font-weight:800;font-size:15px;color:#8A4326}
+.bg-rule-watch.is-link .bg-goalcard-newimg{width:52px;height:52px;zoom:.62;border-radius:10px;overflow:hidden;display:block}
+.bg-rule-watch.is-link .bg-goalcard-newimg>*{width:100%;height:100%;display:block}
+[data-layout=landscape] .bg-rule-watch.is-art{width:40px}
+.bg-surface[data-layout=landscape] .bg-card.bg-pause:has(.bg-demo-links){width:min(100%,560px)}
+.bg-surface[data-layout=landscape] .bg-demo-links{flex-wrap:nowrap}
+.bg-surface:not([data-layout=landscape]) .bg-demo-frames{flex-direction:column}
+.bg-surface:not([data-layout=landscape]) .bg-demo-next{transform:rotate(135deg);margin:0 0 6px}
+.bg-surface:not([data-layout=landscape]) .bg-demo-frames figure{grid-template-columns:50px auto 50px;align-items:center;gap:8px}
+.bg-surface:not([data-layout=landscape]) .bg-demo-frames figcaption{grid-column:1;grid-row:1;text-align:right}
+.bg-surface:not([data-layout=landscape]) .bg-demo-frames .bg-demo-board{grid-column:2;grid-row:1}
+.bg-surface:not([data-layout=landscape]) .bg-demo[data-variant=slide] .bg-demo-frames .bg-demo-board{margin-bottom:22px}
+
+/* r12: postacie pomysłów (tylko pokazy.html). */
+.bg-demo-sprite,.bg-demo-fly{position:absolute;left:0;top:0;z-index:6;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,8,0,.5))}
+.bg-demo-fly{opacity:0;transition:transform 1.2s cubic-bezier(.45,0,.3,1),opacity .3s}
+.bg-demo-fly.is-on{opacity:1}
+.bg-demo-bee{display:block;animation:demo-bee .22s ease-in-out infinite alternate}
+@keyframes demo-bee{from{transform:scaleX(var(--flip)) translateY(-2px) rotate(-3deg)}to{transform:scaleX(var(--flip)) translateY(3px) rotate(3deg)}}
+.bg-demo-beam{position:absolute;top:0;z-index:4;pointer-events:none;border-radius:10px;background:linear-gradient(90deg,rgba(255,222,110,.38),rgba(255,236,160,.16));box-shadow:0 0 14px 4px rgba(255,214,90,.65),inset 0 0 0 2.5px rgba(255,226,120,.95)}
+.bg-demo-board.is-turning{animation:demo-turn 1.5s cubic-bezier(.45,0,.25,1) both}
+@keyframes demo-turn{0%{transform:rotate(0) scale(1)}15%{transform:rotate(0) scale(.9)}80%{transform:rotate(90deg) scale(.9)}100%{transform:rotate(90deg) scale(1)}}

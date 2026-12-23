@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — katalog komponentów r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r109">
-<script src="assets/bloomgrid-rules.js?v=r109"></script>
-<script src="assets/bloomgrid-ui.js?v=r109"></script>
-<script src="assets/bloomgrid-levels.js?v=r109"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r12">
+<script src="assets/bloomgrid-rules.js?v=r12"></script>
+<script src="assets/bloomgrid-ui.js?v=r12"></script>
+<script src="assets/bloomgrid-levels.js?v=r12"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -1014,6 +1014,8 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.watering-can-1 / -3', 'screen.game', 'r8: zapas Konewek 1 i 3 (zapas 0: każdy inny stan gry)'],
       ['game.watering-can-aiming', 'screen.game', 'r8: podlewanie włączone (2 Konewki), obwódka planszy, podpowiedź'],
       ['game.can-tutorial, game.can-tutorial.en', 'screen.game', 'r8: samouczek Konewki, stała klatka po pierwszym polu'],
+      ['game.rule-demo-&lt;zasada&gt;, -start, .en', 'screen.game', 'r12: component.rule-demo — klatki „Przed” i „Po” (ograniczenie ruchu) i początek pokazu; spread, ring, swirl, fall, harvest, slide'],
+      ['game.level-36-pause, .en', 'screen.game', 'r12: pauza poziomu z dwiema zasadami — „Jak działa …”'],
       ['game.full-watering-max', 'screen.game', 'r8: Pełne podlanie przy 3 Konewkach — karta 9 „' + BG.fmt(S.card_can_full, { n: 3 }) + '”'],
       ['game.level-transition', 'screen.game', 'r8: ruch z awansem 7 → 8 (Kwietna ściana, krok 3); capture: napis sceny; user_preview: ruch, karty, scena, powrót'],
       ['game.garden-end', 'screen.game', 'r8: awans 10 → 11: koniec Kwietnej ściany i wejście do Stawu z liliami'],

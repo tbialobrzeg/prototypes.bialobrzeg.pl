@@ -174,21 +174,25 @@
     var ics = items.length > 1 ? h('div', { 'class': 'bg-goalcard-ics' }, items.map(function (it) { return h('div', { 'class': 'bg-goalcard-ic' }, BG.goalIcon(it, null)); }))
       : h('div', { 'class': 'bg-goalcard-ic', 'data-element-id': p + '.icon' }, BG.goalIcon(items[0], null));
     var nov = d.novelty || (goal.kind === 'color' && d.n === 6 ? 'color' : null);
+    var ruleArt = function (k) { return h('div', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true', html: BG.NOVELTY_ART[k] }); };
+    /* r12: znak zasady na karcie otwiera jej pokaz (component.rule-demo); trójkąt mówi „obejrzyj”. */
+    var watch = function (k, kid, cls) { return o.onRule && BG.RULE_DEMOS[k] ? h('button', { type: 'button', 'class': 'bg-rule-watch' + (cls ? ' ' + cls : ''), 'data-element-id': p + '.rule-' + k, 'aria-label': BG.demoLabel(S, k),
+      'data-interaction-id': 'interaction.game.rule-demo.open', 'data-action': 'tap', 'data-expected-effect': 'otwiera pokaz zasady (element.game.rule-demo); po zamknięciu wraca ta sama karta', onclick: function () { o.onRule(k); } }, kid, h('i', { 'class': 'bg-rule-play', 'aria-hidden': 'true' })) : kid; };
     var newRow = null;
     if (nov) {
       var art = h('div', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true' });
       if (nov === 'color') art.append(h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': Object.keys(goal.colors)[0], style: { '--cell': '52px' } }));
       else if (BG.NOVELTY_ART[nov]) art.innerHTML = BG.NOVELTY_ART[nov];
+      if (nov !== 'color') art = watch(nov, art, 'is-art');
       newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, art, h('div', {}, h('b', {}, S.novelty_head + ': ' + S['novelty_' + nov + '_name']), h('span', {}, S['novelty_' + nov])));
     }
     /* r11: zasady krain 2–4 — „Dwie zasady” (dwa obrazki, dwa zdania), „Wraca …” (obrazek i zdanie), a na kolejnych poziomach sam znak i nazwa zasady. */
-    var ruleArt = function (k) { return h('div', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true', html: BG.NOVELTY_ART[k] }); };
     var kinds = (d.rules || []).map(function (r) { return r.kind; });
-    if (d.back) newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, ruleArt(d.back), h('div', {}, h('b', {}, BG.fmt(S.novelty_back, { r: S['novelty_' + d.back + '_name'] })), h('span', {}, S['novelty_' + d.back])));
+    if (d.back) newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, watch(d.back, ruleArt(d.back), 'is-art'), h('div', {}, h('b', {}, BG.fmt(S.novelty_back, { r: S['novelty_' + d.back + '_name'] })), h('span', {}, S['novelty_' + d.back])));
     else if (nov === 'two') newRow = h('div', { 'class': 'bg-goalcard-new is-two', 'data-element-id': p + '.novelty' }, h('b', {}, S.novelty_two_head),
-      kinds.map(function (k) { return h('div', { 'class': 'bg-goalcard-rule' }, ruleArt(k), h('span', {}, h('strong', {}, S['novelty_' + k + '_name'] + '. '), S['novelty_' + k])); }));
+      kinds.map(function (k) { return h('div', { 'class': 'bg-goalcard-rule' }, watch(k, ruleArt(k), 'is-art'), h('span', {}, h('strong', {}, S['novelty_' + k + '_name'] + '. '), S['novelty_' + k])); }));
     else if (nov === 'goals') newRow = h('div', { 'class': 'bg-goalcard-new is-text', 'data-element-id': p + '.novelty' }, h('div', {}, h('b', {}, S.novelty_head + ': ' + S.novelty_goals_name), h('span', {}, S.novelty_goals)));
-    if (kinds.length && (!newRow || nov === 'goals')) { var chips = h('div', { 'class': 'bg-goalcard-rules', 'data-element-id': p + '.rules' }, kinds.map(function (k) { return h('span', { 'class': 'bg-goalcard-chip' }, ruleArt(k), S['novelty_' + k + '_name']); })); newRow = newRow ? h('div', {}, newRow, chips) : chips; }
+    if (kinds.length && (!newRow || nov === 'goals')) { var chips = h('div', { 'class': 'bg-goalcard-rules', 'data-element-id': p + '.rules' }, kinds.map(function (k) { return watch(k, h('span', { 'class': 'bg-goalcard-chip' }, ruleArt(k), S['novelty_' + k + '_name'])); })); newRow = newRow ? h('div', {}, newRow, chips) : chips; }
     var story = S['card_story_' + d.n]; /* r10.6 (Reprezentant 2026-12-18): drugi wiersz historii także na poziomie 5 — sadzonki startowe ktoś posadził */
     var next = BG.button({ elementId: p + '.start', variant: 'primary', label: S.card_start, interactionId: 'interaction.game.level-goal-card.start', action: 'tap / Enter / spacja',
       expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta nie zamyka się sama ani stuknięciem w tło, r9.9.18)', onClick: function () { close(); } });

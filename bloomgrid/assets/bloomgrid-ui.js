@@ -1443,6 +1443,7 @@
       expected: o.level ? 'nowa próba tego samego poziomu od razu, bez potwierdzenia (ta sama plansza, nowe losowe klocki, karta celu); nie liczy się jako porażka' : 'nowa gra Wolnej grządki od razu, bez potwierdzenia (game.classic-start); zapisana gra przepada', onClick: o.onRestart }) : null;
     var el = BG.panel({ elementId: 'element.game.pause-panel', variant: o.daily ? 'daily' : o.level ? 'level' : 'classic', title: S.pause_title, describedBy: p + 'text', cls: 'bg-pause', row: o.row && !restart, scrim: o.scrim,
       body: [h('p', { id: p + 'text', 'data-element-id': p + 'text' }, o.daily ? S.pause_text_daily : o.level ? S.pause_text_level : S.pause_text)], actions: restart ? [resume, restart, home] : [resume, home] });
+    if (o.rules && o.rules.length) el.querySelector('#' + CSS.escape(p + 'text')).after(BG.demoLinks(S, o.rules, o.onRule)); /* r12 */
     el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.onResume) { e.preventDefault(); o.onResume(); } });
     return el;
   };
