@@ -77,9 +77,9 @@
         h('span', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true', html: BG.NOVELTY_ART[k] }), h('span', {}, BG.demoLabel(S, k)), h('i', { 'class': 'bg-rule-play', 'aria-hidden': 'true' })); }));
   };
 
-  /* o: { S, host, rule, cell, still, pose, pose — stała klatka początku pokazu (capture); closeLabel (domyślnie „Graj”; „Dalej” przed następnym pokazem, „Wróć” z karty i z pauzy), onClose }. still — ograniczenie ruchu: dwie klatki „Przed” i „Po” z ostatnim podpisem zasady. */
+  /* o: { S, host, rule, cell, still, pose, pose — stała klatka początku pokazu (capture); land — kwiaty krainy poziomu (domyślnie kraina zasady); back — otwarty z karty albo pauzy; closeLabel (domyślnie „Graj”; „Dalej” przed następnym pokazem, „Wróć” z karty i z pauzy), onClose }. still — ograniczenie ruchu: dwie klatki „Przed” i „Po” z ostatnim podpisem zasady. */
   BG.ruleDemo = function (o) {
-    var d = BG.RULE_DEMOS[o.rule] || BG.IDEA_DEMOS[o.rule], S = o.S, T = S, timers = [], M = BG.MOTION, st, busy = 0;
+    var d = BG.RULE_DEMOS[o.rule] || BG.IDEA_DEMOS[o.rule], land = o.land || d.land, S = o.S, T = S, timers = [], M = BG.MOTION, st, busy = 0;
     var still = !d.idea && (o.still || BG.fx.reduced()), cell = o.cell || size();
     /* Pole planszy pokazu: najwyżej 46 px (6 rzędów 40), mniej w niskim oknie i przy dwóch klatkach, żeby karta mieściła się bez przewijania. */
     function size() {
@@ -90,14 +90,15 @@
       return Math.max(18, Math.min(max, Math.floor((high - extra) / rows), Math.floor(fit / n)));
     }
     var caption = h('p', { 'class': 'bg-tut-caption', 'aria-live': 'polite', 'data-element-id': 'element.game.rule-demo.caption' });
-    var stage = h('div', { 'class': 'bg-tut-stage bg-demo-stage', 'data-land': d.land });
+    var stage = h('div', { 'class': 'bg-tut-stage bg-demo-stage', 'data-land': land });
     var mini = miniBoard(d, S, cell, still ? d.crop : null), board = mini.board, hand = h('div', { 'class': 'bg-tut-hand bg-demo-hand', html: HAND }), held = h('div', { 'class': 'bg-demo-held' });
     var wheel = d.wheel ? h('div', { 'class': 'bg-demo-wheel', 'aria-hidden': 'true' }, ['poppy', 'sun', 'leaf', 'drop', 'berry', 'poppy'].map(function (c, i) { return [i ? h('i', {}) : null, h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': c })]; })) : null;
     var again = BG.button({ elementId: 'element.game.rule-demo.replay', variant: 'secondary', label: S.tut_again, interactionId: 'interaction.game.rule-demo.replay', action: 'tap', expected: 'odtwarza pokaz od początku', onClick: function () { run(); } });
     var play = BG.button({ elementId: 'element.game.rule-demo.play', variant: 'primary', label: o.closeLabel || S.tut_play, interactionId: 'interaction.game.rule-demo.play', action: 'tap / Escape', expected: 'zamyka pokaz; gra trwa', onClick: function () { close(); } });
-    var title = h('span', { 'class': 'bg-demo-title' }, h('span', { 'class': 'bg-demo-icon', 'data-land': d.land, 'aria-hidden': 'true', html: d.idea ? '<img src="assets/img/' + IDEA_ICON[o.rule] + '.webp" alt="" style="object-fit:contain">' : BG.NOVELTY_ART[o.rule] }), S['novelty_' + o.rule + '_name']);
+    var title = h('span', { 'class': 'bg-demo-title' }, h('span', { 'class': 'bg-demo-icon', 'data-land': land, 'aria-hidden': 'true', html: d.idea ? '<img src="assets/img/' + IDEA_ICON[o.rule] + '.webp" alt="" style="object-fit:contain">' : BG.NOVELTY_ART[o.rule] }), S['novelty_' + o.rule + '_name']);
     var overlay = BG.panel({ elementId: 'element.game.rule-demo', componentId: 'component.rule-demo', variant: o.rule, title: title, cls: 'bg-tut bg-demo', row: true, body: [caption, stage], actions: still ? [play] : [again, play] });
     var btns = overlay.querySelector('.bg-actions');
+    if (o.back) btns.classList.add('is-back'); /* otwarty przez gracza: „Wróć” w pełni widoczne od początku */
     stage.append(h('div', { 'class': 'bg-demo-col' }, mini.box, wheel));
 
     /* Postać pomysłu (jeż, grabie, słońce, gil) i smuga słońca. */

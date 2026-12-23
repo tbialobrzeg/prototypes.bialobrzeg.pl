@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r12">
-<script src="assets/bloomgrid-rules.js?v=r12"></script>
-<script src="assets/bloomgrid-ui.js?v=r12"></script>
-<script src="assets/bloomgrid-levels.js?v=r12"></script>
-<script src="assets/bloomgrid-demo.js?v=r12"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r121">
+<script src="assets/bloomgrid-rules.js?v=r121"></script>
+<script src="assets/bloomgrid-ui.js?v=r121"></script>
+<script src="assets/bloomgrid-levels.js?v=r121"></script>
+<script src="assets/bloomgrid-demo.js?v=r121"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -416,7 +416,7 @@
       var k = kinds.filter(function (x) { return BG.RULE_DEMOS[x]; }), prev = overlay;
       (function next() {
         if (!k.length) { overlay = prev && prev.isConnected ? prev : null; return; }
-        var demo = BG.ruleDemo({ S: S, host: surface, rule: k.shift(), closeLabel: k.length ? S.demo_next : back ? S.demo_done : null, still: !ctx.nav.live, onClose: next }); overlay = demo.el;
+        var demo = BG.ruleDemo({ S: S, host: surface, rule: k.shift(), land: surface.getAttribute('data-land'), back: back, closeLabel: k.length ? S.demo_next : back ? S.demo_done : null, still: !ctx.nav.live, onClose: next }); overlay = demo.el;
       })();
     }
     var lvKinds = lvMode ? (BGRules.levelData(LVN).rules || []).map(function (x) { return x.kind; }) : [];
@@ -940,7 +940,7 @@
     }
     if (sc.aiming) game.aim(true);
     if (sc.overlay === 'pause') openPause(false, false);
-    if (sc.ruleDemo) overlay = BG.ruleDemo({ S: S, host: surface, rule: sc.ruleDemo, still: !sc.ruleDemoStart, pose: !!sc.ruleDemoStart && !ctx.nav.live, onClose: function () { overlay = null; } }).el; /* r12 */
+    if (sc.ruleDemo) overlay = BG.ruleDemo({ S: S, host: surface, rule: sc.ruleDemo, land: surface.getAttribute('data-land'), still: !sc.ruleDemoStart, pose: !!sc.ruleDemoStart && !ctx.nav.live, onClose: function () { overlay = null; } }).el; /* r12 */
     if (sc.tutorial) { tutApi = BG.canTutorial({ S: S, host: surface, still: !ctx.nav.live, onClose: function () { overlay = null; } }); overlay = tutApi.el; }
     if (sc.over) openOver({ score: sc.score, record: sc.over.record, newRecord: daily && !!sc.over.newRecord, dailyInfo: sc.over.dailyInfo, drops: sc.drops || 0 }, false, false);
     if (moveRes && moveRes.move.points.empty && !replay && view.card && view.card.step === 'points') tray.pieces.filter(Boolean).forEach(function (pe) { pe.style.visibility = 'hidden'; });

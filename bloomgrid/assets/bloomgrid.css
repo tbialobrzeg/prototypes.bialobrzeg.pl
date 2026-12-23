@@ -1626,3 +1626,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-demo-beam{position:absolute;top:0;z-index:4;pointer-events:none;border-radius:10px;background:linear-gradient(90deg,rgba(255,222,110,.38),rgba(255,236,160,.16));box-shadow:0 0 14px 4px rgba(255,214,90,.65),inset 0 0 0 2.5px rgba(255,226,120,.95)}
 .bg-demo-board.is-turning{animation:demo-turn 1.5s cubic-bezier(.45,0,.25,1) both}
 @keyframes demo-turn{0%{transform:rotate(0) scale(1)}15%{transform:rotate(0) scale(.9)}80%{transform:rotate(90deg) scale(.9)}100%{transform:rotate(90deg) scale(1)}}
+/* r12.1: pokaz otwarty ze znaku zasady albo z pauzy — „Wróć” nie jest przygaszone. */
+.bg-demo .bg-actions.is-back{opacity:1}
+.bg-demo .bg-actions.is-back > :first-child:not(:last-child){opacity:.35;transition:opacity .3s}
+.bg-demo .bg-actions.is-back.is-on > :first-child{opacity:1}

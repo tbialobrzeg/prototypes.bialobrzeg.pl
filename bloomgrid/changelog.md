@@ -1,5 +1,12 @@
 # Changelog
 
+## r12.1 „Pokaz w kwiatach poziomu” (2026-12-24)
+
+- Rewizja bazowa: `r12`. Rewizja docelowa: `r12.1`. Wejście: Reprezentant produktu 2026-12-24 (przyciski pokazu).
+- Pokaz ma kwiaty krainy poziomu, z którego go otwarto; teksty Rozsiewu mówią „kwiaty” zamiast „róże”.
+- Pokaz otwarty ze znaku zasady albo z pauzy ma „Wróć” w pełni widoczne od początku. Pokaz po „Start” ma oba przyciski przygaszone do końca, jak samouczek Konewki.
+- Znacznik wersji plików `?v=r12` → `?v=r121`. ID bez zmian.
+
 ## r12 „Pokazy zasad i nowy Ślizg” (2026-12-24)
 
 - Rewizja bazowa: `r11`. Rewizja docelowa: `r12`.
