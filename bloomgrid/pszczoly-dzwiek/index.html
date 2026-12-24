@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dźwięk Pszczół</title>
+<style>
+body{margin:0;background:#f6efdc;color:#3a2413;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{display:flex;align-items:center;gap:12px;font-size:28px;margin:0 0 8px}h1 img{width:48px;height:48px}
+section{background:#fffaf0;border:1px solid #d9c49a;border-radius:14px;padding:16px 18px;margin-top:20px}
+h2{margin:0;font-size:20px}p{margin:6px 0 12px}label{display:block;font-weight:600;margin:12px 0 4px}audio{width:100%}
+</style></head><body><main>
+<h1><img src="idea-bee.webp" alt="">Dźwięk Pszczół</h1>
+<p>Pszczoły lecą do kwiatów, a potem wszystkie te kwiaty zakwitają naraz.</p>
+<section><h2>Wersja A</h2><p>Małe, szybkie pszczoły: bzz, bzz, bzzz. Na końcu wesołe drewniane dzwonki w górę.</p>
+<label for="a1">Sam dźwięk (dwa razy)</label><audio id="a1" controls preload="auto" src="a-sam.m4a"></audio>
+<label for="a2">W grze, z muzyką</label><audio id="a2" controls preload="auto" src="a-gra.m4a"></audio></section>
+<section><h2>Wersja B</h2><p>Jedna większa, niższa pszczoła, która wzlatuje. Na końcu szybkie struny i jasny brzęk.</p>
+<label for="b1">Sam dźwięk (dwa razy)</label><audio id="b1" controls preload="auto" src="b-sam.m4a"></audio>
+<label for="b2">W grze, z muzyką</label><audio id="b2" controls preload="auto" src="b-gra.m4a"></audio></section>
+</main><script>document.querySelectorAll('audio').forEach(function(a,_,l){a.addEventListener('play',function(){l.forEach(function(b){if(b!==a)b.pause()})})})</script></body></html>
