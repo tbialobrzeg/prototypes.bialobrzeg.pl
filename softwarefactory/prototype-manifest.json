@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "revision_id": "r2.1",
+ "revision_id": "r3.2.2",
  "id_migrations": [],
  "targets": [
   {
@@ -13,6 +13,18 @@
   {
    "state_id": "overview.ready",
    "fixture_id": "default"
+  },
+  {
+   "state_id": "overview.waiting",
+   "fixture_id": "hall-waiting"
+  },
+  {
+   "state_id": "overview.red",
+   "fixture_id": "hall-red"
+  },
+  {
+   "state_id": "overview.idle",
+   "fixture_id": "hall-idle"
   },
   {
    "state_id": "overview.refreshing",
@@ -40,6 +52,14 @@
   },
   {
    "state_id": "task-detail.segment-selected",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "task-detail.commits",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "task-detail.diff",
    "fixture_id": "default"
   },
   {
@@ -84,6 +104,34 @@
   },
   {
    "state_id": "requirement-detail.manual",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "requirements.all-tests",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "requirements.search",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "requirements.no-results",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "requirements.case-selected",
+   "fixture_id": "default"
+  },
+  {
+   "state_id": "requirements.product",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "requirements.attention",
+   "fixture_id": "real"
+  },
+  {
+   "state_id": "requirements.open-criterion",
    "fixture_id": "real"
   }
  ]

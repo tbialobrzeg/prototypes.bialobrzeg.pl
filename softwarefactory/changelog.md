@@ -1,5 +1,73 @@
 # Changelog prototypu
 
+## r3.2.2 (2026-12-24)
+
+- Baza: `r3.2.1`. Zadanie `PROC-male-poprawki-12-24`: przygotowanie do publikacji. Usunięty stan `task-detail.diff-real` z przykładem w katalogu i danymi (fragmenty kodu procesu); podgląd zmian pokazują fikcyjne stany `task-detail.commits` i `task-detail.diff`. Ścieżki produktów w danych bez folderu użytkownika.
+- `component.product-card`: przy nieudanym teście zwrot zadania stoi przed brakami, a podpis z dwiema przyczynami jest krótki („testy i zwrot”, „testy i braki”), żeby nie nachodził na nazwę produktu; liczbę nieudanych podaje pole Testy. Opis sygnału nawigacji wymienia nieudany test. Pozostałe ID bez zmian.
+
+## r3.2.1 (2026-12-24)
+
+- Baza: `r3.2`. Zadanie `PROC-karta-nieudany-test`: `component.product-card` pokazuje nieudany test także po zielonym pełnym przebiegu: czerwona liczba, podpis „N nieudany” zamiast daty (data pełnego przebiegu w `title`) i źródło sygnału „nieudany test”; liczby na karcie 14 px zamiast 15 px, żeby opis braków mieścił się także przy ponad tysiącu testów. ID bez zmian.
+
+## r3.2 (2026-12-24)
+
+- Baza: `r3.1`. Zadanie `PROC-centrum-uklad` (Tomasz: „ekran startowy powinien pokazywać najpierw stan każdego produktu, a bieżące zadanie poniżej i nie powinny być dominujące”, „ilość miejsca zajmowana przez elementy UI mniejsza”).
+- Nazwy (Tomasz: „Dyspozytornia Fabryk”, „mamy Fabryki”, „a linie produkcyjne”): aplikacja „Dyspozytornia Fabryk” zamiast „Centrum dowodzenia”, ekran startowy „Fabryki” zamiast „Przegląd”; ID bez zmian.
+- Przegląd: karty produktów pierwsze, pod nimi `element.overview.line` jako sekcja „Linie produkcyjne” z niskim wierszem na każde zadanie w toku (nowy `component.line-row`, `element.overview.line.<produkt>` → ekran zadania). Dużego rysunku na przeglądzie nie ma. Usunięte ID: `element.overview.line.open`, `.state` i `.activity` całej linii (są w wierszach) oraz stacje `element.overview.line.<stacja>`; `.last-closed` zostaje.
+- `component.product-card`: niższa, stan całej fabryki (stan linii, zadania otwarte i zamknięte w 7 dni, wymagania, testy, braki, jedno ostatnio zamknięte zadanie). Usunięte ID karty: `.elapsed`, `.track` (są w wierszu linii).
+- Karta Procesu: wynik własnych testów procesu z datą i liczbą modułów (`.modules` zamiast `.gaps`), gdy dane mają `last_full_run.modules`; nagłówek wymagań procesu też go podaje.
+- Wiersz linii podaje ostatnią aktywność bez dopisku „(dane z …)”, bo czas danych stoi w nagłówku ekranu; dopisek zostaje na ekranie zadania. Opis braków obu rodzajów: „w tym N bez testu”, pełny podział w `title`.
+- `component.production-line` tylko na ekranie zadania, rysunek najwyżej 800 px szerokości; bez wariantów przeglądu.
+
+## r3.1 (2026-12-23)
+
+- Baza: `r3.0`. Zadanie `PROC-centrum-fabryka-ekrany` (Tomasz: „zrob nowa wersie prototypu ui pod wyglad aprofesjonalnej fabryki”, „zeby zobaczyc jak pracuje fabryka i jak dzialaja produkty”; tryb Reprezentanta procesu).
+- Ciemny motyw jest jedyny: wartości w `assets/styles.css`, `assets/theme-factory.css` usunięty. Realizacja i odbiór mają jeden kolor na linii, w odznace i na osi (`--stage`); zieleń oznacza tylko dobry wynik.
+- Przegląd jest halą: `element.overview.line` pokazuje linię zadania z najświeższą aktywnością, podpisaną produktem i zadaniem (`element.overview.line.open` → ekran zadania), a bez zadania w toku krótki stan pusty z ostatnio zamkniętym (`.last-closed`).
+- Ekran zadania zaczyna się linią `element.task-detail.line`; oś czasu, zdarzenia, podział czasu i commity zostają pod nią z tymi samymi ID i akcjami.
+- `component.product-card`: wymagania, testy z datą (bez testów wymagań „brak danych”), braki, trzy ostatnio zamknięte zadania z datą i commitem, sygnał podpisany źródłem, skrót linii z czasami. Dodane ID karty: `.requirements`, `.tests`, `.gaps`, `.recent`. Usunięte: `.last-run` (zastępuje je `.tests`), `.closed7` (liczba jest w `.open`), `.phases` (zastępuje je `.track` z czasami).
+- `component.production-line`: oczekiwanie na Lidera z pola `question` zadania (kolejność zdarzeń tylko bez tego pola), „praca” kończy się po 5 minutach bez aktywności, dopisek „(dane z GG:MM)” przy starszych danych, podejścia liczone z pominięciem wstrzymania.
+- `component.state-timeline`: bez wariantu skróconego (był tylko na karcie); etykieta odcinka pokazuje całość, sam stan albo nic.
+- `component.data-table` w treści węższej niż 900 px: ciaśniejsze kolumny, bez kolumny „Pytania do Tomasza” (jest na ekranie zadania).
+- Zadanie w toku ma jedno pole „Trwa” (`element.task-detail.fact.duration`); `element.task-detail.fact.end` jest tylko przy zadaniu zamkniętym. „Odśwież” w spoczynku ma strzałkę, a kręci się tylko w trakcie pobierania.
+- Dodane stany: `overview.waiting`, `overview.red`, `overview.idle` (fixture `hall-waiting`, `hall-red`, `hall-idle`).
+- Fixture `real` ma tylko Proces i Bloomgrid; zadanie w planowaniu to `BLG-44` zamiast `KIO-1`.
+
+## r3.0 (2026-12-23)
+
+- Baza: `r2.4`. Zadanie `PROC-centrum-fabryka-katalog` (Tomasz: „zrob nowa wersie prototypu ui pod wyglad aprofesjonalnej fabryki, z ikonami, mega fajnymi elementami wizualnymi, taki premium dla inzyniera”; tryb Reprezentanta procesu). Rewizja katalogu: ekrany i aplikacja przejdą na ciemny motyw w następnym zadaniu.
+- Ciemny motyw w `assets/theme-factory.css` (plik tymczasowy, włączony tylko w `catalog.html`); nowe tokeny hali w `styles.css`. Kontrast i komplet tokenów sprawdza `test_dashboard_app`.
+- Ikony SVG `assets/icons.js` (`CC.icon`) zamiast znaków tekstu; `aria-label` sygnału bez zmian.
+- Nowy komponent `component.production-line` (warianty `working`, `queued`, `waiting`, `suspended`, `red`, `done`, `cancelled`, `empty`, `no_data`); stacje liczy `assets/line.js` z zapisanych stanów i zdarzeń.
+- `component.product-card`: tabliczka rodzaju produktu, kolumna sygnalizacyjna z nazwą stanu, skrót stacji, cienki pasek faz. Dodane ID: `<karta>.signal`, `<karta>.track`. Zmienione i usunięte ID: brak.
+- Podpis „brak wymagań” tylko przy pustej liście wymagań.
+- Fixture `real`: stany i zdarzenia zadania `BLG-182` dla katalogu.
+
+## r2.4 (2026-12-23)
+
+- Baza: `r2.3`. Zadanie `PROC-centrum-tokeny` (przygotowanie motywu r3; tryb Reprezentanta procesu).
+- Kolory z reguł `styles.css` przeniesione do nazwanych tokenów w `:root` z tymi samymi wartościami; wygląd istniejących stanów bez zmian.
+- Produkt bez wymagań: podpis „brak wymagań” i stan pusty bez filtra (`element.requirements.empty`).
+
+## r2.3 (2026-12-23)
+
+- Baza: `r2.2`. Zadanie `PROC-centrum-wymagania` (Tomasz: „na liscie wymagan powinno byc widac opis wymagan i podpiete tesy pod wymaganie pokazane tak zeby to bylo wygodne dla czloweika”; tryb Reprezentanta procesu).
+- Lista wymagań: karta każdego wymagania jest zawsze otwarta i pokazuje wszystkie kryteria (skrót będący dosłownym początkiem tekstu i wynik testów słowami). Klik całego wiersza kryterium otwiera pełny tekst i testy opisane „Robi” i „Oczekuje”. Kryterium z czerwonym testem jest otwarte od razu (`OPEN_BY_DEFAULT` w `assets/screens.js`), czerwone testy są pierwsze.
+- Filtr kryteriów (wszystkie, wymagają uwagi, z testem ręcznym, zaplanowane), wyszukiwanie po pełnych tekstach z podświetleniem, przełącznik „Pokaż wszystkie testy”, spis wymagań. Liczby nagłówka i filtra dzielą kryteria na te same grupy; test liczy się w wymaganiu raz.
+- Ekran wymagania: te same komponenty, wszystkie kryteria otwarte; panel testu ma pełną akcję, oczekiwany wynik i warunki. Wymagania procesu mają opis i stan.
+- Nowe komponenty: `component.requirement-card`, `component.criterion-row`, `component.test-case`, `component.test-summary`, `component.coverage-bar`, `component.requirement-filter`, `component.requirement-index`. Usunięte: `component.requirement-row`, `component.test-case-row` (zastąpione).
+- Dodane stany: `requirements.all-tests`, `requirements.search`, `requirements.no-results`, `requirements.case-selected` (fixture `default`), `requirements.product`, `requirements.attention`, `requirements.open-criterion` (fixture `real`, Bloomgrid `R-1`, `R-7`, `R-8`, `S-1` z 2026-12-23).
+- Zmienione ID: metryki `element.requirements.metric.*` nazywają wynik kryterium (`fail`, `stale`, `not_run`, `no_test`, `planned`, `manual`, `pass`; dawne `gaps` znika); `element.requirements.req.<id>` to karta. Usunięte: `element.requirements.req.<id>.toggle`, `.tally.*`, `.<kryterium>.result`, `.task.*`, `element.requirements.process-note`. Dodane: `element.requirements.criterion.<id>`, `element.requirements.case.<id>`, `element.requirements.filters.*`, `element.requirements.index.<id>`, `element.requirements.empty`.
+
+## r2.2 (2026-12-22)
+
+- Baza: `r2.1`. Zadanie `PROC-centrum-commity` (Tomasz: „zadania powinny miec podpiete commity do gita i mozliwosc zobczenia zmian w plikach”; tryb Reprezentanta procesu).
+- Nowe komponenty: `component.commit-list` (commit: hash, tytuł, data, +/−; plik: ścieżka, etykieta „sekret”, +/− albo „binarny”, pasek proporcji dodanych i usuniętych linii; plik to przycisk `interaction.open-diff`, drugi klik zamyka) i `component.diff-view` (warianty `ready`, `truncated`, `binary`, `secret`, `loading`, `error` z `interaction.retry-diff`; zamknięcie `interaction.close-diff`; numery starej i nowej linii, dodane na zielonym tle, usunięte na czerwonym, nagłówki fragmentów `@@`). Podgląd rozwija się bezpośrednio pod klikniętym plikiem.
+- Ekran zadania: panel „Commity” pod zdarzeniami i podziałem czasu (dane bez `commits` nie mają panelu).
+- Dodane ID: `element.task-detail.commits`, `element.task-detail.commits.commit.<short>`, `element.task-detail.commits.commit.<short>.file.<ścieżka>`, `element.task-detail.diff` (`.close`, `.retry`, `.truncated`), `element.task-detail.commits.empty`.
+- Dodane stany: `task-detail.commits` i `task-detail.diff` (fixture `default`, fikcyjne commity ATL-42 z plikiem binarnym, sekretem i przyciętym podglądem w danych), `task-detail.diff-real` (fixture `real`: commit 66ce3b8 zadania `PROC-centrum-dane` z repozytorium procesu). Publikowana fixture ma diffy tylko z repozytorium procesu.
+- Zmienione i usunięte ID: brak. Capture 22 stanów: 19 dotychczasowych identycznych bajt w bajt z r2.1 (panel jest poniżej pierwszego ekranu).
+
 ## r2.1 (2026-12-22)
 
 - Baza: `r2`. Zadanie `PROC-centrum-przewijanie` (zgłoszenie Tomasza: „skrolowanie gola dol nie dziala na liscie zadan, nie widze co jest na dole”).

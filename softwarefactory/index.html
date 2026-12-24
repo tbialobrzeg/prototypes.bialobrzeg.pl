@@ -2,8 +2,10 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Centrum dowodzenia — prototyp</title>
+<title>Dyspozytornia Fabryk — prototyp</title>
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/icons.js"></script>
+<script src="assets/line.js"></script>
 <script src="assets/components.js"></script>
 <script src="assets/screens.js"></script>
 <script src="assets/toolbar.js"></script>
@@ -46,14 +48,16 @@
     default: { screens: { atlas: { overview: 'overview.ready', tasks: 'tasks.ready', requirements: 'requirements.ready' } },
       tasks: { 'ATL-42': 'task-detail.closed', 'ATL-47': 'task-detail.in-progress' }, requirements: { 'R-2': 'requirement-detail.ready', 'R-4': 'requirement-detail.gap' },
       openEnd: '2026-12-21T14:45' },
-    real: { screens: { proces: { overview: 'overview.real', tasks: 'tasks.process', requirements: 'requirements.process' }, kio: { overview: 'overview.real' },
-      bloomgrid: { overview: 'overview.real' }, openwebui: { overview: 'overview.real' } },
-      tasks: { 'PROC-centrum-dane': 'task-detail.process', 'KIO-1': 'task-detail.planning' }, requirements: { 'P-1': 'requirement-detail.process', 'R-8': 'requirement-detail.manual' },
+    real: { screens: { proces: { overview: 'overview.real', tasks: 'tasks.process', requirements: 'requirements.process' }, bloomgrid: { overview: 'overview.real', requirements: 'requirements.product' } },
+      tasks: { 'PROC-centrum-dane': 'task-detail.process', 'BLG-44': 'task-detail.planning' }, requirements: { 'P-1': 'requirement-detail.process', 'R-8': 'requirement-detail.manual' },
       openEnd: D.now },
   };
-  const REAL_UI = { 'task-detail.planning': { product: 'kio', task: 'KIO-1' }, 'requirement-detail.manual': { product: 'bloomgrid', requirement: 'R-8' },
-    'requirement-detail.process': { requirement: 'P-1' } };
-  const route = ROUTES[st.fixture_id];
+  const REAL_UI = { 'task-detail.planning': { product: 'bloomgrid', task: 'BLG-44' }, 'requirement-detail.manual': { product: 'bloomgrid', requirement: 'R-8' },
+    'requirement-detail.process': { requirement: 'P-1' }, 'requirements.product': { product: 'bloomgrid' }, 'requirements.attention': { product: 'bloomgrid', reqStart: { group: 'attention' } },
+    'requirements.open-criterion': { product: 'bloomgrid', reqStart: { open: { 'R-1.4': true } }, scrollTo: 'element.requirements.criterion.R-1.4' } };
+  /* r2.3: stan początkowy listy wymagań (filtr, wyszukiwanie, rozwinięcia) i zaznaczony test. */
+  const REQ_UI = { 'requirements.all-tests': { reqStart: { showTests: true } }, 'requirements.search': { reqStart: { query: 'zamknięty' } }, 'requirements.no-results': { reqStart: { query: 'faktura' } } };
+  const route = ROUTES[st.fixture_id] || ROUTES.default; // hala w innym stanie: te same przejścia co default
   const ui = {
     product: st.fixture_id === 'real' ? 'proces' : 'atlas',
     refresh: variant === 'refreshing' ? 'busy' : variant === 'refresh-error' ? 'error' : 'idle',
@@ -63,10 +67,16 @@
     sort: variant === 'filtered-closed' ? { key: 'duration', dir: 'desc' } : { key: 'id', dir: 'desc' },
     task: variant === 'in-progress' ? 'ATL-47' : 'ATL-42',
     selection: null,
-    expanded: ['R-2'],
     requirement: variant === 'gap' ? 'R-4' : 'R-2',
   };
-  if (st.fixture_id === 'real') Object.assign(ui, { task: 'PROC-centrum-dane', expanded: [], requirement: 'P-1' }, REAL_UI[stateId] || {});
+  if (st.fixture_id === 'real') Object.assign(ui, { task: 'PROC-centrum-dane', requirement: 'P-1' }, REAL_UI[stateId] || {});
+  /* r2.2: commity i podgląd zmian; stan przewija obszar treści do sekcji, żeby była na pierwszym ekranie. */
+  const DIFF_UI = { 'task-detail.commits': { scrollTo: 'element.task-detail.commits' },
+    'task-detail.diff': { diff: { commit: '4f2a9c1', file: 'src/route/planner.ts' }, scrollTo: 'element.task-detail.diff' } };
+  Object.assign(ui, { diff: null }, DIFF_UI[stateId] || {}, REQ_UI[stateId] || {});
+  if (stateId === 'requirements.case-selected') {
+    ui.selection = { kind: 'case', id: 'element.requirements.case.R-2.1-a', data: D.requirements.atlas[1].tests.find((t) => t.id === 'R-2.1-a') };
+  }
   if (stateId === 'task-detail.segment-selected') {
     const segs = D.task_details['ATL-42'].segments;
     ui.selection = { kind: 'segment', id: 'element.task-detail.work.segment.6', data: segs[6] };
@@ -84,9 +94,11 @@
     openTask: (id) => to(route.tasks[id]),
     canOpenTask: (id) => id in route.tasks,
     openRequirement: (id) => to(route.requirements[id]),
+    diffState: (t) => { const d = (D.diffs || {})[`${t.commit}:${t.file}`]; return d ? { state: 'ready', data: d } : { state: 'error', error: 'brak migawki tego pliku w prototypie' }; },
+    openDiff: (t) => { ui.diff = t; render(); },
     onRefresh: () => { ui.refresh = 'busy'; render(); setTimeout(() => { ui.refresh = 'idle'; render(); }, 1200); },
     onRetry: () => { ui.bannerStatus = 'retrying'; render(); setTimeout(() => { ui.refresh = 'idle'; ui.bannerStatus = 'default'; render(); }, 1200); },
-    render: () => render(),
+    render: (anchor) => C.keepPlace(root, render, anchor),
   };
   const SCREENS = window.CCScreens(ctx);
   const tgt = targets[targetId];
@@ -101,6 +113,8 @@
       root.replaceChildren(h('div', { class: 'preview-stage' }, surface),
         window.PreviewToolbar({ manifest, state: stateId, target: targetId, catalog: false, onState: goState, onTarget: (t) => { params.set('target', t); location.search = params; } }));
     }
+    const anchor = ui.scrollTo && surface.querySelector(`[data-element-id="${ui.scrollTo}"]`);
+    if (anchor) { anchor.scrollIntoView({ block: 'start' }); ui.scrollTo = null; }
     surface.setAttribute('data-prototype-ready', 'true');
   }
   render();
