@@ -49,10 +49,10 @@
 
   /* crop — rzędy pokazane w klatkach „Przed” i „Po” (ograniczenie ruchu): tylko tam, gdzie działa zasada, więc kwiaty są duże. */
   /* Mała plansza: component.board przycięta do kształtu; idx(r, c) — indeks pola na planszy 8×8. */
-  function miniBoard(d, S, cell, crop) {
+  function miniBoard(d, S, cell, crop, name) {
     var top = crop ? crop[0] : 0, last = crop ? crop[1] : d.rows.length - 1, high = last - top + 1;
     var n = d.rows.length, gap = 3, geo = { cell: cell, gap: gap, pad: 6, boardW: 8 * cell + 9 * gap + 12 };
-    var board = BG.board({ geo: geo, S: S, elementPrefix: 'element.game.rule-demo.', elementId: 'element.game.rule-demo.board' });
+    var board = BG.board({ geo: geo, S: S, elementPrefix: 'element.game.rule-demo.' + (name ? name + '.' : ''), elementId: 'element.game.rule-demo.' + (name || 'board') });
     var idx = function (r, c) { return (r + d.at[0]) * 8 + c + d.at[1]; }, start = [], i;
     for (i = 0; i < 64; i++) start.push('void');
     d.rows.forEach(function (row, r) { row.split('').forEach(function (ch, c) { start[idx(r, c)] = ch === 'x' || r < top || r > last ? 'void' : COL[ch] || null; }); });
@@ -219,7 +219,7 @@
 
     /* Klatka „Przed”: rabata zakwitła, zasada jeszcze nie zadziałała; „Po”: skutek zasady. Dla Ślizgu: miejsce położenia i miejsce końcowe. */
     function stillFrames() {
-      var pre = mini.start.slice(), idx = mini.idx, second = miniBoard(d, S, cell, d.crop), post, i;
+      var pre = mini.start.slice(), idx = mini.idx, second = miniBoard(d, S, cell, d.crop, 'board-after'), post, i;
       if (o.rule === 'slide') { post = pre.slice(); d.steps.forEach(function (s) { if (s.slide) s.plant.forEach(function (p) { pre[idx(d.crop[0], p[1])] = COL[s.color]; post[idx(p[0] + s.slide, p[1])] = COL[s.color]; }); }); }
       else {
         st = pre;

@@ -62,7 +62,7 @@
     var box = h('span', { 'class': 'bg-goal-ic', 'aria-hidden': 'true', style: size ? { width: size + 'px', height: size + 'px' } : null });
     if (it.kind === 'green') box.innerHTML = SPROUT;
     else if (it.kind === 'empty') box.innerHTML = EMPTY;
-    else box.append(h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': it.color, style: { '--cell': '100%', width: '100%', height: '100%', display: 'block', borderRadius: '18%' } }));
+    else box.append(h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': it.color, style: { '--cell': '100%', width: '100%', height: '100%', display: 'block', borderRadius: '20%' } }));
     return box;
   };
 

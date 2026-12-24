@@ -1,5 +1,13 @@
 # Changelog
 
+## r12.2 „Obrazki jak w grze” (2026-12-24)
+
+- Rewizja bazowa: `r12.1`. Rewizja docelowa: `r12.2`. Wejście: pary przeglądu wizualnego BLG-206.
+- Obrazki Wiru i Opadania mają w małych polach same kwiaty, jak sadzonki w trójce i jak w grze (od r10.8 rysowały całe rośliny).
+- Ikona celu koloru ma obwódkę w kolorze kwiatu (S-2, `goal-icon-ring-until-prototype-update`).
+- Klatka „Po” ma własne ID `element.game.rule-demo.board-after`; ID istniejące bez zmian.
+- Znacznik wersji plików `?v=r121` → `?v=r122`, także w `pokazy.html`.
+
 ## r12.1 „Pokaz w kwiatach poziomu” (2026-12-24)
 
 - Rewizja bazowa: `r12`. Rewizja docelowa: `r12.1`. Wejście: Reprezentant produktu 2026-12-24 (przyciski pokazu).

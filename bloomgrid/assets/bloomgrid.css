@@ -131,7 +131,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .fx-tile.bg-cell[data-variant=filled]{background:var(--plant) 50% 50%/90% 90% no-repeat}
 /* Pole kawałka (trójka, podniesiony, przeciągany, okazy): sam kwiat na 90% pola na ciemnym dnie pustego pola planszy z cienką obwódką w kolorze kwiatu, jak pole
    planszy (Lider 2026-12-18: białe i blade kwiaty — przebiśnieg, rumianek, lilia, wiśnia — ginęły na jasnym podłożu); ciemne pola na jasnym kafelku trójki dają czytelny kształt przy 13 px. */
-.bg-piece .bg-cell[data-variant=filled][data-color]{background:var(--flower) 50% 50%/90% 90% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%;border-radius:20%;box-shadow:inset 0 0 0 max(1px,calc(var(--cell,40px) * .05)) var(--ring)}
+.bg-piece .bg-cell[data-variant=filled][data-color],.bg-small-tiles .bg-cell[data-variant=filled][data-color]{background:var(--flower) 50% 50%/90% 90% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%;border-radius:20%;box-shadow:inset 0 0 0 max(1px,calc(var(--cell,40px) * .05)) var(--ring)}
 /* Ikona licznika sadzonek (r10.3, Tomasz „3. skrzynka + słowo „sadzonek””): skrzynka z trzema kwitnącymi sadzonkami (assets/img/seedling-tray-icon.webp); za liczbą słowo. */
 .bg-seedling-ic{background:url(img/seedling-tray-icon.webp) center/contain no-repeat}
 .bg-bag.is-tight .bg-seedling-ic{background-image:url(img/seedling-tray-icon-s.webp)}
@@ -1130,7 +1130,9 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-goal-box{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:18px;background:linear-gradient(#FFF8EA,#F3E2C2);
   box-shadow:0 0 0 2px #6B3F1E,0 4px 10px rgba(30,14,2,.35),inset 0 2px 0 #fff;color:#3A1F0C}
 .bg-goal-item{display:flex;align-items:center;gap:6px}
-.bg-goal-ic{width:var(--gi,38px);height:var(--gi,38px);flex:none;display:block}
+.bg-goal-ic{width:var(--gi,38px);height:var(--gi,38px);flex:none;display:block;container-type:inline-size}
+/* r12.2: obwódka ikony celu w kolorze kwiatu; --cell:100% unieważniało calc w box-shadow. */
+.bg-goal-ic>.bg-cell[data-variant=filled]{box-shadow:inset 0 0 0 max(1px,5cqw) var(--ring)}
 .bg-goal-ic img,.bg-goal-ic svg{width:100%;height:100%;display:block}
 .bg-goal-n{font:800 var(--gn,30px)/1 var(--font, inherit);font-variant-numeric:tabular-nums;min-width:1.2em;text-align:left}
 .bg-goal-item[data-done=true] .bg-goal-n{color:#2E7D32}
