@@ -1,5 +1,14 @@
 # Changelog
 
+## r12.3 „Pszczoły” (2026-12-24)
+
+- Rewizja bazowa: `r12.2`. Rewizja docelowa: `r12.3`. Wejście: Tomasz 2026-12-24 („wszystkie nowe zasady mi się podobają”), układ zasad według Reprezentanta.
+- Nowa zasada Pszczoły (`beesCells`, krok `bees`, ruch `PLAY.bees`): cztery takie same kwiaty w zbitej linii wzywają pszczoły do wszystkich takich kwiatów w ogrodzie; zakwitają naraz. Pokaz przechodzi z pomysłów do zasad gry i używa tego samego ruchu co gra.
+- Lawendowe pole: 26 Pszczoły, 27 dwa cele naraz, 28 Pusta grządka z historią ogrodu. Karta „Wraca Wir” przechodzi z 28 na 38 (Rumiankowe wzgórze, Krąg i Wir).
+- Nowe stany: `game.level-26`, `game.level-26-bees`, `game.level-27-goal-card`, `game.level-38-goal-card`, `game.rule-demo-bees`, `game.rule-demo-bees-start` (karty i pokazy także `.en`). Znaczenie zmieniają `game.level-26-goal-card` i `game.level-28-goal-card` (oraz `.en`).
+- Nowa grafika `rule-icon-bees` (prompt i pochodzenie w `assets/`). Znacznik wersji plików `?v=r122` → `?v=r123`.
+- Licznik celu na żywo dolicza kwiaty i ziemię każdego kroku zasady w chwili jego rozkwitu (dotąd od razu po ruchu).
+
 ## r12.2 „Obrazki jak w grze” (2026-12-24)
 
 - Rewizja bazowa: `r12.1`. Rewizja docelowa: `r12.2`. Wejście: pary przeglądu wizualnego BLG-206.

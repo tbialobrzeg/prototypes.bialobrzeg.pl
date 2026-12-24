@@ -1010,6 +1010,21 @@
    "key": true,
    "q": 88
   },
+  "rule-icon-bees.webp": {
+   "source": "rule-icon-bees",
+   "rect": [
+    0,
+    0,
+    1024,
+    1024
+   ],
+   "size": [
+    156,
+    156
+   ],
+   "key": false,
+   "q": 88
+  },
   "rule-icon-spread.webp": {
    "source": "rule-icon-spread",
    "rect": [

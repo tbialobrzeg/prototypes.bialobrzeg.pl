@@ -176,7 +176,7 @@
     /* r10 (etap 2, Q-N4-45…47, Tomasz 2026-12-17 „dokladnie tak”): zasada poziomu po zbiciu linii — Wir (ogród 3) albo Opadanie (ogród 4). */
     var ruleOut = null;
     if (ld && (ld.rule || ld.rules) && a.lines.length) {
-      ruleOut = ld.rules ? applyRules(ld.rules, board, s2.ground || null, a.lines, cracked) : applyRule(ld.rule, board, s2.ground || null, a.lines);
+      ruleOut = ld.rules ? applyRules(ld.rules, board, s2.ground || null, a.lines, cracked, a.next) : applyRule(ld.rule, board, s2.ground || null, a.lines);
       if (ruleOut.flowers) { s2.score = Math.min(9999999, s2.score + ruleOut.flowers); pts.flowers += ruleOut.flowers; pts.total = pts.flowers; }
       if (state.goal) s2.got = addGot(s2.got, ruleOut.greened, ruleOut.colorCount);
       if (ruleOut.lines) { /* linie łańcucha liczą się do Podlewania jak kolejne linie tego samego ruchu (Reprezentant 2026-12-17) */
@@ -269,7 +269,7 @@
      → Krąg → Opadanie → sprawdzenie linii; pełna linia to następne ogniwo (najwyżej 8). Dodatkowe zakwitnięcie działa na polu jak rabata, ale nie jest
      linią. Kamień dostaje najwyżej jedno uderzenie na ruch od dodatkowych zakwitnięć i linii razem. Bez losowania.
      Wynik: steps — kolejne kroki do pokazania { kind, before, after, … }; plansza i ziemia zmieniane w miejscu. */
-  var STEP = { down: [1, 0], up: [-1, 0], left: [0, -1], right: [0, 1] }, RULE_ORDER = ['harvest', 'clump', 'aurora', 'swirl', 'spread', 'ring', 'fall'];
+  var STEP = { down: [1, 0], up: [-1, 0], left: [0, -1], right: [0, 1] }, RULE_ORDER = ['harvest', 'clump', 'aurora', 'bees', 'swirl', 'spread', 'ring', 'fall'];
   var RING = [[2, 2], [2, 3], [2, 4], [2, 5], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [5, 2], [4, 2], [3, 2]].map(function (p) { return p[0] * N + p[1]; });
   function slideDir(ld) { var s = ld && ld.rules && ld.rules.filter(function (r) { return r.kind === 'slide'; })[0]; return s ? s.direction : null; }
   /* Ślizg (r12, Tomasz 2026-12-23): sadzonka, która zamyka linię tam, gdzie ją położono, zostaje; inna zjeżdża w kierunku lodu, aż na coś trafi. */
@@ -315,7 +315,17 @@
     }
     return out;
   }
-  function applyRules(rules, board, ground, lines, hitStones) {
+  /* r12.3 Pszczoły (Tomasz 2026-12-24, Reprezentant): kolor z co najmniej 4 kwiatami w jednej zbitej linii wzywa pszczoły do wszystkich kwiatów tego koloru
+     poza zbitymi liniami. was — plansza sprzed zbicia; from — pole linii tego koloru najbliżej celu, z którego leci pszczoła. */
+  function beesCells(board, was, lines) {
+    var from = {}, out = [];
+    lines.forEach(function (l) { var by = {}; l.cells.forEach(function (i) { if (isColor(was[i])) (by[was[i]] = by[was[i]] || []).push(i); }); Object.keys(by).forEach(function (v) { if (by[v].length >= 4) from[v] = uniq((from[v] || []).concat(by[v])); }); });
+    var far = function (a, b) { return Math.abs(Math.floor(a / N) - Math.floor(b / N)) + Math.abs(a % N - b % N); };
+    board.forEach(function (v, i) { if (from[v]) out.push({ i: i, v: v, from: from[v].slice().sort(function (a, b) { return far(a, i) - far(b, i) || a - b; })[0] }); });
+    return out;
+  }
+  function applyRules(rules, board, ground, lines, hitStones, placed) {
+    var was = placed || board;
     var on = {}, out = { rules: rules, swirl: [], chain: [], steps: [], flowers: 0, lines: 0, greened: 0, colorCount: {} }, hit = {};
     rules.forEach(function (r) { on[r.kind] = true; }); (hitStones || []).forEach(function (i) { hit[i] = true; });
     function bloomAt(step, cells, extra) {
@@ -339,6 +349,7 @@
         if (kind === 'harvest') { var hc = harvestCells(now); if (hc.at.length) push({ kind: kind, link: link, at: hc.at, cells: hc.cells }, function (s) { bloomAt(s, hc.cells, true); }); }
         if (kind === 'clump') { var gs = clumpCells(board, lineCells); if (gs.length) push({ kind: kind, link: link, groups: gs }, function (s) { bloomAt(s, [].concat.apply([], gs), true); }); }
         if (kind === 'aurora') { var al = auroraLines(board, now); if (al.length) push({ kind: kind, link: link, lines: al }, function (s) { bloomAt(s, uniq([].concat.apply([], al.map(function (l) { return l.cells; }))), true); }); }
+        if (kind === 'bees') { var bs = beesCells(board, was, now); if (bs.length) push({ kind: kind, link: link, bees: bs }, function (s) { bloomAt(s, bs.map(function (b) { return b.i; }), true); }); }
         if (kind === 'swirl') { var b0 = board.slice(), sw = swirl(board, now); if (sw.length) out.steps.push({ kind: kind, link: link, swirl: sw, before: b0, after: board.slice() }); }
         if (kind === 'spread') { var sp = spreadCells(board); if (sp.length) push({ kind: kind, link: link, seeds: sp }, function () { sp.forEach(function (c) { board[c.i] = c.v; }); }); }
         if (kind === 'ring') { var moves = RING.map(function (i, k) { return { from: i, to: RING[(k + 1) % RING.length], v: board[i] }; }), some = moves.filter(function (m) { return m.v !== null; });
@@ -346,7 +357,7 @@
         if (kind === 'fall') { var freed = {}; now.forEach(function (l) { if (l.kind === 'row') freed[l.index] = true; }); var b1 = board.slice(), fm = Object.keys(freed).length ? fall(board, freed) : [];
           if (fm.length) out.steps.push({ kind: kind, link: link, moves: fm, before: b1, after: board.slice() }); }
       });
-      lines = fullLines(board);
+      lines = fullLines(board); was = board.slice();
       if (lines.length) { out.lines += lines.length; push({ kind: 'line', link: link + 1, lines: lines }, function (s) { bloomAt(s, uniq([].concat.apply([], lines.map(function (l) { return l.cells; }))), false); }); }
     }
     out.greened = out.steps.reduce(function (n, s) { return n + (s.greened ? s.greened.length : 0); }, 0);
@@ -402,8 +413,11 @@
   function at(n, role, goal, ground, board, extra) { LEVELS[n - 1] = lv(n, role, goal, 24, ground, board, extra); }
   at(21, 'intro', { kind: 'green', n: 16 }, ['........', '........', '........', RS, RS, '........', '........', '........'], ['........', '........', '.p.pp.p.', '........', '........', '.p.pp.p.', '........', '........'], { novelty: 'spread', rules: [{ kind: 'spread' }] });
   at(22, 'develop', { kind: 'color', colors: { poppy: 14 } }, E8, E8, { rules: [{ kind: 'spread' }] });
-  at(26, 'intro', { kind: 'both', n: 16, colors: { drop: 8 } }, ['ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......'], E8, { novelty: 'goals', rules: [{ kind: 'spread' }] });
-  at(28, 'twist', { kind: 'color', colors: { drop: 10, poppy: 10 } }, E8, E8, { back: 'swirl', rules: [{ kind: 'swirl' }] });
+  /* r12.3 (Reprezentant 2026-12-24): Lawendowe pole ma Pszczoły; „Dwa cele naraz” przechodzi z 26 na 27, historia na 28. */
+  at(26, 'intro', { kind: 'color', colors: { drop: 12 } }, E8, ['........', '........', '.d......', '.....d..', '..d.....', '......d.', '...d....', 'd.dpdlds'], { novelty: 'bees', rules: [{ kind: 'bees' }] });
+  at(27, 'develop', { kind: 'both', n: 16, colors: { drop: 10 } }, ['ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......'], E8, { novelty: 'goals', rules: [{ kind: 'bees' }] });
+  at(28, 'twist', { kind: 'empty', tiles: 20 }, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x.d..p.x', '.d.BB.p.', 'd.p..d.p', 'p.d..p.d', '.p.BB.d.', 'x.p..d.x', 'xx....xx'], { rules: [{ kind: 'bees' }] });
+  at(38, 'twist', { kind: 'color', colors: { leaf: 10, poppy: 10 } }, FOUNTAIN, FOUNTAIN, { back: 'swirl', rules: [{ kind: 'ring' }, { kind: 'swirl' }] });
   at(31, 'intro', { kind: 'color', colors: { berry: 10 } }, FOUNTAIN, ['........', '........', '..b.b...', '..bxx...', '...xxb..', '...b.b..', '........', '........'], { novelty: 'ring', rules: [{ kind: 'ring' }] });
   at(36, 'intro', { kind: 'green', n: 16 }, [RS, '........', '........', '...xx...', '...xx...', '........', '........', RS], FOUNTAIN, { novelty: 'two', rules: [{ kind: 'spread' }, { kind: 'ring' }] });
   at(41, 'intro', { kind: 'green', n: 15 }, ['...s....', '...s....', '...s....', RS, '...s....', '...s....', '...s....', '...s....'], ['...p....', '...s....', '...b....', 'pls..dbs', '........', '...l....', '...b....', '...d....'], { novelty: 'harvest', rules: [{ kind: 'harvest' }] });

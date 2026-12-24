@@ -1471,6 +1471,12 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-cell.is-aurora::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:screen;opacity:.8;background:linear-gradient(100deg,#1FA873,#46F2B0 22%,#2A7FB8 42%,#9A5BFF 62%,#46F2B0 84%,#1FA873);background-size:800% 800%;background-position:calc(var(--cx)*14.28%) calc(var(--cy)*14.28%)}
 .fx-seed{position:absolute;width:12px;height:12px;margin:-6px;border-radius:60% 40% 60% 40%;background:radial-gradient(circle at 35% 30%,#FFF6CF,#E3B04B 60%,#8A5A1C);box-shadow:0 0 8px 2px rgba(255,226,140,.75);animation:fx-seed ease-in-out forwards}
 @keyframes fx-seed{0%{transform:translate(0,0) scale(.4)}50%{transform:translate(calc(var(--dx) * .5),calc(var(--dy) * .5 + var(--up))) rotate(160deg) scale(1.15)}100%{transform:translate(var(--dx),var(--dy)) rotate(320deg) scale(.7)}}
+.fx-bee{position:absolute;z-index:31;pointer-events:none;animation:fx-bee var(--fly) cubic-bezier(.45,0,.3,1) var(--d) both,fx-bee-out .35s ease-in calc(var(--fly) + var(--d) + 60ms) forwards;filter:drop-shadow(0 3px 3px rgba(20,8,0,.45))}
+.fx-bee i{display:block;width:100%;height:100%;transform:scaleX(var(--flip))}
+.fx-bee img{width:100%;height:100%;object-fit:contain;display:block;animation:fx-bee-buzz .2s ease-in-out infinite alternate}
+@keyframes fx-bee{0%{opacity:0;transform:translate(0,0) scale(.5)}22%{opacity:1;transform:translate(0,var(--up)) scale(1)}34%{opacity:1;transform:translate(0,var(--up)) scale(1)}100%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@keyframes fx-bee-out{to{opacity:0}}
+@keyframes fx-bee-buzz{from{transform:translateY(-2px) rotate(-3deg)}to{transform:translateY(2px) rotate(3deg)}}
 .fx-tile.fx-sprout{transform-origin:50% 96%;animation:fx-sprout cubic-bezier(.34,1.36,.64,1) both}
 @keyframes fx-sprout{0%{transform:scale(.34)}100%{transform:scale(1)}}
 .fx-tile.fx-flow{animation:fx-flow cubic-bezier(.45,.05,.4,1) forwards}
@@ -1620,11 +1626,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-surface:not([data-layout=landscape]) .bg-demo[data-variant=slide] .bg-demo-frames .bg-demo-board{margin-bottom:22px}
 
 /* r12: postacie pomysłów (tylko pokazy.html). */
-.bg-demo-sprite,.bg-demo-fly{position:absolute;left:0;top:0;z-index:6;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,8,0,.5))}
-.bg-demo-fly{opacity:0;transition:transform 1.2s cubic-bezier(.45,0,.3,1),opacity .3s}
-.bg-demo-fly.is-on{opacity:1}
-.bg-demo-bee{display:block;animation:demo-bee .22s ease-in-out infinite alternate}
-@keyframes demo-bee{from{transform:scaleX(var(--flip)) translateY(-2px) rotate(-3deg)}to{transform:scaleX(var(--flip)) translateY(3px) rotate(3deg)}}
+.bg-demo-sprite{position:absolute;left:0;top:0;z-index:6;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,8,0,.5))}
 .bg-demo-beam{position:absolute;top:0;z-index:4;pointer-events:none;border-radius:10px;background:linear-gradient(90deg,rgba(255,222,110,.38),rgba(255,236,160,.16));box-shadow:0 0 14px 4px rgba(255,214,90,.65),inset 0 0 0 2.5px rgba(255,226,120,.95)}
 .bg-demo-board.is-turning{animation:demo-turn 1.5s cubic-bezier(.45,0,.25,1) both}
 @keyframes demo-turn{0%{transform:rotate(0) scale(1)}15%{transform:rotate(0) scale(.9)}80%{transform:rotate(90deg) scale(.9)}100%{transform:rotate(90deg) scale(1)}}

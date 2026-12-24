@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r122">
-<script src="assets/bloomgrid-rules.js?v=r122"></script>
-<script src="assets/bloomgrid-ui.js?v=r122"></script>
-<script src="assets/bloomgrid-levels.js?v=r122"></script>
-<script src="assets/bloomgrid-demo.js?v=r122"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r123">
+<script src="assets/bloomgrid-rules.js?v=r123"></script>
+<script src="assets/bloomgrid-ui.js?v=r123"></script>
+<script src="assets/bloomgrid-levels.js?v=r123"></script>
+<script src="assets/bloomgrid-demo.js?v=r123"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -890,7 +890,20 @@
       card: { host: cardSlot || cardLayer, place: placeCard },
       milestones: function (s, before) { if (lvMode) return { score: s.score, cansAfter: s.cans }; var m = milestones(s.score, before, true); m.cansAfter = s.cans; return m; },
       animate: ctx.nav.live, levels: !daily, levelN: lvMode ? LVN : null,
-      onMove: lvMode ? function (s) { goalApi.set(BGRules.goalProgress(s), BGRules.seedsLeft(s), true); } : null,
+      /* r12.3 (Reprezentant 2026-12-24, jak R-9.26 w grze): najpierw kwiaty z rabaty, a kwiaty i ziemia każdego kroku zasady w chwili jego rozkwitu. */
+      onMove: lvMode ? function (s, before, x, mv) {
+        var left = ((mv && mv.rule && mv.rule.steps) || []).filter(function (st) { return st.cleared; }), seeds = BGRules.seedsLeft(s);
+        function show(bump) {
+          var g = { green: s.got.green, colors: Object.assign({}, s.got.colors) };
+          left.forEach(function (st) { g.green -= st.greened.length; st.cleared.forEach(function (i) { g.colors[st.before[i]] -= 1; }); });
+          goalApi.set(BGRules.goalProgress(Object.assign({}, s, { got: g, board: left.length ? left[0].before : s.board })), seeds, bump);
+        }
+        if (goalApi.unhold) goalApi.unhold();
+        function step(e) { left = left.filter(function (st) { return st !== e.detail; }); show(true); if (!left.length) goalApi.unhold(); }
+        goalApi.unhold = function () { document.removeEventListener('bg-rule-bloom', step); };
+        if (left.length) document.addEventListener('bg-rule-bloom', step);
+        show(true);
+      } : null,
       onLevelCheck: lvMode ? function (s, mv) { return lvCheck(s, mv); } : null,
       cans: true, refill: true,
       onHint: function (m) { hint.textContent = m; },

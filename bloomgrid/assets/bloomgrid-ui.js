@@ -854,7 +854,7 @@
     '<g class="fx-root" stroke="#7A4A22" stroke-width="1.6"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
     '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
     '<path class="fx-rift" pathLength="1" stroke="#2A2622" stroke-width="2.6" d="M52 6l-6 18 9 10-12 16 8 12-7 14 5 14"/></svg>';
-  BG.MOTION = { /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10.2: wzrost sadzonki (Q-N4-67) */ growPlant: 1000, growLine: 400, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700, /* r11: zasady krain 2–4 (krok ≤ 1,2 s, Ślizg ≤ 350 ms) */ spreadFly: 420, spreadGrow: 400, ring: 620, harvest: 700, clumpGlow: 380, aurora: 420, slide: 860, stepGap: 300,
+  BG.MOTION = { /* r12.3 Pszczoły: lot z postojem na starcie, odstęp kolejnych pszczół i największe spóźnienie */ bees: 1100, beesStep: 40, beesStepMax: 240, /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10.2: wzrost sadzonki (Q-N4-67) */ growPlant: 1000, growLine: 400, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700, /* r11: zasady krain 2–4 (krok ≤ 1,2 s, Ślizg ≤ 350 ms) */ spreadFly: 420, spreadGrow: 400, ring: 620, harvest: 700, clumpGlow: 380, aurora: 420, slide: 860, stepGap: 300,
     card: 2000, cardIn: 250, cardOut: 300, cardPraise: 350 };
   BG.fx = {
     reduced: function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); },
@@ -1003,6 +1003,7 @@
       function bloomStep(st, wait) { /* zakwitnięcie pól kroku (dodatkowe albo linia łańcucha) */
         setTimeout(function () {
           board.render(st.after, {});
+          document.dispatchEvent(new CustomEvent('bg-rule-bloom', { detail: st })); /* r12.3: licznik celu dolicza kwiaty kroku w chwili rozkwitu */
           if (st.cleared.length) BG.fx.bloom(board, st.cleared, function (i) { return st.before[i]; }, reduced);
           if (st.crumbled.length) BG.fx.crumble(board, st.crumbled, function (i) { return st.before[i]; }, reduced);
           st.cracked.forEach(function (i) { BG.fx.play(board.cells[i], reduced ? 'fx-fade' : 'fx-crack', 420); });
@@ -1040,6 +1041,17 @@
           st.lines.forEach(function (l) { var a = board.cellBox(l.kind === 'row' ? l.from * 8 : l.from), z = board.cellBox(l.kind === 'row' ? l.index * 8 : l.index), row = l.kind === 'row';
             add('fx-aurora is-' + l.kind, { left: a.x + 'px', top: a.y + 'px', width: (row ? size : a.s) + 'px', height: (row ? a.s : size) + 'px', '--dx': z.x - a.x + 'px', '--dy': z.y - a.y + 'px', animationDuration: M.aurora + 260 + 'ms' }, M.aurora + 300); });
           return bloomStep(st, M.aurora);
+        },
+        /* r12.3: pszczoła wylatuje z kwiatu zbitej linii do każdego takiego samego kwiatu, siada, a kwiaty zakwitają naraz, gdy doleci ostatnia. */
+        bees: function (st) {
+          if (reduced) return bloomStep(st, 0);
+          var late = 0;
+          st.bees.forEach(function (b, n) {
+            var a = board.cellBox(b.from), z = board.cellBox(b.i), d = Math.min(n * M.beesStep, M.beesStepMax), s = Math.max(20, a.s * 0.95); late = Math.max(late, d);
+            var e = add('fx-bee', { left: a.x + (a.s - s) / 2 + 'px', top: a.y + (a.s - s) / 2 + 'px', width: s + 'px', height: s + 'px', '--dx': z.x - a.x + 'px', '--dy': z.y - a.y - a.s * 0.35 + 'px', '--up': -a.s * 0.9 + 'px', '--flip': z.x < a.x ? -1 : 1, '--fly': M.bees + 'ms', '--d': d + 'ms' }, M.bees + M.beesStepMax + 420);
+            e.innerHTML = '<i><img src="assets/img/idea-bee.webp" alt=""></i>';
+          });
+          return bloomStep(st, M.bees + late);
         },
         swirl: function (st) { return { fn: function (next) { BG.fx.rule(board, { swirl: st.swirl }, reduced, next, st.after); } }; },
         spread: function (st) {

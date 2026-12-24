@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r12.2",
+  "revision_id": "r12.3",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -313,6 +313,46 @@
     {
       "state_id": "game.rule-demo-fall-start",
       "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-26",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-26-bees",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-27-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-38-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-bees",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-bees-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-27-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-38-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-bees.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-bees-start.en",
+      "fixture_id": "english"
     },
     {
       "state_id": "game.rule-demo-harvest",

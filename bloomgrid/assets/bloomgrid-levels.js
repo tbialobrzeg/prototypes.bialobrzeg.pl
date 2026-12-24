@@ -166,6 +166,7 @@
     ring: '<div class="bg-nov-art is-painted is-ring"><img src="assets/img/rule-icon-ring.webp" alt=""></div>',
     harvest: '<div class="bg-nov-art is-painted is-harvest"><img src="assets/img/rule-icon-harvest.webp" alt=""></div>',
     clump: '<div class="bg-nov-art is-painted is-clump"><img src="assets/img/rule-icon-clump.webp" alt=""></div>',
+    bees: '<div class="bg-nov-art is-painted is-bees"><img src="assets/img/rule-icon-bees.webp" alt=""></div>',
     slide: '<div class="bg-nov-art is-painted is-slide"><img src="assets/img/rule-icon-slide.webp" alt=""></div>',
     aurora: '<div class="bg-nov-art is-painted is-aurora"><img src="assets/img/rule-icon-aurora.webp" alt=""></div>' };
   BG.levelGoalCard = function (o) {

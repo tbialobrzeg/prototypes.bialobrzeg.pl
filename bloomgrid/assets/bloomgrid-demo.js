@@ -7,7 +7,7 @@
   var HAND = '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M14 4c2.2 0 4 1.8 4 4v14l2-.3V18c0-2 1.6-3.4 3.5-3.4S27 16 27 18v4.5l1.2-.2c1.9-.3 3.8 1 3.8 3v1.2c1.9-.2 3.6 1.2 3.6 3.1V36c0 6-4.6 10-10.6 10h-4.4c-3.4 0-6.4-1.8-8-4.7L5 31.5c-1-1.8-.4-4 1.4-5 1.6-.9 3.6-.5 4.7.9l.9 1.2V8c0-2.2 1.8-4 4-4z" fill="#FFE3C8" stroke="#6B3E1E" stroke-width="2.2" stroke-linejoin="round"/></svg>';
 
   /* Skrypt pokazu: at — lewy górny róg małego kształtu na planszy 8×8, rows — plansza startowa, steps — kolejne kroki.
-     say: podpis; plant: ręka kładzie sadzonkę (cells, color; slide: o ile rzędów zjeżdża); clear: zakwita rząd; swirl, fall, spread, ring: ruch zasady; rest: postój. */
+     say: podpis; plant: ręka kładzie sadzonkę (cells, color; slide: o ile rzędów zjeżdża); clear: zakwita rząd; swirl, fall, spread, ring, bees: ruch zasady; rest: postój. */
   BG.RULE_DEMOS = {
     swirl: { crop: [1, 3], land: 'spring', at: [1, 1], wheel: true, rows: ['.....', '.p.s.', 'll.bd', 'd..p.', '.....'], steps: [
       { say: 'demo_swirl_1' }, { plant: [[2, 2]], color: 'p' }, { clear: 2 }, { say: 'demo_swirl_2' }, { swirl: [[1, 1], [1, 3], [3, 0], [3, 3]] }, { rest: 1200 }, { say: 'demo_swirl_3' }] },
@@ -17,6 +17,8 @@
       { say: 'demo_spread_1' }, { plant: [[3, 2]], color: 'l' }, { clear: 3 }, { say: 'demo_spread_2' }, { spread: { to: [1, 2], from: [[1, 1], [1, 3]], color: 'p' } }, { rest: 700 }, { say: 'demo_spread_3' }, { clear: 1 }] },
     ring: { crop: [1, 4], land: 'summer', at: [1, 1], rows: ['......', 'dsbs.p', '.pxx..', '..xx.l', '.d..b.', 'll.sdp'], steps: [
       { say: 'demo_ring_1' }, { plant: [[5, 2]], color: 'b' }, { clear: 5 }, { say: 'demo_ring_2' }, { ring: 1 }, { rest: 700 }, { say: 'demo_ring_3' }, { clear: 1 }] },
+    bees: { crop: [1, 3], land: 'summer', at: [1, 1], rows: ['..d.b', '.d..s', 'dd.dl', 's..d.', 'dl..p'], steps: [
+      { say: 'demo_bees_1' }, { plant: [[2, 2]], color: 'd' }, { clear: 2 }, { say: 'demo_bees_2' }, { bees: { color: 'd', row: 2, from: [0, 1, 2, 3] } }, { rest: 700 }, { say: 'demo_bees_3' }] },
     harvest: { crop: [1, 3], land: 'autumn', at: [1, 1], rows: ['p.d.b', '.lps.', 'sd.bp', '.bdl.', 'l.s.p'], steps: [
       { say: 'demo_harvest_1' }, { plant: [[2, 2]], color: 's' }, { cross: [2, 2] }, { say: 'demo_harvest_2' }, { harvest: [2, 2] }, { rest: 900 }, { say: 'demo_harvest_3' }] },
     slide: { crop: [2, 4], land: 'winter', at: [1, 1], direction: 'down', rows: ['.....', 'dp.sb', '.....', '.....', 'l..bs'], steps: [
@@ -24,8 +26,6 @@
   };
   /* Pomysły do wyboru (Tomasz 2026-12-24 „pokaz przyklady na stronie zanim zdecyduje jak te obecne”): tylko strona pokazy.html, bez klatek statycznych. */
   BG.IDEA_DEMOS = {
-    bees: { idea: true, land: 'autumn', at: [1, 1], rows: ['.p..b', 's....', 'pp.pl', '...p.', 'pl..d'], sprite: null, steps: [
-      { say: 'demo_bees_1' }, { plant: [[2, 2]], color: 'p' }, { clear: 2 }, { say: 'demo_bees_2' }, { bees: [[0, 1], [3, 3], [4, 0]], from: [2, 2] }, { burst: [[0, 1], [3, 3], [4, 0]] }, { rest: 700 }, { say: 'demo_bees_3' }] },
     hedgehog: { idea: true, land: 'autumn', at: [1, 1], rows: ['.s..l', 'pdb.s', '...d.', 'bl.sd', '.p...'], sprite: { img: 'hedgehog', at: [1, -0.75], size: 1.15 }, steps: [
       { say: 'demo_hedgehog_1' }, { plant: [[3, 2]], color: 'p' }, { clear: 3 }, { say: 'demo_hedgehog_2' }, { walk: [[1, 0], [1, 1], [1, 2]] }, { rest: 300 }, { say: 'demo_hedgehog_3' }, { move: [2, -0.75], ms: 900 }, { rest: 500 }] },
     rake: { idea: true, land: 'autumn', at: [1, 1], rows: ['.....', '..p.b', 'sl.bd', '.d..s', '.....'], sprite: { img: 'rake', at: [2, 5.6], size: 2.4, hidden: true }, steps: [
@@ -38,14 +38,13 @@
       { say: 'demo_snowball_1' }, { plant: [[4, 2]], color: 'd' }, { clear: 4 }, { say: 'demo_snowball_2' }, { turn: 1 }, { rest: 900 }, { say: 'demo_snowball_3' }, { rest: 600 }] }
   };
   BG.IDEA_TEXTS = {
-    novelty_bees_name: 'Pszczoły', demo_bees_1: 'Zamykasz linię, w której są cztery takie same kwiaty.', demo_bees_2: 'Pszczoły lecą do wszystkich takich samych kwiatów w ogrodzie.', demo_bees_3: 'One też zakwitają.',
     novelty_hedgehog_name: 'Jeż', demo_hedgehog_1: 'Jeż stoi przy jednym rzędzie. Ty zamykasz dowolną linię.', demo_hedgehog_2: 'Jeż zbiera trzy kwiaty ze swojego rzędu.', demo_hedgehog_3: 'Potem przechodzi do następnego rzędu.',
     novelty_rake_name: 'Grabie', demo_rake_1: 'Zamykasz rząd i rabata zakwita.', demo_rake_2: 'Grabie zsuwają kwiaty z rzędów obok do brzegu.', demo_rake_3: 'Znikają luki i robi się miejsce na duże sadzonki.',
     novelty_sunray_name: 'Promień słońca', demo_sunray_1: 'Słońce oświetla jeden rząd. Po każdym ruchu schodzi niżej.', demo_sunray_2: 'Zamknij rząd, na który właśnie świeci.', demo_sunray_3: 'Zakwitają też kwiaty w rzędach obok.',
     novelty_bullfinch_name: 'Gil', demo_bullfinch_1: 'Gil siedzi na jednym kwiecie.', demo_bullfinch_2: 'Gdy ten kwiat zakwitnie, zakwitają też wszystkie dookoła niego.', demo_bullfinch_3: 'Potem gil przelatuje na inny kwiat.',
     novelty_snowball_name: 'Śnieżna kula', demo_snowball_1: 'Zamykasz linię i rabata zakwita.', demo_snowball_2: 'Cały ogród obraca się o ćwierć obrotu.', demo_snowball_3: 'Kwiaty z rzędów trafiają do kolumn.'
   };
-  var IDEA_ICON = { bees: 'idea-bee', hedgehog: 'idea-hedgehog', rake: 'idea-rake', sunray: 'idea-sun', bullfinch: 'idea-bullfinch', snowball: 'cell-ice' };
+  var IDEA_ICON = { hedgehog: 'idea-hedgehog', rake: 'idea-rake', sunray: 'idea-sun', bullfinch: 'idea-bullfinch', snowball: 'cell-ice' };
 
   /* crop — rzędy pokazane w klatkach „Przed” i „Po” (ograniczenie ruchu): tylko tam, gdzie działa zasada, więc kwiaty są duże. */
   /* Mała plansza: component.board przycięta do kształtu; idx(r, c) — indeks pola na planszy 8×8. */
@@ -148,10 +147,9 @@
       },
       burst: function (s, next) { var was = st.slice(), ids = s.burst.map(function (p) { return mini.idx(p[0], p[1]); }); ids.forEach(function (i) { st[i] = null; }); board.render(st, {}); BG.fx.bloom(board, ids, function (i) { return was[i]; }, false, 750); at(900, next); },
       bees: function (s, next) {
-        var f = pos(s.from[0], s.from[1]), z = mini.cell * 0.95;
-        s.bees.forEach(function (p, n) { var q = pos(p[0], p[1]), bee = h('img', { 'class': 'bg-demo-bee', src: 'assets/img/idea-bee.webp', alt: '', style: { width: z + 'px', '--flip': q.x < f.x ? -1 : 1 } }), w = h('div', { 'class': 'bg-demo-fly' }, bee);
-          mini.box.append(w); put(w, f.x, f.y - 6); void w.offsetWidth; w.classList.add('is-on'); at(350 + n * 160, function () { put(w, q.x + mini.cell * 0.1, q.y - mini.cell * 0.35); }); at(2500, function () { w.classList.remove('is-on'); }); at(2900, function () { w.remove(); }); });
-        at(1900 + s.bees.length * 160, next);
+        var before = st.slice(), v = COL[s.bees.color], row = s.bees.row, hit = [];
+        for (var r = 0; r < mini.n; r++) for (var c = 0; c < mini.n; c++) { var i = mini.idx(r, c); if (before[i] === v) { hit.push({ i: i, v: v, from: mini.idx(row, s.bees.from.slice().sort(function (a, b) { return Math.abs(a - c) - Math.abs(b - c); })[0]) }); st[i] = null; } }
+        BG.fx.ruleSteps(board, [{ kind: 'bees', before: before, after: st.slice(), bees: hit, cleared: hit.map(function (b) { return b.i; }), crumbled: [], cracked: [], greened: [] }], false, function () { at(0, next); });
       },
       walk: function (s, next) {
         var k = 0; (function step() { if (k >= s.walk.length) { spriteTo(s.walk[0][0], -0.75, 1100); at(1100, next); return; }
@@ -229,6 +227,7 @@
         d.steps.forEach(function (s) {
           if (s.swirl) s.swirl.forEach(function (p) { post[idx(p[0], p[1])] = R.wheelNext(post[idx(p[0], p[1])]); });
           if (s.spread) post[idx(s.spread.to[0], s.spread.to[1])] = COL[s.spread.color];
+          if (s.bees) for (var q = d.crop[0]; q <= d.crop[1]; q++) for (var w = 0; w < mini.n; w++) if (post[idx(q, w)] === COL[s.bees.color]) post[idx(q, w)] = null;
           if (s.harvest) around(s.harvest).forEach(function (j) { post[j] = null; });
           if (s.ring) R.RING.forEach(function (j, n) { post[R.RING[(n + 1) % 12]] = pre[j]; });
           if (s.fall) for (var c = 0; c < mini.n; c++) for (var r = mini.n - 1, to = r; r >= 0; r--) { var a = idx(r, c), z = idx(to, c); if (post[a] && post[a] !== 'void') { if (z !== a) { post[z] = post[a]; post[a] = null; } to--; } }

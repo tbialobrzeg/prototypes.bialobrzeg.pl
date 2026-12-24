@@ -1,0 +1,35 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Square game icon (a small illustrated scene that fills the WHOLE square picture edge to edge, no border, no frame, no white margin) for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges. Very simple bold shapes, only a few large objects, readable at 52 by 52 pixels. Movement is shown by the scene itself, never by arrows. No arrows, no text, no letters, no numbers, no symbols, no watermark.\n\nScene: sunny summer garden with dark soil at the bottom, one big cheerful round honey bee (exactly the bee from the reference image) flying in the middle above two big matching violet lavender flowers standing left and right, a soft warm golden glow around the flowers as they burst into bloom, a few tiny violet petals floating.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-lato/PSZ/prototype/assets/prompts/rule-icon-bees.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-lato/PSZ/prototype/assets/generated/ui-kit.png",
+      "sha256": "3588305d5be6600658033a69a1ecf5af1941092ead60f37683d237989926bec4"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-lato/PSZ/prototype/assets/img/idea-bee.webp",
+      "sha256": "f5be7e15e392eed0147f361c9e33ccf37e6a5c33c2c5576247ad3ca148595db1"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-lato/PSZ/prototype/assets/img/flower-summer-lavender.webp",
+      "sha256": "5b0ef910b9e7486a924c6c50b0ee69ad081325ba6385a13f76074883d1ee3199"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 15.336,
+  "cost_usd": 0.138578,
+  "at": "2026-12-24T03:00:20+01:00",
+  "images": [
+    "tmp/tasks/draft-lato/PSZ/prototype/assets/generated/rule-icon-bees.jpg"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-lato/PSZ/prototype/assets/generated/rule-icon-bees.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}
