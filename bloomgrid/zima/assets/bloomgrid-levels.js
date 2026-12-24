@@ -197,7 +197,8 @@
     else if (nov === 'two') newRow = h('div', { 'class': 'bg-goalcard-new is-two', 'data-element-id': p + '.novelty' }, h('b', {}, S.novelty_two_head),
       kinds.map(function (k) { return h('div', { 'class': 'bg-goalcard-rule' }, watch(k, ruleArt(k), 'is-art'), h('span', {}, h('strong', {}, S['novelty_' + k + '_name'] + '. '), S['novelty_' + k])); }));
     else if (nov === 'goals') newRow = h('div', { 'class': 'bg-goalcard-new is-text', 'data-element-id': p + '.novelty' }, h('div', {}, h('b', {}, S.novelty_head + ': ' + S.novelty_goals_name), h('span', {}, S.novelty_goals)));
-    if (kinds.length && (!newRow || nov === 'goals')) { var chips = h('div', { 'class': 'bg-goalcard-rules', 'data-element-id': p + '.rules' }, kinds.map(function (k) { return watch(k, h('span', { 'class': 'bg-goalcard-chip' }, ruleArt(k), S['novelty_' + k + '_name'])); })); newRow = newRow ? h('div', {}, newRow, chips) : chips; }
+    var signs = kinds.filter(function (k) { return k !== d.back; }); /* „Wraca …”: znak drugiej zasady pod spodem (R-9.37, BLG-217) */
+    if (signs.length && (!newRow || nov === 'goals' || d.back)) { var chips = h('div', { 'class': 'bg-goalcard-rules', 'data-element-id': p + '.rules' }, signs.map(function (k) { return watch(k, h('span', { 'class': 'bg-goalcard-chip' }, ruleArt(k), S['novelty_' + k + '_name'])); })); newRow = newRow ? h('div', {}, newRow, chips) : chips; }
     var story = S['card_story_' + d.n]; /* r10.6 (Reprezentant 2026-12-18): drugi wiersz historii także na poziomie 5 — sadzonki startowe ktoś posadził */
     var next = BG.button({ elementId: p + '.start', variant: 'primary', label: S.card_start, interactionId: 'interaction.game.level-goal-card.start', action: 'tap / Enter / spacja',
       expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta nie zamyka się sama ani stuknięciem w tło, r9.9.18)', onClick: function () { close(); } });

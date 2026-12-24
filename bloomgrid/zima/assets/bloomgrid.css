@@ -1582,8 +1582,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r11: karta z dwiema zasadami albo dwoma celami mieści się na najniższych telefonach: wiersze na pełną szerokość, w poziomie szersza karta i mniejsza ikona celu */
 .bg-goalcard-new.is-two span,.bg-goalcard-new.is-text span{text-wrap:wrap}
 .bg-phone .bg-goalcard:has(.is-two) .bg-goalcard-ic{width:56px;height:56px;margin-top:6px}
-[data-layout=landscape] .bg-goalcard:has(.is-text){width:min(620px,92%);max-width:none}
-[data-layout=landscape] .bg-goalcard:has(.is-two,.is-text) .bg-goalcard-ic{width:34px;height:34px;margin-top:2px;margin-bottom:2px}
+[data-layout=landscape] .bg-goalcard:has(.is-text,.bg-goalcard-new~.bg-goalcard-rules){width:min(620px,92%);max-width:none}
+[data-layout=landscape] .bg-goalcard:has(.is-two,.is-text,.bg-goalcard-new~.bg-goalcard-rules) .bg-goalcard-ic{width:34px;height:34px;margin-top:2px;margin-bottom:2px}
 
 /* r12: component.rule-demo — pokaz zasady wzorem samouczka Konewki. */
 .bg-demo-title{display:inline-flex;align-items:center;gap:10px}

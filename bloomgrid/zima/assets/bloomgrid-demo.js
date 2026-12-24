@@ -51,10 +51,10 @@
     ['sun', 'globe', 'gil'].forEach(function (k) { if (d[k] !== undefined) rules.push({ kind: { sun: 'sunray', globe: 'globe', gil: 'bullfinch' }[k] }); });
     board.el.setAttribute('data-rules', rules.map(function (r) { return r.kind; }).join(' '));
     if (rules.some(function (r) { return r.kind === 'ring'; })) BG.ruleLayer(board, { rules: rules, board: ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'] });
-    if (d.hog !== undefined) BG.hedgehogMark(board, d.at[0] + d.hog, Math.min(34, Math.round(cell * 0.86)), 'element.game.rule-demo.' + (name ? name + '.' : '') + 'hedgehog'); /* ten sam Jeż co na planszy gry */
+    if (d.hog !== undefined) BG.hedgehogMark(board, d.at[0] + d.hog, Math.round(cell * 1.1), 'element.game.rule-demo.' + (name ? name + '.' : '') + 'hedgehog'); /* ten sam Jeż co na planszy gry */
     var pre = 'element.game.rule-demo.' + (name ? name + '.' : ''); /* r14: te same znaki co na planszy gry */
     board.render(start, {});
-    if (d.sun !== undefined) BG.sunrayMark(board, d.at[0] + d.sun, Math.min(34, Math.round(cell * 0.86)), pre + 'sunray');
+    if (d.sun !== undefined) BG.sunrayMark(board, d.at[0] + d.sun, Math.round(cell * 1.1), pre + 'sunray');
     if (d.gil) BG.bullfinchMark(board, idx(d.gil[0], d.gil[1]), 0, pre + 'bullfinch');
     var lid = d.globe ? BG.demoLid(cell) : 0;
     if (d.globe) { var gl = BG.globeMark(board, lid + 6, pre + 'globe'), gb = board.cellBox(idx(0, n - 1)); gl.el.style.left = gb.x + gb.s - (lid + 6) * 1.1 + 'px'; gl.el.style.top = gb.y - lid - 12 + 'px'; }
@@ -66,7 +66,7 @@
   }
 
   /* r14: miejsce na kulę nad małą planszą. */
-  BG.demoLid = function (cell) { return Math.max(18, Math.min(40, Math.round(cell * 0.9))); };
+  BG.demoLid = function (cell) { return Math.max(28, Math.min(68, Math.round(cell * 1.5))); };
 
   /* Zasady z nazwą w liczbie mnogiej: „Jak działają Pszczoły”, „How Bees work”, „Jak działają Grabie”, „How Rakes work”. */
   BG.PLURAL_RULES = { bees: true, rake: true };
@@ -85,7 +85,7 @@
     /* Pole planszy pokazu: najwyżej 46 px (6 rzędów 40), mniej w niskim oknie i przy dwóch klatkach, żeby karta mieściła się bez przewijania. */
     function size() {
       var n = d.rows.length, rows = still ? d.crop[1] - d.crop[0] + 1 : n, H = o.host.clientHeight || parseFloat(o.host.style.height), W = o.host.clientWidth || parseFloat(o.host.style.width) /* capture: ekran jeszcze poza dokumentem */, wide = !!o.host.closest('.bg-wide'), flat = W > H && !wide, max = (n > 5 ? 40 : 46) + (wide ? 8 : 0);
-      var extra = 35 + 3 * rows + (d.wheel ? 44 : 0) + (d.direction ? 24 : 0) + (d.globe ? 40 : 0) + (still && flat ? 26 : 0), high = flat ? H - 64 : H - (still ? (H < 600 ? 315 : wide ? 310 : 255) : 290);
+      var extra = 35 + 3 * rows + (d.wheel ? 44 : 0) + (d.direction ? 24 : 0) + (d.globe ? 68 : 0) + (still && flat ? 26 : 0), high = flat ? H - 64 : H - (still ? (H < 600 ? 315 : wide ? 310 : 255) : 290);
       if (still && !flat) high = (high - (d.wheel ? 44 : 0) - 26) / 2 + (d.wheel ? 44 : 0); /* klatki jedna pod drugą */
       if (d.globe && still && !flat && H < 600) return 16; /* r14: niski telefon — dwie pełne plansze kuli stoją obok siebie (is-side) */
       var fit = still && flat ? (420 - 40) / 2 - 35 - 3 * n : Math.min(W - 32, wide ? 460 : 380) - 44 - 35 - 3 * n - (still ? 116 : 0);

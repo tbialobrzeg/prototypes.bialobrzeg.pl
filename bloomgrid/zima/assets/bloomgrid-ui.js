@@ -324,16 +324,19 @@
     if (on.globe) BG.globeMark(board);
     return layer;
   };
-  /* r13: component.hedgehog-mark — Jeż stoi przy lewym brzegu swojego rzędu na jasnym krążku (na planszy gry i w pokazie zasady). Krążek kończy się przed pierwszym
-     polem rzędu, więc nie zasłania kwiatu; nie przyjmuje dotyku. Na telefonie zajmuje ramę planszy i margines ekranu (25 px), na szerszych oknach jest większy.
+  /* r13: component.hedgehog-mark — Jeż stoi przy lewym brzegu swojego rzędu na jasnym krążku (na planszy gry i w pokazie zasady). Krążek wchodzi na pierwsze pole
+     rzędu najwyżej na 28% pola; nie przyjmuje dotyku. Na telefonie zajmuje też ramę planszy i margines ekranu.
      Znak rzędu to ciepłe światło na dnie pól tego rzędu (CSS --hogy), które przechodzi razem z Jeżem.
      size — średnica krążka; row — rząd planszy; place(row) ustawia go od razu; walk(…) i home(…) prowadzą Jeża w kroku zasady (BG.fx.ruleSteps). */
+  /* Znak przy lewym brzegu rzędu (Jeż, słońce): prawie tak duży jak pole. Wchodzi na pierwsze pole najwyżej na edgeOver (28% pola), więc kwiat i ramka zostają czytelne. */
+  BG.edgeOver = function (board) { return Math.round(board.geo.cell * 0.28); };
+  BG.edgeSize = function (board) { var g = board.geo, room = g.wide || g.layout === 'landscape' || g.tablet ? g.cell : g.pad + g.gap + 16; return Math.round(Math.min(g.cell * 1.05, room + BG.edgeOver(board))); };
   BG.hedgehogMark = function (board, row, size, id) {
-    var g = board.geo, d = size || (g.wide || g.layout === 'landscape' ? Math.round(Math.min(44, g.cell * 0.8)) : g.tablet ? Math.min(44, g.pad + g.gap + 16) : g.pad + g.gap + 16);
+    var g = board.geo, d = size || BG.edgeSize(board), over = BG.edgeOver(board);
     var face = h('i', { html: '<img src="assets/img/idea-hedgehog.webp" alt="">' });
     var el = h('div', { 'class': 'bg-hog', 'data-component-id': 'component.hedgehog-mark', 'data-element-id': id || 'element.game.hedgehog', 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' } }, h('b', {}), face);
     /* Pierwsze istniejące pole rzędu: w planszy o innym kształcie Jeż stoi przy jego brzegu, nie w pustce. */
-    function spot(r) { var c = 0; while (c < 7 && board.cells[r * 8 + c].getAttribute('data-variant') === 'void') c++; var b = board.cellBox(r * 8 + c); return { x: b.x - d, y: b.y + (b.s - d) / 2 }; }
+    function spot(r) { var c = 0; while (c < 7 && board.cells[r * 8 + c].getAttribute('data-variant') === 'void') c++; var b = board.cellBox(r * 8 + c); return { x: b.x - d + over, y: b.y + (b.s - d) / 2 }; }
     var hog = { el: el, row: row, size: d, turn: 0 };
     hog.place = function (r, ms) { var p = spot(r); hog.row = r; el.style.transitionDuration = (ms || 0) + 'ms'; el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; el.setAttribute('data-row', r + 1); board.el.style.setProperty('--hogms', (ms || 0) + 'ms'); board.el.style.setProperty('--hogy', r); board.sr(); };
     hog.reset = function (r) { hog.turn++; el.classList.remove('is-out', 'is-back', 'is-look'); face.style.transitionDuration = '0ms'; face.style.transform = ''; hog.place(r); };
@@ -347,16 +350,15 @@
 
   /* r14: component.sunray-mark — słońce przy lewym brzegu oświetlonego rzędu i pas światła pod jego polami. Pas (.bg-sunband) leży pod polami i wystaje w odstępy
      jako złota smuga, a dno pól rozjaśnia ta sama warstwa co przy Jeżu (--hogy), mocniejsza i żółta. Kwiaty, ramki i podświetlenie linii są nad światłem. */
-  BG.edgeSize = function (board) { var g = board.geo; return g.wide || g.layout === 'landscape' ? Math.round(Math.min(44, g.cell * 0.8)) : g.tablet ? Math.min(44, g.pad + g.gap + 16) : g.pad + g.gap + 16; };
   BG.sunrayMark = function (board, row, size, id) {
-    var d = size || BG.edgeSize(board), el = h('div', { 'class': 'bg-sun', 'data-component-id': 'component.sunray-mark', 'data-element-id': id || 'element.game.sunray', 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' }, html: '<img src="assets/img/idea-sun.webp" alt="">' });
+    var d = size || BG.edgeSize(board), over = BG.edgeOver(board), el = h('div', { 'class': 'bg-sun', 'data-component-id': 'component.sunray-mark', 'data-element-id': id || 'element.game.sunray', 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' }, html: '<img src="assets/img/idea-sun.webp" alt="">' });
     var band = h('div', { 'class': 'bg-sunband', 'aria-hidden': 'true' }); board.grid.insertBefore(band, board.cells[0]);
     function real(r) { var o = []; for (var c = 0; c < 8; c++) if (board.cells[r * 8 + c].getAttribute('data-variant') !== 'void') o.push(c); return o; }
     var sun = { el: el, band: band, row: row, size: d, turn: 0 };
     sun.place = function (r, ms) {
       var o = real(r), a = board.cellBox(r * 8 + (o.length ? o[0] : 0)), z = board.cellBox(r * 8 + (o.length ? o[o.length - 1] : 7)), g = board.geo, off = g.pad;
       sun.row = r; el.style.transitionDuration = band.style.transitionDuration = (ms || 0) + 'ms';
-      el.style.left = a.x - d + 'px'; el.style.top = a.y + (a.s - d) / 2 + 'px'; el.setAttribute('data-row', r + 1);
+      el.style.left = a.x - d + over + 'px'; el.style.top = a.y + (a.s - d) / 2 + 'px'; el.setAttribute('data-row', r + 1);
       band.style.left = a.x - off - g.gap + 'px'; band.style.width = z.x + z.s - a.x + 2 * g.gap + 'px'; band.style.top = a.y - off - g.gap + 'px'; band.style.height = a.s + 2 * g.gap + 'px';
       board.el.style.setProperty('--hogms', (ms || 0) + 'ms'); board.el.style.setProperty('--hogy', r); board.sr();
     };
@@ -369,14 +371,14 @@
     board.sun = sun; board.el.append(el); sun.place(row);
     return sun;
   };
-  /* r14: component.bullfinch-mark — Gil siedzi na górnym rogu pola swojego kwiatu (0,6 pola), więc kwiat i kolor ramki widać; nie przyjmuje dotyku. Bez kwiatu czeka na
+  /* r14: component.bullfinch-mark — Gil siedzi na górnym rogu pola swojego kwiatu, wielki jak pole i w połowie poza nim, więc kwiat i kolor ramki widać; nie przyjmuje dotyku. Bez kwiatu czeka na
      ramie nad pierwszą kolumną. feather(i) — piórko na kwiecie, na który poleci po ruchu z podglądu; fly(i) — przelot łukiem. */
   BG.bullfinchMark = function (board, at, size, id) {
-    var g = board.geo, d = size || Math.round(g.cell * 0.6), f = Math.max(20, Math.round(g.cell * 0.62)), pre = id || 'element.game.bullfinch';
+    var g = board.geo, d = size || Math.round(g.cell * 1.05), f = Math.round(g.cell * 0.9), pre = id || 'element.game.bullfinch';
     var face = h('i', { html: '<img class="is-sit" src="assets/img/idea-bullfinch.webp" alt=""><img class="is-fly" src="assets/img/rule-bullfinch-fly.webp" alt="">' });
     var el = h('div', { 'class': 'bg-gil', 'data-component-id': 'component.bullfinch-mark', 'data-element-id': pre, 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' } }, face);
     var fe = h('div', { 'class': 'bg-feather', 'data-element-id': pre + '-next', 'aria-hidden': 'true', hidden: 'hidden', style: { width: f + 'px', height: f + 'px' }, html: '<img src="assets/img/rule-feather.webp" alt="">' });
-    function corner(i, s) { if (i == null) { var z = board.cellBox(0); return { x: z.x + (z.s - s) / 2, y: z.y - s * 0.86 }; } var b = board.cellBox(i); return { x: b.x + b.s - s * 0.84, y: b.y - s * 0.24 }; }
+    function corner(i, s) { if (i == null) { var z = board.cellBox(0); return { x: z.x + (z.s - s) / 2, y: z.y - s * 0.86 }; } var b = board.cellBox(i); return { x: b.x + b.s - s * 0.5, y: b.y - s * 0.6 }; }
     var gil = { el: el, at: at == null ? null : at, size: d, turn: 0 };
     gil.place = function (i) { var q = corner(i, d); gil.at = i == null ? null : i; el.style.left = q.x + 'px'; el.style.top = q.y + 'px'; el.setAttribute('data-cell', i == null ? '' : i); board.sr(); };
     gil.reset = function (i) { gil.turn++; el.classList.remove('is-up', 'is-fly', 'is-left'); el.style.transitionDuration = '0ms'; face.style.animation = ''; gil.place(i); };
@@ -388,14 +390,14 @@
       setTimeout(function () { if (gil.turn === mine) { gil.reset(gil.at); BG.fx.play(el, 'is-land', 200); } }, ms);
     };
     gil.move = function (i, reduced) { if (reduced) { gil.reset(i); BG.fx.fade(el); } else gil.fly(i, BG.MOTION.gilFly); };
-    gil.feather = function (i) { if (i == null) { fe.hidden = true; return; } var b = board.cellBox(i); fe.hidden = false; fe.style.left = b.x + b.s - f * 0.9 + 'px'; fe.style.top = b.y - f * 0.2 + 'px'; fe.setAttribute('data-cell', i); };
+    gil.feather = function (i) { if (i == null) { fe.hidden = true; return; } var b = board.cellBox(i); fe.hidden = false; fe.style.left = b.x + b.s - f * 0.72 + 'px'; fe.style.top = b.y - f * 0.36 + 'px'; fe.setAttribute('data-cell', i); };
     board.gil = gil; board.el.append(fe, el); gil.reset(at); board.hint();
     return gil;
   };
   /* r14: component.globe-mark — Śnieżna kula stoi na ramie planszy cały czas i przechyla się w prawo, gdy podgląd pokazuje linię (obrót po tym ruchu) i gdy plansza się
      obraca. Okna w pionie i Mac: na górnej ramie przy prawym rogu; telefon w poziomie nie ma miejsca nad planszą, więc kula stoi przy lewym dolnym rogu ramy. */
   BG.globeMark = function (board, size, id) {
-    var g = board.geo, land = g.layout === 'landscape', d = size || (g.wide ? 66 : land ? 40 : g.tablet ? 60 : g.layout === 'phone-merged' ? 34 : 46), out = g.wide ? 10 : 8;
+    var g = board.geo, land = g.layout === 'landscape', d = size || (g.wide ? 104 : land ? 52 : g.tablet ? 92 : g.layout === 'phone-merged' ? 56 : 76), out = g.wide ? 10 : 8;
     var el = h('div', { 'class': 'bg-globe', 'data-component-id': 'component.globe-mark', 'data-element-id': id || 'element.game.globe', 'aria-hidden': 'true', html: '<img src="assets/img/rule-globe.webp" alt=""><i></i><i></i><i></i><i></i>' });
     var a = board.cellBox(0), z = board.cellBox(63);
     Object.assign(el.style, { width: d + 'px', height: d + 'px', left: (land ? a.x - d - 2 : g.layout === 'phone-merged' && !size ? (g.boardW - d) / 2 /* między Konewką a celem */ : z.x + z.s - d * 1.15) + 'px', top: (land ? g.boardW + out - d : 4 - out - d) + 'px' });
