@@ -49,6 +49,7 @@
     "restart": "Uruchom ponownie",
     "board_sr": "Plansza 8×8, zajęte pola: {n} z 64",
     "board_sr_shape": "Plansza, zajęte pola: {n} z {m}",
+    "board_hedgehog_sr": "Jeż stoi przy rzędzie {n}",
     "tray_sr": "Sadzonki do posadzenia",
     "piece_sr": "Sadzonka: {n} {cells}, {color}",
     "piece_role": "sadzonka do przeciągnięcia",
@@ -124,6 +125,8 @@
     "demo_ring_still": "Gdy zakwitnie rabata, woda przesuwa kwiaty wokół fontanny o jedno pole.",
     "demo_bees_still": "Gdy w rabacie zakwitną cztery takie same kwiaty, zakwitają też wszystkie takie kwiaty na grządce.",
     "demo_harvest_still": "Gdy naraz zakwitną rząd i kolumna, koszyk zbiera też kwiaty wokół ich skrzyżowania.",
+    "demo_hedgehog_still": "Gdy zakwitnie rabata, jeż zbiera trzy pierwsze kwiaty od lewej ze swojego rzędu i przechodzi do następnego.",
+    "demo_rake_still": "Gdy zakwitnie rząd, grabie zsuwają kwiaty z rzędów obok w lewo, do brzegu.",
     "demo_frame_before": "Przed",
     "demo_frame_after": "Po",
     "demo_swirl_1": "Zamykasz rząd i rabata zakwita.",
@@ -144,6 +147,12 @@
     "demo_harvest_1": "Zamykasz naraz rząd i kolumnę.",
     "demo_harvest_2": "Koszyk zbiera też kwiaty wokół miejsca, gdzie się krzyżują.",
     "demo_harvest_3": "Tak jednym ruchem zbierzesz więcej kwiatów.",
+    "demo_hedgehog_1": "Jeż stoi przy jednym rzędzie. Zamykasz dowolny rząd albo kolumnę.",
+    "demo_hedgehog_2": "Jeż zbiera trzy pierwsze kwiaty od lewej ze swojego rzędu.",
+    "demo_hedgehog_3": "Potem przechodzi do następnego rzędu.",
+    "demo_rake_1": "Zamykasz rząd i rabata zakwita.",
+    "demo_rake_2": "Grabie zsuwają kwiaty z rzędów obok w lewo, do brzegu.",
+    "demo_rake_3": "Znikają luki i robi się miejsce na duże sadzonki.",
     "demo_slide_still": "Sadzonka, która nie zamyka linii, zjeżdża po lodzie, aż na coś trafi.",
     "demo_slide_1": "Sadzonka zamyka linię? Zakwita tam, gdzie ją położysz.",
     "demo_slide_2": "Nie zamyka? Zjeżdża po lodzie, aż na coś trafi.",
@@ -300,13 +309,13 @@
     "novelty_bees_name": "Pszczoły",
     "novelty_bees": "Gdy w rabacie zakwitną cztery takie same kwiaty, pszczoły lecą do takich kwiatów na całej grządce i one też zakwitają.",
     "novelty_harvest_name": "Zbiór",
-    "novelty_harvest": "Gdy jednym ruchem zakwitną rząd i kolumna, zbierasz też plony wokół ich skrzyżowania (3 × 3).",
-    "novelty_clump_name": "Kępa",
-    "novelty_clump": "Gdy zakwitnie rabata, zakwita też kępa co najmniej trzech takich samych kwiatów, która jej dotyka.",
+    "novelty_harvest": "Gdy jednym ruchem zakwitną rząd i kolumna, koszyk zbiera też kwiaty z pól wokół ich skrzyżowania.",
+    "novelty_hedgehog_name": "Jeż",
+    "novelty_hedgehog": "Gdy zakwitnie rabata, jeż zbiera trzy pierwsze kwiaty od lewej ze swojego rzędu i przechodzi do następnego.",
+    "novelty_rake_name": "Grabie",
+    "novelty_rake": "Gdy zakwitnie rząd, grabie zsuwają kwiaty z rzędów obok w lewo.",
     "novelty_slide_name": "Ślizg",
     "novelty_slide": "Sadzonka, która nie zamyka linii, zjeżdża po lodzie w stronę strzałek, aż na coś trafi.",
-    "novelty_aurora_name": "Zorza",
-    "novelty_aurora": "Gdy zakwitnie rabata, zorza odbija ją na drugiej połowie ogrodu: zakwita też linia naprzeciwko.",
     "novelty_two_head": "Dwie zasady naraz",
     "goal_both": "Ożyw {n} {w} i zbierz bukiet: {list}",
     "novelty_back": "Wraca {r}",
@@ -353,7 +362,7 @@
        "poppy": "dalii",
        "sun": "chryzantem",
        "leaf": "rudbekii",
-       "drop": "asterów",
+       "drop": "astrów",
        "berry": "zawilców"
       },
       "colors_gen_one": {
@@ -409,6 +418,10 @@
     "game.rule-demo-fall-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 16, "seed": 1116, "ruleDemo": "fall", "ruleDemoStart": true},
     "game.rule-demo-harvest": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 41, "seed": 1141, "ruleDemo": "harvest"},
     "game.rule-demo-harvest-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 41, "seed": 1141, "ruleDemo": "harvest", "ruleDemoStart": true},
+    "game.rule-demo-hedgehog": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "ruleDemo": "hedgehog"},
+    "game.rule-demo-hedgehog-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "ruleDemo": "hedgehog", "ruleDemoStart": true},
+    "game.rule-demo-rake": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "ruleDemo": "rake"},
+    "game.rule-demo-rake-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "ruleDemo": "rake", "ruleDemoStart": true},
     "game.rule-demo-slide": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "ruleDemo": "slide"},
     "game.rule-demo-slide-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "ruleDemo": "slide", "ruleDemoStart": true},
     "game.level-36-pause": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 36, "seed": 1136, "overlay": "pause"},
@@ -4406,7 +4419,7 @@
       "..b.b...",
       "..bxx...",
       "...xxb..",
-      "..Bb.b..",
+      "...b.b..",
       "........",
       "slds...p"
      ],
@@ -4441,7 +4454,7 @@
       "..b.b...",
       "..bxx...",
       "...xxb..",
-      "..Bb.b..",
+      "...b.b..",
       "........",
       "slds...p"
      ],
@@ -4619,82 +4632,13 @@
       "col": 3
      }
     },
-    "game.level-51": {
-     "screen": "game",
-     "mode": "level",
-     "records": {
-      "daily": 298
-     },
-     "cans": 0,
-     "level": 51,
-     "seed": 1151,
-     "board": [
-      "........",
-      "........",
-      "..b.....",
-      ".bb...d.",
-      "slp...ds",
-      "....bb..",
-      "....b.l.",
-      "........"
-     ],
-     "tray": [
-      {
-       "shape": "line3-h",
-       "color": "sun"
-      },
-      {
-       "shape": "square2",
-       "color": "sun"
-      },
-      {
-       "shape": "l4-a",
-       "color": "drop"
-      }
-     ],
-     "placed": 6
-    },
-    "game.level-51-clump": {
-     "screen": "game",
-     "mode": "level",
-     "records": {
-      "daily": 298
-     },
-     "cans": 0,
-     "level": 51,
-     "seed": 1151,
-     "board": [
-      "........",
-      "........",
-      "..b.....",
-      ".bb...d.",
-      "slp...ds",
-      "....bb..",
-      "....b.l.",
-      "........"
-     ],
-     "tray": [
-      {
-       "shape": "line3-h",
-       "color": "sun"
-      },
-      {
-       "shape": "square2",
-       "color": "sun"
-      },
-      {
-       "shape": "l4-a",
-       "color": "drop"
-      }
-     ],
-     "placed": 6,
-     "replay": true,
-     "move": {
-      "slot": 0,
-      "row": 4,
-      "col": 3
-     }
-    },
+    "game.level-46": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "board": ["s..s.s..", ".s.s..s.", "s..s.s..", "........", "........", "pld..bpl", "........", "........"], "hedgehog": 0, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "l4-a", "color": "drop"}, {"shape": "corner3-br", "color": "sun"}]},
+    "game.level-46-row-3": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "board": [".....s..", ".s.s..s.", "s..s.s..", "...b....", "..pl....", "pld..bpl", "....d...", "........"], "hedgehog": 2, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "l4-a", "color": "drop"}, {"shape": "corner3-br", "color": "sun"}], "placed": 6, "got": {"green": 0, "colors": {"sun": 3}}},
+    "game.level-46-hedgehog": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "board": ["s..s.s..", ".s.s..s.", "s..s.s..", "........", "........", "pld..bpl", "........", "........"], "hedgehog": 0, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "l4-a", "color": "drop"}, {"shape": "corner3-br", "color": "sun"}], "replay": true, "move": {"slot": 0, "row": 5, "col": 3}},
+    "game.level-51-rake": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "board": ["........", "........", "........", ".p.b..d.", "sld..bpl", ".b..s.l.", "........", "........"], "tray": [{"shape": "line2-h", "color": "drop"}, {"shape": "line4-h", "color": "sun"}, {"shape": "l4-a", "color": "berry"}], "replay": true, "move": {"slot": 0, "row": 4, "col": 3}},
+    "game.level-56": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 56, "seed": 1156, "board": ["...p....", "...s....", ".slbl.d.", "pls..dbs", "..l.lsp.", "...l....", "...b....", "...d...."], "tray": [{"shape": "corner3-tl", "color": "drop"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}]},
+    "game.level-56-two": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 56, "seed": 1156, "board": ["...p....", "...s....", ".slbl.d.", "pls..dbs", "..l.lsp.", "...l....", "...b....", "...d...."], "tray": [{"shape": "corner3-tl", "color": "drop"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "replay": true, "move": {"slot": 0, "row": 3, "col": 3}},
+    "game.level-51": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "board": ["........", "........", "........", ".p.b..d.", "sld..bpl", ".b..s.l.", "........", "........"], "tray": [{"shape": "line2-h", "color": "drop"}, {"shape": "line4-h", "color": "sun"}, {"shape": "l4-a", "color": "berry"}]},
     "game.level-61": {
      "screen": "game",
      "mode": "level",
@@ -4846,47 +4790,6 @@
      ],
      "placed": 6
     },
-    "game.level-71-aurora": {
-     "screen": "game",
-     "mode": "level",
-     "records": {
-      "daily": 298
-     },
-     "cans": 0,
-     "level": 71,
-     "seed": 1171,
-     "board": [
-      "........",
-      "slpd...b",
-      "........",
-      ".s......",
-      ".....l..",
-      "........",
-      ".p..l.b.",
-      "........"
-     ],
-     "tray": [
-      {
-       "shape": "line3-h",
-       "color": "berry"
-      },
-      {
-       "shape": "square2",
-       "color": "sun"
-      },
-      {
-       "shape": "l4-a",
-       "color": "drop"
-      }
-     ],
-     "placed": 6,
-     "replay": true,
-     "move": {
-      "slot": 0,
-      "row": 1,
-      "col": 4
-     }
-    },
     "game.level-71-drag": {
      "screen": "game",
      "mode": "level",
@@ -5010,6 +4913,8 @@
      "seed": 1141,
      "goalCard": true
     },
+    "game.level-46-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "goalCard": true},
+    "game.level-56-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 56, "seed": 1156, "goalCard": true},
     "game.level-51-goal-card": {
      "screen": "game",
      "mode": "level",
@@ -5139,6 +5044,7 @@
     "restart": "Restart",
     "board_sr": "8×8 board, {n} of 64 cells filled",
     "board_sr_shape": "Board, {n} of {m} cells filled",
+    "board_hedgehog_sr": "The hedgehog is at row {n}",
     "tray_sr": "Seedlings to plant",
     "piece_sr": "Seedling: {n} {cells}, {color}",
     "piece_role": "draggable seedling",
@@ -5214,6 +5120,8 @@
     "demo_ring_still": "When a bed blooms, the water moves the flowers around the fountain by one tile.",
     "demo_bees_still": "When four matching flowers bloom in one bed, every matching flower in the garden blooms too.",
     "demo_harvest_still": "When a row and a column bloom together, the basket also picks the flowers around their crossing.",
+    "demo_hedgehog_still": "When a bed blooms, the hedgehog picks the first three flowers from the left in its row and moves on to the next.",
+    "demo_rake_still": "When a row blooms, rakes pull the flowers in the rows next to it left, to the edge.",
     "demo_frame_before": "Before",
     "demo_frame_after": "After",
     "demo_swirl_1": "Fill a row and the bed blooms.",
@@ -5234,6 +5142,12 @@
     "demo_harvest_1": "Fill a row and a column at once.",
     "demo_harvest_2": "The basket also picks the flowers around the crossing.",
     "demo_harvest_3": "One move, more flowers.",
+    "demo_hedgehog_1": "The hedgehog stands at one row. Fill any row or column.",
+    "demo_hedgehog_2": "The hedgehog picks the first three flowers from the left in its row.",
+    "demo_hedgehog_3": "Then it moves on to the next row.",
+    "demo_rake_1": "Fill a row and the bed blooms.",
+    "demo_rake_2": "Rakes pull the flowers in the rows next to it left, to the edge.",
+    "demo_rake_3": "The gaps close and there is room for big seedlings.",
     "demo_slide_still": "A seedling that does not fill a line slides on the ice until it hits something.",
     "demo_slide_1": "Does the seedling fill a line? It blooms where you put it.",
     "demo_slide_2": "If not, it slides on the ice until it hits something.",
@@ -5385,13 +5299,13 @@
     "novelty_bees_name": "Bees",
     "novelty_bees": "When four matching flowers bloom in one bed, bees fly to every matching flower in the garden. Those bloom too.",
     "novelty_harvest_name": "Harvest",
-    "novelty_harvest": "When one move makes a row and a column bloom, you also harvest the 3 × 3 around where they cross.",
-    "novelty_clump_name": "Clump",
-    "novelty_clump": "When a bed blooms, a clump of three or more matching flowers touching it blooms too.",
+    "novelty_harvest": "When one move makes a row and a column bloom, the basket also picks the flowers around where they cross.",
+    "novelty_hedgehog_name": "Hedgehog",
+    "novelty_hedgehog": "When a bed blooms, the hedgehog picks the first three flowers from the left in its row and moves on to the next.",
+    "novelty_rake_name": "Rakes",
+    "novelty_rake": "When a row blooms, rakes pull the flowers in the rows next to it to the left.",
     "novelty_slide_name": "Slide",
     "novelty_slide": "A seedling that does not fill a line slides on the ice towards the arrows until it hits something.",
-    "novelty_aurora_name": "Aurora",
-    "novelty_aurora": "When a bed blooms, the aurora mirrors it on the other half of the garden: the opposite line blooms too.",
     "novelty_two_head": "Two rules at once",
     "goal_both": "Revive {n} {w} and pick a bouquet: {list}",
     "novelty_back": "{r} is back",
@@ -5494,6 +5408,10 @@
     "game.rule-demo-fall-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 16, "seed": 1116, "ruleDemo": "fall", "ruleDemoStart": true},
     "game.rule-demo-harvest": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 41, "seed": 1141, "ruleDemo": "harvest"},
     "game.rule-demo-harvest-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 41, "seed": 1141, "ruleDemo": "harvest", "ruleDemoStart": true},
+    "game.rule-demo-hedgehog": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "ruleDemo": "hedgehog"},
+    "game.rule-demo-hedgehog-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "ruleDemo": "hedgehog", "ruleDemoStart": true},
+    "game.rule-demo-rake": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "ruleDemo": "rake"},
+    "game.rule-demo-rake-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "ruleDemo": "rake", "ruleDemoStart": true},
     "game.rule-demo-slide": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "ruleDemo": "slide"},
     "game.rule-demo-slide-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "ruleDemo": "slide", "ruleDemoStart": true},
     "game.level-36-pause": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 36, "seed": 1136, "overlay": "pause"},
@@ -6120,6 +6038,8 @@
      "seed": 1141,
      "goalCard": true
     },
+    "game.level-46-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "goalCard": true},
+    "game.level-56-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 56, "seed": 1156, "goalCard": true},
     "game.level-51-goal-card": {
      "screen": "game",
      "mode": "level",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — sześć nowych zasad</title>
+<title>Bloomgrid — zasady z próbką dźwięku</title>
 <link rel="stylesheet" href="assets/bloomgrid.css?v=r121">
 <style>
 /* r11: jedna strona do oceny animacji i dźwięków zasad (poza manifestem). Ruch gra ramka prototypu; na znak `bg-rule` strona gra próbkę zasady. */
@@ -25,7 +25,7 @@ body{margin:0;background:#E9E2CF;font-family:var(--font);color:var(--ink)}
 </head>
 <body>
 <main class="zs">
-  <h1>Sześć nowych zasad</h1>
+  <h1>Zasady z próbką dźwięku</h1>
   <div class="zs-tabs" role="group" aria-label="Zasada"></div>
   <p id="text" aria-live="polite">Włącz dźwięk i wybierz zasadę. Ruch zagra się sam.</p>
   <button type="button" id="again" hidden>Pokaż jeszcze raz</button>
@@ -36,10 +36,8 @@ body{margin:0;background:#E9E2CF;font-family:var(--font);color:var(--ink)}
   var RULES = [
     ['spread', 'Rozsiew', 'game.level-21-spread', 'Gdy zakwitnie rabata, kwiaty się rozsiewają: puste pole między dwoma takimi samymi kwiatami dostaje taki sam kwiat.'],
     ['ring', 'Krąg', 'game.level-31-ring', 'Gdy zakwitnie rabata, woda fontanny przesuwa wszystko w kręgu o jedno pole, zgodnie ze wskazówkami zegara.'],
-    ['harvest', 'Zbiór', 'game.level-41-harvest', 'Gdy rząd i kolumna zakwitną razem, do koszyka trafia cały kwadrat wokół ich skrzyżowania.'],
-    ['clump', 'Kępa', 'game.level-51-clump', 'Gdy zakwitnie rabata, zakwita też kępa co najmniej trzech takich samych kwiatów, która jej dotyka.'],
-    ['slide', 'Ślizg', 'game.level-61-slide', 'Na lodzie sadzonka sunie w stronę strzałek, aż na coś trafi.'],
-    ['aurora', 'Zorza', 'game.level-71-aurora', 'Gdy zakwitnie rabata, zorza odbija ją na drugiej połowie ogrodu: zakwita też linia naprzeciwko.']];
+    ['harvest', 'Zbiór', 'game.level-41-harvest', 'Gdy jednym ruchem zakwitną rząd i kolumna, koszyk zbiera też kwiaty z pól wokół ich skrzyżowania.'],
+    ['slide', 'Ślizg', 'game.level-61-slide', 'Na lodzie sadzonka sunie w stronę strzałek, aż na coś trafi.']];
   var ctx = null, sound = {}, now = null;
   var tabs = document.querySelector('.zs-tabs'), text = document.getElementById('text'), again = document.getElementById('again'), stage = document.querySelector('.zs-stage'), frame = stage.querySelector('iframe');
   /* Kadr: plansza z celem nad nią; reszta ekranu telefonu nie jest tu potrzebna. */

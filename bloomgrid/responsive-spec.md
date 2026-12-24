@@ -1,11 +1,20 @@
 # Bloomgrid r9 — specyfikacja responsywności i ruchu
 
+## r13 „Złoty Sad” (Reprezentant 2026-12-24)
+
+- **Jeż przy planszy** (`component.hedgehog-mark`): krążek ma do 1,05 pola, wchodzi na pierwsze istniejące pole rzędu na 0,34 pola i jest wyśrodkowany na rzędzie. Telefon w pionie: rama + odstęp + 16 px marginesu + 0,34 pola. Tablet, telefon w poziomie i Mac: 1,05 pola. W pokazie 1,1 pola. Rozmiar i położenie planszy bez zmian. `pointer-events: none`.
+- **Znak rzędu Jeża:** warstwa tła pola `rgb(255 186 84 / .16)` we wszystkich istniejących polach rzędu, na każdym oknie tak samo. Podświetlenie linii przy przeciąganiu leży nad nim i ma obrys, znak obrysu nie ma. Przejście do następnego rzędu trwa tyle, co powrót Jeża (700 ms); reduced-motion: przezroczystość 150 ms.
+- **Czas Jeża:** rozgląda się 400 ms, do kwiatu 160 ms + 90 ms na pole (najwyżej 520), przy kwiecie 220, postój 200, powrót przy następny rząd 700 ms.
+- **Czas Grabi:** pojawienie i postój 500 ms, zsunięcie 1000 ms, zniknięcie 250 ms.
+- reduced-motion: przenikanie 150 ms; Jeż od razu stoi przy następnym rzędzie, grabie się nie pokazują.
+
 ## r11 „Nowe krainy: sześć zasad i koniec podróży” (Reprezentant Q-R11-1…6, 2026-12-23)
 
 - **Karta z dwiema zasadami:** w pionie i na Macu jedna pod drugą; telefon w poziomie obok siebie.
 - **Telefon w poziomie, karta celu:** przycisk domu stoi w lewym górnym rogu okna, żeby nie zasłaniał obrazka zasady.
+- **Ogrodnik na mapie ekranu startowego** (`component.journey-map`): skala 0,85, mniejsza tam, gdzie postój leży bliżej górnej krawędzi mapy niż wysokość postaci: `min(0,85; (postój − 2 px) / 92)`, nie mniej niż 0,36.
 - **Koniec podróży:** telefon w poziomie i Mac: karta po lewej, altana i ogrodnik widoczne po prawej; podpisy krain ≥ 11,5 px.
-- **Czasy zasad:** lot nasion 420 ms i wyrastanie 400 ms; Krąg 620 ms; Zbiór 700 ms; Kępa 380 ms i Zorza 420 ms przed rozkwitem; Ślizg: postój 160 ms, potem 75 ms na pole, razem najwyżej 860 ms; postój między zasadami 300 ms.
+- **Czasy zasad:** lot nasion 420 ms i wyrastanie 400 ms; Krąg 620 ms; Zbiór 700 ms; Ślizg: postój 160 ms, potem 75 ms na pole, razem najwyżej 860 ms; postój między zasadami 300 ms.
 - reduced-motion: każda zasada to przenikanie 150 ms, Ślizg bez ruchu.
 
 ## r10.8 „Sadzonka rośnie w całości” (Tomasz 2026-12-23 „wersja B”)

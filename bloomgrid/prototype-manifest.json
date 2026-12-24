@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r12.3.1",
+  "revision_id": "r13",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -363,6 +363,22 @@
       "fixture_id": "default"
     },
     {
+      "state_id": "game.rule-demo-hedgehog",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-hedgehog-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-rake",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-rake-start",
+      "fixture_id": "default"
+    },
+    {
       "state_id": "game.rule-demo-slide",
       "fixture_id": "default"
     },
@@ -412,6 +428,22 @@
     },
     {
       "state_id": "game.rule-demo-harvest-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-hedgehog.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-hedgehog-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-rake.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-rake-start.en",
       "fixture_id": "english"
     },
     {
@@ -862,7 +894,15 @@
       "fixture_id": "default"
     },
     {
+      "state_id": "game.level-46-goal-card",
+      "fixture_id": "default"
+    },
+    {
       "state_id": "game.level-51-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-56-goal-card",
       "fixture_id": "default"
     },
     {
@@ -930,11 +970,31 @@
       "fixture_id": "default"
     },
     {
+      "state_id": "game.level-46",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-46-row-3",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-46-hedgehog",
+      "fixture_id": "default"
+    },
+    {
       "state_id": "game.level-51",
       "fixture_id": "default"
     },
     {
-      "state_id": "game.level-51-clump",
+      "state_id": "game.level-51-rake",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-56",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-56-two",
       "fixture_id": "default"
     },
     {
@@ -951,10 +1011,6 @@
     },
     {
       "state_id": "game.level-71",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.level-71-aurora",
       "fixture_id": "default"
     },
     {
@@ -1006,7 +1062,15 @@
       "fixture_id": "english"
     },
     {
+      "state_id": "game.level-46-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
       "state_id": "game.level-51-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-56-goal-card.en",
       "fixture_id": "english"
     },
     {

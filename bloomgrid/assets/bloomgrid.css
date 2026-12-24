@@ -80,7 +80,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 
 /* component.board-cell (także pola klocka) */
 /* Puste pole: wgłębienie w ziemi z obrazu, przyciemnione do 62% (warstwa 38% czerni), żeby każde lico klocka miało ≥ 3:1 (Q99). */
-.bg-cell{position:relative;width:var(--cell);height:var(--cell);border-radius:20%;background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
+.bg-cell{position:relative;width:var(--cell);height:var(--cell);border-radius:20%;background:var(--hoglight),linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
 /* Pole zajęte: kafel z kwiatem (obraz), symbol koloru jest częścią obrazu (R-1.9, Q103). Narożniki kafla są przezroczyste. */
 .bg-cell[data-color=poppy]{--c:var(--c-poppy)}
 .bg-cell[data-color=sun]{--c:var(--c-sun)}
@@ -89,7 +89,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-cell[data-color=berry]{--c:var(--c-berry)}
 /* Podgląd położenia (R-1.4): r10.5 (Reprezentant, Q-N4-62) — kwiat gatunku (--flower, jak w trójce i przy przeciąganiu) w kolorze kwiatu na ciemnym dnie pola,
    kształt jak dotąd: biały obrys 2 px i poświata (znak poza kolorem). Kafle tile-* nie są już nigdzie rysowane. */
-.bg-cell[data-preview=place]{background:var(--flower) 50% 50%/90% 90% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%;box-shadow:inset 0 0 0 2px #fff,0 0 8px rgba(255,255,255,.4)}
+.bg-cell[data-preview=place]{background:var(--flower) 50% 50%/90% 90% no-repeat,var(--hoglight),linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%;box-shadow:inset 0 0 0 2px #fff,0 0 8px rgba(255,255,255,.4)}
 /* Linia do wyczyszczenia: jasna zasłona i podwójny obrys ciągły (jasny 2 px + ciemny 1 px) — widoczny na każdym kolorze. */
 .bg-cell[data-line=clear]::before,.bg-cell[data-line=bonus]::before{content:"";position:absolute;inset:0;border-radius:20%;z-index:1}
 .bg-cell[data-line=clear]::before{background:rgba(255,241,184,.22);box-shadow:inset 0 0 0 2px var(--hl),inset 0 0 0 3px var(--line-dark)}
@@ -125,8 +125,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-cell[data-color=drop],.bg-seedflower-img[data-color=drop]{--flower:url(img/flower-drop.webp);--flower-s:url(img/flower-drop-s.webp);--plant:url(img/plant-drop.webp);--plant-s:url(img/plant-drop-s.webp);--ring:rgba(60,130,245,.9);--hx:0.483;--hy:0.315;--hs:0.665}
 .bg-cell[data-color=berry],.bg-seedflower-img[data-color=berry]{--flower:url(img/flower-berry.webp);--flower-s:url(img/flower-berry-s.webp);--plant:url(img/plant-berry.webp);--plant-s:url(img/plant-berry-s.webp);--ring:rgba(240,140,180,.9);--hx:0.492;--hy:0.416;--hs:0.811}
 .bg-slot .bg-cell[data-color],.bg-small-tiles .bg-cell[data-color]{--flower:var(--flower-s);--plant:var(--plant-s)}
-.bg-cell[data-variant=filled]{background:var(--plant) 50% 50%/90% 90% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%;border-radius:20%;box-shadow:inset 0 0 0 calc(var(--cell,40px) * .05) var(--ring)}
-.bg-cell[data-variant=filled][data-ground=soil]{background:var(--plant) 50% 50%/90% 90% no-repeat,url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
+.bg-cell[data-variant=filled]{background:var(--plant) 50% 50%/90% 90% no-repeat,var(--hoglight),linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%;border-radius:20%;box-shadow:inset 0 0 0 calc(var(--cell,40px) * .05) var(--ring)}
+.bg-cell[data-variant=filled][data-ground=soil]{background:var(--plant) 50% 50%/90% 90% no-repeat,var(--hoglight),url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
 /* Kopie pól na warstwie efektów (rozkwit linii, Wir, Opadanie, Konewka): roślina z obwódką bez dna — pole pod kopią jest w tym czasie puste, więc dno widać spod spodu. */
 .fx-tile.bg-cell[data-variant=filled]{background:var(--plant) 50% 50%/90% 90% no-repeat}
 /* Pole kawałka (trójka, podniesiony, przeciągany, okazy): sam kwiat na 90% pola na ciemnym dnie pustego pola planszy z cienką obwódką w kolorze kwiatu, jak pole
@@ -1087,7 +1087,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
    wygląda jak zwykłe puste pole — bez darni. Próbki T-4 (a | b | c) zostają tylko na stronach próbek, które same ustawiają data-grass. */
 [data-grass=c]{--grass:url(levels/grass-c.svg?v=r98)}
 .bg-surface[data-grass=a],[data-grass=a]{--grass:url(levels/grass-a.svg)}
-.bg-cell[data-ground=soil][data-variant=empty]{background:url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
+.bg-cell[data-ground=soil][data-variant=empty]{background:var(--hoglight),url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
 [data-grass] .bg-cell[data-ground=grass][data-variant=empty]{background:var(--grass) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
 /* Próbka B: zazielenione pole odsłania fragment malowanej mapy ogrodu (raster istniejącej mapy), jedno wspólne płótno pod całą planszą. */
 .bg-surface[data-grass=b] .bg-cell[data-ground=grass][data-variant=empty]{
@@ -1452,7 +1452,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-nov-art.is-swirl{background:radial-gradient(circle at 38% 30%,#8FE0F5 0%,#3DA9D3 42%,#1D6E98 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(8,50,80,.45)}
 .bg-nov-art.is-fall{background:radial-gradient(circle at 50% 25%,#7A5A3E 0%,#4A2F1C 55%,#2C1A0E 100%);box-shadow:inset 0 2px 3px rgba(255,235,200,.35),inset 0 -3px 5px rgba(0,0,0,.45)}
 
-/* ===== r11: zasady krain 2–4 (Rozsiew, Krąg, Zbiór, Kępa, Ślizg, Zorza) ===== */
+/* ===== r11: zasady krain 2–4 (Rozsiew, Krąg, Zbiór, Ślizg) ===== */
 .bg-rulelayer{position:absolute;inset:0;pointer-events:none}
 .bg-basin{position:absolute;border-radius:12px;background:radial-gradient(circle,#4A2A17 0%,#2E180C 100%)}
 .bg-basin img{position:absolute;inset:-2%;width:104%;height:104%;filter:drop-shadow(0 3px 4px rgba(20,8,0,.55))}
@@ -1463,12 +1463,9 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-current.is-ice{background:#F4FCFF}
 .bg-board[data-rules~=slide] .bg-cell[data-variant=empty]:not([data-ground=soil]):not([data-preview]){background:url(img/cell-ice.webp) center/100% 100%;box-shadow:none}
 /* Podgląd na ziemi: reguła pustego pola z ziemią zakrywała kwiat podglądu. */
-.bg-cell[data-ground=soil][data-variant=empty][data-preview=place]{background:var(--flower) 50% 50%/90% 90% no-repeat,url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
+.bg-cell[data-ground=soil][data-variant=empty][data-preview=place]{background:var(--flower) 50% 50%/90% 90% no-repeat,var(--hoglight),url(levels/soil.svg?v=r98) center/100% 100% no-repeat,linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url(img/cell-empty.webp) center/100% 100%}
 .fx-seedflower>i{display:block;width:100%;height:100%;transform:scale(1.15);background:var(--flower) center/90% 90% no-repeat}
 .bg-cell.is-slide-from{outline:2.5px dashed #1F5E93;outline-offset:-4px;border-radius:8px}
-/* Zorza w podglądzie: linia naprzeciwko, która też zakwitnie, leży w malowanej poświacie (jedna wstęga przez całą linię), bez ramek. */
-.bg-cell.is-aurora{box-shadow:0 0 12px 5px rgba(80,240,180,.5),0 0 22px 8px rgba(150,90,255,.35)!important}
-.bg-cell.is-aurora::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:screen;opacity:.8;background:linear-gradient(100deg,#1FA873,#46F2B0 22%,#2A7FB8 42%,#9A5BFF 62%,#46F2B0 84%,#1FA873);background-size:800% 800%;background-position:calc(var(--cx)*14.28%) calc(var(--cy)*14.28%)}
 .fx-seed{position:absolute;width:12px;height:12px;margin:-6px;border-radius:60% 40% 60% 40%;background:radial-gradient(circle at 35% 30%,#FFF6CF,#E3B04B 60%,#8A5A1C);box-shadow:0 0 8px 2px rgba(255,226,140,.75);animation:fx-seed ease-in-out forwards}
 @keyframes fx-seed{0%{transform:translate(0,0) scale(.4)}50%{transform:translate(calc(var(--dx) * .5),calc(var(--dy) * .5 + var(--up))) rotate(160deg) scale(1.15)}100%{transform:translate(var(--dx),var(--dy)) rotate(320deg) scale(.7)}}
 .fx-bee{position:absolute;z-index:31;pointer-events:none;animation:fx-bee var(--fly) cubic-bezier(.45,0,.3,1) var(--d) both,fx-bee-out .35s ease-in calc(var(--fly) + var(--d) + 60ms) forwards;filter:drop-shadow(0 3px 3px rgba(20,8,0,.45))}
@@ -1485,16 +1482,37 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 @keyframes fx-ripple{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
 .fx-harvest{position:absolute;border-radius:14px;border:3px solid #FFD977;background:radial-gradient(circle,rgba(255,224,130,.5),rgba(255,190,60,.12) 75%);box-shadow:0 0 18px 4px rgba(255,205,90,.7),inset 0 0 12px rgba(255,236,170,.6);animation:fx-harvest .9s ease-out forwards}
 @keyframes fx-harvest{0%{transform:scale(.3);opacity:0}35%{transform:scale(1);opacity:1}75%{opacity:1}100%{opacity:0}}
-.fx-clump{position:absolute;border-radius:10px;box-shadow:inset 0 0 0 3px #FFE08A,0 0 14px 3px rgba(255,214,100,.75);animation:fx-clump .44s ease-out forwards}
-@keyframes fx-clump{0%{opacity:0}40%,100%{opacity:1}}
-.bg-cell.fx-clump-pop{animation:fx-clump-pop .38s ease-in-out}
-@keyframes fx-clump-pop{50%{transform:scale(1.1)}}
-.fx-aurora{position:absolute;border-radius:14px;background:linear-gradient(90deg,rgba(80,240,190,.15),rgba(120,255,205,.85),rgba(150,190,255,.8),rgba(205,140,255,.65),rgba(80,240,190,.15));box-shadow:0 0 22px 8px rgba(110,240,205,.55);animation:fx-aurora ease-in-out forwards}
-.fx-aurora.is-col{background:linear-gradient(180deg,rgba(80,240,190,.15),rgba(120,255,205,.85),rgba(150,190,255,.8),rgba(205,140,255,.65),rgba(80,240,190,.15))}
-@keyframes fx-aurora{0%{transform:translate(0,0);opacity:0}15%{opacity:1}62%{transform:translate(var(--dx),var(--dy));opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 .fx-tile.fx-slide{z-index:3;animation:fx-slide linear both}
 @keyframes fx-slide{0%{transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.5,0,.9,.6)}80%{transform:translate(0,0)}90%{transform:translate(var(--bx),var(--by))}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){.bg-basin i{animation:none}}
+/* r13: znak rzędu Jeża — ciepłe światło na dnie pól jego rzędu, pod roślinami i ramkami, nad ziemią. To jedno pasmo na wysokości --hogy (rząd 0–7), a każde pole
+   pokazuje swój wycinek, więc pasmo zjeżdża razem z Jeżem. Poza planszą z Jeżem --hogy = -50 i światło leży poza polem. Pola spoza kształtu nie mają tła. */
+@property --hogy{syntax:"<number>";inherits:true;initial-value:-50}
+@property --hoga{syntax:"<number>";inherits:true;initial-value:1}
+.bg-cell{--hogtone:rgb(255 186 84 / calc(.16 * var(--hoga)));--hoglight:linear-gradient(var(--hogtone),var(--hogtone)) 0 calc((var(--hogy) - var(--cy,-99)) * (var(--cell,40px) + var(--gap,3px)))/100% 100% no-repeat}
+.bg-board{transition:--hogy var(--hogms,0ms) cubic-bezier(.45,0,.3,1)}
+.bg-board.is-hogfade{animation:bg-hogfade .15s linear}
+@keyframes bg-hogfade{from{--hoga:0}to{--hoga:1}}
+/* r13: Jeż przy swoim rzędzie (component.hedgehog-mark). Krążek zostaje przy brzegu i razem z Jeżem przechodzi do następnego rzędu; sam Jeż (i) chodzi po rzędzie. */
+.bg-hog{position:absolute;z-index:3;pointer-events:none;transition:left 0s,top 0s cubic-bezier(.45,0,.3,1)}
+.bg-hog b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 30%,#FFF9E6,#F6DFA6 70%,#E9C67C);box-shadow:0 0 0 1.5px #7A431B,0 2px 4px rgba(30,12,0,.55)}
+.bg-hog i{position:absolute;inset:0;display:block;transition:transform 0s cubic-bezier(.45,0,.3,1)}
+.bg-hog img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:contain;display:block}
+.bg-hog.is-out{z-index:6}
+.bg-hog.is-out img{filter:drop-shadow(0 2px 2px rgba(20,8,0,.45));animation:bg-hog-step .26s ease-in-out infinite alternate}
+.bg-hog.is-back i>img{scale:-1 1}
+.bg-hog.is-look img{animation:bg-hog-look .4s ease-in-out}
+.bg-hog.is-out.is-look img{animation:bg-hog-step .26s ease-in-out infinite alternate}
+@keyframes bg-hog-step{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-3%)}}
+@keyframes bg-hog-look{0%,100%{transform:scale(1)}45%{transform:scale(1.22) translateY(-6%)}}
+/* r13: Grabie leżą w poprzek trzech rzędów, zębami w lewo. */
+.fx-rake{position:absolute;z-index:5;animation:fx-rake-in calc(var(--show) * .5) ease-out both,fx-rake-go var(--go) cubic-bezier(.45,0,.3,1) var(--show) forwards,fx-rake-out var(--out) ease-in calc(var(--show) + var(--go)) forwards;filter:drop-shadow(0 4px 4px rgba(20,8,0,.5))}
+.fx-rake img{display:block;width:100%;height:100%;transform:rotate(90deg)}
+@keyframes fx-rake-in{0%{opacity:0;scale:.7}100%{opacity:1;scale:1}}
+@keyframes fx-rake-go{to{transform:translateX(var(--dx))}}
+@keyframes fx-rake-out{to{opacity:0}}
+.fx-tile.fx-raked{animation:fx-raked cubic-bezier(.45,0,.3,1) forwards}
+@keyframes fx-raked{to{transform:translateX(var(--dx))}}
 .fx-basket{position:absolute;z-index:3;animation:fx-basket 1.24s ease-out both;filter:drop-shadow(0 4px 5px rgba(20,8,0,.6))}
 .fx-basket img{width:100%;height:100%;display:block}
 @keyframes fx-basket{0%{transform:scale(.2);opacity:0}18%{transform:scale(1.12);opacity:1}26%,56%{transform:scale(1)}66%{transform:scale(1.1,.94)}76%{transform:scale(1);opacity:1}100%{transform:translateY(-14%) scale(.9);opacity:0}}
@@ -1502,10 +1520,9 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 @keyframes fx-gather{0%{transform:translate(0,0) scale(1);opacity:1}45%{transform:translate(calc(var(--dx) * .5),calc(var(--dy) * .5 + var(--up))) scale(.8)}92%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.35);opacity:0}}
 .bg-nov-art img{position:absolute;filter:none}
 .bg-nov-basin{left:13px;top:13px;width:26px;height:26px}.bg-nov-basket{left:9px;top:15px;width:35px;height:35px}
-.bg-nov-art.is-spread,.bg-nov-art.is-clump,.bg-nov-art.is-harvest{background:radial-gradient(circle at 50% 25%,#7A5A3E 0%,#4A2F1C 55%,#2C1A0E 100%)}
+.bg-nov-art.is-spread,.bg-nov-art.is-harvest{background:radial-gradient(circle at 50% 25%,#7A5A3E 0%,#4A2F1C 55%,#2C1A0E 100%)}
 .bg-nov-art.is-ring{background:radial-gradient(circle at 38% 30%,#8FE0F5 0%,#3DA9D3 42%,#1D6E98 100%)}
 .bg-nov-art.is-slide{background:url(img/cell-ice.webp) center/100% 100%}
-.bg-nov-art.is-aurora{background:linear-gradient(180deg,#1B2B57,#2E4C86 50%,#1B2B57)}
 .bg-goalcard-new.is-two{display:block}
 .bg-goalcard-rule{display:flex;align-items:center;gap:12px;margin-top:8px}
 .bg-goalcard-rule>span{font-size:14px;line-height:1.28}
@@ -1565,8 +1582,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r11: karta z dwiema zasadami albo dwoma celami mieści się na najniższych telefonach: wiersze na pełną szerokość, w poziomie szersza karta i mniejsza ikona celu */
 .bg-goalcard-new.is-two span,.bg-goalcard-new.is-text span{text-wrap:wrap}
 .bg-phone .bg-goalcard:has(.is-two) .bg-goalcard-ic{width:56px;height:56px;margin-top:6px}
-[data-layout=landscape] .bg-goalcard:has(.is-text){width:min(620px,92%);max-width:none}
-[data-layout=landscape] .bg-goalcard:has(.is-two,.is-text) .bg-goalcard-ic{width:34px;height:34px;margin-top:2px;margin-bottom:2px}
+[data-layout=landscape] .bg-goalcard:has(.is-text,.bg-goalcard-new~.bg-goalcard-rules){width:min(620px,92%);max-width:none}
+[data-layout=landscape] .bg-goalcard:has(.is-two,.is-text,.bg-goalcard-new~.bg-goalcard-rules) .bg-goalcard-ic{width:34px;height:34px;margin-top:2px;margin-bottom:2px}
 
 /* r12: component.rule-demo — pokaz zasady wzorem samouczka Konewki. */
 .bg-demo-title{display:inline-flex;align-items:center;gap:10px}

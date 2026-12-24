@@ -1,5 +1,25 @@
 # Changelog
 
+## r13 „Złoty Sad” (2026-12-24)
+
+- Rewizja bazowa: `r12.3.1`. Rewizja docelowa: `r13`. Wejście: Tomasz 2026-12-24 („wszystkie nowe zasady mi się podobają”), reguły i teksty według Reprezentanta (S1–S11).
+- **Większy Jeż** (Tomasz 2026-12-24: „Gil i sniezna kula na pokazie … sa za male, tak samo inne elementy jak slonce, reszta ok”): 25 → ok. 39 px na telefonie, w pokazie 1,1 pola. Reguły, ruch i ID bez zmian.
+- **Poziomy 21–38 jak w grze (BLG-217):** cele, plansze i worki z pliku poziomów gry; poziom 31 bez cegły. Karta „Wraca …” ma pod spodem znak drugiej zasady (poziom 38), a na telefonie w poziomie układ karty 27. Pauza pod kartą celu jest nieaktywna, a stała klatka po ruchu pokazuje licznik i worek po ruchu.
+- **component.journey-map:** cały ogrodnik mieści się w oknie mapy na każdym poziomie. Czwarty ogród krainy leży przy górnej krawędzi mapy, więc tam ogrodnik maleje (dotąd krawędź ucinała mu głowę). Kadry i miejsca bez zmian.
+- **Usunięte Kępa i Zorza**: reguły, ruch, teksty, ikony, próbki dźwięku i podgląd linii naprzeciwko. Stany poziomu 71 zostają bez zasady do rewizji zimy. Ogród „Zorzowy ogród” i zorza na końcu podróży bez zmian.
+- **Jeż** (`hedgehog`, poziom 46): stoi przy jednym rzędzie, po rabacie zbiera trzy pierwsze kwiaty od lewej i przechodzi do następnego rzędu; z ostatniego wraca do pierwszego. Rząd Jeża należy do próby (`state.hedgehog`).
+- **component.hedgehog-mark** (`BG.hedgehogMark`, `element.game.hedgehog`): Jeż na jasnym krążku przy lewym brzegu rzędu, ten sam na planszy i w pokazie. Na telefonie w pionie krążek ma 25 px (rama i margines), w poziomie i na Macu do 44 px. Kończy się przed pierwszym polem i nie przyjmuje dotyku. Opis planszy dla czytnika mówi „Jeż stoi przy rzędzie 3”.
+- **Znak rzędu Jeża** (część `component.hedgehog-mark`): ciepłe, stałe światło na dnie pól jego rzędu, pod roślinami i ramkami, nad ziemią; pól poza kształtem nie rozjaśnia. Ten sam na planszy, w pokazie i w klatkach „Przed” i „Po”. Przechodzi razem z Jeżem, przy ograniczeniu ruchu zmianą przezroczystości.
+- **Teksty pokazu Jeża**: drugi podpis „Jeż zbiera trzy pierwsze kwiaty od lewej ze swojego rzędu.”, a klatki „Przed” i „Po” mają zdanie karty (pl i en).
+- **Grabie** (`rake`, poziom 51): po zakwitnięciu rzędu kwiaty z rzędów nad nim i pod nim zsuwają się w lewo, do krawędzi albo przeszkody. Grabie leżą zębami w lewo i pchają kwiaty; w pomyśle z r12 stały pionowo.
+- **Zbiór**: koszyk bierze tylko pola spoza zakwitłych linii, bez kroku, gdy nic by nie zmienił; Kamień dostaje najwyżej jedno uderzenie w ogniwie. Licznik celu dolicza kwiaty z koszyka w chwili, gdy je zbiera (dotąd dopiero po następnym ruchu). Poziom 41 ma kwiaty i ziemię na czterech polach po skosie, stałą pierwszą trójkę z narożnikiem i cel 24 (wstępny), równy liczbie pól ziemi. Pierwszy ruch narożnikiem ożywia 19 pól, a pięć zostaje w małym krzyżu w prawym dolnym rogu.
+- Kolejność zasad: Zbiór → Pszczoły → Jeż → Wir → Rozsiew → Krąg → Grabie → Opadanie.
+- Pokazy Jeża i Grabi przechodzą z pomysłów do zasad gry; krok liczy reguła gry. „Jak działają Grabie” / „How Rakes work”.
+- Samouczek Konewki ma płatki krainy, jak plansza (S-2, `can-tutorial-petals-until-prototype-update`).
+- Nowe stany: `game.level-46`, `game.level-46-row-3`, `game.level-46-hedgehog`, `game.level-51-rake`, `game.level-56`, `game.level-56-two`, `game.level-46-goal-card`, `game.level-56-goal-card`, `game.rule-demo-hedgehog`, `game.rule-demo-rake` (pokazy także `-start`; karty i pokazy także `.en`). Usunięte: `game.level-51-clump`, `game.level-71-aurora`. Znaczenie zmieniają `game.level-51`, `game.level-51-goal-card`, `game.level-71-goal-card` (oraz `.en`), `game.level-71-drag` i `game.level-41-goal-card` (oraz `.en`).
+- Teksty celu krainy Złoty Sad: „astrów” zamiast „asterów” (Reprezentant 2026-12-24).
+- Nowe grafiki `rule-icon-hedgehog` i `rule-icon-rake` (prompty i pochodzenie w `assets/`). Dźwięków Jeża i Grabi jeszcze nie ma. Znacznik wersji plików `?v=r1231` → `?v=r13`.
+
 ## r12.3.1 „Jak działają Pszczoły” (2026-12-24)
 
 - Rewizja bazowa: `r12.3`. Rewizja docelowa: `r12.3.1`. Wejście: błąd gramatyczny „Jak działa Pszczoły”.

@@ -1,0 +1,35 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Square game icon (a small illustrated scene that fills the WHOLE square picture edge to edge, no border, no frame, no white margin) for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges. Very simple bold shapes, only a few large objects, readable at 52 by 52 pixels. Movement is shown by the scene itself, never by arrows. No arrows, no text, no letters, no numbers, no symbols, no watermark.\n\nScene: warm autumn garden with dark soil, one big wooden rake with a wide fan of golden wooden teeth (exactly the rake from the reference image) lying low across the picture and sweeping a red dahlia, a golden rudbeckia and a pink anemone into a tight neat group at the left edge of the picture, soft raked lines in the soil and a gentle dust trail on the right showing where the flowers slid from, warm golden light.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-sad/ikony/rule-icon-rake.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/rule-icon-harvest.webp",
+      "sha256": "c09dc15752801f131cfd00d00cebb3ad605c26d9afcac6632bbc4a0573c36ab8"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/rule-icon-bees.webp",
+      "sha256": "d837138cc14ceebe7ab795ce88d763a9fa9ec0b6990d48c7ddfeda31042b1ee4"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/idea-rake.webp",
+      "sha256": "4b3a026556b18d4c739a17b3cb3221f22c5ab9a837fec591777aa2346fee4fa9"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 24.81,
+  "cost_usd": 0.14151,
+  "at": "2026-12-24T08:21:19+01:00",
+  "images": [
+    "tmp/tasks/draft-sad/ikony/rule-icon-rake-a.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-sad/ikony/rule-icon-rake-a.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

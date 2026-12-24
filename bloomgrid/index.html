@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r1231">
-<script src="assets/bloomgrid-rules.js?v=r1231"></script>
-<script src="assets/bloomgrid-ui.js?v=r1231"></script>
-<script src="assets/bloomgrid-levels.js?v=r1231"></script>
-<script src="assets/bloomgrid-demo.js?v=r1231"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r13">
+<script src="assets/bloomgrid-rules.js?v=r13"></script>
+<script src="assets/bloomgrid-ui.js?v=r13"></script>
+<script src="assets/bloomgrid-levels.js?v=r13"></script>
+<script src="assets/bloomgrid-demo.js?v=r13"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -391,6 +391,7 @@
       if (sc.got) ls.got = Object.assign({ green: ls.got.green, colors: {} }, sc.got);
       if (sc.placed) ls.bag.placed = sc.placed;
       if (sc.tray) ls.tray = sc.tray.slice();
+      if (sc.hedgehog != null) ls.hedgehog = sc.hedgehog; /* r13: rząd Jeża (0–7) */
       if (sc.score) ls.score = sc.score;
       if (sc.drops) ls.drops = sc.drops;
       if (ls.goal.kind === 'empty' && sc.emptyTotal) ls.goal.tiles = sc.emptyTotal;
@@ -927,7 +928,7 @@
     /* r9: stałe klatki poziomu (capture) i karta celu na starcie próby. */
     if (lvMode) {
       BG.shapeLayer(board, state.board);
-      BG.ruleLayer(board, BGRules.levelData(LVN)); /* r11 */
+      BG.ruleLayer(board, BGRules.levelData(LVN), state.hedgehog); /* r11; r13: Jeż przy rzędzie z próby */
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(LVN).garden.img, location.href).href + '")');
       /* r10.1 (Q-N4-55): bez stałej zielonej obwódki świeżo ożywionych pól — zielony poblask tylko w animacji, stan stały = zwykłe pole. */
       if (sc.levelEnd === 'done') goalApi.done();
@@ -970,7 +971,7 @@
     }
     /* r8.6: stan przycisku pauzy z gry (game.locked), kroku i panelu końca oraz stałej klatki sceny przejścia poziomu; w user_preview
        sprawdzany co 100 ms, dopóki ekran gry jest w dokumencie; w mode=capture raz, przed gotowością (DOM bez zmian po gotowości). */
-    function syncPause() { BG.iconButtonDisabled(pauseBtn, ended || game.locked || (!!sc.scene && !ctx.nav.live)); }
+    function syncPause() { BG.iconButtonDisabled(pauseBtn, ended || game.locked || (!!goalCardEl && overlay === goalCardEl) || (!!sc.scene && !ctx.nav.live)); }
     if (ctx.nav.live) { var pauseTimer = setInterval(function () { if (!screen.isConnected) { clearInterval(pauseTimer); return; } syncPause(); }, 100); }
     if (sc.noMoves) openNoMoves({ score: sc.score, record: Math.max(recordBefore, sc.score), newRecord: daily && sc.score > recordBefore, dailyInfo: 'until-midnight', drops: sc.drops || 0 }, ctx.nav.live);
     if (sc.alert === 'crash') {
@@ -979,6 +980,8 @@
       surface.append(crash);
     }
     syncPause();
+    /* Stała klatka po ruchu: licznik celu i worek po ruchu, jak w grze (BLG-217). */
+    if (goalApi && moveRes && !replay && (BGRules.levelData(LVN).rules || []).length) goalApi.set(BGRules.goalProgress(state), BGRules.seedsLeft(state), false);
     return {
       images: images,
       layout: function () { fitScore(); game.layout(); placeBag(); placeStep(); placeSave(); if (tutApi) tutApi.layout(); },

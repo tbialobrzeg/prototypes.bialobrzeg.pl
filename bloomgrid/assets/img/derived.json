@@ -1055,8 +1055,8 @@
    "key": false,
    "q": 88
   },
-  "rule-icon-clump.webp": {
-   "source": "rule-icon-clump",
+  "rule-icon-hedgehog.webp": {
+   "source": "rule-icon-hedgehog",
    "rect": [
     0,
     0,
@@ -1085,8 +1085,8 @@
    "key": false,
    "q": 88
   },
-  "rule-icon-aurora.webp": {
-   "source": "rule-icon-aurora",
+  "rule-icon-rake.webp": {
+   "source": "rule-icon-rake",
    "rect": [
     0,
     0,

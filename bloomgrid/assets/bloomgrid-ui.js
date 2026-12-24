@@ -264,12 +264,12 @@
         view.preview.lines.forEach(function (l) { l.cells.forEach(function (i) { if (line[i] !== 'bonus') line[i] = l.mono ? 'bonus' : 'clear'; }); });
       }
       (view.clearing || []).forEach(function (i) { clearing[i] = true; });
-      var ghost = {}, mirror = {}; /* r11: ślad chwycenia na lodzie, linia Zorzy */
-      if (view.preview) { (view.preview.ghost || []).forEach(function (i) { if (!place[i]) ghost[i] = true; }); (view.preview.mirror || []).forEach(function (l) { l.cells.forEach(function (i) { mirror[i] = true; }); }); }
+      var ghost = {}; /* r11: ślad chwycenia na lodzie */
+      if (view.preview) (view.preview.ghost || []).forEach(function (i) { if (!place[i]) ghost[i] = true; });
       var ground = view.ground || (api.groundRef ? api.groundRef() : null);
       cells.forEach(function (ce, i) {
         paintCell(ce, { color: place[i] ? null : board[i], previewColor: place[i] ? view.previewColor : null, preview: place[i] ? 'place' : null, line: line[i], clearing: clearing[i], ground: ground ? ground[i] : null });
-        ce.classList.toggle('is-slide-from', !!ghost[i]); ce.classList.toggle('is-aurora', !!mirror[i]);
+        ce.classList.toggle('is-slide-from', !!ghost[i]);
       });
       badges.replaceChildren();
       /* Korekta Q366 (Lider): plakietka „+500” tylko w podglądzie przeciągania (R-1.4); po ruchu premię pokazuje karta 3, nie plansza. */
@@ -283,8 +283,10 @@
       /* r9.9.5 (Reprezentant 2026-12-15, R-9.3): przeszkody (cegła, Kamień) liczą się jako zajęte; plansza w kształcie ma mianownik z liczby pól kształtu i nie mówi „8×8”. */
       var filled = board.filter(function (x) { return x && x !== 'void'; }).length;
       var existing = board.filter(function (x) { return x !== 'void'; }).length;
-      el.setAttribute('aria-label', existing === board.length ? BG.fmt(S.board_sr, { n: filled }) : BG.fmt(S.board_sr_shape, { n: filled, m: existing }));
+      api.label = existing === board.length ? BG.fmt(S.board_sr, { n: filled }) : BG.fmt(S.board_sr_shape, { n: filled, m: existing }); api.sr();
     };
+    /* r13: opis planszy mówi też, przy którym rzędzie stoi Jeż. */
+    api.sr = function () { el.setAttribute('aria-label', (api.label || '') + (api.hog ? '. ' + BG.fmt(S.board_hedgehog_sr, { n: api.hog.row + 1 }) : '')); };
     return api;
   };
 
@@ -293,8 +295,9 @@
   /* r11: nazwy kwiatów krainy w celach, brakach i opisach. */
   BG.landStrings = function (S, land) { var o = S.land_colors && S.land_colors[land]; return o ? Object.assign({}, S, o) : S; };
 
-  /* r11: stałe znaki zasady na planszy — misa fontanny i nurt kręgu (Krąg), strzałki lodu przy krawędzi i połysk (Ślizg), pas zorzy nad planszą. */
-  BG.ruleLayer = function (board, data) {
+  /* r11: stałe znaki zasady na planszy — misa fontanny i nurt kręgu (Krąg), strzałki lodu przy krawędzi i połysk (Ślizg), Jeż przy swoim rzędzie (r13).
+     hogRow — rząd Jeża z próby (0–7). */
+  BG.ruleLayer = function (board, data, hogRow) {
     var on = {}; ((data && data.rules) || []).forEach(function (r) { on[r.kind] = r; });
     board.el.setAttribute('data-rules', Object.keys(on).join(' '));
     var layer = h('div', { 'class': 'bg-rulelayer', 'aria-hidden': 'true' }), pitch = board.cellBox(1).x - board.cellBox(0).x, s = board.cellBox(0).s;
@@ -307,7 +310,31 @@
       for (var k = 0; k < 8; k++) { var q = board.cellBox(vert ? k : k * 8), edge = d === 'down' || d === 'right' ? (vert ? z.y : z.x) + s + (W - z.x - s) / 2 : (vert ? board.cellBox(0).y : board.cellBox(0).x) / 2;
         layer.append(h('span', { 'class': 'bg-current is-ice', style: { left: (vert ? q.x + s / 2 : edge) + 'px', top: (vert ? edge : q.y + s / 2) + 'px', '--a': ang + 'deg', '--sz': s * 0.36 + 'px' } })); } }
     board.el.insertBefore(layer, board.fx);
+    if (on.hedgehog) BG.hedgehogMark(board, hogRow || 0);
     return layer;
+  };
+  /* r13: component.hedgehog-mark — Jeż stoi przy lewym brzegu swojego rzędu na jasnym krążku (na planszy gry i w pokazie zasady). Krążek wchodzi na pierwsze pole
+     rzędu najwyżej na 34% pola; nie przyjmuje dotyku. Na telefonie zajmuje też ramę planszy i margines ekranu.
+     Znak rzędu to ciepłe światło na dnie pól tego rzędu (CSS --hogy), które przechodzi razem z Jeżem.
+     size — średnica krążka; row — rząd planszy; place(row) ustawia go od razu; walk(…) i home(…) prowadzą Jeża w kroku zasady (BG.fx.ruleSteps). */
+  /* Znak przy lewym brzegu rzędu (Jeż, słońce): prawie tak duży jak pole. Wchodzi na pierwsze pole najwyżej na edgeOver (34% pola), więc kwiat i ramka zostają czytelne. */
+  BG.edgeOver = function (board) { return Math.round(board.geo.cell * 0.34); };
+  BG.edgeSize = function (board) { var g = board.geo, room = g.wide || g.layout === 'landscape' || g.tablet ? g.cell : g.pad + g.gap + 16; return Math.round(Math.min(g.cell * 1.05, room + BG.edgeOver(board))); };
+  BG.hedgehogMark = function (board, row, size, id) {
+    var g = board.geo, d = size || BG.edgeSize(board), over = BG.edgeOver(board);
+    var face = h('i', { html: '<img src="assets/img/idea-hedgehog.webp" alt="">' });
+    var el = h('div', { 'class': 'bg-hog', 'data-component-id': 'component.hedgehog-mark', 'data-element-id': id || 'element.game.hedgehog', 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' } }, h('b', {}), face);
+    /* Pierwsze istniejące pole rzędu: w planszy o innym kształcie Jeż stoi przy jego brzegu, nie w pustce. */
+    function spot(r) { var c = 0; while (c < 7 && board.cells[r * 8 + c].getAttribute('data-variant') === 'void') c++; var b = board.cellBox(r * 8 + c); return { x: b.x - d + over, y: b.y + (b.s - d) / 2 }; }
+    var hog = { el: el, row: row, size: d, turn: 0 };
+    hog.place = function (r, ms) { var p = spot(r); hog.row = r; el.style.transitionDuration = (ms || 0) + 'ms'; el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; el.setAttribute('data-row', r + 1); board.el.style.setProperty('--hogms', (ms || 0) + 'ms'); board.el.style.setProperty('--hogy', r); board.sr(); };
+    hog.reset = function (r) { hog.turn++; el.classList.remove('is-out', 'is-back', 'is-look'); face.style.transitionDuration = '0ms'; face.style.transform = ''; hog.place(r); };
+    /* Jeż staje na polu i, urośnięty do wielkości kwiatu. */
+    hog.walk = function (i, ms) { var b = board.cellBox(i), p = spot(hog.row), k = b.s * 1.08 / d; el.classList.add('is-out'); face.style.transitionDuration = ms + 'ms'; face.style.transform = 'translate(' + (b.x + b.s / 2 - p.x - d / 2) + 'px,' + (b.y + b.s / 2 - p.y - d / 2) + 'px) scale(' + k + ')'; };
+    hog.home = function (r, ms) { el.classList.add('is-back'); face.style.transitionDuration = ms + 'ms'; face.style.transform = ''; hog.place(r, ms); };
+    hog.rest = function () { el.classList.remove('is-out', 'is-back', 'is-look'); };
+    board.hog = hog; board.el.append(el); hog.place(row);
+    return hog;
   };
 
   /* component.piece */
@@ -854,7 +881,7 @@
     '<g class="fx-root" stroke="#7A4A22" stroke-width="1.6"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
     '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
     '<path class="fx-rift" pathLength="1" stroke="#2A2622" stroke-width="2.6" d="M52 6l-6 18 9 10-12 16 8 12-7 14 5 14"/></svg>';
-  BG.MOTION = { /* r12.3 Pszczoły: lot z postojem na starcie, odstęp kolejnych pszczół i największe spóźnienie */ bees: 1100, beesStep: 40, beesStepMax: 240, /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10.2: wzrost sadzonki (Q-N4-67) */ growPlant: 1000, growLine: 400, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700, /* r11: zasady krain 2–4 (krok ≤ 1,2 s, Ślizg ≤ 350 ms) */ spreadFly: 420, spreadGrow: 400, ring: 620, harvest: 700, clumpGlow: 380, aurora: 420, slide: 860, stepGap: 300,
+  BG.MOTION = { /* r12.3 Pszczoły: lot z postojem na starcie, odstęp kolejnych pszczół i największe spóźnienie */ bees: 1100, beesStep: 40, beesStepMax: 240, /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10.2: wzrost sadzonki (Q-N4-67) */ growPlant: 1000, growLine: 400, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700, /* r11: zasady krain 2–4 (krok ≤ 1,2 s, Ślizg ≤ 350 ms) */ spreadFly: 420, spreadGrow: 400, ring: 620, harvest: 700, /* r13: Jeż — rozgląda się, idzie do kwiatu (160 ms + 90 ms na pole, najwyżej 520), zbiera, odpoczywa i przechodzi; Grabie — pokazują się, stoją i zsuwają */ hogLook: 400, hogStep: 160, hogCell: 90, hogStepMax: 520, hogPick: 220, hogRest: 200, hogHome: 700, rakeShow: 500, rake: 1000, rakeOut: 250, slide: 860, stepGap: 300,
     card: 2000, cardIn: 250, cardOut: 300, cardPraise: 350 };
   BG.fx = {
     reduced: function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); },
@@ -993,7 +1020,8 @@
     },
     /* r11 (Q-N4-100…105): kolejne kroki zasad poziomu; każdy zaczyna się od planszy `before` i kończy na `after`, między krokami postój 300 ms.
        Rozsiew: nasionka lecą z obu sąsiadów do luki i wyrasta sadzonka. Krąg: wszystko w kręgu płynie o jedno pole. Zbiór: złota ramka 3 × 3 nad
-       skrzyżowaniem, pola zakwitają falą od środka. Kępa: kępa świeci i zakwita. Zorza: pas światła idzie od linii do odbicia, które zakwita.
+       skrzyżowaniem, a kwiaty z pól po skosie wpadają do koszyka. Jeż: idzie po swoim rzędzie, zbiera do trzech kwiatów i wraca przy następny rząd.
+       Grabie: pokazują się przy prawym brzegu i zsuwają kwiaty rzędów obok w lewo.
        Ograniczenie ruchu: każdy krok to przenikanie 150 ms. */
     ruleSteps: function (board, steps, reduced, done) {
       var M = BG.MOTION, k = 0;
@@ -1022,6 +1050,7 @@
           st.at.forEach(function (c) { var b = board.cellBox(c); var e = add('fx-basket', { left: b.x + b.s / 2 - sz / 2 + 'px', top: b.y + b.s / 2 - sz / 2 + 'px', width: sz + 'px', height: sz + 'px' }, M.harvest + 560); e.innerHTML = '<img src="assets/img/rule-harvest-basket.webp" alt="">'; });
           setTimeout(function () {
             board.render(st.after, {});
+            document.dispatchEvent(new CustomEvent('bg-rule-bloom', { detail: st })); /* r13: licznik celu dolicza kwiaty i ziemię z koszyka */
             st.cleared.forEach(function (i) { var b = board.cellBox(i), to = st.at.map(function (c) { return board.cellBox(c); }).sort(function (u, v) { return Math.hypot(u.x - b.x, u.y - b.y) - Math.hypot(v.x - b.x, v.y - b.y); })[0], far = Math.round(Math.hypot(to.x - b.x, to.y - b.y) / b.s);
               tile('fx-gather', st.before[i], Object.assign(px(b), { '--dx': to.x - b.x + 'px', '--dy': to.y - b.y + b.s * 0.15 + 'px', '--up': -b.s * 0.7 + 'px', animationDelay: far * 60 + 'ms' }), 620 + far * 60); });
             if (st.crumbled.length) BG.fx.crumble(board, st.crumbled, function (i) { return st.before[i]; }, reduced);
@@ -1030,17 +1059,51 @@
           }, 320);
           return M.harvest + 480;
         },
-        clump: function (st) {
-          if (reduced) return bloomStep(st, 0);
-          st.groups.forEach(function (g) { g.forEach(function (i) { add('fx-clump', px(board.cellBox(i)), M.clumpGlow + 60); BG.fx.play(board.cells[i], 'fx-clump-pop', M.clumpGlow); }); });
-          return bloomStep(st, M.clumpGlow);
+        /* r13: Jeż rozgląda się, idzie do kolejnych kwiatów swojego rzędu (każdy zakwita, gdy do niego dojdzie), a potem wraca do brzegu już przy następnym rzędzie.
+           Licznik celu dolicza cały krok przy ostatnim kwiecie. Ruch przerwany nowym pokazem (hog.turn) niczego już nie zmienia. */
+        hedgehog: function (st) {
+          var hog = board.hog, mine;
+          if (reduced) { var ms = bloomStep(st, 0); hog.reset(st.next); BG.fx.fade(hog.el); BG.fx.play(board.el, 'is-hogfade', M.fade); return ms; }
+          hog.reset(st.row); mine = hog.turn;
+          function later(ms, fn) { setTimeout(function () { if (hog.turn === mine) fn(); }, ms); }
+          hog.el.classList.add('is-look');
+          var t = M.hogLook, cur = st.before.slice(), x0 = -1;
+          for (var c = 0; c < 8 && st.before[st.row * 8 + c] === 'void'; c++) x0 = c;
+          st.cleared.forEach(function (i, n) {
+            var ms = Math.min(M.hogStepMax, M.hogStep + M.hogCell * (i % 8 - x0)), last = n === st.cleared.length - 1; x0 = i % 8;
+            later(t, function () { hog.walk(i, ms); }); t += ms;
+            later(t, function () {
+              cur[i] = null; board.render(last ? st.after : cur, {});
+              if (last) document.dispatchEvent(new CustomEvent('bg-rule-bloom', { detail: st }));
+              BG.fx.bloom(board, [i], function () { return st.before[i]; }, false);
+              if (st.greened.indexOf(i) >= 0) BG.fx.green(board, [i], false);
+            }); t += M.hogPick;
+          });
+          if (!st.cleared.length) document.dispatchEvent(new CustomEvent('bg-rule-bloom', { detail: st }));
+          t += st.cleared.length ? M.hogRest : 0;
+          later(t, function () { hog.home(st.next, M.hogHome); }); t += M.hogHome;
+          later(t, hog.rest);
+          return t;
         },
-        aurora: function (st) {
-          if (reduced) return bloomStep(st, 0);
-          var W = board.geo.boardW, b0 = board.cellBox(0), last = board.cellBox(63), size = last.x + last.s - b0.x;
-          st.lines.forEach(function (l) { var a = board.cellBox(l.kind === 'row' ? l.from * 8 : l.from), z = board.cellBox(l.kind === 'row' ? l.index * 8 : l.index), row = l.kind === 'row';
-            add('fx-aurora is-' + l.kind, { left: a.x + 'px', top: a.y + 'px', width: (row ? size : a.s) + 'px', height: (row ? a.s : size) + 'px', '--dx': z.x - a.x + 'px', '--dy': z.y - a.y + 'px', animationDuration: M.aurora + 260 + 'ms' }, M.aurora + 300); });
-          return bloomStep(st, M.aurora);
+        /* r13: Grabie stają przy prawym brzegu nad zwolnionym rzędem i oboma rzędami obok, a potem jednym ruchem zsuwają kwiaty w lewo. */
+        rake: function (st) {
+          if (reduced) { board.render(st.after, {}); st.moves.forEach(function (m) { BG.fx.fade(board.cells[m.to]); }); return M.fade; }
+          var pitch = board.cellBox(1).x - board.cellBox(0).x, s = board.cellBox(0).s, size = 3 * pitch, end = M.rakeShow + M.rake;
+          st.rows.forEach(function (r) {
+            var c, real = []; for (c = 0; c < 8; c++) if ([r - 1, r, r + 1].some(function (y) { return y >= 0 && y < 8 && st.before[y * 8 + c] !== 'void'; })) real.push(c);
+            /* Zęby dojeżdżają tuż za ostatni kwiat rzędu, który zsuwa się najdalej, więc grabie pchają kwiaty, a nie jadą po nich. */
+            var ends = [r - 1, r + 1].map(function (y) { return Math.max.apply(null, st.moves.filter(function (m) { return Math.floor(m.to / 8) === y; }).map(function (m) { return m.to % 8; })); }).filter(function (c) { return c >= 0; });
+            if (!ends.length) return;
+            var a = board.cellBox(r * 8 + real[real.length - 1]), z = board.cellBox(r * 8 + Math.min.apply(null, ends));
+            var e = add('fx-rake', { left: a.x + s * 0.55 + 'px', top: a.y + s / 2 - size / 2 + 'px', width: size + 'px', height: size + 'px', '--dx': z.x - a.x + s * 0.4 + 'px', '--show': M.rakeShow + 'ms', '--go': M.rake + 'ms', '--out': M.rakeOut + 'ms' }, end + M.rakeOut);
+            e.innerHTML = '<img src="assets/img/idea-rake.webp" alt="">';
+          });
+          setTimeout(function () {
+            var under = st.before.slice(); st.moves.forEach(function (m) { under[m.from] = null; }); board.render(under, {});
+            st.moves.forEach(function (m) { var a = board.cellBox(m.from), z = board.cellBox(m.to); tile('fx-raked', m.v, Object.assign(px(a), { '--dx': z.x - a.x + 'px', animationDuration: M.rake + 'ms' }), M.rake + 20); });
+          }, M.rakeShow);
+          setTimeout(function () { board.render(st.after, {}); }, end);
+          return end + M.rakeOut;
         },
         /* r12.3: pszczoła wylatuje z kwiatu zbitej linii do każdego takiego samego kwiatu, siada, a kwiaty zakwitają naraz, gdy doleci ostatnia. */
         bees: function (st) {
@@ -1356,7 +1419,8 @@
          stopy na postoju) i znaku bieżącego ogrodu (±15 px), nie środek między nimi; w niskim pasie ogrodnik maleje, aż prostokąt od kapelusza do znaku ogrodu mieści się w oknie (z 3 px marginesu). */
       var sx = pos.garden.stop[0] * k, sy = pos.garden.stop[1] * k, ax = pos.garden.at[0] * k, ay = pos.garden.at[1] * k;
       var below = Math.max(4, ay - sy + 15);
-      var gs = Math.max(0.4, Math.min(0.85, (vh - 6 - below) / 92)); el.style.setProperty('--gs', String(gs));
+      /* r13: ogród przy górnej krawędzi mapy — kadr nie wychodzi ponad mapę, więc ogrodnik maleje, aż cała postać mieści się między krawędzią a postojem. */
+      var gs = Math.max(0.36, Math.min(0.85, Math.max(0.4, (vh - 6 - below) / 92), (sy - 2) / 92)); el.style.setProperty('--gs', String(gs));
       var bx0 = Math.min(sx - 19 * gs, ax - 15), bx1 = Math.max(sx + 19 * gs, ax + 15);
       var by0 = Math.min(sy - 92 * gs, ay - 15), by1 = Math.max(sy + 4, ay + 15);
       if (by1 - by0 > vh) { by0 = sy - 92 * gs; by1 = sy + 4; }
@@ -1497,7 +1561,7 @@
       setTimeout(function () {
         var bl = h('div', { 'class': 'bg-cell fx-tile fx-bloom', 'data-variant': 'filled', 'data-color': col, style: { position: 'absolute', left: x + 'px', top: y + 'px', width: cell + 'px', height: cell + 'px', '--cell': cell + 'px', animationDuration: '600ms' } });
         fxl.append(bl);
-        for (var k = 0; k < 4; k++) { var a = (k * 90 + 30) * Math.PI / 180; fxl.append(h('img', { 'class': 'fx-petal', src: 'assets/img/petal-' + col + '.webp', alt: '', style: { left: (x + cell / 2) + 'px', top: (y + cell / 2) + 'px', width: '22px', height: '22px', animationDuration: '600ms', '--dx': Math.round(Math.cos(a) * 34) + 'px', '--dy': Math.round(Math.sin(a) * 16 + 30) + 'px', '--rot': (k * 70) + 'deg' } })); }
+        for (var k = 0; k < 4; k++) { var a = (k * 90 + 30) * Math.PI / 180; fxl.append(h('img', { 'class': 'fx-petal', src: BG.petalSrc(host, col), alt: '', style: { left: (x + cell / 2) + 'px', top: (y + cell / 2) + 'px', width: '22px', height: '22px', animationDuration: '600ms', '--dx': Math.round(Math.cos(a) * 34) + 'px', '--dy': Math.round(Math.sin(a) * 16 + 30) + 'px', '--rot': (k * 70) + 'deg' } })); }
         empty(c);
       }, 380);
       setTimeout(function () { fxl.replaceChildren(); }, 1000);
@@ -1724,16 +1788,15 @@
       return BG.piece({ piece: p, cell: g.cell, gap: g.gap, S: S, elementId: null, variant: 'dragging' });
     }
     function size(sh) { return { w: sh.w * g.cell + (sh.w - 1) * g.gap, h: sh.h * g.cell + (sh.h - 1) * g.gap }; }
-    /* r11: na lodzie podgląd stoi w miejscu końcowym (lekki ślad w miejscu chwycenia), przy Zorzy świeci też linia naprzeciwko. */
+    /* r11: na lodzie podgląd stoi w miejscu końcowym (lekki ślad w miejscu chwycenia). */
     function analyzeAt(sh, color, row, col) {
       var ld = o.levelN ? R.levelData(o.levelN) : null, dir = R.slideDir(ld);
-      if (!dir) { var a0 = R.analyze(st.board, sh, color, row, col); if (a0) mirror(a0, ld); return a0; }
+      if (!dir) return R.analyze(st.board, sh, color, row, col);
       if (!R.canPlace(st.board, sh, row, col)) return null;
       var e = R.slideEnd(st.board, sh, row, col, dir), a = R.analyze(st.board, sh, color, e.r, e.c);
       if (e.r !== row || e.c !== col) a.ghost = sh.cells.map(function (q) { return (row + q[0]) * 8 + col + q[1]; });
-      mirror(a, ld); return a;
+      return a;
     }
-    function mirror(a, ld) { if (ld && ld.rules && ld.rules.some(function (r) { return r.kind === 'aurora'; })) a.mirror = R.auroraLines(a.next, a.lines); }
     function locate(tl, origin, sh, p) {
       var pitch = g.cell + g.gap;
       var col = Math.round((tl.x - origin.x) / pitch), row = Math.round((tl.y - origin.y) / pitch);

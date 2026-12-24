@@ -172,11 +172,13 @@
     var s2 = { board: board, tray: tray, score: Math.min(9999999, state.score + pts.total), drops: pts.dropsAfter, cans: cans };
     if (ground) s2.ground = ground;
     if (bag) s2.bag = bag;
+    if (state.hedgehog != null) s2.hedgehog = state.hedgehog; /* r13: rząd Jeża należy do próby */
     if (state.goal) { s2.goal = state.goal; s2.got = addGot(state.got, greened.length, colorCount); }
     /* r10 (etap 2, Q-N4-45…47, Tomasz 2026-12-17 „dokladnie tak”): zasada poziomu po zbiciu linii — Wir (ogród 3) albo Opadanie (ogród 4). */
     var ruleOut = null;
     if (ld && (ld.rule || ld.rules) && a.lines.length) {
-      ruleOut = ld.rules ? applyRules(ld.rules, board, s2.ground || null, a.lines, cracked, a.next) : applyRule(ld.rule, board, s2.ground || null, a.lines);
+      ruleOut = ld.rules ? applyRules(ld.rules, board, s2.ground || null, a.lines, a.next, state.hedgehog) : applyRule(ld.rule, board, s2.ground || null, a.lines);
+      if (state.hedgehog != null) s2.hedgehog = ruleOut.hedgehog;
       if (ruleOut.flowers) { s2.score = Math.min(9999999, s2.score + ruleOut.flowers); pts.flowers += ruleOut.flowers; pts.total = pts.flowers; }
       if (state.goal) s2.got = addGot(s2.got, ruleOut.greened, ruleOut.colorCount);
       if (ruleOut.lines) { /* linie łańcucha liczą się do Podlewania jak kolejne linie tego samego ruchu (Reprezentant 2026-12-17) */
@@ -265,11 +267,12 @@
   }
 
   /* ===== r11: zasady krain 2–4 (Q-N4-100…105, tmp/n4/plan-11-80/propozycja.md sekcje 2–3) =====
-     Poziom ma `rules`: 0–2 zasady { kind, direction? }. Kolejność ogniwa: Zbiór, Kępa, Zorza (dodatkowe zakwitnięcia z linii ogniwa) → Wir → Rozsiew
-     → Krąg → Opadanie → sprawdzenie linii; pełna linia to następne ogniwo (najwyżej 8). Dodatkowe zakwitnięcie działa na polu jak rabata, ale nie jest
-     linią. Kamień dostaje najwyżej jedno uderzenie na ruch od dodatkowych zakwitnięć i linii razem. Bez losowania.
+     Poziom ma `rules`: 0–2 zasady { kind, direction? }. Kolejność ogniwa (Reprezentant 2026-12-24): Zbiór → Pszczoły → Jeż → Wir → Rozsiew
+     → Krąg → Grabie → Opadanie → sprawdzenie linii; pełna linia to następne ogniwo (najwyżej 8). Dodatkowe zakwitnięcie działa na polu jak rabata, ale nie
+     jest linią. Zbiór bierze tylko pola spoza linii ogniwa, więc Kamień dostaje najwyżej jedno uderzenie w ogniwie. Zasada, która niczego by nie zmieniła,
+     nie daje kroku; Jeż daje go zawsze, bo zawsze się przesuwa. Bez losowania.
      Wynik: steps — kolejne kroki do pokazania { kind, before, after, … }; plansza i ziemia zmieniane w miejscu. */
-  var STEP = { down: [1, 0], up: [-1, 0], left: [0, -1], right: [0, 1] }, RULE_ORDER = ['harvest', 'clump', 'aurora', 'bees', 'swirl', 'spread', 'ring', 'fall'];
+  var STEP = { down: [1, 0], up: [-1, 0], left: [0, -1], right: [0, 1] }, RULE_ORDER = ['harvest', 'bees', 'hedgehog', 'swirl', 'spread', 'ring', 'rake', 'fall'];
   var RING = [[2, 2], [2, 3], [2, 4], [2, 5], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [5, 2], [4, 2], [3, 2]].map(function (p) { return p[0] * N + p[1]; });
   function slideDir(ld) { var s = ld && ld.rules && ld.rules.filter(function (r) { return r.kind === 'slide'; })[0]; return s ? s.direction : null; }
   /* Ślizg (r12, Tomasz 2026-12-23): sadzonka, która zamyka linię tam, gdzie ją położono, zostaje; inna zjeżdża w kierunku lodu, aż na coś trafi. */
@@ -281,28 +284,35 @@
   }
   function near(i) { var y = Math.floor(i / N), x = i % N, o = []; if (y) o.push(i - N); if (y < N - 1) o.push(i + N); if (x) o.push(i - 1); if (x < N - 1) o.push(i + 1); return o; }
   function uniq(a) { var m = {}; a.forEach(function (i) { m[i] = true; }); return Object.keys(m).map(Number); }
-  function harvestCells(lines) {
-    var rows = lines.filter(function (l) { return l.kind === 'row'; }), cols = lines.filter(function (l) { return l.kind === 'col'; }), out = [], at = [];
+  /* Zbiór: pola 3×3 wokół każdego skrzyżowania zbitego rzędu i kolumny, które nie należą do zbitych linii (r13: przy jednym skrzyżowaniu cztery po skosie). */
+  function harvestCells(lines, lineCells) {
+    var rows = lines.filter(function (l) { return l.kind === 'row'; }), cols = lines.filter(function (l) { return l.kind === 'col'; }), out = [], at = [], inLine = {};
+    lineCells.forEach(function (i) { inLine[i] = true; });
     rows.forEach(function (r) { cols.forEach(function (c) { at.push(r.index * N + c.index);
-      for (var y = Math.max(0, r.index - 1); y <= Math.min(N - 1, r.index + 1); y++) for (var x = Math.max(0, c.index - 1); x <= Math.min(N - 1, c.index + 1); x++) out.push(y * N + x); }); });
+      for (var y = Math.max(0, r.index - 1); y <= Math.min(N - 1, r.index + 1); y++) for (var x = Math.max(0, c.index - 1); x <= Math.min(N - 1, c.index + 1); x++) if (!inLine[y * N + x]) out.push(y * N + x); }); });
     return { cells: uniq(out), at: at };
   }
-  function clumpCells(board, lineCells) {
-    var inLine = {}, seen = {}, groups = []; lineCells.forEach(function (i) { inLine[i] = true; });
-    lineCells.forEach(function (l) { near(l).forEach(function (s0) {
-      if (inLine[s0] || seen[s0] || !isColor(board[s0])) return;
-      var q = [s0], g = []; seen[s0] = true;
-      while (q.length) { var i = q.pop(); g.push(i); near(i).forEach(function (j) { if (!inLine[j] && !seen[j] && board[j] === board[s0]) { seen[j] = true; q.push(j); } }); }
-      if (g.length >= 3) groups.push(g);
-    }); });
-    return groups;
-  }
-  function auroraLines(board, lines) {
-    var own = {}; lines.forEach(function (l) { own[l.kind + l.index] = true; });
-    return lines.filter(function (l) { return !own[l.kind + (N - 1 - l.index)]; }).map(function (l) {
-      var k = N - 1 - l.index, cells = []; for (var t = 0; t < N; t++) { var i = l.kind === 'row' ? k * N + t : t * N + k; if (board[i] !== 'void') cells.push(i); }
-      return { kind: l.kind, index: k, from: l.index, cells: cells };
+  /* r13 Jeż: stoi przy jednym rzędzie, po rabacie zbiera trzy pierwsze kwiaty od lewej ze swojego rzędu i przechodzi do następnego rzędu kształtu
+     (z ostatniego do pierwszego). Omija puste pola i przeszkody bez uderzenia; pusty rząd: nic nie zbiera i idzie dalej. */
+  function rowExists(board, r) { for (var x = 0; x < N; x++) if (board[r * N + x] !== 'void') return true; return false; }
+  function hedgehogNext(board, r) { for (var k = 1; k <= N; k++) if (rowExists(board, (r + k) % N)) return (r + k) % N; return r; }
+  function hedgehogCells(board, r) { var out = []; for (var x = 0; x < N && out.length < 3; x++) if (isColor(board[r * N + x])) out.push(r * N + x); return out; }
+  /* r13 Grabie: po zbitym rzędzie kwiaty z rzędu nad nim i pod nim zsuwają się w lewo, do krawędzi albo do przeszkody, bez zmiany kolejności; rząd między
+     dwoma zbitymi zsuwa się raz, sama kolumna niczego nie rusza, ziemia stoi. */
+  function rake(board, lines) {
+    var hit = {}, rows = {}, moves = [];
+    lines.forEach(function (l) { if (l.kind === 'row') hit[l.index] = true; });
+    Object.keys(hit).forEach(function (r) { [+r - 1, +r + 1].forEach(function (k) { if (k >= 0 && k < N && !hit[k]) rows[k] = true; }); });
+    Object.keys(rows).forEach(function (r) {
+      for (var x = 0, to = 0; x < N; x++) {
+        var i = r * N + x, v = board[i];
+        if (v === 'void' || OBST[v]) { to = x + 1; continue; }
+        if (v === null) continue;
+        if (to !== x) { board[r * N + to] = v; board[i] = null; moves.push({ from: i, to: r * N + to, v: v }); }
+        to++;
+      }
     });
+    return { rows: Object.keys(hit).map(Number), moves: moves };
   }
   function spreadCells(board) {
     var out = [];
@@ -324,19 +334,17 @@
     board.forEach(function (v, i) { if (from[v]) out.push({ i: i, v: v, from: from[v].slice().sort(function (a, b) { return far(a, i) - far(b, i) || a - b; })[0] }); });
     return out;
   }
-  function applyRules(rules, board, ground, lines, hitStones, placed) {
+  /* placed — plansza sprzed zbicia; hog — rząd Jeża przed ruchem (null na poziomie bez Jeża). */
+  function applyRules(rules, board, ground, lines, placed, hog) {
     var was = placed || board;
-    var on = {}, out = { rules: rules, swirl: [], chain: [], steps: [], flowers: 0, lines: 0, greened: 0, colorCount: {} }, hit = {};
-    rules.forEach(function (r) { on[r.kind] = true; }); (hitStones || []).forEach(function (i) { hit[i] = true; });
-    function bloomAt(step, cells, extra) {
+    var on = {}, out = { rules: rules, swirl: [], chain: [], steps: [], flowers: 0, lines: 0, greened: 0, colorCount: {}, hedgehog: hog };
+    rules.forEach(function (r) { on[r.kind] = true; });
+    function bloomAt(step, cells) {
       step.cleared = []; step.crumbled = []; step.cracked = []; step.greened = [];
       cells.forEach(function (i) {
         var v = board[i]; if (v === 'void') return;
-        if (v === 'stone' || v === 'stone-cracked') {
-          if (extra && hit[i]) { /* już uderzony w tym ruchu */ }
-          else if (v === 'stone') { board[i] = 'stone-cracked'; step.cracked.push(i); hit[i] = true; }
-          else { board[i] = null; step.crumbled.push(i); hit[i] = true; }
-        } else if (v === 'brick') { board[i] = null; step.crumbled.push(i); }
+        if (v === 'stone') { board[i] = 'stone-cracked'; step.cracked.push(i); }
+        else if (OBST[v]) { board[i] = null; step.crumbled.push(i); }
         else if (isColor(v)) { board[i] = null; step.cleared.push(i); out.colorCount[v] = (out.colorCount[v] || 0) + 1; out.flowers++; }
         if (ground && ground[i] === 'soil') { ground[i] = 'grass'; step.greened.push(i); }
       });
@@ -346,19 +354,19 @@
       var now = lines, lineCells = uniq([].concat.apply([], now.map(function (l) { return l.cells; })));
       RULE_ORDER.forEach(function (kind) {
         if (!on[kind]) return;
-        if (kind === 'harvest') { var hc = harvestCells(now); if (hc.at.length) push({ kind: kind, link: link, at: hc.at, cells: hc.cells }, function (s) { bloomAt(s, hc.cells, true); }); }
-        if (kind === 'clump') { var gs = clumpCells(board, lineCells); if (gs.length) push({ kind: kind, link: link, groups: gs }, function (s) { bloomAt(s, [].concat.apply([], gs), true); }); }
-        if (kind === 'aurora') { var al = auroraLines(board, now); if (al.length) push({ kind: kind, link: link, lines: al }, function (s) { bloomAt(s, uniq([].concat.apply([], al.map(function (l) { return l.cells; }))), true); }); }
-        if (kind === 'bees') { var bs = beesCells(board, was, now); if (bs.length) push({ kind: kind, link: link, bees: bs }, function (s) { bloomAt(s, bs.map(function (b) { return b.i; }), true); }); }
+        if (kind === 'harvest') { var hc = harvestCells(now, lineCells), some3 = hc.cells.some(function (i) { return board[i] !== 'void' && (board[i] !== null || (ground && ground[i] === 'soil')); }); if (some3) push({ kind: kind, link: link, at: hc.at }, function (s) { bloomAt(s, hc.cells); }); }
+        if (kind === 'bees') { var bs = beesCells(board, was, now); if (bs.length) push({ kind: kind, link: link, bees: bs }, function (s) { bloomAt(s, bs.map(function (b) { return b.i; })); }); }
+        if (kind === 'hedgehog') { var row = out.hedgehog, nx = hedgehogNext(board, row); push({ kind: kind, link: link, row: row, next: nx }, function (s) { bloomAt(s, hedgehogCells(board, row)); }); out.hedgehog = nx; }
         if (kind === 'swirl') { var b0 = board.slice(), sw = swirl(board, now); if (sw.length) out.steps.push({ kind: kind, link: link, swirl: sw, before: b0, after: board.slice() }); }
         if (kind === 'spread') { var sp = spreadCells(board); if (sp.length) push({ kind: kind, link: link, seeds: sp }, function () { sp.forEach(function (c) { board[c.i] = c.v; }); }); }
         if (kind === 'ring') { var moves = RING.map(function (i, k) { return { from: i, to: RING[(k + 1) % RING.length], v: board[i] }; }), some = moves.filter(function (m) { return m.v !== null; });
           if (some.length) push({ kind: kind, link: link, moves: some }, function () { moves.forEach(function (m) { board[m.to] = m.v; }); }); }
+        if (kind === 'rake') { var b2 = board.slice(), rk = rake(board, now); if (rk.moves.length) out.steps.push({ kind: kind, link: link, rows: rk.rows, moves: rk.moves, before: b2, after: board.slice() }); }
         if (kind === 'fall') { var freed = {}; now.forEach(function (l) { if (l.kind === 'row') freed[l.index] = true; }); var b1 = board.slice(), fm = Object.keys(freed).length ? fall(board, freed) : [];
           if (fm.length) out.steps.push({ kind: kind, link: link, moves: fm, before: b1, after: board.slice() }); }
       });
       lines = fullLines(board); was = board.slice();
-      if (lines.length) { out.lines += lines.length; push({ kind: 'line', link: link + 1, lines: lines }, function (s) { bloomAt(s, uniq([].concat.apply([], lines.map(function (l) { return l.cells; }))), false); }); }
+      if (lines.length) { out.lines += lines.length; push({ kind: 'line', link: link + 1, lines: lines }, function (s) { bloomAt(s, uniq([].concat.apply([], lines.map(function (l) { return l.cells; })))); }); }
     }
     out.greened = out.steps.reduce(function (n, s) { return n + (s.greened ? s.greened.length : 0); }, 0);
     return out;
@@ -408,22 +416,28 @@
   LEVELS[17] = lv(18, 'twist', { kind: 'color', colors: { berry: 12 } }, 11, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x......x', '..K..K..', '........', '........', '........', 'x......x', 'xx....xx'], { rule: 'fall' });
   LEVELS[18] = lv(19, 'trial', { kind: 'green', n: 32 }, 18, ['........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', '.B..B.B.', '..BB.B..', '........', '........', '........', '........', '........'], { rule: 'fall' });
   LEVELS[19] = lv(20, 'feast', { kind: 'green', n: 20 }, 18, ['x..xx..x', '........', '........', '........', 'ssssssss', 'xssssssx', 'xxssssxx', 'xxxssxxx'], ['x..xx..x', '........', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx'], { rule: 'fall' });
-  /* r11: poziomy z nowymi zasadami (układy, cele i role z tabeli planu; worek 24 to liczba do pokazu, właściwe worki ze strojenia botem R-9.18). */
+  /* r11: poziomy z nowymi zasadami (układy, cele i role z tabeli planu; worek 24 to liczba do pokazu; poziomy 21–38 mają cele, plansze i worki z pliku poziomów gry, BLG-217). */
   var FOUNTAIN = ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], RS = 'ssssssss';
   function at(n, role, goal, ground, board, extra) { LEVELS[n - 1] = lv(n, role, goal, 24, ground, board, extra); }
-  at(21, 'intro', { kind: 'green', n: 16 }, ['........', '........', '........', RS, RS, '........', '........', '........'], ['........', '........', '.p.pp.p.', '........', '........', '.p.pp.p.', '........', '........'], { novelty: 'spread', rules: [{ kind: 'spread' }] });
-  at(22, 'develop', { kind: 'color', colors: { poppy: 14 } }, E8, E8, { rules: [{ kind: 'spread' }] });
+  at(21, 'intro', { kind: 'green', n: 16 }, ['........', '........', '........', 'ssssssss', 'ssssssss', '........', '........', '........'], ['........', '........', '.p.pp.p.', '........', '........', '.p.pp.p.', '........', '........'], { bag: 11, novelty: 'spread', rules: [{ kind: 'spread' }] });
+  at(22, 'develop', { kind: 'color', colors: { poppy: 14 } }, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '........', '........', '........', '........', '........'], { bag: 11, rules: [{ kind: 'spread' }] });
   /* r12.3 (Reprezentant 2026-12-24): Lawendowe pole ma Pszczoły; „Dwa cele naraz” przechodzi z 26 na 27, historia na 28. */
-  at(26, 'intro', { kind: 'color', colors: { drop: 12 } }, E8, ['........', '........', '.d......', '.....d..', '..d.....', '......d.', '...d....', 'd.dpdlds'], { novelty: 'bees', rules: [{ kind: 'bees' }] });
-  at(27, 'develop', { kind: 'both', n: 16, colors: { drop: 10 } }, ['ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......'], E8, { novelty: 'goals', rules: [{ kind: 'bees' }] });
-  at(28, 'twist', { kind: 'empty', tiles: 20 }, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x.d..p.x', '.d.BB.p.', 'd.p..d.p', 'p.d..p.d', '.p.BB.d.', 'x.p..d.x', 'xx....xx'], { rules: [{ kind: 'bees' }] });
-  at(38, 'twist', { kind: 'color', colors: { leaf: 10, poppy: 10 } }, FOUNTAIN, FOUNTAIN, { back: 'swirl', rules: [{ kind: 'ring' }, { kind: 'swirl' }] });
-  at(31, 'intro', { kind: 'color', colors: { berry: 10 } }, FOUNTAIN, ['........', '........', '..b.b...', '..bxx...', '...xxb..', '...b.b..', '........', '........'], { novelty: 'ring', rules: [{ kind: 'ring' }] });
-  at(36, 'intro', { kind: 'green', n: 16 }, [RS, '........', '........', '...xx...', '...xx...', '........', '........', RS], FOUNTAIN, { novelty: 'two', rules: [{ kind: 'spread' }, { kind: 'ring' }] });
-  at(41, 'intro', { kind: 'green', n: 15 }, ['...s....', '...s....', '...s....', RS, '...s....', '...s....', '...s....', '...s....'], ['...p....', '...s....', '...b....', 'pls..dbs', '........', '...l....', '...b....', '...d....'], { novelty: 'harvest', rules: [{ kind: 'harvest' }] });
-  at(51, 'intro', { kind: 'color', colors: { poppy: 15 } }, E8, ['........', '........', '........', '.pp..pp.', '........', '..pp..p.', '........', '........'], { novelty: 'clump', rules: [{ kind: 'clump' }] });
+  at(26, 'intro', { kind: 'color', colors: { drop: 10, poppy: 8 } }, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '.....d..', '..d.....', '........', '........', 'ds.dpd.d'], { bag: 11, novelty: 'bees', rules: [{ kind: 'bees' }] });
+  at(27, 'develop', { kind: 'both', n: 16, colors: { drop: 10 } }, ['ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......'], ['........', '........', '........', '........', '........', '........', '........', '........'], { bag: 16, novelty: 'goals', rules: [{ kind: 'bees' }] });
+  at(28, 'twist', { kind: 'green', n: 20 }, ['xxs..sxx', 'xs....sx', '........', 'ssssssss', '..ssss..', '........', 'xs....sx', 'xxs..sxx'], ['xxd..dxx', 'xd....dx', '........', 'dd.pp.dd', '........', '........', 'xd....dx', 'xxd..dxx'], { bag: 11, rules: [{ kind: 'bees' }] });
+  at(38, 'twist', { kind: 'color', colors: { leaf: 10, poppy: 10 } }, ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], { bag: 14, back: 'swirl', rules: [{ kind: 'ring' }, { kind: 'swirl' }] });
+  at(31, 'intro', { kind: 'color', colors: { berry: 10 } }, ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], ['........', '........', '..b.b...', '..bxx...', '...xxb..', '...b.b..', '........', '........'], { bag: 9, novelty: 'ring', rules: [{ kind: 'ring' }] });
+  at(36, 'intro', { kind: 'green', n: 16 }, ['ssssssss', '........', '........', '...xx...', '...xx...', '........', '........', 'ssssssss'], ['........', '.p.p....', '........', '...xx...', '...xx...', '........', '....l.l.', '........'], { bag: 22, novelty: 'two', rules: [{ kind: 'spread' }, { kind: 'ring' }] });
+  /* r13 (układ sadu przyjęty przez Reprezentanta 2026-12-24): 41 — kwiaty i ziemia na czterech polach po skosie, stała pierwsza trójka z narożnikiem, 24 pola ziemi = cel;
+     pierwszy ruch narożnikiem ożywia 19 pól, pięć zostaje w małym krzyżu w prawym dolnym rogu; 46 — chryzantemy
+     w rzędach 1–3, więc Jeż zbiera już po pierwszej rabacie; 51 — rzędy z lukami obok prawie pełnego rzędu; 56 — Grabie zamykają luki po koszyku. */
+  at(41, 'intro', { kind: 'green', n: 24 }, ['...s....', '...s....', '..sss...', RS, '..sss...', '...s..s.', '...s.sss', '...s..s.'], ['...p....', '...s....', '..lbd...', 'pls..dbs', '..d.s...', '...l....', '...b....', '...d....'], { novelty: 'harvest', rules: [{ kind: 'harvest' }],
+    firstTray: [{ shape: 'corner3-tl', color: 'poppy' }, { shape: 'square2', color: 'sun' }, { shape: 'l4-a', color: 'drop' }] });
+  at(46, 'intro', { kind: 'color', colors: { sun: 12 } }, E8, ['s..s.s..', '.s.s..s.', 's..s.s..', '........', '........', 'pld..bpl', '........', '........'], { novelty: 'hedgehog', rules: [{ kind: 'hedgehog' }] });
+  at(51, 'intro', { kind: 'green', n: 16 }, ['........', '........', '........', '........', RS, RS, '........', '........'], ['........', '........', '........', '.p.b..d.', 'sld..bpl', '.b..s.l.', '........', '........'], { novelty: 'rake', rules: [{ kind: 'rake' }] });
+  at(56, 'intro', { kind: 'color', colors: { leaf: 14 } }, E8, ['...p....', '...s....', '.slbl.d.', 'pls..dbs', '..l.lsp.', '...l....', '...b....', '...d....'], { novelty: 'two', rules: [{ kind: 'harvest' }, { kind: 'rake' }] });
   at(61, 'intro', { kind: 'green', n: 16 }, ['........', '........', '........', '........', '........', '........', RS, RS], E8, { novelty: 'slide', rules: [{ kind: 'slide', direction: 'down' }] });
-  at(71, 'intro', { kind: 'green', n: 16 }, ['........', RS, '........', '........', '........', '........', RS, '........'], E8, { novelty: 'aurora', rules: [{ kind: 'aurora' }] });
+  at(71, 'intro', { kind: 'green', n: 16 }, ['........', RS, '........', '........', '........', '........', RS, '........'], E8, {}); /* r13: bez zasady do rewizji zimy */
   /* Ziemia: 's'; pole spoza kształtu: 'x' w warstwie terenu i planszy. */
   function parseGround(rows) {
     var g = []; for (var i = 0; i < N * N; i++) { var c = (rows[Math.floor(i / N)] || '')[i % N]; g.push(c === 's' ? 'soil' : c === 'g' ? 'grass' : null); }
@@ -448,7 +462,9 @@
     var tray = d.firstTray ? d.firstTray.slice() : deal(next);
     var goal = Object.assign({}, d.goal);
     if (goal.kind === 'empty') goal.tiles = board.filter(function (v) { return v !== null && v !== 'void'; }).length;
-    return { state: { board: board, ground: parseGround(d.ground), tray: tray, score: 0, drops: 0, cans: cans || 0, bag: { size: d.bag, placed: 0 }, goal: goal, got: { green: 0, colors: {} } }, next: next, data: d };
+    var state = { board: board, ground: parseGround(d.ground), tray: tray, score: 0, drops: 0, cans: cans || 0, bag: { size: d.bag, placed: 0 }, goal: goal, got: { green: 0, colors: {} } };
+    if ((d.rules || []).some(function (r) { return r.kind === 'hedgehog'; })) state.hedgehog = hedgehogNext(board, N - 1); /* r13: Jeż zaczyna przy pierwszym rzędzie kształtu */
+    return { state: state, next: next, data: d };
   }
 
   /* R-2.5 (Q54): grupowanie cyfr jak Intl.NumberFormat — pl od 10 000 (twarda spacja, „1234”, „12 345”), en przecinek od 1 000 („1,234”).
@@ -463,6 +479,6 @@
     N: N, COLORS: COLORS, SHAPES: SHAPES, shape: function (id) { return BY_ID[id]; },
     parseBoard: parseBoard, canPlace: canPlace, fitsAnywhere: fitsAnywhere, analyze: analyze,
     score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, FLOWERS_PER_LEVEL: FLOWERS_PER_LEVEL, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
-    wheelNext: wheelNext, LEVELS: LEVELS, levelData: levelData, applyRule: applyRule, applyRules: applyRules, slideDir: slideDir, slideEnd: slideEnd, RING: RING, auroraLines: auroraLines, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
+    wheelNext: wheelNext, LEVELS: LEVELS, levelData: levelData, applyRule: applyRule, applyRules: applyRules, slideDir: slideDir, slideEnd: slideEnd, RING: RING, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
   };
 })();
