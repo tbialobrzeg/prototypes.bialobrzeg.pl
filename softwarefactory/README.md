@@ -1,4 +1,4 @@
-# Dyspozytornia Fabryk (Software Factory) — prototyp `r3.2.2`
+# Dyspozytornia Fabryk (Software Factory) — prototyp `r3.4`
 
 Prototyp UI Dyspozytorni Fabryk: przegląd produktów, zadania produktu, zadanie z osią stanów i pracy aktorów, wymagania produktu i wymaganie z przypadkami testów. Dane fikcyjne (produkty Atlas, Kompas, Sygnał, Proces) o kształcie danych procesu, a od `r2` także prawdziwe dane procesu (fixture `real`, migawka `process dashboard data` z 2026-12-22, Q1075). Projekt: Lider procesu (Designer wewnętrzny, Q1074), zadania `PROC-centrum-prototyp` (r1) i `PROC-centrum-aplikacja` (r2).
 
@@ -25,6 +25,14 @@ Budowa: `assets/components.js` rysuje każdy komponent raz i trzyma etykiety int
 | Po uwadze do przeglądu (pasek faz na karcie) | 12/12 stanów i katalog ponownie: jeden anchor, brak powtórzonych ID, brak zagnieżdżonych przycisków, brak błędów |
 | Interakcje w podglądzie | filtr stanu, wiersz tabeli → zadanie, wybór zdarzenia (panel i kursor na osiach), zamknięcie panelu — sprawdzone |
 | Capture procesu | `process capture full --source prototype` dla 12 stanów na `mac-wide`: 12/12 powodzenie, zrzuty obejrzane |
+
+### Rewizja r3.4 (2026-12-24)
+
+Moduły testów procesu przy wymaganiach (`component.module-list`, `component.module-summary`) i lista modułów narzędziowych. Zmierzone w 1440×900 i 1024×700: bez poziomego przewijania; stany z manifestu i katalog otwarte bez błędów.
+
+### Rewizja r3.3 (2026-12-24)
+
+Linki do opublikowanej wersji i prototypu w nagłówkach ekranów Zadania i Wymagania (`component.product-links`). Zmierzone w 1440×900 i 1024×700: linki w linijce pod tytułem, bez poziomego przewijania; stany z manifestu i katalog otwarte bez błędów.
 
 ### Rewizja r3.2.2 (2026-12-24)
 

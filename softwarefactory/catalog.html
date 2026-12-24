@@ -65,10 +65,11 @@
     ['brak zadania', null, D.now], ['brak danych', { ...atlas47, states: [], events: [] }, D.now],
   ];
 
+  const MODS = (a, b) => [{ module: 'test_data_model', checks: 'kluczowa zmiana modelu danych wymaga osobnej zgody', result: a }, { module: 'test_cost', checks: 'zgoda, limit i rejestr płatnych usług', result: b }];
   const root = document.getElementById('root');
   root.append(h('div', { class: 'cat' },
     h('h1', {}, 'Katalog komponentów — Dyspozytornia Fabryk'),
-    h('p', {}, 'Rewizja r3.2.2 (motyw fabryki). Każdy komponent jest rysowany raz (assets/components.js); ekrany (assets/screens.js) używają tylko tych komponentów, wspólnie w prototypie i w aplikacji. Kolory rodzajów pracy to sloty 1–5 walidowanej palety w stałej kolejności; stan, wynik i sygnał zawsze mają etykietę albo ikonę, nigdy sam kolor. Dane fikcyjne (Atlas, Kompas, Sygnał) i, od r2, prawdziwe dane procesu oznaczone „r2”.'),
+    h('p', {}, 'Rewizja r3.4 (motyw fabryki). Każdy komponent jest rysowany raz (assets/components.js); ekrany (assets/screens.js) używają tylko tych komponentów, wspólnie w prototypie i w aplikacji. Kolory rodzajów pracy to sloty 1–5 walidowanej palety w stałej kolejności; stan, wynik i sygnał zawsze mają etykietę albo ikonę, nigdy sam kolor. Dane fikcyjne (Atlas, Kompas, Sygnał) i, od r2, prawdziwe dane procesu oznaczone „r2”.'),
 
     entry('Rama aplikacji', 'component.app-shell', 'Nawigacja produktów po lewej, pasek z okruszkami, zakładkami i odświeżeniem, obszar treści; opcjonalny panel szczegółów po prawej (360 px).',
       [['mac-wide, pomniejszona ×0,5', box(h('div', { style: 'width:1440px;height:900px;transform:scale(.5);transform-origin:0 0;pointer-events:none' },
@@ -82,6 +83,12 @@
       [['zwykła — w porządku', box(C.navItem(p[2], { elementId: 'element.catalog.nav.1' }), 208)], ['zwykła — uwaga', box(C.navItem(p[1], { elementId: 'element.catalog.nav.2' }), 208)],
         ['aktywna — czerwone', box(C.navItem(p[0], { current: true, elementId: 'element.catalog.nav.3' }), 208)]],
       [['element.nav.product.<id>', 'klik', 'Zadania produktu (tasks)', 'button z nazwą produktu i sygnałem', 'nie (aria-current)']]),
+
+    entry('Otwarcie produktu', 'component.product-links', 'Linki do opublikowanej wersji i prototypu w nagłówku ekranów Zadania i Wymagania. Brakujący adres jest nazwany; błędny wpis w ustawieniach produktu podaje powód.',
+      [['ready — oba adresy', C.productLinks(p[0], { elementId: 'element.catalog.links.1' })], ['partial — tylko aplikacja', C.productLinks(p[1], { elementId: 'element.catalog.links.2' })],
+        ['partial — bez adresów', C.productLinks(p[2], { elementId: 'element.catalog.links.3' })], ['proces — jest aplikacją', C.productLinks(p[3], { elementId: 'element.catalog.links.4' })],
+        ['error', C.productLinks({ ...p[1], links: { app: null, prototype: null, error: 'process/product-decisions.json: links.app: wymagany adres https://' } }, { elementId: 'element.catalog.links.5' })]],
+      [['….app', 'klik', 'Opublikowana wersja produktu w nowej karcie przeglądarki', 'link „Otwórz opublikowaną wersję”', 'nie'], ['….prototype', 'klik', 'Prototyp produktu w nowej karcie przeglądarki', 'link „Otwórz prototyp”', 'nie']]),
 
     entry('Status odświeżenia', 'component.refresh-status', 'Czas ostatniego odświeżenia danych z komendy process i akcja „Odśwież”.',
       [['idle', C.refreshStatus({ status: 'idle', refreshedAt: D.refreshed_at, onRefresh: noop, elementId: 'element.catalog.refresh.idle' })],
@@ -178,6 +185,10 @@
         ['wymaganie stałe (S-1)', box(C.requirementCard(R.requirements.bloomgrid.find((r) => r.id === 'S-1'), { rows: [], onOpen: noop, elementId: 'element.catalog.rcard.2' }), 900)],
         ['wymaganie procesu (P-1)', box(C.requirementCard(R.requirements.proces[0], { rows: [], onOpen: noop, elementId: 'element.catalog.rcard.3' }), 900)]],
       [['….open', 'klik', 'Ekran wymagania (requirement-detail)', 'button „Otwórz wymaganie”', 'nie']]),
+
+    entry('Moduły testów procesu', 'component.module-list', 'Moduły powiązane z wymaganiem procesu i moduły narzędziowe z powodem; najgorszy wynik pierwszy. Podsumowanie (component.module-summary) stoi na karcie wymagania. Brak modułów jest neutralny.',
+      [['zielone', C.moduleList({ modules: MODS('pass', 'pass'), title: 'Powiązane moduły testów', elementId: 'element.catalog.modules.1' })], ['czerwony', C.moduleList({ modules: MODS('pass', 'fail'), title: 'Powiązane moduły testów', elementId: 'element.catalog.modules.2' })],
+        ['wynik nieznany', C.moduleList({ modules: MODS('unknown', 'unknown'), title: 'Powiązane moduły testów', elementId: 'element.catalog.modules.3' })], ['bez modułów', C.moduleList({ modules: [], title: 'Powiązane moduły testów', elementId: 'element.catalog.modules.4' })]]),
 
     entry('Kryterium', 'component.criterion-row', 'Zwinięte: skrót (dosłowny początek) i wynik testów. Otwarte: pełny tekst w akapitach i testy, najgorszy wynik pierwszy.',
       [['zwinięte', box(crow(req[2], 1, {}, 'element.catalog.crit.1'), 900)], ['otwarte', box(crow(req[2], 1, { open: true }, 'element.catalog.crit.2'), 900)],

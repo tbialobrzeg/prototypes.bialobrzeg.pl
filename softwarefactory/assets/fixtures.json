@@ -69,7 +69,13 @@
        "closed": "2026-12-17T10:31",
        "commit": "a17c3e8"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://example.com/atlas/",
+      "prototype": "https://example.com/atlas/prototyp/",
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "kompas",
@@ -153,7 +159,13 @@
        "closed": "2026-12-18T17:22",
        "commit": "5d03e9a"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://example.com/kompas/",
+      "prototype": null,
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "sygnal",
@@ -192,7 +204,13 @@
        "closed": "2026-12-10T10:12",
        "commit": "c02a6e8"
       }
-     ]
+     ],
+     "links": {
+      "app": null,
+      "prototype": null,
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "proces",
@@ -274,6 +292,49 @@
        "title": "Szybszy odczyt osi zadania",
        "closed": "2026-12-18T09:50",
        "commit": "f61e2b4"
+      }
+     ],
+     "links": {
+      "app": null,
+      "prototype": "https://prototypes.bialobrzeg.pl/softwarefactory/",
+      "error": null
+     },
+     "tool_modules": [
+      {
+       "module": "test_candidate_boundary",
+       "checks": "kandydat wymienia dokładnie te pliki, które zmieniono",
+       "tool": "Pilnuje zgodności zgłoszenia z Gitem; żadne wymaganie tego nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_clean_product_workspace",
+       "checks": "przykładowa konfiguracja produktu w czystym folderze",
+       "tool": "Sprawdza tylko przykładową konfigurację używaną przez inne testy.",
+       "result": "pass"
+      },
+      {
+       "module": "test_command_queue",
+       "checks": "kolejka testów: jeden ciężki przebieg naraz",
+       "tool": "Kolejka chroni komputer przed przeciążeniem; żadne wymaganie jej nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_process_cleanup",
+       "checks": "sprzątanie procesów i limity czasu komend",
+       "tool": "Zatrzymywanie procesów po komendzie to obsługa komputera, której żadne wymaganie nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_task_cli_view",
+       "checks": "zwięzły wydruk komend zadania",
+       "tool": "Skraca wydruk komend zadania; żadne wymaganie nie mówi o jego długości.",
+       "result": "pass"
+      },
+      {
+       "module": "test_tmp_cleanup",
+       "checks": "usuwanie starych plików roboczych",
+       "tool": "Usuwa stare pliki robocze; żadne wymaganie nie opisuje porządku na dysku.",
+       "result": "pass"
       }
      ]
     }
@@ -1820,6 +1881,49 @@
        "closed": "2026-12-21T20:56:50",
        "commit": "6a2ac06"
       }
+     ],
+     "links": {
+      "app": null,
+      "prototype": "https://prototypes.bialobrzeg.pl/softwarefactory/",
+      "error": null
+     },
+     "tool_modules": [
+      {
+       "module": "test_candidate_boundary",
+       "checks": "kandydat wymienia dokładnie te pliki, które zmieniono",
+       "tool": "Pilnuje zgodności zgłoszenia z Gitem; żadne wymaganie tego nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_clean_product_workspace",
+       "checks": "przykładowa konfiguracja produktu w czystym folderze",
+       "tool": "Sprawdza tylko przykładową konfigurację używaną przez inne testy.",
+       "result": "pass"
+      },
+      {
+       "module": "test_command_queue",
+       "checks": "kolejka testów: jeden ciężki przebieg naraz",
+       "tool": "Kolejka chroni komputer przed przeciążeniem; żadne wymaganie jej nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_process_cleanup",
+       "checks": "sprzątanie procesów i limity czasu komend",
+       "tool": "Zatrzymywanie procesów po komendzie to obsługa komputera, której żadne wymaganie nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_task_cli_view",
+       "checks": "zwięzły wydruk komend zadania",
+       "tool": "Skraca wydruk komend zadania; żadne wymaganie nie mówi o jego długości.",
+       "result": "pass"
+      },
+      {
+       "module": "test_tmp_cleanup",
+       "checks": "usuwanie starych plików roboczych",
+       "tool": "Usuwa stare pliki robocze; żadne wymaganie nie opisuje porządku na dysku.",
+       "result": "pass"
+      }
      ]
     },
     {
@@ -1900,7 +2004,13 @@
        "closed": "2026-12-21T03:35:49",
        "commit": "a426ff6"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://bloomgrid.bialobrzeg.pl/",
+      "prototype": "https://prototypes.bialobrzeg.pl/bloomgrid/",
+      "error": null
+     },
+     "tool_modules": []
     }
    ],
    "tasks": {
@@ -5781,7 +5891,14 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_process",
+        "checks": "przebieg zadania: kontrakt, zgody, recenzja, zamknięcie",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-2",
@@ -5792,7 +5909,54 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_flutter_application",
+        "checks": "uruchamianie aplikacji Flutter i jej zrzuty",
+        "result": "pass"
+       },
+       {
+        "module": "test_flutter_macos",
+        "checks": "operacje Flutter na Macu",
+        "result": "pass"
+       },
+       {
+        "module": "test_macos_ax_e2e_tool",
+        "checks": "sterowanie aplikacją Maca jak użytkownik",
+        "result": "pass"
+       },
+       {
+        "module": "test_macos_foreground_guard",
+        "checks": "kontrola aplikacji na pierwszym planie",
+        "result": "pass"
+       },
+       {
+        "module": "test_python_adapter",
+        "checks": "operacje produktu w Pythonie",
+        "result": "pass"
+       },
+       {
+        "module": "test_technology",
+        "checks": "zdolności technologii do testów, także e2e",
+        "result": "pass"
+       },
+       {
+        "module": "test_typescript_adapter",
+        "checks": "operacje produktu w TypeScript",
+        "result": "pass"
+       },
+       {
+        "module": "test_web_application",
+        "checks": "uruchamianie aplikacji webowej",
+        "result": "pass"
+       },
+       {
+        "module": "test_web_test_session",
+        "checks": "sesja przeglądarki do testów aplikacji",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-3",
@@ -5803,7 +5967,34 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_capture",
+        "checks": "zrzuty prototypu w zadeklarowanym rozmiarze",
+        "result": "pass"
+       },
+       {
+        "module": "test_public_application_capture",
+        "checks": "zrzuty aplikacji i prototypu do porównania",
+        "result": "pass"
+       },
+       {
+        "module": "test_requirements",
+        "checks": "stany i uzgodnione różnice względem prototypu",
+        "result": "pass"
+       },
+       {
+        "module": "test_visual_pair_gaps",
+        "checks": "ostrzeżenie o brakujących parach porównania wyglądu",
+        "result": "pass"
+       },
+       {
+        "module": "test_web_capture",
+        "checks": "zrzuty aplikacji webowej i ich porównanie",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-4",
@@ -5814,7 +6005,24 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_architecture",
+        "checks": "cykle importów i nowe pliki względem ramy architektury",
+        "result": "pass"
+       },
+       {
+        "module": "test_codebase",
+        "checks": "mapa kodu i zmienione asercje testów",
+        "result": "pass"
+       },
+       {
+        "module": "test_planned_gaps",
+        "checks": "luka ramy albo testu wskazuje zadanie, które ją zamknie",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-5",
@@ -5825,7 +6033,19 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_lead_onboarding",
+        "checks": "nowa rozmowa dostaje role i stan pracy z plików, a rola przechodzi po /clear",
+        "result": "pass"
+       },
+       {
+        "module": "test_notes",
+        "checks": "uwagi i plan przechodzą przez /clear i kompresję",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-6",
@@ -5836,7 +6056,64 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_architecture",
+        "checks": "cykle importów i nowe pliki względem ramy architektury",
+        "result": "pass"
+       },
+       {
+        "module": "test_claude_integration",
+        "checks": "hooki pilnują granic Wykonawcy i recenzenta",
+        "result": "pass"
+       },
+       {
+        "module": "test_code_quality",
+        "checks": "historia liczb o jakości kodu",
+        "result": "pass"
+       },
+       {
+        "module": "test_codebase",
+        "checks": "mapa kodu i zmienione asercje testów",
+        "result": "pass"
+       },
+       {
+        "module": "test_designer_eval_checker",
+        "checks": "oceniacz struktury paczki prototypu w evalach",
+        "result": "pass"
+       },
+       {
+        "module": "test_doc_references",
+        "checks": "ścieżki i nazwy z kodu cytowane w dokumentach istnieją",
+        "result": "pass"
+       },
+       {
+        "module": "test_evals",
+        "checks": "evale instrukcji ról oceniane kodem",
+        "result": "pass"
+       },
+       {
+        "module": "test_flutter_coverage",
+        "checks": "pokrycie testów Flutter jako pomiar",
+        "result": "pass"
+       },
+       {
+        "module": "test_process_requirements",
+        "checks": "każde wymaganie procesu ma realizację i sprawdzenie",
+        "result": "pass"
+       },
+       {
+        "module": "test_ruff",
+        "checks": "błędy w kodzie procesu wykrywane narzędziem",
+        "result": "pass"
+       },
+       {
+        "module": "test_shell_command",
+        "checks": "hooki rozumieją komendę tak jak powłoka",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-7",
@@ -5847,7 +6124,34 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_command_memory",
+        "checks": "limit pamięci testów w nadzorcy komend",
+        "result": "pass"
+       },
+       {
+        "module": "test_input_hash",
+        "checks": "wynik testów traci ważność po zmianie wejść",
+        "result": "pass"
+       },
+       {
+        "module": "test_requirement_runner",
+        "checks": "uruchamianie testów wymagań i odciski przypadków",
+        "result": "pass"
+       },
+       {
+        "module": "test_requirements_catalog",
+        "checks": "wybór testów z katalogu wymagań",
+        "result": "pass"
+       },
+       {
+        "module": "test_self_tests",
+        "checks": "dobór testów procesu do zmiany",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-8",
@@ -5858,7 +6162,99 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_activity_boundaries",
+        "checks": "granice czynności agentów w pomiarze czasu",
+        "result": "pass"
+       },
+       {
+        "module": "test_audit_report",
+        "checks": "raport z telemetrii: czasy, narzędzia, oczekiwanie",
+        "result": "pass"
+       },
+       {
+        "module": "test_command_telemetry_failure",
+        "checks": "awaria pomiaru nie gubi wyniku komendy",
+        "result": "pass"
+       },
+       {
+        "module": "test_decision_cycles",
+        "checks": "cykle decyzji i zwrotów w pomiarze",
+        "result": "pass"
+       },
+       {
+        "module": "test_execution_measurement",
+        "checks": "czas wykonania komend bez zgadywania",
+        "result": "pass"
+       },
+       {
+        "module": "test_fork_guard",
+        "checks": "fork zapisuje pliki sam, w granicach forkującego",
+        "result": "pass"
+       },
+       {
+        "module": "test_hook_adapter",
+        "checks": "zapis wywołań narzędzi bez treści jawnej",
+        "result": "pass"
+       },
+       {
+        "module": "test_measurement_metrics",
+        "checks": "liczenie czasu równoległej pracy",
+        "result": "pass"
+       },
+       {
+        "module": "test_metrics",
+        "checks": "liczby zadań: zwroty, próby, czas",
+        "result": "pass"
+       },
+       {
+        "module": "test_option_paths",
+        "checks": "ścieżki w komendach liczone od produktu",
+        "result": "pass"
+       },
+       {
+        "module": "test_series_scope",
+        "checks": "zakres pomiaru serii zadań",
+        "result": "pass"
+       },
+       {
+        "module": "test_task_archive",
+        "checks": "archiwum zadania i audyt po fakcie",
+        "result": "pass"
+       },
+       {
+        "module": "test_task_telemetry",
+        "checks": "zdarzenia zadania w telemetrii",
+        "result": "pass"
+       },
+       {
+        "module": "test_telemetry_identity",
+        "checks": "kto wykonał czynność w pomiarze",
+        "result": "pass"
+       },
+       {
+        "module": "test_telemetry_routing",
+        "checks": "pomiar trafia do właściwego produktu i zadania",
+        "result": "pass"
+       },
+       {
+        "module": "test_voice_recovery_hook",
+        "checks": "komunikaty głosowe wracają po starcie sesji",
+        "result": "pass"
+       },
+       {
+        "module": "test_work_classification",
+        "checks": "automatyczna kategoria pracy",
+        "result": "pass"
+       },
+       {
+        "module": "test_work_measurement",
+        "checks": "łączny czas pracy ról bez podwójnego liczenia",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-9",
@@ -5869,7 +6265,14 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_task_archive",
+        "checks": "archiwum zadania i audyt po fakcie",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-10",
@@ -5880,7 +6283,8 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": []
      },
      {
       "id": "P-11",
@@ -5891,7 +6295,24 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_cost",
+        "checks": "zgoda, limit i rejestr płatnych usług",
+        "result": "pass"
+       },
+       {
+        "module": "test_data_model",
+        "checks": "kluczowa zmiana modelu danych wymaga osobnej zgody",
+        "result": "pass"
+       },
+       {
+        "module": "test_process",
+        "checks": "przebieg zadania: kontrakt, zgody, recenzja, zamknięcie",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-12",
@@ -5902,7 +6323,19 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_claude_integration",
+        "checks": "hooki pilnują granic Wykonawcy i recenzenta",
+        "result": "pass"
+       },
+       {
+        "module": "test_process",
+        "checks": "przebieg zadania: kontrakt, zgody, recenzja, zamknięcie",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-13",
@@ -5913,7 +6346,34 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_bootstrap",
+        "checks": "bootstrapy ról składane z jednego źródła",
+        "result": "pass"
+       },
+       {
+        "module": "test_knowledge_freshness",
+        "checks": "dokumenty pochodne są aktualne",
+        "result": "pass"
+       },
+       {
+        "module": "test_process_documents",
+        "checks": "referencje i definicje ról z generatora",
+        "result": "pass"
+       },
+       {
+        "module": "test_process_guidance",
+        "checks": "zasady w skillach i onboardingu są spójne",
+        "result": "pass"
+       },
+       {
+        "module": "test_tool_help",
+        "checks": "pomoc komend zgodna z wygenerowaną referencją",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-14",
@@ -5924,7 +6384,24 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_dashboard",
+        "checks": "dane Dyspozytorni Fabryk",
+        "result": "pass"
+       },
+       {
+        "module": "test_dashboard_app",
+        "checks": "aplikacja Dyspozytorni: komendy, ekrany, kolory",
+        "result": "pass"
+       },
+       {
+        "module": "test_user_views",
+        "checks": "widoki modelu danych i architektury dla Użytkownika",
+        "result": "pass"
+       }
+      ]
      },
      {
       "id": "P-15",
@@ -5935,7 +6412,34 @@
       "tasks": [],
       "criteria": [],
       "tests": [],
-      "counts": {}
+      "counts": {},
+      "modules": [
+       {
+        "module": "test_lead_onboarding",
+        "checks": "nowa rozmowa dostaje role i stan pracy z plików, a rola przechodzi po /clear",
+        "result": "pass"
+       },
+       {
+        "module": "test_leaders",
+        "checks": "rejestr sesji Liderów i przejęcie roli",
+        "result": "pass"
+       },
+       {
+        "module": "test_session_product",
+        "checks": "sesja Lidera zmienia tylko swój produkt",
+        "result": "pass"
+       },
+       {
+        "module": "test_shell_boundary",
+        "checks": "zmiany plików bez aktywnego zadania są widoczne",
+        "result": "pass"
+       },
+       {
+        "module": "test_shell_command",
+        "checks": "hooki rozumieją komendę tak jak powłoka",
+        "result": "pass"
+       }
+      ]
      }
     ],
     "bloomgrid": [
@@ -10366,7 +10870,13 @@
        "closed": "2026-12-17T10:31",
        "commit": "a17c3e8"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://example.com/atlas/",
+      "prototype": "https://example.com/atlas/prototyp/",
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "kompas",
@@ -10450,7 +10960,13 @@
        "closed": "2026-12-18T17:22",
        "commit": "5d03e9a"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://example.com/kompas/",
+      "prototype": null,
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "sygnal",
@@ -10489,7 +11005,13 @@
        "closed": "2026-12-10T10:12",
        "commit": "c02a6e8"
       }
-     ]
+     ],
+     "links": {
+      "app": null,
+      "prototype": null,
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "proces",
@@ -10571,6 +11093,49 @@
        "title": "Szybszy odczyt osi zadania",
        "closed": "2026-12-18T09:50",
        "commit": "f61e2b4"
+      }
+     ],
+     "links": {
+      "app": null,
+      "prototype": "https://prototypes.bialobrzeg.pl/softwarefactory/",
+      "error": null
+     },
+     "tool_modules": [
+      {
+       "module": "test_candidate_boundary",
+       "checks": "kandydat wymienia dokładnie te pliki, które zmieniono",
+       "tool": "Pilnuje zgodności zgłoszenia z Gitem; żadne wymaganie tego nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_clean_product_workspace",
+       "checks": "przykładowa konfiguracja produktu w czystym folderze",
+       "tool": "Sprawdza tylko przykładową konfigurację używaną przez inne testy.",
+       "result": "pass"
+      },
+      {
+       "module": "test_command_queue",
+       "checks": "kolejka testów: jeden ciężki przebieg naraz",
+       "tool": "Kolejka chroni komputer przed przeciążeniem; żadne wymaganie jej nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_process_cleanup",
+       "checks": "sprzątanie procesów i limity czasu komend",
+       "tool": "Zatrzymywanie procesów po komendzie to obsługa komputera, której żadne wymaganie nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_task_cli_view",
+       "checks": "zwięzły wydruk komend zadania",
+       "tool": "Skraca wydruk komend zadania; żadne wymaganie nie mówi o jego długości.",
+       "result": "pass"
+      },
+      {
+       "module": "test_tmp_cleanup",
+       "checks": "usuwanie starych plików roboczych",
+       "tool": "Usuwa stare pliki robocze; żadne wymaganie nie opisuje porządku na dysku.",
+       "result": "pass"
       }
      ]
     }
@@ -10656,7 +11221,13 @@
        "closed": "2026-12-17T10:31",
        "commit": "a17c3e8"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://example.com/atlas/",
+      "prototype": "https://example.com/atlas/prototyp/",
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "kompas",
@@ -10742,7 +11313,13 @@
        "closed": "2026-12-18T17:22",
        "commit": "5d03e9a"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://example.com/kompas/",
+      "prototype": null,
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "sygnal",
@@ -10781,7 +11358,13 @@
        "closed": "2026-12-10T10:12",
        "commit": "c02a6e8"
       }
-     ]
+     ],
+     "links": {
+      "app": null,
+      "prototype": null,
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "proces",
@@ -10864,6 +11447,49 @@
        "closed": "2026-12-18T09:50",
        "commit": "f61e2b4"
       }
+     ],
+     "links": {
+      "app": null,
+      "prototype": "https://prototypes.bialobrzeg.pl/softwarefactory/",
+      "error": null
+     },
+     "tool_modules": [
+      {
+       "module": "test_candidate_boundary",
+       "checks": "kandydat wymienia dokładnie te pliki, które zmieniono",
+       "tool": "Pilnuje zgodności zgłoszenia z Gitem; żadne wymaganie tego nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_clean_product_workspace",
+       "checks": "przykładowa konfiguracja produktu w czystym folderze",
+       "tool": "Sprawdza tylko przykładową konfigurację używaną przez inne testy.",
+       "result": "pass"
+      },
+      {
+       "module": "test_command_queue",
+       "checks": "kolejka testów: jeden ciężki przebieg naraz",
+       "tool": "Kolejka chroni komputer przed przeciążeniem; żadne wymaganie jej nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_process_cleanup",
+       "checks": "sprzątanie procesów i limity czasu komend",
+       "tool": "Zatrzymywanie procesów po komendzie to obsługa komputera, której żadne wymaganie nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_task_cli_view",
+       "checks": "zwięzły wydruk komend zadania",
+       "tool": "Skraca wydruk komend zadania; żadne wymaganie nie mówi o jego długości.",
+       "result": "pass"
+      },
+      {
+       "module": "test_tmp_cleanup",
+       "checks": "usuwanie starych plików roboczych",
+       "tool": "Usuwa stare pliki robocze; żadne wymaganie nie opisuje porządku na dysku.",
+       "result": "pass"
+      }
      ]
     }
    ],
@@ -10914,7 +11540,13 @@
        "closed": "2026-12-17T10:31",
        "commit": "a17c3e8"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://example.com/atlas/",
+      "prototype": "https://example.com/atlas/prototyp/",
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "kompas",
@@ -10953,7 +11585,13 @@
        "closed": "2026-12-18T17:22",
        "commit": "5d03e9a"
       }
-     ]
+     ],
+     "links": {
+      "app": "https://example.com/kompas/",
+      "prototype": null,
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "sygnal",
@@ -10992,7 +11630,13 @@
        "closed": "2026-12-10T10:12",
        "commit": "c02a6e8"
       }
-     ]
+     ],
+     "links": {
+      "app": null,
+      "prototype": null,
+      "error": null
+     },
+     "tool_modules": []
     },
     {
      "id": "proces",
@@ -11025,6 +11669,49 @@
        "title": "Szybszy odczyt osi zadania",
        "closed": "2026-12-18T09:50",
        "commit": "f61e2b4"
+      }
+     ],
+     "links": {
+      "app": null,
+      "prototype": "https://prototypes.bialobrzeg.pl/softwarefactory/",
+      "error": null
+     },
+     "tool_modules": [
+      {
+       "module": "test_candidate_boundary",
+       "checks": "kandydat wymienia dokładnie te pliki, które zmieniono",
+       "tool": "Pilnuje zgodności zgłoszenia z Gitem; żadne wymaganie tego nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_clean_product_workspace",
+       "checks": "przykładowa konfiguracja produktu w czystym folderze",
+       "tool": "Sprawdza tylko przykładową konfigurację używaną przez inne testy.",
+       "result": "pass"
+      },
+      {
+       "module": "test_command_queue",
+       "checks": "kolejka testów: jeden ciężki przebieg naraz",
+       "tool": "Kolejka chroni komputer przed przeciążeniem; żadne wymaganie jej nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_process_cleanup",
+       "checks": "sprzątanie procesów i limity czasu komend",
+       "tool": "Zatrzymywanie procesów po komendzie to obsługa komputera, której żadne wymaganie nie opisuje.",
+       "result": "pass"
+      },
+      {
+       "module": "test_task_cli_view",
+       "checks": "zwięzły wydruk komend zadania",
+       "tool": "Skraca wydruk komend zadania; żadne wymaganie nie mówi o jego długości.",
+       "result": "pass"
+      },
+      {
+       "module": "test_tmp_cleanup",
+       "checks": "usuwanie starych plików roboczych",
+       "tool": "Usuwa stare pliki robocze; żadne wymaganie nie opisuje porządku na dysku.",
+       "result": "pass"
       }
      ]
     }

@@ -1,5 +1,15 @@
 # Changelog prototypu
 
+## r3.4 (2026-12-24)
+
+- Baza: `r3.3`. Zadanie `PROC-testy-wymagan-procesu` (Tomasz: „testy podpiete pod wymagania”).
+- Nowe `component.module-summary` (`element.requirements.req.<ID>.modules`) i `component.module-list` (`element.requirement-detail.modules`, `element.requirements.tools`); wynik `unknown` („wynik nieznany”). Wymaganie procesu ma pole `modules`, a produkt `tool_modules`. Pozostałe ID bez zmian.
+
+## r3.3 (2026-12-24)
+
+- Baza: `r3.2.2`. Zadanie `PROC-podglad-produktow` (Tomasz: „zobaczyc jak pracuje fabryka i jak dzialaja produkty”).
+- Nowy `component.product-links` w linijce pod tytułem ekranów Zadania (`element.tasks.links`) i Wymagania (`element.requirements.links`), z linkami `.app` i `.prototype` (`interaction.open-product-link`); brakujący adres jest nazwany, a błędny wpis ustawień podaje powód. Dane produktu mają `links` {app, prototype, error}. Pozostałe ID bez zmian.
+
 ## r3.2.2 (2026-12-24)
 
 - Baza: `r3.2.1`. Zadanie `PROC-male-poprawki-12-24`: przygotowanie do publikacji. Usunięty stan `task-detail.diff-real` z przykładem w katalogu i danymi (fragmenty kodu procesu); podgląd zmian pokazują fikcyjne stany `task-detail.commits` i `task-detail.diff`. Ścieżki produktów w danych bez folderu użytkownika.

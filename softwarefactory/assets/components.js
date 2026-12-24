@@ -43,7 +43,7 @@
       suspended: 'wstrzymane', closed: 'zamknięte', cancelled: 'anulowane' },
     categories: { implementation: 'kod', tests: 'testy (pisanie)', test_run: 'uruchamianie testów', process: 'proces', analysis: 'analiza' },
     actors: { lead: 'Lider', executor: 'Wykonawca', reviewer: 'Recenzent', other: 'Inni' },
-    results: { pass: 'zielony', fail: 'czerwony', not_run: 'nieuruchomiony', stale: 'nieaktualny', no_test: 'bez testu', planned: 'zaplanowany', running: 'w toku', manual: 'ręczny' },
+    results: { pass: 'zielony', fail: 'czerwony', not_run: 'nieuruchomiony', stale: 'nieaktualny', no_test: 'bez testu', planned: 'zaplanowany', running: 'w toku', manual: 'ręczny', unknown: 'wynik nieznany' },
     levels: { unit: 'jednostkowy', integration: 'integracyjny', e2e: 'ścieżka użytkownika', measurement: 'pomiar', manual: 'ręczny', visual: 'wizualny', schema: 'schemat danych',
       property: 'własności' },
   };
@@ -58,7 +58,7 @@
   /* component.test-result-badge */
   function resultBadge(result, elementId, extra) {
     return h('span', { class: `result ${result}`, 'data-component-id': 'component.test-result-badge', 'data-element-id': elementId,
-      'data-variant': result }, h('span', { class: 'ico' }, icon(result, { size: 12 })), L.results[result],
+      'data-variant': result }, h('span', { class: 'ico' }, icon(result === 'unknown' ? 'question' : result, { size: 12 })), L.results[result],
       extra ? h('span', { class: 'when num' }, extra) : null);
   }
 
@@ -236,6 +236,18 @@
         : fact('gaps', 'Braki', untested ? '—' : (p.case_gaps || 0) + (p.stale_cases || 0), untested ? 'brak danych' : gaps.length === 2 ? `w tym ${gaps[0]}` : gaps[0] || 'bez braków', gaps.length && !untested ? 'warning' : null, untested ? undefined : gaps.join(', ') || undefined)),
     h('span', { class: 'card-last', 'data-element-id': `${elementId}.recent`, title: last ? `Zamknięte w 7 dni: ${p.closed_last_7_days}. Ostatnio ${dm(last.closed)}: ${last.id} ${last.title}, ${last.commit ? `commit ${last.commit}` : 'bez commitu'}` : null },
       h('span', { class: 'closed7 num' }, icon('done', { size: 12 }), `${p.closed_last_7_days} w 7 dni`), h('span', { class: 'what' }, last ? last.title : 'brak zamkniętych zadań')));
+  }
+
+  /* component.product-links: wyjście do działającego produktu; zwykły link, bo okno aplikacji nie otwiera nowych okien skryptem. */
+  function productLinks(p, { elementId }) {
+    if (!p.links) return null;
+    const { app, prototype, error } = p.links;
+    const link = (kind, label, href) => h('a', { href, target: '_blank', rel: 'noopener noreferrer', title: href, 'data-element-id': `${elementId}.${kind}`,
+      'data-interaction-id': 'interaction.open-product-link' }, icon('external', { size: 12 }), label);
+    const missing = [app || p.id === 'proces' ? null : 'aplikacji', prototype ? null : 'prototypu'].filter(Boolean);
+    return h('span', { class: 'plinks', 'data-component-id': 'component.product-links', 'data-element-id': elementId, 'data-variant': error ? 'error' : missing.length ? 'partial' : 'ready' },
+      app ? link('app', 'Otwórz opublikowaną wersję', app) : null, prototype ? link('prototype', 'Otwórz prototyp', prototype) : null,
+      error ? h('span', { class: 'problem', role: 'status' }, `Błędny adres: ${error}`) : missing.length ? h('span', { class: 'none' }, `Brak adresu ${missing.join(' i ')}`) : null);
   }
 
   /* component.filter-bar */
@@ -553,6 +565,24 @@
       hidden ? h('div', { class: 'no-tests' }, `Ukryto ${hidden} ${plural(hidden, 'test', 'testy', 'testów')} bez szukanego tekstu.`) : null) : null);
   }
 
+  /* component.module-list: moduły testów procesu powiązane z wymaganiem albo narzędziowe (z powodem); najgorszy wynik pierwszy. */
+  const MODULE_ORDER = ['fail', 'unknown', 'pass'];
+  const worst = (modules) => MODULE_ORDER.find((k) => modules.some((m) => m.result === k));
+  function moduleSummary(modules, elementId) {
+    const base = { 'data-element-id': elementId, 'data-component-id': 'component.module-summary' };
+    if (!modules.length) return h('span', { ...base, class: 'muted', 'data-variant': 'none' }, 'bez testów skryptowych');
+    const w = worst(modules), n = modules.filter((m) => m.result === w).length, count = `${modules.length} ${plural(modules.length, 'moduł', 'moduły', 'modułów')}`;
+    const note = w === 'pass' ? (n === 1 ? 'zielony' : 'wszystkie zielone') : w === 'fail' ? `${n} ${plural(n, 'czerwony', 'czerwone', 'czerwonych')}` : 'wynik nieznany';
+    return h('span', { ...base, class: `result summary ${w}`, 'data-variant': w }, h('span', { class: 'ico' }, icon(w === 'unknown' ? 'question' : w, { size: 12 })), `Powiązane moduły testów: ${count}, ${note}`);
+  }
+  function moduleList({ modules, title, note, elementId }) {
+    const ordered = modules.slice().sort((a, b) => MODULE_ORDER.indexOf(a.result) - MODULE_ORDER.indexOf(b.result));
+    return h('section', { class: 'panel modules', 'aria-label': title, 'data-component-id': 'component.module-list', 'data-element-id': elementId, 'data-variant': modules.length ? worst(modules) : 'none' },
+      h('h2', {}, title, modules.length ? h('span', { class: 'count num' }, modules.length) : null), note ? h('p', { class: 'muted' }, note) : null,
+      modules.length ? h('ul', {}, ordered.map((m) => h('li', { 'data-element-id': `${elementId}.${m.module}` }, resultBadge(m.result, `${elementId}.${m.module}.result`),
+        h('div', { class: 'what' }, m.checks, m.tool ? h('div', { class: 'muted' }, m.tool) : null), h('span', { class: 'mono muted' }, m.module)))) : h('div', { class: 'muted' }, 'bez testów skryptowych'));
+  }
+
   /* component.requirement-card: wymaganie zawsze otwarte; rozwija się tylko kryterium. */
   function requirementCard(r, { rows, onOpen, query, elementId }) {
     const cases = present(r.counts).length > 0;
@@ -563,6 +593,7 @@
         h('button', { class: 'btn', 'data-element-id': `${elementId}.open`, 'data-interaction-id': 'interaction.open-requirement', onclick: onOpen }, 'Otwórz wymaganie')),
       cases ? coverageBar({ counts: r.counts, elementId: `${elementId}.coverage` }) : null,
       r.description ? h('p', { class: 'rcard-text' }, marked(r.description, query)) : null,
+      r.modules ? h('div', { class: 'rcard-modules' }, moduleSummary(r.modules, `${elementId}.modules`)) : null,
       rows.length ? h('div', { class: 'criteria' }, rows) : null);
   }
 
@@ -627,7 +658,7 @@
     return h('div', { class: 'shell', 'data-component-id': 'component.app-shell', 'data-element-id': 'element.app-shell' }, nav, h('div', { class: 'shell-main' }, top, main));
   }
 
-  window.CC = { commitList, diffView, h, dur, durS, hm, dm, minutesBetween, labels: L, stateBadge, resultBadge, signal, navItem, refreshStatus, metric, productCard, lineRow, lineList, productionLine, stationTrack, signalTower, icon, passedOf, filterBar, dataTable,
-    stateTimeline, workTimeline, categoryBreakdown, eventList, detailPanel, testSummary, coverageBar, testCase, criterionRow, requirementCard, requirementFilter, requirementIndex, ATTENTION, RESULT_ORDER, plural, resultForms: RESULT_FORMS, keepPlace,
+  window.CC = { commitList, diffView, h, dur, durS, hm, dm, minutesBetween, labels: L, stateBadge, resultBadge, signal, navItem, refreshStatus, metric, productCard, productLinks, lineRow, lineList, productionLine, stationTrack, signalTower, icon, passedOf, filterBar, dataTable,
+    stateTimeline, workTimeline, categoryBreakdown, eventList, detailPanel, testSummary, coverageBar, testCase, criterionRow, requirementCard, moduleList, requirementFilter, requirementIndex, ATTENTION, RESULT_ORDER, plural, resultForms: RESULT_FORMS, keepPlace,
     emptyState, errorBanner, appShell };
 })();

@@ -78,7 +78,7 @@
     if (all.some((t) => 'lead_questions' in t)) columns.push({ key: 'lead_questions', label: 'Pytania Wykonawcy', right: true, cell: (r) => num(r.lead_questions) });
     const clear = () => { ui.filter = []; ui.query = ''; ctx.render(); };
     const content = h('div', { 'data-screen-id': 'tasks' },
-      h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, `Zadania · ${ctx.product.name}`), h('div', { class: 'sub' }, `${all.length} ${C.plural(all.length, 'zadanie', 'zadania', 'zadań')}, ${rows.length} ${C.plural(rows.length, 'widoczne', 'widoczne', 'widocznych')}`))),
+      h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, `Zadania · ${ctx.product.name}`), h('div', { class: 'sub' }, `${all.length} ${C.plural(all.length, 'zadanie', 'zadania', 'zadań')}, ${rows.length} ${C.plural(rows.length, 'widoczne', 'widoczne', 'widocznych')}`, C.productLinks(ctx.product, { elementId: 'element.tasks.links' })))),
       C.filterBar({ states: TASK_STATES, counts, selected: ui.filter, query: ui.query, elementId: 'element.tasks.filters',
         onToggle: (s) => { ui.filter = ui.filter.includes(s) ? ui.filter.filter((x) => x !== s) : [...ui.filter, s]; ctx.render(); },
         onQuery: (v) => { ui.query = v; ctx.render(); document.querySelector('[data-element-id="element.tasks.filters.search"]').focus(); } }),
@@ -205,7 +205,9 @@
         const text = !r.criteria.length && st.group === 'all' && (!q || has(r, ['id', 'title', 'description'], q));
         return rows.length || text ? C.requirementCard(r, { rows, query: q, elementId: `element.requirements.req.${r.id}`, onOpen: () => ctx.openRequirement(r.id) }) : null;
       }).filter(Boolean);
-      list.replaceChildren(...(cards.length ? cards : [h('div', { class: 'panel' }, !reqs.length ? C.emptyState({ title: 'Brak wymagań', body: 'Produkt nie ma jeszcze zapisanych wymagań.', elementId: 'element.requirements.empty' }) : C.emptyState({ title: 'Brak kryteriów', body: 'Żadne kryterium nie pasuje do filtra i wyszukiwania.', elementId: 'element.requirements.empty',
+      const tools = ctx.product.tool_modules || [];
+      const toolList = cards.length && tools.length && st.group === 'all' && !q ? C.moduleList({ modules: tools, title: 'Moduły narzędziowe bez wymagania', note: 'Sprawdzają narzędzia pomocnicze, których żadne wymaganie nie opisuje.', elementId: 'element.requirements.tools' }) : null;
+      list.replaceChildren(...(cards.length ? [...cards, toolList].filter(Boolean) : [h('div', { class: 'panel' }, !reqs.length ? C.emptyState({ title: 'Brak wymagań', body: 'Produkt nie ma jeszcze zapisanych wymagań.', elementId: 'element.requirements.empty' }) : C.emptyState({ title: 'Brak kryteriów', body: 'Żadne kryterium nie pasuje do filtra i wyszukiwania.', elementId: 'element.requirements.empty',
         action: h('button', { class: 'btn', 'data-element-id': 'element.requirements.empty.clear', 'data-interaction-id': 'interaction.clear-requirement-filter', onclick: () => { Object.assign(st, { group: 'all', query: '', open: {} }); drawAll(); } }, 'Wyczyść filtr') }))]));
       const shown = new Set(cards.map((el) => el.dataset.elementId.replace('element.requirements.req.', '')));
       side.replaceChildren(C.requirementIndex({ items: reqs.filter((r) => shown.has(r.id)), elementId: 'element.requirements.index',
@@ -239,7 +241,7 @@
     const content = h('div', { 'data-screen-id': 'requirements' },
       h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, `Wymagania · ${ctx.product.name}`),
         h('div', { class: 'sub' }, crit.length ? `${reqs.length} ${C.plural(reqs.length, 'wymaganie', 'wymagania', 'wymagań')}, ${crit.length} ${C.plural(crit.length, 'kryterium', 'kryteria', 'kryteriów')} · ostatni pełny przebieg ${ctx.product.last_full_run ? C.dm(ctx.product.last_full_run.at) : '—'}`
-          : !reqs.length ? 'brak wymagań' : `${reqs.length} ${C.plural(reqs.length, 'wymaganie', 'wymagania', 'wymagań')} · ${reqs.some((r) => r.status) ? `stan z kwartalnej oceny procesu${processRun ? ` · testy procesu ${C.passedOf(processRun)}, ${C.dm(processRun.at)}` : ''}` : 'bez kryteriów'}`)),
+          : !reqs.length ? 'brak wymagań' : `${reqs.length} ${C.plural(reqs.length, 'wymaganie', 'wymagania', 'wymagań')} · ${reqs.some((r) => r.status) ? `stan z kwartalnej oceny procesu${processRun ? ` · testy procesu ${C.passedOf(processRun)}, ${C.dm(processRun.at)}` : ''}` : 'bez kryteriów'}`, C.productLinks(ctx.product, { elementId: 'element.requirements.links' }))),
       crit.length ? h('div', { class: 'facts groups' }, ['fail', 'stale', 'not_run', 'no_test', 'planned', 'manual', 'pass'].filter((k) => n(k) || k === 'pass' || k === 'fail').map((k) =>
         C.metric({ value: n(k), label: { no_test: 'bez testu', planned: 'zaplanowane', manual: 'tylko ręczne' }[k] || C.resultForms[k][1], tone: !n(k) ? null : k === 'fail' ? 'critical' : C.ATTENTION.includes(k) ? 'warning' : null, elementId: `element.requirements.metric.${k}` }))) : null),
       reqs.length ? bar : null, h('div', { class: 'req-layout' }, side, list));
@@ -254,7 +256,9 @@
       h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, h('span', { class: 'mono head-id' }, r.id), r.title),
         h('div', { class: 'sub' }, r.status ? `stan: ${r.status}` : `${r.criteria.length} ${C.plural(r.criteria.length, 'kryterium', 'kryteria', 'kryteriów')} · ${r.tasks.length} ${C.plural(r.tasks.length, 'zadanie', 'zadania', 'zadań')}`))),
       r.description ? h('section', { class: 'panel', 'aria-label': 'Opis wymagania', 'data-element-id': 'element.requirement-detail.process-status' }, h('p', { class: 'rcard-text' }, r.description),
-        h('div', { class: 'muted' }, 'Wymaganie procesu nie ma przypadków testów; jego stan ocenia kwartalna ocena procesu.')) : null,
+        h('div', { class: 'muted' }, 'Stan wymagania ocenia kwartalna ocena procesu. Testy sprawdzają mechanizmy, które je realizują.')) : null,
+      r.modules ? C.moduleList({ modules: r.modules, title: 'Powiązane moduły testów', elementId: 'element.requirement-detail.modules',
+        note: r.modules.length && ctx.product.last_full_run ? `Wynik z ostatniego pełnego przebiegu testów procesu, ${C.dm(ctx.product.last_full_run.at)}.` : null }) : null,
       r.criteria.length ? h('div', { class: 'rcard' }, C.coverageBar({ counts: r.counts, elementId: 'element.requirement-detail.coverage' }), h('div', { class: 'criteria' },
         r.criteria.map((c) => C.criterionRow(c, { tests: testsOf(r, c), open: true, elementId: `element.requirement-detail.criterion.${c.id}`, caseId: caseIds(r, 'element.requirement-detail'),
           selectedId: ui.selection && ui.selection.id, onSelect: selectCase })))) : null,
