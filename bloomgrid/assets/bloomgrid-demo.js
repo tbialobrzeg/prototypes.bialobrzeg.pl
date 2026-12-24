@@ -68,7 +68,9 @@
     return { box: box, board: board, start: start, idx: idx, n: n, pitch: pitch, m: m, cell: cell };
   }
 
-  BG.demoLabel = function (S, k) { return BG.fmt(S.demo_how, { r: S['novelty_' + k + '_name'] }); };
+  /* Zasady z nazwą w liczbie mnogiej: „Jak działają Pszczoły”, „How Bees work”. */
+  BG.PLURAL_RULES = { bees: true };
+  BG.demoLabel = function (S, k) { return BG.fmt(BG.PLURAL_RULES[k] ? S.demo_how_many : S.demo_how, { r: S['novelty_' + k + '_name'] }); };
   /* Wiersz „Jak działa …” w panelu pauzy: po jednym przycisku na zasadę poziomu. */
   BG.demoLinks = function (S, rules, onRule) {
     return h('div', { 'class': 'bg-demo-links', 'data-element-id': 'element.game.pause.rules' }, rules.map(function (k) {

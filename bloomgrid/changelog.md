@@ -1,5 +1,11 @@
 # Changelog
 
+## r12.3.1 „Jak działają Pszczoły” (2026-12-24)
+
+- Rewizja bazowa: `r12.3`. Rewizja docelowa: `r12.3.1`. Wejście: błąd gramatyczny „Jak działa Pszczoły”.
+- Nowy tekst `demo_how_many` („Jak działają {r}”, „How {r} work”) dla zasad z nazwą w liczbie mnogiej (`BG.PLURAL_RULES`). ID i stany bez zmian.
+- Znacznik wersji plików `?v=r123` → `?v=r1231`.
+
 ## r12.3 „Pszczoły” (2026-12-24)
 
 - Rewizja bazowa: `r12.2`. Rewizja docelowa: `r12.3`. Wejście: Tomasz 2026-12-24 („wszystkie nowe zasady mi się podobają”), układ zasad według Reprezentanta.
