@@ -325,11 +325,11 @@
     return layer;
   };
   /* r13: component.hedgehog-mark — Jeż stoi przy lewym brzegu swojego rzędu na jasnym krążku (na planszy gry i w pokazie zasady). Krążek wchodzi na pierwsze pole
-     rzędu najwyżej na 28% pola; nie przyjmuje dotyku. Na telefonie zajmuje też ramę planszy i margines ekranu.
+     rzędu najwyżej na 34% pola; nie przyjmuje dotyku. Na telefonie zajmuje też ramę planszy i margines ekranu.
      Znak rzędu to ciepłe światło na dnie pól tego rzędu (CSS --hogy), które przechodzi razem z Jeżem.
      size — średnica krążka; row — rząd planszy; place(row) ustawia go od razu; walk(…) i home(…) prowadzą Jeża w kroku zasady (BG.fx.ruleSteps). */
-  /* Znak przy lewym brzegu rzędu (Jeż, słońce): prawie tak duży jak pole. Wchodzi na pierwsze pole najwyżej na edgeOver (28% pola), więc kwiat i ramka zostają czytelne. */
-  BG.edgeOver = function (board) { return Math.round(board.geo.cell * 0.28); };
+  /* Znak przy lewym brzegu rzędu (Jeż, słońce): prawie tak duży jak pole. Wchodzi na pierwsze pole najwyżej na edgeOver (34% pola), więc kwiat i ramka zostają czytelne. */
+  BG.edgeOver = function (board) { return Math.round(board.geo.cell * 0.34); };
   BG.edgeSize = function (board) { var g = board.geo, room = g.wide || g.layout === 'landscape' || g.tablet ? g.cell : g.pad + g.gap + 16; return Math.round(Math.min(g.cell * 1.05, room + BG.edgeOver(board))); };
   BG.hedgehogMark = function (board, row, size, id) {
     var g = board.geo, d = size || BG.edgeSize(board), over = BG.edgeOver(board);
@@ -397,10 +397,10 @@
   /* r14: component.globe-mark — Śnieżna kula stoi na ramie planszy cały czas i przechyla się w prawo, gdy podgląd pokazuje linię (obrót po tym ruchu) i gdy plansza się
      obraca. Okna w pionie i Mac: na górnej ramie przy prawym rogu; telefon w poziomie nie ma miejsca nad planszą, więc kula stoi przy lewym dolnym rogu ramy. */
   BG.globeMark = function (board, size, id) {
-    var g = board.geo, land = g.layout === 'landscape', d = size || (g.wide ? 104 : land ? 52 : g.tablet ? 92 : g.layout === 'phone-merged' ? 56 : 76), out = g.wide ? 10 : 8;
+    var g = board.geo, land = g.layout === 'landscape', d = size || (g.wide ? 90 : land ? 52 : g.tablet ? 92 : g.layout === 'phone-merged' ? 56 : 76), out = g.wide ? 10 : 8;
     var el = h('div', { 'class': 'bg-globe', 'data-component-id': 'component.globe-mark', 'data-element-id': id || 'element.game.globe', 'aria-hidden': 'true', html: '<img src="assets/img/rule-globe.webp" alt=""><i></i><i></i><i></i><i></i>' });
     var a = board.cellBox(0), z = board.cellBox(63);
-    Object.assign(el.style, { width: d + 'px', height: d + 'px', left: (land ? a.x - d - 2 : g.layout === 'phone-merged' && !size ? (g.boardW - d) / 2 /* między Konewką a celem */ : z.x + z.s - d * 1.15) + 'px', top: (land ? g.boardW + out - d : 4 - out - d) + 'px' });
+    Object.assign(el.style, { width: d + 'px', height: d + 'px', left: (land ? a.x - d - 2 : g.layout === 'phone-merged' && !size ? (g.boardW - d) / 2 /* między Konewką a celem */ : z.x + z.s - d * (g.wide ? 1.7 : 1.15)) + 'px', top: (land ? g.boardW + out - d : 4 - out - d) + 'px' });
     if (land) el.style.setProperty('--out', '-11px'); /* w poziomie kula stoi obok pierwszej kolumny: przechylając się, odsuwa się od pola */
     var globe = { el: el, size: d }; globe.tilt = function (on) { el.classList.toggle('is-tilt', on); }; globe.turn = function (on) { el.classList.toggle('is-turn', on); };
     board.globe = globe; board.el.append(el); board.hint();
