@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bloomgrid — zima</title>
+<link rel="icon" href="assets/bloomgrid-mark.svg">
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r14">
+<script src="assets/bloomgrid-rules.js?v=r14"></script>
+<script src="assets/bloomgrid-ui.js?v=r14"></script>
+<script src="assets/bloomgrid-levels.js?v=r14"></script>
+<script src="assets/bloomgrid-demo.js?v=r14"></script>
+<style>
+html,body{margin:0;background:#DCE6EE} body{font-family:var(--font);color:var(--ink)}
+.zi{box-sizing:border-box;min-height:100vh;padding:12px 12px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.zi-steps{display:flex;gap:8px}
+.zi h1{margin:0;font-size:24px;line-height:1.15;text-align:center}
+.zi h1 small{font-size:15px;font-weight:600;opacity:.75;margin-left:6px}
+.zi-text{margin:0;max-width:420px;min-height:2.6em;font-size:16px;line-height:1.3;text-align:center;text-wrap:balance}
+.zi button.zi-b{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:4px 13px;border-radius:14px;border:2px solid #7F9BAE;background:#FFF;color:var(--ink);cursor:pointer}
+.zi button.zi-b[hidden]{display:none}
+.zi-steps button.zi-b{width:44px;padding:0}
+.zi button.zi-b[aria-current=step],.zi button.zi-b.is-main{background:#1F5E93;border-color:#1F5E93;color:#fff}
+.zi button.zi-b:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.zi-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.zi-stage{position:relative;overflow:hidden;border-radius:20px;background:#24384a;box-shadow:0 8px 30px rgba(20,40,60,.35)}
+.zi-stage>*{position:absolute;left:0;top:0;transform-origin:0 0}
+.zi-stage iframe{border:0;background:#24384a}
+.zi-demo{width:393px;height:852px;background:#24384a center/cover;overflow:hidden}
+.zi-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;width:min(100%,520px);margin:8px 0;padding:0;list-style:none}
+.zi-pics li{display:grid;justify-items:center;align-content:start;gap:6px;font-weight:600;font-size:14px;text-align:center}
+.zi-pics img{width:100%;max-width:160px;aspect-ratio:1;border-radius:18px;object-fit:contain}
+</style>
+</head>
+<body>
+<main class="zi">
+  <div class="zi-steps" role="group" aria-label="Kroki"></div>
+  <h1></h1>
+  <p class="zi-text"></p>
+  <div class="zi-box"></div>
+  <div class="zi-row zi-tools"></div>
+</main>
+<script>
+(async function () {
+  var GAME = 'gra.html';
+  var STEPS = [
+    { id: 'kula', title: 'Śnieżna kula', at: 'Poziom 66', rule: 'globe', state: 'game.level-66-globe', bg: 'ice-pond', text: 'Gdy zakwitnie rząd albo kolumna, cała grządka obraca się o ćwierć obrotu w prawo.' },
+    { id: 'gil', title: 'Gil', at: 'Poziom 71', rule: 'bullfinch', state: 'game.level-71-bullfinch', bg: 'holly-court', text: 'Gdy zakwitnie kwiat pod gilem, zakwitają też kwiaty dookoła. Potem gil leci na następny kwiat.' },
+    { id: 'slonce', title: 'Promień słońca', at: 'Poziom 76', rule: 'sunray', state: 'game.level-76-sunray', bg: 'aurora-garden', text: 'Gdy zakwitnie oświetlony rząd, zakwitają też rzędy obok. Po każdej sadzonce światło schodzi niżej.' },
+    { id: 'rysunki', title: 'Rysunki', text: 'U góry obrazki trzech nowych zasad. Na dole to, co widać na grządce.' },
+    { id: 'koniec', title: 'Koniec podróży', at: 'Po poziomie 80', state: 'journey.end', text: 'Ten ekran pojawia się po ostatnim poziomie.' }];
+  var PICS = [['rule-icon-globe', 'Śnieżna kula'], ['rule-icon-bullfinch', 'Gil'], ['rule-icon-sunray', 'Promień słońca'], ['rule-globe', 'Kula'], ['rule-bullfinch-fly', 'Gil w locie'], ['rule-feather', 'Piórko: tu usiądzie gil']];
+  var $ = function (s) { return document.querySelector(s); }, now = 0, demo = null, W = 393, H = 852;
+  var S = (await (await fetch('assets/fixtures.json?v=r14')).json()).fixtures['default'].strings;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function button(host, id, text, fn) { var b = el('button', 'zi-b', text); b.type = 'button'; b.dataset.id = id; b.addEventListener('click', fn); host.append(b); return b; }
+  /* Ekran telefonu mieści się w oknie razem z tekstem i przyciskami, ale nie maleje poniżej 60%. */
+  function fit() { var st = $('.zi-stage'); if (!st) return; var k = Math.min(1, (innerWidth - 24) / W, Math.max(0.6, (innerHeight - 236) / H)); st.style.width = W * k + 'px'; st.style.height = H * k + 'px'; st.firstElementChild.style.transform = 'scale(' + k + ')' + (st.dataset.shift || ''); }
+  function stopDemo() { if (demo) { var d = demo; demo = null; d.close(); } }
+  function stage(child) { var s = el('div', 'zi-stage'); s.append(child); $('.zi-box').replaceChildren(s); return s; }
+  function game(step) {
+    stopDemo(); var f = el('iframe'), s = stage(f); f.title = step.title; f.width = W + 32; f.height = H + 200;
+    f.addEventListener('load', function () {
+      var d = f.contentDocument, css = d.createElement('style'); css.textContent = '[data-prototype-tool]{display:none!important}body{padding:0!important}.bg-preview{padding:0!important}'; d.head.append(css); f.contentWindow.dispatchEvent(new Event('resize'));
+      (function wait() { if (!f.isConnected) return; var e = d.querySelector('[data-element-id="element.product-work-surface"]'); if (!e) { setTimeout(wait, 30); return; } var b = e.getBoundingClientRect(); s.dataset.shift = ' translate(' + -b.left + 'px,' + -b.top + 'px)'; fit(); })(); });
+    f.src = GAME + '?mode=user_preview&state=' + step.state + '&target=iphone-standard'; fit(); view('game');
+  }
+  function rule(step) {
+    stopDemo(); var host = el('div', 'zi-demo bg-surface bg-phone is-portrait bg-anim'); host.setAttribute('data-land', 'winter'); host.style.backgroundImage = 'url(assets/lands/garden-' + step.bg + '.webp)'; stage(host); fit();
+    var mine = demo = BG.ruleDemo({ host: host, S: S, rule: step.rule, onClose: function () { if (demo === mine) { demo = null; game(step); } } }); view('rule');
+  }
+  function pictures() { stopDemo(); var ul = el('ul', 'zi-pics'); PICS.forEach(function (p) { var li = el('li'), i = el('img'); i.src = 'assets/img/' + p[0] + '.webp'; i.alt = ''; li.append(i, p[1]); ul.append(li); }); $('.zi-box').replaceChildren(ul); view('pictures'); }
+  function view(v) { document.body.dataset.view = v; again.hidden = v === 'pictures'; how.hidden = !STEPS[now].rule; how.textContent = v === 'rule' ? 'Pokaż w grze' : 'Pokaż zasadę'; }
+  function show(i) {
+    now = i; var s = STEPS[i]; document.body.dataset.step = s.id; var h = $('.zi h1'); h.textContent = s.title; if (s.at) h.append(' ', el('small', '', s.at)); $('.zi-text').textContent = s.text;
+    document.querySelectorAll('.zi-steps button').forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    next.textContent = i === STEPS.length - 1 ? 'Od początku' : 'Dalej'; if (s.state) game(s); else pictures(); scrollTo(0, 0);
+  }
+  STEPS.forEach(function (s, i) { button($('.zi-steps'), 'krok-' + (i + 1), String(i + 1), function () { show(i); }).setAttribute('aria-label', (i + 1) + '. ' + s.title); });
+  var again = button($('.zi-tools'), 'jeszcze-raz', 'Jeszcze raz', function () { if (document.body.dataset.view === 'rule') rule(STEPS[now]); else game(STEPS[now]); });
+  var how = button($('.zi-tools'), 'zasada', 'Pokaż zasadę', function () { if (document.body.dataset.view === 'rule') game(STEPS[now]); else rule(STEPS[now]); });
+  var next = button($('.zi-tools'), 'dalej', 'Dalej', function () { show((now + 1) % STEPS.length); }); next.classList.add('is-main');
+  addEventListener('resize', fit); addEventListener('message', function (e) { if (e.source === ($('.zi-stage iframe') || {}).contentWindow && e.data === 'zima-dalej') show((now + 1) % STEPS.length); });
+  show(Math.max(0, STEPS.findIndex(function (s) { return s.id === new URLSearchParams(location.search).get('krok'); })));
+})();
+</script>
+</body>
+</html>
