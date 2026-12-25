@@ -1,5 +1,31 @@
 # Changelog
 
+## r14 „Zima i koniec podróży” (2026-12-25)
+
+- Rewizja bazowa: `r13.0.1`. Rewizja docelowa: `r14`. Wejście: reguły i teksty według Reprezentanta (W1–W12).
+- **Większe znaki zasad** (Tomasz 2026-12-24: „Gil i sniezna kula na pokazie … sa za male, tak samo inne elementy jak slonce, reszta ok”): Gil 0,6 → 1,05 pola, piórko 0,62 → 0,9 pola, Śnieżna kula 46 → 76 px na telefonie, słońce i Jeż 25 → ok. 39 px na telefonie; w pokazach zasad tak samo. Reguły, ruch i ID bez zmian.
+- **Poziomy 21–38 jak w grze (BLG-217):** cele, plansze i worki z pliku poziomów gry; poziom 31 bez cegły. Karta „Wraca …” ma pod spodem znak drugiej zasady (poziom 38), a na telefonie w poziomie układ karty 27. Pauza pod kartą celu jest nieaktywna, a stała klatka po ruchu pokazuje licznik i worek po ruchu.
+- **Śnieżna kula** (`globe`, poziom 66): gdy zakwitnie linia, po całej reakcji grządka z ziemią i przeszkodami obraca się o ćwierć obrotu w prawo. Linie ułożone przez obrót zakwitają przy następnej sadzonce.
+- **component.globe-mark** (`BG.globeMark`): kula na górnej ramie, w telefonie w poziomie przy lewym dolnym rogu. Przechyla się, gdy podgląd zamyka linię.
+- **Gil** (`bullfinch`, poziom 71): siedzi na kwiecie; gdy ten kwiat zakwita, zakwita też osiem pól dookoła, a Gil przelatuje na następny kwiat w dół ogrodu. Pole Gila należy do próby (`state.bullfinch`).
+- **component.bullfinch-mark** (`BG.bullfinchMark`): Gil przy rogu pola, piórko na kwiecie, na którym usiądzie. Bez kwiatów czeka na ramie, cały w oknie także na telefonie w poziomie. Opis planszy dla czytnika mówi, gdzie siedzi.
+- **Promień słońca** (`sunray`, poziom 76): gdy zakwitnie oświetlony rząd, zakwitają też rzędy obok. Po każdej posadzonej sadzonce światło schodzi o rząd niżej; Konewka go nie przesuwa. Rząd należy do próby (`state.sunray`).
+- **component.sunray-mark** (`BG.sunrayMark`): słońce przy lewym brzegu rzędu i pas światła pod polami. Używa zmiennej `--hogy` znaku rzędu Jeża.
+- **Ślizg**: sadzonka zjeżdża tylko wtedy, gdy nie zamyka linii tam, gdzie ją położono (W2). Podgląd pokazuje wtedy samą sadzonkę.
+- Kolejność zasad: Ślizg → linie → Zbiór → Pszczoły → Jeż → Promień → Gil → Wir → Rozsiew → Krąg → Grabie → Opadanie → Śnieżna kula.
+- Kamień dostaje najwyżej jedno uderzenie w ogniwie, także przy Promieniu i Gilu.
+- **Blokada w czasie zasady:** od ruchu do końca kroków zasady nie można podnieść sadzonki ani włączyć Konewki, jak w grze (R-9.24, R-9.41). Obowiązuje też w czasie obrotu Śnieżnej kuli.
+- **component.journey-map:** cały ogrodnik mieści się w oknie mapy na każdym poziomie. Czwarty ogród krainy leży przy górnej krawędzi mapy, więc tam ogrodnik maleje (dotąd krawędź ucinała mu głowę). Kadry i miejsca bez zmian.
+- **Koniec poziomu z zasadą:** „Gotowe!” i Rozkwit czekają na koniec ruchu zasady (dotąd liczył się stały czas po linii).
+- Powtórka ruchu w `user_preview` zaczyna się ze znakami zasad z miejsca sprzed ruchu (dotąd Jeż stał już w miejscu po ruchu).
+- **Koniec podróży:** „Dalej” na karcie wygranej poziomu 80 otwiera `journey.end`. Po poziomie 80 ekran startowy (`home.journey-complete`) otwiera ten sam ekran z mapy.
+- Poziomy 66, 71, 76, 79 i 80 w danych prototypu; cele i układy są wstępne.
+- Pokazy Śnieżnej kuli, Gila i Promienia przechodzą z pomysłów do zasad gry; krok liczy reguła gry.
+- Nowe stany: `game.level-61-stay` i `-drag`; `game.level-66`, `-drag`, `-globe`; `game.level-71-bullfinch`, `-wait`; `game.level-76`, `-drag`, `-sunray`, `-light`; `game.level-79`, `-drag`, `-two`; `game.level-80-win`; karty celu 66, 76, 79 i 80; `game.rule-demo-{globe,bullfinch,sunray}` i `-start`; `home.journey-complete`. Karty, pokazy i `home.journey-complete` także `.en`. Usunięte: brak. Znaczenie zmieniają `game.level-71`, `game.level-71-drag` i `game.level-71-goal-card` (oraz `.en`).
+- Nowa strona `zima.html` (poza manifestem): pięć kroków po kolei — Śnieżna kula, Gil, Promień słońca, sześć rysunków i koniec podróży.
+- Nowe grafiki `rule-icon-{globe,bullfinch,sunray}`, `rule-globe`, `rule-bullfinch-fly` i `rule-feather` (prompty i pochodzenie w `assets/`). Dźwięków trzech zasad jeszcze nie ma. Znacznik wersji plików `?v=r13` → `?v=r14`.
+- **Nadtytuł napisu końca ogrodu i zmiany krainy** na telefonie w pionie ma 10,4 px, jak w grze (dotąd 7,2 px; S-2 `scene-end-eyebrow-readable` wygasa).
+
 ## r13.0.1 „Koszyk bez białej plamy” (2026-12-25)
 
 - Rewizja bazowa: `r13`. Rewizja docelowa: `r13.0.1` (Reprezentant 2026-12-25).

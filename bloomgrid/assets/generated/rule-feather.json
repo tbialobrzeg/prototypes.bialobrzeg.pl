@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 20 by 20 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: one single soft bird feather, tilted diagonally, bright red lower half and light grey upper half, thick light cream outline around a thin dark brown line, very simple bold shape.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-zima/obrazy/rule-feather.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/idea-bullfinch.webp",
+      "sha256": "261f162cf936268ccb2edbfa5414ad39b201e90a02e2be8f327394c42535c44f"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 16.242,
+  "cost_usd": 0.138922,
+  "at": "2026-12-24T09:16:09+01:00",
+  "images": [
+    "tmp/tasks/draft-zima/obrazy/rule-feather.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-zima/obrazy/rule-feather.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

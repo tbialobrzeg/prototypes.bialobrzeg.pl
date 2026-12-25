@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Square game icon (a small illustrated scene that fills the WHOLE square picture edge to edge, no border, no frame, no white margin) for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges. Very simple bold shapes, only a few large objects, readable at 52 by 52 pixels. Movement is shown by the scene itself, never by arrows. No arrows, no text, no letters, no numbers, no symbols, no watermark.\n\nScene: the big cheerful sun from the reference image fills the top left corner, one wide strong warm golden beam of light falls diagonally across the picture onto exactly TWO very large flowers standing side by side in snow at the bottom, a red poinsettia and a purple crocus, both glowing at the edges. Plain simple deep blue winter sky, no other flowers, no trees, no small details. The sun is as large as one third of the picture.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-zima/obrazy/rule-icon-sunray.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/rule-icon-bees.webp",
+      "sha256": "d837138cc14ceebe7ab795ce88d763a9fa9ec0b6990d48c7ddfeda31042b1ee4"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/idea-sun.webp",
+      "sha256": "ffa17002eec0113aa6ba0edc0bb4246216e65da1736a231204ae90eb70676596"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.4,
+  "cost_usd": 0.140368,
+  "at": "2026-12-24T09:16:10+01:00",
+  "images": [
+    "tmp/tasks/draft-zima/obrazy/rule-icon-sunray-d.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-zima/obrazy/rule-icon-sunray-d.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

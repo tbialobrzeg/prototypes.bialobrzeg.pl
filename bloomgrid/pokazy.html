@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bloomgrid — pokazy zasad</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r13">
-<script src="assets/bloomgrid-rules.js?v=r13"></script>
-<script src="assets/bloomgrid-ui.js?v=r13"></script>
-<script src="assets/bloomgrid-levels.js?v=r13"></script>
-<script src="assets/bloomgrid-demo.js?v=r13"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r14">
+<script src="assets/bloomgrid-rules.js?v=r14"></script>
+<script src="assets/bloomgrid-ui.js?v=r14"></script>
+<script src="assets/bloomgrid-levels.js?v=r14"></script>
+<script src="assets/bloomgrid-demo.js?v=r14"></script>
 <style>
 html{background:#E9E2CF} body{margin:0;background:#E9E2CF;font-family:var(--font);color:var(--ink)}
 .pk{padding:14px 12px 28px;display:grid;gap:14px;justify-items:center}
@@ -30,14 +30,14 @@ html{background:#E9E2CF} body{margin:0;background:#E9E2CF;font-family:var(--font
 </main>
 <script>
 (async function () {
-  var GROUPS = [['Zima: przyjęte', [['sunray', 'Promień słońca'], ['bullfinch', 'Gil'], ['snowball', 'Śnieżna kula']]],
-    ['Zasady, które już mamy', [['spread', 'Rozsiew'], ['ring', 'Krąg'], ['bees', 'Pszczoły'], ['swirl', 'Wir'], ['fall', 'Opadanie'], ['harvest', 'Zbiór'], ['hedgehog', 'Jeż'], ['rake', 'Grabie'], ['slide', 'Ślizg']]]];
+  var GROUPS = [['Zima', [['slide', 'Ślizg'], ['globe', 'Śnieżna kula'], ['bullfinch', 'Gil'], ['sunray', 'Promień słońca']]],
+    ['Wiosna, lato i jesień', [['spread', 'Rozsiew'], ['ring', 'Krąg'], ['bees', 'Pszczoły'], ['swirl', 'Wir'], ['fall', 'Opadanie'], ['harvest', 'Zbiór'], ['hedgehog', 'Jeż'], ['rake', 'Grabie']]]];
   var GARDEN = { spring: 'lily-pond', summer: 'rose-arch', autumn: 'apple-orchard', winter: 'snowdrop-glade' }, q = new URLSearchParams(location.search), now = null;
-  var f = await (await fetch('assets/fixtures.json')).json(), S = Object.assign({}, f.fixtures['default'].strings, BG.IDEA_TEXTS), host = document.querySelector('.pk-stage'), tabs = document.querySelector('.pk-tabs');
+  var f = await (await fetch('assets/fixtures.json')).json(), S = f.fixtures['default'].strings, host = document.querySelector('.pk-stage'), tabs = document.querySelector('.pk-tabs');
   if (q.get('h')) host.style.height = q.get('h') + 'px';
   function show(rule) {
     if (now) now.close(); host.replaceChildren(); delete document.body.dataset.ready;
-    var d = BG.RULE_DEMOS[rule] || BG.IDEA_DEMOS[rule]; host.setAttribute('data-land', d.land); host.style.backgroundImage = 'url(assets/lands/garden-' + GARDEN[d.land] + '.webp)';
+    var d = BG.RULE_DEMOS[rule]; host.setAttribute('data-land', d.land); host.style.backgroundImage = 'url(assets/lands/garden-' + GARDEN[d.land] + '.webp)';
     tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.rule === rule)); });
     var all = [].concat.apply([], GROUPS.map(function (g) { return g[1]; })), i = all.findIndex(function (x) { return x[0] === rule; }), quiet = false;
     var demo = BG.ruleDemo({ host: host, S: S, rule: rule, closeLabel: 'Dalej', onClose: function () { if (!quiet) { now = null; show(all[(i + 1) % all.length][0]); } } });
@@ -45,7 +45,7 @@ html{background:#E9E2CF} body{margin:0;background:#E9E2CF;font-family:var(--font
   }
   GROUPS.forEach(function (g) { var s = document.createElement('section'), t = document.createElement('h2'); t.textContent = g[0]; s.append(t);
     g[1].forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.rule = r[0]; b.textContent = r[1]; b.addEventListener('click', function () { show(r[0]); scrollTo({ top: 0, behavior: 'smooth' }); }); s.append(b); }); tabs.append(s); });
-  show(q.get('zasada') || 'bees');
+  show(q.get('zasada') || 'globe');
 })();
 </script>
 </body>

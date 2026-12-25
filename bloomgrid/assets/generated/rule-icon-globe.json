@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Square game icon (a small illustrated scene that fills the WHOLE square picture edge to edge, no border, no frame, no white margin) for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges. Very simple bold shapes, only a few large objects, readable at 52 by 52 pixels. Movement is shown by the scene itself, never by arrows. No arrows, no text, no letters, no numbers, no symbols, no watermark.\n\nScene: one big shiny glass snow globe on a small honey-brown wooden base, tilted clearly to the right, filling most of the picture; inside it a tiny winter garden with one big red poinsettia and one purple crocus on snow, snowflakes swirling in a curved arc inside the glass; background: a frozen pond at dusk in soft blue and violet, warm golden highlight on the glass.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-zima/obrazy/rule-icon-globe.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/rule-icon-slide.webp",
+      "sha256": "070baf1653570e58427ab4cba2fee83a7e123167a10ce8ac5e98fa44222f09e7"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/rule-icon-harvest.webp",
+      "sha256": "c09dc15752801f131cfd00d00cebb3ad605c26d9afcac6632bbc4a0573c36ab8"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.77,
+  "cost_usd": 0.14056,
+  "at": "2026-12-24T09:15:27+01:00",
+  "images": [
+    "tmp/tasks/draft-zima/obrazy/rule-icon-globe-b.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-zima/obrazy/rule-icon-globe-b.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

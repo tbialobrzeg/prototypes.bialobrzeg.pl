@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r13.0.1",
+  "revision_id": "r14",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -1083,6 +1083,154 @@
     },
     {
       "state_id": "game.level-16-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-61-stay-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61-stay",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66-globe",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-bullfinch",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-wait",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76-sunray",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76-light",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-79-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-79",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-79-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-79-two",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-80-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-80-win",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-globe",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-globe-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-bullfinch",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-bullfinch-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-sunray",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-sunray-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.journey-complete",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-76-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-79-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-80-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-globe.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-globe-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-bullfinch.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-bullfinch-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-sunray.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-sunray-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.journey-complete.en",
       "fixture_id": "english"
     }
   ]

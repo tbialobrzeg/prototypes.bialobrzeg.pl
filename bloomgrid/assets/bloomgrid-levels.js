@@ -168,7 +168,11 @@
     hedgehog: '<div class="bg-nov-art is-painted is-hedgehog"><img src="assets/img/rule-icon-hedgehog.webp" alt=""></div>',
     rake: '<div class="bg-nov-art is-painted is-rake"><img src="assets/img/rule-icon-rake.webp" alt=""></div>',
     bees: '<div class="bg-nov-art is-painted is-bees"><img src="assets/img/rule-icon-bees.webp" alt=""></div>',
-    slide: '<div class="bg-nov-art is-painted is-slide"><img src="assets/img/rule-icon-slide.webp" alt=""></div>' };
+    slide: '<div class="bg-nov-art is-painted is-slide"><img src="assets/img/rule-icon-slide.webp" alt=""></div>',
+    /* r14: Śnieżna kula, Gil, Promień */
+    globe: '<div class="bg-nov-art is-painted is-globe"><img src="assets/img/rule-icon-globe.webp" alt=""></div>',
+    bullfinch: '<div class="bg-nov-art is-painted is-bullfinch"><img src="assets/img/rule-icon-bullfinch.webp" alt=""></div>',
+    sunray: '<div class="bg-nov-art is-painted is-sunray"><img src="assets/img/rule-icon-sunray.webp" alt=""></div>' };
   BG.levelGoalCard = function (o) {
     var S = o.S, d = o.data, goal = o.goal, p = 'element.game.level-goal-card';
     var items = goal.kind === 'color' || goal.kind === 'both' ? (goal.kind === 'both' ? [{ kind: 'green' }] : []).concat(Object.keys(goal.colors).map(function (c) { return { kind: 'color', color: c }; })) : [{ kind: goal.kind }];

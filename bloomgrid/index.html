@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r13">
-<script src="assets/bloomgrid-rules.js?v=r13"></script>
-<script src="assets/bloomgrid-ui.js?v=r13"></script>
-<script src="assets/bloomgrid-levels.js?v=r13"></script>
-<script src="assets/bloomgrid-demo.js?v=r13"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r14">
+<script src="assets/bloomgrid-rules.js?v=r14"></script>
+<script src="assets/bloomgrid-ui.js?v=r14"></script>
+<script src="assets/bloomgrid-levels.js?v=r14"></script>
+<script src="assets/bloomgrid-demo.js?v=r14"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -228,7 +228,8 @@
   function renderHome(surface, ctx) {
     var S = ctx.S, loc = ctx.loc, sc = ctx.sc, wide = ctx.geo.wide;
     var screen = h('div', { 'class': 'bg-screen bg-home' });
-    var rec = sc.records, lv = sc.levels || { current: 1 }, allDone = lv.current > 10, L = Math.min(lv.current, 10);
+    var rec = sc.records, lv = sc.levels || { current: 1 }, allDone = lv.current > 10, L = Math.min(lv.current, 10), ended = lv.current > 80; /* r14: po poziomie 80 mapa otwiera koniec podróży */
+    if (ended) L = 80;
     var metaDaily = BG.fmt(S.meta_daily, { date: S.daily_date, n: BG.num(rec.daily, loc) });
     function enter(level, target) {
       if (!ctx.nav.live) return;
@@ -237,9 +238,9 @@
     }
     var playTarget = 'game.level-' + L + (lv.attempt ? '-resumed' : '');
     if (known.indexOf(playTarget) < 0) playTarget = 'game.level-' + L;
-    var jmap = BG.journeyMap({ world: world, level: L, gardenDone: allDone, S: S, elementId: 'element.home.journey-map', interactionId: 'interaction.home.journey-map',
-      expected: 'navigate journey.level-map: mapa podróży (ukończone miejsca z kwiatami oceny, ogrodnik przy bieżącym, mgła dalej; „Graj · Poziom n”)',
-      onClick: function () { ctx.nav.go(allDone ? 'journey.level-map-complete' : 'journey.level-map'); } });
+    var jmap = BG.journeyMap({ world: world, level: L, gardenDone: allDone, journeyDone: ended, S: S, elementId: 'element.home.journey-map', interactionId: 'interaction.home.journey-map',
+      expected: ended ? 'navigate journey.end: ten sam ekran końca podróży co po poziomie 80' : 'navigate journey.level-map: mapa podróży (ukończone miejsca z kwiatami oceny, ogrodnik przy bieżącym, mgła dalej; „Graj · Poziom n”)',
+      onClick: function () { ctx.nav.go(ended ? 'journey.end' : allDone ? 'journey.level-map-complete' : 'journey.level-map'); } });
     screen.append(h('div', { 'class': 'bg-home-top has-jmap' },
       BG.wordmark({ elementId: 'element.home.wordmark', S: S, style: wide ? { '--wm-fs': '48px', '--mark': '60px' } : null }), jmap));
     var actions = h('div', { 'class': 'bg-home-actions' });
@@ -300,7 +301,7 @@
     var lands = h('div', { 'class': 'bg-end-lands', 'data-element-id': 'element.journey.end.lands', role: 'list' }, world.lands.map(function (l, i) {
       return h('span', { 'class': 'bg-end-land', role: 'listitem', style: { animationDelay: 1400 + i * 260 + 'ms' } }, h('i', { style: { backgroundImage: 'url(' + l.map.img + ')' }, html: '<span class="bg-lplace-tick">' + BG.DONE_TICK + '</span>' }), h('b', {}, BG.landName(S, l))); }));
     var free = BG.button({ elementId: 'element.journey.end.free', variant: 'primary', label: S.home_free, interactionId: 'interaction.journey.end.free', action: 'tap', expected: 'navigate game.classic-start: Wolna grządka', onClick: function () { ctx.nav.go('game.classic-start'); } });
-    var home = BG.button({ elementId: 'element.journey.end.home', variant: 'secondary', label: S.to_home, interactionId: 'interaction.journey.end.home', action: 'tap', expected: 'navigate screen.home (home.levels-complete)', onClick: function () { ctx.nav.go('home.levels-complete'); } });
+    var home = BG.button({ elementId: 'element.journey.end.home', variant: 'secondary', label: S.to_home, interactionId: 'interaction.journey.end.home', action: 'tap', expected: 'navigate screen.home (home.journey-complete): bez „Graj”', onClick: function () { ctx.nav.go('home.journey-complete'); } });
     var card = h('div', { 'class': 'bg-card bg-end-card', role: 'dialog', 'aria-labelledby': 'bg-end-title', 'data-component-id': 'component.panel', 'data-element-id': 'element.journey.end', 'data-variant': 'journey-end' },
       h('h2', { id: 'bg-end-title', 'class': 'bg-result-title' }, S.end_title), lands, h('p', { 'class': 'bg-end-text', 'data-element-id': 'element.journey.end.text' }, S.end_text), h('div', { 'class': 'bg-actions' }, free, home));
     var wrap = h('div', { 'class': 'bg-end' + (ctx.nav.live ? ' is-live' : '') }, view, petals, card);
@@ -392,6 +393,8 @@
       if (sc.placed) ls.bag.placed = sc.placed;
       if (sc.tray) ls.tray = sc.tray.slice();
       if (sc.hedgehog != null) ls.hedgehog = sc.hedgehog; /* r13: rząd Jeża (0–7) */
+      if (ls.bullfinch !== undefined) ls.bullfinch = sc.bullfinch !== undefined ? sc.bullfinch : sc.board ? BGRules.bullfinchNext(ls.board, null) : ls.bullfinch; /* r14: pole Gila (0–63, null — czeka na ramie) */
+      if (sc.sunray != null) ls.sunray = sc.sunray; /* r14: oświetlony rząd (0–7) */
       if (sc.score) ls.score = sc.score;
       if (sc.drops) ls.drops = sc.drops;
       if (ls.goal.kind === 'empty' && sc.emptyTotal) ls.goal.tiles = sc.emptyTotal;
@@ -821,12 +824,12 @@
       }
     }
     /* ===== r9: koniec próby poziomu ===== */
-    function whenCalm(fn) { (function wait() { if (game.busy || surface.querySelector('.bg-mcard')) { setTimeout(wait, 150); return; } fn(); })(); }
+    function whenCalm(fn) { (function wait() { if (game.busy || game.ruling || surface.querySelector('.bg-mcard')) { setTimeout(wait, 150); return; } fn(); })(); }
     /* r9.4: po pełnej linii wynik poziomu czeka na koniec ożywiania ziemi (BG.MOTION.lineLevel), inaczej 600 ms jak dotąd. */
     function lvCheck(s, mv) {
       if (ended) return true; /* r9.9.14: rozstrzygnięty poziom nie wygrywa drugi raz (podwójny Rozkwit i zysk) */
       var pr = BGRules.goalProgress(s), wait = mv && mv.clearedCells.length && !BG.fx.reduced() ? BG.MOTION.growLine + BG.MOTION.lineLevel : 600; /* r10.2: wzrost 400 ms przed sekwencją linii (Q-N4-67) */
-      if (pr.done) { ended = true; setTimeout(function () { lvWin(s); }, wait); return true; }
+      if (pr.done) { ended = true; setTimeout(function () { whenCalm(function () { lvWin(s); }); }, wait); return true; } /* r14: „Gotowe!” i Rozkwit dopiero po skutku zasady */
       if (BGRules.seedsLeft(s) === 0) { ended = true; setTimeout(function () { whenCalm(function () { lvEnd('bag'); }); }, wait); return true; }
       return false;
     }
@@ -849,11 +852,12 @@
       /* r9.9.16 (Tomasz 2026-12-16: worek to tylko ograniczenie poziomu): wygrana bez oceny i bez zysku kropelek — karta ma tytuł, podtytuł
          i „Dalej”; zapas kropelek i Konewek po wygranej się nie zmienia (lot kropelek do wskaźnika Podlewania usunięty). */
       overlay = BG.levelResult({ S: S, loc: loc, kind: 'win', level: LVN, goalKind: (s.goal || lvStart.state.goal).kind, row: geo.layout === 'landscape',
-        nextExpected: LVN < 10 ? 'scena przejścia na mapie (element.game.level-scene: miejsce rozkwita, ogrodnik idzie do poziomu ' + (LVN + 1) + '), potem karta celu poziomu ' + (LVN + 1) : 'navigate journey.level-map-complete: „Kolejne ogrody wkrótce”',
+        nextExpected: LVN === 80 ? 'navigate journey.end: koniec podróży' : LVN < 10 ? 'scena przejścia na mapie (element.game.level-scene: miejsce rozkwita, ogrodnik idzie do poziomu ' + (LVN + 1) + '), potem karta celu poziomu ' + (LVN + 1) : 'navigate journey.level-map-complete: „Kolejne ogrody wkrótce”',
         onNext: function () {
           if (!ctx.nav.live) return;
           lvSave({ attempts: 0, fails: 0 });
           closeOverlay();
+          if (LVN === 80) { ctx.nav.go('journey.end'); return; } /* r14: po ostatnim poziomie od razu koniec podróży, bez sceny 80→81 */
           if (LVN >= 10) { ctx.nav.go(LVN > 10 ? 'journey.level-map-garden-' + (Math.floor((LVN - 1) / 5) + 1) : 'journey.level-map-complete'); return; } /* r10: poziomy 11 i 16 to pokaz zasad — dalsze poziomy etapu 2 ustali tabela */
           playLevelScene({ n: LVN + 1 }, function () { ctx.nav.go('game.level-' + (LVN + 1)); });
         } });
@@ -928,7 +932,7 @@
     /* r9: stałe klatki poziomu (capture) i karta celu na starcie próby. */
     if (lvMode) {
       BG.shapeLayer(board, state.board);
-      BG.ruleLayer(board, BGRules.levelData(LVN), state.hedgehog); /* r11; r13: Jeż przy rzędzie z próby */
+      BG.ruleLayer(board, BGRules.levelData(LVN), replay ? stateBefore : state); /* r11; r13: Jeż, r14: Gil i światło z miejsc próby */
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(LVN).garden.img, location.href).href + '")');
       /* r10.1 (Q-N4-55): bez stałej zielonej obwódki świeżo ożywionych pól — zielony poblask tylko w animacji, stan stały = zwykłe pole. */
       if (sc.levelEnd === 'done') goalApi.done();

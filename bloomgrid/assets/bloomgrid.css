@@ -1642,12 +1642,64 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-surface:not([data-layout=landscape]) .bg-demo-frames .bg-demo-board{grid-column:2;grid-row:1}
 .bg-surface:not([data-layout=landscape]) .bg-demo[data-variant=slide] .bg-demo-frames .bg-demo-board{margin-bottom:22px}
 
-/* r12: postacie pomysłów (tylko pokazy.html). */
-.bg-demo-sprite{position:absolute;left:0;top:0;z-index:6;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,8,0,.5))}
-.bg-demo-beam{position:absolute;top:0;z-index:4;pointer-events:none;border-radius:10px;background:linear-gradient(90deg,rgba(255,222,110,.38),rgba(255,236,160,.16));box-shadow:0 0 14px 4px rgba(255,214,90,.65),inset 0 0 0 2.5px rgba(255,226,120,.95)}
-.bg-demo-board.is-turning{animation:demo-turn 1.5s cubic-bezier(.45,0,.25,1) both}
-@keyframes demo-turn{0%{transform:rotate(0) scale(1)}15%{transform:rotate(0) scale(.9)}80%{transform:rotate(90deg) scale(.9)}100%{transform:rotate(90deg) scale(1)}}
 /* r12.1: pokaz otwarty ze znaku zasady albo z pauzy — „Wróć” nie jest przygaszone. */
 .bg-demo .bg-actions.is-back{opacity:1}
 .bg-demo .bg-actions.is-back > :first-child:not(:last-child){opacity:.35;transition:opacity .3s}
 .bg-demo .bg-actions.is-back.is-on > :first-child{opacity:1}
+/* ===== r14: zima — Promień, Gil, Śnieżna kula ===== */
+/* Oświetlony rząd: pas pod polami widać w odstępach i na brzegach rzędu, a dno pól rozjaśnia warstwa --hoglight (r13) w mocniejszym, żółtym tonie. */
+.bg-board[data-rules~=sunray] .bg-cell{--hogtone:rgb(255 211 84 / calc(.24 * var(--hoga)))}
+.bg-board[data-rules~=sunray] .bg-grid{position:relative}
+.bg-sunband{position:absolute;border-radius:12px;pointer-events:none;background:linear-gradient(90deg,#FFE48A,#F6BE3F 55%,#E09A2A);box-shadow:0 0 12px 3px rgba(255,205,80,.55);transition:top 0s cubic-bezier(.45,0,.3,1)}
+.bg-sun{position:absolute;z-index:3;pointer-events:none;transition:left 0s,top 0s cubic-bezier(.45,0,.3,1);filter:drop-shadow(0 1px 2px rgba(30,12,0,.6))}
+.bg-sun img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:contain;display:block}
+.bg-sun.is-lit img{animation:bg-sun-lit .9s ease-in-out}
+@keyframes bg-sun-lit{0%,100%{transform:scale(1)}40%{transform:scale(1.28) rotate(18deg)}}
+.fx-sunflare{position:absolute;border-radius:12px;background:linear-gradient(90deg,rgba(255,232,140,.75),rgba(255,206,84,.5));box-shadow:0 0 18px 5px rgba(255,212,90,.75);animation:fx-sunflare ease-out both}
+@keyframes fx-sunflare{0%{transform:scaleY(var(--from));opacity:0}12%{transform:scaleY(var(--from));opacity:.9}48%{transform:scaleY(1);opacity:.85}70%{transform:scaleY(1);opacity:.6}100%{transform:scaleY(1);opacity:0}}
+/* Gil na kwiecie i piórko na następnym. Jasny obrys odcina je od kwiatu w każdym kolorze. */
+.bg-gil{position:absolute;z-index:5;pointer-events:none;transition:left 0s cubic-bezier(.45,0,.4,1),top 0s cubic-bezier(.45,0,.4,1)}
+.bg-gil i{position:absolute;inset:0;display:block;transition:transform .3s ease-out}
+.bg-gil img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 1px #FFF6DC) drop-shadow(0 0 1px #FFF6DC) drop-shadow(0 2px 2px rgba(20,8,0,.55))}
+.bg-gil .is-fly{opacity:0;transform:scale(1.12)}
+.bg-gil.is-up .is-fly,.bg-gil.is-fly .is-fly{opacity:1}
+.bg-gil.is-up .is-sit,.bg-gil.is-fly .is-sit{opacity:0}
+.bg-gil.is-up i{transform:translateY(-42%)}
+.bg-gil.is-up .is-fly{animation:bg-gil-flap .34s ease-in-out infinite alternate}
+.bg-gil.is-left img{scale:-1 1}
+.bg-gil.is-land i{animation:bg-gil-land .2s ease-out}
+@keyframes bg-gil-flap{from{transform:scale(1.12) translateY(-3%)}to{transform:scale(1.12) translateY(5%)}}
+@keyframes bg-gil-arc{0%{transform:translateY(-42%)}45%{transform:translateY(-110%) scale(1.2)}100%{transform:none}}
+@keyframes bg-gil-land{0%{transform:scale(1.12,.86)}100%{transform:none}}
+.bg-feather{position:absolute;z-index:4;pointer-events:none}
+.bg-feather[hidden]{display:none}
+.bg-feather img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 1px #FFF6DC) drop-shadow(0 0 1px #FFF6DC) drop-shadow(0 1px 2px rgba(20,8,0,.7));animation:bg-feather .25s ease-out}
+@keyframes bg-feather{from{transform:translateY(-60%) rotate(-24deg);opacity:0}to{transform:none;opacity:1}}
+.fx-gilring{position:absolute;border-radius:16px;border:3px solid #FF8A5C;background:radial-gradient(circle,rgba(255,196,150,.42),rgba(255,120,70,.14) 75%);box-shadow:0 0 16px 4px rgba(255,140,90,.6);animation:fx-gilring ease-out both}
+@keyframes fx-gilring{0%{transform:scale(.3);opacity:0}38%{transform:scale(1);opacity:1}70%{opacity:.75}100%{transform:scale(1);opacity:0}}
+/* Śnieżna kula na ramie i obrót grządki. */
+.bg-globe{position:absolute;z-index:3;pointer-events:none;transform-origin:50% 92%;transition:transform .3s cubic-bezier(.34,1.3,.6,1);filter:drop-shadow(0 2px 2px rgba(20,8,0,.5))}
+.bg-globe img{width:100%;height:100%;display:block}
+.bg-globe.is-tilt{transform:translateX(var(--out,0px)) rotate(24deg)}
+.bg-globe.is-turn{transform:translateX(var(--out,0px)) rotate(38deg)}
+.bg-globe i{position:absolute;left:28%;top:24%;width:7%;height:7%;border-radius:50%;background:#FFF;opacity:0}
+.bg-globe i:nth-of-type(2){left:46%;top:16%}.bg-globe i:nth-of-type(3){left:62%;top:30%}.bg-globe i:nth-of-type(4){left:38%;top:42%}
+.bg-globe.is-tilt i,.bg-globe.is-turn i{animation:bg-globe-snow .8s linear infinite}
+.bg-globe i:nth-of-type(2){animation-delay:-.2s}.bg-globe i:nth-of-type(3){animation-delay:-.4s}.bg-globe i:nth-of-type(4){animation-delay:-.6s}
+@keyframes bg-globe-snow{0%{transform:translate(-60%,-60%);opacity:0}30%{opacity:.95}100%{transform:translate(220%,260%);opacity:0}}
+.bg-grid.is-turning>.bg-cell{visibility:hidden}
+.bg-turn{position:absolute;z-index:2;pointer-events:none;animation:bg-turn-size var(--turn) both}
+.bg-turn-in{position:absolute;inset:0;animation:bg-turn-in var(--turn) cubic-bezier(.45,0,.55,1) both;will-change:transform}
+.bg-turn .bg-cell{position:absolute;margin:0}
+.bg-turn .is-up{animation:bg-turn-up var(--turn) cubic-bezier(.45,0,.55,1) both}
+@keyframes bg-turn-size{0%,100%{transform:scale(1);animation-timing-function:ease-in-out}50%{transform:scale(.71);animation-timing-function:ease-in-out}}
+@keyframes bg-turn-in{to{transform:rotate(90deg)}}
+@keyframes bg-turn-up{to{transform:rotate(-90deg)}}
+.bg-grid.is-turnfade{animation:fx-fade .15s linear}
+@media (prefers-reduced-motion:reduce){.bg-globe,.bg-gil i{transition:none}.bg-globe i,.bg-feather img{animation:none!important}}
+/* r14: klatki kuli obok siebie w niskim telefonie */
+.bg-surface:not([data-layout=landscape]) .is-side .bg-demo-frames{flex-direction:row;gap:6px}
+.bg-surface:not([data-layout=landscape]) .is-side .bg-demo-next{transform:rotate(45deg);margin:0 5px 22px 0}
+.bg-surface:not([data-layout=landscape]) .is-side .bg-demo-frames figure{grid-template-columns:auto;gap:6px}
+.bg-surface:not([data-layout=landscape]) .is-side .bg-demo-frames .bg-demo-board{grid-column:1}
+.bg-surface:not([data-layout=landscape]) .is-side .bg-demo-frames figcaption{grid-row:2;text-align:center}

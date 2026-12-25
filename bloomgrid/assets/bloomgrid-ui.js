@@ -250,6 +250,8 @@
       cells.push(ce); grid.append(ce);
     }
     var api = { el: el, grid: grid, cells: cells, fx: fx, geo: g };
+    /* r14: koniec obrotu — zdejmuje obracaną kopię planszy i prostuje kulę. */
+    api.turnOff = function () { if (api.turnEl) { api.turnEl.remove(); api.turnEl = null; } grid.classList.remove('is-turning'); if (api.globe) api.globe.turn(false); };
     /* Położenie pola i plakietki „×2” w układzie planszy (px od lewego górnego rogu planszy). */
     api.cellBox = function (i) { var pitch = g.cell + g.gap, start = g.pad + g.gap; return { x: start + (i % 8) * pitch, y: start + Math.floor(i / 8) * pitch, s: g.cell }; };
     api.badgePos = function (l) {
@@ -266,7 +268,8 @@
       (view.clearing || []).forEach(function (i) { clearing[i] = true; });
       var ghost = {}; /* r11: ślad chwycenia na lodzie */
       if (view.preview) (view.preview.ghost || []).forEach(function (i) { if (!place[i]) ghost[i] = true; });
-      var ground = view.ground || (api.groundRef ? api.groundRef() : null);
+      var ground = view.ground || api.groundHold || (api.groundRef ? api.groundRef() : null); /* r14: groundHold — ziemia sprzed obrotu, dopóki plansza się nie obróci */
+      api.preview = view.preview || null; api.hint();
       cells.forEach(function (ce, i) {
         paintCell(ce, { color: place[i] ? null : board[i], previewColor: place[i] ? view.previewColor : null, preview: place[i] ? 'place' : null, line: line[i], clearing: clearing[i], ground: ground ? ground[i] : null });
         ce.classList.toggle('is-slide-from', !!ghost[i]);
@@ -285,8 +288,12 @@
       var existing = board.filter(function (x) { return x !== 'void'; }).length;
       api.label = existing === board.length ? BG.fmt(S.board_sr, { n: filled }) : BG.fmt(S.board_sr_shape, { n: filled, m: existing }); api.sr();
     };
+    /* r14: podgląd pokazuje linię — kula się przechyla; Gil poleci — piórko leży na kwiecie, na którym usiądzie. */
+    api.hint = function () { var p = api.preview; if (api.globe) api.globe.tilt(!!(p && p.lines.length)); if (api.gil) api.gil.feather(p && p.gilTo != null ? p.gilTo : null); };
     /* r13: opis planszy mówi też, przy którym rzędzie stoi Jeż. */
-    api.sr = function () { el.setAttribute('aria-label', (api.label || '') + (api.hog ? '. ' + BG.fmt(S.board_hedgehog_sr, { n: api.hog.row + 1 }) : '')); };
+    api.sr = function () { el.setAttribute('aria-label', (api.label || '') + (api.hog ? '. ' + BG.fmt(S.board_hedgehog_sr, { n: api.hog.row + 1 }) : '')
+      + (api.sun ? '. ' + BG.fmt(S.board_sunray_sr, { n: api.sun.row + 1 }) : '')
+      + (api.gil ? '. ' + (api.gil.at == null ? S.board_bullfinch_wait_sr : BG.fmt(S.board_bullfinch_sr, { r: Math.floor(api.gil.at / 8) + 1, c: api.gil.at % 8 + 1 })) : '')); };
     return api;
   };
 
@@ -295,9 +302,10 @@
   /* r11: nazwy kwiatów krainy w celach, brakach i opisach. */
   BG.landStrings = function (S, land) { var o = S.land_colors && S.land_colors[land]; return o ? Object.assign({}, S, o) : S; };
 
-  /* r11: stałe znaki zasady na planszy — misa fontanny i nurt kręgu (Krąg), strzałki lodu przy krawędzi i połysk (Ślizg), Jeż przy swoim rzędzie (r13).
-     hogRow — rząd Jeża z próby (0–7). */
-  BG.ruleLayer = function (board, data, hogRow) {
+  /* r11: stałe znaki zasady na planszy — misa fontanny i nurt kręgu (Krąg), strzałki lodu przy krawędzi i połysk (Ślizg), Jeż przy swoim rzędzie (r13),
+     Śnieżna kula na ramie, Gil na kwiecie i oświetlony rząd (r14). marks — miejsca z próby: hedgehog i sunray (rząd 0–7), bullfinch (pole 0–63 albo null). */
+  BG.ruleLayer = function (board, data, marks) {
+    marks = marks || {};
     var on = {}; ((data && data.rules) || []).forEach(function (r) { on[r.kind] = r; });
     board.el.setAttribute('data-rules', Object.keys(on).join(' '));
     var layer = h('div', { 'class': 'bg-rulelayer', 'aria-hidden': 'true' }), pitch = board.cellBox(1).x - board.cellBox(0).x, s = board.cellBox(0).s;
@@ -310,7 +318,10 @@
       for (var k = 0; k < 8; k++) { var q = board.cellBox(vert ? k : k * 8), edge = d === 'down' || d === 'right' ? (vert ? z.y : z.x) + s + (W - z.x - s) / 2 : (vert ? board.cellBox(0).y : board.cellBox(0).x) / 2;
         layer.append(h('span', { 'class': 'bg-current is-ice', style: { left: (vert ? q.x + s / 2 : edge) + 'px', top: (vert ? edge : q.y + s / 2) + 'px', '--a': ang + 'deg', '--sz': s * 0.36 + 'px' } })); } }
     board.el.insertBefore(layer, board.fx);
-    if (on.hedgehog) BG.hedgehogMark(board, hogRow || 0);
+    if (on.hedgehog) BG.hedgehogMark(board, marks.hedgehog || 0);
+    if (on.sunray) BG.sunrayMark(board, marks.sunray || 0);
+    if (on.bullfinch) BG.bullfinchMark(board, marks.bullfinch);
+    if (on.globe) BG.globeMark(board);
     return layer;
   };
   /* r13: component.hedgehog-mark — Jeż stoi przy lewym brzegu swojego rzędu na jasnym krążku (na planszy gry i w pokazie zasady). Krążek wchodzi na pierwsze pole
@@ -335,6 +346,65 @@
     hog.rest = function () { el.classList.remove('is-out', 'is-back', 'is-look'); };
     board.hog = hog; board.el.append(el); hog.place(row);
     return hog;
+  };
+
+  /* r14: component.sunray-mark — słońce przy lewym brzegu oświetlonego rzędu i pas światła pod jego polami. Pas (.bg-sunband) leży pod polami i wystaje w odstępy
+     jako złota smuga, a dno pól rozjaśnia ta sama warstwa co przy Jeżu (--hogy), mocniejsza i żółta. Kwiaty, ramki i podświetlenie linii są nad światłem. */
+  BG.sunrayMark = function (board, row, size, id) {
+    var d = size || BG.edgeSize(board), over = BG.edgeOver(board), el = h('div', { 'class': 'bg-sun', 'data-component-id': 'component.sunray-mark', 'data-element-id': id || 'element.game.sunray', 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' }, html: '<img src="assets/img/idea-sun.webp" alt="">' });
+    var band = h('div', { 'class': 'bg-sunband', 'aria-hidden': 'true' }); board.grid.insertBefore(band, board.cells[0]);
+    function real(r) { var o = []; for (var c = 0; c < 8; c++) if (board.cells[r * 8 + c].getAttribute('data-variant') !== 'void') o.push(c); return o; }
+    var sun = { el: el, band: band, row: row, size: d, turn: 0 };
+    sun.place = function (r, ms) {
+      var o = real(r), a = board.cellBox(r * 8 + (o.length ? o[0] : 0)), z = board.cellBox(r * 8 + (o.length ? o[o.length - 1] : 7)), g = board.geo, off = g.pad;
+      sun.row = r; el.style.transitionDuration = band.style.transitionDuration = (ms || 0) + 'ms';
+      el.style.left = a.x - d + over + 'px'; el.style.top = a.y + (a.s - d) / 2 + 'px'; el.setAttribute('data-row', r + 1);
+      band.style.left = a.x - off - g.gap + 'px'; band.style.width = z.x + z.s - a.x + 2 * g.gap + 'px'; band.style.top = a.y - off - g.gap + 'px'; band.style.height = a.s + 2 * g.gap + 'px';
+      board.el.style.setProperty('--hogms', (ms || 0) + 'ms'); board.el.style.setProperty('--hogy', r); board.sr();
+    };
+    sun.reset = function (r) { sun.turn++; el.classList.remove('is-lit'); sun.place(r); };
+    /* Światło schodzi o rząd; z ostatniego rzędu wraca do pierwszego: gaśnie i zapala się na górze. */
+    sun.move = function (r, reduced) {
+      if (reduced || r < sun.row) { [el, band].forEach(function (e) { BG.fx.play(e, 'fx-fade', reduced ? BG.MOTION.fade : BG.MOTION.sunWrap); }); BG.fx.play(board.el, 'is-hogfade', BG.MOTION.fade); sun.place(r); return; }
+      sun.place(r, BG.MOTION.sunDrop);
+    };
+    board.sun = sun; board.el.append(el); sun.place(row);
+    return sun;
+  };
+  /* r14: component.bullfinch-mark — Gil siedzi na górnym rogu pola swojego kwiatu, wielki jak pole i w połowie poza nim, więc kwiat i kolor ramki widać; nie przyjmuje dotyku. Bez kwiatu czeka na
+     ramie nad pierwszą kolumną. feather(i) — piórko na kwiecie, na który poleci po ruchu z podglądu; fly(i) — przelot łukiem. */
+  BG.bullfinchMark = function (board, at, size, id) {
+    var g = board.geo, d = size || Math.round(g.cell * 1.05), f = Math.round(g.cell * 0.9), pre = id || 'element.game.bullfinch';
+    var face = h('i', { html: '<img class="is-sit" src="assets/img/idea-bullfinch.webp" alt=""><img class="is-fly" src="assets/img/rule-bullfinch-fly.webp" alt="">' });
+    var el = h('div', { 'class': 'bg-gil', 'data-component-id': 'component.bullfinch-mark', 'data-element-id': pre, 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' } }, face);
+    var fe = h('div', { 'class': 'bg-feather', 'data-element-id': pre + '-next', 'aria-hidden': 'true', hidden: 'hidden', style: { width: f + 'px', height: f + 'px' }, html: '<img src="assets/img/rule-feather.webp" alt="">' });
+    function corner(i, s) { if (i == null) { var z = board.cellBox(0); return { x: z.x + (z.s - s) / 2, y: z.y - s * 0.7 }; } var b = board.cellBox(i); return { x: b.x + b.s - s * 0.5, y: b.y - s * 0.6 }; }
+    var gil = { el: el, at: at == null ? null : at, size: d, turn: 0 };
+    gil.place = function (i) { var q = corner(i, d); gil.at = i == null ? null : i; el.style.left = q.x + 'px'; el.style.top = q.y + 'px'; el.setAttribute('data-cell', i == null ? '' : i); board.sr(); };
+    gil.reset = function (i) { gil.turn++; el.classList.remove('is-up', 'is-fly', 'is-left'); el.style.transitionDuration = '0ms'; face.style.animation = ''; gil.place(i); };
+    /* Kwiat pod Gilem zakwitł: Gil podrywa się i czeka w powietrzu na ruch zasady. */
+    gil.up = function () { el.classList.add('is-up'); };
+    gil.fly = function (i, ms) {
+      var a = parseFloat(el.style.left), q = corner(i, d), mine = ++gil.turn; el.classList.remove('is-up'); el.classList.add('is-fly'); el.classList.toggle('is-left', q.x < a);
+      el.style.transitionDuration = ms + 'ms'; face.style.animation = 'bg-gil-arc ' + ms + 'ms ease-in-out'; gil.place(i);
+      setTimeout(function () { if (gil.turn === mine) { gil.reset(gil.at); BG.fx.play(el, 'is-land', 200); } }, ms);
+    };
+    gil.move = function (i, reduced) { if (reduced) { gil.reset(i); BG.fx.fade(el); } else gil.fly(i, BG.MOTION.gilFly); };
+    gil.feather = function (i) { if (i == null) { fe.hidden = true; return; } var b = board.cellBox(i); fe.hidden = false; fe.style.left = b.x + b.s - f * 0.72 + 'px'; fe.style.top = b.y - f * 0.36 + 'px'; fe.setAttribute('data-cell', i); };
+    board.gil = gil; board.el.append(fe, el); gil.reset(at); board.hint();
+    return gil;
+  };
+  /* r14: component.globe-mark — Śnieżna kula stoi na ramie planszy cały czas i przechyla się w prawo, gdy podgląd pokazuje linię (obrót po tym ruchu) i gdy plansza się
+     obraca. Okna w pionie i Mac: na górnej ramie przy prawym rogu; telefon w poziomie nie ma miejsca nad planszą, więc kula stoi przy lewym dolnym rogu ramy. */
+  BG.globeMark = function (board, size, id) {
+    var g = board.geo, land = g.layout === 'landscape', d = size || (g.wide ? 90 : land ? 52 : g.tablet ? 92 : g.layout === 'phone-merged' ? 56 : 76), out = g.wide ? 10 : 8;
+    var el = h('div', { 'class': 'bg-globe', 'data-component-id': 'component.globe-mark', 'data-element-id': id || 'element.game.globe', 'aria-hidden': 'true', html: '<img src="assets/img/rule-globe.webp" alt=""><i></i><i></i><i></i><i></i>' });
+    var a = board.cellBox(0), z = board.cellBox(63);
+    Object.assign(el.style, { width: d + 'px', height: d + 'px', left: (land ? a.x - d - 2 : g.layout === 'phone-merged' && !size ? (g.boardW - d) / 2 /* między Konewką a celem */ : z.x + z.s - d * (g.wide ? 1.7 : 1.15)) + 'px', top: (land ? g.boardW + out - d : 4 - out - d) + 'px' });
+    if (land) el.style.setProperty('--out', '-11px'); /* w poziomie kula stoi obok pierwszej kolumny: przechylając się, odsuwa się od pola */
+    var globe = { el: el, size: d }; globe.tilt = function (on) { el.classList.toggle('is-tilt', on); }; globe.turn = function (on) { el.classList.toggle('is-turn', on); };
+    board.globe = globe; board.el.append(el); board.hint();
+    return globe;
   };
 
   /* component.piece */
@@ -881,7 +951,7 @@
     '<g class="fx-root" stroke="#7A4A22" stroke-width="1.6"><path pathLength="1" d="M20 96c2-12-4-20 2-32s14-14 12-26"/><path pathLength="1" d="M60 96c-3-10 6-18 2-30s-12-16-6-30"/><path pathLength="1" d="M84 92c-8-6-10-16-20-20"/>' +
     '<path pathLength="1" d="M22 66c-8-2-12-8-16-6"/><path pathLength="1" d="M62 64c8-4 12-10 20-10"/></g>' +
     '<path class="fx-rift" pathLength="1" stroke="#2A2622" stroke-width="2.6" d="M52 6l-6 18 9 10-12 16 8 12-7 14 5 14"/></svg>';
-  BG.MOTION = { /* r12.3 Pszczoły: lot z postojem na starcie, odstęp kolejnych pszczół i największe spóźnienie */ bees: 1100, beesStep: 40, beesStepMax: 240, /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10.2: wzrost sadzonki (Q-N4-67) */ growPlant: 1000, growLine: 400, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700, /* r11: zasady krain 2–4 (krok ≤ 1,2 s, Ślizg ≤ 350 ms) */ spreadFly: 420, spreadGrow: 400, ring: 620, harvest: 700, /* r13: Jeż — rozgląda się, idzie do kwiatu (160 ms + 90 ms na pole, najwyżej 520), zbiera, odpoczywa i przechodzi; Grabie — pokazują się, stoją i zsuwają */ hogLook: 400, hogStep: 160, hogCell: 90, hogStepMax: 520, hogPick: 220, hogRest: 200, hogHome: 700, rakeShow: 500, rake: 1000, rakeOut: 250, slide: 860, stepGap: 300,
+  BG.MOTION = { /* r12.3 Pszczoły: lot z postojem na starcie, odstęp kolejnych pszczół i największe spóźnienie */ bees: 1100, beesStep: 40, beesStepMax: 240, /* r9.9.14: lot zysku (Konewka Pustej grządki): postój po pokazaniu, lot, odstęp kolejnych; r9.9.16: bez kropelek z karty wygranej (winFull usunięte); bagMinus — „−1” nad workiem nasion */ gainHold: 900, bagMinus: 650, fly: 750, flyGap: 300, settle: 150, bloom: 450, mono: 600, pop: 250, countUp: 400, deal: 240, dealStep: 80, rain: 1000, dim: 300, step: 1500, fade: 150, crossfade: 800, emptyCount: 1500, emptyDeal: 1900, emptySkip: 600, grow: 300, /* r9.4: pełna linia na poziomie (Q-N4-24) */ petalStart: 250, petalFall: 600, petalRest: 150, petalOut: 250, revive: 500, roots: 450, rootsRest: 100, lineStagger: 20, lineLevel: 1700, /* r10.2: wzrost sadzonki (Q-N4-67) */ growPlant: 1000, growLine: 400, /* r10: zasady etapu 2 */ ruleHold: 500, swirl: 700, /* r11: zasady krain 2–4 (krok ≤ 1,2 s, Ślizg ≤ 350 ms) */ spreadFly: 420, spreadGrow: 400, ring: 620, harvest: 700, /* r13: Jeż — rozgląda się, idzie do kwiatu (160 ms + 90 ms na pole, najwyżej 520), zbiera, odpoczywa i przechodzi; Grabie — pokazują się, stoją i zsuwają */ hogLook: 400, hogStep: 160, hogCell: 90, hogStepMax: 520, hogPick: 220, hogRest: 200, hogHome: 700, rakeShow: 500, rake: 1000, rakeOut: 250, /* r14: kula — przechył z postojem, obrót (razem 1,2 s) i osadzenie; Promień — rozbłysk na rzędy obok, zejście światła, powrót na górę; Gil — krąg wokół pola i przelot */ globeHold: 300, globeTurn: 900, globeLand: 160, sunFlare: 450, sunDrop: 600, sunWrap: 400, sunWait: 500, gilRing: 300, gilFly: 750, slide: 860, stepGap: 300,
     card: 2000, cardIn: 250, cardOut: 300, cardPraise: 350 };
   BG.fx = {
     reduced: function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); },
@@ -1116,6 +1186,50 @@
           });
           return bloomStep(st, M.bees + late);
         },
+        /* r14 Promień: światło oświetlonego rzędu rozlewa się na rzędy obok, a potem oba zakwitają. Samo światło schodzi dopiero po całym ruchu (BG.play). */
+        sunray: function (st) {
+          if (reduced) return bloomStep(st, 0);
+          var top = Math.min(st.row, st.rows[0]), bottom = Math.max(st.row, st.rows[st.rows.length - 1]), real = []; for (var i = top * 8; i < bottom * 8 + 8; i++) if (st.before[i] !== 'void') real.push(i);
+          var x0 = Math.min.apply(null, real.map(function (i) { return i % 8; })), x1 = Math.max.apply(null, real.map(function (i) { return i % 8; })), a = board.cellBox(top * 8 + x0), z = board.cellBox(bottom * 8 + x1), m = board.cellBox(st.row * 8);
+          if (board.sun) BG.fx.play(board.sun.el, 'is-lit', M.sunFlare + M.bloom);
+          add('fx-sunflare', { left: a.x - 3 + 'px', top: a.y - 3 + 'px', width: z.x + z.s - a.x + 6 + 'px', height: z.y + z.s - a.y + 6 + 'px', transformOrigin: '50% ' + (m.y + m.s / 2 - a.y + 3) + 'px', '--from': m.s / (z.y + z.s - a.y), animationDuration: M.sunFlare + M.bloom + 'ms' }, M.sunFlare + M.bloom);
+          return bloomStep(st, M.sunFlare);
+        },
+        /* r14 Gil: podrywa się nad swoim kwiatem, wokół pola rozchodzi się krąg, osiem pól zakwita, a Gil przelatuje na następny kwiat. */
+        bullfinch: function (st) {
+          var gil = board.gil;
+          if (reduced) { var ms = bloomStep(st, 0); if (gil) gil.move(st.to, true); return ms; }
+          if (gil) { gil.reset(st.from); gil.up(); }
+          var y = Math.floor(st.from / 8), x = st.from % 8, a = board.cellBox(Math.max(0, y - 1) * 8 + Math.max(0, x - 1)), z = board.cellBox(Math.min(7, y + 1) * 8 + Math.min(7, x + 1)), m = board.cellBox(st.from), mine = gil && gil.turn;
+          add('fx-gilring', { left: a.x - 3 + 'px', top: a.y - 3 + 'px', width: z.x + z.s - a.x + 6 + 'px', height: z.y + z.s - a.y + 6 + 'px', transformOrigin: m.x + m.s / 2 - a.x + 3 + 'px ' + (m.y + m.s / 2 - a.y + 3) + 'px', animationDuration: M.gilRing + M.bloom + 'ms' }, M.gilRing + M.bloom);
+          var end = bloomStep(st, M.gilRing);
+          if (st.hover) return end; /* pokaz: o przelocie mówi osobny podpis */
+          setTimeout(function () { if (gil && gil.turn === mine) gil.fly(st.to, M.gilFly); }, end);
+          return end + M.gilFly;
+        },
+        /* r14 Śnieżna kula: kula się przechyla (postój), a potem cała grządka obraca się o ćwierć obrotu. Pola i ziemia obracają się razem, kwiaty i przeszkody jadą
+           po łuku i cały czas stoją prosto; w połowie drogi grządka maleje, żeby jej rogi nie wyszły za ramę. st.map: dokąd trafia pole (pokaz ma mniejszą planszę). */
+        globe: function (st) {
+          var globe = board.globe, map = st.map || R.turned, mine = board.turnId = (board.turnId || 0) + 1;
+          function finish() { board.groundHold = null; board.render(st.after, {}); }
+          if (reduced) { finish(); BG.fx.play(board.grid, 'is-turnfade', M.fade); return M.fade; }
+          if (globe) globe.turn(true);
+          setTimeout(function () {
+            if (board.turnId !== mine) return;
+            var real = []; for (var i = 0; i < 64; i++) if (st.before[i] !== 'void') real.push(i);
+            var a = board.cellBox(real[0]), z = board.cellBox(real[real.length - 1]), side = z.x + z.s - a.x;
+            var inner = h('div', { 'class': 'bg-turn-in' }), wrap = h('div', { 'class': 'bg-turn', 'aria-hidden': 'true', style: { left: a.x + 'px', top: a.y + 'px', width: side + 'px', height: side + 'px', '--turn': M.globeTurn + 'ms' } }, inner);
+            function tileAt(i, cls, attrs) { var b = board.cellBox(i); inner.append(h('div', Object.assign({ 'class': 'bg-cell ' + cls, style: { left: b.x - a.x + 'px', top: b.y - a.y + 'px', width: b.s + 'px', height: b.s + 'px', '--cell': b.s + 'px' } }, attrs))); }
+            real.forEach(function (i) { tileAt(i, 'is-base', { 'data-variant': 'empty', 'data-ground': board.cells[i].getAttribute('data-ground') }); });
+            real.forEach(function (i) { var v = st.before[i]; if (v) tileAt(i, 'fx-tile is-up', { 'data-variant': R.isColor(v) ? 'filled' : 'obstacle', 'data-color': v }); });
+            board.el.insertBefore(wrap, board.fx); board.grid.classList.add('is-turning'); board.turnEl = wrap;
+            setTimeout(function () {
+              if (board.turnId !== mine) return;
+              board.turnOff(); finish(); real.forEach(function (i) { if (st.before[i]) BG.fx.play(board.cells[map(i)], 'fx-land', M.globeLand); });
+            }, M.globeTurn);
+          }, M.globeHold);
+          return M.globeHold + M.globeTurn + M.globeLand;
+        },
         swirl: function (st) { return { fn: function (next) { BG.fx.rule(board, { swirl: st.swirl }, reduced, next, st.after); } }; },
         spread: function (st) {
           if (reduced) { board.render(st.after, {}); st.seeds.forEach(function (c) { BG.fx.fade(board.cells[c.i]); }); return M.fade; }
@@ -1144,6 +1258,8 @@
         if (r.fn) r.fn(function () { setTimeout(next, gap); }); else setTimeout(next, r + gap);
       })();
     },
+    /* r14: kończy obrót od razu (pokaz zasady puszczony od początku). */
+    turnStop: function (board) { board.turnId = (board.turnId || 0) + 1; board.groundHold = null; if (board.turnOff) board.turnOff(); },
     /* r11: znak początku zasady dla dźwięku (strona zasady.html gra próbkę do animacji). */
     ruleCue: function (kind) { document.dispatchEvent(new CustomEvent('bg-rule', { detail: kind })); },
     /* r11: Ślizg — sadzonka stoi chwilę w miejscu puszczenia (160 ms), potem zjeżdża 75 ms na pole (najwyżej MOTION.slide razem z postojem) i lekko się odbija. */
@@ -1378,7 +1494,7 @@
     var view = h('div', { 'class': 'bg-jmap-view' });
     var map = h('div', { 'class': 'bg-jmap-world', style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + land.map.img + ')' } });
     land.gardens.forEach(function (g, k) {
-      var state = k < pos.gardenIndex ? 'done' : k === pos.gardenIndex ? 'current' : 'future';
+      var state = k < pos.gardenIndex || o.journeyDone ? 'done' : k === pos.gardenIndex ? 'current' : 'future';
       if (state === 'future') (g.fog || []).forEach(function (b) { map.append(BG.fog(b, 'land')); });
       var mk = h('span', { 'class': 'bg-jmap-mark is-' + state, style: { left: g.at[0] + 'px', top: g.at[1] + 'px' } });
       if (state === 'done') mk.append(h('img', { src: 'assets/img/petal-' + ['poppy', 'sun', 'berry', 'drop'][k % 4] + '.webp', alt: '' }));
@@ -1390,7 +1506,7 @@
     map.append(h('span', { 'class': 'bg-jmap-gardener', style: { left: pos.garden.stop[0] + 'px', top: pos.garden.stop[1] + 'px' } }, BG.gardener({ frame: 3, label: false })));
     view.append(map);
     var lands = h('span', { 'class': 'bg-jmap-lands', 'aria-hidden': 'true' }, o.world.lands.map(function (l, k) {
-      return h('span', { 'class': 'bg-jmap-land is-' + l.id + (k < pos.landIndex ? ' is-done' : k === pos.landIndex ? ' is-current' : ''), title: BG.landName(S, l) }); }));
+      return h('span', { 'class': 'bg-jmap-land is-' + l.id + (k < pos.landIndex || o.journeyDone ? ' is-done' : k === pos.landIndex ? ' is-current' : ''), title: BG.landName(S, l) }); }));
     var info = h('span', { 'class': 'bg-jmap-info' },
       h('span', { 'class': 'bg-jmap-l1' }, h('span', { 'class': 'bg-jmap-land-name', 'data-element-id': o.elementId + '.land' }, BG.landTitle(S, land)), lands));
     var head = h('span', { 'class': 'bg-jmap-head', 'data-element-id': o.elementId + '.head' }, BG.fmt(S.journey_head, { l: o.world.lands.length, g: nG }));
@@ -1419,7 +1535,7 @@
          stopy na postoju) i znaku bieżącego ogrodu (±15 px), nie środek między nimi; w niskim pasie ogrodnik maleje, aż prostokąt od kapelusza do znaku ogrodu mieści się w oknie (z 3 px marginesu). */
       var sx = pos.garden.stop[0] * k, sy = pos.garden.stop[1] * k, ax = pos.garden.at[0] * k, ay = pos.garden.at[1] * k;
       var below = Math.max(4, ay - sy + 15);
-      /* r13: ogród przy górnej krawędzi mapy — kadr nie wychodzi ponad mapę, więc ogrodnik maleje, aż cała postać mieści się między krawędzią a postojem. */
+      /* r14: ogród przy górnej krawędzi mapy — kadr nie wychodzi ponad mapę, więc ogrodnik maleje, aż cała postać mieści się między krawędzią a postojem. */
       var gs = Math.max(0.36, Math.min(0.85, Math.max(0.4, (vh - 6 - below) / 92), (sy - 2) / 92)); el.style.setProperty('--gs', String(gs));
       var bx0 = Math.min(sx - 19 * gs, ax - 15), bx1 = Math.max(sx + 19 * gs, ax + 15);
       var by0 = Math.min(sy - 92 * gs, ay - 15), by1 = Math.max(sy + 4, ay + 15);
@@ -1723,6 +1839,7 @@
       setTimeout(function () {
         board.render(st.board, {});
         BG.fx.bloom(board, [i], function () { return res.color; }, reducedNow, BG.MOTION.mono);
+        if (board.gil && board.gil.at !== st.bullfinch) board.gil.move(st.bullfinch, reducedNow); /* r14: Konewka zebrała kwiat Gila */
       }, reducedNow ? 0 : 330);
       paintCan(cans, false);
       /* Podlewanie trwa, dopóki gracz go nie wyłączy (drugie stuknięcie Konewki) albo nie skończą się Konewki. */
@@ -1735,7 +1852,7 @@
       st.cans = st.cans || 0; st.pours = st.pours || 0;
       canBtn = BG.canButton({ elementId: 'element.game.watering-can', S: S, count: st.cans, interactionId: 'interaction.game.watering-can', action: 'tap',
         expected: 'aria-pressed false → true: podlewanie włączone (obwódka planszy, podpowiedź); każde stuknięcie zajętego pola zużywa jedną Konewkę i czyści to pole z rozkwitem, bez punktów i kropelek; ponowne stuknięcie albo brak Konewek: aria-pressed false; bez Konewek przycisk nieaktywny. Gdy żaden klocek się nie mieści (game.no-fit-with-cans): przycisk wyróżniony (data-variant=attention), stuknięcie włącza podlewanie i chowa komunikat element.game.no-fit-cans; gdy po podlaniu klocek się mieści — komunikat i oznaczenie trójki znikają; gdy Konewki się skończą, a klocek dalej się nie mieści — krok końca gry (element.game.no-moves)' });
-      canBtn.addEventListener('click', function () { if (busy || (o.blocked && o.blocked())) return; clearStatic(); setAim(!aiming); });
+      canBtn.addEventListener('click', function () { if (busy || ruleHold || (o.blocked && o.blocked())) return; clearStatic(); setAim(!aiming); });
       /* Jeden element z Podlewaniem (Tomasz 2026-11-28): kwiatek, kropelki, strzałka i Konewka w jednej pigułce (paintCombo). */
       board.grid.addEventListener('pointerdown', function (e) {
         if (!aiming || busy) return;
@@ -1745,6 +1862,7 @@
       });
       paintCan(shownCans, false);
     }
+    var markTurn = 0;
     var staticGhost = null, staticView = false;
     /* Widok stanu z fixture: zwykła plansza, klatka czyszczenia (frame) albo statyczne przeciąganie (drag). */
     function paintAll() {
@@ -1791,11 +1909,12 @@
     /* r11: na lodzie podgląd stoi w miejscu końcowym (lekki ślad w miejscu chwycenia). */
     function analyzeAt(sh, color, row, col) {
       var ld = o.levelN ? R.levelData(o.levelN) : null, dir = R.slideDir(ld);
-      if (!dir) return R.analyze(st.board, sh, color, row, col);
+      var gilTo = function (a) { if (a && st.bullfinch !== undefined) a.gilTo = R.previewGil(st, a, ld); return a; }; /* r14: piórko tam, dokąd poleci Gil — z tej samej reguły co ruch */
+      if (!dir) return gilTo(R.analyze(st.board, sh, color, row, col));
       if (!R.canPlace(st.board, sh, row, col)) return null;
       var e = R.slideEnd(st.board, sh, row, col, dir), a = R.analyze(st.board, sh, color, e.r, e.c);
       if (e.r !== row || e.c !== col) a.ghost = sh.cells.map(function (q) { return (row + q[0]) * 8 + col + q[1]; });
-      return a;
+      return gilTo(a);
     }
     function locate(tl, origin, sh, p) {
       var pitch = g.cell + g.gap;
@@ -1822,7 +1941,7 @@
     }
 
     function start(e, i, pe) {
-      if (busy || drag || e.button > 0 || (o.blocked && o.blocked())) return;
+      if (busy || ruleHold || drag || e.button > 0 || (o.blocked && o.blocked())) return; /* r14: do końca fazy zasad nie można podnieść sadzonki (R-9.24) */
       e.preventDefault();
       clearStatic();
       if (aiming) setAim(false);
@@ -1881,8 +2000,12 @@
     /* r5: stan po ruchu jest od razu końcowy (plansza po czyszczeniu, nowa trójka, wynik), a animacje grają na warstwie efektów (Q136). */
     function commit(res, x) {
       x = x || {};
-      var mv = res.move, before = st.score;
+      var mv = res.move, before = st.score, was = st;
       st = res.state;
+      /* r14: znaki zasad startują z miejsc sprzed ruchu, a po animacji zgadzają się ze stanem próby. */
+      if (board.sun) board.sun.reset(o.animate ? was.sunray : st.sunray);
+      if (board.gil) board.gil.reset(o.animate ? was.bullfinch : st.bullfinch);
+      var mark = ++markTurn, lightMove = function () { if (mark === markTurn && board.sun && mv.light) board.sun.move(st.sunray, reduced); };
       /* r10: zasada poziomu (Wir, Opadanie) — plansza najpierw w stanie po zbiciu linii gracza, zasada po animacji linii i postoju. */
       var ruleNow = mv.rule && ((mv.rule.steps && mv.rule.steps.length) || (mv.rule.swirl && mv.rule.swirl.length) || (mv.rule.chain && mv.rule.chain.length)) ? mv.rule : null;
       var preRule = null;
@@ -1895,11 +2018,19 @@
       var slideMs = o.animate && !reduced && mv.slide ? BG.fx.slideMs(mv.slide) : 0;
       var growLag = o.animate && !reduced && mv.clearedCells.length && mv.placedBoard ? BG.MOTION.growLine + slideMs : 0; /* r11: na lodzie wzrost zaczyna się po ślizgu */
       var afterBoard = preRule && o.animate ? preRule : st.board;
+      var turnStep = ruleNow && o.animate && (ruleNow.steps || []).filter(function (s) { return s.kind === 'globe'; })[0]; /* r14 */
+      if (turnStep) board.groundHold = turnStep.groundBefore;
       board.render(growLag ? mv.placedBoard : afterBoard, {});
       if (ruleNow && o.animate) {
         ruleHold = true;
-        setTimeout(function () { BG.fx.rule(board, ruleNow, reduced, function () { board.render(st.board, {}); ruleHold = false; reportStuck(); }, st.board); },
+        setTimeout(function () { BG.fx.rule(board, ruleNow, reduced, function () { board.render(st.board, {}); ruleHold = false; reportStuck(); lightMove(); }, st.board); },
           growLag + (reduced ? BG.MOTION.fade : (o.onLevelCheck ? BG.MOTION.lineLevel : BG.MOTION.bloom)) + BG.MOTION.ruleHold);
+      }
+      if (o.animate) {
+        var plantMs = reduced ? BG.MOTION.fade : slideMs + BG.MOTION.sunWait;
+        if (mv.light && !ruleNow) setTimeout(lightMove, mv.clearedCells.length ? growLag + (reduced ? BG.MOTION.fade : o.onLevelCheck ? BG.MOTION.lineLevel : BG.MOTION.bloom) : plantMs);
+        if (board.gil && !reduced && was.bullfinch != null && mv.clearedCells.indexOf(was.bullfinch) >= 0) setTimeout(function () { if (mark === markTurn) board.gil.up(); }, growLag);
+        if (board.gil && mv.gil) setTimeout(function () { if (mark === markTurn) board.gil.move(mv.gil.to, reduced); }, mv.clearedCells.length ? growLag + BG.MOTION.bloom : plantMs);
       }
       tray.render(st.tray, makePiece);
       var anim = !!o.animate;
@@ -1982,7 +2113,7 @@
        także animacja tego ruchu), do końca kolejki kart; karta stałej klatki stanu; pauza Pustej grządki; od ruchu kończącego grę (busy).
        Położenie klocka bez karty pauzy nie blokuje. */
     function locked() { return busy || running || queue.length > 0 || emptyHold || ruleHold || !!(cardNow && cardNow.el.parentNode); }
-    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, playMove: playMove, layout: relayout, addCan: addCan, comboEl: function () { return comboHost; }, canEl: function () { return canBtn; }, aim: function (on) { setAim(on); } };
+    return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, get ruling() { return ruleHold; }, playMove: playMove, layout: relayout, addCan: addCan, comboEl: function () { return comboHost; }, canEl: function () { return canBtn; }, aim: function (on) { setAim(on); } };
   };
 
   /* Pasek narzędzi podglądu (standard paczki) — narzędzie prototypu poza element.product-work-surface; tylko user_preview i katalog. */

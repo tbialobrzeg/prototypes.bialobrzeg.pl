@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: a glass snow globe standing perfectly upright and symmetrical, seen straight from the front, NOT tilted. The whole object is visible with empty magenta space on all four sides: a round glass ball on a flat, wide, horizontal honey-brown wooden base. Inside: a small green fir tree standing on snow and a few big snowflakes, light blue sky, bright highlight on the glass.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-zima/obrazy/rule-globe.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/idea-hedgehog.webp",
+      "sha256": "0987061c5d6eefdd385ce8a347fa81d1e355f3e92fdc47e423673438d950f9e5"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/img/rule-harvest-basket.webp",
+      "sha256": "32ddaa1b7a102db5e2f8b9435c80d64b516f7b544d0faa87c88e917e59d50956"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.931,
+  "cost_usd": 0.141672,
+  "at": "2026-12-24T09:17:06+01:00",
+  "images": [
+    "tmp/tasks/draft-zima/obrazy/rule-globe-b.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-zima/obrazy/rule-globe-b.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

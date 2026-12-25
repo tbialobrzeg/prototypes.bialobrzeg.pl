@@ -1,5 +1,17 @@
 # Bloomgrid r9 — specyfikacja responsywności i ruchu
 
+## r14 „Zima i koniec podróży” (Reprezentant W1–W12, 2026-12-24)
+
+- **Słońce** (`component.sunray-mark`): rozmiar i miejsce jak Jeż (prawie całe pole, w pokazie 1,1 pola), bez krążka. Pas światła leży pod polami i wystaje w odstępach, a dno pól rozjaśnia `rgb(255 211 84 / .24)`. Kwiaty, ramki, ziemia i podświetlenie linii są nad światłem.
+- **Gil** (`component.bullfinch-mark`): 1,05 pola, przy prawym górnym rogu pola swojego kwiatu, w połowie poza polem; piórko 0,9 pola w tym samym miejscu następnego kwiatu. Bez kwiatów Gil stoi na ramie nad pierwszą kolumną.
+- **Śnieżna kula** (`component.globe-mark`): stoi na górnej ramie przy prawym rogu, 76 px na telefonie, 56 px w `phone-merged` (tam pośrodku ramy, między Konewką a celem), 92 px na tablecie, 90 px na Macu (odsunięta od rogu o 0,7 swojej szerokości, żeby nie dotykała nazwy poziomu). Telefon w poziomie nie ma miejsca nad planszą: 52 px przy lewym dolnym rogu ramy; przechylając się, odsuwa się o 11 px od pola. Klatki „Przed” i „Po” kuli stoją obok siebie w telefonie niższym niż 600 px.
+- Znaki nie przyjmują dotyku i nie zmieniają rozmiaru ani położenia planszy.
+- **Czas kuli:** przechył z postojem 300 ms, obrót 900 ms, osadzenie 160 ms. Obrót jest jedną warstwą z przekształceniem; w połowie drogi grządka maleje do 0,71, więc jej rogi nie wychodzą za ramę. Kwiaty i przeszkody cały czas stoją prosto. Do końca obrotu nie można podnieść sadzonki.
+- **Czas Promienia:** rozbłysk na rzędy obok 450 ms, potem rozkwit. Światło schodzi po całym ruchu 600 ms; z ostatniego rzędu gaśnie i zapala się w pierwszym (400 ms). Po sadzonce bez linii rusza po 500 ms.
+- **Czas Gila:** podrywa się z rozkwitem swojego kwiatu, krąg 300 ms, rozkwit ośmiu pól, przelot 750 ms.
+- **Ogrodnik na mapie ekranu startowego** (`component.journey-map`): skala 0,85, mniejsza tam, gdzie postój leży bliżej górnej krawędzi mapy niż wysokość postaci: `min(0,85; (postój − 2 px) / 92)`, nie mniej niż 0,36.
+- reduced-motion: przenikanie 150 ms; plansza od razu obrócona, Gil i światło od razu w nowym miejscu.
+
 ## r13 „Złoty Sad” (Reprezentant 2026-12-24)
 
 - **Jeż przy planszy** (`component.hedgehog-mark`): krążek ma do 1,05 pola, wchodzi na pierwsze istniejące pole rzędu na 0,34 pola i jest wyśrodkowany na rzędzie. Telefon w pionie: rama + odstęp + 16 px marginesu + 0,34 pola. Tablet, telefon w poziomie i Mac: 1,05 pola. W pokazie 1,1 pola. Rozmiar i położenie planszy bez zmian. `pointer-events: none`.
@@ -12,7 +24,6 @@
 
 - **Karta z dwiema zasadami:** w pionie i na Macu jedna pod drugą; telefon w poziomie obok siebie.
 - **Telefon w poziomie, karta celu:** przycisk domu stoi w lewym górnym rogu okna, żeby nie zasłaniał obrazka zasady.
-- **Ogrodnik na mapie ekranu startowego** (`component.journey-map`): skala 0,85, mniejsza tam, gdzie postój leży bliżej górnej krawędzi mapy niż wysokość postaci: `min(0,85; (postój − 2 px) / 92)`, nie mniej niż 0,36.
 - **Koniec podróży:** telefon w poziomie i Mac: karta po lewej, altana i ogrodnik widoczne po prawej; podpisy krain ≥ 11,5 px.
 - **Czasy zasad:** lot nasion 420 ms i wyrastanie 400 ms; Krąg 620 ms; Zbiór 700 ms; Ślizg: postój 160 ms, potem 75 ms na pole, razem najwyżej 860 ms; postój między zasadami 300 ms.
 - reduced-motion: każda zasada to przenikanie 150 ms, Ślizg bez ruchu.

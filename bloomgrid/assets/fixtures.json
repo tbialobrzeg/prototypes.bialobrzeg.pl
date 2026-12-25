@@ -316,6 +316,28 @@
     "novelty_rake": "Gdy zakwitnie rząd, grabie zsuwają kwiaty z rzędów obok w lewo.",
     "novelty_slide_name": "Ślizg",
     "novelty_slide": "Sadzonka, która nie zamyka linii, zjeżdża po lodzie w stronę strzałek, aż na coś trafi.",
+    "board_sunray_sr": "Słońce świeci na rząd {n}",
+    "board_bullfinch_sr": "Gil siedzi w rzędzie {r}, kolumnie {c}",
+    "board_bullfinch_wait_sr": "Gil czeka na pierwszy kwiat",
+    "novelty_globe_name": "Śnieżna kula",
+    "novelty_globe": "Gdy zakwitnie rabata, cała grządka obraca się o ćwierć obrotu w prawo.",
+    "novelty_bullfinch_name": "Gil",
+    "novelty_bullfinch": "Gdy zakwitnie kwiat, na którym siedzi gil, zakwita też wszystko dookoła niego.",
+    "novelty_sunray_name": "Promień słońca",
+    "novelty_sunray": "Gdy zakwitnie oświetlony rząd, zakwitają też rzędy obok. Po każdej posadzonej sadzonce światło schodzi o rząd niżej.",
+    "demo_globe_1": "Zamykasz linię i rabata zakwita.",
+    "demo_globe_2": "Cała grządka obraca się o ćwierć obrotu w prawo.",
+    "demo_globe_3": "Kwiaty z rzędów trafiają do kolumn.",
+    "demo_bullfinch_1": "Gil siedzi na jednym kwiecie.",
+    "demo_bullfinch_2": "Gdy ten kwiat zakwitnie, zakwitają też wszystkie dookoła niego.",
+    "demo_bullfinch_3": "Potem gil przelatuje na następny kwiat.",
+    "demo_sunray_1": "Słońce oświetla jeden rząd. Po każdym ruchu schodzi niżej.",
+    "demo_sunray_2": "Zamknij rząd, na który właśnie świeci.",
+    "demo_sunray_3": "Zakwitają też rzędy obok.",
+    "card_story_80": "Ostatni ogród. Obudź go.",
+    "demo_globe_still": "Gdy zakwitnie rabata, cała grządka obraca się o ćwierć obrotu w prawo.",
+    "demo_bullfinch_still": "Gdy zakwitnie kwiat, na którym siedzi gil, zakwita też wszystko dookoła niego.",
+    "demo_sunray_still": "Gdy zakwitnie oświetlony rząd, zakwitają też rzędy obok. Po każdej posadzonej sadzonce światło schodzi o rząd niżej.",
     "novelty_two_head": "Dwie zasady naraz",
     "goal_both": "Ożyw {n} {w} i zbierz bukiet: {list}",
     "novelty_back": "Wraca {r}",
@@ -4755,81 +4777,6 @@
       "col": 3
      }
     },
-    "game.level-71": {
-     "screen": "game",
-     "mode": "level",
-     "records": {
-      "daily": 298
-     },
-     "cans": 0,
-     "level": 71,
-     "seed": 1171,
-     "board": [
-      "........",
-      "slpd...b",
-      "........",
-      ".s......",
-      ".....l..",
-      "........",
-      ".p..l.b.",
-      "........"
-     ],
-     "tray": [
-      {
-       "shape": "line3-h",
-       "color": "berry"
-      },
-      {
-       "shape": "square2",
-       "color": "sun"
-      },
-      {
-       "shape": "l4-a",
-       "color": "drop"
-      }
-     ],
-     "placed": 6
-    },
-    "game.level-71-drag": {
-     "screen": "game",
-     "mode": "level",
-     "records": {
-      "daily": 298
-     },
-     "cans": 0,
-     "level": 71,
-     "seed": 1171,
-     "board": [
-      "........",
-      "slpd...b",
-      "........",
-      ".s......",
-      ".....l..",
-      "........",
-      ".p..l.b.",
-      "........"
-     ],
-     "tray": [
-      {
-       "shape": "line3-h",
-       "color": "berry"
-      },
-      {
-       "shape": "square2",
-       "color": "sun"
-      },
-      {
-       "shape": "l4-a",
-       "color": "drop"
-      }
-     ],
-     "placed": 6,
-     "drag": {
-      "slot": 0,
-      "row": 1,
-      "col": 4
-     }
-    },
     "game.level-21-goal-card": {
      "screen": "game",
      "mode": "level",
@@ -4948,6 +4895,34 @@
      "seed": 1171,
      "goalCard": true
     },
+    "game.level-61-stay-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "board": ["........", "........", "........", "ps...lbd", "........", "........", ".....d..", "slp...db"], "tray": [{"shape": "line3-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "placed": 6, "drag": {"slot": 0, "row": 3, "col": 2}},
+    "game.level-61-stay": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "board": ["........", "........", "........", "ps...lbd", "........", "........", ".....d..", "slp...db"], "tray": [{"shape": "line3-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "placed": 6, "replay": true, "move": {"slot": 0, "row": 3, "col": 2}},
+    "game.level-66-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "goalCard": true},
+    "game.level-66": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166},
+    "game.level-66-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "drag": {"slot": 0, "row": 4, "col": 3}},
+    "game.level-66-globe": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "replay": true, "move": {"slot": 0, "row": 4, "col": 3}},
+    "game.level-71": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171},
+    "game.level-71-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "drag": {"slot": 0, "row": 4, "col": 0}},
+    "game.level-71-bullfinch": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "replay": true, "move": {"slot": 0, "row": 4, "col": 0}},
+    "game.level-71-wait": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "board": ["........", "........", "........", "........", "........", "........", "........", "........"], "bullfinch": null, "placed": 9, "got": {"green": 0, "colors": {"poppy": 9}}},
+    "game.level-76-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "goalCard": true},
+    "game.level-76": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "board": ["........", ".ld.p.sb", "sdb..lps", "b.sl.dp.", "........", "pp......", "pp......", "....dd.."], "sunray": 2, "placed": 2, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}]},
+    "game.level-76-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "board": ["........", ".ld.p.sb", "sdb..lps", "b.sl.dp.", "........", "pp......", "pp......", "....dd.."], "sunray": 2, "placed": 2, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "drag": {"slot": 0, "row": 2, "col": 3}},
+    "game.level-76-sunray": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "board": ["........", ".ld.p.sb", "sdb..lps", "b.sl.dp.", "........", "pp......", "pp......", "....dd.."], "sunray": 2, "placed": 2, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "replay": true, "move": {"slot": 0, "row": 2, "col": 3}},
+    "game.level-76-light": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "replay": true, "move": {"slot": 1, "row": 7, "col": 4}},
+    "game.level-79-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "goalCard": true},
+    "game.level-79": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "board": ["........", "..s..l..", "........", ".B.KK.B.", ".B.KK.B.", "pld..bsd", ".s.s.s..", "..sps..."], "sunray": 5, "bullfinch": 51, "placed": 8, "got": {"green": 0, "colors": {"sun": 2}}, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "poppy"}, {"shape": "l4-a", "color": "drop"}]},
+    "game.level-79-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "board": ["........", "..s..l..", "........", ".B.KK.B.", ".B.KK.B.", "pld..bsd", ".s.s.s..", "..sps..."], "sunray": 5, "bullfinch": 51, "placed": 8, "got": {"green": 0, "colors": {"sun": 2}}, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "poppy"}, {"shape": "l4-a", "color": "drop"}], "drag": {"slot": 0, "row": 5, "col": 3}},
+    "game.level-79-two": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "board": ["........", "..s..l..", "........", ".B.KK.B.", ".B.KK.B.", "pld..bsd", ".s.s.s..", "..sps..."], "sunray": 5, "bullfinch": 51, "placed": 8, "got": {"green": 0, "colors": {"sun": 2}}, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "poppy"}, {"shape": "l4-a", "color": "drop"}], "replay": true, "move": {"slot": 0, "row": 5, "col": 3}},
+    "game.level-80-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 80, "seed": 1180, "goalCard": true},
+    "game.level-80-win": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 80, "seed": 1180, "levelEnd": "win", "board": ["........", ".p....p.", "........", "........", "........", "........", ".....s..", "..ld...."], "ground": ["gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg"], "placed": 20},
+    "game.rule-demo-globe": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "ruleDemo": "globe"},
+    "game.rule-demo-globe-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "ruleDemo": "globe", "ruleDemoStart": true},
+    "game.rule-demo-bullfinch": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "ruleDemo": "bullfinch"},
+    "game.rule-demo-bullfinch-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "ruleDemo": "bullfinch", "ruleDemoStart": true},
+    "game.rule-demo-sunray": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "ruleDemo": "sunray"},
+    "game.rule-demo-sunray-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "ruleDemo": "sunray", "ruleDemoStart": true},
+    "home.journey-complete": {"screen": "home", "records": {"daily": 298}, "notice": null, "levels": {"current": 81, "max": 80, "ratings": {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 1, "10": 1, "11": 1, "12": 1, "13": 1, "14": 1, "15": 1, "16": 1, "17": 1, "18": 1, "19": 1, "20": 1, "21": 1, "22": 1, "23": 1, "24": 1, "25": 1, "26": 1, "27": 1, "28": 1, "29": 1, "30": 1, "31": 1, "32": 1, "33": 1, "34": 1, "35": 1, "36": 1, "37": 1, "38": 1, "39": 1, "40": 1, "41": 1, "42": 1, "43": 1, "44": 1, "45": 1, "46": 1, "47": 1, "48": 1, "49": 1, "50": 1, "51": 1, "52": 1, "53": 1, "54": 1, "55": 1, "56": 1, "57": 1, "58": 1, "59": 1, "60": 1, "61": 1, "62": 1, "63": 1, "64": 1, "65": 1, "66": 1, "67": 1, "68": 1, "69": 1, "70": 1, "71": 1, "72": 1, "73": 1, "74": 1, "75": 1, "76": 1, "77": 1, "78": 1, "79": 1, "80": 1}}, "saved": {"score": 312}},
     "journey.end": {
      "screen": "map",
      "end": true,
@@ -5306,6 +5281,28 @@
     "novelty_rake": "When a row blooms, rakes pull the flowers in the rows next to it to the left.",
     "novelty_slide_name": "Slide",
     "novelty_slide": "A seedling that does not fill a line slides on the ice towards the arrows until it hits something.",
+    "board_sunray_sr": "The sun shines on row {n}",
+    "board_bullfinch_sr": "The bullfinch sits in row {r}, column {c}",
+    "board_bullfinch_wait_sr": "The bullfinch is waiting for the first flower",
+    "novelty_globe_name": "Snow globe",
+    "novelty_globe": "When a bed blooms, the whole garden makes a quarter turn to the right.",
+    "novelty_bullfinch_name": "Bullfinch",
+    "novelty_bullfinch": "When the flower under the bullfinch blooms, everything around it blooms too.",
+    "novelty_sunray_name": "Sunbeam",
+    "novelty_sunray": "When the sunlit row blooms, the rows next to it bloom too. After each seedling you plant, the light moves down a row.",
+    "demo_globe_1": "You fill a line and the bed blooms.",
+    "demo_globe_2": "The whole garden makes a quarter turn to the right.",
+    "demo_globe_3": "Flowers from the rows end up in the columns.",
+    "demo_bullfinch_1": "The bullfinch sits on one flower.",
+    "demo_bullfinch_2": "When that flower blooms, everything around it blooms too.",
+    "demo_bullfinch_3": "Then the bullfinch flies to the next flower.",
+    "demo_sunray_1": "The sun lights up one row. After each move it goes down a row.",
+    "demo_sunray_2": "Fill the row it is shining on.",
+    "demo_sunray_3": "The rows next to it bloom too.",
+    "card_story_80": "The last garden. Wake it up.",
+    "demo_globe_still": "When a bed blooms, the whole garden makes a quarter turn to the right.",
+    "demo_bullfinch_still": "When the flower under the bullfinch blooms, everything around it blooms too.",
+    "demo_sunray_still": "When the sunlit row blooms, the rows next to it bloom too. After each seedling you plant, the light moves down a row.",
     "novelty_two_head": "Two rules at once",
     "goal_both": "Revive {n} {w} and pick a bouquet: {list}",
     "novelty_back": "{r} is back",
@@ -6073,6 +6070,17 @@
      "seed": 1171,
      "goalCard": true
     },
+    "game.level-66-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "goalCard": true},
+    "game.level-76-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "goalCard": true},
+    "game.level-79-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "goalCard": true},
+    "game.level-80-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 80, "seed": 1180, "goalCard": true},
+    "game.rule-demo-globe": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "ruleDemo": "globe"},
+    "game.rule-demo-globe-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "ruleDemo": "globe", "ruleDemoStart": true},
+    "game.rule-demo-bullfinch": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "ruleDemo": "bullfinch"},
+    "game.rule-demo-bullfinch-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "ruleDemo": "bullfinch", "ruleDemoStart": true},
+    "game.rule-demo-sunray": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "ruleDemo": "sunray"},
+    "game.rule-demo-sunray-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "ruleDemo": "sunray", "ruleDemoStart": true},
+    "home.journey-complete": {"screen": "home", "records": {"daily": 298}, "notice": null, "levels": {"current": 81, "max": 80, "ratings": {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 1, "10": 1, "11": 1, "12": 1, "13": 1, "14": 1, "15": 1, "16": 1, "17": 1, "18": 1, "19": 1, "20": 1, "21": 1, "22": 1, "23": 1, "24": 1, "25": 1, "26": 1, "27": 1, "28": 1, "29": 1, "30": 1, "31": 1, "32": 1, "33": 1, "34": 1, "35": 1, "36": 1, "37": 1, "38": 1, "39": 1, "40": 1, "41": 1, "42": 1, "43": 1, "44": 1, "45": 1, "46": 1, "47": 1, "48": 1, "49": 1, "50": 1, "51": 1, "52": 1, "53": 1, "54": 1, "55": 1, "56": 1, "57": 1, "58": 1, "59": 1, "60": 1, "61": 1, "62": 1, "63": 1, "64": 1, "65": 1, "66": 1, "67": 1, "68": 1, "69": 1, "70": 1, "71": 1, "72": 1, "73": 1, "74": 1, "75": 1, "76": 1, "77": 1, "78": 1, "79": 1, "80": 1}}, "saved": {"score": 312}},
     "journey.end": {
      "screen": "map",
      "end": true,
