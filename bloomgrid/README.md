@@ -1,5 +1,7 @@
 # Bloomgrid — paczka prototypu `r9.9.7`
 
+Rewizja r14.2 „Kwiaty opadają na sam dół” na bazie r14.1 (Tomasz i Reprezentant 2026-12-25): reguła, teksty i pokaz Opadania.
+
 Rewizja r14.1 „Wir omija kwiaty do bukietu” na bazie r14 (Tomasz i Reprezentant 2026-12-25): reguła, teksty i pokaz Wiru, poziom 15 bez zasady.
 
 Rewizja r14 „Zima i koniec podróży” na bazie r13.0.1 (reguły i teksty według Reprezentanta, W1–W12; większe znaki zasad: Tomasz 2026-12-24): Śnieżna kula, Gil i Promień słońca z ruchem, pokazem, kartami i stanami poziomów 61–80, nowy Ślizg i koniec podróży. Do obejrzenia: `zima.html`. Szczegóły w `changelog.md`.

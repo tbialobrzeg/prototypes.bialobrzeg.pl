@@ -1,5 +1,13 @@
 # Changelog
 
+## r14.2 „Kwiaty opadają na sam dół” (2026-12-25)
+
+- Rewizja bazowa: `r14.1`. Rewizja docelowa: `r14.2`. Wejście: Tomasz 2026-12-25 („czemu kwiaty czasem opadaja jedna linie nizej a czasem na sam dol ?”, „ok”), warunki i teksty według Reprezentanta.
+- **Opadanie**: gdy zakwitnie rząd, wszystkie kwiaty planszy spadają na dno swojej kolumny, na inny kwiat albo na przeszkodę. Szybkość i długość ruchu bez zmian.
+- Karta „Nowość: Opadanie”, „Wraca Opadanie” i pokaz Opadania (pl, en) mówią o opadaniu na sam dół albo do przeszkody.
+- Worki poziomów z Opadaniem po pomiarze: 16: 24 → 14, 17: 28 → 19.
+- Stany `game.level-16` i `game.level-16-fall` mają nową planszę przykładu: gracz zamyka dolny rząd, kwiaty spadają i zakwita drugi rząd, a poziom gra dalej. ID bez zmian. Znacznik wersji plików `?v=r14.1` → `?v=r14.2`.
+
 ## r14.1 „Wir omija kwiaty do bukietu” (2026-12-25)
 
 - Rewizja bazowa: `r14`. Rewizja docelowa: `r14.1`. Wejście: Tomasz 2026-12-25 („moze sie okazac ze bedzie za malo kwiatow danego typu”), reguła i teksty według Reprezentanta.

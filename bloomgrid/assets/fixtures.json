@@ -120,7 +120,7 @@
     "demo_next": "Dalej",
     "demo_done": "Wróć",
     "demo_swirl_still": "Gdy zakwitnie rabata, każdy kwiat tuż obok niej zmienia kolor na następny w kole, oprócz kwiatów do bukietu.",
-    "demo_fall_still": "Gdy zakwitnie rabata, kwiaty nad nią opadają na wolne miejsca.",
+    "demo_fall_still": "Gdy zakwitnie rząd, kwiaty opadają na sam dół albo do przeszkody.",
     "demo_spread_still": "Gdy zakwitnie rabata, w pustym polu między dwoma takimi samymi kwiatami wyrasta trzeci.",
     "demo_ring_still": "Gdy zakwitnie rabata, woda przesuwa kwiaty wokół fontanny o jedno pole.",
     "demo_bees_still": "Gdy w rabacie zakwitną cztery takie same kwiaty, zakwitają też wszystkie takie kwiaty na grządce.",
@@ -133,7 +133,7 @@
     "demo_swirl_2": "Wir obraca kwiaty tuż obok niej. Każdy zmienia kolor na następny w kole.",
     "demo_swirl_3": "Kwiaty do bukietu zostają, a inne mogą się w nie zmienić.",
     "demo_fall_1": "Zamykasz rząd i rabata zakwita.",
-    "demo_fall_2": "Kwiaty nad nią opadają na wolne miejsca.",
+    "demo_fall_2": "Kwiaty opadają na sam dół albo do przeszkody.",
     "demo_fall_3": "Gdy zapełnią rząd, on też zakwita.",
     "demo_spread_1": "Zamykasz rząd i rabata zakwita.",
     "demo_spread_2": "Między dwoma takimi samymi kwiatami wyrasta trzeci.",
@@ -248,7 +248,7 @@
     "novelty_swirl_name": "Wir",
     "novelty_swirl": "Gdy zakwitnie rabata, kwiaty tuż obok niej zmieniają kolor na następny w kole. Kwiaty do bukietu zostają bez zmian.",
     "novelty_fall_name": "Opadanie",
-    "novelty_fall": "Gdy zakwitnie rząd, kwiaty nad nim opadają. Może zakwitnąć następny rząd.",
+    "novelty_fall": "Gdy zakwitnie rząd, kwiaty opadają na sam dół albo do przeszkody. Może zakwitnąć następny rząd.",
     "win_title": "Poziom {n} ukończony!",
     "next": "Dalej",
     "again": "Jeszcze raz",
@@ -4220,9 +4220,9 @@
       "......l.",
       "...s..d.",
       "......B.",
+      ".s...d..",
       "ppl.dsbl",
-      "...lbdsp",
-      "sd.lp.bd"
+      "...lbdsp"
      ],
      "ground": [
       "........",
@@ -4265,9 +4265,9 @@
       "......l.",
       "...s..d.",
       "......B.",
+      ".s...d..",
       "ppl.dsbl",
-      "...lbdsp",
-      "sd.lp.bd"
+      "...lbdsp"
      ],
      "ground": [
       "........",
@@ -4297,7 +4297,7 @@
      "replay": true,
      "move": {
       "slot": 0,
-      "row": 6,
+      "row": 7,
       "col": 0
      }
     },
@@ -5090,7 +5090,7 @@
     "demo_next": "Next",
     "demo_done": "Back",
     "demo_swirl_still": "When a bed blooms, each flower next to it turns to the next colour on the wheel, except flowers for your bouquet.",
-    "demo_fall_still": "When a bed blooms, the flowers above it fall into the free tiles.",
+    "demo_fall_still": "When a row blooms, the flowers fall all the way down or onto an obstacle.",
     "demo_spread_still": "When a bed blooms, a third flower grows in the empty tile between two matching flowers.",
     "demo_ring_still": "When a bed blooms, the water moves the flowers around the fountain by one tile.",
     "demo_bees_still": "When four matching flowers bloom in one bed, every matching flower in the garden blooms too.",
@@ -5103,7 +5103,7 @@
     "demo_swirl_2": "The whirl turns the flowers next to it. Each turns to the next colour on the wheel.",
     "demo_swirl_3": "Bouquet flowers stay, and others can turn into them.",
     "demo_fall_1": "Fill a row and the bed blooms.",
-    "demo_fall_2": "The flowers above it fall into the free tiles.",
+    "demo_fall_2": "The flowers fall all the way down or onto an obstacle.",
     "demo_fall_3": "If they fill a row, it blooms too.",
     "demo_spread_1": "Fill a row and the bed blooms.",
     "demo_spread_2": "A third flower grows between two matching flowers.",
@@ -5214,7 +5214,7 @@
     "novelty_swirl_name": "Whirl",
     "novelty_swirl": "When a bed blooms, the flowers right next to it turn to the next colour on the wheel. Flowers for your bouquet stay as they are.",
     "novelty_fall_name": "Falling",
-    "novelty_fall": "When a row blooms, the flowers above it fall down. The next row may bloom.",
+    "novelty_fall": "When a row blooms, the flowers fall all the way down or onto an obstacle. The next row may bloom.",
     "win_title": "Level {n} complete!",
     "next": "Next",
     "again": "Try again",

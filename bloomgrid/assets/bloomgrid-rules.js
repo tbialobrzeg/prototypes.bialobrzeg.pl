@@ -219,16 +219,17 @@
     });
     return Object.keys(hit).map(Number).sort(function (a, b) { return a - b; }).map(function (i) { var f = board[i], to = wheelNext(f); board[i] = to; return { i: i, from: f, to: to, line: hit[i] }; });
   }
+  /* r14.2 (Tomasz 2026-12-25): po zakwitnięciu rzędu wszystkie kwiaty spadają na dno swojej kolumny albo do najbliższej przeszkody. */
   function fall(board, freedRows) {
     var moves = [];
+    if (!Object.keys(freedRows).length) return moves;
     for (var x = 0; x < N; x++) {
       var y = N - 1;
       while (y >= 0) {
         var end = y;
         while (y >= 0 && !(OBST[board[y * N + x]] || board[y * N + x] === 'void')) y--;
-        var top = y + 1, low = -1;
-        for (var r = top; r <= end; r++) if (freedRows[r]) low = r;
-        if (low >= 0) {
+        var top = y + 1, low = end, r;
+        if (low >= top) {
           var tiles = [];
           for (r = low; r >= top; r--) if (board[r * N + x] !== null) tiles.push({ r: r, v: board[r * N + x] });
           for (r = top; r <= low; r++) board[r * N + x] = null;
@@ -447,8 +448,8 @@
   LEVELS[12] = lv(13, 'twist', { kind: 'color', colors: { poppy: 8, sun: 8 } }, 8, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x......x', 'psld.bpl', 'dbp.lsdb', 'lsd.pbs.', '........', 'x......x', 'xx....xx'], { rule: 'swirl' });
   LEVELS[13] = lv(14, 'trial', { kind: 'color', colors: { poppy: 11, leaf: 10 } }, 12, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '...KK...', '...KK...', '........', '........', '........'], { rule: 'swirl' });
   LEVELS[14] = lv(15, 'feast', { kind: 'green', n: 24 }, 13, ['x..xx..x', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'x......x', 'xx....xx', 'xxx..xxx'], ['x..xx..x', '........', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx']);
-  LEVELS[15] = lv(16, 'intro', { kind: 'green', n: 15 }, 24, ['........', '........', '........', '........', '........', '........', 'ssssssss', 's.ssssss'], ['........', '........', '........', '........', '......B.', '........', '........', '.B......'], { novelty: 'fall', rule: 'fall' });
-  LEVELS[16] = lv(17, 'develop', { kind: 'green', n: 24 }, 28, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', '........', '........', '.BB..BB.', '........', '........', '........', '........'], { rule: 'fall' });
+  LEVELS[15] = lv(16, 'intro', { kind: 'green', n: 15 }, 14, ['........', '........', '........', '........', '........', '........', 'ssssssss', 's.ssssss'], ['........', '........', '........', '........', '......B.', '........', '........', '.B......'], { novelty: 'fall', rule: 'fall' });
+  LEVELS[16] = lv(17, 'develop', { kind: 'green', n: 24 }, 19, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', '........', '........', '.BB..BB.', '........', '........', '........', '........'], { rule: 'fall' });
   LEVELS[17] = lv(18, 'twist', { kind: 'color', colors: { berry: 12 } }, 11, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x......x', '..K..K..', '........', '........', '........', 'x......x', 'xx....xx'], { rule: 'fall' });
   LEVELS[18] = lv(19, 'trial', { kind: 'green', n: 32 }, 18, ['........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', '.B..B.B.', '..BB.B..', '........', '........', '........', '........', '........'], { rule: 'fall' });
   LEVELS[19] = lv(20, 'feast', { kind: 'green', n: 20 }, 18, ['x..xx..x', '........', '........', '........', 'ssssssss', 'xssssssx', 'xxssssxx', 'xxxssxxx'], ['x..xx..x', '........', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx'], { rule: 'fall' });
