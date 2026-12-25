@@ -1,5 +1,10 @@
 # Changelog
 
+## r14.4 „Znak zasady na najniższym telefonie” (2026-12-25)
+
+- Rewizja bazowa: `r14.3`. Rewizja docelowa: `r14.4`. Powód: przy dwóch celach i dwóch zasadach drugi obrazek wychodził poza ekran, a doniczka zasłaniała licznik celu.
+- **component.rule-sign** w układzie phone-merged stoi na górnym pasku, między pauzą a przełącznikami dźwięku. Pozostałe układy i ID bez zmian. Znacznik wersji plików `?v=r14.3` → `?v=r14.4`.
+
 ## r14.3 „Znak zasady podczas gry” (2026-12-25)
 
 - Rewizja bazowa: `r14.2`. Rewizja docelowa: `r14.3`. Wejście: Tomasz 2026-12-25 („jak w danym ogrodzie dziala wir lub opadanie to tego nie widac”), miejsce i teksty według Reprezentanta.

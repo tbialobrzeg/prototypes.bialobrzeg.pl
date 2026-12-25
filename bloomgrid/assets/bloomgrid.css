@@ -1721,10 +1721,10 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-phone:not(.bg-land) .bg-strip:has(.bg-rule-sign){gap:5px}
 @media (max-width:374px){.bg-phone:not(.bg-land) .bg-rule-signbtn{--sg:34px;gap:6px;padding:3px 5px 3px 3px;font-size:11.5px;letter-spacing:-.02em}}
 [data-layout=phone-merged] .bg-rule-signtext{display:none}
+/* r14.4: w phone-merged znak stoi na górnym pasku między pauzą a przełącznikami dźwięku. */
+.bg-surface[data-layout=phone-merged] .bg-game-head:has(>.bg-rule-sign){grid-template-columns:auto minmax(0,1fr) auto}
+.bg-surface[data-layout=phone-merged] .bg-game-head>.bg-rule-sign{justify-self:center}
 .bg-phone[data-layout=phone-merged]:not(.bg-land) .bg-rule-signbtn{padding:3px}
-.bg-surface[data-layout=phone-merged] .bg-play:has(.bg-rule-sign){column-gap:8px}
-.bg-surface[data-layout=phone-merged] .bg-play:has(.bg-rule-sign)>.bg-score-wrap{margin-right:0}
-[data-layout=phone-merged] .bg-goal:has(.bg-rule-sign){gap:6px}
 .bg-wide .bg-rule-signbtn{--sg:50px;min-height:56px;border-radius:28px;font-size:17px;padding-right:16px}
 .bg-wide .bg-rule-signart .bg-goalcard-newimg{zoom:.962}
 .bg-wide .is-two>.bg-rule-signbtn{padding-right:3px}
