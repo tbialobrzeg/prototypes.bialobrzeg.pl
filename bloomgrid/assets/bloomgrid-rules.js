@@ -178,7 +178,7 @@
     /* r10 (etap 2, Q-N4-45…47, Tomasz 2026-12-17 „dokladnie tak”): zasada poziomu po zbiciu linii — Wir (ogród 3) albo Opadanie (ogród 4). */
     var ruleOut = null;
     if (ld && (ld.rule || ld.rules) && a.lines.length) {
-      ruleOut = ld.rules ? applyRules(ld.rules, board, s2.ground || null, a.lines, a.next, state) : applyRule(ld.rule, board, s2.ground || null, a.lines);
+      ruleOut = ld.rules ? applyRules(ld.rules, board, s2.ground || null, a.lines, a.next, state, goalColors(ld)) : applyRule(ld.rule, board, s2.ground || null, a.lines, goalColors(ld));
       if (state.hedgehog != null) s2.hedgehog = ruleOut.hedgehog;
       if (state.bullfinch !== undefined && ld.rules) s2.bullfinch = ruleOut.bullfinch;
       if (ruleOut.flowers) { s2.score = Math.min(9999999, s2.score + ruleOut.flowers); pts.flowers += ruleOut.flowers; pts.total = pts.flowers; }
@@ -202,18 +202,19 @@
      Wir (ogród 3 „Staw z liliami”): po zbiciu linii każdy kafel kwiatu w rzędach albo kolumnach sąsiadujących ze zbitą linią (poza polami
      zbitych linii) przechodzi na następny kolor koła poppy → sun → leaf → drop → berry → poppy (kolor razem z kształtem kwiatu); stały kierunek,
      bez losowania; kafel przy dwóch liniach zmienia się raz. Cegły, Kamienie i ziemia bez zmian. Wir nie zbija linii (zmiana koloru nie zmienia
-     zajętości pól). Opadanie (ogród 4 „Szklarnia o zmroku”): tylko po zbiciu rzędu kafle nad zwolnionym polem osuwają się w kolumnie do
+     zajętości pól). r14.1 (Tomasz 2026-12-25): Wir omija kwiaty w kolorach celu poziomu (kept). Opadanie (ogród 4 „Szklarnia o zmroku”): tylko po zbiciu rzędu kafle nad zwolnionym polem osuwają się w kolumnie do
      najniższego zwolnionego pola rzędu; cegły, Kamienie i pola spoza kształtu stoją i zatrzymują kafle nad sobą; ziemia (warstwa terenu) stoi.
      Po osunięciu gra znów sprawdza linie: pełne linie zbija jak zwykle (ogniwo łańcucha), a zbite rzędy znów dają Opadanie (najwyżej 8 ogniw). */
   var WHEEL = ['poppy', 'sun', 'leaf', 'drop', 'berry'];
   function wheelNext(c) { return WHEEL[(WHEEL.indexOf(c) + 1) % WHEEL.length]; }
-  function swirl(board, lines) {
-    var cl = {}, hit = {};
+  function goalColors(ld) { return (ld && ld.goal && ld.goal.colors) || {}; }
+  function swirl(board, lines, kept) {
+    var cl = {}, hit = {}; kept = kept || {};
     lines.forEach(function (l) { l.cells.forEach(function (i) { cl[i] = true; }); });
     lines.forEach(function (l) {
       [l.index - 1, l.index + 1].forEach(function (k) {
         if (k < 0 || k >= N) return;
-        for (var t = 0; t < N; t++) { var i = l.kind === 'row' ? k * N + t : t * N + k; if (!cl[i] && isColor(board[i]) && !hit[i]) hit[i] = { kind: l.kind, index: k }; }
+        for (var t = 0; t < N; t++) { var i = l.kind === 'row' ? k * N + t : t * N + k; if (!cl[i] && isColor(board[i]) && !kept[board[i]] && !hit[i]) hit[i] = { kind: l.kind, index: k }; }
       });
     });
     return Object.keys(hit).map(Number).sort(function (a, b) { return a - b; }).map(function (i) { var f = board[i], to = wheelNext(f); board[i] = to; return { i: i, from: f, to: to, line: hit[i] }; });
@@ -245,9 +246,9 @@
     lines.forEach(function (l) { l.mono = isColor(board[l.cells[0]]) && l.cells.every(function (i) { return board[i] === board[l.cells[0]]; }); });
     return lines;
   }
-  function applyRule(rule, board, ground, lines) {
+  function applyRule(rule, board, ground, lines, kept) {
     var out = { rule: rule, swirl: [], chain: [], flowers: 0, lines: 0, greened: 0, colorCount: {} };
-    if (rule === 'swirl') { out.swirl = swirl(board, lines); return out; }
+    if (rule === 'swirl') { out.swirl = swirl(board, lines, kept); return out; }
     if (rule !== 'fall') return out;
     var freed = {}; lines.forEach(function (l) { if (l.kind === 'row') freed[l.index] = true; });
     for (var link = 0; link < 8 && Object.keys(freed).length; link++) {
@@ -317,7 +318,7 @@
     var b = a.next.slice(), g = state.ground ? state.ground.slice() : null, to = state.bullfinch, hit = {};
     a.lines.forEach(function (l) { l.cells.forEach(function (i) { hit[i] = true; }); });
     Object.keys(hit).forEach(function (k) { b[+k] = b[+k] === 'stone' ? 'stone-cracked' : null; if (g && g[+k] === 'soil') g[+k] = 'grass'; });
-    if (a.lines.length) to = applyRules(ld.rules, b, g, a.lines, a.next, state).bullfinch;
+    if (a.lines.length) to = applyRules(ld.rules, b, g, a.lines, a.next, state, goalColors(ld)).bullfinch;
     if (to == null) to = bullfinchNext(b, null);
     return to === state.bullfinch ? null : to;
   }
@@ -359,7 +360,7 @@
     return out;
   }
   /* placed — plansza sprzed zbicia; marks — miejsca zasad przed ruchem: hedgehog (rząd Jeża), bullfinch (pole Gila), sunray (oświetlony rząd). */
-  function applyRules(rules, board, ground, lines, placed, marks) {
+  function applyRules(rules, board, ground, lines, placed, marks, kept) {
     marks = marks || {};
     var was = placed || board;
     var on = {}, out = { rules: rules, swirl: [], chain: [], steps: [], flowers: 0, lines: 0, greened: 0, colorCount: {}, hedgehog: marks.hedgehog, bullfinch: marks.bullfinch, sunray: marks.sunray };
@@ -391,7 +392,7 @@
           if (lit.length) push({ kind: kind, link: link, row: out.sunray, rows: beside }, function (s) { bloomAt(s, lit); }); lit.forEach(function (i) { struck[i] = true; }); }
         if (kind === 'bullfinch' && out.bullfinch != null && !isColor(board[out.bullfinch])) {
           var from = out.bullfinch, by = fresh(around(from), struck); push({ kind: kind, link: link, from: from }, function (s) { bloomAt(s, by); s.to = bullfinchNext(board, from); out.bullfinch = s.to; }); by.forEach(function (i) { struck[i] = true; }); }
-        if (kind === 'swirl') { var b0 = board.slice(), sw = swirl(board, now); if (sw.length) out.steps.push({ kind: kind, link: link, swirl: sw, before: b0, after: board.slice() }); }
+        if (kind === 'swirl') { var b0 = board.slice(), sw = swirl(board, now, kept); if (sw.length) out.steps.push({ kind: kind, link: link, swirl: sw, before: b0, after: board.slice() }); }
         if (kind === 'spread') { var sp = spreadCells(board); if (sp.length) push({ kind: kind, link: link, seeds: sp }, function () { sp.forEach(function (c) { board[c.i] = c.v; }); }); }
         if (kind === 'ring') { var moves = RING.map(function (i, k) { return { from: i, to: RING[(k + 1) % RING.length], v: board[i] }; }), some = moves.filter(function (m) { return m.v !== null; });
           if (some.length) push({ kind: kind, link: link, moves: some }, function () { moves.forEach(function (m) { board[m.to] = m.v; }); }); }
@@ -441,11 +442,11 @@
      poziom 11 — Wprowadzenie ogrodu 3, nowość Wir, cel bukiet 14 jagód (Wir bez celu kolorowego byłby ozdobą — warunek Reprezentanta);
      poziom 16 — Wprowadzenie ogrodu 4, nowość Opadanie, cel ziemi 16 pól (rzędy 6–7), dwie cegły zatrzymujące kafle. */
   /* r11: poziomy 11–20 przepisane z levels-stage-2.json gry (układy, cele i worki po strojeniu). */
-  LEVELS[10] = lv(11, 'intro', { kind: 'color', colors: { poppy: 12 } }, 15, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '........', '........', '........', '........', '........'], { novelty: 'swirl', rule: 'swirl' });
-  LEVELS[11] = lv(12, 'develop', { kind: 'color', colors: { drop: 16 } }, 18, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '.B....B.', '..B.....', '........', '........', '.....B..', '.B....B.', '........'], { rule: 'swirl' });
-  LEVELS[12] = lv(13, 'twist', { kind: 'color', colors: { poppy: 8, sun: 8 } }, 10, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x......x', 'psld.bpl', 'dbp.lsdb', 'lsd.pbs.', '........', 'x......x', 'xx....xx'], { rule: 'swirl' });
+  LEVELS[10] = lv(11, 'intro', { kind: 'color', colors: { poppy: 12 } }, 11, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '........', '........', '........', '........', '........'], { novelty: 'swirl', rule: 'swirl' });
+  LEVELS[11] = lv(12, 'develop', { kind: 'color', colors: { drop: 16 } }, 14, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '.B....B.', '..B.....', '........', '........', '.....B..', '.B....B.', '........'], { rule: 'swirl' });
+  LEVELS[12] = lv(13, 'twist', { kind: 'color', colors: { poppy: 8, sun: 8 } }, 8, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x......x', 'psld.bpl', 'dbp.lsdb', 'lsd.pbs.', '........', 'x......x', 'xx....xx'], { rule: 'swirl' });
   LEVELS[13] = lv(14, 'trial', { kind: 'color', colors: { poppy: 11, leaf: 10 } }, 12, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '...KK...', '...KK...', '........', '........', '........'], { rule: 'swirl' });
-  LEVELS[14] = lv(15, 'feast', { kind: 'green', n: 24 }, 11, ['x..xx..x', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'x......x', 'xx....xx', 'xxx..xxx'], ['x..xx..x', '........', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx'], { rule: 'swirl' });
+  LEVELS[14] = lv(15, 'feast', { kind: 'green', n: 24 }, 13, ['x..xx..x', '........', 'ssssssss', 'ssssssss', 'ssssssss', 'x......x', 'xx....xx', 'xxx..xxx'], ['x..xx..x', '........', '........', '........', '........', 'x......x', 'xx....xx', 'xxx..xxx']);
   LEVELS[15] = lv(16, 'intro', { kind: 'green', n: 15 }, 24, ['........', '........', '........', '........', '........', '........', 'ssssssss', 's.ssssss'], ['........', '........', '........', '........', '......B.', '........', '........', '.B......'], { novelty: 'fall', rule: 'fall' });
   LEVELS[16] = lv(17, 'develop', { kind: 'green', n: 24 }, 28, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['........', '........', '........', '.BB..BB.', '........', '........', '........', '........'], { rule: 'fall' });
   LEVELS[17] = lv(18, 'twist', { kind: 'color', colors: { berry: 12 } }, 11, ['xx....xx', 'x......x', '........', '........', '........', '........', 'x......x', 'xx....xx'], ['xx....xx', 'x......x', '..K..K..', '........', '........', '........', 'x......x', 'xx....xx'], { rule: 'fall' });
@@ -460,7 +461,7 @@
   at(26, 'intro', { kind: 'color', colors: { drop: 10, poppy: 8 } }, ['........', '........', '........', '........', '........', '........', '........', '........'], ['........', '........', '........', '.....d..', '..d.....', '........', '........', 'ds.dpd.d'], { bag: 11, novelty: 'bees', rules: [{ kind: 'bees' }] });
   at(27, 'develop', { kind: 'both', n: 16, colors: { drop: 10 } }, ['ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......', 'ss......'], ['........', '........', '........', '........', '........', '........', '........', '........'], { bag: 16, novelty: 'goals', rules: [{ kind: 'bees' }] });
   at(28, 'twist', { kind: 'green', n: 20 }, ['xxs..sxx', 'xs....sx', '........', 'ssssssss', '..ssss..', '........', 'xs....sx', 'xxs..sxx'], ['xxd..dxx', 'xd....dx', '........', 'dd.pp.dd', '........', '........', 'xd....dx', 'xxd..dxx'], { bag: 11, rules: [{ kind: 'bees' }] });
-  at(38, 'twist', { kind: 'color', colors: { leaf: 10, poppy: 10 } }, ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], { bag: 14, back: 'swirl', rules: [{ kind: 'ring' }, { kind: 'swirl' }] });
+  at(38, 'twist', { kind: 'color', colors: { leaf: 10, poppy: 10 } }, ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], { bag: 13, back: 'swirl', rules: [{ kind: 'ring' }, { kind: 'swirl' }] });
   at(31, 'intro', { kind: 'color', colors: { berry: 10 } }, ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'], ['........', '........', '..b.b...', '..bxx...', '...xxb..', '...b.b..', '........', '........'], { bag: 9, novelty: 'ring', rules: [{ kind: 'ring' }] });
   at(36, 'intro', { kind: 'green', n: 16 }, ['ssssssss', '........', '........', '...xx...', '...xx...', '........', '........', 'ssssssss'], ['........', '.p.p....', '........', '...xx...', '...xx...', '........', '....l.l.', '........'], { bag: 22, novelty: 'two', rules: [{ kind: 'spread' }, { kind: 'ring' }] });
   /* r13 (układ sadu przyjęty przez Reprezentanta 2026-12-24): 41 — kwiaty i ziemia na czterech polach po skosie, stała pierwsza trójka z narożnikiem, 24 pola ziemi = cel;

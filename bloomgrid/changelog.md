@@ -1,5 +1,12 @@
 # Changelog
 
+## r14.1 „Wir omija kwiaty do bukietu” (2026-12-25)
+
+- Rewizja bazowa: `r14`. Rewizja docelowa: `r14.1`. Wejście: Tomasz 2026-12-25 („moze sie okazac ze bedzie za malo kwiatow danego typu”), reguła i teksty według Reprezentanta.
+- **Wir** nie zmienia kwiatów w kolorach celu poziomu; pozostałe zmieniają się jak dotąd i mogą stać się kwiatami celu.
+- Karta „Nowość: Wir”, „Wraca Wir” i pokaz Wiru (pl, en) mówią o kwiatach do bukietu; w pokazie mak obok rabaty zostaje, a wiśnia zmienia się w mak.
+- Poziom 15 bez zasady; worki poziomów 11, 12, 13, 15 i 38 jak w grze. ID bez zmian. Znacznik wersji plików `?v=r14` → `?v=r14.1`.
+
 ## r14 „Zima i koniec podróży” (2026-12-25)
 
 - Rewizja bazowa: `r13.0.1`. Rewizja docelowa: `r14`. Wejście: reguły i teksty według Reprezentanta (W1–W12).

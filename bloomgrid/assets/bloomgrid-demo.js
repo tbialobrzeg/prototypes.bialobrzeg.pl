@@ -9,8 +9,8 @@
   /* Skrypt pokazu: at — lewy górny róg małego kształtu na planszy 8×8, rows — plansza startowa, steps — kolejne kroki.
      say: podpis; plant: ręka kładzie sadzonkę (cells, color; slide: o ile rzędów zjeżdża); clear: zakwita rząd; swirl, fall, spread, ring, bees: ruch zasady; rule: zasada policzona regułą gry (BGRules.applyRules) po zakwitnięciu rzędu row; hog — rząd Jeża na starcie; rest: postój. */
   BG.RULE_DEMOS = {
-    swirl: { crop: [1, 3], land: 'spring', at: [1, 1], wheel: true, rows: ['.....', '.p.s.', 'll.bd', 'd..p.', '.....'], steps: [
-      { say: 'demo_swirl_1' }, { plant: [[2, 2]], color: 'p' }, { clear: 2 }, { say: 'demo_swirl_2' }, { swirl: [[1, 1], [1, 3], [3, 0], [3, 3]] }, { rest: 1200 }, { say: 'demo_swirl_3' }] },
+    swirl: { crop: [1, 3], land: 'spring', at: [1, 1], wheel: true, rows: ['.....', '.p.s.', 'll.bd', 'b..d.', '.....'], steps: [ /* r14.1: mak obok rabaty to kwiat celu poziomu 11 i zostaje, jagoda zmienia się w mak */
+      { say: 'demo_swirl_1' }, { plant: [[2, 2]], color: 'p' }, { clear: 2 }, { say: 'demo_swirl_2' }, { swirl: [[1, 3], [3, 0], [3, 3]] }, { rest: 1200 }, { say: 'demo_swirl_3' }] },
     fall: { crop: [2, 4], land: 'spring', at: [1, 1], rows: ['.....', '.....', '.pd.s', 'b..l.', 'ss.pd'], steps: [
       { say: 'demo_fall_1' }, { plant: [[4, 2]], color: 'l' }, { clear: 4 }, { say: 'demo_fall_2' }, { fall: 1 }, { rest: 700 }, { say: 'demo_fall_3' }, { clear: 4 }] },
     spread: { crop: [1, 3], land: 'summer', at: [1, 1], rows: ['.....', 'sp.pd', '.....', 'lb.sd', '.....'], steps: [
