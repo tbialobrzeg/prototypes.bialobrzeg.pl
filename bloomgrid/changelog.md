@@ -1,5 +1,10 @@
 # Changelog
 
+## r13.0.1 „Koszyk bez białej plamy” (2026-12-25)
+
+- Rewizja bazowa: `r13`. Rewizja docelowa: `r13.0.1` (Reprezentant 2026-12-25).
+- `assets/img/rule-harvest-basket.webp`: prześwit pod uchwytem koszyka jest przezroczysty; dotąd był biały w każdej animacji Zbioru. Kształt, kolor, wielkość, ruch i ID bez zmian. Maska policzona z `assets/generated/harvest-basket.png`.
+
 ## r13 „Złoty Sad” (2026-12-24)
 
 - Rewizja bazowa: `r12.3.1`. Rewizja docelowa: `r13`. Wejście: Tomasz 2026-12-24 („wszystkie nowe zasady mi się podobają”), reguły i teksty według Reprezentanta (S1–S11).
