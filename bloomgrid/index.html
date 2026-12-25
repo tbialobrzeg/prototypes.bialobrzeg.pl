@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r14.2">
-<script src="assets/bloomgrid-rules.js?v=r14.2"></script>
-<script src="assets/bloomgrid-ui.js?v=r14.2"></script>
-<script src="assets/bloomgrid-levels.js?v=r14.2"></script>
-<script src="assets/bloomgrid-demo.js?v=r14.2"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r14.3">
+<script src="assets/bloomgrid-rules.js?v=r14.3"></script>
+<script src="assets/bloomgrid-ui.js?v=r14.3"></script>
+<script src="assets/bloomgrid-levels.js?v=r14.3"></script>
+<script src="assets/bloomgrid-demo.js?v=r14.3"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -956,6 +956,10 @@
         surface.append(gc.el); overlay = gc.el; goalCardEl = gc.el; screen.classList.add('is-goalcard');
       }
     }
+    /* r14.3: stały znak zasady — na telefonie w pionie obok doniczki nad planszą, w poziomie i na Macu obok licznika celu; w niskim oknie sam obrazek. */
+    var signKinds = lvMode ? (lvKinds.length ? lvKinds : [BGRules.levelData(LVN).rule].filter(Boolean)) : [];
+    var ruleSign = signKinds.length ? BG.ruleSign({ S: S, rules: signKinds, onRule: function (k) { if (!overlay && !game.locked) openDemos([k], true); } }) : null;
+    if (ruleSign) (geo.wide || geo.layout === 'landscape' || geo.layout === 'phone-merged' ? goalApi.el : strip).append(ruleSign);
     if (sc.aiming) game.aim(true);
     if (sc.overlay === 'pause') openPause(false, false);
     if (sc.ruleDemo) overlay = BG.ruleDemo({ S: S, host: surface, rule: sc.ruleDemo, land: surface.getAttribute('data-land'), still: !sc.ruleDemoStart, pose: !!sc.ruleDemoStart && !ctx.nav.live, onClose: function () { overlay = null; } }).el; /* r12 */

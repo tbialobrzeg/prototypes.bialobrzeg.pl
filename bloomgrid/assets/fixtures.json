@@ -248,6 +248,18 @@
     "novelty_swirl_name": "Wir",
     "novelty_swirl": "Gdy zakwitnie rabata, kwiaty tuż obok niej zmieniają kolor na następny w kole. Kwiaty do bukietu zostają bez zmian.",
     "novelty_fall_name": "Opadanie",
+    "sign_swirl": "Tu działa Wir!",
+    "sign_fall": "Kwiaty opadają!",
+    "sign_spread": "Kwiaty się rozsiewają!",
+    "sign_ring": "Woda niesie kwiaty!",
+    "sign_bees": "Pszczoły czuwają!",
+    "sign_harvest": "Pora na zbiór!",
+    "sign_hedgehog": "Jeż wędruje!",
+    "sign_rake": "Grabie w ruchu!",
+    "sign_slide": "Sadzonki się ślizgają!",
+    "sign_globe": "Grządka się obraca!",
+    "sign_bullfinch": "Gil pilnuje kwiatu!",
+    "sign_sunray": "Słońce świeci!",
     "novelty_fall": "Gdy zakwitnie rząd, kwiaty opadają na sam dół albo do przeszkody. Może zakwitnąć następny rząd.",
     "win_title": "Poziom {n} ukończony!",
     "next": "Dalej",
@@ -4232,7 +4244,7 @@
       "........",
       "........",
       "ssssssss",
-      "ssssssss"
+      "s.ssssss"
      ],
      "tray": [
       {
@@ -4277,7 +4289,7 @@
       "........",
       "........",
       "ssssssss",
-      "ssssssss"
+      "s.ssssss"
      ],
      "tray": [
       {
@@ -5214,6 +5226,18 @@
     "novelty_swirl_name": "Whirl",
     "novelty_swirl": "When a bed blooms, the flowers right next to it turn to the next colour on the wheel. Flowers for your bouquet stay as they are.",
     "novelty_fall_name": "Falling",
+    "sign_swirl": "The Whirl is on!",
+    "sign_fall": "Flowers fall!",
+    "sign_spread": "Flowers self-seed!",
+    "sign_ring": "Water carries flowers!",
+    "sign_bees": "Bees are about!",
+    "sign_harvest": "Harvest time!",
+    "sign_hedgehog": "Hedgehog on the move!",
+    "sign_rake": "The rakes are out!",
+    "sign_slide": "Seedlings slide!",
+    "sign_globe": "The garden turns!",
+    "sign_bullfinch": "Bullfinch on guard!",
+    "sign_sunray": "The sun is out!",
     "novelty_fall": "When a row blooms, the flowers fall all the way down or onto an obstacle. The next row may bloom.",
     "win_title": "Level {n} complete!",
     "next": "Next",

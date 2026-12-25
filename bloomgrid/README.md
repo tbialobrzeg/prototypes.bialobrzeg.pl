@@ -1,5 +1,7 @@
 # Bloomgrid — paczka prototypu `r9.9.7`
 
+Rewizja r14.3 „Znak zasady podczas gry” na bazie r14.2 (Tomasz i Reprezentant 2026-12-25): component.rule-sign.
+
 Rewizja r14.2 „Kwiaty opadają na sam dół” na bazie r14.1 (Tomasz i Reprezentant 2026-12-25): reguła, teksty i pokaz Opadania.
 
 Rewizja r14.1 „Wir omija kwiaty do bukietu” na bazie r14 (Tomasz i Reprezentant 2026-12-25): reguła, teksty i pokaz Wiru, poziom 15 bez zasady.

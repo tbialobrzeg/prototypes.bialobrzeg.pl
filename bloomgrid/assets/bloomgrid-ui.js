@@ -2023,7 +2023,7 @@
       board.render(growLag ? mv.placedBoard : afterBoard, {});
       if (ruleNow && o.animate) {
         ruleHold = true;
-        setTimeout(function () { BG.fx.rule(board, ruleNow, reduced, function () { board.render(st.board, {}); ruleHold = false; reportStuck(); lightMove(); }, st.board); },
+        setTimeout(function () { if (!ruleNow.steps) BG.fx.ruleCue(ruleNow.swirl && ruleNow.swirl.length ? 'swirl' : 'fall'); /* r14.3 */ BG.fx.rule(board, ruleNow, reduced, function () { board.render(st.board, {}); ruleHold = false; reportStuck(); lightMove(); }, st.board); },
           growLag + (reduced ? BG.MOTION.fade : (o.onLevelCheck ? BG.MOTION.lineLevel : BG.MOTION.bloom)) + BG.MOTION.ruleHold);
       }
       if (o.animate) {

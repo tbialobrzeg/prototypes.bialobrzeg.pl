@@ -1,5 +1,12 @@
 # Changelog
 
+## r14.3 „Znak zasady podczas gry” (2026-12-25)
+
+- Rewizja bazowa: `r14.2`. Rewizja docelowa: `r14.3`. Wejście: Tomasz 2026-12-25 („jak w danym ogrodzie dziala wir lub opadanie to tego nie widac”), miejsce i teksty według Reprezentanta.
+- **component.rule-sign** (`element.game.rule-sign`, `element.game.rule-sign.rule-<zasada>`): przez całą próbę poziomu z zasadą widać malowany obrazek zasady i krótki napis; przy dwóch zasadach dwa obrazki. Na telefonie w pionie obok doniczki, w poziomie i na Macu obok licznika celu, w niskim oknie sam obrazek.
+- Stuknięcie znaku otwiera pokaz zasady i wraca do gry. Gdy zasada działa, znak krótko podskakuje; przy ograniczeniu ruchu tylko jaśnieje.
+- Zmieniają się obrazy stanów gry na poziomach z zasadą; ID bez zmian. Znacznik wersji plików `?v=r14.2` → `?v=r14.3`.
+
 ## r14.2 „Kwiaty opadają na sam dół” (2026-12-25)
 
 - Rewizja bazowa: `r14.1`. Rewizja docelowa: `r14.2`. Wejście: Tomasz 2026-12-25 („czemu kwiaty czasem opadaja jedna linie nizej a czasem na sam dol ?”, „ok”), warunki i teksty według Reprezentanta.

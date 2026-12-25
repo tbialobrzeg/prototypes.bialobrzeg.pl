@@ -71,6 +71,24 @@
   /* Zasady z nazwą w liczbie mnogiej: „Jak działają Pszczoły”, „How Bees work”, „Jak działają Grabie”, „How Rakes work”. */
   BG.PLURAL_RULES = { bees: true, rake: true };
   BG.demoLabel = function (S, k) { return BG.fmt(BG.PLURAL_RULES[k] ? S.demo_how_many : S.demo_how, { r: S['novelty_' + k + '_name'] }); };
+  /* component.rule-sign (r14.3) — stały znak zasady podczas gry: malowany obrazek z karty celu i krótki napis; przy dwóch zasadach dwa obrazki bez napisu.
+     Stuknięcie otwiera pokaz zasady (component.rule-demo). Gdy zasada działa (zdarzenie bg-rule), jej obrazek krótko podskakuje; przy ograniczeniu ruchu tylko jaśnieje. */
+  BG.ruleSign = function (o) {
+    var kinds = o.rules.filter(function (k) { return o.S['sign_' + k]; });
+    if (!kinds.length) return null;
+    var p = 'element.game.rule-sign', btns = {};
+    var el = h('div', { 'class': 'bg-rule-sign' + (kinds.length > 1 ? ' is-two' : ''), 'data-component-id': 'component.rule-sign', 'data-element-id': p }, kinds.map(function (k) {
+      return btns[k] = h('button', { type: 'button', 'class': 'bg-rule-signbtn', 'data-element-id': p + '.rule-' + k, 'aria-label': BG.demoLabel(o.S, k), 'data-interaction-id': 'interaction.game.rule-demo.open', 'data-action': 'tap',
+        'data-expected-effect': 'otwiera pokaz zasady (element.game.rule-demo); po zamknięciu wraca gra', onclick: function () { o.onRule(k); } },
+        h('span', { 'class': 'bg-rule-signart', 'aria-hidden': 'true' }, h('span', { 'class': 'bg-goalcard-newimg', html: BG.NOVELTY_ART[k] }), h('i', { 'class': 'bg-rule-play' })),
+        kinds.length > 1 ? null : h('span', { 'class': 'bg-rule-signtext', 'aria-hidden': 'true' }, o.S['sign_' + k]));
+    }));
+    document.addEventListener('bg-rule', function cue(e) {
+      if (!el.isConnected) { document.removeEventListener('bg-rule', cue); return; }
+      if (btns[e.detail]) BG.fx.play(btns[e.detail], BG.fx.reduced() ? 'fx-sign-glow' : 'fx-sign-hop', 600);
+    });
+    return el;
+  };
   /* Wiersz „Jak działa …” w panelu pauzy: po jednym przycisku na zasadę poziomu. */
   BG.demoLinks = function (S, rules, onRule) {
     return h('div', { 'class': 'bg-demo-links', 'data-element-id': 'element.game.pause.rules' }, rules.map(function (k) {

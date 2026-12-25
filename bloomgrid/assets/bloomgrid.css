@@ -1703,3 +1703,32 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-surface:not([data-layout=landscape]) .is-side .bg-demo-frames figure{grid-template-columns:auto;gap:6px}
 .bg-surface:not([data-layout=landscape]) .is-side .bg-demo-frames .bg-demo-board{grid-column:1}
 .bg-surface:not([data-layout=landscape]) .is-side .bg-demo-frames figcaption{grid-row:2;text-align:center}
+/* component.rule-sign (r14.3): stały znak zasady podczas gry. */
+.bg-rule-sign{display:flex;gap:6px;min-width:0;align-items:center}
+.bg-phone:not(.bg-land) .bg-strip>.bg-rule-sign{margin-left:auto}
+.bg-rule-signbtn{--sg:38px;position:relative;display:flex;align-items:center;gap:8px;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:3px 12px 3px 4px;border:0;border-radius:22px;background:linear-gradient(#FFFBEA,#F6E3AF);box-shadow:0 0 0 2px #6B3A12,0 4px 8px rgba(30,14,2,.35);color:#3A1E08;font:inherit;font-weight:800;font-size:14px;line-height:1.1;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bg-rule-signbtn:focus-visible{outline:3px solid #2F6B2A;outline-offset:3px}
+.bg-rule-signbtn:active{transform:scale(.96)}
+.is-two>.bg-rule-signbtn,.bg-phone:not(.bg-land) .is-two>.bg-rule-signbtn{padding:3px}
+.bg-rule-signart{position:relative;flex:none;width:var(--sg);height:var(--sg)}
+.bg-rule-signart .bg-goalcard-newimg{display:block;width:52px;height:52px;zoom:.731;border-radius:50%;overflow:hidden}
+.bg-rule-signart .bg-goalcard-newimg>*{width:100%;height:100%;display:block}
+.bg-rule-signart .bg-rule-play{position:absolute;right:-5px;bottom:-3px;width:18px;height:18px}
+.bg-rule-signart .bg-rule-play::after{left:6px;top:4px}
+.bg-rule-signtext{text-wrap:balance}
+.bg-phone:not(.bg-land) .bg-rule-signbtn{--sg:36px;gap:7px;padding-right:7px;font-size:12.5px;letter-spacing:-.01em}
+.bg-phone:not(.bg-land) .bg-rule-signart .bg-goalcard-newimg{zoom:.692}
+.bg-phone:not(.bg-land) .bg-strip:has(.bg-rule-sign){gap:5px}
+@media (max-width:374px){.bg-phone:not(.bg-land) .bg-rule-signbtn{--sg:34px;gap:6px;padding:3px 5px 3px 3px;font-size:11.5px;letter-spacing:-.02em}}
+[data-layout=phone-merged] .bg-rule-signtext{display:none}
+.bg-phone[data-layout=phone-merged]:not(.bg-land) .bg-rule-signbtn{padding:3px}
+.bg-surface[data-layout=phone-merged] .bg-play:has(.bg-rule-sign){column-gap:8px}
+.bg-surface[data-layout=phone-merged] .bg-play:has(.bg-rule-sign)>.bg-score-wrap{margin-right:0}
+[data-layout=phone-merged] .bg-goal:has(.bg-rule-sign){gap:6px}
+.bg-wide .bg-rule-signbtn{--sg:50px;min-height:56px;border-radius:28px;font-size:17px;padding-right:16px}
+.bg-wide .bg-rule-signart .bg-goalcard-newimg{zoom:.962}
+.bg-wide .is-two>.bg-rule-signbtn{padding-right:3px}
+.fx-sign-hop{animation:signHop .6s ease-out}
+@keyframes signHop{0%{transform:none}30%{transform:translateY(-9px) scale(1.08)}60%{transform:translateY(0) scale(1)}78%{transform:translateY(-3px)}100%{transform:none}}
+.fx-sign-glow{animation:signGlow .6s ease-out}
+@keyframes signGlow{0%,100%{filter:none}40%{filter:brightness(1.18)}}
