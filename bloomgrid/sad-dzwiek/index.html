@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Dźwięki Jeża i Grabi</title>
+<style>
+body{margin:0;background:#f6efdc;color:#3a2413;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:28px;margin:0 0 8px}h2{margin:36px 0 4px;font-size:24px}
+section{background:#fffaf0;border:1px solid #d9c49a;border-radius:14px;padding:16px 18px;margin-top:16px}
+h3{margin:0;font-size:20px}p{margin:6px 0 12px}label{display:block;font-weight:600;margin:12px 0 4px}audio{width:100%}
+</style></head><body><main>
+<h1>Dźwięki Jeża i Grabi</h1><p>Wybierz po jednej wersji: dla Jeża i dla Grabi.</p>
+<h2>Jeż</h2><p>Jeż rozgląda się, idzie wzdłuż rzędu i zbiera do trzech kwiatów.</p>
+<section><h3>Wersja A</h3><p>Dwa piski noska, potem szybkie, drobne tuptanie. Zebrany kwiat chrupie.</p>
+<label for="jeza1">Sam dźwięk (dwa razy)</label><audio id="jeza1" controls preload="auto" src="jez-a-sam.m4a"></audio>
+<label for="jeza2">W grze, z muzyką</label><audio id="jeza2" controls preload="auto" src="jez-a-gra.m4a"></audio></section><section><h3>Wersja B</h3><p>Pisk i tupnięcia na zmianę, jak pytanie i odpowiedź. Zebrany kwiat robi „pyk, pyk” w górę.</p>
+<label for="jezb1">Sam dźwięk (dwa razy)</label><audio id="jezb1" controls preload="auto" src="jez-b-sam.m4a"></audio>
+<label for="jezb2">W grze, z muzyką</label><audio id="jezb2" controls preload="auto" src="jez-b-gra.m4a"></audio></section>
+<h2>Grabie</h2><p>Grabie zsuwają kwiaty z rzędów obok w lewo.</p>
+<section><h3>Wersja A</h3><p>Trzy krótkie pociągnięcia, zęby grabi brzękają po ziemi.</p>
+<label for="grabiea1">Sam dźwięk (dwa razy)</label><audio id="grabiea1" controls preload="auto" src="grabie-a-sam.m4a"></audio>
+<label for="grabiea2">W grze, z muzyką</label><audio id="grabiea2" controls preload="auto" src="grabie-a-gra.m4a"></audio></section><section><h3>Wersja B</h3><p>Jedno długie pociągnięcie, coraz niższe, na końcu dwa miękkie uderzenia.</p>
+<label for="grabieb1">Sam dźwięk (dwa razy)</label><audio id="grabieb1" controls preload="auto" src="grabie-b-sam.m4a"></audio>
+<label for="grabieb2">W grze, z muzyką</label><audio id="grabieb2" controls preload="auto" src="grabie-b-gra.m4a"></audio></section>
+</main><script>document.querySelectorAll('audio').forEach(function(a,_,l){a.addEventListener('play',function(){l.forEach(function(b){if(b!==a)b.pause()})})})</script></body></html>
