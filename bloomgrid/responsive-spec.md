@@ -1,5 +1,15 @@
 # Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
 
+## r19 „Znak Śnieżnej kuli” (2026-12-26)
+
+Wielkość d i miejsce kuli (`BG.placeGlobe`); s = pole planszy, R = prawy brzeg ostatniej kolumny:
+
+- **Telefon i tablet w pionie:** górna rama przy prawym rogu, lewy brzeg kuli w R − 1,15 d, dół kuli 4 px nad górnym brzegiem planszy. d = min(76 px, tablet 92 px; tyle, ile zostaje obok doniczki i znaku zasady z odstępami po 8 px), nie mniej niż 1,3 s. Znak zasady stoi 8 px na lewo od kuli: na telefonie sam obrazek 44 px, 5 px niżej niż środek paska (8 px pod licznikiem celu), na tablecie z napisem.
+- **phone-merged:** d = 56 px, w środku wolnego miejsca między doniczką a licznikiem celu, licząc 1,12 d (przechył w prawo). Znak zasady zostaje na górnym pasku.
+- **Telefon w poziomie:** d = 50 px, na górnym pasku, w środku między Pauzą a przełącznikami dźwięku, dół równo z paskiem.
+- **Mac:** bez zmian: 90 px, na górnej ramie, odsunięta od rogu o 0,7 d.
+- **Przechył:** obrót 24° (podgląd linii) i 38° (obrót grządki) wokół środka podstawy, bez przesunięcia.
+
 ## r18 „Podróż ślimakiem” (P1–P12, 2026-12-26)
 
 - **Mapa krain:** obraz krainy zawsze na szerokość okna; świat przesuwa się w pionie za ślimakiem (ślimak na 80% wysokości w pionie, 72% w szerokim). Pod domkiem mapa kończy się równo z dołem okna.
@@ -35,9 +45,9 @@ Zastępuje wszystkie wcześniejsze opisy ekranu startowego; wzmianki niżej o ka
 
 ## r14 „Zima i koniec podróży” (Reprezentant W1–W12, 2026-12-24)
 
-- **Słońce** (`component.sunray-mark`): rozmiar i miejsce jak Jeż (prawie całe pole, w pokazie 1,1 pola), bez krążka. Pas światła leży pod polami i wystaje w odstępach, a dno pól rozjaśnia `rgb(255 211 84 / .24)`. Kwiaty, ramki, ziemia i podświetlenie linii są nad światłem.
+- **Słońce** (`component.sunray-mark`): 1,1 pola z promieniami, w pokazie 1,15 pola; bez krążka. Wchodzi na pierwsze pole rzędu na 0,36–0,42 pola. Na wąskim telefonie maleje, żeby zmieścić się w oknie, najniżej do 0,95 pola (`BG.sunFit`); w 640 × 360 wchodzi na 0,63 pola. Kwiat i podgląd z pierwszego pola tego rzędu rysują się nad słońcem (`.is-sunspot`). Pas światła leży pod polami i wystaje w odstępach, a dno pól rozjaśnia `rgb(255 211 84 / .24)`. Kwiaty, ramki, ziemia i podświetlenie linii są nad światłem.
 - **Gil** (`component.bullfinch-mark`): 1,05 pola, przy prawym górnym rogu pola swojego kwiatu, w połowie poza polem; piórko 0,9 pola w tym samym miejscu następnego kwiatu. Bez kwiatów Gil stoi na ramie nad pierwszą kolumną.
-- **Śnieżna kula** (`component.globe-mark`): stoi na górnej ramie przy prawym rogu, 76 px na telefonie, 56 px w `phone-merged` (tam pośrodku ramy, między Konewką a celem), 92 px na tablecie, 90 px na Macu (odsunięta od rogu o 0,7 swojej szerokości, żeby nie dotykała nazwy poziomu). Telefon w poziomie nie ma miejsca nad planszą: 52 px przy lewym dolnym rogu ramy; przechylając się, odsuwa się o 11 px od pola. Klatki „Przed” i „Po” kuli stoją obok siebie w telefonie niższym niż 600 px.
+- **Śnieżna kula** (`component.globe-mark`): miejsce i wielkość opisuje sekcja r19. Klatki „Przed” i „Po” kuli stoją obok siebie w telefonie niższym niż 600 px.
 - Znaki nie przyjmują dotyku i nie zmieniają rozmiaru ani położenia planszy.
 - **Czas kuli:** przechył z postojem 300 ms, obrót 900 ms, osadzenie 160 ms. Obrót jest jedną warstwą z przekształceniem; w połowie drogi grządka maleje do 0,71, więc jej rogi nie wychodzą za ramę. Kwiaty i przeszkody cały czas stoją prosto. Do końca obrotu nie można podnieść sadzonki.
 - **Czas Promienia:** rozbłysk na rzędy obok 450 ms, potem rozkwit. Światło schodzi po całym ruchu 600 ms; z ostatniego rzędu gaśnie i zapala się w pierwszym (400 ms). Po sadzonce bez linii rusza po 500 ms.

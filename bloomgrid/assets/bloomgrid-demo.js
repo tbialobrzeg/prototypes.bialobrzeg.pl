@@ -55,7 +55,7 @@
     if (d.hog !== undefined) BG.hedgehogMark(board, d.at[0] + d.hog, Math.round(cell * 1.1), base + (name ? name + '.' : '') + 'hedgehog'); /* ten sam Jeż co na planszy gry */
     var pre = base + (name ? name + '.' : ''); /* r14: te same znaki co na planszy gry */
     board.render(start, {});
-    if (d.sun !== undefined) BG.sunrayMark(board, d.at[0] + d.sun, Math.round(cell * 1.1), pre + 'sunray');
+    if (d.sun !== undefined) BG.sunrayMark(board, d.at[0] + d.sun, Math.round(cell * 1.15), pre + 'sunray');
     if (d.gil) BG.bullfinchMark(board, idx(d.gil[0], d.gil[1]), 0, pre + 'bullfinch');
     var lid = d.globe ? BG.demoLid(cell) : 0;
     if (d.globe) { var gl = BG.globeMark(board, lid + 6, pre + 'globe'), gb = board.cellBox(idx(0, n - 1)); gl.el.style.left = gb.x + gb.s - (lid + 6) * 1.1 + 'px'; gl.el.style.top = gb.y - lid - 12 + 'px'; }

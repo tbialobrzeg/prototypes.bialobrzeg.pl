@@ -1493,7 +1493,11 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-board[data-rules~=sunray] .bg-grid{position:relative}
 .bg-sunband{position:absolute;border-radius:12px;pointer-events:none;background:linear-gradient(90deg,#FFE48A,#F6BE3F 55%,#E09A2A);box-shadow:0 0 12px 3px rgba(255,205,80,.55);transition:top 0s cubic-bezier(.45,0,.3,1)}
 .bg-sun{position:absolute;z-index:3;pointer-events:none;transition:left 0s,top 0s cubic-bezier(.45,0,.3,1);filter:drop-shadow(0 1px 2px rgba(30,12,0,.6))}
-.bg-sun img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:contain;display:block}
+.bg-sun img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+/* r19: kwiat (także podgląd) z pierwszego pola oświetlonego rzędu stoi nad słońcem, więc duże słońce go nie zasłania. */
+.bg-cell.is-sunspot[data-variant=filled]:not([data-clearing])::after,.bg-cell.is-sunspot[data-preview=place]::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--plant) 50% 50%/90% 90% no-repeat;filter:drop-shadow(0 0 1px rgba(30,12,0,.75))}
+.bg-cell.is-sunspot[data-line]::after{opacity:.8}
+.bg-cell.is-sunspot[data-preview=place]::after{background-image:var(--flower)}
 .bg-sun.is-lit img{animation:bg-sun-lit .9s ease-in-out}
 @keyframes bg-sun-lit{0%,100%{transform:scale(1)}40%{transform:scale(1.28) rotate(18deg)}}
 .fx-sunflare{position:absolute;border-radius:12px;background:linear-gradient(90deg,rgba(255,232,140,.75),rgba(255,206,84,.5));box-shadow:0 0 18px 5px rgba(255,212,90,.75);animation:fx-sunflare ease-out both}
@@ -1521,8 +1525,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* Śnieżna kula na ramie i obrót grządki. */
 .bg-globe{position:absolute;z-index:3;pointer-events:none;transform-origin:50% 92%;transition:transform .3s cubic-bezier(.34,1.3,.6,1);filter:drop-shadow(0 2px 2px rgba(20,8,0,.5))}
 .bg-globe img{width:100%;height:100%;display:block}
-.bg-globe.is-tilt{transform:translateX(var(--out,0px)) rotate(24deg)}
-.bg-globe.is-turn{transform:translateX(var(--out,0px)) rotate(38deg)}
+.bg-globe.is-tilt{transform:rotate(24deg)}
+.bg-globe.is-turn{transform:rotate(38deg)}
 .bg-globe i{position:absolute;left:28%;top:24%;width:7%;height:7%;border-radius:50%;background:#FFF;opacity:0}
 .bg-globe i:nth-of-type(2){left:46%;top:16%}.bg-globe i:nth-of-type(3){left:62%;top:30%}.bg-globe i:nth-of-type(4){left:38%;top:42%}
 .bg-globe.is-tilt i,.bg-globe.is-turn i{animation:bg-globe-snow .8s linear infinite}
@@ -1557,6 +1561,10 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-rule-signart .bg-rule-play{position:absolute;right:-5px;bottom:-3px;width:18px;height:18px}
 .bg-rule-signart .bg-rule-play::after{left:6px;top:4px}
 .bg-rule-signtext{text-wrap:balance}
+/* r19: obok Śnieżnej kuli na telefonie w pionie sam obrazek. */
+.bg-rule-sign.is-art{flex:none;margin-top:10px}.bg-rule-sign.is-art .bg-rule-signtext{display:none}
+.bg-phone:not(.bg-land) .is-art>.bg-rule-signbtn{--sg:36px;padding:3px}
+.bg-phone:not(.bg-land) .bg-strip:has(.is-art){justify-content:flex-start}
 .bg-phone:not(.bg-land) .bg-rule-signbtn{--sg:36px;gap:7px;padding-right:7px;font-size:12.5px;letter-spacing:-.01em}
 .bg-phone:not(.bg-land) .bg-rule-signart .bg-goalcard-newimg{zoom:.692}
 .bg-phone:not(.bg-land) .bg-strip:has(.bg-rule-sign){gap:5px}

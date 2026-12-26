@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Ogrodnik Dalekich Krain — prototyp r18</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r18">
-<script src="assets/bloomgrid-rules.js?v=r18"></script>
-<script src="assets/bloomgrid-ui.js?v=r18"></script>
-<script src="assets/bloomgrid-journey.js?v=r18"></script>
-<script src="assets/bloomgrid-levels.js?v=r18"></script>
-<script src="assets/bloomgrid-demo.js?v=r18"></script>
+<title>Ogrodnik Dalekich Krain — prototyp r19</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r19">
+<script src="assets/bloomgrid-rules.js?v=r19"></script>
+<script src="assets/bloomgrid-ui.js?v=r19"></script>
+<script src="assets/bloomgrid-journey.js?v=r19"></script>
+<script src="assets/bloomgrid-levels.js?v=r19"></script>
+<script src="assets/bloomgrid-demo.js?v=r19"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -903,7 +903,7 @@
     if (moveRes && !replay) goalApi.set(BGRules.goalProgress(state), BGRules.seedsLeft(state), false);
     return {
       images: images,
-      layout: function () { game.layout(); placeBag(); placeStep(); placeSave(); if (tutApi) tutApi.layout(); },
+      layout: function () { game.layout(); placeBag(); BG.placeGlobe(board, { strip: strip, sign: geo.layout === 'phone-merged' ? null : ruleSign, goal: goalApi.el, head: head, root: surface }); BG.fitSun(board); /* r19 */ placeStep(); placeSave(); if (tutApi) tutApi.layout(); },
       start: startFn,
       focus: function () {
         var f = surface.querySelector('[data-element-id="element.game.pause.resume"]');

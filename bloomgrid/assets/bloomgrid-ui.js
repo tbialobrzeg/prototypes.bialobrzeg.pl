@@ -345,13 +345,22 @@
 
   /* r14: component.sunray-mark — słońce przy lewym brzegu oświetlonego rzędu i pas światła pod jego polami. Pas (.bg-sunband) leży pod polami i wystaje w odstępy
      jako złota smuga, a dno pól rozjaśnia ta sama warstwa co przy Jeżu (--hogy), mocniejsza i żółta. Kwiaty, ramki i podświetlenie linii są nad światłem. */
+  /* Wielkość słońca z promieniami: 1,1 pola; na wąskim telefonie tyle, ile mieści się od krawędzi okna do 42% pierwszego pola, nie mniej niż 0,95 pola (wtedy wchodzi głębiej). edge — odległość
+     pierwszego pola od krawędzi okna. Kwiat z pierwszego pola oświetlonego rzędu (.is-sunspot) rysuje się nad słońcem, więc widać go w całości. */
+  BG.sunFit = function (cell, edge) {
+    var d = Math.ceil(Math.max(cell * 0.95, Math.min(cell * 1.1, edge + cell * 0.42)));
+    return { d: d, over: Math.max(cell * 0.36, d - edge) };
+  };
+  BG.fitSun = function (board) { if (board.sun && !board.sun.fixed) board.sun.fit(board.el.getBoundingClientRect().left + board.cellBox(0).x); };
   BG.sunrayMark = function (board, row, size, id) {
-    var d = size || BG.edgeSize(board), over = BG.edgeOver(board), el = h('div', { 'class': 'bg-sun', 'data-component-id': 'component.sunray-mark', 'data-element-id': id || 'element.game.sunray', 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' }, html: '<img src="assets/img/idea-sun.webp" alt="">' });
+    var f0 = size ? { d: size, over: BG.edgeOver(board) } : BG.sunFit(board.geo.cell, 99), d = f0.d, over = f0.over, el = h('div', { 'class': 'bg-sun', 'data-component-id': 'component.sunray-mark', 'data-element-id': id || 'element.game.sunray', 'aria-hidden': 'true', style: { width: d + 'px', height: d + 'px' }, html: '<img src="assets/img/idea-sun.webp" alt="">' });
     var band = h('div', { 'class': 'bg-sunband', 'aria-hidden': 'true' }); board.grid.insertBefore(band, board.cells[0]);
     function real(r) { var o = []; for (var c = 0; c < 8; c++) if (board.cells[r * 8 + c].getAttribute('data-variant') !== 'void') o.push(c); return o; }
-    var sun = { el: el, band: band, row: row, size: d, turn: 0 };
+    var sun = { el: el, band: band, row: row, size: d, turn: 0, fixed: !!size };
+    sun.fit = function (edge) { var f = BG.sunFit(board.geo.cell, edge); d = sun.size = f.d; over = f.over; el.style.width = el.style.height = d + 'px'; sun.place(sun.row); };
     sun.place = function (r, ms) {
       var o = real(r), a = board.cellBox(r * 8 + (o.length ? o[0] : 0)), z = board.cellBox(r * 8 + (o.length ? o[o.length - 1] : 7)), g = board.geo, off = g.pad;
+      board.cells.forEach(function (c, i) { c.classList.toggle('is-sunspot', i === r * 8 + (o.length ? o[0] : 0)); });
       sun.row = r; el.style.transitionDuration = band.style.transitionDuration = (ms || 0) + 'ms';
       el.style.left = a.x - d + over + 'px'; el.style.top = a.y + (a.s - d) / 2 + 'px'; el.setAttribute('data-row', r + 1);
       band.style.left = a.x - off - g.gap + 'px'; band.style.width = z.x + z.s - a.x + 2 * g.gap + 'px'; band.style.top = a.y - off - g.gap + 'px'; band.style.height = a.s + 2 * g.gap + 'px';
@@ -390,16 +399,38 @@
     return gil;
   };
   /* r14: component.globe-mark — Śnieżna kula stoi na ramie planszy cały czas i przechyla się w prawo, gdy podgląd pokazuje linię (obrót po tym ruchu) i gdy plansza się
-     obraca. Okna w pionie i Mac: na górnej ramie przy prawym rogu; telefon w poziomie nie ma miejsca nad planszą, więc kula stoi przy lewym dolnym rogu ramy. */
+     obraca. Miejsce na telefonie i tablecie ustala BG.placeGlobe (r19); na Macu na górnej ramie przy prawym rogu. */
   BG.globeMark = function (board, size, id) {
     var g = board.geo, land = g.layout === 'landscape', d = size || (g.wide ? 90 : land ? 52 : g.tablet ? 92 : g.layout === 'phone-merged' ? 56 : 76), out = g.wide ? 10 : 8;
     var el = h('div', { 'class': 'bg-globe', 'data-component-id': 'component.globe-mark', 'data-element-id': id || 'element.game.globe', 'aria-hidden': 'true', html: '<img src="assets/img/rule-globe.webp" alt=""><i></i><i></i><i></i><i></i>' });
     var a = board.cellBox(0), z = board.cellBox(63);
     Object.assign(el.style, { width: d + 'px', height: d + 'px', left: (land ? a.x - d - 2 : g.layout === 'phone-merged' && !size ? (g.boardW - d) / 2 /* między Konewką a celem */ : z.x + z.s - d * (g.wide ? 1.7 : 1.15)) + 'px', top: (land ? g.boardW + out - d : 4 - out - d) + 'px' });
-    if (land) el.style.setProperty('--out', '-11px'); /* w poziomie kula stoi obok pierwszej kolumny: przechylając się, odsuwa się od pola */
     var globe = { el: el, size: d }; globe.tilt = function (on) { el.classList.toggle('is-tilt', on); }; globe.turn = function (on) { el.classList.toggle('is-turn', on); };
     board.globe = globe; board.el.append(el); board.hint();
     return globe;
+  };
+  /* r19: miejsce Śnieżnej kuli. Telefon i tablet w pionie: kula na prawym rogu ramy, znak zasady na lewo od niej (na telefonie sam obrazek 44 px), odstęp 8 px od znaku
+     i od doniczki; gdy brakuje szerokości, maleje kula, najniżej do 1,3 pola. phone-merged: środek wolnego miejsca między doniczką a licznikiem celu.
+     Telefon w poziomie: na górnym pasku, między Pauzą a przełącznikami dźwięku, 50 px (nad planszą i obok niej nie ma miejsca we wszystkich oknach). */
+  BG.placeGlobe = function (board, o) {
+    var g = board.geo, gl = board.globe; if (!gl || g.wide) return;
+    var GAP = 8, br = board.el.getBoundingClientRect(), k = br.width / board.el.offsetWidth || 1, X = function (n, side) { return (n.getBoundingClientRect()[side] - br.left) / k; };
+    var z = board.cellBox(63), min = z.s * 1.3, base = gl.base || (gl.base = gl.size), d = base, left, top;
+    if (g.layout === 'landscape') { /* górny pasek, w środku między Pauzą a przełącznikami dźwięku */
+      var l = X(o.head.firstChild, 'right'), r = X(o.head.lastChild, 'left');
+      d = 50; left = (l + r - 1.12 * d) / 2; top = (o.head.getBoundingClientRect().bottom - br.top) / k - d;
+    } else {
+      var from = X(o.strip.querySelector('.bg-combo') || o.strip.firstChild, 'right');
+      if (g.layout === 'phone-merged') { var to = X(o.goal, 'left'); d = Math.max(min, Math.min(d, (to - from - 2 * GAP) / 1.12)); left = (from + to - 1.12 * d) / 2; /* 1,12: kula przechylona w prawo */ }
+      else {
+        if (!g.tablet && o.sign) o.sign.classList.add('is-art');
+        var w = o.sign ? o.sign.offsetWidth : 0, right = z.x + z.s;
+        d = Math.max(min, Math.min(d, (right - from - (w ? w + 2 * GAP : GAP)) / 1.15)); left = right - 1.15 * d;
+        if (o.sign) o.sign.style.marginRight = X(o.strip, 'right') - left + GAP + 'px';
+      }
+      top = -4 - d;
+    }
+    gl.size = d; Object.assign(gl.el.style, { width: d + 'px', height: d + 'px', left: left + 'px', top: top + 'px' });
   };
 
   /* component.piece */

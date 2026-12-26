@@ -1,5 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r18`
+# Ogrodnik Dalekich Krain — paczka prototypu `r19`
 
+Rewizja r19 „Znak Śnieżnej kuli” na bazie r18 (Reprezentant 2026-12-26): kula i znak zasady nie nachodzą na siebie, kula w całości w każdym oknie, mniejsze pliki znaków zimy. Szczegóły w `changelog.md`.
 Rewizja r18 „Podróż ślimakiem” na bazie r17 (P1–P12, Reprezentant 2026-12-26): przed pierwszym poziomem i przy zmianie krainy ogrodnik jedzie ślimakiem po mapie krain do bramy następnej krainy. Szczegóły w `changelog.md`, raport w tabeli „Raport kontroli”, wiersz r18.
 
 Rewizja r17 „Strona główna i objaśnienie gry” na bazie r16 (G1–G10, Tomasz i Reprezentant 2026-12-25): malowany obraz na cały ekran startowy, napis nazwy, okrągłe „Mapa ogrodów” i „Jak grać”, objaśnienie całej gry. Wzmianki niżej o karcie mapy podróży, haśle i tle `blossom-wall` na ekranie startowym są historyczne. Szczegóły w `changelog.md`.
@@ -225,6 +226,18 @@ Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r19
+
+| Kontrola | Wynik |
+|---|---|
+| Odstępy kuli, znaku, doniczki i licznika celu, pion: 320 × 568, 320 × 700, 344 × 882, 360 × 800, 375 × 548, 375 × 667, 393 × 852, 820 × 1180 (`zrzuty.mjs`) | Najmniejszy odstęp 8 px. Kula 56–92 px, co najmniej 1,3 pola. |
+| Kula w poziomie: 640 × 360, 667 × 375, 740 × 360, 812 × 375, 844 × 390, 852 × 340, 852 × 393, 932 × 430 | 50 px na górnym pasku, w całości w oknie, także przechylona; do Pauzy i przełączników co najmniej 14 px. |
+| Pokazy i ruchy czterech zasad zimy, iphone-standard | Obejrzane: zgodne z regułami i uwagami o wielkości znaków. |
+| Słońce na planszy: 14 okien od 320 × 568 do 1440 × 900 i podgląd sadzonki w kolumnie 1 (`slonce.mjs`) | 0,95–1,13 pola, w całości w oknie, kwiat i podgląd widoczne nad słońcem. W pokazie 1,15–1,17 pola pokazu. |
+| Kula w pokazie: 6 okien, obraz ruchomy i nieruchomy | Widoczna szerokość 1,13–1,75 pola pokazu. |
+| Obrazy znaków zimy (8 plików) | 62 716 B (dotąd 109 208 B); przy potrójnej gęstości bez widocznej różnicy. |
+| Wszystkie stany w `iphone-standard` i `phone-landscape-short`, katalog i pozostałe strony (`kontrola.mjs`) | 562 pary: brak błędów konsoli, komunikatów prototypu i brakujących plików. Katalog i pozostałe strony otwierają się bez błędów. |
 
 ### r18
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## r19 „Znak Śnieżnej kuli” (2026-12-26)
+
+- Rewizja bazowa: `r18`. Rewizja docelowa: `r19`. Wejście: decyzja Reprezentanta z 2026-12-26 (kula na prawym rogu ramy, znak zasady na telefonie w pionie samym obrazkiem 44 px, odstępy co najmniej 8 px).
+- **Telefon w pionie:** `component.rule-sign` Śnieżnej kuli to sam obrazek 44 px na lewo od `component.globe-mark`. Gdy brakuje szerokości, maleje kula (63 px przy 344 i 360 px), najniżej do 1,3 pola. Tablet: znak z napisem na lewo od kuli.
+- **phone-merged:** kula w środku wolnego miejsca między doniczką a licznikiem celu (dotąd na środku ramy nachodziła na Konewkę przy 320 px).
+- **Telefon w poziomie:** kula 50 px na górnym pasku, między Pauzą a przełącznikami dźwięku (dotąd przy lewym dolnym rogu ramy; w węższych oknach wychodziła poza ekran).
+- **Słońce** (warunek Reprezentanta): z promieniami ok. całego pola także na wąskim telefonie, tarcza 0,8–0,9 pola (dotąd ok. 0,6–0,7). Ten sam rysunek ma większą tarczę i krótsze promienie (przekształcenie `assets/generated/idea-sun-tarcza.py`, bez nowego generowania). Kwiat i podgląd sadzonki z pierwszego pola oświetlonego rzędu rysują się nad słońcem.
+- **Obrazy:** Gil, Gil w locie i słońce 200 px, kula 240 px; piórko i ikony Gila i Promienia zapisane oszczędniej. Pozostałe rysunki bez zmian, pliki źródłowe w `assets/generated/`.
+- ID, stany i teksty bez zmian.
+
 ## r18 „Podróż ślimakiem” (2026-12-26)
 
 - Rewizja bazowa: `r17`. Rewizja docelowa: `r18`. Wejście: Tomasz 2026-12-25 (podróż ogrodnika między krainami, próbka 5), decyzje Reprezentanta P1–P12 z 2026-12-26.
