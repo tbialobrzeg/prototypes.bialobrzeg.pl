@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — pokaz całości (r8.1)</title>
+<title>Ogrodnik Dalekich Krain — pokaz całości (r8.1)</title>
 <script src="assets/showcase-sound.js?v=p1"></script>
 <style>
   /* Pokaz całości (Tomasz 2026-11-28): jedna ciągła prezentacja drogi gracza — obraz z prototypu r8.1 i dźwięk z silnika gry
@@ -39,7 +39,7 @@
 <div class="pk">
   <div class="pk-stage" id="stage">
     <div class="pk-frame" id="frame"><iframe id="fa" title="pokaz — ekran gry"></iframe><iframe id="fb" title="pokaz — następny ekran gry"></iframe><div class="pk-cap" id="cap"><span></span></div>
-      <div class="pk-start" id="start"><div style="font:900 24px system-ui">Bloomgrid — pokaz całości</div><div>Obraz i dźwięk tak, jak gracz przeżyje grę. Około 3–4 minuty.</div><button type="button" id="go">▶ Rozpocznij pokaz z dźwiękiem</button></div>
+      <div class="pk-start" id="start"><div style="font:900 24px system-ui">Ogrodnik Dalekich Krain — pokaz całości</div><div>Obraz i dźwięk tak, jak gracz przeżyje grę. Około 3–4 minuty.</div><button type="button" id="go">▶ Rozpocznij pokaz z dźwiękiem</button></div>
     </div>
   </div>
   <div class="pk-side">
@@ -80,9 +80,9 @@
   /* Rozdziały (po uwagach Tomasza 2026-11-28: bez powtórzeń, ciągłość): jedna gra prowadzona jak przez gracza (autoplay) — kropelki,
      Konewka z samouczkiem raz, przejścia poziomów i koniec ogrodu wynikają z punktów; przeskok w czasie ma napis (caption). */
   var CH = [
-    { t: 'Pierwsze uruchomienie: mapa podróży', s: 'home.first-run', dwell: 4000, act: 'tapMap', wait: 'game', after: 1200 },
+    { t: 'Pierwsze uruchomienie i objaśnienie gry', s: 'home.first-run', dwell: 4000, act: 'firstPlay', wait: 'game', after: 1200 },
     { t: 'Pierwsze ruchy w Łące o świcie', autoplay: { moves: 6 } },
-    { t: 'Powrót do gry: Kwietna ściana', caption: 'Kilka dni później', s: 'home.journey-level-7', dwell: 3500, act: 'continue', wait: 'game', after: 800 },
+    { t: 'Powrót do gry: Kwietna ściana', caption: 'Kilka dni później', s: 'home.levels-progress', dwell: 3500, act: 'continue', wait: 'game', after: 800 },
     { t: 'Gra: linie, pochwały, kropelki, Konewka i przejście poziomu', autoplay: { until: 'level', max: 240000 } },
     { t: 'Koniec ogrodu: droga do Stawu z liliami', caption: 'Kilka poziomów później', s: 'game.garden-end', wait: 'scene', after: 2000 },
     { t: 'Zmiana krainy: z wiosny w lato', caption: 'Kilka ogrodów później', s: 'game.land-change', wait: 'scene', after: 2500 },
@@ -90,7 +90,7 @@
     { t: 'Jesień', caption: 'Jesień', s: 'game.journey-level-48', autoplay: { moves: 2 } },
     { t: 'Zima', caption: 'Zima', s: 'game.journey-level-68', autoplay: { moves: 2 } },
     { t: 'Pauza', act: 'pause' },
-    { t: 'Mapa całej przebytej drogi', caption: 'Pod koniec podróży', s: 'home.journey-level-68', dwell: 7000 }
+    { t: 'Po ukończeniu podróży', caption: 'Koniec podróży', s: 'home.journey-complete', dwell: 7000 }
   ];
 
   var frameEl = document.getElementById('frame'), fa = document.getElementById('fa'), fb = document.getElementById('fb'), front = fa, back = fb;
@@ -173,8 +173,8 @@
   }
   async function act(c, id) {
     var d = doc(); if (!d) return;
-    if (c.act === 'tapMap') { var m = d.querySelector('[data-element-id="element.home.journey-map"]'); if (m) m.click(); }
-    if (c.act === 'continue') { var k = d.querySelector('[data-element-id="element.home.continue"]'); if (k) k.click(); }
+    if (c.act === 'firstPlay') { var m = d.querySelector('[data-element-id="element.home.play"]'); if (m) m.click(); await sleep(16500, id); var go = d.querySelector('[data-element-id="element.home.explanation.close"]'); if (go) go.click(); }
+    if (c.act === 'continue') { var k = d.querySelector('[data-element-id="element.home.play"]'); if (k) k.click(); }
     if (c.act === 'pause') {
       var pb = d.querySelector('[data-element-id="element.game.pause"]'); if (!pb) return;
       /* r8.6: pauza nieaktywna w czasie animacji ruchu i kart — pokaz czeka, aż znów jest aktywna (najwyżej 10 s). */

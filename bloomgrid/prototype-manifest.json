@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r16",
+  "revision_id": "r18",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -221,6 +221,26 @@
     {
       "from": "interaction.game.over.to-home",
       "to": "interaction.game.level-fail.home"
+    },
+    {
+      "from": "home.journey-level-7",
+      "to": "home.levels-progress"
+    },
+    {
+      "from": "home.journey-level-21",
+      "to": "home.levels-complete"
+    },
+    {
+      "from": "home.journey-level-68",
+      "to": "home.levels-complete"
+    },
+    {
+      "from": "element.home.journey-map",
+      "to": "element.home.map"
+    },
+    {
+      "from": "interaction.home.journey-map",
+      "to": "interaction.home.map"
     }
   ],
   "targets": [
@@ -305,6 +325,22 @@
       "fixture_id": "english"
     },
     {
+      "state_id": "home.explanation",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.explanation.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.explanation-help",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.explanation-help.en",
+      "fixture_id": "english"
+    },
+    {
       "state_id": "home.with-records",
       "fixture_id": "default"
     },
@@ -313,19 +349,7 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "home.journey-level-7",
-      "fixture_id": "default"
-    },
-    {
       "state_id": "home.random-resume",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "home.journey-level-21",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "home.journey-level-68",
       "fixture_id": "default"
     },
     {
@@ -1386,6 +1410,34 @@
     },
     {
       "state_id": "home.random-progress",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-road",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-gate-spring",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-gate-summer",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-gate-summer.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "journey.ride-gate-autumn",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-gate-winter",
       "fixture_id": "default"
     }
   ]

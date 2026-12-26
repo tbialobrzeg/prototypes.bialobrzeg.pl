@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — ogród „Łąka o świcie” (sceny r8)</title>
+<title>Ogrodnik Dalekich Krain — ogród „Łąka o świcie” (sceny r8)</title>
 <link rel="stylesheet" href="assets/bloomgrid.css?v=r121">
 <script src="assets/bloomgrid-rules.js?v=r121"></script>
 <script src="assets/bloomgrid-ui.js?v=r121"></script>
@@ -138,7 +138,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   var worldLinks = function () { return WORLD.lands.map(function (l) { return '<b>' + l.name + ':</b> ' + l.gardens.map(function (g) { return g.id === GKEY ? '<b>' + g.name + '</b>' : '<a href="ogrod.html?garden=' + g.id + '">' + g.name + '</a>'; }).join(' · '); }).join('<br>'); };
   if (!LAND) { document.querySelector('.lt h1').textContent = 'Nieznany ogród „' + GKEY + '”'; stopPage('<p>Tego ogrodu nie ma w świecie podróży (assets/lands/world.json). Ogrody:</p><p>' + worldLinks() + '</p>'); return; }
   var GW = LAND.gardens[GI], NEXTLAND = GI < 3 ? LAND : WORLD.lands[LI + 1] || null, NEXT = GI < 3 ? LAND.gardens[GI + 1] : NEXTLAND ? NEXTLAND.gardens[0] : null;
-  if (GKEY !== 'dawn-meadow') { document.title = 'Bloomgrid — ogród „' + GW.name + '” (sceny r8)'; document.querySelector('.lt h1').textContent = 'Ogród „' + GW.name + '” — sceny przejść poziomu (ogród ' + (GI + 1) + ' krainy ' + LAND.name + ', 5 poziomów)';
+  if (GKEY !== 'dawn-meadow') { document.title = 'Ogrodnik Dalekich Krain — ogród „' + GW.name + '” (sceny r8)'; document.querySelector('.lt h1').textContent = 'Ogród „' + GW.name + '” — sceny przejść poziomu (ogród ' + (GI + 1) + ' krainy ' + LAND.name + ', 5 poziomów)';
     document.querySelector('.lt > p').innerHTML = (GW.intro || ORD[GI][0].toUpperCase() + ORD[GI].slice(1) + ' ogród krainy ' + LAND.name + '. Mapa: ' + GW.img + ', współrzędne i trasy: ' + GW.json + '.') + ' <a href="ogrod.html">Łąka o świcie</a> · <a href="index.html">Prototyp</a>'; }
   document.querySelector('.lt > p').insertAdjacentHTML('afterend', '<p class="lt-world" style="margin:0 0 14px;font-size:13px;line-height:1.6">' + worldLinks() + '</p>');
   var GM = null, gr = await fetch(GW.json, { cache: 'no-store' }).catch(function () { return null; });
@@ -1036,14 +1036,14 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   if (q.get('board') === '0') document.body.classList.add('lt-noboard');
   window.__ogScene = async function (k) {
     allRun++; select(k); play(1);
-    var end = C.BACK && !C.last ? C.BACK : DUR;
+    var end = C.cross ? C.PAN : C.BACK && !C.last ? C.BACK : DUR; /* r18: zmiana krainy kończy się przed dawnym przejściem kamery w bok; dalej jedzie ślimak (BG.journeyRide) */
     await new Promise(function (r) { setTimeout(r, end); });
     anims.forEach(function (a) { a.pause(); });
     return { end: end, garden: !!(C.end || C.cross), cross: !!C.cross };
   };
   window.__ogStill = function (k, mode) {
     allRun++; select(k);
-    var t = mode === 'tail' ? (C.GONE || 0) : Math.min(DUR, (C.TITLE || DUR / 2) + 700);
+    var t = mode === 'tail' ? (C.GONE || 0) : C.cross ? C.KTITLE + 700 : Math.min(DUR, (C.TITLE || DUR / 2) + 700);
     show(t);
     if (mode === 'tail') frame.querySelectorAll('.lt-pill').forEach(function (el) { el.style.visibility = 'hidden'; });
     return t;

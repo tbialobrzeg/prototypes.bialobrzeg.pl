@@ -1,4 +1,8 @@
-# Bloomgrid — paczka prototypu `r16`
+# Ogrodnik Dalekich Krain — paczka prototypu `r18`
+
+Rewizja r18 „Podróż ślimakiem” na bazie r17 (P1–P12, Reprezentant 2026-12-26): przed pierwszym poziomem i przy zmianie krainy ogrodnik jedzie ślimakiem po mapie krain do bramy następnej krainy. Szczegóły w `changelog.md`, raport w tabeli „Raport kontroli”, wiersz r18.
+
+Rewizja r17 „Strona główna i objaśnienie gry” na bazie r16 (G1–G10, Tomasz i Reprezentant 2026-12-25): malowany obraz na cały ekran startowy, napis nazwy, okrągłe „Mapa ogrodów” i „Jak grać”, objaśnienie całej gry. Wzmianki niżej o karcie mapy podróży, haśle i tle `blossom-wall` na ekranie startowym są historyczne. Szczegóły w `changelog.md`.
 
 Rewizja r16 „Losowy ogród” na bazie r15.1 (L1–L12, Reprezentant 2026-12-25): tryb `random` (próba z celem jak na poziomie) zamiast trybów `classic` i `daily`; bez wyniku, rekordu, panelu końca gry i ich teł. Ogrody przykładowe: `BGRules.GARDENS` (numer = pozycja na liście gry, `full` = pełna plansza stanów ogólnych). Wzmianki niżej o grze klasycznej, Wolnej grządce, wyzwaniu dnia i rekordzie są historyczne. Szczegóły w `changelog.md`.
 
@@ -192,9 +196,11 @@ Klucze kolorów w kodzie i DOM (`data-color`) bez zmian; zmienia się symbol na 
 
 ## Tła stanów (Q104)
 
-Ekran startowy ma zawsze `blossom-wall`. Próba ma mapę ogrodu podróży (`element.game.garden-backdrop`, `data-garden`, `data-land`, `data-revealed`): poziom — swojego ogrodu, „Losowy ogród” — ogrodu z pola `at` scenariusza (poziom podróży; bez pola pierwszy ogród). W grze to ogród z krain, które gracz już odwiedził (L8). Kadr: 9:16 dla powierzchni wyższej niż szeroka, 16:9 dla pozostałych (`responsive-spec.md`, „Tła na targetach”).
+Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę ogrodu podróży (`element.game.garden-backdrop`, `data-garden`, `data-land`, `data-revealed`): poziom — swojego ogrodu, „Losowy ogród” — ogrodu z pola `at` scenariusza (poziom podróży; bez pola pierwszy ogród). W grze to ogród z krain, które gracz już odwiedził (L8). Kadr: 9:16 dla powierzchni wyższej niż szeroka, 16:9 dla pozostałych (`responsive-spec.md`, „Tła na targetach”).
 
 ## Klikalność w `user_preview`
+
+- r17: `home.first-run` — „Graj” i „Losowy ogród” najpierw otwierają objaśnienie gry, „Ruszamy!” prowadzi dalej; w pozostałych stanach ekranu startowego objaśnienie otwiera tylko „?”. „Mapa ogrodów” prowadzi do `journey.level-map` (po poziomie 80 do `journey.end`).
 
 - r8.6: `game.pause-disabled` — karta „Świetnie!” na ekranie, pauza szara i nieaktywna (stuknięcie nic nie robi); po ok. 2 s karta znika, pauza wraca i otwiera panel. W każdym stanie z odtwarzaniem ruchu (`game.praise-*`, `game.empty-garden`, `game.level-transition` …) i we własnej grze pauza szarzeje od położenia klocka, po którym przychodzi karta, do końca kart (i sceny poziomu), a po ruchu kończącym grę zostaje szara do wyjścia z panelu końca. Położenie klocka bez karty jej nie zmienia (Q565).
 - r8.5: `game.move-card-record` (wyzwanie dnia) odtwarza ruch 4640 → 4880 i kartę „Nowy rekord dnia!”; `game.over-daily-new-record` — w user_preview bez odtwarzania (stała klatka), deszcz płatków na żywo po końcu podejścia w grze. Gra klasyczna nie pokazuje karty rekordu ani rekordu w nagłówku i panelu. „Zagraj ponownie” w grze klasycznej → wejście do najwyższego poziomu, jak w r8.4.
@@ -219,6 +225,28 @@ Ekran startowy ma zawsze `blossom-wall`. Próba ma mapę ogrodu podróży (`elem
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r18
+
+| Kontrola | Wynik |
+|---|---|
+| Wszystkie stany w `iphone-standard` i `phone-landscape-short`, katalog i pozostałe strony (`kontrola.mjs`) | 562 pary: brak błędów konsoli, komunikatów prototypu i brakujących plików. Katalog i pozostałe strony otwierają się bez błędów. |
+| Scena co 50 ms: 4 podróże × 14 targetów (`sprawdz.mjs`) | Ślimak ma stałą szerokość, nie wychodzi poza okno i jest większy od ogrodnika; ogrodnik i tabliczka całe w oknie. Punkt kół leży na namalowanej drodze. Jedyna próbka innego koloru (podróż do lata, 2200 ms jazdy) to różowy płatek namalowany na środku drogi, a nie pobocze. |
+| Szerokość ślimaka w szerokim oknie | 1440 × 900: 274 px, czyli 19,0% okna. |
+| Płynność na żywo, okno przeglądarki (`plynnosc.mjs rozgrzej`) | Szerokie okno 1440 × 900 i telefon 393 × 852 (gęstość 3): mediana 16,7 ms, 95% klatek ≤ 18,4 ms, najdłuższa 18,7 ms. Przy procesorze zwolnionym czterokrotnie: mediana 16,7 ms, pojedyncze klatki 32–84 ms (3 i 5 na przebieg). Prawdziwy telefon niesprawdzony. |
+| Zachowanie (`zachowanie.mjs`, pion i szerokie okno) | Escape i stuknięcie skracają scenę ok. trzykrotnie. Dom kończy scenę na ekranie startowym. Ograniczenie ruchu: jedna klatka przez 3,0 s, bez ruchu. |
+| Przebieg na żywo (`przebieg.mjs`) | Pierwsze „Graj” → objaśnienie → podróż → wejście przez furtkę → karta celu poziomu 1. Zmiana krainy: „Kraina ukończona” → podróż → wejście do ogrodu → karta poziomu 21. Napis końca krainy nie wraca po podróży. |
+| Obrazy `assets/journey/` | 17 plików, 2 653 608 B (limit 3 000 000 B). |
+
+### r17
+
+| Kontrola | Wynik |
+|---|---|
+| Wszystkie stany w `iphone-standard` i `phone-landscape-short` (`all.mjs`) | 548 par: brak błędów konsoli, komunikatów prototypu i brakujących plików. Katalog i pozostałe strony otwierają się bez błędów. |
+| Geometria ekranu startowego (`geo.mjs`) | 392 widoki: 14 stanów × 14 targetów × pl i en, brak uwag. Sprawdzone: ślimak z ogrodnikiem cały w oknie; nazwa, przyciski i komunikat nie zachodzą na niego ani na siebie; obraz przykrywa okno; dotyk ≥ 44 px; podpisy w przyciskach; brak przewijania; objaśnienie całe w oknie i jego części nie nachodzą na siebie. |
+| Przebieg objaśnienia (`anim.mjs`, `iphone-standard`) | Pętla ok. 15,6 s, rząd zakwita przed kolumną. „Graj” → objaśnienie → „Ruszamy!” → wejście do poziomu 1; „Losowy ogród” → objaśnienie → karta celu; „?” → „Wracam”, Escape zamyka; w `home.resume-available` „Graj” bez objaśnienia. Ograniczenie ruchu: klatka bez zmian. |
+| Pokaz `pokaz.html` (`pokaz.mjs`) | Pierwszy rozdział sprawdzony do gry na poziomie 1; dalsze rozdziały nie były odtwarzane. |
+| Obrazy | `bg-home-phone.webp` 192 kB, `bg-home-wide.webp` 199 kB, `icon-map.webp` 8 kB. |
 
 ### r9
 

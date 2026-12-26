@@ -1,5 +1,40 @@
 # Changelog
 
+## r18 „Podróż ślimakiem” (2026-12-26)
+
+- Rewizja bazowa: `r17`. Rewizja docelowa: `r18`. Wejście: Tomasz 2026-12-25 (podróż ogrodnika między krainami, próbka 5), decyzje Reprezentanta P1–P12 z 2026-12-26.
+- **Nowe:** `component.lands-map`, `component.snail-cart`, `component.gardener-wave`, `component.land-gate`; scena `element.game.journey-ride` (`assets/bloomgrid-journey.js`, obrazy `assets/journey/`).
+- **Nowe stany:** `journey.ride-start`, `journey.ride-road`, `journey.ride-gate-spring`, `-summer` (także `.en`), `-autumn`, `-winter`.
+- **Zmienione:** pierwsze „Graj” na poziomie 1 i `game.land-change`: po napisie „Kraina ukończona” podróż zamiast przesunięcia kamery w bok; potem dotychczasowe wejście do ogrodu.
+- `game.land-change` (stała klatka): napis „Kraina ukończona” na mapie krainy zamiast dawnego napisu „Nowa kraina”. Dawne przejście kamery w bok widać już tylko w podglądzie scen `podroz.html`.
+- **Szerokie okno:** widoczny ślimak ma 19% szerokości okna (wcześniej 19% miał obraz z przezroczystymi brzegami, a sam ślimak 15,7%).
+- **Telefon w pionie:** mniejsze mapy `map-<kraina>-phone.webp` (razem 436 kB zamiast 1377 kB).
+- **Przycisk domu i Escape:** dom kończy scenę i wraca na ekran startowy, Escape i stuknięcie przyspieszają ×3.
+- **Dźwięki (P11):** `journeyRide().cues` podaje chwile i nazwy istniejących efektów (wiatr na starcie jazdy i przeglądu krain, krok przy zeskoku, akord tabliczki), a `music` chwilę zmiany muzyki. Prototyp ich nie odtwarza.
+- **Strona główna, dwa błędy r17 poprawione w grze (BLG-257):** w szerokim oknie wyższym niż szerokie (1024 × 1366) przyciski stoją przy dolnym marginesie, a długi podpis („Kontynuuj · Ożywione ogrody: 123”) na telefonie do 375 px nie wchodzi na ikonę.
+- **Płynność:** `warm()` rysuje obrazy przed pokazaniem sceny; bez tego pierwsze klatki trwały do 300 ms.
+
+## r17 „Strona główna i objaśnienie gry” (2026-12-26)
+
+- Poprawka 2026-12-26 (BLG-257, obejrzenie gry): na szerokim i niezbyt wysokim oknie (1024 × 720, iPad 1180 × 820) przyciski mają szerokość kolumny, więc nie zasłaniają ślimaka, a przy kolumnie do 460 px długi podpis ma 13 px.
+- Rewizja bazowa: `r16` z objaśnieniem gry z r16.1. Rewizja docelowa: `r17`. Wejście: Tomasz 2026-12-25 („strona glowna na komorce jest ladna, nie wiem po co nazwy krain”, „przy pierwszym uruchomieniau trzeba tez pokazac wyjasnienie gry”, „wybieram Gardener of Faraway Lands”), decyzje G1–G10.
+- **Ekran startowy od nowa** (G1, G5, G8, G9): malowany obraz na całe okno (`component.home-picture`, `element.home.picture`), nazwa jako napis na niebie (`component.wordmark` bez tabliczki, znaku i hasła), „Graj · Poziom n” i „Losowy ogród”.
+- **Okrągłe przyciski** (G2): `element.home.map` „Mapa ogrodów” (malowana złożona mapa) i `element.home.help` „Jak grać” — warianty `map` i `help` komponentu `component.icon-button`.
+- **Objaśnienie gry** (G3): `component.game-explanation` (`element.home.explanation`, `.text`, `.board`, `.step-1`…`.step-3`, `.close`) — raz po pierwszym „Graj” albo „Losowy ogród”, potem z „?”. Pokaz na silniku `component.rule-demo`: rząd, potem kolumna.
+- **Nazwa** (G6): „Ogrodnik Dalekich Krain” / „Gardener of Faraway Lands” na ekranie i w tytułach stron. Nazwy plików i kluczy bez zmian.
+- **Teksty** (G7): `end_text` bez liczby krain; usunięte `tagline`, `journey_head`, `journey_sr`.
+- **Usunięte:** `component.journey-map`, `element.home.journey-map` (i `.head`, `.land`), `interaction.home.journey-map`, stany `home.journey-level-7`, `-21`, `-68`, tło `blossom-wall` ekranu startowego z obrazami i pochodzeniem.
+- **Nowe stany:** `home.explanation`, `home.explanation-help` (oba także `.en`).
+- Tablet i komputer (okno od 700 × 700 px): przyciski menu i objaśnienie są większe niż na telefonie; kolumna przycisków w układzie szerokim do 500 px.
+- Podpis „Kontynuuj · Ożywione ogrody: N” jest w jednym wierszu na każdym oknie; komunikat nieudanego wczytania gry ma dwa wiersze także w poziomie.
+
+## r16.1 „Objaśnienie gry” (2026-12-26)
+
+- Rewizja bazowa: `r16`. Rewizja docelowa: `r16.1`. Wejście: Tomasz 2026-12-25 („przy pierwszym uruchomieniau trzeba tez pokazac wyjasnienie gry”), Reprezentant 2026-12-26 (G3, G4, G7 i podział zadań).
+- **component.game-explanation** (`element.home.explanation`, przycisk `element.home.explanation.close`): okno nad dzisiejszym ekranem startowym po pierwszym „Graj” albo „Losowy ogród”; tekst, grządka 5×5 z pokazem rzędu i kolumny (`BG.GAME_DEMO`) i trzy kroki, z których bieżący jest podświetlony.
+- Nowe stany: `home.explanation`, `home.explanation.en`. Usunięte: brak. Ekran startowy bez zmian.
+- Znacznik wersji plików `?v=r16` → `?v=r16.1`.
+
 ## r16 „Losowy ogród” (2026-12-26)
 
 - Rewizja bazowa: `r15.1`. Rewizja docelowa: `r16`. Wejście: Tomasz 2026-12-25 („wyzwania dnia nie bedzie … lista np 1000 ogrodow”, „nie ma tez wolnej grzadki”), decyzje Reprezentanta L1–L12 z 2026-12-25.

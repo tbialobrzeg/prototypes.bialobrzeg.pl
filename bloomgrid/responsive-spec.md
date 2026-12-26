@@ -1,4 +1,29 @@
-# Bloomgrid — specyfikacja responsywności i ruchu
+# Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
+
+## r18 „Podróż ślimakiem” (P1–P12, 2026-12-26)
+
+- **Mapa krain:** obraz krainy zawsze na szerokość okna; świat przesuwa się w pionie za ślimakiem (ślimak na 80% wysokości w pionie, 72% w szerokim). Pod domkiem mapa kończy się równo z dołem okna.
+- **Pion (wysokość > 1,2 szerokości; telefony i tablet):** widać od 3 do 4 krain przed ślimakiem (tablet 2–3), brama na całe okno.
+- **Szerokie okno i telefon w poziomie:** widać jedną krainę z bliska; na początku podróży kamera zjeżdża z trzeciej krainy do domku (3,4 s); zeskok przy bramie na mapie.
+- **Ślimak:** stała szerokość przez całą drogę. Szerokie okno i telefon w poziomie: widoczny ślimak ma 19% szerokości okna (obraz razem z przezroczystymi brzegami 22,9%). Pion: obraz 24% okna, widoczny ślimak ok. 20%.
+- **Obrazy map:** pion bierze `map-<kraina>-phone.webp` (szerokość 1200 px), pozostałe okna `map-<kraina>.webp` (2752 px). W scenie są tylko krainy, które kamera pokaże (3–6).
+- **Przycisk domu:** lewy górny róg, 16 px od krawędzi, w pionie pod górnym marginesem `--pad-t`; nad mapą, bramą i tabliczką. Przerywa scenę. Stuknięcie w scenę albo Escape przyspiesza ×3.
+- **Start:** obrazy są zdekodowane i narysowane zawczasu (`warm()`), dopiero potem scena wchodzi w 400 ms.
+- **Ograniczenie ruchu:** jedna stała klatka przez 3000 ms (ogrodnik przy bramie macha, tabliczka z nazwą krainy), wejście w 150 ms.
+
+## r17 „Strona główna i objaśnienie gry” (G1–G10, 2026-12-26)
+
+Zastępuje wszystkie wcześniejsze opisy ekranu startowego; wzmianki niżej o karcie mapy podróży, haśle, znaku i tle `blossom-wall` są historyczne.
+
+- **Obraz** (`component.home-picture`): przykrywa całe okno. Okno wyższe niż szerokie — `bg-home-phone.webp`, pozostałe — `bg-home-wide.webp`. Kadr liczy `BG.homeCrop`; prostokąt postaci (ślimak z ogrodnikiem) w ułamkach obrazu: pion 0,09–0,92 × 0,447–0,772, szeroki 0,597–0,996 × 0,158–0,886.
+- **Pion:** od góry rząd przycisków 44 px (margines `--pad-t`), nazwa, ślimak, przyciski menu przy dolnym marginesie (do 560 px szerokości, odstęp 12 px). Postać ma szerokość najwyżej okna bez 16 px i stoi w środku wolnego miejsca między nazwą a przyciskami; obraz nigdy nie odsłania krawędzi okna.
+- **Poziomo:** obraz przy prawej krawędzi. Kolumna po lewej kończy się 16 px (mac-wide 32 px) przed postacią: telefon do 400 px, mac-wide do 560 px (przyciski do 440 px). Na telefonie wszystkie cztery okrągłe przyciski stoją nad kolumną, bo w prawym rogu zasłaniałyby domek; mac-wide ma przełączniki dźwięku w prawym górnym rogu.
+- **Nazwa** (`component.wordmark`): najwyżej dwa wiersze, wysokość wiersza 0,98. Rozmiar od największego: pion 13,6% szerokości okna (najwyżej 84 px), telefon w poziomie 48 px, mac-wide 76 px; maleje co 1 px, aż mieści się w szerokości i zostawia wysokość postaci.
+- **Niskie okno w pionie** (niższe niż 640 px, `is-low`), komunikat (`is-tight`) i telefon w poziomie: przyciski 56 px (z komunikatem w poziomie 50 px; w dużym oknie z komunikatem 65 px), etykieta 18 px, podpis 13,5 px.
+- **Podpis „Kontynuuj · Ożywione ogrody: N”**: zawsze jeden wiersz, 13 px (telefon w poziomie 12,5 px, okno węższe niż 360 px 12 px).
+- **Komunikat nieudanego wczytania gry**: dwa wiersze na każdym oknie (dawniej w poziomie jeden).
+- **Objaśnienie** (`component.game-explanation`): pion — opis, grządka, kroki, przycisk; pole 44 px (iphone-se 34–38, phone-short 28, phone-small 27). Telefon w poziomie — karta do 680 px, tekst po lewej, grządka z polem 34 px po prawej. mac-wide — karta 460 px, pole 50 px (okno niższe niż 760 px: 44 px). Bez przewijania na wszystkich targetach w pl i en.
+- **Ruch objaśnienia:** pętla ok. 15,6 s: krok 1 (3,1 s), krok 2 z rozkwitem rzędu (3 s), krok 1 (3,2 s), krok 2 z rozkwitem kolumny (3 s), krok 3 (3,6 s). Ograniczenie ruchu: stała klatka z pełnym rzędem i pełną kolumną.
 
 ## r16 „Losowy ogród” (L1–L12, 2026-12-26)
 
@@ -7,7 +32,6 @@
 - **Pauza losowego ogrodu** ma cztery przyciski: telefon w pionie w kolumnie (z dwiema zasadami 52–516 px w oknie 320×568), telefon w poziomie i mac-wide w dwóch kolumnach; karta w poziomie do 560 px (48–292 px w oknie 852×340). Bez przewijania.
 - **Karta porażki** ma trzy przyciski: telefon w pionie w kolumnie, w poziomie w jednym rzędzie (karta do 560 px), mac-wide „Jeszcze raz” nad parą.
 - **Karta wygranej:** wiersz „Ożywione ogrody: N” w złotej pigułce (ikona 30 px, tekst 17 px).
-- **Ekran startowy:** podpis „Kontynuuj · Ożywione ogrody: N” 14 px w jednym wierszu; w oknie do 380 px dwa wiersze bez kropki i dolny odstęp przycisku 16 px.
 
 ## r14 „Zima i koniec podróży” (Reprezentant W1–W12, 2026-12-24)
 
@@ -18,7 +42,6 @@
 - **Czas kuli:** przechył z postojem 300 ms, obrót 900 ms, osadzenie 160 ms. Obrót jest jedną warstwą z przekształceniem; w połowie drogi grządka maleje do 0,71, więc jej rogi nie wychodzą za ramę. Kwiaty i przeszkody cały czas stoją prosto. Do końca obrotu nie można podnieść sadzonki.
 - **Czas Promienia:** rozbłysk na rzędy obok 450 ms, potem rozkwit. Światło schodzi po całym ruchu 600 ms; z ostatniego rzędu gaśnie i zapala się w pierwszym (400 ms). Po sadzonce bez linii rusza po 500 ms.
 - **Czas Gila:** podrywa się z rozkwitem swojego kwiatu, krąg 300 ms, rozkwit ośmiu pól, przelot 750 ms.
-- **Ogrodnik na mapie ekranu startowego** (`component.journey-map`): skala 0,85, mniejsza tam, gdzie postój leży bliżej górnej krawędzi mapy niż wysokość postaci: `min(0,85; (postój − 2 px) / 92)`, nie mniej niż 0,36.
 - reduced-motion: przenikanie 150 ms; plansza od razu obrócona, Gil i światło od razu w nowym miejscu.
 
 ## r13 „Złoty Sad” (Reprezentant 2026-12-24)
@@ -48,7 +71,6 @@
 Tylko układ szeroki (okno ≥ 1024 px). Nowe targety: `mac-laptop` 1440×800, `mac-low` 1280×720.
 
 - Ekran gry: bez zmian reguły r10.5 (`BG.fitHeight`, gałąź `wide`): pole planszy = min(pole naturalne, ⌊(okno − 156 − 9·odstęp − 2·rama) / 8⌋) — przy oknie niższym niż 720 px plansza maleje (1440×680: 59 px, 1440×620: 51, 1024×700: 61, 1024×640: 54); pole w trójce i slot z szerokości i wysokości kolumny (okno − 120); gniazdo karty ruchu 150–216 px. Komunikat błędu zapisu (88 px z odstępem) leży na wierszu wyniku (`saveOver`, wyśrodkowany na karcie wyniku, 380 px), gdy kolumna z nim nie mieści się w oknie: kolumna 79 + 76 + 72 + slot + gniazdo + 88 > okno − 120 (1440×800, 1280×800, 1280×720 tak; 1440×900, 1024×768 nie).
-- Ekran startowy: wysokość ekranu = okno; gdy treść wychodzi poza okno, najpierw odstępy u góry (odstęp znaku 40 → 16 px, margines ekranu 32 → 16 px), potem karta mapy podróży maleje razem z obrazkiem w proporcji 1376:768 (szerokość karty z wysokości obrazka, obrazek ≥ 240 px); przyciski menu bez zmian (400 px, 70,6 px, odstęp 12); poniżej minimum ekran się przewija. Odstęp karta mapy – menu co najmniej 12 px (jak między przyciskami), pod ostatnim przyciskiem co najmniej 16 px (Q-LW-2). `home.resume-available`: mac-wide bez zmian (obrazek 560×313), mac-laptop i mac-low bez przewijania (mac-low: obrazek 430×240, minimum); przewijanie od okna niższego niż ok. 715 px.
 
 ## r10.5 „Tablet w pionie” (decyzja Reprezentanta produktu 2026-12-18, zasada 6 „wykorzystać dostępne miejsce”)
 
@@ -243,12 +265,6 @@ Wszystko poniżej dotyczy wszystkich 8 targetów; liczby w px powierzchni robocz
 - L → kraina ⌊(L−1)/20⌋, ogród ⌊(L−1)/5⌋ mod 4, ukończone poziomy ogrodu (L−1) mod 5. Wejście do poziomu L to krok (L−1) mod 5 + 1 sceny ogrodu (`ogrod.html`), który odsłania miejsce o tym numerze; na poziomie L odsłonięte są miejsca 1 … (L−1) mod 5 + 1.
 - Przejście L → L+1: krok bieżącego ogrodu; gdy L+1 jest pierwszym poziomem ogrodu — scena końca ogrodu (krok 6; po 4. ogrodzie krainy: zmiana krainy), a po niej wejście do nowego ogrodu (krok 1), które zaczyna się ostatnią klatką sceny końca.
 
-### screen.home — mapa podróży (`component.journey-map`)
-
-- Miejsce obrazka r7 (`home-hero`) pod znakiem: karta 18 px pod znakiem, szerokość kolumny menu do 400 px (mac-wide do 560 px), wyśrodkowana; od góry: pasek „Odkrywaj 4 krainy i 16 ogrodów” (15 px / 900, biały na zielonym), mapa w proporcji 1376:768 (cała mapa krainy, kadr w środku bieżącego ogrodu, nie wychodzi poza mapę), stopka: nazwa krainy (17 px / 900) i 4 kółka krain (16 px) w jednym wierszu, „Ogród n z 4 · nazwa” (14 px / 700) i 5 kropek (9 px) w drugim.
-- Znaki na mapie w stałym rozmiarze ekranowym: przebyty ogród 30 px, bieżący 20 px z pulsem (tylko `user_preview`), przyszły 24 px z „?”; ogrodnik (`component.gardener`, klatka 3) w 0,6 rozmiaru sceny, stopy na postoju ogrodu; mgła przyszłych ogrodów to obłoki krainy w skali mapy.
-- Telefony w pionie: karta mapy kurczy się w pionie przed przyciskami menu (flex-shrink), przyciski bez zmian; iphone-se mieści mapę, „Kontynuuj”, „Nowa gra” i „Wyzwanie dnia” bez przewijania. `phone-landscape`: mapa 300 px bez paska „Odkrywaj…”, w lewej kolumnie pod znakiem; menu po prawej jak w r6.
-
 ### screen.game — gra klasyczna
 
 - Tło: `component.garden-backdrop` na całej powierzchni pod ekranem (z-index 0): mapa ogrodu w wysokości 1,5 ekranu na telefonach (także w poziomie) i w szerokości 1,5 ekranu na mac-wide; ostatnio odsłonięte miejsce w środku kadru, kadr przycięty do mapy; mgła nad nieodkrytymi miejscami; winieta ku brzegom (do 35% ciemności). Tło nie przewija się z ekranem.
@@ -422,15 +438,7 @@ Nadmiar wysokości dzieli się po równo nad i pod grupą gry.
 
 ## screen.home
 
-- r7: w prawym górnym rogu zamiast jednego przełącznika stoi para „Muzyka” (`element.home.music`) i „Efekty” (`element.home.sound`), odstęp 4 px (mac-wide 12 px). Prawa krawędź „Efektów” leży w miejscu dawnego przełącznika (prawa krawędź treści, mac-wide x 1228). Na telefonach w pionie znak z hasłem stoi 56 px niżej niż w r6, pod parą, więc przy żadnej szerokości nie sięga pod przełączniki. Przy 375×548 najmniejszy odstęp w pionie przełączniki–tabliczka znaku wynosi 2 px. Telefon w poziomie i mac-wide bez zmian położenia znaku.
-- r5 (Q143): `component.sound-toggle` w prawym górnym rogu ekranu: telefony 44 px, 59 px od góry, prawa krawędź na prawej krawędzi treści — tej samej, co prawa krawędź przycisków menu (16 px od krawędzi kolumny; zmierzone 0 px różnicy na 6 targetach telefonu); mac-wide 56 px, 32 px od góry, prawa krawędź na prawej krawędzi rekordu i kolumny trójki ekranu gry (x 1228, różnica 0 px, Q112). Na telefonach znak z hasłem ma szerokość do (szerokość treści − 106 px) i tabliczkę wystającą 6 px w bok, więc nie sięga pod przełącznik (odstęp ≥ 3 px, mobile-compact EN); dłuższe hasło (EN na mobile-compact) zawija się w 2 wiersze.
-- r5 (Q162): `component.alert` `read-error` — tekst wyśrodkowany w całym komunikacie, ikona przy lewej krawędzi.
-
-- r4 (Q111, Q115): w przycisku menu ikona przy lewej krawędzi, blok tekstu wyśrodkowany w całym przycisku (prawy margines bloku 46 px = ikona 36 + odstęp 10). Wiersz informacji 15 px; „Wyzwanie dnia” pokazuje tylko „Rekord dnia N” (bez daty). Wszystkie wiersze informacji mieszczą się w jednym wierszu na każdym targecie (także mobile-compact i EN); przycisk ma 70,6 px wysokości (r3: 69,3), kolumna menu przy dolnym marginesie rośnie w górę o ok. 1,3 px na przycisk. Dłuższy tekst zawinąłby się w wyrównane wiersze bez nachodzenia na ikonę.
-
-- Telefony, od góry: `component.wordmark` (nazwa 34 px, znak 44 px) 24 px pod marginesem, pod nim ilustracja skrzyni z kwiatami `assets/img/home-hero.webp` (320×160, obraz 640×320, dekoracja). Kolumna menu przy dolnym marginesie (zasięg kciuka), odstęp 12 px: [`component.alert` `read-error` — tylko `home.read-error`], [„Kontynuuj” primary — tylko przy zapisie], „Nowa gra” (primary bez zapisu, secondary z zapisem), „Wyzwanie dnia” secondary. `component.menu-button` min. 68 px, pełna szerokość treści.
-- Zmierzone (iphone-standard, `home.resume-available`): nazwa i ilustracja 83–329 px, kolumna menu 586–818 px. Na mobile-compact menu 534–766 px; wolne miejsce zostaje między ilustracją a menu.
-- `mac-wide`: nazwa 48 px, znak 60 px, ilustracja 380 px, wyśrodkowane u góry (72–370 px). Kolumna menu 400 px wyśrodkowana w poziomie i w pionie w pozostałym miejscu (503–735 px przy 3 przyciskach).
+Obowiązuje sekcja „r17 „Strona główna i objaśnienie gry””. Dawny układ (znak z hasłem, karta mapy podróży, obrazek skrzyni) nie istnieje.
 
 ## Tło i grafiki
 

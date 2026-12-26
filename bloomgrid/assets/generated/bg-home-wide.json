@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Premium key art for the title screen of a cozy mobile garden puzzle game. AAA quality, hand-painted storybook texture, saturated jewel-tone palette, golden morning light, same style as the attached images. The FIRST attached image is the hero: exactly this snail-shaped wooden house cart and exactly this gardener with the straw hat, on the driver's seat, smiling at the viewer and waving with one hand. The cart is LARGE, about 45 percent of the picture width, on the right half of the picture. It stands on a sandy road edged with small stones and lush flowers. Behind it the road winds to the horizon past four lands, each clearly recognisable: a spring meadow with pink blossom trees, a summer rose garden with stone walls and lavender, a golden and scarlet autumn orchard with pumpkins, and far away snowy mountains with a frost garden and a soft northern light. Wide landscape composition: the left 45 percent is calm: bright soft sky above and gentle meadow below, without important details (space for text). No other people. No text, no letters, no logo, no signs, no frame, no UI, no watermark. Full-bleed painting.",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-podroz/glowna-w.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-podroz/pojazd-a.png",
+      "sha256": "cc290ee585ff099ef19b7814c8c46d0ed48cf03cdbe01c0f0e5e2f6b7658d1cc"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-podroz/m-start-tlo.jpg",
+      "sha256": "34b0d601faa525e543627ccd29ec9ccf8c83bb2c6e0e70abe256d42e3b6b02a2"
+    }
+  ],
+  "aspect": "16:9",
+  "size": "2K",
+  "seconds": 29.893,
+  "cost_usd": 0.141246,
+  "at": "2026-12-25T19:11:38+01:00",
+  "images": [
+    "tmp/tasks/draft-podroz/glowna-w.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-podroz/glowna-w.png",
+      "width": 2752,
+      "height": 1536
+    }
+  ],
+  "text": null
+}

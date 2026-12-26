@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r16">
-<script src="assets/bloomgrid-rules.js?v=r16"></script>
-<script src="assets/bloomgrid-ui.js?v=r16"></script>
-<script src="assets/bloomgrid-levels.js?v=r16"></script>
-<script src="assets/bloomgrid-demo.js?v=r16"></script>
+<title>Ogrodnik Dalekich Krain — prototyp r18</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r18">
+<script src="assets/bloomgrid-rules.js?v=r18"></script>
+<script src="assets/bloomgrid-ui.js?v=r18"></script>
+<script src="assets/bloomgrid-journey.js?v=r18"></script>
+<script src="assets/bloomgrid-levels.js?v=r18"></script>
+<script src="assets/bloomgrid-demo.js?v=r18"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -70,11 +71,9 @@
   document.documentElement.lang = fx.locale;
 
   var geo = BG.geometry(tg);
-  /* Tło sceny: ekran startowy — stałe (R-5.4); gra i mapa mają mapę bieżącego ogrodu podróży (component.garden-backdrop). */
-  var background = sc.screen === 'home' ? BG.HOME_BACKGROUND : null;
+  /* Tło sceny: ekran startowy — obraz (component.home-picture, r17); gra i mapa mają mapę bieżącego ogrodu podróży (component.garden-backdrop). */
   var surface = h('div', {
-    'class': 'bg-surface ' + (geo.wide ? 'bg-wide' : 'bg-phone') + (geo.layout === 'landscape' ? ' bg-land' : '') + (geo.slim ? ' is-slim' : '') + (!geo.wide && geo.layout !== 'landscape' && tg.width < 360 ? ' is-narrow' : '') + (tg.height > tg.width ? ' is-portrait' : ' is-landscape') + (mode === 'user_preview' ? ' bg-anim' : ''),
-    'data-background': background,
+    'class': 'bg-surface ' + (geo.wide ? 'bg-wide' : 'bg-phone') + (geo.layout === 'landscape' ? ' bg-land' : '') + (geo.slim ? ' is-slim' : '') + (!geo.wide && geo.layout !== 'landscape' && tg.width < 360 ? ' is-narrow' : '') + (tg.height > tg.width ? ' is-portrait' : ' is-landscape') + (tg.height > tg.width && tg.height < 640 ? ' is-low' : '') + (mode === 'user_preview' ? ' bg-anim' : ''),
     'data-layout': geo.layout,
     /* r8.7: telefon w poziomie niższy niż 352 px (phone-landscape-short) — panele w wariancie ciasnym (responsive-spec, „Niskie okna (r8.7)”). */
     'data-panel': geo.panelTight ? 'tight' : null,
@@ -155,6 +154,21 @@
     });
     return box;
   }
+  /* Podróż ślimakiem (r18, component.lands-map): do krainy n (0 = Wiosenna Łąka po raz pierwszy, z domku). Pokazuje się tylko przed pierwszym
+     poziomem gry i przy zmianie krainy; po niej idzie dotychczasowe wejście do ogrodu. */
+  function ride(L, onExit) {
+    var p = posOf(L), from = L === 1 ? 0 : p.landIndex;
+    return BG.journeyRide({ from: from, w: tg.width, h: tg.height, name: BG.landName(ctx.S, p.land), label: BG.fmt(ctx.S.ride_sr, { land: BG.landName(ctx.S, p.land) }), exitLabel: ctx.S.exit_label, onExit: onExit });
+  }
+  /* Zwraca element sceny po jej końcu albo null, gdy gracz wyszedł przyciskiem domu. Ograniczenie ruchu: klatka zmienia się w 150 ms (P12). */
+  function playRide(host, L, onExit) {
+    var rd = ride(L, onExit), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; rd.el.style.opacity = 0; host.append(rd.el);
+    return Promise.all([].map.call(rd.el.querySelectorAll('img'), function (m) { return m.decode().catch(function () {}); })).then(function () { rd.el.style.opacity = 0.01; return rd.warm(); }).then(function () {
+      rd.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: still ? 150 : 400, fill: 'forwards' }); return rd.play();
+    }).then(function (done) { return done ? rd.el : null; });
+  }
+  /* Koniec podróży: scena gaśnie w 400 ms (ograniczenie ruchu: 150 ms) nad wejściem do ogrodu. */
+  function dropRide(el, delay) { el.animate([{ opacity: 1 }, { opacity: 0 }], { delay: delay, duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 150 : 400, fill: 'both' }).finished.then(function () { el.remove(); }); }
   /* Stała klatka sceny (capture): postój wejścia (tail) albo napis sceny (title). Zwraca obietnicę gotowości. */
   function stillScene(host, id, kind, s, still, label) {
     var box = sceneBox(id, kind, label);
@@ -167,7 +181,7 @@
   /* Ekran leży w przewijanym obszarze (r2: niskie okno przewija stronę); nakładki i przeciągany klocek leżą na powierzchni. */
   var scroller = h('div', { 'class': 'bg-scroll' });
   surface.append(scroller);
-  var ctx = { fx: fx, sc: sc, S: fx.strings, loc: fx.locale, geo: geo, nav: nav, surface: surface, root: scroller };
+  var ctx = { tg: tg, fx: fx, sc: sc, S: fx.strings, loc: fx.locale, geo: geo, nav: nav, surface: surface, root: scroller };
   var pending = [];
   var view = sc.screen === 'home' ? renderHome(surface, ctx) : sc.screen === 'map' ? renderMap(surface, ctx) : renderGame(surface, ctx);
 
@@ -206,70 +220,75 @@
   if (view && view.images) await Promise.all(view.images.map(function (src) { var i = new Image(); i.src = src; return i.decode().catch(function () {}); }));
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
   if (view && view.layout) view.layout();
+  if (mode !== 'user_preview' && view && view.still) view.still();
   await Promise.all(pending);
   surface.setAttribute('data-prototype-ready', 'true');
   if (mode === 'user_preview' && view && view.focus) view.focus();
   if (mode === 'user_preview' && view && view.start) view.start();
 
-  /* screen.home (R-3.1, R-4.6); r8: mapa podróży zamiast obrazka (component.journey-map).
-     r9 (Q-N4-1): „Graj · Poziom n” (z zapisaną próbą „Poziom n · Kontynuuj”) wchodzi sceną wejścia do bieżącego poziomu z celem.
-     r16 (L5, L6, L10): pod nim „Losowy ogród” od pierwszego uruchomienia — podpis „Za każdym razem inny”, potem „Ożywione ogrody: N”, a przy próbie
-     w toku „Kontynuuj”; po ukończeniu poziomów „Graj” znika i „Losowy ogród” jest głównym przyciskiem. Dane: sc.random = { revived, attempt }.
-     Stuknięcie mapy podróży otwiera mapę poziomów (journey.level-map). */
+  /* screen.home (r17; R-3.1, R-4.6): malowany obraz na cały ekran (component.home-picture), nazwa na niebie, „Graj · Poziom n” i „Losowy ogród”.
+     U góry okrągłe „Mapa ogrodów” i „Jak grać” oraz przełączniki dźwięku. Pierwsze „Graj” albo „Losowy ogród” (sc.intro) otwiera objaśnienie gry
+     (component.game-explanation), a „Ruszamy!” prowadzi dalej; „?” otwiera je z „Wracam”. „Graj” wchodzi sceną wejścia do bieżącego poziomu.
+     r16 (L5, L6, L10): „Losowy ogród” — „Za każdym razem inny”, potem „Ożywione ogrody: N”, a przy próbie w toku „Kontynuuj”; po ukończeniu
+     poziomów „Graj” znika i „Losowy ogród” jest głównym przyciskiem. */
   function renderHome(surface, ctx) {
-    var S = ctx.S, loc = ctx.loc, sc = ctx.sc, wide = ctx.geo.wide;
+    var S = ctx.S, loc = ctx.loc, sc = ctx.sc, wide = ctx.geo.wide, W = ctx.tg.width, H = ctx.tg.height, side = W > H;
     var screen = h('div', { 'class': 'bg-screen bg-home' });
     var lv = sc.levels || { current: 1 }, allDone = lv.current > 10, L = Math.min(lv.current, 10), ended = lv.current > 80; /* r14: po poziomie 80 mapa otwiera koniec podróży */
-    if (ended) L = 80;
-    function enter(level, target) {
-      if (!ctx.nav.live) return;
-      if (surface.querySelector('.bg-scene')) return;
-      playEntry(surface, level, function () { ctx.nav.go(target); });
+    var intro = !!sc.intro;
+    function explain(variant, then) {
+      if (surface.querySelector('.bg-scrim')) return;
+      BG.gameExplanation({ S: S, host: surface, variant: variant, still: !ctx.nav.live, onClose: then });
     }
+    function first(then) { return function () { if (!ctx.nav.live || surface.querySelector('.bg-scene')) return; if (!intro) { then(); return; } intro = false; explain('start', then); }; }
     var playTarget = 'game.level-' + L + (lv.attempt ? '-resumed' : '');
     if (known.indexOf(playTarget) < 0) playTarget = 'game.level-' + L;
-    var jmap = BG.journeyMap({ world: world, level: L, gardenDone: allDone, journeyDone: ended, S: S, elementId: 'element.home.journey-map', interactionId: 'interaction.home.journey-map',
-      expected: ended ? 'navigate journey.end: ten sam ekran końca podróży co po poziomie 80' : 'navigate journey.level-map: mapa podróży (ukończone miejsca z kwiatami oceny, ogrodnik przy bieżącym, mgła dalej; „Graj · Poziom n”)',
-      onClick: function () { ctx.nav.go(ended ? 'journey.end' : allDone ? 'journey.level-map-complete' : 'journey.level-map'); } });
-    screen.append(h('div', { 'class': 'bg-home-top has-jmap' },
-      BG.wordmark({ elementId: 'element.home.wordmark', S: S, style: wide ? { '--wm-fs': '48px', '--mark': '60px' } : null }), jmap));
+    function goPlay() { if (L === 1 && !lv.attempt) { playRide(surface, 1, function () {}).then(function (el) { if (!el) return; playEntry(surface, 1, function () { ctx.nav.go(playTarget); }); dropRide(el, 500); }); return; } playEntry(surface, L, function () { ctx.nav.go(playTarget); }); }
+    function goRandom() { try { sessionStorage.removeItem('bloomgrid.prototype.random'); } catch (_) {} ctx.nav.go(rndTarget); }
+    var mapTarget = ended ? 'journey.end' : allDone ? 'journey.level-map-complete' : 'journey.level-map';
+    var picture = BG.homePicture({ elementId: 'element.home.picture' }), name = BG.wordmark({ elementId: 'element.home.wordmark', S: S });
+    var bar = h('div', { 'class': 'bg-home-bar' },
+      h('div', { 'class': 'bg-home-tools' },
+        BG.iconButton({ elementId: 'element.home.map', variant: 'map', label: S.home_map, interactionId: 'interaction.home.map', action: 'tap', expected: ended ? 'navigate journey.end: ten sam ekran końca podróży co po poziomie 80' : 'navigate journey.level-map: mapa ogrodów', onClick: function () { ctx.nav.go(mapTarget); } }),
+        BG.iconButton({ elementId: 'element.home.help', variant: 'help', label: S.home_help, interactionId: 'interaction.home.help', action: 'tap', expected: 'otwiera objaśnienie gry (element.home.explanation) z przyciskiem „' + S.explain_back + '”', onClick: function () { if (ctx.nav.live) explain('help'); } })),
+      h('div', { 'class': 'bg-home-sound' }, soundToggles(ctx, 'home')));
     var actions = h('div', { 'class': 'bg-home-actions' });
     if (sc.notice === 'read-error') { actions.classList.add('is-tight'); actions.append(BG.alert({ variant: 'read-error', S: S, elementId: 'element.home.read-error' })); }
     if (sc.notice === 'game-code-error') { actions.classList.add('is-tight'); actions.append(BG.alert({ variant: 'game-code-error', S: S, elementId: 'element.home.game-code-error' })); }
     if (!allDone) actions.append(BG.menuButton({ elementId: 'element.home.play', variant: 'primary', icon: lv.attempt ? 'resume' : 'play', label: S.home_play,
       meta: BG.fmt(lv.attempt ? S.meta_play_saved : S.meta_play, { n: L }),
-      interactionId: 'interaction.home.play', action: 'tap', expected: 'wejście do poziomu ' + L + ' (element.game.level-entry), potem ' + (lv.attempt ? 'zapisana próba poziomu (game.level-' + L + '-resumed)' : 'karta celu poziomu ' + L + ' (element.game.level-goal-card)'), onClick: function () { enter(L, playTarget); } }));
+      interactionId: 'interaction.home.play', action: 'tap', expected: (intro ? 'pierwszy raz: objaśnienie gry (element.home.explanation), potem ' : '') + 'wejście do poziomu ' + L + ' (element.game.level-entry), potem ' + (lv.attempt ? 'zapisana próba poziomu (game.level-' + L + '-resumed)' : 'karta celu poziomu ' + L + ' (element.game.level-goal-card)'), onClick: first(goPlay) }));
     var rnd = sc.random || { revived: 0 }, revived = rnd.revived ? BG.fmt(S.revived_n, { n: BG.num(rnd.revived, loc) }) : null, rndTarget = rnd.attempt ? 'game.random-resumed' : 'game.random-start';
     actions.append(BG.menuButton({ elementId: 'element.home.random-garden', variant: allDone ? 'primary' : 'secondary', icon: rnd.attempt ? 'resume' : 'play', label: S.home_random,
       meta: rnd.attempt ? revived ? [h('span', { 'class': 'bg-menu-btn-meta-part' }, S.continue), h('span', { 'class': 'bg-menu-btn-meta-sep' }, ' · '), h('span', { 'class': 'bg-menu-btn-meta-part' }, revived)] : S.continue : revived || S.meta_random,
-      interactionId: 'interaction.home.random-garden', action: 'tap', expected: rnd.attempt ? 'navigate game.random-resumed: zapisana próba losowego ogrodu' : 'navigate game.random-start: karta celu następnego ogrodu z listy gracza (bez sceny podróży)',
-      onClick: function () { try { sessionStorage.removeItem('bloomgrid.prototype.random'); } catch (_) {} ctx.nav.go(rndTarget); } }));
-    screen.append(wide ? h('div', { 'class': 'bg-home-mid' }, actions) : actions);
-    screen.append(h('div', { 'class': 'bg-home-sound' }, soundToggles(ctx, 'home')));
-    ctx.root.append(screen);
-    /* r9.9.4: komunikat błędu odczytu w jednym wierszu — czcionka maleje od 14 px co 0,5 px (najmniej 11,5 px), aż tekst mieści się w komunikacie. */
+      interactionId: 'interaction.home.random-garden', action: 'tap', expected: (intro ? 'pierwszy raz: objaśnienie gry (element.home.explanation), potem ' : '') + (rnd.attempt ? 'navigate game.random-resumed: zapisana próba losowego ogrodu' : 'navigate game.random-start: karta celu następnego ogrodu z listy gracza (bez sceny podróży)'),
+      onClick: first(goRandom) }));
+    screen.append(bar, name, actions);
+    ctx.root.append(picture, screen);
+    /* r9.9.4, r9.9.13: komunikat nad przyciskami — czcionka maleje od 14 px co 0,5 px (najmniej 11,5 px), aż tekst mieści się w komunikacie; komunikat kodu gry
+       ma dwa wiersze; gdy przy 11,5 px nadal się nie mieści (320 px), traci prawy margines symetrii ikony (is-snug). */
     var alertText = actions.querySelector('.bg-alert-text');
-    /* r9.9.13: komunikat kodu gry (dwa zdania, dwa wiersze) — w telefonie w poziomie oba zdania w jednym wierszu (menu ≥ 64 px od góry, Reprezentant „r9.9.13 ODBIÓR”);
-       gdy przy 11,5 px wiersz nadal się nie mieści (320 px), tekst traci prawy margines symetrii ikony (is-snug). */
-    var fitAlert = function () { if (!alertText) return; var box = alertText.parentNode;
-      if (box.getAttribute('data-variant') === 'game-code-error') { box.classList.toggle('is-one-line', !!box.closest('.bg-land')); box.classList.remove('is-snug'); }
+    function fitAlert() { if (!alertText) return; var box = alertText.parentNode;
+      box.classList.remove('is-snug');
       alertText.style.fontSize = ''; var fs = parseFloat(getComputedStyle(alertText).fontSize);
       while (alertText.scrollWidth > alertText.clientWidth && fs > 11.5) { fs -= 0.5; alertText.style.fontSize = fs + 'px'; }
-      if (alertText.scrollWidth > alertText.clientWidth && box.getAttribute('data-variant') === 'game-code-error') box.classList.add('is-snug'); };
-    /* r10.7 (Reprezentant Q-LW-1, 2026-12-21): w układzie szerokim, gdy ekran startowy nie mieści się w oknie, jak na telefonie — najpierw
-       maleją odstępy u góry (odstęp znaku 40 → 16 px, potem margines ekranu 32 → 16 px), potem karta mapy podróży razem z obrazkiem w jego proporcji (szerokość z wysokości, obrazek ≥ 240 px);
-       przyciski menu bez zmian; poniżej tego minimum ekran się przewija; odstęp karta – menu ≥ 12 px i ≥ 16 px pod menu (Q-LW-2). */
-    var fitWideHome = function () {
-      if (!wide) return; var top = screen.querySelector('.bg-home-top'), view = jmap.querySelector('.bg-jmap-view');
-      top.style.marginTop = ''; jmap.style.maxWidth = ''; screen.style.paddingTop = ''; screen.classList.remove('is-fit');
-      /* Q-LW-2: odstęp karta mapy – menu nie mniejszy niż między przyciskami (12 px), pod ostatnim przyciskiem co najmniej 16 px. */
-      var over = function () { return actions.getBoundingClientRect().bottom + 16 - screen.parentNode.getBoundingClientRect().bottom; };
-      if (over() <= 0 && actions.getBoundingClientRect().top - jmap.getBoundingClientRect().bottom >= 12) return;
-      screen.classList.add('is-fit'); var o = over(); if (o <= 0) return;
-      var cut = Math.min(o, 24); top.style.marginTop = (40 - cut) + 'px'; o -= cut; if (o <= 0) return;
-      cut = Math.min(o, 16); screen.style.paddingTop = (32 - cut) + 'px'; o -= cut; if (o <= 0) return;
-      var vh = Math.max(240, view.getBoundingClientRect().height - o); jmap.style.maxWidth = Math.floor(vh * 1376 / 768) + 'px'; };
-    return { layout: function () { fitWideHome(); fitAlert(); jmap.layout(); }, images: [jmap.pos.land.map.img] };
+      if (alertText.scrollWidth > alertText.clientWidth) box.classList.add('is-snug'); }
+    /* r17: nazwa możliwie duża w wolnym miejscu, potem kadr obrazu z tego, co zostało. Pion: nazwa ma szerokość ekranu, ale zostawia wysokość postaci;
+       poziomo: kolumna menu kończy się 16 px przed ślimakiem. */
+    function place() {
+      var box = screen.getBoundingClientRect(), k = box.width / W || 1, rel = function (el, e) { return (el.getBoundingClientRect()[e] - box.top) / k; };
+      var pad = wide ? 32 : 16, crop = BG.homeCrop({ w: W, h: H, top: 0, bottom: H }), col = side ? Math.min(wide ? 560 : 400, crop.subject.left - 2 * pad) : W;
+      screen.style.setProperty('--home-col', Math.floor(col) + 'px');
+      fitAlert();
+      var top = rel(bar, 'bottom') + (H < 600 ? 4 : 14), bottom = rel(actions, 'top');
+      var s = BG.HOME_PICTURE.portrait, r = s.h / s.w, need = side ? 0 : Math.max(W, (H - bottom + 6) / ((1 - s.subject[3]) * r)) * (s.subject[3] - s.subject[1]) * r, room = bottom - top - need - (side ? 14 : 12);
+      var fs = side ? wide ? 76 : 48 : Math.min(W * 0.136, 84);
+      do { name.style.fontSize = fs + 'px'; fs -= 1; } while (fs > 20 && (name.scrollWidth > name.clientWidth || name.offsetHeight > Math.min(2.3 * fs + 2.3, Math.max(room, 40)))); /* zawsze najwyżej dwa wiersze */
+      name.style.top = side ? '' : top + 'px';
+      picture.place({ w: W, h: H, top: side ? (wide ? 96 : 8) : top + name.offsetHeight + 6, bottom: side ? H - 8 : bottom - 6 });
+    }
+    return { layout: place, images: [BG.HOME_PICTURE[side ? 'landscape' : 'portrait'].src],
+      start: sc.explain ? function () { explain(sc.explain, sc.explain === 'start' ? goPlay : null); } : null, still: sc.explain ? function () { explain(sc.explain); } : null };
   }
 
   /* screen.level-map (r9, Q-N4-9; r9.7, Q-N4-36): mapa poziomów do oglądania podróży — nagłówek z powrotem do ekranu startowego, mapa
@@ -699,7 +718,10 @@
           frames.forEach(function (f) { f.style.visibility = f === fr ? 'visible' : 'hidden'; });
           if (!w) return finish();
           scene.setAttribute('data-step', String(s.step)); scene.setAttribute('data-garden', s.garden);
-          w.__ogScene(s.step).then(function () { if (++i < frames.length) run(); else finish(); });
+          /* r18: po napisie „Kraina ukończona” (chwila PAN dawnego przejścia w bok) zaczyna się podróż ślimakiem, potem wejście do ogrodu. */
+          var end = w.__ogScene(s.step);
+          if (s.cross) { end = end.then(function () { return playRide(scene, lv.n, function () { ctx.nav.go(homeState); }); }).then(function (el) { if (!el) return new Promise(function () {}); dropRide(el, 0); }); }
+          end.then(function () { if (++i < frames.length) run(); else finish(); });
         });
       })();
       function finish() {
@@ -855,6 +877,13 @@
     if (sc.entry) {
       if (ctx.nav.live) { scene = playEntry(surface, LVN, function () { scene = null; }); }
       else { var pe0 = posOf(LVN); pending.push(stillScene(surface, 'element.game.level-entry', 'entry', { garden: pe0.garden.id, step: pe0.step }, 'tail', BG.fmt(S.scene_entry_sr, { n: LVN, garden: BG.gardenName(S, pe0.garden) }))); }
+    }
+    if (sc.ride) { /* r18: capture — klatka sceny podróży (chwila z marks), user_preview — cała scena */
+      exit.style.visibility = 'hidden'; exit.removeAttribute('data-element-id'); var rd = ride(sc.ride.level, function () { ctx.nav.go(homeState); }); surface.append(rd.el); scene = rd.el;
+      pending.push(Promise.all(rd.images.map(function (src) { var m = new Image(); m.src = src; return m.decode(); })));
+      window.__ride = rd;
+      rd.at(ctx.nav.live ? 0 : rd.marks[sc.ride.mark] + (sc.ride.plus || 0));
+      if (ctx.nav.live) startFn = function () { rd.play().then(function (done) { if (done) ctx.nav.go('game.level-entry'); }); };
     }
     if (sc.scene && !ctx.nav.live) {
       var nL = LVN + 1, list0 = scenesFor(nL), pn0 = posOf(nL);

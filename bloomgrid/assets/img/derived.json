@@ -380,36 +380,6 @@
    "key": true,
    "q": 90
   },
-  "bg-blossom-wall-desktop.webp": {
-   "source": "bg-blossom-wall-desktop",
-   "rect": [
-    0,
-    0,
-    1376,
-    768
-   ],
-   "size": [
-    1376,
-    768
-   ],
-   "key": false,
-   "q": 90
-  },
-  "bg-blossom-wall-phone.webp": {
-   "source": "bg-blossom-wall-phone",
-   "rect": [
-    0,
-    0,
-    768,
-    1376
-   ],
-   "size": [
-    768,
-    1376
-   ],
-   "key": false,
-   "q": 90
-  },
   "bg-lily-pond-desktop.webp": {
    "source": "bg-lily-pond-desktop-v2",
    "rect": [
@@ -1022,6 +992,33 @@
     384
    ],
    "key": true,
+   "q": 88
+  },
+  "bg-home-phone.webp": {
+   "source": "bg-home-phone",
+   "note": "Cały obraz 1536×2752, nad nim 660 px nieba z rozciągniętego górnego pasa 120 px (rozmycie 8 px), razem 1536×3412.",
+   "size": [
+    1080,
+    2399
+   ],
+   "q": 70
+  },
+  "bg-home-wide.webp": {
+   "source": "bg-home-wide",
+   "note": "Cały obraz 2752×1536, z lewej 390 px łąki i nieba jako odbicie lewego pasa, razem 3142×1536.",
+   "size": [
+    2200,
+    1075
+   ],
+   "q": 62
+  },
+  "icon-map.webp": {
+   "source": "assets/lands/map-spring-meadow-v8.webp",
+   "note": "Złożona mapa: wycinek mapy wiosny w kształcie trzech skrzydeł, na nim trasa i znacznik (rysunek wektorowy).",
+   "size": [
+    144,
+    144
+   ],
    "q": 88
   }
  },

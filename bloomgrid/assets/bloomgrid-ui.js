@@ -67,12 +67,10 @@
     return w;
   };
   /* r3 (Q105): wszystkie obrazy ładowane na starcie, przed gotowością renderu; potem gra działa bez sieci. */
-  /* Tło ekranu startowego (R-5.4); próba ma tło ogrodu podróży. */
-  BG.BACKGROUNDS = ['blossom-wall'];
-  BG.HOME_BACKGROUND = 'blossom-wall';
+  /* r17: tło ekranu startowego to component.home-picture; próba ma tło ogrodu podróży. */
   /* r8: krąg 6 motywów poziomów (r6–r7.1, BG.CIRCLE, BG.motifOf) usunięty — próba ma tło ogrodu podróży (BG.gardenBackdrop). */
-  BG.assets = ['assets/bloomgrid-mark.svg', 'assets/lands/gardener-walk.webp', 'assets/lands/gardener-turn.webp', 'assets/img/board-frame.webp', 'assets/img/cell-empty.webp', 'assets/img/slot.webp', 'assets/img/card.webp',
-    'assets/img/btn-primary.webp', 'assets/img/btn-secondary.webp', 'assets/img/icon-home.webp', 'assets/img/badge-combo.webp', 'assets/img/badge-coin.webp',
+  BG.assets = ['assets/lands/gardener-walk.webp', 'assets/lands/gardener-turn.webp', 'assets/img/board-frame.webp', 'assets/img/cell-empty.webp', 'assets/img/slot.webp', 'assets/img/card.webp',
+    'assets/img/btn-primary.webp', 'assets/img/btn-secondary.webp', 'assets/img/icon-home.webp', 'assets/img/icon-map.webp', 'assets/img/badge-combo.webp', 'assets/img/badge-coin.webp',
     /* r7.3 (Q355, Q358): kwiatek Podlewania w 3 stopniach (0 kropelek kiełek, 1 pąk, 2 kwiat); listki, mały złoty kwiat i zwiędła roślina usunięte. */
     'assets/img/plant-1.webp', 'assets/img/plant-3.webp', 'assets/img/plant-4.webp',
     'assets/img/plant-pot.webp', 'assets/img/plant-stage-1.webp', 'assets/img/plant-stage-2.webp', 'assets/img/plant-stage-3.webp', 'assets/img/plant-stage-4.webp',
@@ -80,9 +78,7 @@
        oryginałów, 352×384). */
     'assets/img/plant-3-big.webp', 'assets/img/plant-4-big.webp', 'assets/img/plant-5-big.webp']
     .concat(['poppy', 'sun', 'leaf', 'drop', 'berry'].reduce(function (a, c) { return a.concat(['assets/img/petal-' + c + '.webp', 'assets/img/flower-' + c + '.webp', 'assets/img/flower-' + c + '-s.webp', 'assets/img/plant-' + c + '.webp', 'assets/img/plant-' + c + '-s.webp']); }, []).concat(['assets/img/seedling-tray-icon.webp', 'assets/img/seedling-tray-icon-s.webp']))
-    /* r8: tła z kręgu motywów tylko dla ekranu startowego (BG.BACKGROUNDS); próba ma tło ogrodu (component.garden-backdrop).
-       Kwiaty i sadzonki krain 2–4 (r10.3); kafle tile-* nie są wczytywane od r10.5 (Q-N4-62). */
-    .concat(BG.BACKGROUNDS.reduce(function (a, b) { return a.concat(['assets/img/bg-' + b + '-phone.webp', 'assets/img/bg-' + b + '-desktop.webp']); }, []))
+    /* Kwiaty i sadzonki krain 2–4 (r10.3); kafle tile-* nie są wczytywane od r10.5 (Q-N4-62). */
     .concat(['summer-rose', 'summer-lily', 'summer-chamomile', 'summer-lavender', 'summer-hydrangea', 'autumn-dahlia', 'autumn-chrysanthemum', 'autumn-rudbeckia', 'autumn-aster', 'autumn-anemone', 'winter-poinsettia', 'winter-snowdrop', 'winter-hellebore', 'winter-crocus', 'winter-jasmine'].reduce(function (a, t) { return a.concat(['assets/img/flower-' + t + '.webp', 'assets/img/flower-' + t + '-s.webp', 'assets/img/plant-' + t + '.webp', 'assets/img/plant-' + t + '-s.webp']); }, [])); /* r10.3: sadzonki krain */
   BG.preload = function () {
     return Promise.all(BG.assets.map(function (src) { var i = new Image(); i.src = src; return i.decode().catch(function () {}); }));
@@ -688,11 +684,12 @@
   };
 
   /* component.icon-button */
+  /* r17: warianty map („Mapa ogrodów”, malowana złożona mapa icon-map.webp) i help („Jak grać”, znak „?”) — okrągłe, w oprawie przełączników dźwięku. */
   /* r8: wariant pause — pomarańczowa pigułka z ikoną i widocznym napisem (o.text), inna niż przełączniki dźwięku. */
   /* r8.6 (Q549, Q559, Q563): stan nieaktywny tylko w wariancie pause — o.disabled albo BG.iconButtonDisabled(el, on): atrybuty disabled
      i aria-disabled="true", wygląd jak Konewka przy zapasie 0 (szary, 55%), bez hover i pressed; stuknięcie nic nie robi i nie gra efektu. */
   BG.iconButton = function (o) {
-    var b = h('button', merge({ type: 'button', 'class': 'bg-icon-btn' + (o.variant === 'pause' ? ' bg-pause-btn' : ''), 'data-component-id': 'component.icon-button', 'data-variant': o.variant || 'home', 'data-element-id': o.elementId, 'aria-label': o.text ? null : o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), BG.icon(o.icon || 'home'), o.text ? h('span', {}, o.text) : null);
+    var b = h('button', merge({ type: 'button', 'class': 'bg-icon-btn' + (o.variant === 'pause' ? ' bg-pause-btn' : o.variant === 'map' || o.variant === 'help' ? ' bg-round-btn' : ''), 'data-component-id': 'component.icon-button', 'data-variant': o.variant || 'home', 'data-element-id': o.elementId, 'aria-label': o.text ? null : o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), o.variant === 'map' ? h('img', { src: 'assets/img/icon-map.webp', alt: '', draggable: 'false' }) : o.variant === 'help' ? h('span', { 'class': 'bg-round-q', 'aria-hidden': 'true' }, '?') : BG.icon(o.icon || 'home'), o.text ? h('span', {}, o.text) : null);
     if (o.disabled) BG.iconButtonDisabled(b, true);
     return b;
   };
@@ -819,16 +816,37 @@
   BG.button = function (o) {
     return h('button', merge({ type: 'button', 'class': 'bg-btn', 'data-component-id': 'component.button', 'data-element-id': o.elementId, 'data-variant': o.variant || 'primary', 'data-demo': o.demo, onclick: o.onClick }, ia(o)), o.label);
   };
-  /* component.wordmark */
+  /* component.wordmark (r17): nazwa gry jako malowany napis wprost na niebie obrazu ekranu startowego — bez tabliczki, znaku i hasła; dwa wyrównane wiersze. */
   BG.wordmark = function (o) {
-    return h('div', { 'class': 'bg-wordmark', 'data-component-id': 'component.wordmark', 'data-element-id': o.elementId, style: o.style || null },
-      h('div', { 'class': 'bg-wordmark-row' }, h('img', { src: 'assets/bloomgrid-mark.svg', alt: '', draggable: 'false' }), h('h1', { 'class': 'bg-wordmark-name', style: { margin: 0 } }, o.S.app_name)),
-      o.tagline === false ? null : h('span', { 'class': 'bg-wordmark-tag' }, o.S.tagline));
+    return h('h1', { 'class': 'bg-wordmark', 'data-component-id': 'component.wordmark', 'data-element-id': o.elementId, 'data-text': o.S.app_name, style: o.style || null }, o.S.app_name);
+  };
+  /* component.home-picture (r17): malowany obraz ekranu startowego na całe okno. Kadr liczony z wolnego miejsca, żeby ślimak i ogrodnik byli
+     cali i niezasłonięci: pion (obraz pionowy) — między nazwą a przyciskami; poziomo (obraz szeroki) — przy prawej krawędzi, a menu w kolumnie po lewej.
+     BG.homeCrop({ w, h, top, bottom }) zwraca położenie i szerokość obrazu oraz prostokąt postaci (subject) w pikselach okna. */
+  BG.HOME_PICTURE = {
+    portrait: { src: 'assets/img/bg-home-phone.webp', w: 1080, h: 2399, subject: [0.09, 0.4474, 0.92, 0.7717] },
+    landscape: { src: 'assets/img/bg-home-wide.webp', w: 2200, h: 1075, subject: [0.597, 0.158, 0.996, 0.886] }
+  };
+  BG.homeCrop = function (o) {
+    var land = o.w > o.h, p = land ? BG.HOME_PICTURE.landscape : BG.HOME_PICTURE.portrait, s = p.subject, r = p.h / p.w;
+    var w = Math.max(o.w, o.h / r); /* obraz zawsze przykrywa całe okno */
+    if (!land) w = Math.max(w, (o.h - o.bottom) / ((1 - s[3]) * r)); /* pion: dół obrazu przy dole okna, a koła nad przyciskami */
+    if (!land) w = Math.max(w, Math.min((o.w - 16) / (s[2] - s[0]), (o.bottom - o.top) / ((s[3] - s[1]) * r)));
+    var ih = w * r, x = land ? o.w - w : Math.min(0, Math.max(o.w - w, o.w / 2 - w * (s[0] + s[2]) / 2));
+    var y = Math.min(0, Math.max(o.h - ih, (o.top + o.bottom) / 2 - ih * (s[1] + s[3]) / 2));
+    return { picture: p, x: x, y: y, w: w, h: ih, subject: { left: x + w * s[0], top: y + ih * s[1], right: x + w * s[2], bottom: y + ih * s[3] } };
+  };
+  BG.homePicture = function (o) {
+    var el = h('div', { 'class': 'bg-home-picture', 'data-component-id': 'component.home-picture', 'data-element-id': o.elementId, 'aria-hidden': 'true' });
+    el.place = function (box) { var c = BG.homeCrop(box);
+      el.style.backgroundImage = 'url(' + c.picture.src + ')'; el.style.backgroundSize = c.w.toFixed(1) + 'px ' + c.h.toFixed(1) + 'px'; el.style.backgroundPosition = c.x.toFixed(1) + 'px ' + c.y.toFixed(1) + 'px';
+      el.setAttribute('data-subject', [c.subject.left, c.subject.top, c.subject.right, c.subject.bottom].map(Math.round).join(' ')); return c; };
+    return el;
   };
   /* r8.5 (Q544): component.dialog (potwierdzenie końca podejścia wyzwania dnia, element.game.confirm) usunięty — wyjście z wyzwania dnia
      wraca na ekran startowy bez pytania, podejście zapisane (r8.1). */
   /* component.alert — komunikaty błędów: save-error (R-4.5), read-error (R-4.6), game-code-error (R-5.1, BLG-128), crash (R-5.3) */
-  /* r9.9.13 (Reprezentant „r9.9.13 ODBIÓR”): komunikat z dwóch zdań łamie się na granicy zdań — każde zdanie w osobnym wierszu (span.bg-alert-line), w niskim oknie oba w jednym wierszu (is-one-line). */
+  /* r9.9.13 (Reprezentant „r9.9.13 ODBIÓR”): komunikat z dwóch zdań łamie się na granicy zdań — każde zdanie w osobnym wierszu (span.bg-alert-line). */
   BG.sentenceLines = function (text) {
     var i = text.indexOf('. ');
     if (i < 0) return text;
@@ -1378,75 +1396,6 @@
     var el = h('div', { 'class': 'bg-gardener' + (o.cls ? ' ' + o.cls : ''), 'data-component-id': 'component.gardener', 'data-variant': o.frame != null ? 'still' : 'scene' },
       h('div', { 'class': 'bg-gardener-shadow' }), h('div', { 'class': 'body', role: o.label === false ? null : 'img', 'aria-label': o.label === false ? null : (o.label || 'ogrodnik') }, spr, pose));
     if (o.frame != null) { spr.style.opacity = '0'; pose.style.opacity = '1'; pose.style.backgroundPosition = (o.frame * 100 / 3).toFixed(3) + '% 0'; }
-    return el;
-  };
-
-  /* component.journey-map (r8; szkic mapy podróży 2026-11-28): ekran startowy — kraina, w której gracz jest, z jej mapy; ogrody przebyte (złoty znak
-     z kwiatem), bieżący (pulsujący znak, ogrodnik na postoju — component.gardener), przyszłe pod mgłą krainy (component.place-fog land, te same
-     obłoki co w scenach) ze znakiem „?”. Pozycja z najwyższego osiągniętego poziomu (levels.current). Pod mapą nazwa krainy
-     i 4 kółka krain (r9.9.2: bez wiersza ogrodu i kropek — mapa pokazuje całą krainę, Reprezentant 2026-12-14). Stuknięcie mapy = mapa poziomów. */
-  BG.journeyMap = function (o) {
-    var S = o.S, pos = BG.journeyPos(o.world, o.level), land = pos.land, W = 1376, H = 768;
-    var nG = o.world.lands.reduce(function (a, l) { return a + l.gardens.length; }, 0);
-    var el = h('button', { type: 'button', 'class': 'bg-jmap', 'data-element-id': o.elementId, 'data-component-id': 'component.journey-map', 'data-land': land.id, 'data-garden': pos.garden.id, 'data-level': String(o.level),
-      'data-interaction-id': o.interactionId || null, 'data-action': o.interactionId ? 'tap' : null, 'data-expected-effect': o.expected || null,
-      'aria-label': BG.fmt(S.journey_sr, { land: BG.landTitle(S, land) }) });
-    var view = h('div', { 'class': 'bg-jmap-view' });
-    var map = h('div', { 'class': 'bg-jmap-world', style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + land.map.img + ')' } });
-    land.gardens.forEach(function (g, k) {
-      var state = k < pos.gardenIndex || o.journeyDone ? 'done' : k === pos.gardenIndex ? 'current' : 'future';
-      if (state === 'future') (g.fog || []).forEach(function (b) { map.append(BG.fog(b, 'land')); });
-      var mk = h('span', { 'class': 'bg-jmap-mark is-' + state, style: { left: g.at[0] + 'px', top: g.at[1] + 'px' } });
-      if (state === 'done') mk.append(h('img', { src: 'assets/img/petal-' + ['poppy', 'sun', 'berry', 'drop'][k % 4] + '.webp', alt: '' }));
-      if (state === 'future') mk.append(h('span', { 'class': 'bg-jmap-q' }, '?'));
-      if (state === 'current') mk.append(h('span', { 'class': 'bg-jmap-ring' }));
-      map.append(mk);
-    });
-    (land.decorFog || []).forEach(function (b) { map.append(BG.fog(b, 'land')); });
-    map.append(h('span', { 'class': 'bg-jmap-gardener', style: { left: pos.garden.stop[0] + 'px', top: pos.garden.stop[1] + 'px' } }, BG.gardener({ frame: 3, label: false })));
-    view.append(map);
-    var lands = h('span', { 'class': 'bg-jmap-lands', 'aria-hidden': 'true' }, o.world.lands.map(function (l, k) {
-      return h('span', { 'class': 'bg-jmap-land is-' + l.id + (k < pos.landIndex || o.journeyDone ? ' is-done' : k === pos.landIndex ? ' is-current' : ''), title: BG.landName(S, l) }); }));
-    var info = h('span', { 'class': 'bg-jmap-info' },
-      h('span', { 'class': 'bg-jmap-l1' }, h('span', { 'class': 'bg-jmap-land-name', 'data-element-id': o.elementId + '.land' }, BG.landTitle(S, land)), lands));
-    var head = h('span', { 'class': 'bg-jmap-head', 'data-element-id': o.elementId + '.head' }, BG.fmt(S.journey_head, { l: o.world.lands.length, g: nG }));
-    el.append(head, view, info);
-    /* Kadr: cała mapa krainy (widok ma jej proporcje), znaczniki i ogrodnik w stałym rozmiarze ekranowym (--inv). */
-    el.layout = function () {
-      /* r9.9.4 (Reprezentant 2026-12-15, „BLG-138 progi S-2”): w oknie pionowym, w którym karta z nagłówkiem byłaby niższa niż 119 px,
-         albo okno mapy niższe niż 60 px, karta nie ma zielonego nagłówka — wysokość idzie na okno mapy (ogrodnik i znak ogrodu w kadrze); w poziomie nagłówka nie ma zawsze. */
-      el.classList.remove('is-compact');
-      if (!el.closest('.bg-land') && (el.getBoundingClientRect().height < 119 || view.getBoundingClientRect().height < 60)) el.classList.add('is-compact');
-      /* r8.7.4 (BLG-85, Reprezentant produktu 2026-12-07): o formie nazwy decyduje szerokość karty, nie kraina — gdy najdłuższy tytuł krainy
-         w tym języku nie mieści się obok kropek krain nawet przy 13 px (karta 300 px w poziomie, 328 px na mobile-compact), karta pokazuje
-         krótką nazwę (strings.lands) w każdej krainie, żeby kropki zostały w karcie, a forma nazwy była ta sama. */
-      var landEl = el.querySelector('.bg-jmap-land-name');
-      var short = o.world.lands.some(function (l) { landEl.textContent = BG.landTitle(S, l); return !BG.fitLine(landEl, 13); });
-      landEl.textContent = short ? BG.landName(S, land) : BG.landTitle(S, land); BG.fitLine(landEl, 13);
-      var vw = view.clientWidth, vh = view.clientHeight; if (!vw) return;
-      var k = Math.max(vw / W, vh / H);
-      /* r9.9.4 („r9.9.4 po zwrocie”): gdy kadr wymagałby pomniejszenia ogrodnika, karta pionowa najpierw traci nagłówek; ogrodnik maleje
-         dopiero, gdy bez nagłówka nadal się nie mieści. */
-      if (!el.classList.contains('is-compact') && !el.closest('.bg-land')
-          && vh - 6 - Math.max(4, (pos.garden.at[1] - pos.garden.stop[1]) * k + 15) < 92 * 0.85) {
-        el.classList.add('is-compact'); vw = view.clientWidth; vh = view.clientHeight; k = Math.max(vw / W, vh / H);
-      }
-      /* r9.9.4 (Reprezentant 2026-12-15, „r9.9.4 ODBIÓR”): kadr obejmuje prostokąt całej postaci ogrodnika (92 × 38 px klatki w skali gs,
-         stopy na postoju) i znaku bieżącego ogrodu (±15 px), nie środek między nimi; w niskim pasie ogrodnik maleje, aż prostokąt od kapelusza do znaku ogrodu mieści się w oknie (z 3 px marginesu). */
-      var sx = pos.garden.stop[0] * k, sy = pos.garden.stop[1] * k, ax = pos.garden.at[0] * k, ay = pos.garden.at[1] * k;
-      var below = Math.max(4, ay - sy + 15);
-      /* r14: ogród przy górnej krawędzi mapy — kadr nie wychodzi ponad mapę, więc ogrodnik maleje, aż cała postać mieści się między krawędzią a postojem. */
-      var gs = Math.max(0.36, Math.min(0.85, Math.max(0.4, (vh - 6 - below) / 92), (sy - 2) / 92)); el.style.setProperty('--gs', String(gs));
-      var bx0 = Math.min(sx - 19 * gs, ax - 15), bx1 = Math.max(sx + 19 * gs, ax + 15);
-      var by0 = Math.min(sy - 92 * gs, ay - 15), by1 = Math.max(sy + 4, ay + 15);
-      if (by1 - by0 > vh) { by0 = sy - 92 * gs; by1 = sy + 4; }
-      if (bx1 - bx0 > vw) { bx0 = sx - 19 * gs; bx1 = sx + 19 * gs; }
-      var x = Math.min(0, Math.max(vw - W * k, vw / 2 - (bx0 + bx1) / 2)), y = Math.min(0, Math.max(vh - H * k, vh / 2 - (by0 + by1) / 2));
-      map.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')';
-      map.style.setProperty('--inv', String(1 / k));
-    };
-    if (o.onClick) el.addEventListener('click', o.onClick);
-    el.pos = pos;
     return el;
   };
 

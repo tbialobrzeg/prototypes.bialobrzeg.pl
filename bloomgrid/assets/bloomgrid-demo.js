@@ -37,10 +37,11 @@
   };
   /* crop — rzędy pokazane w klatkach „Przed” i „Po” (ograniczenie ruchu): tylko tam, gdzie działa zasada, więc kwiaty są duże. */
   /* Mała plansza: component.board przycięta do kształtu; idx(r, c) — indeks pola na planszy 8×8. */
-  function miniBoard(d, S, cell, crop, name) {
+  function miniBoard(d, S, cell, crop, name, base) {
+    base = base || 'element.game.rule-demo.';
     var top = crop ? crop[0] : 0, last = crop ? crop[1] : d.rows.length - 1, high = last - top + 1;
     var n = d.rows.length, gap = 3, geo = { cell: cell, gap: gap, pad: 6, boardW: 8 * cell + 9 * gap + 12 };
-    var board = BG.board({ geo: geo, S: S, elementPrefix: 'element.game.rule-demo.' + (name ? name + '.' : ''), elementId: 'element.game.rule-demo.' + (name || 'board') });
+    var board = BG.board({ geo: geo, S: S, elementPrefix: base + (name ? name + '.' : ''), elementId: base + (name || 'board') });
     var idx = function (r, c) { return (r + d.at[0]) * 8 + c + d.at[1]; }, start = [], i;
     for (i = 0; i < 64; i++) start.push('void');
     d.rows.forEach(function (row, r) { row.split('').forEach(function (ch, c) { start[idx(r, c)] = ch === 'x' || r < top || r > last ? 'void' : COL[ch] || null; }); });
@@ -51,8 +52,8 @@
     ['sun', 'globe', 'gil'].forEach(function (k) { if (d[k] !== undefined) rules.push({ kind: { sun: 'sunray', globe: 'globe', gil: 'bullfinch' }[k] }); });
     board.el.setAttribute('data-rules', rules.map(function (r) { return r.kind; }).join(' '));
     if (rules.some(function (r) { return r.kind === 'ring'; })) BG.ruleLayer(board, { rules: rules, board: ['........', '........', '........', '...xx...', '...xx...', '........', '........', '........'] });
-    if (d.hog !== undefined) BG.hedgehogMark(board, d.at[0] + d.hog, Math.round(cell * 1.1), 'element.game.rule-demo.' + (name ? name + '.' : '') + 'hedgehog'); /* ten sam Jeż co na planszy gry */
-    var pre = 'element.game.rule-demo.' + (name ? name + '.' : ''); /* r14: te same znaki co na planszy gry */
+    if (d.hog !== undefined) BG.hedgehogMark(board, d.at[0] + d.hog, Math.round(cell * 1.1), base + (name ? name + '.' : '') + 'hedgehog'); /* ten sam Jeż co na planszy gry */
+    var pre = base + (name ? name + '.' : ''); /* r14: te same znaki co na planszy gry */
     board.render(start, {});
     if (d.sun !== undefined) BG.sunrayMark(board, d.at[0] + d.sun, Math.round(cell * 1.1), pre + 'sunray');
     if (d.gil) BG.bullfinchMark(board, idx(d.gil[0], d.gil[1]), 0, pre + 'bullfinch');
@@ -64,6 +65,13 @@
     if (d.direction) for (i = 0; i < n; i++) box.append(h('span', { 'class': 'bg-current is-ice bg-demo-arrow', style: { left: m + i * pitch + cell / 2 + 'px', top: tall + 9 + 'px', '--a': '90deg', '--sz': '20px' } }));
     return { box: box, board: board, start: start, idx: idx, n: n, pitch: pitch, m: m, lid: lid, cell: cell };
   }
+
+  /* component.game-explanation (r17): objaśnienie całej gry — nie zasady poziomu. Ten sam silnik, plansza, ręka i rozkwit co w pokazach zasad: najpierw
+     zakwita rząd, potem kolumna, oba w różnych kolorach; numerowane kroki podświetlają się w rytm, pokaz trwa w pętli. Przyciski działają od razu. */
+  BG.GAME_DEMO = { crop: [0, 4], land: 'spring', at: [1, 1], rows: ['l.s..', '..p.d', '.d..s', 'p.lsd', 'b.d.l'], steps: [
+    { step: 0 }, { plant: [[3, 1], [4, 1]], color: 'l' }, { step: 1 }, { rest: 500 }, { clear: 3 }, { rest: 900 },
+    { step: 0 }, { plant: [[2, 2], [3, 2]], color: 'b' }, { step: 1 }, { rest: 500 }, { cross: [null, 2] }, { rest: 900 },
+    { step: 2 }, { rest: 3200 }] };
 
   /* r14: miejsce na kulę nad małą planszą. */
   BG.demoLid = function (cell) { return Math.max(28, Math.min(68, Math.round(cell * 1.5))); };
@@ -98,11 +106,12 @@
 
   /* o: { S, host, rule, cell, still, pose, pose — stała klatka początku pokazu (capture); land — kwiaty krainy poziomu (domyślnie kraina zasady); back — otwarty z karty albo pauzy; closeLabel (domyślnie „Graj”; „Dalej” przed następnym pokazem, „Wróć” z karty i z pauzy), onClose }. still — ograniczenie ruchu: dwie klatki „Przed” i „Po” z ostatnim podpisem zasady. */
   BG.ruleDemo = function (o) {
-    var d = BG.RULE_DEMOS[o.rule], land = o.land || d.land, S = o.S, T = S, timers = [], M = BG.MOTION, st, busy = 0;
+    var ex = !!o.explain, d = ex ? BG.GAME_DEMO : BG.RULE_DEMOS[o.rule], pid = ex ? 'element.home.explanation' : 'element.game.rule-demo', iid = pid.replace('element', 'interaction'), land = o.land || d.land, S = o.S, T = S, timers = [], M = BG.MOTION, st, busy = 0;
     var still = o.still || BG.fx.reduced(), cell = o.cell || size();
     /* Pole planszy pokazu: najwyżej 46 px (6 rzędów 40), mniej w niskim oknie i przy dwóch klatkach, żeby karta mieściła się bez przewijania. */
     function size() {
-      var n = d.rows.length, rows = still ? d.crop[1] - d.crop[0] + 1 : n, H = o.host.clientHeight || parseFloat(o.host.style.height), W = o.host.clientWidth || parseFloat(o.host.style.width) /* capture: ekran jeszcze poza dokumentem */, wide = !!o.host.closest('.bg-wide'), flat = W > H && !wide, max = (n > 5 ? 40 : 46) + (wide ? 8 : 0);
+      var n = d.rows.length, rows = still && !ex ? d.crop[1] - d.crop[0] + 1 : n, H = o.host.clientHeight || parseFloat(o.host.style.height), W = o.host.clientWidth || parseFloat(o.host.style.width) /* capture: ekran jeszcze poza dokumentem */, wide = !!o.host.closest('.bg-wide'), flat = W > H && !wide, max = (n > 5 ? 40 : 46) + (wide ? 8 : 0);
+      if (ex) return Math.max(18, Math.min(wide ? H < 760 ? 44 : 50 : 44, Math.floor(((flat ? H - 76 : H - (H < 600 ? W < 360 ? 376 : 354 : W < 380 ? 440 : 410)) - 53) / n), Math.floor(flat ? 34 : 60)));
       var extra = 35 + 3 * rows + (d.wheel ? 44 : 0) + (d.direction ? 24 : 0) + (d.globe ? 68 : 0) + (still && flat ? 26 : 0), high = flat ? H - 64 : H - (still ? (H < 600 ? 315 : wide ? 310 : 255) : 290);
       if (still && !flat) high = (high - (d.wheel ? 44 : 0) - 26) / 2 + (d.wheel ? 44 : 0); /* klatki jedna pod drugą */
       if (d.globe && still && !flat && H < 600) return 16; /* r14: niski telefon — dwie pełne plansze kuli stoją obok siebie (is-side) */
@@ -111,13 +120,19 @@
     }
     var caption = h('p', { 'class': 'bg-tut-caption', 'aria-live': 'polite', 'data-element-id': 'element.game.rule-demo.caption' });
     var stage = h('div', { 'class': 'bg-tut-stage bg-demo-stage', 'data-land': land });
-    var mini = miniBoard(d, S, cell, still ? d.crop : null), board = mini.board, hand = h('div', { 'class': 'bg-tut-hand bg-demo-hand', html: HAND }), held = h('div', { 'class': 'bg-demo-held' });
+    var mini = miniBoard(d, S, cell, still && !ex ? d.crop : null, null, pid + '.'), board = mini.board, hand = h('div', { 'class': 'bg-tut-hand bg-demo-hand', html: HAND }), held = h('div', { 'class': 'bg-demo-held' });
     var wheel = d.wheel ? h('div', { 'class': 'bg-demo-wheel', 'aria-hidden': 'true' }, ['poppy', 'sun', 'leaf', 'drop', 'berry', 'poppy'].map(function (c, i) { return [i ? h('i', {}) : null, h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': c })]; })) : null;
     var again = BG.button({ elementId: 'element.game.rule-demo.replay', variant: 'secondary', label: S.tut_again, interactionId: 'interaction.game.rule-demo.replay', action: 'tap', expected: 'odtwarza pokaz od początku', onClick: function () { run(); } });
     var play = BG.button({ elementId: 'element.game.rule-demo.play', variant: 'primary', label: o.closeLabel || S.tut_play, interactionId: 'interaction.game.rule-demo.play', action: 'tap / Escape', expected: 'zamyka pokaz; gra trwa', onClick: function () { close(); } });
     var title = h('span', { 'class': 'bg-demo-title' }, h('span', { 'class': 'bg-demo-icon', 'data-land': land, 'aria-hidden': 'true', html: BG.NOVELTY_ART[o.rule] }), S['novelty_' + o.rule + '_name']);
     var overlay = BG.panel({ elementId: 'element.game.rule-demo', componentId: 'component.rule-demo', variant: o.rule, title: title, cls: 'bg-tut bg-demo', row: true, body: [caption, stage], actions: still ? [play] : [again, play] });
+    var steps = ex ? [1, 2, 3].map(function (n) { return h('li', { 'data-element-id': pid + '.step-' + n }, S['explain_step_' + n]); }) : [];
+    if (ex) { play = BG.button({ elementId: pid + '.close', variant: 'primary', label: o.closeLabel, interactionId: iid + '.close', action: 'tap / Escape', expected: o.expected, onClick: function () { close(); } });
+      stage.setAttribute('aria-hidden', 'true');
+      overlay = BG.panel({ elementId: pid, componentId: 'component.game-explanation', variant: o.variant, title: S.explain_title, describedBy: pid + '.text', cls: 'bg-tut bg-demo bg-explain',
+        body: [h('p', { id: pid + '.text', 'class': 'bg-explain-text', 'data-element-id': pid + '.text' }, S.explain_text), stage, h('ol', { 'class': 'bg-explain-steps' }, steps)], actions: [play] }); }
     var btns = overlay.querySelector('.bg-actions');
+    if (ex) btns.classList.add('is-on');
     if (o.back) btns.classList.add('is-back'); /* otwarty przez gracza: „Wróć” w pełni widoczne od początku */
     stage.append(h('div', { 'class': 'bg-demo-col' }, mini.box, wheel));
 
@@ -129,7 +144,7 @@
 
     /* Ręka niesie sadzonkę spod planszy na pole, puszcza i odchodzi. */
     function plant(s, next) {
-      var r0 = s.plant[0][0], c0 = s.plant[0][1], home = pos(mini.n + 0.55, 1.6), to = pos(r0, c0), w = s.plant.length;
+      var r0 = s.plant[0][0], c0 = s.plant[0][1], home = ex ? pos(1.4, mini.n - 0.1) : pos(mini.n + 0.55, 1.6), to = pos(r0, c0), w = s.plant.filter(function (p) { return p[0] === r0; }).length;
       held.replaceChildren.apply(held, s.plant.map(function (p) { var e = h('div', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': COL[s.color] }); e.style.cssText = 'position:absolute;width:' + mini.cell + 'px;height:' + mini.cell + 'px;--cell:' + mini.cell + 'px;left:' + (p[1] - c0) * mini.pitch + 'px;top:' + (p[0] - r0) * mini.pitch + 'px'; return e; }));
       held.style.transition = hand.style.transition = 'none'; put(held, home.x, home.y); put(hand, home.x + mini.cell * w * 0.5, home.y + mini.cell * 0.55);
       void held.offsetWidth; held.style.transition = hand.style.transition = ''; held.classList.add('is-on'); hand.classList.remove('is-away');
@@ -155,6 +170,7 @@
     var ACT = {
       say: function (s, next) { caption.textContent = T[s.say]; at(1400, next); },
       rest: function (s, next) { at(s.rest, next); },
+      step: function (s, next) { steps.forEach(function (li, i) { li.classList.toggle('is-lit', i === s.step); }); at(450, next); },
       plant: plant,
       clear: function (s, next) {
         var ids = cellsOf(s.clear), was = st.slice(); ids.forEach(function (i) { st[i] = null; });
@@ -177,7 +193,7 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
       light: function (s, next) { board.sun.move(board.sun.row + 1, false); at(M.sunDrop + 150, next); },
       turn: function (s, next) { var st0 = turnStep(st), mine = busy; st = st0.after.slice(); BG.fx.ruleSteps(board, [st0], false, function () { if (mine === busy) at(0, next); }); },
       cross: function (s, next) {
-        var was = st.slice(), ids = cellsOf(s.cross[0]); for (var r = 0; r < mini.n; r++) { var i = mini.idx(r, s.cross[1]); if (ids.indexOf(i) < 0) ids.push(i); }
+        var was = st.slice(), ids = s.cross[0] === null ? [] : cellsOf(s.cross[0]); for (var r = 0; r < mini.n; r++) { var i = mini.idx(r, s.cross[1]); if (ids.indexOf(i) < 0) ids.push(i); }
         ids.forEach(function (i) { st[i] = null; }); BG.fx.plantGrowEnd(board, ids); board.render(st, {}); BG.fx.bloom(board, ids, function (i) { return was[i]; }, false, 650); at(1100, next);
       },
       harvest: function (s, next) {
@@ -205,12 +221,13 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
     function reset() {
       busy++; timers.forEach(clearTimeout); timers = []; board.fx.replaceChildren(); st = mini.start.slice(); board.cells.forEach(function (c) { c.classList.remove('is-growing'); c.style.visibility = ''; });
       BG.fx.turnStop(board); if (board.gil) board.gil.reset(mini.idx(d.gil[0], d.gil[1])); if (board.sun) board.sun.reset(d.at[0] + d.sun);
-      board.render(st, {}); if (board.hog) board.hog.reset(d.at[0] + d.hog); held.classList.remove('is-on'); hand.classList.add('is-away'); btns.classList.remove('is-on'); overlay.removeAttribute('data-done');
+      board.render(st, {}); if (board.hog) board.hog.reset(d.at[0] + d.hog); held.classList.remove('is-on'); hand.classList.add('is-away'); if (!ex) btns.classList.remove('is-on'); overlay.removeAttribute('data-done');
     }
     function run() {
       reset(); var k = 0, mine = busy;
       (function next() {
         if (mine !== busy) return;
+        if (k >= d.steps.length && ex) { run(); return; } /* objaśnienie gry: w pętli */
         if (k >= d.steps.length) { btns.classList.add('is-on'); overlay.setAttribute('data-done', 'true'); return; }
         var s = d.steps[k++], name = Object.keys(ACT).filter(function (a) { return s[a] !== undefined; })[0]; ACT[name](s, next);
       })();
@@ -218,10 +235,18 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
     function close() { busy++; timers.forEach(clearTimeout); overlay.remove(); if (o.onClose) o.onClose(); }
     overlay.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
     o.host.append(overlay);
-    if (still) stillFrames();
+    if (still && ex) crossFrame();
+    else if (still) stillFrames();
     else if (o.pose) { reset(); caption.textContent = T[d.steps[0].say]; } /* capture: plansza startowa i pierwszy podpis, bez ruchu */
     else { mini.box.append(held, hand); BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250); run(); }
 
+    /* Stała klatka objaśnienia (ograniczenie ruchu, capture): pełny rząd i pełna kolumna naraz, oba podświetlone jak w grze; bez podświetlania kroków. */
+    function crossFrame() {
+      var idx = mini.idx, five = [0, 1, 2, 3, 4], cells = [[3, 1, 'l'], [4, 1, 'l'], [2, 2, 'b']]; st = mini.start.slice();
+      cells.forEach(function (c) { st[idx(c[0], c[1])] = COL[c[2]]; });
+      board.render(st, { preview: { cells: [], lines: [{ cells: five.map(function (c) { return idx(3, c); }), mono: false }, { cells: five.map(function (r) { return idx(r, 2); }), mono: false }] } });
+      overlay.setAttribute('data-done', 'true');
+    }
     /* Klatka „Przed”: rabata zakwitła, zasada jeszcze nie zadziałała; „Po”: skutek zasady. Dla Ślizgu: miejsce położenia i miejsce końcowe. */
     function stillFrames() {
       var pre = mini.start.slice(), idx = mini.idx, second = miniBoard(d, S, cell, d.crop, 'board-after'), post, i, hogTo, out = {};
@@ -253,5 +278,14 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
       caption.textContent = T['demo_' + o.rule + '_still']; btns.classList.add('is-on'); overlay.setAttribute('data-done', 'true');
     }
     return { el: overlay, close: close, replay: run };
+  };
+  /* o: { S, host, variant: 'start' (po pierwszym „Graj” albo „Losowy ogród”) | 'help' (z „?”), still, onClose } */
+  BG.gameExplanation = function (o) {
+    /* Fokus wchodzi na przycisk (Escape zamyka) i wraca tam, skąd otwarto. */
+    var start = o.variant === 'start', from = document.activeElement;
+    var demo = BG.ruleDemo({ explain: true, S: o.S, host: o.host, cell: o.cell, variant: o.variant, still: o.still, closeLabel: start ? o.S.explain_start : o.S.explain_back,
+      expected: start ? 'zamyka objaśnienie i prowadzi tam, dokąd prowadził stuknięty przycisk („Graj” albo „Losowy ogród”); objaśnienie samo więcej się nie pokaże' : 'zamyka objaśnienie; wraca ekran startowy', onClose: function () { if (from && from.isConnected) from.focus({ preventScroll: true }); if (o.onClose) o.onClose(); } });
+    if (!o.still) demo.el.querySelector('.bg-actions .bg-btn').focus({ preventScroll: true });
+    return demo;
   };
 })();

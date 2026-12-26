@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Bloomgrid — katalog komponentów r8.6</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r121">
-<script src="assets/bloomgrid-rules.js?v=r121"></script>
-<script src="assets/bloomgrid-ui.js?v=r121"></script>
-<script src="assets/bloomgrid-levels.js?v=r121"></script>
+<title>Ogrodnik Dalekich Krain — katalog komponentów r17</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r18">
+<script src="assets/bloomgrid-rules.js?v=r18"></script>
+<script src="assets/bloomgrid-ui.js?v=r18"></script>
+<script src="assets/bloomgrid-journey.js?v=r18"></script>
+<script src="assets/bloomgrid-levels.js?v=r18"></script>
+<script src="assets/bloomgrid-demo.js?v=r18"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -142,13 +144,13 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
     document.documentElement.lang = loc;
     root.replaceChildren();
     root.append(h('header', { 'class': 'cat-head' },
-      h('div', {}, h('h1', {}, 'Bloomgrid — katalog komponentów'),
-        h('p', {}, 'Rewizja r16 „Losowy ogród” (L1–L12): dawne tryby bez celu zniknęły razem z wynikiem, rekordem, panelem końca gry, nazwą trybu i ich tłami; każda gra to próba z celem. „' + S.home_random + '” na ekranie startowym (component.menu-button) i w pauzie, etykieta próby w wariancie random (component.level-label), karta wygranej z „' + BG.fmt(S.revived_n, { n: 13 }) + '” i „' + S.next_garden + '”, porażka z „' + S.other_garden + '” (component.level-result), pauza z czterema przyciskami (component.panel). ' + 'Rewizja r9 „Poziomy z celem” (etap 1, poziomy 1–10, Q-N4-1…10): ekran startowy „Graj · Poziom n” ; mapa poziomów (component.level-map); licznik celu i worek nasion (component.level-goal); karta celu z wierszem nowości (component.level-goal-card); pola ziemi, trawy (próbki A/B/C), cegły i Kamienia, plansza w kształcie (component.board-cell, component.board-shape); Rozkwit nasion i karta wygranej z oceną kwiatami, panel porażki „Prawie!” (component.level-result); pauza z „Zacznij od nowa”. ' + 'Rewizja r8.7.4: na ekranie startowym w poziomie menu nie wyżej niż 8 px pod przełącznikami dźwięku; w karcie mapy krótkie nazwy krain, gdy najdłuższy tytuł nie mieści się obok kropek krain przy 13 px. Rewizja r8.7.3: w poziomie karta okna (component.panel) do 420 px, przyciski obok siebie mieszczą się w treści karty. Rewizja r8.7.2: komunikat zapisu w pasie w miejscu wiersza poziomu na każdym oknie, gdzie leżał na wierszu wyniku (iphone-se, mobile-compact, telefon w poziomie) — cyfry wyniku widoczne; przy jednoczesnym braku ruchu z Konewkami „' + S.no_fit_cans + '” stoi przy pigułce z Konewką (component.no-moves-step, data-place can / can-below). Rewizja r8.7.1: komunikat zapisu w phone-merged i phone-landscape-short w pasie w miejscu wiersza poziomu, cyfry wyniku widoczne, pole dotyku „' + S.retry + '” 44 px (component.alert). Rewizja r8.7 „Niskie okna”: nowe targety phone-short (375×548) i phone-landscape-short (852×340); w phone-merged pigułka Podlewania z przyciskiem Konewki w wierszu wyniku (component.combo-badge), wynik po prawej; karta ruchu według Q348 w phone-merged i landscape (component.move-card); komunikat „' + S.no_fit_cans + '” w wierszu poziomu (component.no-moves-step) i komunikat zapisu nad pigułką (component.alert) w phone-merged; samouczek Konewki w dwóch kolumnach w poziomie; panele ciasne przy 852×340. ' +
+      h('div', {}, h('h1', {}, 'Ogrodnik Dalekich Krain — katalog komponentów'),
+        h('p', {}, 'Rewizja r17 „Strona główna i objaśnienie gry” (G1–G10): malowany obraz na cały ekran (component.home-picture), nazwa jako napis na niebie (component.wordmark), okrągłe „' + S.home_map + '” i „' + S.home_help + '” (component.icon-button, warianty map i help), objaśnienie całej gry (component.game-explanation). Karta mapy podróży (component.journey-map) usunięta; wzmianki o niej niżej w tym opisie są historyczne. ' + 'Rewizja r16 „Losowy ogród” (L1–L12): dawne tryby bez celu zniknęły razem z wynikiem, rekordem, panelem końca gry, nazwą trybu i ich tłami; każda gra to próba z celem. „' + S.home_random + '” na ekranie startowym (component.menu-button) i w pauzie, etykieta próby w wariancie random (component.level-label), karta wygranej z „' + BG.fmt(S.revived_n, { n: 13 }) + '” i „' + S.next_garden + '”, porażka z „' + S.other_garden + '” (component.level-result), pauza z czterema przyciskami (component.panel). ' + 'Rewizja r9 „Poziomy z celem” (etap 1, poziomy 1–10, Q-N4-1…10): ekran startowy „Graj · Poziom n” ; mapa poziomów (component.level-map); licznik celu i worek nasion (component.level-goal); karta celu z wierszem nowości (component.level-goal-card); pola ziemi, trawy (próbki A/B/C), cegły i Kamienia, plansza w kształcie (component.board-cell, component.board-shape); Rozkwit nasion i karta wygranej z oceną kwiatami, panel porażki „Prawie!” (component.level-result); pauza z „Zacznij od nowa”. ' + 'Rewizja r8.7.4: na ekranie startowym w poziomie menu nie wyżej niż 8 px pod przełącznikami dźwięku; w karcie mapy krótkie nazwy krain, gdy najdłuższy tytuł nie mieści się obok kropek krain przy 13 px. Rewizja r8.7.3: w poziomie karta okna (component.panel) do 420 px, przyciski obok siebie mieszczą się w treści karty. Rewizja r8.7.2: komunikat zapisu w pasie w miejscu wiersza poziomu na każdym oknie, gdzie leżał na wierszu wyniku (iphone-se, mobile-compact, telefon w poziomie) — cyfry wyniku widoczne; przy jednoczesnym braku ruchu z Konewkami „' + S.no_fit_cans + '” stoi przy pigułce z Konewką (component.no-moves-step, data-place can / can-below). Rewizja r8.7.1: komunikat zapisu w phone-merged i phone-landscape-short w pasie w miejscu wiersza poziomu, cyfry wyniku widoczne, pole dotyku „' + S.retry + '” 44 px (component.alert). Rewizja r8.7 „Niskie okna”: nowe targety phone-short (375×548) i phone-landscape-short (852×340); w phone-merged pigułka Podlewania z przyciskiem Konewki w wierszu wyniku (component.combo-badge), wynik po prawej; karta ruchu według Q348 w phone-merged i landscape (component.move-card); komunikat „' + S.no_fit_cans + '” w wierszu poziomu (component.no-moves-step) i komunikat zapisu nad pigułką (component.alert) w phone-merged; samouczek Konewki w dwóch kolumnach w poziomie; panele ciasne przy 852×340. ' +
           'Rewizja r8.4 „Konewka: brak ruchu z Konewkami” (Q469, Q470 B, Q477): gdy żaden klocek się nie mieści, a gracz ma Konewki, komunikat „' + S.no_fit_cans + '” w component.no-moves-step (wariant with-cans) i wyróżniony przycisk Konewki (wariant attention w component.combo-badge.with-can), trójka oznaczona, gra trwa; podpis karty kropelek „' + S.card_drops_hint + '”; Konewki od 0 w każdej grze; trójka bez pustego slotu (component.piece-tray); roślina Podlewania nad kartą komunikatu na telefonach. ' +
           'Rewizja r8 „Podróż przez krainy” (baza r7.4 + zaakceptowane szkice, Q418–Q436): 4 krainy × 4 ogrody × 5 poziomów; ekran startowy z mapą podróży (component.journey-map); wejście do poziomu i sceny przejścia poziomu, końca ogrodu i zmiany krainy w grze (sekcja scene); tło próby z mapy ogrodu z mgłą (component.garden-backdrop) zamiast kręgu motywów; kafle krainy (foundation.land-palettes); etykieta „Poziom n · ogród”; Konewka w pigułce Podlewania zamiast +480 (component.combo-badge.with-can, karta 9, samouczek) i trójka uzupełniana od razu; pauza (component.panel). Jeden element = jeden komponent (sekcja reuse): wspólne okno, jedna konewka, jedna mgła, jeden ogrodnik. Teksty z fixture „' + lang + '”.')),
       h('div', { 'class': 'cat-tools', 'data-prototype-tool': 'catalog-fixture' }, 'fixture:',
         ['default', 'english'].map(function (f) { return h('button', { type: 'button', 'aria-pressed': f === lang ? 'true' : 'false', onclick: function () { lang = f; render(); } }, f); }))));
-    var ids = ['component.level-goal', 'component.level-goal-card', 'component.level-result', 'component.level-map', 'component.board-ground', 'komunikaty', 'component.journey-map', 'component.garden-backdrop', 'foundation.land-palettes', 'component.place-fog', 'component.gardener', 'component.watering-can-icon', 'component.combo-badge.with-can', 'element.game.can-tutorial', 'component.panel', 'scene', 'reuse', 'foundation.palette', 'component.board-cell', 'component.board', 'component.piece', 'component.piece-tray', 'component.combo-badge', 'component.move-card', 'component.move-points', 'component.level-label', 'component.icon-button', 'component.menu-button', 'component.button', 'component.wordmark', 'component.alert', 'component.sound-toggle', 'component.no-moves-step', 'foundation.motion', 'responsive', 'states-plan'];
+    var ids = ['component.level-goal', 'component.level-goal-card', 'component.level-result', 'component.level-map', 'component.board-ground', 'komunikaty', 'component.home-picture', 'component.game-explanation', 'component.lands-map', 'component.garden-backdrop', 'foundation.land-palettes', 'component.place-fog', 'component.gardener', 'component.watering-can-icon', 'component.combo-badge.with-can', 'element.game.can-tutorial', 'component.panel', 'scene', 'reuse', 'foundation.palette', 'component.board-cell', 'component.board', 'component.piece', 'component.piece-tray', 'component.combo-badge', 'component.move-card', 'component.move-points', 'component.level-label', 'component.icon-button', 'component.menu-button', 'component.button', 'component.wordmark', 'component.alert', 'component.sound-toggle', 'component.no-moves-step', 'foundation.motion', 'responsive', 'states-plan'];
     root.append(h('nav', { 'class': 'cat-toc' }, ids.map(function (i) { return h('a', { href: '#' + i }, i); })));
 
 
@@ -256,21 +258,47 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
     /* ===== r8 „Podróż przez krainy”: nowe komponenty i mapa użycia komponentów (jeden element = jeden komponent katalogu) ===== */
     (function () {
       var gwrap = function (node, w, hgt, cls) { return h('div', { 'class': (cls || 'bg-phone') + ' bg-surface is-portrait', style: { position: 'relative', width: w + 'px', height: hgt + 'px', overflow: 'hidden', borderRadius: '10px', '--content-w': w + 'px' } }, node); };
-      /* component.journey-map */
-      var maps = [[1, 'poziom 1 — pierwsze uruchomienie'], [7, 'poziom 7 — środek ogrodu 2'], [21, 'poziom 21 — początek nowej krainy'], [68, 'poziom 68 — ostatnia kraina']].map(function (x) {
-        var m = BG.journeyMap({ world: W, level: x[0], S: S, elementId: 'catalog.journey-map.' + x[0] });
-        later.push(function () { m.layout(); });
-        return spm(x[1], BG.journeyPos(W, x[0]).garden.id, h('div', { style: { width: '360px', maxWidth: '100%' } }, m));
+      /* component.home-picture (r17) */
+      var shots = [['iphone-standard', 393, 852, 236, 668], ['phone-small', 320, 568, 148, 434], ['tablet-narrow', 820, 1180, 230, 988], ['mac-wide', 1440, 900, 96, 892], ['phone-landscape-short', 852, 340, 8, 332]].map(function (x) {
+        var c = BG.homeCrop({ w: x[1], h: x[2], top: x[3], bottom: x[4] }), k = Math.min(300 / x[1], 300 / x[2]), p = BG.homePicture({ elementId: 'catalog.home-picture.' + x[0] }); p.place({ w: x[1], h: x[2], top: x[3], bottom: x[4] });
+        Object.assign(p.style, { width: x[1] + 'px', height: x[2] + 'px', right: 'auto', bottom: 'auto', transform: 'scale(' + k + ')', transformOrigin: '0 0' });
+        var s = c.subject; return spm(x[0], x[1] + '×' + x[2] + '; postać ' + [s.left, s.top, s.right, s.bottom].map(Math.round).join(', '), h('div', { style: { position: 'relative', overflow: 'hidden', borderRadius: '10px', width: x[1] * k + 'px', height: x[2] * k + 'px' } }, p));
       });
-      root.append(section('component.journey-map', 'Mapa podróży — ekran startowy (r8)',
-        'Zamiast obrazka ekranu startowego (r7: <code>home-hero</code>): mapa krainy, w której gracz jest, z najwyższego osiągniętego poziomu (Q418–Q423). Pasek „' + BG.fmt(S.journey_head, { l: 4, g: 16 }) + '”, mapa krainy (<code>assets/lands/map-*.webp</code>), znaki ogrodów, ogrodnik (<a href="#component.gardener">component.gardener</a>), mgła przyszłych ogrodów (<a href="#component.place-fog">component.place-fog</a> <code>land</code> — te same obłoki co w scenach), nazwa krainy, „Ogród n z 4 · nazwa”, 5 kropek poziomów ogrodu i 4 kółka krain.',
-        [['Pozycja', 'Poziom L → kraina ⌊(L−1)/20⌋, ogród ⌊(L−1)/5⌋ mod 4, ukończone poziomy ogrodu (L−1) mod 5 (<code>BG.journeyPos</code>). Ogrody przed bieżącym: złoty znak z kwiatem (<code>is-done</code>); bieżący: żółty znak z pulsującym kołem (w capture bez pulsu), ogrodnik na postoju ogrodu (klatka 3 — ręka w górze); dalsze: mgła krainy i „?”.'],
-         ['Kropki i krainy', 'Kropki: ukończone poziomy ogrodu złote, bieżący biały z obwódką, dalsze szare. Kółka krain: przebyte i bieżąca pełne (bieżąca z obwódką), dalsze przygaszone (35%).'],
-         ['Interakcja', table(['kontekst', 'action', 'expected_effect'], [['<code>element.home.journey-map</code> (<code>interaction.home.journey-map</code>)', 'tap / klik', 'jak „' + S.continue + '”, gdy jest zapisana gra, inaczej jak „' + S.play + '”: wejście do poziomu (<a href="#scene">element.game.level-entry</a>), potem stan gry']])],
-         ['Rola i nazwa dostępna', 'Przycisk z nazwą „' + BG.fmt(S.journey_sr, { land: BG.landTitle(S, W.lands[0]), n: 2, m: 4, garden: BG.gardenName(S, W.lands[0].gardens[1]) }) + '”. Stany: domyślny, hover (kursor ręki), focus (obwódka focus-visible przeglądarki), wciśnięty.'],
-         ['Responsywność', 'Szerokość kolumny menu do 400 px (mac-wide 560 px), proporcje mapy 1376:768; niskie okna (iphone-se): mapa kurczy się przed przyciskami; phone-landscape: 300 px bez paska „Odkrywaj…”. Nazwa krainy w jednym wierszu (czcionka maleje do 13 px); gdy najdłuższy tytuł krainy w danym języku nie mieści się obok kropek krain (karta 300 px w poziomie, 328 px na mobile-compact), karta pokazuje krótką nazwę w każdej krainie, np. „Letni Różany Ogród” zamiast „Kraina Letniego Różanego Ogrodu” (r8.7.4). Szczegóły: <code>responsive-spec.md</code>, sekcja r8.'],
-         ['Stany', '<code>home.first-run</code> (1), <code>home.resume-available</code> (4), <code>home.journey-level-7</code>, <code>home.with-records</code> (24), <code>home.journey-level-21</code>, <code>home.journey-level-68</code>.']],
-        maps));
+      root.append(section('component.home-picture', 'Obraz ekranu startowego (r17)',
+        'Malowany obraz na całe okno: ślimak z domkiem i machający ogrodnik na drodze przez krainy. Dwa obrazy tej samej sceny: pionowy (okno wyższe niż szerokie) i szeroki.',
+        [['Pliki', '<code>assets/img/bg-home-phone.webp</code> (1080×2399, 192 kB) i <code>bg-home-wide.webp</code> (2200×1075, 199 kB). Nad obrazem pionowym domalowany zapas nieba, a z lewej szerokiego zapas łąki, żeby kadr przykrywał także bardzo wąskie i bardzo niskie okna.'],
+         ['Kadr', '<code>BG.homeCrop({ w, h, top, bottom })</code>: ślimak i ogrodnik zawsze cali i niezasłonięci. Pion: postać między nazwą a przyciskami, szeroka najwyżej na okno bez 16 px. Poziomo: obraz przy prawej krawędzi, menu w kolumnie po lewej, 16 px (mac-wide 32 px) przed postacią. Prostokąt postaci w pikselach okna jest w <code>data-subject</code>.'],
+         ['Ruch', 'Brak. Obraz jest nieruchomy.'],
+         ['Rola i nazwa dostępna', 'Dekoracja (<code>aria-hidden</code>); nazwę ekranu daje <a href="#component.wordmark">component.wordmark</a>.']],
+        shots));
+
+      /* r18: podróż ślimakiem */
+      var rides = [['iphone-standard', 393, 852, 0, 'stand', 700], ['iphone-standard', 393, 852, 1, 'ride', 2400], ['iphone-standard', 393, 852, 1, 'wave', 450], ['mac-wide', 1440, 900, 2, 'wave', 200], ['phone-landscape-short', 852, 340, 3, 'wave', 450]].map(function (x) {
+        var k = Math.min(420 / x[1], 420 / x[2]), r = BG.journeyRide({ from: x[3], w: x[1], h: x[2], name: ['Wiosenna Łąka', 'Letni Różany Ogród', 'Złoty Sad', 'Szronowy Ogród'][x[3]], label: 'Podróż' }); r.at(r.marks[x[4]] + x[5]);
+        Object.assign(r.el.style, { width: x[1] + 'px', height: x[2] + 'px', right: 'auto', bottom: 'auto', transform: 'scale(' + k + ')', transformOrigin: '0 0' });
+        return spm(x[0], x[4] + ' + ' + x[5] + ' ms; cała scena ' + (r.duration / 1000).toFixed(1) + ' s', h('div', { style: { position: 'relative', overflow: 'hidden', borderRadius: '10px', width: x[1] * k + 'px', height: x[2] * k + 'px' } }, r.el));
+      });
+      root.append(section('component.lands-map', 'Podróż ślimakiem (r18)',
+        'Scena <code>element.game.journey-ride</code> z czterech komponentów: <code>component.lands-map</code> (mapa krain), <code>component.snail-cart</code> (ślimak z ogrodnikiem albo pusty), <code>component.gardener-wave</code> (ogrodnik macha) i <code>component.land-gate</code> (brama na całe okno).',
+        [['Mapa', 'Jedna kraina to jeden obraz 1500 × 837 jednostek na szerokość okna; droga wchodzi środkiem dołu i wychodzi środkiem góry, następna kraina leży wyżej (krok 0,9 wysokości). Nowa kraina = nowy obraz i jeden wiersz w <code>BG.JOURNEY_LANDS</code>, na przemian z drogą po prawej i po lewej. Bez mgły, nazw i liczby krain.'],
+         ['Ślimak', 'Stała szerokość przez całą drogę: widoczny ślimak ma 19% okna w szerokim układzie i ok. 20% w pionie (obraz z brzegami 24%). Koła jadą środkiem namalowanej drogi. Przy bramie patrzy na bramę.'],
+         ['Brama', 'Okno wyższe niż 1,2 szerokości: obraz bramy na całe okno, ślimak wjeżdża drogą z lewego dołu. Pozostałe okna: ogrodnik zeskakuje przy bramie na mapie.'],
+         ['Ruch', 'Scena jest funkcją czasu (<code>at(ms)</code>), stuknięcie przyspiesza ×3. Przy ograniczeniu ruchu jedna stała klatka 3000 ms przed bramą, wejście w 150 ms.'],
+         ['Interakcja', 'Stuknięcie w scenę albo Escape: tempo ×3. <code>element.game.exit</code> (dom) przerywa scenę i wraca na ekran startowy; podróż się nie powtarza.'],
+         ['Dźwięk', '<code>cues</code>: wiatr na starcie jazdy i przeglądu krain, krok przy lądowaniu ogrodnika, akord przy tabliczce. Muzyka nowej krainy od startu ślimaka (<code>music</code>). Prototyp dźwięku nie odtwarza.']],
+        rides));
+
+      /* component.game-explanation (r17) */
+      root.append(section('component.game-explanation', 'Objaśnienie gry (r17)',
+        'Okno wspólnego panelu (<a href="#component.panel">component.panel</a>) o całej grze, nie o zasadzie poziomu. Mała grządka, ręka i rozkwit to ten sam pokaz co <code>component.rule-demo</code>: najpierw zakwita rząd, potem kolumna, w mieszanych kolorach.',
+        [['Warianty', '<ul><li><code>start</code> — raz, po pierwszym „' + S.home_play + '” albo „' + S.home_random + '”; przycisk „' + S.explain_start + '”</li><li><code>help</code> — z okrągłego „?” na ekranie startowym; przycisk „' + S.explain_back + '”</li></ul>'],
+         ['Tempo', 'Pętla ok. 15,6 s: krok 1 (3,1 s), krok 2 z rozkwitem rzędu (3 s), krok 1 (3,2 s), krok 2 z rozkwitem kolumny (3 s), krok 3 (3,6 s). Podświetlony krok ma żółte tło i zieloną cyfrę. Przycisk działa od razu.'],
+         ['Ograniczenie ruchu i capture', 'Stała klatka: pełny rząd i pełna kolumna naraz, podświetlone jak na planszy gry; żaden krok nie jest podświetlony.'],
+         ['Interakcja', table(['element', 'action', 'expected_effect'], [['<code>element.home.explanation.close</code>, wariant start', 'tap / Escape', 'zamyka okno i prowadzi tam, dokąd prowadził stuknięty przycisk'], ['<code>element.home.explanation.close</code>, wariant help', 'tap / Escape', 'zamyka okno; fokus wraca na „?”']])],
+         ['Rola i nazwa dostępna', '<code>dialog</code> z nazwą „' + S.explain_title + '” i opisem; grządka ukryta przed czytnikiem, kroki to lista <code>ol</code>. Fokus wchodzi na przycisk.'],
+         ['Responsywność', 'Pion: grządka nad krokami, pole 25–44 px. Telefon w poziomie: tekst po lewej, grządka po prawej. mac-wide: karta 460 px, pole 44–50 px. Bez przewijania od 320×568 i 667×375.'],
+         ['Stany', '<code>home.explanation</code>, <code>home.explanation-help</code> (oba także <code>.en</code>).']],
+        ['start', 'help'].map(function (v) { var host = h('div', { 'class': 'bg-surface bg-phone', style: { position: 'relative', width: '393px', height: '720px', maxWidth: '100%' } }); BG.gameExplanation({ S: S, host: host, variant: v, still: true }); return spm(v, 'iphone-standard, stała klatka', host); })));
 
       /* component.garden-backdrop */
       var bdSpm = [[7, 'Kwietna ściana, poziom 7 (2 miejsca odkryte)'], [24, 'Różana brama, poziom 24 (4 odkryte)'], [48, 'Dyniowe pole, poziom 48'], [68, 'Lodowy staw, poziom 68']].map(function (x) {
@@ -278,7 +306,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
         return spm(x[1], 'kadr telefonu 196×426 (pół iphone-standard)', gwrap(BG.gardenBackdrop({ pos: p, gm: GMs[p.garden.id], width: 196, height: 426, wide: false, elementId: 'catalog.backdrop.' + x[0] }), 196, 426));
       });
       root.append(section('component.garden-backdrop', 'Tło próby — mapa ogrodu (r8, Q435)',
-        'Zastępuje krąg motywów r6–r7 (tła <code>bg-*</code>, nazwy „Żywopłot” itd.). Mapa bieżącego ogrodu (<code>assets/lands/garden-&lt;id&gt;.webp</code>) wokół ostatnio odsłoniętego miejsca, mgła (<a href="#component.place-fog">component.place-fog</a> <code>place</code>) nad miejscami jeszcze nieodkrytymi, przygaszenie ku brzegom. r16: w losowym ogrodzie to tło ogrodu, który gracz już odwiedził w podróży (przed podróżą pierwszego). Ekran startowy ma tło jak w r7.4.',
+        'Zastępuje krąg motywów r6–r7 (tła <code>bg-*</code>, nazwy „Żywopłot” itd.). Mapa bieżącego ogrodu (<code>assets/lands/garden-&lt;id&gt;.webp</code>) wokół ostatnio odsłoniętego miejsca, mgła (<a href="#component.place-fog">component.place-fog</a> <code>place</code>) nad miejscami jeszcze nieodkrytymi, przygaszenie ku brzegom. r16: w losowym ogrodzie to tło ogrodu, który gracz już odwiedził w podróży (przed podróżą pierwszego). Ekran startowy ma własny obraz (component.home-picture).',
         [['Kadr', 'Telefon: mapa w wysokości 1,5 ekranu; komputer: w szerokości 1,5 ekranu; ostatnio odsłonięte miejsce w środku, kadr nie wychodzi poza mapę.'],
          ['Odsłonięte miejsca', 'Na poziomie L odsłonięte miejsca 1 … (L−1) mod 5 + 1 bieżącego ogrodu — wejście do poziomu odsłania jego miejsce (scena ogrodu, krok (L−1) mod 5 + 1).'],
          ['Zmiana', 'Po scenie przejścia poziomu (<a href="#scene">element.game.level-scene</a>) gra wraca z nowym tłem i etykietą; stare tło nie przenika (scena je zakrywa).'],
@@ -300,13 +328,13 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
         'Jedna mgła zamiast trzech kopii ze szkiców (<code>.lt-fog</code>/<code>.lt-mfog</code> w scenach, <code>.bg-gmap-fog</code> na tle gry, <code>.bg-jmap-fog</code> na mapie podróży). Obłok w polu mapy 1376×768: <code>BG.fog([cx, cy, rx, ry], wariant)</code>; współrzędne obłoków z danych ogrodów i krain (<code>garden-&lt;id&gt;.json</code> <code>elements[].fog</code>, <code>world.json</code> <code>gardens[].fog</code>, <code>decorFog</code>).',
         [['Warianty', '<ul><li><code>place</code> — nieodkryte miejsce na mapie ogrodu: gęsta, z białą poświatą (sceny ogrodu, tło gry)</li><li><code>land</code> — ogród albo miejsce na mapie krainy: lżejsza, bez poświaty (sceny krainy i zmiany krainy, mapa podróży)</li></ul>'],
          ['Ruch', 'Tylko w scenach: dryf i rozwianie po uniesieniu ręki ogrodnika (ogrod.html). Na tle gry i mapie podróży mgła stoi.'],
-         ['Użycie', 'component.garden-backdrop, component.journey-map, sceny ogrod.html (przejście poziomu, koniec ogrodu, zmiana krainy).']],
+         ['Użycie', 'component.garden-backdrop, sceny ogrod.html (przejście poziomu, koniec ogrodu, zmiana krainy).']],
         [spm('place', 'Kwietna ściana, miejsce 3', fogBox('place', e3.fog, W.lands[0].gardens[1].img, e3.at[0], e3.at[1])),
          spm('land', 'mapa Wiosennej Łąki, ogród 3', fogBox('land', lg.fog || [], W.lands[0].map.img, lg.at[0], lg.at[1]))]));
 
       /* component.gardener */
       root.append(section('component.gardener', 'Ogrodnik (r8)',
-        'Jedna postać w scenach (<code>.lt-walker</code> ze szkiców) i na mapie podróży (<code>.bg-jmap-gardener</code> ze szkiców): <code>BG.gardener()</code>. Arkusze: <code>assets/lands/gardener-walk.webp</code> (marsz, 6 klatek) i <code>gardener-turn.webp</code> (0 bokiem, 1 w pół obrotu, 2 przodem, 3 z ręką w górze); cień pod stopami. Sposób chodzenia bez zmian (Tomasz: „wystarczająco ok”).',
+        'Jedna postać w scenach (<code>.lt-walker</code> ze szkiców); r17: i na mapie ogrodów: <code>BG.gardener()</code>. Arkusze: <code>assets/lands/gardener-walk.webp</code> (marsz, 6 klatek) i <code>gardener-turn.webp</code> (0 bokiem, 1 w pół obrotu, 2 przodem, 3 z ręką w górze); cień pod stopami. Sposób chodzenia bez zmian (Tomasz: „wystarczająco ok”).',
         [['Warianty', '<code>scene</code> — klatki ustawia scena (marsz, obrót, ręka); <code>still</code> — stała klatka postoju (<code>frame</code> 0–3).'],
          ['Rozmiar', 'Pole 38×92 px mapy ogrodu; na mapie podróży 0,6 tej wielkości w stałym rozmiarze ekranowym, stopy na postoju ogrodu.'],
          ['Rola', 'W scenach <code>role="img"</code> „ogrodnik”; na mapie podróży bez nazwy (opisuje ją nazwa przycisku mapy).']],
@@ -368,11 +396,11 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
         ['component.combo-badge', 'pasek gry, samouczek Konewki; wariant with-can z przyciskiem Konewki'],
         ['component.watering-can-icon', 'przycisk Konewki, BG.fx.pour (gra, samouczek), karta 5, karta 9, r8.4: komunikat brak ruchu z Konewkami'],
         ['component.no-moves-step', 'krok końca gry (wariant domyślny) i r8.4 brak ruchu z Konewkami (wariant with-cans) — jedna tabliczka, jedno miejsce nad trójką'],
-        ['component.place-fog', 'component.garden-backdrop, component.journey-map, sceny ogrod.html (ogród, kraina, zmiana krainy)'],
-        ['component.gardener', 'component.journey-map, sceny ogrod.html'],
+        ['component.place-fog', 'component.garden-backdrop, sceny ogrod.html (ogród, kraina, zmiana krainy)'],
+        ['component.gardener', 'component.level-map, sceny ogrod.html'],
         ['component.board-cell', 'plansza, klocek, trójka, samouczek, katalog palet'],
         ['component.board, component.piece-tray, component.piece', 'ekran gry, sceny ogrod.html (przykładowa plansza strony scen; w grze ukryta, board=0), demo katalogu'],
-        ['component.icon-button', 'wyjście (home) i pauza (pause) w nagłówku gry'],
+        ['component.icon-button', 'wyjście (home) i pauza (pause) w nagłówku gry; mapa (map) i „?” (help) na ekranie startowym'],
         ['component.level-label', 'nagłówek próby: „Poziom n · ogród” albo „' + S.home_random + '” (random)'],
         ['component.move-card', 'kolejka kart gry, katalog (komunikaty)']];
       root.append(section('reuse', 'Mapa użycia komponentów (r8)',
@@ -387,19 +415,14 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       [['Kolory i kwiaty (Q103)', table(['klucz', 'kwiat', 'lico : puste'], colorRows.map(function (r) { return ['<code>' + r[0] + '</code>', r[1], '<code>' + r[2] + '</code> ' + r[3] + ':1']; })) + '<p>Obrazy (r10.5): kwiat <code>assets/img/flower-&lt;klucz&gt;.webp</code> (mały <code>-s</code>) w trójce, przy przeciąganiu i w podglądzie położenia, sadzonka <code>plant-&lt;klucz&gt;.webp</code> na planszy; kafle <code>tile-*</code> nie są rysowane. Lico (pomiar r3) = mediana kafla poza kwiatem.</p>'],
        ['Kontrola dostępności (Q99, Q102)', 'Puste pole: obraz wgłębienia w ziemi przyciemniony do 62% (mediana <code>#2F140B</code>); lico każdego kafla ma z nim ≥ 3:1 (najmniej chaber 3,65). Symulacja Machado 2009 (pełne nasilenie), najmniejsza różnica par ΔE76 lica: protanopia 14,4 (chaber–wiśnia), deuteranopia 30,0, tritanopia 17,6 (mak–wiśnia); kwiatów: 18,2 / 17,7 / 25,6. Mak–kwiat wiśni: lico 71,2 / 62,2 / 17,6, kwiat 49,2 / 41,2 / 59,1. Kontur kwiatu na najjaśniejszym połysku ≥ 3,7:1. Kafel koniczyny ma przesunięty odcień (szmaragd zamiast limonki), bo limonka zlewała się ze słonecznikiem przy protanopii (ΔE 8,8).'],
        ['Mały rozmiar (Q102)', 'W trójce (pole 15–20 px) kafel uproszczony: jeden duży kwiat z grubym konturem, bez drobnych płatków i iskier (r3; od r10.3 mały kwiat <code>flower-*-s.webp</code>). Plansza i przeciągany klocek używają pełnego obrazu.'],
-       ['Tło ekranu startowego (Q98)', 'Ilustracja <code>blossom-wall</code> (mur z kwitnącą wiśnią); tło próby: <a href="#component.garden-backdrop">component.garden-backdrop</a>. Kadr 9:16 dla powierzchni wyższej niż szeroka, 16:9 dla pozostałych; cover, zakotwiczenie u dołu. r16: tła <code>garden-dusk</code> i <code>hedge</code> usunięte razem z trybami, które ich używały (L8).'],
+       ['Tło ekranu startowego (r17)', '<a href="#component.home-picture">component.home-picture</a>; tło próby: <a href="#component.garden-backdrop">component.garden-backdrop</a>.'],
        ['Oprawa', 'Plansza to drewniana skrzynia z mosiężnymi gwoździami (<code>assets/img/board-frame.webp</code>, border-image wychodzący 8 / 10 px poza planszę), ziemia <code>#5E321B</code> między polami. Przyciski, sloty trójki, karta dialogu, plakietka serii, plakietka „×2” i przycisk wyjścia to obrazy z tego samego zestawu. Tekst na tle sceny leży na kremowej tabliczce (<code>rgba(255,246,226,.92)</code>, tekst <code>#2A1C10</code>). Czcionka systemowa zaokrąglona (<code>ui-rounded</code>, fallback system-ui), cyfry o stałej szerokości.'],
        ['Ruch (r5)', 'Animacje tylko po interakcji, opis i przyciski „Odtwórz” w sekcji <a href="#foundation.motion">foundation.motion</a>. W <code>mode=capture</code> stany pokazują jedną stałą klatkę.']],
       [spm('5 kolorów', 'pole 56 px', h('div', { 'class': 'cat-cellrow' }, BGRules.COLORS.map(function (c) {
         return h('div', { 'class': 'cat-swatch' }, cellBox({ elementId: 'catalog.palette.' + c, color: c }, 56), h('span', {}, h('code', {}, c)), h('span', {}, S.colors[c]));
       }))),
        spm('skala szarości', 'kontrola bez barw', h('div', { 'class': 'cat-cellrow', style: { filter: 'grayscale(1)' } }, BGRules.COLORS.map(function (c) { return cellBox({ elementId: 'catalog.palette.gray.' + c, color: c }, 44); }))),
-       spm('pole 15 px', 'najmniejszy rozmiar (trójka, mobile-compact): kafel uproszczony', h('div', { 'class': 'cat-cellrow bg-small-tiles' }, BGRules.COLORS.map(function (c) { return cellBox({ elementId: 'catalog.palette.small.' + c, color: c }, 15); }))),
-       spm('tło ekranu startowego', 'kadr 9:16 i 16:9', h('div', { 'class': 'cat-cellrow' }, BG.BACKGROUNDS.map(function (b) {
-         return h('div', { 'class': 'cat-swatch' }, h('div', { style: { display: 'flex', gap: '6px' } },
-           h('div', { style: { width: '54px', height: '96px', borderRadius: '6px', background: 'url(assets/img/bg-' + b + '-phone.webp) center/cover' } }),
-           h('div', { style: { width: '128px', height: '72px', borderRadius: '6px', background: 'url(assets/img/bg-' + b + '-desktop.webp) center/cover' } })), h('span', {}, h('code', {}, b)));
-       })))]));
+       spm('pole 15 px', 'najmniejszy rozmiar (trójka, mobile-compact): kafel uproszczony', h('div', { 'class': 'cat-cellrow bg-small-tiles' }, BGRules.COLORS.map(function (c) { return cellBox({ elementId: 'catalog.palette.small.' + c, color: c }, 15); })))]));
 
     /* component.board-cell */
     var pb = { 'class': 'cat-cellrow' };
@@ -600,9 +623,11 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
     /* component.icon-button */
     root.append(section('component.icon-button', 'Przycisk ikony — wyjście i pauza',
       'Przycisk 44×44 px z ikoną domu w nagłówku ekranu gry. Wariant <code>pause</code> (r8) — pomarańczowa pigułka „' + S.pause_label + '” obok domu, otwiera panel pauzy (<a href="#component.panel">component.panel</a>).',
-      [['Warianty', '<code>exit</code> (ikona domu; w DOM <code>data-variant="home"</code>) i <code>pause</code> (pigułka z ikoną i napisem „' + S.pause_label + '”).'],
+      [['Warianty', '<code>exit</code> (ikona domu; w DOM <code>data-variant="home"</code>) i <code>pause</code> (pigułka z ikoną i napisem „' + S.pause_label + '”). r17: <code>map</code> (malowana złożona mapa, <code>assets/img/icon-map.webp</code>) i <code>help</code> („?”) — okrągłe, w oprawie przełączników dźwięku, 44 px (mac-wide 56 px).'],
        ['Interakcje', table(['Kontekst', 'action', 'expected_effect'], [
-         ['<code>screen.game</code> (<code>element.game.exit</code>, <code>interaction.game.exit</code>)', 'tap / klik', 'navigate <code>screen.home</code> (<code>home.resume-available</code>, losowy ogród: <code>home.random-resume</code>) bez pytania; próba zachowana do „' + S.continue + '”']])],
+         ['<code>screen.game</code> (<code>element.game.exit</code>, <code>interaction.game.exit</code>)', 'tap / klik', 'navigate <code>screen.home</code> (<code>home.resume-available</code>, losowy ogród: <code>home.random-resume</code>) bez pytania; próba zachowana do „' + S.continue + '”'],
+         ['<code>screen.home</code> (<code>element.home.map</code>, <code>interaction.home.map</code>) „' + S.home_map + '”', 'tap / klik', 'mapa ogrodów (<code>journey.level-map</code>); po poziomie 80 koniec podróży (<code>journey.end</code>)'],
+         ['<code>screen.home</code> (<code>element.home.help</code>, <code>interaction.home.help</code>) „' + S.home_help + '”', 'tap / klik', 'otwiera <a href="#component.game-explanation">component.game-explanation</a> w wariancie help']])],
        ['Wygląd (r3)', 'Kremowy kafel z zielonym domkiem (<code>assets/img/icon-home.webp</code>); ikona SVG w DOM zostaje, niewidoczna, więc nazwa dostępna i rozmiar się nie zmieniają. Ikona : kafel ≥ 5:1.'],
        ['Stany interakcji', table(['Stan', 'Wygląd i zachowanie', 'Użycie'], [
          ['default, hover, pressed, focus-visible', 'hover: rozjaśnienie 6%; pressed: przesunięcie 1 px, przyciemnienie 5%; focus-visible: obrys 3 px <code>#1F5FBF</code>', 'oba warianty'],
@@ -610,6 +635,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
        ['Rola i nazwa dostępna', '<code>button</code>, nazwa „' + S.exit_label + '” (<code>aria-label</code> i <code>title</code>).'],
        ['Responsywność', 'Telefony: 44×44 px, lewy róg nagłówka. mac-wide (Q112, Q113): 56×56 px z proporcjonalnie większą ikoną, lewa krawędź na lewej krawędzi planszy, środek na jednej linii z etykietą próby.']],
       ['default', 'hover', 'pressed', 'focus'].map(function (d) { return spm(d, '', BG.iconButton({ elementId: 'catalog.icon-button.' + d, label: S.exit_label, icon: 'home', demo: d === 'default' ? null : d })); })
+        .concat([spm('map', S.home_map, BG.iconButton({ elementId: 'catalog.icon-button.map', variant: 'map', label: S.home_map })), spm('help', S.home_help, BG.iconButton({ elementId: 'catalog.icon-button.help', variant: 'help', label: S.home_help }))])
         /* r8.6: wariant pause — aktywny i nieaktywny (obok siebie, na tym samym tle). */
         .concat([spm('pause', 'aktywna', BG.iconButton({ elementId: 'catalog.icon-button.pause', variant: 'pause', icon: 'pause', label: S.pause_label, text: S.pause_label })),
           spm('pause — nieaktywna', 'disabled, aria-disabled, szara 55%', BG.iconButton({ elementId: 'catalog.icon-button.pause-disabled', variant: 'pause', icon: 'pause', label: S.pause_label, text: S.pause_label, disabled: true }))])));
@@ -648,13 +674,11 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
 
     /* component.wordmark */
     root.append(section('component.wordmark', 'Nazwa gry',
-      'Znak (grządka 2×2 w kolorach kafli r3 z kiełkiem, <code>assets/bloomgrid-mark.svg</code>) i nazwa „Bloomgrid” na kremowej tabliczce na ekranie startowym, z hasłem; pod nim ilustracja skrzyni z kwiatami (<code>assets/img/home-hero.webp</code>, dekoracja).',
-      [['Warianty', '<code>with-tagline</code> (ekran startowy).'],
-       ['Stany interakcji', 'Brak.'],
-       ['Rola i nazwa dostępna', 'Nazwa jest nagłówkiem <code>h1</code> ekranu; znak ma pusty <code>alt</code> (dekoracja).'],
-       ['Responsywność', 'Telefony: nazwa 34 px, znak 44 px, w górnej części ekranu. mac-wide: nazwa 48 px, znak 60 px.']],
-      [spm('with-tagline', 'telefon', BG.wordmark({ elementId: 'catalog.wordmark.phone', S: S })),
-       spm('with-tagline', 'mac-wide', BG.wordmark({ elementId: 'catalog.wordmark.wide', S: S, style: { '--wm-fs': '48px', '--mark': '60px' } }))]));
+      'Nazwa „' + S.app_name + '” jako duży napis na niebie obrazu ekranu startowego (r17, G8): kremowe litery z ciepłym odcieniem od dołu, ciemnozielony obrys i gruby spód. Bez tabliczki, znaku i hasła.',
+      [['Stany interakcji', 'Brak.'],
+       ['Rola i nazwa dostępna', 'Nagłówek <code>h1</code> ekranu.'],
+       ['Responsywność', 'Najwyżej dwa wyrównane wiersze. Rozmiar liczony z wolnego miejsca: telefony w pionie do 13,6% szerokości, tablet do 84 px, telefon w poziomie do 48 px, mac-wide do 76 px; w najniższym oknie z komunikatem jeden wiersz. Napis nie wchodzi na ślimaka ani ogrodnika.']],
+      [['telefon', 48, 361], ['mac-wide', 76, 560]].map(function (x) { return spm(x[0], x[1] + ' px', h('div', { style: { position: 'relative', width: x[2] + 'px', maxWidth: '100%', padding: '14px 0', borderRadius: '12px', background: 'linear-gradient(#F9D48C,#FBE7B4)' } }, BG.wordmark({ elementId: 'catalog.wordmark.' + x[0], S: S, style: { position: 'relative', fontSize: x[1] + 'px' } }))); })));
 
     /* component.alert */
     root.append(section('component.alert', 'Komunikat błędu',
@@ -851,6 +875,8 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
     var plan = [
       ['home.first-run', 'screen.home', '„' + S.play + ' · ' + BG.fmt(S.level, { n: 1 }) + '” primary, „' + S.home_random + '” z „' + S.meta_random + '”'],
       ['home.first-run.en', 'screen.home', 'jw. po angielsku'],
+      ['home.explanation, .en', 'screen.home', 'r17: objaśnienie gry po pierwszym „' + S.home_play + '” albo „' + S.home_random + '”, przycisk „' + S.explain_start + '”'],
+      ['home.explanation-help, .en', 'screen.home', 'r17: to samo objaśnienie z „?”, przycisk „' + S.explain_back + '”'],
       ['home.with-records', 'screen.home', 'dalej w podróży, „' + BG.fmt(S.revived_n, { n: 5 }) + '”, bez zapisu (ID z r8.5 bez zmian)'],
       ['home.resume-available', 'screen.home', 'zapisana próba poziomu'],
       ['home.read-error', 'screen.home', '„' + S.read_error + '”, bez „' + S.continue + '” (R-4.6)'],
@@ -891,9 +917,6 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.queue-points', 'screen.game', 'kolejka jednego ruchu (3 linie), krok 1 — „' + S.praise_3 + '”'],
       ['game.queue-drops', 'screen.game', 'r7.3: ten sam ruch, krok 2 — „' + BG.dropsLabel(S, 2) + '” i „' + S.card_drops_hint + '”; kwiatek przechodzi na 2 kropelki'],
       ['game.move-card-longest', 'screen.game', 'karta z najdłuższą treścią: prostokąt 3×2 czyści 5 linii i całą planszę'],
-      ['home.journey-level-7', 'screen.home', 'r8: mapa podróży — poziom 7, Kwietna ściana, ogród 2 z 4, 1 poziom ogrodu ukończony'],
-      ['home.journey-level-21', 'screen.home', 'r8: mapa podróży — początek nowej krainy (Letni Różany Ogród, Różana brama)'],
-      ['home.journey-level-68', 'screen.home', 'r8: mapa podróży — ostatnia kraina (Szronowy Ogród, Lodowy staw)'],
       ['game.level-entry', 'screen.game', 'r8: wejście do poziomu 7 (Kwietna ściana, krok 2); capture: klatka postoju; user_preview: końcówka przejścia, potem gra'],
       ['game.journey-level-4 / -7 / -21 / -24 / -48 / -68', 'screen.game', 'r8, r16: próba losowego ogrodu z tłem i kwiatami krainy — wiosna 4 i 7, lato 21 i 24, jesień 48, zima 68 — tło ogrodu z mgłą, kafle krainy'],
       ['game.journey-level-35, .en, game.journey-level-75', 'screen.game', 'losowy ogród z tłem i kwiatami tych ogrodów'],
@@ -913,7 +936,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.level-76, -76-drag, -76-sunray, -76-light', 'screen.game', 'r14: component.sunray-mark — słońce przy oświetlonym rzędzie i pas światła pod polami; user_preview <code>-sunray</code>: zakwitają rzędy obok; <code>-light</code>: sadzonka bez linii, światło schodzi o rząd'],
       ['game.level-79, -79-drag, -79-two', 'screen.game', 'r14: Promień i Gil naraz: Promień zabiera kwiat Gila, więc Gil też działa'],
       ['game.level-80-goal-card, -80-win', 'screen.game', 'r14: ostatni poziom; „' + S.next + '” na karcie wygranej otwiera <code>journey.end</code>'],
-      ['journey.end, home.journey-complete', 'screen.level-map, screen.home', 'r14: koniec podróży po poziomie 80; ten sam ekran otwiera mapa na ekranie startowym bez „' + S.home_play + '”'],
+      ['journey.end, home.journey-complete', 'screen.level-map, screen.home', 'r14: koniec podróży po poziomie 80; ten sam ekran otwiera przycisk mapy na ekranie startowym bez „' + S.home_play + '”'],
       ['game.level-36-pause, .en', 'screen.game', 'r12: pauza poziomu z dwiema zasadami — „Jak działa …”'],
       ['game.full-watering-max', 'screen.game', 'r8: Pełne podlanie przy 3 Konewkach — karta 9 „' + BG.fmt(S.card_can_full, { n: 3 }) + '”'],
       ['game.level-transition', 'screen.game', 'scena przejścia 7 → 8 (Kwietna ściana, krok 3); capture: napis sceny; user_preview: scena, potem karta celu'],

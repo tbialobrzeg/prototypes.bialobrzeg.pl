@@ -3,8 +3,7 @@
   "default": {
    "locale": "pl",
    "strings": {
-    "app_name": "Bloomgrid",
-    "tagline": "Sadź kwiaty na grządce 8×8",
+    "app_name": "Ogrodnik Dalekich Krain",
     "score": "Zakwitło kwiatów",
     "exit_label": "Wyjdź do ekranu startowego",
     "watering_sr": "Podlewanie: {d} z 3 kropelek",
@@ -58,9 +57,7 @@
      "drop": "chaber",
      "berry": "kwiat wiśni"
     },
-    "journey_head": "Odkrywaj {l} krainy i {g} ogrodów",
     "journey_garden": "Ogród {n} z {m} · {garden}",
-    "journey_sr": "Podróż: {land}. Mapa poziomów.",
     "scene_entry_sr": "Wejście do poziomu {n} · {garden}",
     "scene_level_sr": "Przejście na poziom {n} · {garden}",
     "pause_label": "Pauza",
@@ -386,7 +383,7 @@
      }
     },
     "end_title": "Wszystkie ogrody ożyły!",
-    "end_text": "Dziękujemy, ogrodniku. Cztery krainy znów kwitną, a losowy ogród zawsze czeka na ożywienie.",
+    "end_text": "Dziękujemy, ogrodniku. Wszystkie krainy znów kwitną, a losowy ogród zawsze czeka na ożywienie.",
     "end_gardener_sr": "Ogrodnik przy kryształowej altanie w Zorzowym ogrodzie",
     "land_title_gen": {
      "spring-meadow": "Krainy Wiosennej Łąki",
@@ -403,7 +400,17 @@
     "next_garden": "Następny ogród",
     "other_garden": "Inny ogród",
     "pause_restart_random": "Zacznij od nowa",
-    "pause_text_random": "Ogród jest zapisany. Możesz do niego wrócić, kiedy chcesz."
+    "pause_text_random": "Ogród jest zapisany. Możesz do niego wrócić, kiedy chcesz.",
+    "home_map": "Mapa ogrodów",
+    "home_help": "Jak grać",
+    "explain_title": "O co chodzi w grze?",
+    "explain_text": "Jesteś ogrodnikiem. Ogrody zwiędły, więc ruszasz w drogę, od krainy do krainy, i przywracasz im życie.",
+    "explain_step_1": "Przeciągnij sadzonki na grządkę.",
+    "explain_step_2": "Zapełnij cały rząd albo kolumnę, a kwiaty zakwitną.",
+    "explain_step_3": "Każdy ogród ma inne wyzwanie. Gdy mu sprostasz, ogród ożyje i ruszysz dalej.",
+    "explain_start": "Ruszamy!",
+    "explain_back": "Wracam",
+    "ride_sr": "Podróż do krainy: {land}"
    },
    "scenarios": {
     "game.rule-demo-spread": {
@@ -559,7 +566,34 @@
      },
      "random": {
       "revived": 0
-     }
+     },
+     "intro": true
+    },
+    "home.explanation": {
+     "screen": "home",
+     "notice": null,
+     "levels": {
+      "current": 1,
+      "ratings": {}
+     },
+     "random": {
+      "revived": 0
+     },
+     "explain": "start"
+    },
+    "home.explanation-help": {
+     "screen": "home",
+     "notice": null,
+     "levels": {
+      "current": 2,
+      "ratings": {
+       "1": 3
+      }
+     },
+     "random": {
+      "revived": 0
+     },
+     "explain": "help"
     },
     "home.with-records": {
      "screen": "home",
@@ -2064,68 +2098,6 @@
       }
      ],
      "drops": 0
-    },
-    "home.journey-level-7": {
-     "screen": "home",
-     "notice": null,
-     "levels": {
-      "current": 7,
-      "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
-       "4": 1,
-       "5": 3,
-       "6": 2
-      }
-     },
-     "random": {
-      "revived": 5
-     }
-    },
-    "home.journey-level-21": {
-     "screen": "home",
-     "notice": null,
-     "levels": {
-      "current": 11,
-      "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
-       "4": 1,
-       "5": 3,
-       "6": 2,
-       "7": 2,
-       "8": 3,
-       "9": 1,
-       "10": 2
-      }
-     },
-     "random": {
-      "revived": 12
-     }
-    },
-    "home.journey-level-68": {
-     "screen": "home",
-     "notice": null,
-     "levels": {
-      "current": 11,
-      "ratings": {
-       "1": 3,
-       "2": 2,
-       "3": 3,
-       "4": 1,
-       "5": 3,
-       "6": 2,
-       "7": 2,
-       "8": 3,
-       "9": 1,
-       "10": 2
-      }
-     },
-     "random": {
-      "revived": 48
-     }
     },
     "game.level-entry": {
      "screen": "game",
@@ -5494,6 +5466,72 @@
       "revived": 12,
       "attempt": true
      }
+    },
+    "journey.ride-start": {
+     "screen": "game",
+     "mode": "level",
+     "level": 1,
+     "seed": 31,
+     "ride": {
+      "level": 1,
+      "mark": "stand",
+      "plus": 700
+     }
+    },
+    "journey.ride-road": {
+     "screen": "game",
+     "mode": "level",
+     "level": 21,
+     "seed": 31,
+     "ride": {
+      "level": 21,
+      "mark": "ride",
+      "plus": 2400
+     }
+    },
+    "journey.ride-gate-spring": {
+     "screen": "game",
+     "mode": "level",
+     "level": 1,
+     "seed": 31,
+     "ride": {
+      "level": 1,
+      "mark": "wave",
+      "plus": 150
+     }
+    },
+    "journey.ride-gate-summer": {
+     "screen": "game",
+     "mode": "level",
+     "level": 21,
+     "seed": 31,
+     "ride": {
+      "level": 21,
+      "mark": "wave",
+      "plus": 150
+     }
+    },
+    "journey.ride-gate-autumn": {
+     "screen": "game",
+     "mode": "level",
+     "level": 41,
+     "seed": 31,
+     "ride": {
+      "level": 41,
+      "mark": "wave",
+      "plus": 150
+     }
+    },
+    "journey.ride-gate-winter": {
+     "screen": "game",
+     "mode": "level",
+     "level": 61,
+     "seed": 31,
+     "ride": {
+      "level": 61,
+      "mark": "wave",
+      "plus": 150
+     }
     }
    },
    "catalog": {
@@ -5533,8 +5571,7 @@
   "english": {
    "locale": "en",
    "strings": {
-    "app_name": "Bloomgrid",
-    "tagline": "Plant seedlings in an 8×8 garden bed",
+    "app_name": "Gardener of Faraway Lands",
     "score": "Flowers bloomed",
     "exit_label": "Exit to home screen",
     "watering_sr": "Watering: {d} of 3 drops",
@@ -5588,9 +5625,7 @@
      "drop": "cornflower",
      "berry": "cherry blossom"
     },
-    "journey_head": "Explore {l} lands and {g} gardens",
     "journey_garden": "Garden {n} of {m} · {garden}",
-    "journey_sr": "Journey: {land}. Level map.",
     "scene_entry_sr": "Entering level {n} · {garden}",
     "scene_level_sr": "On to level {n} · {garden}",
     "pause_label": "Pause",
@@ -5912,7 +5947,7 @@
      }
     },
     "end_title": "Every garden is alive!",
-    "end_text": "Thank you, gardener. All four lands are in bloom again, and there is always a random garden to revive.",
+    "end_text": "Thank you, gardener. Every land is in bloom again, and there is always a random garden to revive.",
     "end_gardener_sr": "The gardener by the crystal gazebo in the Aurora garden",
     "land_title_gen": {
      "spring-meadow": "the Land of the Spring Meadow",
@@ -5929,7 +5964,17 @@
     "next_garden": "Next garden",
     "other_garden": "Another garden",
     "pause_restart_random": "Start over",
-    "pause_text_random": "Your garden is saved. Come back to it whenever you like."
+    "pause_text_random": "Your garden is saved. Come back to it whenever you like.",
+    "home_map": "Garden map",
+    "home_help": "How to play",
+    "explain_title": "What’s the game about?",
+    "explain_text": "You are the gardener. The gardens have withered, so you set out from land to land to bring them back to life.",
+    "explain_step_1": "Drag the seedlings onto the bed.",
+    "explain_step_2": "Fill a whole row or column and the flowers will bloom.",
+    "explain_step_3": "Every garden has its own challenge. Meet it, and the garden comes alive and you travel on.",
+    "explain_start": "Let’s go!",
+    "explain_back": "Back",
+    "ride_sr": "Travelling to {land}"
    },
    "scenarios": {
     "game.rule-demo-spread": {
@@ -6085,7 +6130,34 @@
      },
      "random": {
       "revived": 0
-     }
+     },
+     "intro": true
+    },
+    "home.explanation": {
+     "screen": "home",
+     "notice": null,
+     "levels": {
+      "current": 1,
+      "ratings": {}
+     },
+     "random": {
+      "revived": 0
+     },
+     "explain": "start"
+    },
+    "home.explanation-help": {
+     "screen": "home",
+     "notice": null,
+     "levels": {
+      "current": 2,
+      "ratings": {
+       "1": 3
+      }
+     },
+     "random": {
+      "revived": 0
+     },
+     "explain": "help"
     },
     "game.random-start": {
      "screen": "game",
@@ -6939,6 +7011,17 @@
      "placed": 3,
      "resumed": true,
      "overlay": "pause"
+    },
+    "journey.ride-gate-summer": {
+     "screen": "game",
+     "mode": "level",
+     "level": 21,
+     "seed": 31,
+     "ride": {
+      "level": 21,
+      "mark": "wave",
+      "plus": 150
+     }
     }
    },
    "catalog": {
