@@ -1,0 +1,5 @@
+Single game object for a cozy painted garden puzzle game, in exactly the same art style as the attached reference: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges, light coming from the upper left.
+
+A storybook garden well seen from the FRONT: a low round wall of warm sandstone blocks, two wooden posts holding a small shingle roof above it, a wooden bucket hanging on a rope between the posts; it is a standing well, not a basin seen from above. It stands on a garden puzzle board that is seen from above, so show it from slightly above, with its front side facing the viewer STRAIGHT ON: left and right sides symmetric and not visible, horizontal edges exactly horizontal, vertical edges exactly vertical. Never isometric, never rotated, no corner towards the viewer, no strong perspective. The object is as wide as tall, compact and chunky, with a simple silhouette that is readable at a small size.
+
+One object only, centered, filling about 92 percent of the picture, on a plain flat pure white background. No ground, no grass patch, no text, no letters, no numbers, no watermark, no shadow on the background.

@@ -1,5 +1,16 @@
 # Changelog
 
+## r15 „Obiekty ogrodu i nowe plansze” (2026-12-25)
+
+- Rewizja bazowa: `r14.4`. Rewizja docelowa: `r15`. Wejście: Tomasz 2026-12-25 („w srodku moze byc brak grzadki bo stoi ull, w goru brak grzadki bo jest lawka ogrodniak”, „plansze ok”), Reprezentant D1–D5.
+- **component.board-object** (`BG.ruleLayer`, pole `objects` poziomu): malowany obiekt stoi w miejscu bez pól, które nie jest kształtem rabaty. Obiekt wewnątrz grządki stoi na trawniku (`.bg-lawn`), obiekt przy brzegu na tle ogrodu. Nie przyjmuje dotyku, nie rusza się, a po końcu gry ciemnieje z planszą.
+- Poziomy 4, 8 i 10–60: układy, cele, zasady i worki po strojeniu, jak w plikach poziomów gry.
+- Fontannę rysuje tylko zasada Krąg; inne miejsce bez pól w środku ma własny obiekt.
+- Karty celu: `goals` na 13 (dotąd 27), `two` na 19 (dotąd 36 i 56), „Wraca …” na 38, 48, 55, 56 i 58; historie na 25, 32 i 40, bez historii na 28.
+- Nowe stany: `game.level-13`, `-17`, `-42`, `-52`; `game.level-13-goal-card` i `game.level-19-goal-card` (także `.en`). Usunięte: brak. Znaczenie zmieniają `game.level-27-goal-card` i `game.level-36-goal-card` (sam znak zasady).
+- Nowe grafiki `assets/img/object-*.webp` (prompty i pochodzenie w `assets/`). Do narysowania po 2026-12-28: drzewo, młode drzewko, skrzynki i studnia od frontu; do tego czasu stoją jabłoń, taczka i obecna studnia. Znacznik wersji plików `?v=r14.4` → `?v=r15`.
+- Uzupełnienie tego samego dnia: na poziomach 18, 24, 55 i 57 cegły i Kamienie stoją poza ziemią (limit 24: 25, 55: 12 sadzonek), a stany `game.level-16` i `game.level-16-fall` mają pełną ziemię poziomu 16.
+
 ## r14.4 „Znak zasady na najniższym telefonie” (2026-12-25)
 
 - Rewizja bazowa: `r14.3`. Rewizja docelowa: `r14.4`. Powód: przy dwóch celach i dwóch zasadach drugi obrazek wychodził poza ekran, a doniczka zasłaniała licznik celu.

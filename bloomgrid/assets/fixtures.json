@@ -357,7 +357,6 @@
     "novelty_goals": "Poziom kończy się, gdy ziemia ożyje i bukiet będzie gotowy.",
     "win_sub_both": "Ogród ożywiony, bukiet zebrany!",
     "card_story_21": "Lato. Kwiaty same się tu rozsiewają. Pomóż im.",
-    "card_story_28": "Pszczoły posprzątają grządkę.",
     "card_story_41": "Jesień. Sad czeka na zbiór.",
     "card_story_61": "Zima. Polana skuta lodem.",
     "land_colors": {
@@ -439,26 +438,207 @@
      "summer-rose-garden": "Krainy Letniego Różanego Ogrodu",
      "golden-orchard": "Krainy Złotego Sadu",
      "frost-garden": "Krainy Szronowego Ogrodu"
-    }
+    },
+    "card_story_25": "Ktoś zostawił rozsadę. Dokończ.",
+    "card_story_32": "Cegły w kręgu też płyną.",
+    "card_story_40": "Lato w pełni."
    },
    "scenarios": {
-    "game.rule-demo-spread": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 21, "seed": 1121, "ruleDemo": "spread"},
-    "game.rule-demo-spread-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 21, "seed": 1121, "ruleDemo": "spread", "ruleDemoStart": true},
-    "game.rule-demo-ring": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 31, "seed": 1131, "ruleDemo": "ring"},
-    "game.rule-demo-ring-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 31, "seed": 1131, "ruleDemo": "ring", "ruleDemoStart": true},
-    "game.rule-demo-swirl": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 11, "seed": 1111, "ruleDemo": "swirl"},
-    "game.rule-demo-swirl-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 11, "seed": 1111, "ruleDemo": "swirl", "ruleDemoStart": true},
-    "game.rule-demo-fall": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 16, "seed": 1116, "ruleDemo": "fall"},
-    "game.rule-demo-fall-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 16, "seed": 1116, "ruleDemo": "fall", "ruleDemoStart": true},
-    "game.rule-demo-harvest": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 41, "seed": 1141, "ruleDemo": "harvest"},
-    "game.rule-demo-harvest-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 41, "seed": 1141, "ruleDemo": "harvest", "ruleDemoStart": true},
-    "game.rule-demo-hedgehog": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "ruleDemo": "hedgehog"},
-    "game.rule-demo-hedgehog-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "ruleDemo": "hedgehog", "ruleDemoStart": true},
-    "game.rule-demo-rake": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "ruleDemo": "rake"},
-    "game.rule-demo-rake-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "ruleDemo": "rake", "ruleDemoStart": true},
-    "game.rule-demo-slide": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "ruleDemo": "slide"},
-    "game.rule-demo-slide-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "ruleDemo": "slide", "ruleDemoStart": true},
-    "game.level-36-pause": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 36, "seed": 1136, "overlay": "pause"},
+    "game.rule-demo-spread": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 21,
+     "seed": 1121,
+     "ruleDemo": "spread"
+    },
+    "game.rule-demo-spread-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 21,
+     "seed": 1121,
+     "ruleDemo": "spread",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-ring": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 31,
+     "seed": 1131,
+     "ruleDemo": "ring"
+    },
+    "game.rule-demo-ring-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 31,
+     "seed": 1131,
+     "ruleDemo": "ring",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-swirl": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1111,
+     "ruleDemo": "swirl"
+    },
+    "game.rule-demo-swirl-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1111,
+     "ruleDemo": "swirl",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-fall": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 16,
+     "seed": 1116,
+     "ruleDemo": "fall"
+    },
+    "game.rule-demo-fall-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 16,
+     "seed": 1116,
+     "ruleDemo": "fall",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-harvest": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 41,
+     "seed": 1141,
+     "ruleDemo": "harvest"
+    },
+    "game.rule-demo-harvest-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 41,
+     "seed": 1141,
+     "ruleDemo": "harvest",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-hedgehog": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "ruleDemo": "hedgehog"
+    },
+    "game.rule-demo-hedgehog-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "ruleDemo": "hedgehog",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-rake": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "ruleDemo": "rake"
+    },
+    "game.rule-demo-rake-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "ruleDemo": "rake",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-slide": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "ruleDemo": "slide"
+    },
+    "game.rule-demo-slide-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "ruleDemo": "slide",
+     "ruleDemoStart": true
+    },
+    "game.level-36-pause": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 36,
+     "seed": 1136,
+     "overlay": "pause"
+    },
     "home.first-run": {
      "screen": "home",
      "records": {
@@ -3452,24 +3632,24 @@
      "seed": 944,
      "cans": 1,
      "ground": [
+      "xggggggx",
       "gggggggg",
       "gggggggg",
       "gggggggg",
       "gggggggg",
       "gggggggg",
       "gggggggg",
-      "gggggggg",
-      "gggggggg"
+      "xggggggx"
      ],
      "board": [
-      "..p.....",
+      "x.p....x",
       "........",
       ".l...s..",
       "........",
       "s.......",
       "......bb",
       "s.p..d.b",
-      "dd...lp."
+      "xd...lpx"
      ],
      "placed": 22,
      "score": 0,
@@ -3656,26 +3836,26 @@
      "seed": 944,
      "cans": 0,
      "ground": [
-      "ssssssss",
+      "xssssssx",
       "ssssssss",
       "ssssssss",
       "ssssssss",
       "ssssssss",
       "ggggssss",
       "gggggggg",
-      "gggggggg"
+      "xggggggx"
      ],
      "board": [
-      "pp.ldd.s",
+      "xp.ldd.x",
       "lsdd.bp.",
       "b.pls.dd",
       ".lbbdp.l",
       "sd.pl.bb",
       "..l.d.p.",
       "........",
-      "d......."
+      "x......x"
      ],
-     "placed": 26,
+     "placed": 25,
      "score": 144,
      "levelEnd": "fail",
      "reason": "bag",
@@ -3992,24 +4172,24 @@
      "seed": 944,
      "cans": 0,
      "ground": [
-      "gggggggg",
+      "xggggggx",
       "gggggggg",
       "gggggggg",
       "gggggggg",
       "ssssgggg",
       "ssssgggg",
       "ssssssss",
-      "ssssssss"
+      "xssssssx"
      ],
      "board": [
-      "..p...d.",
+      "x.p...dx",
       "........",
       ".ll..s..",
       "........",
       "s.......",
       "ss....bb",
       "sdp..dbb",
-      "ddp..lpp"
+      "xdp..lpx"
      ],
      "placed": 13,
      "score": 176,
@@ -4244,7 +4424,7 @@
       "........",
       "........",
       "ssssssss",
-      "s.ssssss"
+      "ssssssss"
      ],
      "tray": [
       {
@@ -4289,7 +4469,7 @@
       "........",
       "........",
       "ssssssss",
-      "s.ssssss"
+      "ssssssss"
      ],
      "tray": [
       {
@@ -4524,14 +4704,14 @@
      "level": 36,
      "seed": 1136,
      "board": [
-      "...slbds",
+      "...xxbds",
       "........",
       "..p.p...",
       "..bxx...",
       "...xxb..",
       "..s.s...",
       "........",
-      ".l....d."
+      ".l.xx.d."
      ],
      "tray": [
       {
@@ -4559,14 +4739,14 @@
      "level": 36,
      "seed": 1136,
      "board": [
-      "...slbds",
+      "...xxbds",
       "........",
       "..p.p...",
       "..bxx...",
       "...xxb..",
       "..s.s...",
       "........",
-      ".l....d."
+      ".l.xx.d."
      ],
      "tray": [
       {
@@ -4666,13 +4846,272 @@
       "col": 3
      }
     },
-    "game.level-46": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "board": ["s..s.s..", ".s.s..s.", "s..s.s..", "........", "........", "pld..bpl", "........", "........"], "hedgehog": 0, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "l4-a", "color": "drop"}, {"shape": "corner3-br", "color": "sun"}]},
-    "game.level-46-row-3": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "board": [".....s..", ".s.s..s.", "s..s.s..", "...b....", "..pl....", "pld..bpl", "....d...", "........"], "hedgehog": 2, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "l4-a", "color": "drop"}, {"shape": "corner3-br", "color": "sun"}], "placed": 6, "got": {"green": 0, "colors": {"sun": 3}}},
-    "game.level-46-hedgehog": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "board": ["s..s.s..", ".s.s..s.", "s..s.s..", "........", "........", "pld..bpl", "........", "........"], "hedgehog": 0, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "l4-a", "color": "drop"}, {"shape": "corner3-br", "color": "sun"}], "replay": true, "move": {"slot": 0, "row": 5, "col": 3}},
-    "game.level-51-rake": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "board": ["........", "........", "........", ".p.b..d.", "sld..bpl", ".b..s.l.", "........", "........"], "tray": [{"shape": "line2-h", "color": "drop"}, {"shape": "line4-h", "color": "sun"}, {"shape": "l4-a", "color": "berry"}], "replay": true, "move": {"slot": 0, "row": 4, "col": 3}},
-    "game.level-56": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 56, "seed": 1156, "board": ["...p....", "...s....", ".slbl.d.", "pls..dbs", "..l.lsp.", "...l....", "...b....", "...d...."], "tray": [{"shape": "corner3-tl", "color": "drop"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}]},
-    "game.level-56-two": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 56, "seed": 1156, "board": ["...p....", "...s....", ".slbl.d.", "pls..dbs", "..l.lsp.", "...l....", "...b....", "...d...."], "tray": [{"shape": "corner3-tl", "color": "drop"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "replay": true, "move": {"slot": 0, "row": 3, "col": 3}},
-    "game.level-51": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "board": ["........", "........", "........", ".p.b..d.", "sld..bpl", ".b..s.l.", "........", "........"], "tray": [{"shape": "line2-h", "color": "drop"}, {"shape": "line4-h", "color": "sun"}, {"shape": "l4-a", "color": "berry"}]},
+    "game.level-46": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "board": [
+      "s..s.s..",
+      ".s.s..s.",
+      "s..s.s..",
+      "........",
+      "........",
+      "pld..bpl",
+      "........",
+      "........"
+     ],
+     "hedgehog": 0,
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      },
+      {
+       "shape": "corner3-br",
+       "color": "sun"
+      }
+     ]
+    },
+    "game.level-46-row-3": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "board": [
+      ".....s..",
+      ".s.s..s.",
+      "s..s.s..",
+      "...b....",
+      "..pl....",
+      "pld..bpl",
+      "....d...",
+      "........"
+     ],
+     "hedgehog": 2,
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      },
+      {
+       "shape": "corner3-br",
+       "color": "sun"
+      }
+     ],
+     "placed": 6,
+     "got": {
+      "green": 0,
+      "colors": {
+       "sun": 3
+      }
+     }
+    },
+    "game.level-46-hedgehog": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "board": [
+      "s..s.s..",
+      ".s.s..s.",
+      "s..s.s..",
+      "........",
+      "........",
+      "pld..bpl",
+      "........",
+      "........"
+     ],
+     "hedgehog": 0,
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      },
+      {
+       "shape": "corner3-br",
+       "color": "sun"
+      }
+     ],
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 5,
+      "col": 3
+     }
+    },
+    "game.level-51-rake": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "board": [
+      "........",
+      "........",
+      "........",
+      ".p.b..d.",
+      "sld..bpl",
+      ".b..s.l.",
+      "........",
+      "........"
+     ],
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "drop"
+      },
+      {
+       "shape": "line4-h",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "berry"
+      }
+     ],
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 4,
+      "col": 3
+     }
+    },
+    "game.level-56": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 56,
+     "seed": 1156,
+     "board": [
+      "xx.p....",
+      "xx.s....",
+      ".slbl.d.",
+      "pls..dbs",
+      "..l.lsp.",
+      "...l....",
+      "...b..xx",
+      "...d..xx"
+     ],
+     "tray": [
+      {
+       "shape": "corner3-tl",
+       "color": "drop"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ]
+    },
+    "game.level-56-two": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 56,
+     "seed": 1156,
+     "board": [
+      "xx.p....",
+      "xx.s....",
+      ".slbl.d.",
+      "pls..dbs",
+      "..l.lsp.",
+      "...l....",
+      "...b..xx",
+      "...d..xx"
+     ],
+     "tray": [
+      {
+       "shape": "corner3-tl",
+       "color": "drop"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 3,
+      "col": 3
+     }
+    },
+    "game.level-51": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "board": [
+      "........",
+      "........",
+      "........",
+      ".p.b..d.",
+      "sld..bpl",
+      ".b..s.l.",
+      "........",
+      "........"
+     ],
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "drop"
+      },
+      {
+       "shape": "line4-h",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "berry"
+      }
+     ]
+    },
     "game.level-61": {
      "screen": "game",
      "mode": "level",
@@ -4833,12 +5272,127 @@
      "seed": 1128,
      "goalCard": true
     },
-    "game.level-26": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 26, "seed": 1126, "board": ["p.......", ".....s..", ".d......", ".....d..", "..d...b.", "l.....d.", "...d....", "d.dpdlds"], "tray": [{"shape": "line2-v", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "line3-h", "color": "leaf"}], "placed": 3},
-    "game.level-26-bees": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 26, "seed": 1126, "board": ["p.......", ".....s..", ".d......", ".....d..", "..d...b.", "l.....d.", "...d....", "d.dpdlds"], "tray": [{"shape": "line2-v", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "line3-h", "color": "leaf"}], "placed": 3, "replay": true, "move": {"slot": 0, "row": 6, "col": 1}},
-    "game.level-27-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 27, "seed": 1127, "goalCard": true},
-    "game.level-38-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 38, "seed": 1138, "goalCard": true},
-    "game.rule-demo-bees": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 26, "seed": 1126, "ruleDemo": "bees"},
-    "game.rule-demo-bees-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 26, "seed": 1126, "ruleDemo": "bees", "ruleDemoStart": true},
+    "game.level-26": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 26,
+     "seed": 1126,
+     "board": [
+      "p.......",
+      ".....s..",
+      ".d......",
+      "...xxd..",
+      "..dxx.b.",
+      "l.....d.",
+      "...d....",
+      "d.dpdlds"
+     ],
+     "tray": [
+      {
+       "shape": "line2-v",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "line3-h",
+       "color": "leaf"
+      }
+     ],
+     "placed": 3
+    },
+    "game.level-26-bees": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 26,
+     "seed": 1126,
+     "board": [
+      "p.......",
+      ".....s..",
+      ".d......",
+      "...xxd..",
+      "..dxx.b.",
+      "l.....d.",
+      "...d....",
+      "d.dpdlds"
+     ],
+     "tray": [
+      {
+       "shape": "line2-v",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "line3-h",
+       "color": "leaf"
+      }
+     ],
+     "placed": 3,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 6,
+      "col": 1
+     }
+    },
+    "game.level-27-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 27,
+     "seed": 1127,
+     "goalCard": true
+    },
+    "game.level-38-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 38,
+     "seed": 1138,
+     "goalCard": true
+    },
+    "game.rule-demo-bees": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 26,
+     "seed": 1126,
+     "ruleDemo": "bees"
+    },
+    "game.rule-demo-bees-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 26,
+     "seed": 1126,
+     "ruleDemo": "bees",
+     "ruleDemoStart": true
+    },
     "game.level-31-goal-card": {
      "screen": "game",
      "mode": "level",
@@ -4872,8 +5426,28 @@
      "seed": 1141,
      "goalCard": true
     },
-    "game.level-46-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "goalCard": true},
-    "game.level-56-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 56, "seed": 1156, "goalCard": true},
+    "game.level-46-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "goalCard": true
+    },
+    "game.level-56-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 56,
+     "seed": 1156,
+     "goalCard": true
+    },
     "game.level-51-goal-card": {
      "screen": "game",
      "mode": "level",
@@ -4907,40 +5481,781 @@
      "seed": 1171,
      "goalCard": true
     },
-    "game.level-61-stay-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "board": ["........", "........", "........", "ps...lbd", "........", "........", ".....d..", "slp...db"], "tray": [{"shape": "line3-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "placed": 6, "drag": {"slot": 0, "row": 3, "col": 2}},
-    "game.level-61-stay": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "board": ["........", "........", "........", "ps...lbd", "........", "........", ".....d..", "slp...db"], "tray": [{"shape": "line3-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "placed": 6, "replay": true, "move": {"slot": 0, "row": 3, "col": 2}},
-    "game.level-66-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "goalCard": true},
-    "game.level-66": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166},
-    "game.level-66-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "drag": {"slot": 0, "row": 4, "col": 3}},
-    "game.level-66-globe": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "replay": true, "move": {"slot": 0, "row": 4, "col": 3}},
-    "game.level-71": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171},
-    "game.level-71-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "drag": {"slot": 0, "row": 4, "col": 0}},
-    "game.level-71-bullfinch": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "replay": true, "move": {"slot": 0, "row": 4, "col": 0}},
-    "game.level-71-wait": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "board": ["........", "........", "........", "........", "........", "........", "........", "........"], "bullfinch": null, "placed": 9, "got": {"green": 0, "colors": {"poppy": 9}}},
-    "game.level-76-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "goalCard": true},
-    "game.level-76": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "board": ["........", ".ld.p.sb", "sdb..lps", "b.sl.dp.", "........", "pp......", "pp......", "....dd.."], "sunray": 2, "placed": 2, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}]},
-    "game.level-76-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "board": ["........", ".ld.p.sb", "sdb..lps", "b.sl.dp.", "........", "pp......", "pp......", "....dd.."], "sunray": 2, "placed": 2, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "drag": {"slot": 0, "row": 2, "col": 3}},
-    "game.level-76-sunray": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "board": ["........", ".ld.p.sb", "sdb..lps", "b.sl.dp.", "........", "pp......", "pp......", "....dd.."], "sunray": 2, "placed": 2, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "sun"}, {"shape": "l4-a", "color": "drop"}], "replay": true, "move": {"slot": 0, "row": 2, "col": 3}},
-    "game.level-76-light": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "replay": true, "move": {"slot": 1, "row": 7, "col": 4}},
-    "game.level-79-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "goalCard": true},
-    "game.level-79": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "board": ["........", "..s..l..", "........", ".B.KK.B.", ".B.KK.B.", "pld..bsd", ".s.s.s..", "..sps..."], "sunray": 5, "bullfinch": 51, "placed": 8, "got": {"green": 0, "colors": {"sun": 2}}, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "poppy"}, {"shape": "l4-a", "color": "drop"}]},
-    "game.level-79-drag": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "board": ["........", "..s..l..", "........", ".B.KK.B.", ".B.KK.B.", "pld..bsd", ".s.s.s..", "..sps..."], "sunray": 5, "bullfinch": 51, "placed": 8, "got": {"green": 0, "colors": {"sun": 2}}, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "poppy"}, {"shape": "l4-a", "color": "drop"}], "drag": {"slot": 0, "row": 5, "col": 3}},
-    "game.level-79-two": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "board": ["........", "..s..l..", "........", ".B.KK.B.", ".B.KK.B.", "pld..bsd", ".s.s.s..", "..sps..."], "sunray": 5, "bullfinch": 51, "placed": 8, "got": {"green": 0, "colors": {"sun": 2}}, "tray": [{"shape": "line2-h", "color": "berry"}, {"shape": "square2", "color": "poppy"}, {"shape": "l4-a", "color": "drop"}], "replay": true, "move": {"slot": 0, "row": 5, "col": 3}},
-    "game.level-80-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 80, "seed": 1180, "goalCard": true},
-    "game.level-80-win": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 80, "seed": 1180, "levelEnd": "win", "board": ["........", ".p....p.", "........", "........", "........", "........", ".....s..", "..ld...."], "ground": ["gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg", "gggggggg"], "placed": 20},
-    "game.rule-demo-globe": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "ruleDemo": "globe"},
-    "game.rule-demo-globe-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "ruleDemo": "globe", "ruleDemoStart": true},
-    "game.rule-demo-bullfinch": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "ruleDemo": "bullfinch"},
-    "game.rule-demo-bullfinch-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "ruleDemo": "bullfinch", "ruleDemoStart": true},
-    "game.rule-demo-sunray": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "ruleDemo": "sunray"},
-    "game.rule-demo-sunray-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "ruleDemo": "sunray", "ruleDemoStart": true},
-    "home.journey-complete": {"screen": "home", "records": {"daily": 298}, "notice": null, "levels": {"current": 81, "max": 80, "ratings": {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 1, "10": 1, "11": 1, "12": 1, "13": 1, "14": 1, "15": 1, "16": 1, "17": 1, "18": 1, "19": 1, "20": 1, "21": 1, "22": 1, "23": 1, "24": 1, "25": 1, "26": 1, "27": 1, "28": 1, "29": 1, "30": 1, "31": 1, "32": 1, "33": 1, "34": 1, "35": 1, "36": 1, "37": 1, "38": 1, "39": 1, "40": 1, "41": 1, "42": 1, "43": 1, "44": 1, "45": 1, "46": 1, "47": 1, "48": 1, "49": 1, "50": 1, "51": 1, "52": 1, "53": 1, "54": 1, "55": 1, "56": 1, "57": 1, "58": 1, "59": 1, "60": 1, "61": 1, "62": 1, "63": 1, "64": 1, "65": 1, "66": 1, "67": 1, "68": 1, "69": 1, "70": 1, "71": 1, "72": 1, "73": 1, "74": 1, "75": 1, "76": 1, "77": 1, "78": 1, "79": 1, "80": 1}}, "saved": {"score": 312}},
+    "game.level-61-stay-drag": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "board": [
+      "........",
+      "........",
+      "........",
+      "ps...lbd",
+      "........",
+      "........",
+      ".....d..",
+      "slp...db"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "drag": {
+      "slot": 0,
+      "row": 3,
+      "col": 2
+     }
+    },
+    "game.level-61-stay": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "board": [
+      "........",
+      "........",
+      "........",
+      "ps...lbd",
+      "........",
+      "........",
+      ".....d..",
+      "slp...db"
+     ],
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "placed": 6,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 3,
+      "col": 2
+     }
+    },
+    "game.level-66-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166,
+     "goalCard": true
+    },
+    "game.level-66": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166
+    },
+    "game.level-66-drag": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166,
+     "drag": {
+      "slot": 0,
+      "row": 4,
+      "col": 3
+     }
+    },
+    "game.level-66-globe": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 4,
+      "col": 3
+     }
+    },
+    "game.level-71": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171
+    },
+    "game.level-71-drag": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "drag": {
+      "slot": 0,
+      "row": 4,
+      "col": 0
+     }
+    },
+    "game.level-71-bullfinch": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 4,
+      "col": 0
+     }
+    },
+    "game.level-71-wait": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "board": [
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........"
+     ],
+     "bullfinch": null,
+     "placed": 9,
+     "got": {
+      "green": 0,
+      "colors": {
+       "poppy": 9
+      }
+     }
+    },
+    "game.level-76-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "goalCard": true
+    },
+    "game.level-76": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "board": [
+      "........",
+      ".ld.p.sb",
+      "sdb..lps",
+      "b.sl.dp.",
+      "........",
+      "pp......",
+      "pp......",
+      "....dd.."
+     ],
+     "sunray": 2,
+     "placed": 2,
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ]
+    },
+    "game.level-76-drag": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "board": [
+      "........",
+      ".ld.p.sb",
+      "sdb..lps",
+      "b.sl.dp.",
+      "........",
+      "pp......",
+      "pp......",
+      "....dd.."
+     ],
+     "sunray": 2,
+     "placed": 2,
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "drag": {
+      "slot": 0,
+      "row": 2,
+      "col": 3
+     }
+    },
+    "game.level-76-sunray": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "board": [
+      "........",
+      ".ld.p.sb",
+      "sdb..lps",
+      "b.sl.dp.",
+      "........",
+      "pp......",
+      "pp......",
+      "....dd.."
+     ],
+     "sunray": 2,
+     "placed": 2,
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "sun"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 2,
+      "col": 3
+     }
+    },
+    "game.level-76-light": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "replay": true,
+     "move": {
+      "slot": 1,
+      "row": 7,
+      "col": 4
+     }
+    },
+    "game.level-79-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 79,
+     "seed": 1179,
+     "goalCard": true
+    },
+    "game.level-79": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 79,
+     "seed": 1179,
+     "board": [
+      "........",
+      "..s..l..",
+      "........",
+      ".B.KK.B.",
+      ".B.KK.B.",
+      "pld..bsd",
+      ".s.s.s..",
+      "..sps..."
+     ],
+     "sunray": 5,
+     "bullfinch": 51,
+     "placed": 8,
+     "got": {
+      "green": 0,
+      "colors": {
+       "sun": 2
+      }
+     },
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "poppy"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ]
+    },
+    "game.level-79-drag": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 79,
+     "seed": 1179,
+     "board": [
+      "........",
+      "..s..l..",
+      "........",
+      ".B.KK.B.",
+      ".B.KK.B.",
+      "pld..bsd",
+      ".s.s.s..",
+      "..sps..."
+     ],
+     "sunray": 5,
+     "bullfinch": 51,
+     "placed": 8,
+     "got": {
+      "green": 0,
+      "colors": {
+       "sun": 2
+      }
+     },
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "poppy"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "drag": {
+      "slot": 0,
+      "row": 5,
+      "col": 3
+     }
+    },
+    "game.level-79-two": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 79,
+     "seed": 1179,
+     "board": [
+      "........",
+      "..s..l..",
+      "........",
+      ".B.KK.B.",
+      ".B.KK.B.",
+      "pld..bsd",
+      ".s.s.s..",
+      "..sps..."
+     ],
+     "sunray": 5,
+     "bullfinch": 51,
+     "placed": 8,
+     "got": {
+      "green": 0,
+      "colors": {
+       "sun": 2
+      }
+     },
+     "tray": [
+      {
+       "shape": "line2-h",
+       "color": "berry"
+      },
+      {
+       "shape": "square2",
+       "color": "poppy"
+      },
+      {
+       "shape": "l4-a",
+       "color": "drop"
+      }
+     ],
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 5,
+      "col": 3
+     }
+    },
+    "game.level-80-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 80,
+     "seed": 1180,
+     "goalCard": true
+    },
+    "game.level-80-win": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 80,
+     "seed": 1180,
+     "levelEnd": "win",
+     "board": [
+      "........",
+      ".p....p.",
+      "........",
+      "........",
+      "........",
+      "........",
+      ".....s..",
+      "..ld...."
+     ],
+     "ground": [
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg"
+     ],
+     "placed": 20
+    },
+    "game.rule-demo-globe": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166,
+     "ruleDemo": "globe"
+    },
+    "game.rule-demo-globe-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166,
+     "ruleDemo": "globe",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-bullfinch": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "ruleDemo": "bullfinch"
+    },
+    "game.rule-demo-bullfinch-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "ruleDemo": "bullfinch",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-sunray": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "ruleDemo": "sunray"
+    },
+    "game.rule-demo-sunray-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "ruleDemo": "sunray",
+     "ruleDemoStart": true
+    },
+    "home.journey-complete": {
+     "screen": "home",
+     "records": {
+      "daily": 298
+     },
+     "notice": null,
+     "levels": {
+      "current": 81,
+      "max": 80,
+      "ratings": {
+       "1": 1,
+       "2": 1,
+       "3": 1,
+       "4": 1,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
+       "9": 1,
+       "10": 1,
+       "11": 1,
+       "12": 1,
+       "13": 1,
+       "14": 1,
+       "15": 1,
+       "16": 1,
+       "17": 1,
+       "18": 1,
+       "19": 1,
+       "20": 1,
+       "21": 1,
+       "22": 1,
+       "23": 1,
+       "24": 1,
+       "25": 1,
+       "26": 1,
+       "27": 1,
+       "28": 1,
+       "29": 1,
+       "30": 1,
+       "31": 1,
+       "32": 1,
+       "33": 1,
+       "34": 1,
+       "35": 1,
+       "36": 1,
+       "37": 1,
+       "38": 1,
+       "39": 1,
+       "40": 1,
+       "41": 1,
+       "42": 1,
+       "43": 1,
+       "44": 1,
+       "45": 1,
+       "46": 1,
+       "47": 1,
+       "48": 1,
+       "49": 1,
+       "50": 1,
+       "51": 1,
+       "52": 1,
+       "53": 1,
+       "54": 1,
+       "55": 1,
+       "56": 1,
+       "57": 1,
+       "58": 1,
+       "59": 1,
+       "60": 1,
+       "61": 1,
+       "62": 1,
+       "63": 1,
+       "64": 1,
+       "65": 1,
+       "66": 1,
+       "67": 1,
+       "68": 1,
+       "69": 1,
+       "70": 1,
+       "71": 1,
+       "72": 1,
+       "73": 1,
+       "74": 1,
+       "75": 1,
+       "76": 1,
+       "77": 1,
+       "78": 1,
+       "79": 1,
+       "80": 1
+      }
+     },
+     "saved": {
+      "score": 312
+     }
+    },
     "journey.end": {
      "screen": "map",
      "end": true,
      "records": {
       "daily": 298
      }
+    },
+    "game.level-13-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 13,
+     "seed": 1113,
+     "goalCard": true
+    },
+    "game.level-19-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 19,
+     "seed": 1119,
+     "goalCard": true
+    },
+    "game.level-13": {
+     "screen": "game",
+     "mode": "level",
+     "level": 13,
+     "records": {
+      "daily": 298
+     },
+     "seed": 1113,
+     "cans": 0
+    },
+    "game.level-17": {
+     "screen": "game",
+     "mode": "level",
+     "level": 17,
+     "records": {
+      "daily": 298
+     },
+     "seed": 1117,
+     "cans": 0
+    },
+    "game.level-42": {
+     "screen": "game",
+     "mode": "level",
+     "level": 42,
+     "records": {
+      "daily": 298
+     },
+     "seed": 1142,
+     "cans": 0
+    },
+    "game.level-52": {
+     "screen": "game",
+     "mode": "level",
+     "level": 52,
+     "records": {
+      "daily": 298
+     },
+     "seed": 1152,
+     "cans": 0
     }
    },
    "catalog": {
@@ -5334,7 +6649,6 @@
     "novelty_goals": "The level ends when the soil is alive and the bouquet is ready.",
     "win_sub_both": "Garden revived, bouquet picked!",
     "card_story_21": "Summer. Flowers seed themselves here. Help them.",
-    "card_story_28": "The bees will tidy up the garden.",
     "card_story_41": "Autumn. The orchard is ready for harvest.",
     "card_story_61": "Winter. The glade is locked in ice.",
     "land_colors": {
@@ -5416,26 +6730,207 @@
      "summer-rose-garden": "the Land of the Summer Rose Garden",
      "golden-orchard": "the Land of the Golden Orchard",
      "frost-garden": "the Land of the Frost Garden"
-    }
+    },
+    "card_story_25": "Someone left seedlings here. Finish the job.",
+    "card_story_32": "Bricks in the ring float too.",
+    "card_story_40": "Summer in full bloom."
    },
    "scenarios": {
-    "game.rule-demo-spread": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 21, "seed": 1121, "ruleDemo": "spread"},
-    "game.rule-demo-spread-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 21, "seed": 1121, "ruleDemo": "spread", "ruleDemoStart": true},
-    "game.rule-demo-ring": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 31, "seed": 1131, "ruleDemo": "ring"},
-    "game.rule-demo-ring-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 31, "seed": 1131, "ruleDemo": "ring", "ruleDemoStart": true},
-    "game.rule-demo-swirl": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 11, "seed": 1111, "ruleDemo": "swirl"},
-    "game.rule-demo-swirl-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 11, "seed": 1111, "ruleDemo": "swirl", "ruleDemoStart": true},
-    "game.rule-demo-fall": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 16, "seed": 1116, "ruleDemo": "fall"},
-    "game.rule-demo-fall-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 16, "seed": 1116, "ruleDemo": "fall", "ruleDemoStart": true},
-    "game.rule-demo-harvest": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 41, "seed": 1141, "ruleDemo": "harvest"},
-    "game.rule-demo-harvest-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 41, "seed": 1141, "ruleDemo": "harvest", "ruleDemoStart": true},
-    "game.rule-demo-hedgehog": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "ruleDemo": "hedgehog"},
-    "game.rule-demo-hedgehog-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "ruleDemo": "hedgehog", "ruleDemoStart": true},
-    "game.rule-demo-rake": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "ruleDemo": "rake"},
-    "game.rule-demo-rake-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 51, "seed": 1151, "ruleDemo": "rake", "ruleDemoStart": true},
-    "game.rule-demo-slide": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "ruleDemo": "slide"},
-    "game.rule-demo-slide-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 61, "seed": 1161, "ruleDemo": "slide", "ruleDemoStart": true},
-    "game.level-36-pause": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 36, "seed": 1136, "overlay": "pause"},
+    "game.rule-demo-spread": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 21,
+     "seed": 1121,
+     "ruleDemo": "spread"
+    },
+    "game.rule-demo-spread-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 21,
+     "seed": 1121,
+     "ruleDemo": "spread",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-ring": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 31,
+     "seed": 1131,
+     "ruleDemo": "ring"
+    },
+    "game.rule-demo-ring-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 31,
+     "seed": 1131,
+     "ruleDemo": "ring",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-swirl": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1111,
+     "ruleDemo": "swirl"
+    },
+    "game.rule-demo-swirl-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 11,
+     "seed": 1111,
+     "ruleDemo": "swirl",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-fall": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 16,
+     "seed": 1116,
+     "ruleDemo": "fall"
+    },
+    "game.rule-demo-fall-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 16,
+     "seed": 1116,
+     "ruleDemo": "fall",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-harvest": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 41,
+     "seed": 1141,
+     "ruleDemo": "harvest"
+    },
+    "game.rule-demo-harvest-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 41,
+     "seed": 1141,
+     "ruleDemo": "harvest",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-hedgehog": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "ruleDemo": "hedgehog"
+    },
+    "game.rule-demo-hedgehog-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "ruleDemo": "hedgehog",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-rake": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "ruleDemo": "rake"
+    },
+    "game.rule-demo-rake-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 51,
+     "seed": 1151,
+     "ruleDemo": "rake",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-slide": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "ruleDemo": "slide"
+    },
+    "game.rule-demo-slide-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 61,
+     "seed": 1161,
+     "ruleDemo": "slide",
+     "ruleDemoStart": true
+    },
+    "game.level-36-pause": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 36,
+     "seed": 1136,
+     "overlay": "pause"
+    },
     "home.first-run": {
      "screen": "home",
      "records": {
@@ -6022,10 +7517,51 @@
      "seed": 1128,
      "goalCard": true
     },
-    "game.level-27-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 27, "seed": 1127, "goalCard": true},
-    "game.level-38-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 38, "seed": 1138, "goalCard": true},
-    "game.rule-demo-bees": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 26, "seed": 1126, "ruleDemo": "bees"},
-    "game.rule-demo-bees-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 26, "seed": 1126, "ruleDemo": "bees", "ruleDemoStart": true},
+    "game.level-27-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 27,
+     "seed": 1127,
+     "goalCard": true
+    },
+    "game.level-38-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 38,
+     "seed": 1138,
+     "goalCard": true
+    },
+    "game.rule-demo-bees": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 26,
+     "seed": 1126,
+     "ruleDemo": "bees"
+    },
+    "game.rule-demo-bees-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 26,
+     "seed": 1126,
+     "ruleDemo": "bees",
+     "ruleDemoStart": true
+    },
     "game.level-31-goal-card": {
      "screen": "game",
      "mode": "level",
@@ -6059,8 +7595,28 @@
      "seed": 1141,
      "goalCard": true
     },
-    "game.level-46-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 46, "seed": 1146, "goalCard": true},
-    "game.level-56-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 56, "seed": 1156, "goalCard": true},
+    "game.level-46-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 46,
+     "seed": 1146,
+     "goalCard": true
+    },
+    "game.level-56-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 56,
+     "seed": 1156,
+     "goalCard": true
+    },
     "game.level-51-goal-card": {
      "screen": "game",
      "mode": "level",
@@ -6094,23 +7650,283 @@
      "seed": 1171,
      "goalCard": true
     },
-    "game.level-66-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "goalCard": true},
-    "game.level-76-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "goalCard": true},
-    "game.level-79-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 79, "seed": 1179, "goalCard": true},
-    "game.level-80-goal-card": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 80, "seed": 1180, "goalCard": true},
-    "game.rule-demo-globe": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "ruleDemo": "globe"},
-    "game.rule-demo-globe-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 66, "seed": 1166, "ruleDemo": "globe", "ruleDemoStart": true},
-    "game.rule-demo-bullfinch": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "ruleDemo": "bullfinch"},
-    "game.rule-demo-bullfinch-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 71, "seed": 1171, "ruleDemo": "bullfinch", "ruleDemoStart": true},
-    "game.rule-demo-sunray": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "ruleDemo": "sunray"},
-    "game.rule-demo-sunray-start": {"screen": "game", "mode": "level", "records": {"daily": 298}, "cans": 0, "level": 76, "seed": 1176, "ruleDemo": "sunray", "ruleDemoStart": true},
-    "home.journey-complete": {"screen": "home", "records": {"daily": 298}, "notice": null, "levels": {"current": 81, "max": 80, "ratings": {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 1, "10": 1, "11": 1, "12": 1, "13": 1, "14": 1, "15": 1, "16": 1, "17": 1, "18": 1, "19": 1, "20": 1, "21": 1, "22": 1, "23": 1, "24": 1, "25": 1, "26": 1, "27": 1, "28": 1, "29": 1, "30": 1, "31": 1, "32": 1, "33": 1, "34": 1, "35": 1, "36": 1, "37": 1, "38": 1, "39": 1, "40": 1, "41": 1, "42": 1, "43": 1, "44": 1, "45": 1, "46": 1, "47": 1, "48": 1, "49": 1, "50": 1, "51": 1, "52": 1, "53": 1, "54": 1, "55": 1, "56": 1, "57": 1, "58": 1, "59": 1, "60": 1, "61": 1, "62": 1, "63": 1, "64": 1, "65": 1, "66": 1, "67": 1, "68": 1, "69": 1, "70": 1, "71": 1, "72": 1, "73": 1, "74": 1, "75": 1, "76": 1, "77": 1, "78": 1, "79": 1, "80": 1}}, "saved": {"score": 312}},
+    "game.level-66-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166,
+     "goalCard": true
+    },
+    "game.level-76-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "goalCard": true
+    },
+    "game.level-79-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 79,
+     "seed": 1179,
+     "goalCard": true
+    },
+    "game.level-80-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 80,
+     "seed": 1180,
+     "goalCard": true
+    },
+    "game.rule-demo-globe": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166,
+     "ruleDemo": "globe"
+    },
+    "game.rule-demo-globe-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 66,
+     "seed": 1166,
+     "ruleDemo": "globe",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-bullfinch": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "ruleDemo": "bullfinch"
+    },
+    "game.rule-demo-bullfinch-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 71,
+     "seed": 1171,
+     "ruleDemo": "bullfinch",
+     "ruleDemoStart": true
+    },
+    "game.rule-demo-sunray": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "ruleDemo": "sunray"
+    },
+    "game.rule-demo-sunray-start": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 76,
+     "seed": 1176,
+     "ruleDemo": "sunray",
+     "ruleDemoStart": true
+    },
+    "home.journey-complete": {
+     "screen": "home",
+     "records": {
+      "daily": 298
+     },
+     "notice": null,
+     "levels": {
+      "current": 81,
+      "max": 80,
+      "ratings": {
+       "1": 1,
+       "2": 1,
+       "3": 1,
+       "4": 1,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
+       "9": 1,
+       "10": 1,
+       "11": 1,
+       "12": 1,
+       "13": 1,
+       "14": 1,
+       "15": 1,
+       "16": 1,
+       "17": 1,
+       "18": 1,
+       "19": 1,
+       "20": 1,
+       "21": 1,
+       "22": 1,
+       "23": 1,
+       "24": 1,
+       "25": 1,
+       "26": 1,
+       "27": 1,
+       "28": 1,
+       "29": 1,
+       "30": 1,
+       "31": 1,
+       "32": 1,
+       "33": 1,
+       "34": 1,
+       "35": 1,
+       "36": 1,
+       "37": 1,
+       "38": 1,
+       "39": 1,
+       "40": 1,
+       "41": 1,
+       "42": 1,
+       "43": 1,
+       "44": 1,
+       "45": 1,
+       "46": 1,
+       "47": 1,
+       "48": 1,
+       "49": 1,
+       "50": 1,
+       "51": 1,
+       "52": 1,
+       "53": 1,
+       "54": 1,
+       "55": 1,
+       "56": 1,
+       "57": 1,
+       "58": 1,
+       "59": 1,
+       "60": 1,
+       "61": 1,
+       "62": 1,
+       "63": 1,
+       "64": 1,
+       "65": 1,
+       "66": 1,
+       "67": 1,
+       "68": 1,
+       "69": 1,
+       "70": 1,
+       "71": 1,
+       "72": 1,
+       "73": 1,
+       "74": 1,
+       "75": 1,
+       "76": 1,
+       "77": 1,
+       "78": 1,
+       "79": 1,
+       "80": 1
+      }
+     },
+     "saved": {
+      "score": 312
+     }
+    },
     "journey.end": {
      "screen": "map",
      "end": true,
      "records": {
       "daily": 298
      }
+    },
+    "game.level-13-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 13,
+     "seed": 1113,
+     "goalCard": true
+    },
+    "game.level-19-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "records": {
+      "daily": 298
+     },
+     "cans": 0,
+     "level": 19,
+     "seed": 1119,
+     "goalCard": true
+    },
+    "game.level-13": {
+     "screen": "game",
+     "mode": "level",
+     "level": 13,
+     "records": {
+      "daily": 298
+     },
+     "seed": 1113,
+     "cans": 0
+    },
+    "game.level-17": {
+     "screen": "game",
+     "mode": "level",
+     "level": 17,
+     "records": {
+      "daily": 298
+     },
+     "seed": 1117,
+     "cans": 0
+    },
+    "game.level-42": {
+     "screen": "game",
+     "mode": "level",
+     "level": 42,
+     "records": {
+      "daily": 298
+     },
+     "seed": 1142,
+     "cans": 0
+    },
+    "game.level-52": {
+     "screen": "game",
+     "mode": "level",
+     "level": 52,
+     "records": {
+      "daily": 298
+     },
+     "seed": 1152,
+     "cans": 0
     }
    },
    "catalog": {

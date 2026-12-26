@@ -1,5 +1,7 @@
 # Bloomgrid — paczka prototypu `r9.9.7`
 
+Rewizja r15 „Obiekty ogrodu i nowe plansze” na bazie r14.4 (Tomasz i Reprezentant 2026-12-25): component.board-object, poziomy 4, 8 i 10–60.
+
 Rewizja r14.4 „Znak zasady na najniższym telefonie” na bazie r14.3 (Lider i Reprezentant 2026-12-25): miejsce component.rule-sign w phone-merged.
 
 Rewizja r14.3 „Znak zasady podczas gry” na bazie r14.2 (Tomasz i Reprezentant 2026-12-25): component.rule-sign.

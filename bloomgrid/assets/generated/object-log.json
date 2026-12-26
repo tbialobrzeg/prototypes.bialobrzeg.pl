@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game object for a cozy painted garden puzzle game, in exactly the same art style as the attached reference: polished casual mobile game, painted, glossy, thick dark outline, bright highlight, crisp clean edges, light coming from the upper left.\n\nA long fallen hollow log lying horizontally, mossy brown bark, a cozy round opening at the left end with a few dry leaves inside, two small mushrooms on top. It stands on a garden puzzle board that is seen from above, so show it from slightly above, with its front side facing the viewer STRAIGHT ON: left and right sides symmetric and not visible, horizontal edges exactly horizontal, vertical edges exactly vertical. Never isometric, never rotated, no corner towards the viewer, no strong perspective. The object is a very wide and low object, four units wide and one unit tall, compact and chunky, with a simple silhouette that is readable at a small size.\n\nOne object only, centered, filling about 92 percent of the picture, on a plain flat pure white background. No ground, no grass patch, no text, no letters, no numbers, no watermark, no shadow on the background.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/tmp/tasks/draft-obiekty/prompts/object-log.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/Bloomgrid/prototype/assets/generated/fountain-basin.jpg",
+      "sha256": "f27b59597358c05232d965ffa6f3231472ba74efbc44e58a0be86cfa17b6ab57"
+    }
+  ],
+  "aspect": "21:9",
+  "size": "1K",
+  "seconds": 17.245,
+  "cost_usd": 0.138782,
+  "at": "2026-12-25T21:43:54+01:00",
+  "images": [
+    "tmp/tasks/draft-obiekty/out/object-log.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-obiekty/out/object-log.png",
+      "width": 1584,
+      "height": 672
+    }
+  ],
+  "text": null
+}

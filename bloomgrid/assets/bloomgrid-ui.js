@@ -309,7 +309,7 @@
     var on = {}; ((data && data.rules) || []).forEach(function (r) { on[r.kind] = r; });
     board.el.setAttribute('data-rules', Object.keys(on).join(' '));
     var layer = h('div', { 'class': 'bg-rulelayer', 'aria-hidden': 'true' }), pitch = board.cellBox(1).x - board.cellBox(0).x, s = board.cellBox(0).s;
-    if (data && data.board && data.board[3][3] === 'x' && data.board[4][4] === 'x' && data.board[0][0] !== 'x') { var b = board.cellBox(27); layer.append(h('div', { 'class': 'bg-basin', style: { left: b.x + 'px', top: b.y + 'px', width: pitch + s + 'px', height: pitch + s + 'px' }, html: '<img src="assets/img/rule-fountain-basin.webp" alt=""><i></i><i></i>' })); }
+    if (on.ring) { /* r15: fontanna należy do Kręgu; inne miejsce bez pól ma własny obiekt */ var b = board.cellBox(27); layer.append(h('div', { 'class': 'bg-basin', style: { left: b.x + 'px', top: b.y + 'px', width: pitch + s + 'px', height: pitch + s + 'px' }, html: '<img src="assets/img/rule-fountain-basin.webp" alt=""><i></i><i></i>' })); }
     /* r11 (Reprezentant 2026-12-23): Krąg to malowany kamienny kanał z wodą na 12 polach wokół misy; kierunek pokazuje płynący odblask i sam ruch, bez strzałek. */
     if (on.ring) { var r0 = board.cellBox(R.RING.reduce(function (a, b) { return Math.min(a, b); })), gp = pitch - s;
       board.grid.insertBefore(h('div', { 'class': 'bg-channel', 'aria-hidden': 'true', style: { left: r0.x - gp - board.geo.pad + 'px', top: r0.y - gp - board.geo.pad + 'px', width: 4 * pitch + gp + 'px', height: 4 * pitch + gp + 'px' }, html: '<b><i></i></b>' }), board.cells[0]); /* nad ziemią kształtu (.bg-shape), pod polami */
@@ -317,6 +317,14 @@
     if (on.slide) { var d = on.slide.direction, ang = { right: 0, down: 90, left: 180, up: 270 }[d], W = board.geo.boardW, z = board.cellBox(63), vert = d === 'down' || d === 'up';
       for (var k = 0; k < 8; k++) { var q = board.cellBox(vert ? k : k * 8), edge = d === 'down' || d === 'right' ? (vert ? z.y : z.x) + s + (W - z.x - s) / 2 : (vert ? board.cellBox(0).y : board.cellBox(0).x) / 2;
         layer.append(h('span', { 'class': 'bg-current is-ice', style: { left: (vert ? q.x + s / 2 : edge) + 'px', top: (vert ? edge : q.y + s / 2) + 'px', '--a': ang + 'deg', '--sz': s * 0.36 + 'px' } })); } }
+    /* r15 (Tomasz 2026-12-25): obiekt ogrodu stoi w miejscu bez pól; położenie i rozmiar w polach z danych poziomu. */
+    /* Wewnątrz grządki (pola po wszystkich stronach) pod obiektem jest trawnik zamiast wewnętrznej ramy. */
+    function inner(o) { return o.r > 0 && o.c > 0 && o.r + o.h < 8 && o.c + o.w < 8; }
+    var OBJECT_ART = { tree: 'apple-tree', sapling: 'apple-tree', crates: 'wheelbarrow' }; /* do narysowania własnych plików (changelog r15) */
+    ((data && data.objects) || []).filter(inner).forEach(function (o) { var gp = pitch - s, q = board.cellBox(o.r * 8 + o.c);
+      board.grid.insertBefore(h('i', { 'class': 'bg-lawn', style: { left: q.x - gp - board.geo.pad + 'px', top: q.y - gp - board.geo.pad + 'px', width: o.w * pitch + gp + 'px', height: o.h * pitch + gp + 'px' } }), board.cells[0]); });
+    ((data && data.objects) || []).forEach(function (o) { var b0 = board.cellBox(0), gap = pitch - s, b = { x: b0.x + o.c * pitch, y: b0.y + o.r * pitch };
+      layer.append(h('img', { 'class': 'bg-object', 'data-component-id': 'component.board-object', 'data-object': o.art, src: 'assets/img/object-' + (OBJECT_ART[o.art] || o.art) + '.webp', alt: '', style: { left: b.x - gap + 'px', top: b.y - gap + 'px', width: o.w * pitch + gap + 'px', height: o.h * pitch + gap + 'px' } })); });
     board.el.insertBefore(layer, board.fx);
     if (on.hedgehog) BG.hedgehogMark(board, marks.hedgehog || 0);
     if (on.sunray) BG.sunrayMark(board, marks.sunray || 0);
