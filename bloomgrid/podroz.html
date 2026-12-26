@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Ogrodnik Dalekich Krain — podróż przez krainy (sceny r8)</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r121">
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r20">
 <style>
 /* Szkic całej podróży (BLG-22 etap 3, 2026-11-28; Q432–Q436): 4 krainy × 4 ogrody × 5 poziomów. Strona gra kolejno przejścia z ogrod.html?garden=<id>&embed=1
    (dwie ramki na zmianę: następny ogród ładuje się w tle, a jego pierwsza klatka to ostatnia klatka poprzedniego). Ogród bez mapy (garden-<id>.json) jest pomijany z napisem.
@@ -40,7 +40,7 @@ body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 <body>
 <div class="pd" data-prototype-tool="journey-sketch">
   <h1>Podróż przez krainy — sceny przejść</h1>
-  <p>Cała podróż ogrodnika: w każdym ogrodzie 5 przejść poziomu (odkrycie miejsca), potem wyjście bramą i droga po mapie krainy do następnego ogrodu; po czwartym ogrodzie krainy — zmiana krainy przez granicę pór roku. „Odtwórz podróż” gra wszystkie przejścia po kolei od wybranego ogrodu; ×3 przyspiesza całość (nic nie pomija). Ogród jeszcze w budowie podróż pomija z krótkim napisem. Każdy ogród można też otworzyć osobno. <a href="ogrod.html">Ogród Łąka o świcie</a> · <a href="index.html">Prototyp</a></p>
+  <p>Cała podróż ogrodnika: w każdym ogrodzie 5 przejść poziomu (odkrycie miejsca), potem wyjście bramą i wejście bramą następnego ogrodu; po czwartym ogrodzie krainy w grze jest jeszcze podróż ślimakiem, której ta strona nie pokazuje. „Odtwórz podróż” gra wszystkie przejścia po kolei od wybranego ogrodu; ×3 przyspiesza całość (nic nie pomija). Ogród jeszcze w budowie podróż pomija z krótkim napisem. Każdy ogród można też otworzyć osobno. <a href="ogrod.html">Ogród Łąka o świcie</a> · <a href="index.html">Prototyp</a></p>
   <div class="pd-tools">
     <button type="button" id="b-wide" aria-pressed="true">mac-wide 1440×900</button>
     <button type="button" id="b-phone" aria-pressed="false">iphone-standard 393×852</button>
@@ -85,7 +85,7 @@ body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
       if (id !== run) return; cur.classList.add('on'); nxt.classList.remove('on'); note.classList.remove('on');
       var w = cur.contentWindow, steps = w.__ogSteps || 6; preloaded = null;
       for (var k = 1; k <= steps; k++) { if (id !== run) return;
-        status.textContent = g.land + ' · ogród ' + (g.gi + 1) + ' „' + g.name + '” · przejście ' + k + ' z ' + steps + (k === steps ? (g.gi === 3 && g.li < 3 ? ' (zmiana krainy)' : g.li === 3 && g.gi === 3 ? ' (koniec podróży)' : ' (droga do następnego ogrodu)') : '');
+        status.textContent = g.land + ' · ogród ' + (g.gi + 1) + ' „' + g.name + '” · przejście ' + k + ' z ' + steps + (k === 6 ? (g.gi === 3 ? ' (kraina ukończona)' : ' (ogród ukończony)') : k === 1 ? ' (wejście do ogrodu)' : '');
         if (k === steps) { var nx = ORDER.slice(i + 1).find(function (o) { return ready[o.id]; }); if (nx && ORDER.indexOf(nx) === i + 1) { preloaded = nx.id; load(nxt, nx.id); } }
         await w.__ogPlay(k, rate()); if (id !== run) return; if (k < steps) await sleep(500 / rate()); }
       var t = cur; cur = nxt; nxt = t; if (preloaded) { var tries = 0; while (!(cur.contentWindow && cur.contentWindow.__ogPlay) && tries++ < 200) await sleep(50); }

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Ogrodnik Dalekich Krain — katalog komponentów r17</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r19">
-<script src="assets/bloomgrid-rules.js?v=r19"></script>
-<script src="assets/bloomgrid-ui.js?v=r19"></script>
-<script src="assets/bloomgrid-journey.js?v=r19"></script>
-<script src="assets/bloomgrid-levels.js?v=r19"></script>
-<script src="assets/bloomgrid-demo.js?v=r19"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r20">
+<script src="assets/bloomgrid-rules.js?v=r20"></script>
+<script src="assets/bloomgrid-ui.js?v=r20"></script>
+<script src="assets/bloomgrid-journey.js?v=r20"></script>
+<script src="assets/bloomgrid-levels.js?v=r20"></script>
+<script src="assets/bloomgrid-demo.js?v=r20"></script>
 <style>
 body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--ink)}
 .bg-cat{max-width:1240px;margin:0 auto;padding:32px 24px 80px;background:var(--paper)}
@@ -326,9 +326,9 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       var e3 = gm1.elements[2], lg = W.lands[0].gardens[2];
       root.append(section('component.place-fog', 'Mgła miejsca (r8)',
         'Jedna mgła zamiast trzech kopii ze szkiców (<code>.lt-fog</code>/<code>.lt-mfog</code> w scenach, <code>.bg-gmap-fog</code> na tle gry, <code>.bg-jmap-fog</code> na mapie podróży). Obłok w polu mapy 1376×768: <code>BG.fog([cx, cy, rx, ry], wariant)</code>; współrzędne obłoków z danych ogrodów i krain (<code>garden-&lt;id&gt;.json</code> <code>elements[].fog</code>, <code>world.json</code> <code>gardens[].fog</code>, <code>decorFog</code>).',
-        [['Warianty', '<ul><li><code>place</code> — nieodkryte miejsce na mapie ogrodu: gęsta, z białą poświatą (sceny ogrodu, tło gry)</li><li><code>land</code> — ogród albo miejsce na mapie krainy: lżejsza, bez poświaty (sceny krainy i zmiany krainy, mapa podróży)</li></ul>'],
+        [['Warianty', '<ul><li><code>place</code> — nieodkryte miejsce na mapie ogrodu: gęsta, z białą poświatą (sceny ogrodu, tło gry)</li><li><code>land</code> — ogród albo miejsce na mapie krainy: lżejsza, bez poświaty (mapa podróży)</li></ul>'],
          ['Ruch', 'Tylko w scenach: dryf i rozwianie po uniesieniu ręki ogrodnika (ogrod.html). Na tle gry i mapie podróży mgła stoi.'],
-         ['Użycie', 'component.garden-backdrop, sceny ogrod.html (przejście poziomu, koniec ogrodu, zmiana krainy).']],
+         ['Użycie', 'component.garden-backdrop, sceny ogrod.html (przejście poziomu, wejście i wyjście).']],
         [spm('place', 'Kwietna ściana, miejsce 3', fogBox('place', e3.fog, W.lands[0].gardens[1].img, e3.at[0], e3.at[1])),
          spm('land', 'mapa Wiosennej Łąki, ogród 3', fogBox('land', lg.fog || [], W.lands[0].map.img, lg.at[0], lg.at[1]))]));
 
@@ -383,7 +383,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       root.append(section('scene', 'Sceny podróży w grze (r8)',
         'Sceny z <code>ogrod.html</code> (zaakceptowane szkice, bez zmian sposobu chodzenia i map) gra pokazuje na całej powierzchni, na czarnym tle, w trybie osadzenia bez przykładowej planszy sceny (<code>board=0</code>). Przegląd wszystkich scen: <a href="podroz.html">podroz.html</a> („Podróż (sceny)” w pasku podglądu).',
         [['Wejście do poziomu', '<code>element.game.level-entry</code> (<code>data-scene="entry"</code>): z ekranu startowego (mapa, „' + S.continue + '”) — końcówka przejścia poziomu: wyłonienie z czerni 0,8 s, postój 1 s, napis miejsca 1,4 s, wygaszenie 0,5 s, potem gra. Losowy ogród nie ma scen podróży (r16). Stan <code>game.level-entry</code>; capture — klatka postoju.'],
-         ['Przejście poziomu', '<code>element.game.level-scene</code>: po „' + S.next + '” na karcie wygranej plansza i trójka odpływają (0,4 s), gra pokazuje całą scenę: krok bieżącego ogrodu (<code>data-scene="level"</code>); na pierwszy poziom ogrodu — koniec poprzedniego ogrodu (<code>garden-end</code>) albo zmiana krainy po 4. ogrodzie (<code>land-change</code>), a po nich wejście do nowego ogrodu (krok 1, zaczyna się ostatnią klatką sceny końca). Po scenie karta celu następnego poziomu. Stany <code>game.level-transition</code>, <code>game.garden-end</code>, <code>game.land-change</code>; capture — napis sceny.'],
+         ['Przejście poziomu', '<code>element.game.level-scene</code>: po „' + S.next + '” na karcie wygranej plansza i trójka odpływają (0,4 s), gra pokazuje całą scenę: krok bieżącego ogrodu (<code>data-scene="level"</code>); na pierwszy poziom ogrodu — wyjście bramą z tabliczką „Ogród ukończony” (<code>garden-end</code>) albo „Kraina ukończona” i podróż ślimakiem (<code>land-change</code>), a po nich wejście bramą nowego ogrodu (krok 1). Tak samo gra „Graj”, gdy ogrodnik jeszcze nie wszedł do nowego ogrodu (r20). Po scenie karta celu następnego poziomu. Stany <code>game.level-transition</code>, <code>game.garden-end</code>, <code>game.land-change</code>; capture — napis sceny.'],
          ['Responsywność', 'Sceny mają dwa kadry: mac-wide 1440×900 i telefon 393×852; inne targety skalują kadr do mieszczenia się (czarne pasy).'],
          ['Rola', '<code>role="img"</code> z nazwą „' + BG.fmt(S.scene_level_sr, { n: 8, garden: BG.gardenName(S, W.lands[0].gardens[1]) }) + '”; scena nie przyjmuje gestów gry.']],
         []));
@@ -396,7 +396,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
         ['component.combo-badge', 'pasek gry, samouczek Konewki; wariant with-can z przyciskiem Konewki'],
         ['component.watering-can-icon', 'przycisk Konewki, BG.fx.pour (gra, samouczek), karta 5, karta 9, r8.4: komunikat brak ruchu z Konewkami'],
         ['component.no-moves-step', 'krok końca gry (wariant domyślny) i r8.4 brak ruchu z Konewkami (wariant with-cans) — jedna tabliczka, jedno miejsce nad trójką'],
-        ['component.place-fog', 'component.garden-backdrop, sceny ogrod.html (ogród, kraina, zmiana krainy)'],
+        ['component.place-fog', 'component.garden-backdrop, sceny ogrod.html'],
         ['component.gardener', 'component.level-map, sceny ogrod.html'],
         ['component.board-cell', 'plansza, klocek, trójka, samouczek, katalog palet'],
         ['component.board, component.piece-tray, component.piece', 'ekran gry, sceny ogrod.html (przykładowa plansza strony scen; w grze ukryta, board=0), demo katalogu'],
@@ -940,8 +940,8 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.level-36-pause, .en', 'screen.game', 'r12: pauza poziomu z dwiema zasadami — „Jak działa …”'],
       ['game.full-watering-max', 'screen.game', 'r8: Pełne podlanie przy 3 Konewkach — karta 9 „' + BG.fmt(S.card_can_full, { n: 3 }) + '”'],
       ['game.level-transition', 'screen.game', 'scena przejścia 7 → 8 (Kwietna ściana, krok 3); capture: napis sceny; user_preview: scena, potem karta celu'],
-      ['game.garden-end', 'screen.game', 'scena przejścia 5 → 6: koniec ogrodu i wejście do następnego'],
-      ['game.land-change', 'screen.game', 'scena przejścia 20 → 21: zmiana krainy i wejście do Różanej bramy'],
+      ['game.garden-end', 'screen.game', 'scena przejścia 5 → 6: wyjście bramą, „Ogród ukończony”, wejście do następnego'],
+      ['game.land-change', 'screen.game', 'scena przejścia 20 → 21: wyjście bramą, „Kraina ukończona”, podróż, wejście do Różanej bramy'],
       ['game.full-watering', 'screen.game', 'r8: karta 9 „' + S.full_watering + '” / „' + S.card_can_gain + '” zamiast „+480”. r7.3 (Q357, Q366, Q367): ruch 2 linie przy 2 kropelkach — 3. kropelka; klatka kroku 2: karta „' + S.full_watering + '” (r8: karta 9) i kwiatek wskaźnika w szczycie rozkwitu; w user_preview cała kolejka'],
       ['game.dragging-under-card', 'screen.game', 'r7.3 (Q348), tylko iphone-se: karta punktów („' + S.praise_flowerbed + '”, rozbicie w 2 wierszach) zachodzi na nagłówek i wynik; klocek niesiony nad kartą — karta przygasa do 18%']];
     root.append(h('section', { 'class': 'cat-sec', id: 'states-plan' },

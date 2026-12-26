@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Ogrodnik Dalekich Krain — prototyp r19</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r19">
-<script src="assets/bloomgrid-rules.js?v=r19"></script>
-<script src="assets/bloomgrid-ui.js?v=r19"></script>
-<script src="assets/bloomgrid-journey.js?v=r19"></script>
-<script src="assets/bloomgrid-levels.js?v=r19"></script>
-<script src="assets/bloomgrid-demo.js?v=r19"></script>
+<title>Ogrodnik Dalekich Krain — prototyp r20</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r20">
+<script src="assets/bloomgrid-rules.js?v=r20"></script>
+<script src="assets/bloomgrid-ui.js?v=r20"></script>
+<script src="assets/bloomgrid-journey.js?v=r20"></script>
+<script src="assets/bloomgrid-levels.js?v=r20"></script>
+<script src="assets/bloomgrid-demo.js?v=r20"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -106,17 +106,45 @@
       if (known.indexOf(target) < 0) { say('Akcja → ' + s + ' (stan poza paczką)'); return; }
       location.search = urlFor(target, targetId);
     },
+    /* r20: po scenie od razu widać planszę poziomu L. Następny stan wczytuje się w ramce pod nieruchomą ostatnią klatką sceny i wchodzi na nią w 500 ms,
+       więc nie widać ani planszy poprzedniego stanu, ani pustej strony. Ramka jest jedna, zawsze w stronie głównej. */
+    show: function (s) {
+      var top = window.frameElement && window.frameElement.classList.contains('bg-next') ? window.parent : window;
+      top.__bgShow(urlFor(s, targetId), window.scrollY);
+    },
+    /* r20: ekran startowy po przerwaniu sceny domem: „Graj · Poziom L” bez „Kontynuuj”, a następne „Graj” gra scenę od początku. */
+    homeAt: function (L) {
+      if (L === 1) return nav.go('home.first-run');
+      try { sessionStorage.setItem('bloomgrid.prototype.home-at', String(L)); } catch (_) {}
+      nav.go('home.levels-progress');
+    },
     say: function (m) { if (mode === 'user_preview') say(m); }
+  };
+  window.__bgShow = function (url, scroll) {
+    var old = document.querySelector('.bg-next'), fr = document.createElement('iframe');
+    fr.className = 'bg-next'; fr.title = 'Ogrodnik Dalekich Krain';
+    fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;opacity:0;pointer-events:none';
+    document.body.append(fr); fr.src = url;
+    var tries = 0;
+    (function poll() {
+      var w = fr.contentWindow;
+      if (!(w && w.document.querySelector('[data-prototype-ready="true"]')) && ++tries < 200) return void setTimeout(poll, 50);
+      w.scrollTo(0, scroll); history.replaceState(null, '', url);
+      fr.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, fill: 'both' }).finished.then(function () {
+        fr.style.opacity = 1; fr.style.pointerEvents = ''; if (old) old.remove(); app.replaceChildren(); w.focus();
+      });
+    })();
   };
 
   /* ===== Podróż (r8) ===== */
   function posOf(L) { return BG.journeyPos(world, L); }
   function placeOf(pos) { var gm = GM[pos.garden.id], e = gm.elements[pos.revealed - 1]; return { img: pos.garden.img, at: e ? e.at : gm.entrance }; }
   /* Sceny przejścia na poziom L (ogrod.html): krok step bieżącego ogrodu; pierwszy poziom ogrodu — scena końca poprzedniego ogrodu
-     (krok 6; po 4. ogrodzie krainy to zmiana krainy) i wejście do nowego ogrodu (krok 1), które zaczyna się ostatnią klatką sceny końca. */
+     (krok 6: wyjście bramą; po 4. ogrodzie krainy potem podróż ślimakiem) i wejście do nowego ogrodu bramą (krok 1). r20: tak samo gra „Dalej”
+     i „Graj”, gdy ogrodnik jeszcze nie wszedł do nowego ogrodu. */
   function scenesFor(L) {
     var p = posOf(L);
-    if (p.step > 1 || L === 1) return [{ garden: p.garden.id, step: p.step }];
+    if (p.step > 1 || L === 1) return [{ garden: p.garden.id, step: p.step, cross: false }];
     var b = posOf(L - 1);
     return [{ garden: b.garden.id, step: 6, cross: b.gardenIndex === 3 }, { garden: p.garden.id, step: 1 }];
   }
@@ -139,7 +167,7 @@
   }
   /* Wejście do poziomu (r8, pkt 3 briefu): końcówka przejścia tego poziomu — obraz z ogrodnikiem przy odsłoniętym miejscu wyłania się z czerni
      (0,8 s), postój (1 s), napis miejsca (1,4 s), wygaszenie (0,5 s); potem gra. host: powierzchnia; done po wygaszeniu. */
-  function playEntry(host, L, done) {
+  function playEntry(host, L, done, resumed) {
     var p = posOf(L), s = { garden: p.garden.id, step: p.step };
     var box = sceneBox('element.game.level-entry', 'entry', BG.fmt(ctx.S.scene_entry_sr, { n: L, garden: BG.gardenName(ctx.S, p.garden) }));
     box.setAttribute('data-garden', p.garden.id); box.setAttribute('data-level', String(L));
@@ -148,14 +176,52 @@
     fr.ready.then(function (w) {
       if (!w) { box.remove(); done(); return; }
       fr.style.visibility = 'visible';
-      /* Tomasz 2026-11-28: pierwszy poziom ogrodu (pierwsze wejście) — pełna scena wejścia przez drzwi; powrót do poziomu, w który
-         gracz już grał — tylko końcówka z ogrodnikiem. */
-      (s.step === 1 ? w.__ogScene(1) : w.__ogPlayTail(s.step)).then(function () { box.classList.add('is-out'); setTimeout(function () { box.remove(); done(); }, 500); });
+      /* Poziom 1 po podróży — pełne wejście bramą ogrodu; powrót do poziomu, w który gracz już grał — tylko końcówka z ogrodnikiem.
+         Pierwszy poziom innego ogrodu, do którego ogrodnik jeszcze nie wszedł, gra playArrival. */
+      (L === 1 && !resumed ? w.__ogScene(1) : w.__ogPlayTail(s.step)).then(function () { if (done.to) return ctx.nav.show(done.to); box.classList.add('is-out'); setTimeout(function () { box.remove(); done(); }, 500); });
     });
     return box;
   }
+  /* r20: części sceny po kolei w jednej warstwie. Wyjście z ogrodu (krok 6) stoi na ostatniej klatce, a na nią wchodzi w 400 ms (ograniczenie ruchu:
+     150 ms) następna część: po zmianie krainy najpierw podróż ślimakiem, potem wejście. done po ostatniej części; onExit po przycisku domu w podróży. */
+  function playParts(box, list, L, label, done, onExit) {
+    var ms = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 150 : 400, frames = list.map(function (s) { return sceneFrame(box, s, label); }), i = 0;
+    (function run() {
+      var fr = frames[i], s = list[i];
+      fr.ready.then(function (w) {
+        if (!w) return done();
+        fr.style.zIndex = i; fr.style.visibility = 'visible';
+        if (i > 0 && !s.afterRide) fr.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, fill: 'both' });
+        box.setAttribute('data-step', String(s.step)); box.setAttribute('data-garden', s.garden);
+        /* Ograniczenie ruchu: jedna stała klatka z napisem na część, 3 s (koniec ogrodu: dwie klatki, zmiana krainy: trzy razem z podróżą). */
+        (ms === 150 ? (w.__ogStill(s.step, 'title'), new Promise(function (r) { setTimeout(r, 3000); })) : w.__ogScene(s.step)).then(function () {
+          if (++i >= frames.length) return done();
+          if (!s.cross) return run();
+          playRide(box, L, onExit).then(function (el) { if (!el) return; list[i].afterRide = true; el.style.zIndex = 9; dropRide(el, 0); run(); });
+        });
+      });
+    })();
+  }
+  /* r20: „Graj” z ekranu startowego albo mapy, gdy ogrodnik jeszcze nie wszedł do nowego ogrodu (pierwszy poziom ogrodu, bez próby i bez porażek):
+     to samo co „Dalej” — wyjście z poprzedniego ogrodu, przy zmianie krainy podróż, wejście do nowego. */
+  function playArrival(host, L, done, onExit) {
+    var p = posOf(L), box = sceneBox('element.game.level-entry', posOf(L - 1).gardenIndex === 3 ? 'land-change' : 'garden-end', BG.fmt(ctx.S.scene_entry_sr, { n: L, garden: BG.gardenName(ctx.S, p.garden) }));
+    box.setAttribute('data-level', String(L)); host.append(box);
+    playParts(box, scenesFor(L), L, box.getAttribute('aria-label'), function () { if (done.to) return ctx.nav.show(done.to); box.classList.add('is-out'); setTimeout(function () { box.remove(); done(); }, 500); }, onExit);
+    return box;
+  }
+  /* r20: ogrodnik jest w nowym ogrodzie dopiero, gdy do niego wejdzie. „Jeszcze nie wszedł” = pierwszy poziom ogrodu, bez zapisanej próby i porażek. */
+  function notEntered(lv) { return lv.current > 1 && lv.current <= 80 && (lv.current - 1) % 5 === 0 && !lv.attempt && !lv.fails; }
+  /* Jedna droga z „Graj” na ekranie startowym i na mapie: pierwsza podróż z domku, sceny jak po „Dalej”, albo krótkie ujęcie przy miejscu. */
+  function startPlay(surface, lv, L, target) {
+    function go() { ctx.nav.go(target); }
+    go.to = target;
+    if (L === 1 && !lv.attempt && !lv.fails) return playRide(surface, 1, function () { ctx.nav.homeAt(1); }).then(function (el) { if (!el) return; playEntry(surface, 1, go); dropRide(el, 500); });
+    if (notEntered(lv)) return playArrival(surface, L, go, function () { ctx.nav.homeAt(L); });
+    playEntry(surface, L, go, true);
+  }
   /* Podróż ślimakiem (r18, component.lands-map): do krainy n (0 = Wiosenna Łąka po raz pierwszy, z domku). Pokazuje się tylko przed pierwszym
-     poziomem gry i przy zmianie krainy; po niej idzie dotychczasowe wejście do ogrodu. */
+     poziomem gry i przy zmianie krainy; po niej idzie wejście do pierwszego ogrodu krainy. */
   function ride(L, onExit) {
     var p = posOf(L), from = L === 1 ? 0 : p.landIndex;
     return BG.journeyRide({ from: from, w: tg.width, h: tg.height, name: BG.landName(ctx.S, p.land), label: BG.fmt(ctx.S.ride_sr, { land: BG.landName(ctx.S, p.land) }), exitLabel: ctx.S.exit_label, onExit: onExit });
@@ -234,7 +300,9 @@
   function renderHome(surface, ctx) {
     var S = ctx.S, loc = ctx.loc, sc = ctx.sc, wide = ctx.geo.wide, W = ctx.tg.width, H = ctx.tg.height, side = W > H;
     var screen = h('div', { 'class': 'bg-screen bg-home' });
-    var lv = sc.levels || { current: 1 }, allDone = lv.current > 10, L = Math.min(lv.current, 10), ended = lv.current > 80; /* r14: po poziomie 80 mapa otwiera koniec podróży */
+    var lv = sc.levels || { current: 1 }, LTOP = 10;
+    if (ctx.nav.live) { try { var cut = +sessionStorage.getItem('bloomgrid.prototype.home-at'); sessionStorage.removeItem('bloomgrid.prototype.home-at'); if (cut) { lv = { current: cut, ratings: {} }; LTOP = 80; } } catch (_) {} } /* r20: przerwana scena */
+    var allDone = lv.current > LTOP, L = Math.min(lv.current, LTOP), ended = lv.current > 80; /* r14: po poziomie 80 mapa otwiera koniec podróży */
     var intro = !!sc.intro;
     function explain(variant, then) {
       if (surface.querySelector('.bg-scrim')) return;
@@ -243,7 +311,7 @@
     function first(then) { return function () { if (!ctx.nav.live || surface.querySelector('.bg-scene')) return; if (!intro) { then(); return; } intro = false; explain('start', then); }; }
     var playTarget = 'game.level-' + L + (lv.attempt ? '-resumed' : '');
     if (known.indexOf(playTarget) < 0) playTarget = 'game.level-' + L;
-    function goPlay() { if (L === 1 && !lv.attempt) { playRide(surface, 1, function () {}).then(function (el) { if (!el) return; playEntry(surface, 1, function () { ctx.nav.go(playTarget); }); dropRide(el, 500); }); return; } playEntry(surface, L, function () { ctx.nav.go(playTarget); }); }
+    function goPlay() { startPlay(surface, lv, L, playTarget); }
     function goRandom() { try { sessionStorage.removeItem('bloomgrid.prototype.random'); } catch (_) {} ctx.nav.go(rndTarget); }
     var mapTarget = ended ? 'journey.end' : allDone ? 'journey.level-map-complete' : 'journey.level-map';
     var picture = BG.homePicture({ elementId: 'element.home.picture' }), name = BG.wordmark({ elementId: 'element.home.wordmark', S: S });
@@ -305,7 +373,7 @@
     var petals = h('div', { 'class': 'bg-end-petals', 'aria-hidden': 'true' }); ['', 'summer-', 'autumn-', 'winter-'].forEach(function (l, a) { ['poppy', 'sun', 'berry', 'drop'].forEach(function (c, b) { var k = a * 4 + b;
       petals.append(h('img', { src: 'assets/img/petal-' + l + c + '.webp', alt: '', style: { left: (k * 37 + 5) % 100 + '%', animationDelay: 600 + (k * 431) % 4200 + 'ms', animationDuration: 5200 + (k * 317) % 2600 + 'ms' } })); }); });
     var lands = h('div', { 'class': 'bg-end-lands', 'data-element-id': 'element.journey.end.lands', role: 'list' }, world.lands.map(function (l, i) {
-      return h('span', { 'class': 'bg-end-land', role: 'listitem', style: { animationDelay: 1400 + i * 260 + 'ms' } }, h('i', { style: { backgroundImage: 'url(' + l.map.img + ')' }, html: '<span class="bg-lplace-tick">' + BG.DONE_TICK + '</span>' }), h('b', {}, BG.landName(S, l))); }));
+      return h('span', { 'class': 'bg-end-land', role: 'listitem', style: { animationDelay: 1400 + i * 260 + 'ms' } }, h('i', { style: { backgroundImage: 'url(assets/journey/map-' + l.id + '-phone.webp)' }, html: '<span class="bg-lplace-tick">' + BG.DONE_TICK + '</span>' }), h('b', {}, BG.landName(S, l))); }));
     var random = BG.button({ elementId: 'element.journey.end.random-garden', variant: 'primary', label: S.home_random, interactionId: 'interaction.journey.end.random-garden', action: 'tap', expected: 'navigate game.random-start: „Losowy ogród”', onClick: function () { ctx.nav.go('game.random-start'); } });
     var home = BG.button({ elementId: 'element.journey.end.home', variant: 'secondary', label: S.to_home, interactionId: 'interaction.journey.end.home', action: 'tap', expected: 'navigate screen.home (home.journey-complete): bez „Graj”', onClick: function () { ctx.nav.go('home.journey-complete'); } });
     var card = h('div', { 'class': 'bg-card bg-end-card', role: 'dialog', 'aria-labelledby': 'bg-end-title', 'data-component-id': 'component.panel', 'data-element-id': 'element.journey.end', 'data-variant': 'journey-end' },
@@ -320,14 +388,17 @@
       var fx = side ? 1075 : 1120, fy = side ? 330 : 270;
       var x = Math.min(0, Math.max(vw - W * k, (side ? vw - aw / 2 : aw / 2) - fx * k)), y = Math.min(0, Math.max((side ? vh : ah + 40) - H * k, ah / 2 - fy * k));
       cam.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')'; cam.style.setProperty('--inv', String(1 / k)); },
-      images: [g.img].concat(world.lands.map(function (l) { return l.map.img; })) };
+      images: [g.img].concat(world.lands.map(function (l) { return 'assets/journey/map-' + l.id + '-phone.webp'; })) };
   }
 
   function renderMap(surface, ctx) {
     if (ctx.sc.end) return renderEnd(surface, ctx);
     var S = ctx.S, sc = ctx.sc, lv = sc.levels || { current: 1 }, land = world.lands[0];
     var LMAX = lv.max || 10; /* r10: stany etapu 2 (levels.max = 20) — mapa ogrodów 3 i 4; stany etapu 1 bez zmian (10) */
-    var gi = Math.min(LMAX / 5 - 1, Math.floor((Math.min(lv.current, LMAX) - 1) / 5)); /* r9.9.18: zawsze ogród bieżącego poziomu */
+    /* r20: mapa pokazuje ogród, w którym stoi ogrodnik: przed wejściem do nowego ogrodu ukończony ogród z ogrodnikiem przy miejscu 5, przed pierwszą
+       podróżą pierwszy ogród bez ogrodnika. */
+    var at = notEntered(lv) && lv.current <= LMAX ? lv.current - 1 : lv.current === 1 && !lv.attempt && !lv.fails ? 0 : lv.current;
+    var gi = Math.min(LMAX / 5 - 1, Math.floor((Math.min(Math.max(1, at), LMAX) - 1) / 5));
     var wrap = h('div', { 'class': 'bg-lmap' });
     var back = BG.iconButton({ elementId: 'element.journey.home', label: S.to_home, icon: 'home', interactionId: 'interaction.journey.home', action: 'tap', expected: 'navigate screen.home (home.levels-progress)', onClick: function () { ctx.nav.go(lv.current > 10 ? 'home.levels-complete' : lv.current === 1 ? 'home.first-run' : 'home.levels-progress'); } });
     var g = land.gardens[gi];
@@ -339,7 +410,7 @@
        „Graj · Poziom n” („Graj · Kontynuuj” przy zapisanej próbie) prowadzi jak „Graj” z ekranu startowego: wejście do poziomu, potem karta celu
        albo zapisana próba. Po poziomie 10 zamiast niego karta „Kolejne ogrody wkrótce”. */
     var playRow = null;
-    var mv = BG.levelMapView({ S: S, world: world, GM: GM, gardenIndex: gi, progress: lv, elementId: 'element.journey.map',
+    var mv = BG.levelMapView({ S: S, world: world, GM: GM, gardenIndex: gi, progress: lv, gardenerAt: at, elementId: 'element.journey.map',
       bottomPad: function () { return playRow && ctx.geo.layout === 'landscape' ? playRow.offsetHeight + 14 : 0; } });
     /* r9.9.18 (Tomasz 2026-12-17, Reprezentant): bez zakładek ogrodów — mapa pokazuje zawsze ogród bieżącego poziomu z ogrodnikiem. */
     wrap.append(head, mv.el);
@@ -348,7 +419,7 @@
       if (known.indexOf(playTarget) < 0) playTarget = 'game.level-' + L;
       var playBtn = BG.button({ elementId: 'element.journey.play', variant: 'primary', label: BG.fmt(lv.attempt ? S.map_play_saved : S.map_play, { n: L }), interactionId: 'interaction.journey.play', action: 'tap',
         expected: 'wejście do poziomu ' + L + ' (element.game.level-entry), potem ' + (lv.attempt ? 'zapisana próba poziomu (game.level-' + L + '-resumed)' : 'karta celu poziomu ' + L + ' (element.game.level-goal-card)') + ' — jak „' + S.home_play + '” na ekranie startowym',
-        onClick: function () { if (!ctx.nav.live || surface.querySelector('.bg-scene')) return; playEntry(surface, L, function () { ctx.nav.go(playTarget); }); } });
+        onClick: function () { if (!ctx.nav.live || surface.querySelector('.bg-scene')) return; startPlay(surface, lv, L, playTarget); } });
       wrap.append(playRow = h('div', { 'class': 'bg-lmap-play' }, playBtn));
     }
     if (lv.current > LMAX) {
@@ -701,7 +772,7 @@
     }
     var tutApi = null;
     /* Przejście poziomu (r8, pkt 5 briefu): po karcie wygranej plansza, trójka i wynik odpływają, gra pokazuje całą scenę
-       (ogrod.html: krok bieżącego ogrodu; pierwszy poziom ogrodu — koniec poprzedniego ogrodu albo zmiana krainy, potem wejście do nowego ogrodu),
+       (ogrod.html: krok bieżącego ogrodu; pierwszy poziom ogrodu — wyjście z poprzedniego, przy zmianie krainy podróż, potem wejście do nowego),
        a potem wraca z nowym tłem i etykietą; plansza, trójka i wynik bez zmian (Q428). */
     function playLevelScene(lv, next) {
       var list = scenesFor(lv.n), kind = list.length > 1 ? (list[0].cross ? 'land-change' : 'garden-end') : 'level';
@@ -710,26 +781,7 @@
       scene.setAttribute('data-level', String(lv.n));
       main.classList.add('is-scene'); if (levelRow) levelRow.classList.add('is-scene');
       surface.append(scene);
-      var frames = list.map(function (s) { return sceneFrame(scene, s, scene.getAttribute('aria-label')); });
-      var i = 0;
-      (function run() {
-        var fr = frames[i], s = list[i];
-        fr.ready.then(function (w) {
-          frames.forEach(function (f) { f.style.visibility = f === fr ? 'visible' : 'hidden'; });
-          if (!w) return finish();
-          scene.setAttribute('data-step', String(s.step)); scene.setAttribute('data-garden', s.garden);
-          /* r18: po napisie „Kraina ukończona” (chwila PAN dawnego przejścia w bok) zaczyna się podróż ślimakiem, potem wejście do ogrodu. */
-          var end = w.__ogScene(s.step);
-          if (s.cross) { end = end.then(function () { return playRide(scene, lv.n, function () { ctx.nav.go(homeState); }); }).then(function (el) { if (!el) return new Promise(function () {}); dropRide(el, 0); }); }
-          end.then(function () { if (++i < frames.length) run(); else finish(); });
-        });
-      })();
-      function finish() {
-        showLevel(lv.n, false);
-        main.classList.remove('is-scene'); if (levelRow) levelRow.classList.remove('is-scene');
-        scene.classList.add('is-out');
-        var sEl = scene; setTimeout(function () { sEl.remove(); if (scene === sEl) scene = null; next(); }, 500);
-      }
+      playParts(scene, list, lv.n, scene.getAttribute('aria-label'), next, function () { ctx.nav.homeAt(lv.n); });
     }
     /* ===== r9: koniec próby poziomu ===== */
     function whenCalm(fn) { (function wait() { if (game.busy || game.ruling || surface.querySelector('.bg-mcard')) { setTimeout(wait, 150); return; } fn(); })(); }
@@ -769,7 +821,7 @@
           if (rnd) { otherGarden(); return; }
           if (LVN === 80) { ctx.nav.go('journey.end'); return; } /* r14: po ostatnim poziomie od razu koniec podróży, bez sceny 80→81 */
           if (LVN >= 10) { ctx.nav.go(LVN > 10 ? 'journey.level-map-garden-' + (Math.floor((LVN - 1) / 5) + 1) : 'journey.level-map-complete'); return; } /* r10: poziomy 11 i 16 to pokaz zasad — dalsze poziomy etapu 2 ustali tabela */
-          playLevelScene({ n: LVN + 1 }, function () { ctx.nav.go('game.level-' + (LVN + 1)); });
+          playLevelScene({ n: LVN + 1 }, function () { ctx.nav.show('game.level-' + (LVN + 1)); });
         } });
       surface.append(overlay);
       if (live) BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250);
@@ -873,13 +925,13 @@
     if (moveRes && moveRes.move.points.empty && !replay && view.card && view.card.step === 'points') tray.pieces.filter(Boolean).forEach(function (pe) { pe.style.visibility = 'hidden'; });
     /* Wejście do poziomu (game.level-entry) i sceny przejścia (game.level-transition, -garden-end, -land-change): capture — stała klatka sceny
        (postój wejścia / napis sceny); user_preview — wejście albo przejście na następny poziom gra od razu. */
-    var startFn = replay ? function () { setTimeout(function () { game.playMove(sc.move); }, 700); } : sc.scene ? function () { playLevelScene({ n: LVN + 1 }, function () { ctx.nav.go('game.level-' + (LVN + 1)); }); } : null;
+    var startFn = replay ? function () { setTimeout(function () { game.playMove(sc.move); }, 700); } : sc.scene ? function () { playLevelScene({ n: LVN + 1 }, function () { ctx.nav.show('game.level-' + (LVN + 1)); }); } : null;
     if (sc.entry) {
       if (ctx.nav.live) { scene = playEntry(surface, LVN, function () { scene = null; }); }
       else { var pe0 = posOf(LVN); pending.push(stillScene(surface, 'element.game.level-entry', 'entry', { garden: pe0.garden.id, step: pe0.step }, 'tail', BG.fmt(S.scene_entry_sr, { n: LVN, garden: BG.gardenName(S, pe0.garden) }))); }
     }
     if (sc.ride) { /* r18: capture — klatka sceny podróży (chwila z marks), user_preview — cała scena */
-      exit.style.visibility = 'hidden'; exit.removeAttribute('data-element-id'); var rd = ride(sc.ride.level, function () { ctx.nav.go(homeState); }); surface.append(rd.el); scene = rd.el;
+      exit.style.visibility = 'hidden'; exit.removeAttribute('data-element-id'); var rd = ride(sc.ride.level, function () { ctx.nav.homeAt(sc.ride.level); }); surface.append(rd.el); scene = rd.el;
       pending.push(Promise.all(rd.images.map(function (src) { var m = new Image(); m.src = src; return m.decode(); })));
       window.__ride = rd;
       rd.at(ctx.nav.live ? 0 : rd.marks[sc.ride.mark] + (sc.ride.plus || 0));

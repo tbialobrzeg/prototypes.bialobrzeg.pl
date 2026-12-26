@@ -1,5 +1,19 @@
 # Changelog
 
+## r20 „Jedna droga” (2026-12-26)
+
+- Rewizja bazowa: `r19`. Rewizja docelowa: `r20`. Wejście: Tomasz 2026-12-26 (po wyjściu z ogrodu widać starą mapę krainy), decyzja Reprezentanta z 2026-12-26 o nawigacji.
+- **Zasada:** są trzy miejsca: dom, mapa krain (tylko ślimak) i ogród (pieszo). Dawnej mapy krainy nie widać nigdzie.
+- **Wyjście z ogrodu** (krok 6 `ogrod.html`, `game.garden-end`, `game.land-change`): ogrodnik idzie do bramy wyjścia najwyżej 3 s i w niej znika, wtedy pojawia się jedna tabliczka: „Ogród ukończony” z nazwą ogrodu albo „Kraina ukończona” z nazwą krainy i podpisem „Wszystkie ogrody tej krainy rozkwitły”. Tabliczka jest w pełni widoczna 2 s.
+- **Wejście do ogrodu** (krok 1): w każdym z 16 ogrodów bramą na dole mapy, jak dotąd w pierwszym. Scena nie zaczyna się od planszy, więc nie ma w niej odpływu planszy i konfetti.
+- **Usunięte:** wzlot nad mapę krainy, droga i drzwi na mapie krainy, dawne przejście kamery między krainami, scena 80 → 81, napisy „Nowy ogród”, „drugi ogród krainy”, „dalej: …”, „Podróż ukończona”.
+- **„Graj” przed wejściem do nowego ogrodu** (pierwszy poziom ogrodu, bez próby i bez porażek) gra to samo co „Dalej”. Po porażce i przy zapisanej próbie zostaje krótkie ujęcie przy miejscu, także na poziomie 1. „Graj” na mapie ogrodów działa tak samo jak na ekranie startowym.
+- **Mapa ogrodów:** przed wejściem do nowego ogrodu pokazuje ukończony ogród z ogrodnikiem przy miejscu 5 (`journey.level-map-garden-done`), a przed pierwszą podróżą pierwszy ogród bez ogrodnika (`journey.level-map-start`). Stany `journey.level-map-garden-3` i `-4` mają poziomy 12 i 17 (dotąd 11 i 16), żeby dalej pokazywały ogrody 3 i 4.
+- **`journey.end`:** koła krain to wycinki map podróży ślimakiem (`assets/journey/map-<kraina>-phone.webp`).
+- **Po scenie** od razu widać planszę i kartę celu poziomu L: następny stan wczytuje się pod ostatnią klatką sceny i wchodzi na nią w 500 ms. Dotąd widać było przez chwilę planszę poprzedniego stanu i pustą stronę.
+- **Dom w czasie podróży** pokazuje ekran startowy z „Graj · Poziom L” bez „Kontynuuj”; następne „Graj” gra scenę od początku, także na poziomie 1.
+- Obrazy bez zmian. `assets/lands/map-*` używa już tylko katalog.
+
 ## r19 „Znak Śnieżnej kuli” (2026-12-26)
 
 - Rewizja bazowa: `r18`. Rewizja docelowa: `r19`. Wejście: decyzja Reprezentanta z 2026-12-26 (kula na prawym rogu ramy, znak zasady na telefonie w pionie samym obrazkiem 44 px, odstępy co najmniej 8 px).

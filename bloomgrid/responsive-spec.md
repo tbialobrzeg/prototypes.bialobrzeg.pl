@@ -273,7 +273,7 @@ Wszystko poniżej dotyczy wszystkich 8 targetów; liczby w px powierzchni robocz
 
 - 4 krainy × 4 ogrody × 5 poziomów (`assets/lands/world.json`), 80 poziomów. Poziom gry klasycznej L = 1 + ⌊wynik / 800⌋ (R-2.11) liczony w całej podróży; nowa gra zaczyna się od progu najwyższego osiągniętego poziomu, wynik 800 · (L − 1) (Q418–Q423).
 - L → kraina ⌊(L−1)/20⌋, ogród ⌊(L−1)/5⌋ mod 4, ukończone poziomy ogrodu (L−1) mod 5. Wejście do poziomu L to krok (L−1) mod 5 + 1 sceny ogrodu (`ogrod.html`), który odsłania miejsce o tym numerze; na poziomie L odsłonięte są miejsca 1 … (L−1) mod 5 + 1.
-- Przejście L → L+1: krok bieżącego ogrodu; gdy L+1 jest pierwszym poziomem ogrodu — scena końca ogrodu (krok 6; po 4. ogrodzie krainy: zmiana krainy), a po niej wejście do nowego ogrodu (krok 1), które zaczyna się ostatnią klatką sceny końca.
+- Przejście L → L+1: krok bieżącego ogrodu; gdy L+1 jest pierwszym poziomem ogrodu — wyjście bramą ogrodu z tabliczką (krok 6), po 4. ogrodzie krainy podróż ślimakiem, potem wejście bramą nowego ogrodu (krok 1). Części przechodzą jedna w drugą przez 400 ms. Po poziomie 80 nie ma sceny, od razu `journey.end`.
 
 ### screen.game — gra klasyczna
 
@@ -292,7 +292,7 @@ Wszystko poniżej dotyczy wszystkich 8 targetów; liczby w px powierzchni robocz
 
 - Warstwa na całej powierzchni (z-index 80), czarne tło, scena `ogrod.html` w trybie osadzenia skalowana „contain”: targety o szerokości ≥ 1024 px (mac-wide) — kadr 1440×900; pozostałe — kadr 393×852. Na targetach o innych proporcjach czarne pasy (np. android-standard 412×915: kadr 412×893, pasy po 11 px; phone-landscape: kadr 181×393 na środku).
 - Wejście do poziomu: wyłonienie z czerni 0,8 s, postój 1 s, napis miejsca 1,4 s, wygaszenie warstwy 0,5 s.
-- Przejście poziomu: po karcie „Nowy poziom” plansza, trójka, wynik i etykieta poziomu odpływają (0,4 s: przezroczystość, skala 0,96, rozmycie 4 px); scena 9,7–28,6 s zależnie od kroku (czasy: changelog, szkice ogrodów); koniec — w chwili powrotu planszy sceny (krok 1–5) albo po całej scenie końca ogrodu / zmiany krainy, potem wejście do nowego ogrodu; warstwa gaśnie 0,5 s, gra wraca z nowym tłem, etykietą i kaflami. Kolejka kart czeka na koniec sceny.
+- Przejście poziomu: po karcie „Nowy poziom” plansza, trójka, wynik i etykieta poziomu odpływają (0,4 s: przezroczystość, skala 0,96, rozmycie 4 px); krok 2–5 jak dotąd, wyjście z ogrodu i wejście: czasy w README, raport r20; koniec — w chwili powrotu planszy sceny (krok 1–5) a wyjście z ogrodu po 2 s pełnej widoczności tabliczki; warstwa gaśnie 0,5 s, gra wraca z nowym tłem, etykietą i kaflami. Kolejka kart czeka na koniec sceny.
 - `mode=capture`: wejście — klatka postoju (koniec rozwiewania mgły, bez etykiety sceny); przejście — klatka napisu sceny (napis + 0,7 s).
 
 ### Ograniczenie ruchu (prefers-reduced-motion)

@@ -1,4 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r19`
+# Ogrodnik Dalekich Krain — paczka prototypu `r20`
+
+Rewizja r20 „Jedna droga” na bazie r19 (Tomasz i Reprezentant 2026-12-26): z ogrodu wychodzi się bramą, do każdego ogrodu wchodzi się bramą, między krainami jedzie ślimak; dawnej mapy krainy nie widać. Szczegóły w `changelog.md`.
 
 Rewizja r19 „Znak Śnieżnej kuli” na bazie r18 (Reprezentant 2026-12-26): kula i znak zasady nie nachodzą na siebie, kula w całości w każdym oknie, mniejsze pliki znaków zimy. Szczegóły w `changelog.md`.
 Rewizja r18 „Podróż ślimakiem” na bazie r17 (P1–P12, Reprezentant 2026-12-26): przed pierwszym poziomem i przy zmianie krainy ogrodnik jedzie ślimakiem po mapie krain do bramy następnej krainy. Szczegóły w `changelog.md`, raport w tabeli „Raport kontroli”, wiersz r18.
@@ -226,6 +228,18 @@ Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r20
+
+| Kontrola | Wynik |
+|---|---|
+| Czasy 16 ogrodów w kadrze telefonu i komputera (`sprawdz.mjs czasy`) | Wejście do powrotu gry 7,6–8,7 s. Wyjście 6,9–7,9 s, marsz do bramy 3,0 s (3,6 s w Szklarni o zmroku i Klonowym zagajniku, z obrotem), tabliczka w pełni widoczna 2,0 s. Wyjście i wejście razem 14,9–15,9 s. Bez błędów strony. |
+| Przebiegi 5 → 6, 45 → 46, 20 → 21, 60 → 61 na 393 × 852 i 1440 × 900 (klatki obejrzane) | Kolejność: wyjście z tabliczką, przy zmianie krainy podróż, wejście bramą, karta celu. Dawnej mapy krainy nie widać. Bez błędów strony. |
+| „Graj” z ekranu startowego i z mapy ogrodów | Poziom 6 bez próby gra wyjście i wejście jak „Dalej”, po porażce i z próbą krótkie ujęcie. Poziom 1 gra podróż, po porażce krótkie ujęcie. Ograniczenie ruchu: dwie stałe klatki przy przejściu 5 → 6. |
+| Styk sceny z grą (klatka po klatce, `sprawdz.mjs styk`) | Po scenie od razu plansza i karta poziomu L; obejrzane 5 → 6 na 393 × 852 oraz 20 → 21, 45 → 46 i 60 → 61 na 1440 × 900. Bez pustej klatki i bez cudzej planszy. |
+| Dom w scenie przed poziomem 1 i 21 (`sprawdz.mjs styk dom`) | Ekran startowy z „Graj · Poziom L” bez „Kontynuuj”; następne „Graj” gra scenę od początku. |
+| Stany `journey.level-map-start`, `-garden-done`, `-garden-3`, `-garden-4`, `journey.end`, `game.garden-end`, `game.land-change` | Obejrzane na 393 × 852; na 1440 × 900 bez `game.land-change`. |
+| Nie sprawdzono | Płynności marszu na żywo, pełnego capture procesu, wersji angielskiej na zrzutach. |
 
 ### r19
 

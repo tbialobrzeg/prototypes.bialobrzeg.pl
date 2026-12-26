@@ -3751,10 +3751,30 @@
       "col": 0
      }
     },
+    "journey.level-map-start": {
+     "screen": "map",
+     "levels": {
+      "current": 1,
+      "ratings": {}
+     }
+    },
+    "journey.level-map-garden-done": {
+     "screen": "map",
+     "levels": {
+      "current": 6,
+      "ratings": {
+       "1": 1,
+       "2": 1,
+       "3": 1,
+       "4": 1,
+       "5": 1
+      }
+     }
+    },
     "journey.level-map-garden-3": {
      "screen": "map",
      "levels": {
-      "current": 11,
+      "current": 12,
       "max": 20,
       "ratings": {
        "1": 1,
@@ -3766,14 +3786,15 @@
        "7": 1,
        "8": 1,
        "9": 1,
-       "10": 1
+       "10": 1,
+       "11": 1
       }
      }
     },
     "journey.level-map-garden-4": {
      "screen": "map",
      "levels": {
-      "current": 16,
+      "current": 17,
       "max": 20,
       "ratings": {
        "1": 1,
@@ -3790,7 +3811,8 @@
        "12": 1,
        "13": 1,
        "14": 1,
-       "15": 1
+       "15": 1,
+       "16": 1
       }
      }
     },

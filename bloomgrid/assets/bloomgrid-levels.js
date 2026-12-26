@@ -331,7 +331,8 @@
   /* ===== component.level-map — mapa poziomów (Q-N4-9) =====
      Widok mapy jednego ogrodu (obraz mapy ogrodu z prototypu r8). r9.7 (Q-N4-36): podróż do oglądania, bez wybierania poziomów — ukończone
      miejsca z ozdobą kwiatów oceny, ogrodnik przy bieżącym, mgła nad dalszymi; ogrody 3–4 krainy przygaszone, we mgle, „Wkrótce” przy miejscu 11.
-     o: { S, world, GM, gardenIndex, progress: { current }, elementId } */
+     r20: gardenerAt — poziom miejsca, przy którym stoi ogrodnik (0 = jeszcze go nie ma), gdy inny niż bieżący.
+     o: { S, world, GM, gardenIndex, progress: { current }, gardenerAt, elementId } */
   BG.DONE_TICK = DONE_TICK;
   BG.levelMapView = function (o) {
     var S = o.S, land = o.world.lands[0], g = land.gardens[o.gardenIndex], gm = o.GM[g.id], W = 1376, H = 768;
@@ -354,7 +355,7 @@
         (e.fog || []).forEach(function (b) { cam.append(BG.fog(b, 'place')); });
       }
       /* r9.9.19 (Tomasz 2026-12-17 „ogrodnik nachodzi na drzwi”): ogrodnik stoi stopami w punkcie `stand` miejsca (garden-<id>.json; ogrody etapu 1 dobrane na zrzutach: trawa albo ścieżka obok rysunku, nad dolnym murem i przyciskiem „Graj”), a bez `stand` w postoju `stop` ze scen podróży; nie na rysunku miejsca. */
-      if (kind === 'current') { var st = e.stand || e.stop || at; var gd = h('span', { 'class': 'bg-lmap-gardener', 'data-element-id': 'element.journey.gardener', role: 'img', 'aria-label': BG.fmt(S.pin_current_sr, { n: n }), style: { left: st[0] + 'px', top: st[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
+      if (n === (o.gardenerAt == null ? o.progress.current : o.gardenerAt) && !soon) { var st = e.stand || e.stop || at; var gd = h('span', { 'class': 'bg-lmap-gardener', 'data-element-id': 'element.journey.gardener', role: 'img', 'aria-label': BG.fmt(S.pin_current_sr, { n: n }), style: { left: st[0] + 'px', top: st[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
       if (soon && k === 0) cam.append(h('span', { 'class': 'bg-lpin-soon', 'data-element-id': 'element.journey.soon', style: { left: at[0] + 'px', top: at[1] + 'px' } }, S.soon));
     });
     return {
@@ -372,7 +373,7 @@
         /* Telefon w pionie: mapa na całą wysokość widoku, przewijana w poziomie (palcem), kadr startowy na bieżącym miejscu. */
         if (vh > vw * 1.1) {
           k = vh / H;
-          var cur = gm.elements[Math.max(0, Math.min(4, (o.progress.current - 1) - base))] || gm.elements[0];
+          var cur = gm.elements[Math.max(0, Math.min(4, (o.gardenerAt || o.progress.current) - 1 - base))] || gm.elements[0];
           var focus = soon ? gm.elements[0].at[0] : (cur.at[0] + (cur.stand || cur.stop || cur.at)[0]) / 2; /* r9.9.19: miejsce i ogrodnik w kadrze */
           track.style.width = Math.round(W * k) + 'px'; track.style.height = vh + 'px';
           cam.style.transform = 'scale(' + k + ')'; cam.style.setProperty('--inv', String(1 / k));
