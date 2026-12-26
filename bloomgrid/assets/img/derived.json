@@ -305,52 +305,6 @@
    "key": true,
    "q": 88
   },
-  "daily-ribbon.webp": {
-   "source": "daily-ribbon",
-   "rect": [
-    54,
-    134,
-    1530,
-    536
-   ],
-   "size": [
-    492,
-    134
-   ],
-   "key": true,
-   "q": 88
-  },
-  "daily-sun-cap.webp": {
-   "source": "daily-sun-cap",
-   "rect": [
-    96,
-    96,
-    928,
-    928
-   ],
-   "size": [
-    64,
-    64
-   ],
-   "key": true,
-   "q": 90
-  },
-  "daily-card.webp": {
-   "source": "daily-card",
-   "rect": [
-    18,
-    28,
-    1182,
-    868
-   ],
-   "size": [
-    388,
-    280
-   ],
-   "key": true,
-   "q": 88,
-   "note": "karta jako border-image, slice 42 px"
-  },
   "petal-poppy.webp": {
    "source": "petals",
    "rect": [
@@ -443,66 +397,6 @@
   },
   "bg-blossom-wall-phone.webp": {
    "source": "bg-blossom-wall-phone",
-   "rect": [
-    0,
-    0,
-    768,
-    1376
-   ],
-   "size": [
-    768,
-    1376
-   ],
-   "key": false,
-   "q": 90
-  },
-  "bg-garden-dusk-desktop.webp": {
-   "source": "bg-garden-dusk-desktop",
-   "rect": [
-    0,
-    0,
-    1376,
-    768
-   ],
-   "size": [
-    1376,
-    768
-   ],
-   "key": false,
-   "q": 90
-  },
-  "bg-garden-dusk-phone.webp": {
-   "source": "bg-garden-dusk-phone",
-   "rect": [
-    0,
-    0,
-    768,
-    1376
-   ],
-   "size": [
-    768,
-    1376
-   ],
-   "key": false,
-   "q": 90
-  },
-  "bg-hedge-desktop.webp": {
-   "source": "bg-hedge-desktop",
-   "rect": [
-    0,
-    0,
-    1376,
-    768
-   ],
-   "size": [
-    1376,
-    768
-   ],
-   "key": false,
-   "q": 90
-  },
-  "bg-hedge-phone.webp": {
-   "source": "bg-hedge-phone",
    "rect": [
     0,
     0,

@@ -81,11 +81,7 @@
   /* r9.5 (rezygnacja z punktów, decyzja Tomasza 2026-12-11): wynik to liczba kwiatów, które zakwitły — 1 kwiat na każde pole
      wyczyszczonej linii (pole na skrzyżowaniu raz), bez mnożników i premii (Kolorowa rabata, Pusta grządka i Pełne podlanie nie dodają
      kwiatów). Rozbicie punktowe z score() zostaje tylko do rozpoznania kart (mono, empty, kropelki). Dane w fixtures przeliczone regułą
-     kwiaty = round(punkty / 10). Poprawka r9.5 (Q-N4-14, R-9.17): Wolna grządka nie ma poziomów — levelOf() nie wyznacza już awansu
-     w grze; zostaje tylko dla stałych klatek nieaktualnych stanów sceny (game.level-transition, -garden-end, -land-change) i progu premii. */
-  var FLOWERS_PER_LEVEL = 80;
-  function levelOf(score) { return 1 + Math.floor(score / FLOWERS_PER_LEVEL); }
-  function emptyBonus(daily, levelBefore) { return X * (daily ? 25 : Math.max(12, 6 * levelBefore)); }
+     kwiaty = round(punkty / 10). */
   function score(cellsPlaced, lines, drops, empty) {
     var k = lines.length, base = k ? X * Math.pow(3, k - 1) : 0, mono = 0;
     lines.forEach(function (l) { if (l.mono) mono += 9 * X; });
@@ -134,7 +130,6 @@
   }
 
   /* Ruch: kładzie klocek ze slotu, czyści linie, liczy punkty, po trzech położeniach dobiera trójkę (R-1.1), sprawdza koniec (R-1.7). */
-  /* opts.daily: wyzwanie dnia (premia Pustej grządki 25X, bez poziomu). */
   function play(state, slot, r, c, next, opts) {
     var p = state.tray[slot];
     if (!p) return null;
@@ -154,7 +149,7 @@
     var ground = state.ground ? state.ground.slice() : null;
     if (ground) Object.keys(cleared).forEach(function (k) { if (ground[+k] === 'soil') { ground[+k] = 'grass'; greened.push(+k); } });
     var isEmpty = a.lines.length > 0 && board.every(function (x) { return x === null || x === 'void'; });
-    var pts = score(sh.cells.length, a.lines, state.drops, isEmpty ? (opts && opts.levelN ? emptyBonus(false, opts.levelN) : emptyBonus(!!(opts && opts.daily), levelOf(state.score))) : 0);
+    var pts = score(sh.cells.length, a.lines, state.drops, isEmpty ? 12 * X : 0);
     var tray = state.tray.slice(); tray[slot] = null;
     var dealt = false, dealtSlot = null;
     /* r8 (Q425, korekta Tomasza 2026-11-28): Pełne podlanie daje Konewkę zamiast +6X; zapas najwyżej CANS_MAX. */
@@ -501,12 +496,24 @@
     firstTray: [{ shape: 'square2', color: 'poppy' }, { shape: 'line2-h', color: 'drop' }, { shape: 'corner3-tl', color: 'berry' }] });
   at(79, 'trial', { kind: 'both', n: 48, colors: { sun: 12 } }, [RS, RS, RS, '........', '........', RS, RS, RS], ['........', '..s..l..', '........', '.B.KK.B.', '.B.KK.B.', '........', '..l..s..', '........'], { rules: [{ kind: 'sunray' }, { kind: 'bullfinch' }] });
   at(80, 'feast', { kind: 'green', n: 64 }, [RS, RS, RS, RS, RS, RS, RS, RS], ['........', '.p....p.', '........', '...d....', '....d...', '........', '.p....p.', '........'], { rules: [{ kind: 'sunray' }, { kind: 'spread' }] });
+  /* r16 „Losowy ogród”: przykładowe ogrody z listy gry (numer = pozycja na liście; dane jak poziom, bez historii i nowości). Numer próby = 1000 + pozycja.
+     „full” — pełna plansza bez zasad z celem koloru, na której stoją stany ogólne (przeciąganie, karty ruchu, Konewka, pauza, błędy). */
+  var GARDENS = {
+    0: lv(1000, 'random', { kind: 'green', n: 24 }, 10, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['...B....', '.B......', '.B.....B', '.B......', '........', '........', '........', '........'], { random: true }),
+    54: lv(1054, 'random', { kind: 'both', n: 22, colors: {'sun': 12} }, 23, ['...xx...', '........', '........', '...xx...', 'sssxxsss', 'ssssssss', 'ssssssss', '...xx...'], ['...xx..l', '....p.B.', '..lbB...', 'Bs.xx...', '...xx...', '........', '........', '.B.xx.BB'], { random: true, rules: [{ kind: 'ring' }], objects: [{ art: 'bench', r: 0, c: 3, w: 2, h: 1 }, { art: 'bench', r: 7, c: 3, w: 2, h: 1 }] }),
+    66: lv(1066, 'random', { kind: 'green', n: 24 }, 20, ['........', '........', '..sssss.', 'xxsssss.', 'xxxssss.', 'xxsssss.', '..sssss.', '........'], ['.l.....B', '........', 'B....b..', 'xxb.....', 'xxx.p..B', 'xx..l.ls', '.s....d.', '.....BBB'], { random: true, rules: [{ kind: 'bees' }, { kind: 'hedgehog' }], objects: [{ art: 'pond', r: 3.15, c: 0, w: 2.8, h: 2.6 }] }),
+    69: lv(1069, 'random', { kind: 'green', n: 16 }, 8, ['........', 'ssssssss', '........', '........', '........', 'ssssssss', '........', '........'], ['...B....', '........', 'l.......', '..sp....', 'B...B...', '........', '.s.....B', '..B..p..'], { random: true }),
+    94: lv(1094, 'random', { kind: 'green', n: 12 }, 18, ['x..xx..x', 'ssssssss', '........', '........', '........', 'x......x', 'xxssssxx', 'xxx..xxx'], ['x..xx..x', '....d.l.', 'B....l..', '.l..B..b', 'p.sp....', 'x......x', 'xxb...xx', 'xxxB.xxx'], { random: true, rules: [{ kind: 'fall' }] }),
+    109: lv(1109, 'random', { kind: 'color', colors: {'poppy': 8, 'sun': 8} }, 12, ['xxx.....', 'xxx.....', 'xx......', '........', '........', '........', '........', '........'], ['xxx.....', 'xxxp.d..', 'xx..K...', '.....K..', 'dd....b.', '..dl..K.', '.......s', '.......s'], { random: true, rules: [{ kind: 'rake' }], objects: [{ art: 'tree', r: 0, c: 0, w: 2.3, h: 2.9 }] }),
+    full: lv(999, 'random', { kind: 'color', colors: { poppy: 16 } }, 24, E8, E8, { random: true })
+  };
+  function gardenNumber(key) { return GARDENS[key] ? GARDENS[key].n : null; }
   /* Ziemia: 's'; pole spoza kształtu: 'x' w warstwie terenu i planszy. */
   function parseGround(rows) {
     var g = []; for (var i = 0; i < N * N; i++) { var c = (rows[Math.floor(i / N)] || '')[i % N]; g.push(c === 's' ? 'soil' : c === 'g' ? 'grass' : null); }
     return g;
   }
-  function levelData(n) { return LEVELS[n - 1] || null; }
+  function levelData(n) { return n === 999 ? GARDENS.full : n >= 1000 ? GARDENS[n - 1000] || null : LEVELS[n - 1] || null; }
   function goalTotal(goal) { if (goal.kind === 'green') return goal.n; if (goal.kind === 'both') return goal.n + goalTotal({ kind: 'color', colors: goal.colors }); if (goal.kind === 'color') return Object.keys(goal.colors).reduce(function (a, c) { return a + goal.colors[c]; }, 0); return goal.tiles || 0; }
   /* Postęp celu: { items: [{ kind, color?, left, total }], done, ratio }. Pusta grządka liczy kafle i przeszkody, które zostały na planszy. */
   function goalProgress(s) {
@@ -543,7 +550,7 @@
   window.BGRules = {
     N: N, COLORS: COLORS, SHAPES: SHAPES, shape: function (id) { return BY_ID[id]; },
     parseBoard: parseBoard, canPlace: canPlace, fitsAnywhere: fitsAnywhere, analyze: analyze,
-    score: score, levelOf: levelOf, emptyBonus: emptyBonus, X: X, FLOWERS_PER_LEVEL: FLOWERS_PER_LEVEL, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
-    wheelNext: wheelNext, LEVELS: LEVELS, levelData: levelData, applyRule: applyRule, applyRules: applyRules, bullfinchNext: bullfinchNext, previewGil: previewGil, turned: turned, rowNext: hedgehogNext, slideDir: slideDir, slideEnd: slideEnd, RING: RING, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
+    score: score, X: X, rng: rng, deal: deal, isOver: isOver, play: play, waterCell: waterCell, CANS_MAX: CANS_MAX, CAN_CELLS: CAN_CELLS, formatNumber: formatNumber,
+    wheelNext: wheelNext, LEVELS: LEVELS, GARDENS: GARDENS, gardenNumber: gardenNumber, levelData: levelData, applyRule: applyRule, applyRules: applyRules, bullfinchNext: bullfinchNext, previewGil: previewGil, turned: turned, rowNext: hedgehogNext, slideDir: slideDir, slideEnd: slideEnd, RING: RING, fullLines: fullLines, levelStart: levelStart, parseGround: parseGround, goalProgress: goalProgress, goalTotal: goalTotal, seedsLeft: seedsLeft, isColor: isColor
   };
 })();

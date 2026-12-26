@@ -1,4 +1,6 @@
-# Bloomgrid — paczka prototypu `r9.9.7`
+# Bloomgrid — paczka prototypu `r16`
+
+Rewizja r16 „Losowy ogród” na bazie r15.1 (L1–L12, Reprezentant 2026-12-25): tryb `random` (próba z celem jak na poziomie) zamiast trybów `classic` i `daily`; bez wyniku, rekordu, panelu końca gry i ich teł. Ogrody przykładowe: `BGRules.GARDENS` (numer = pozycja na liście gry, `full` = pełna plansza stanów ogólnych). Wzmianki niżej o grze klasycznej, Wolnej grządce, wyzwaniu dnia i rekordzie są historyczne. Szczegóły w `changelog.md`.
 
 Rewizja r15.1 „Małe okna telefonu” na bazie r15 (Reprezentant 2026-12-26): telefon w poziomie od 660 px, phone-merged węższy niż 360 px, dwa nowe targety.
 
@@ -170,9 +172,9 @@ Nie otwieraj plików przez `file://`. Manifest i fixture ładują się przez HTT
 - `index.html`: render 23 stanów w `mode=capture` i `mode=user_preview`. Każdy stan czyta scenariusz z `fixtures[fixture_id].scenarios[state_id bez „.en”]`. Ekran leży w przewijanym obszarze powierzchni (reguła układu r2). W `user_preview` jest pasek narzędzi podglądu (`data-prototype-tool="preview-toolbar"`).
 - `catalog.html`: 15 komponentów, podstawy (kafle z kwiatami i mapowanie kolorów, kontrola dostępności, mały rozmiar, tła sceny, oprawa, ruch), tabela responsywności, lista stanów i przełącznik fixture `default` / `english`. Sekcja `component.board` ma demo na żywo.
 - `assets/bloomgrid-rules.js`: reguły gry R-1 i R-2 (bez zmian od r2).
-- `assets/bloomgrid-ui.js`, `assets/bloomgrid.css`: komponenty, geometria (`BG.geometry`; r4: całkowite szerokości slotów `slotPx`, `slotGap`), przeciąganie, pasek podglądu, style r3, lista obrazów wczytywanych na starcie (`BG.assets`, `BG.preload`), wybór tła (`BG.BACKGROUNDS`, `BG.HOME_BACKGROUND`, `BG.dailyBackground`); r5: animacje (`BG.MOTION` — czasy, `BG.fx` — efekty), `BG.soundToggle`, `BG.noMovesStep`, `BG.praise`.
-- `assets/fixtures.json`: rejestr `default` (pl, 19 scenariuszy) i `english` (en, 4 scenariusze). r3 dodaje `daily_date_iso` (data ciągu wyzwania) i pole `background` scenariuszy gry klasycznej.
-- `assets/img/*.webp`: 35 obrazów ładowanych przez prototyp (r5: płatki `petal-<color>.webp` do rozkwitu i deszczu płatków): kafle `tile-<color>.webp` i małe `tile-<color>-s.webp`, `board-frame`, `cell-empty`, `btn-primary|secondary|danger`, `icon-home`, `slot`, `card`, `badge-combo`, `badge-coin`, `home-hero`, tła `bg-<tło>-phone|desktop`, oprawa wyzwania dnia `daily-ribbon`, `daily-sun-cap`, `daily-card` (Q108). Pochodzenie każdego pliku (źródło, wycinek, filtr, kodowanie): `assets/img/derived.json`.
+- `assets/bloomgrid-ui.js`, `assets/bloomgrid.css`: komponenty, geometria (`BG.geometry`; r4: całkowite szerokości slotów `slotPx`, `slotGap`), przeciąganie, pasek podglądu, style r3, lista obrazów wczytywanych na starcie (`BG.assets`, `BG.preload`), wybór tła (`BG.BACKGROUNDS`, `BG.HOME_BACKGROUND`); r5: animacje (`BG.MOTION` — czasy, `BG.fx` — efekty), `BG.soundToggle`, `BG.noMovesStep`, `BG.praise`.
+- `assets/fixtures.json`: rejestr `default` (pl, 19 scenariuszy) i `english` (en, 4 scenariusze).
+- `assets/img/*.webp`: 35 obrazów ładowanych przez prototyp (r5: płatki `petal-<color>.webp` do rozkwitu i deszczu płatków): kafle `tile-<color>.webp` i małe `tile-<color>-s.webp`, `board-frame`, `cell-empty`, `btn-primary|secondary|danger`, `icon-home`, `slot`, `card`, `badge-combo`, `badge-coin`, `home-hero`, tła `bg-<tło>-phone|desktop`. Pochodzenie każdego pliku (źródło, wycinek, filtr, kodowanie): `assets/img/derived.json`.
 - `assets/generated/<obraz>.png` + `<obraz>.json`: oryginały z generatora (`process image generate`) z plikami pochodzenia; `assets/prompts/<obraz>.txt`: prompty (Q106). Oryginały zostają w paczce jako źródła z pochodzeniem i nie są ładowane przez grę; limit 3 MB z Q105 dotyczy wyłącznie obrazów ładowanych przez grę (`assets/img/*.webp` i znak SVG), nie oryginałów (Q110).
 - `assets/bloomgrid-mark.svg`: znak (rysunek własny, kolory kafli r3).
 
@@ -190,28 +192,7 @@ Klucze kolorów w kodzie i DOM (`data-color`) bez zmian; zmienia się symbol na 
 
 ## Tła stanów (Q104)
 
-r8: gra klasyczna nie ma tła z kręgu motywów ani pola `background` — tło to mapa ogrodu poziomu (`element.game.garden-backdrop`, `data-garden`, `data-land`, `data-revealed`; poziom = 1 + ⌊wynik / 800⌋, w stanie z ruchem do końca sceny przejścia poziom sprzed ruchu). Ekran startowy i wyzwanie dnia jak niżej. Tabela niżej opisuje r7.4 (kolumna „Tło” dla gry klasycznej nieaktualna).
-
-Ekran startowy ma zawsze `blossom-wall`. Gra klasyczna losuje tło przy każdej nowej grze; w prototypie wynik losowania jest zapisany w scenariuszu stanu (pole `background`), więc capture jest powtarzalny. Wyzwanie dnia liczy tło z daty ciągu: numer dnia od 1970-01-01 (UTC) modulo 3 w kolejności `blossom-wall`, `garden-dusk`, `hedge`; dla 2026-11-10 wychodzi `garden-dusk`. Kadr: 9:16 dla powierzchni wyższej niż szeroka, 16:9 dla pozostałych (`responsive-spec.md`, „Tła na targetach”). Tło stanu ma atrybut `data-background` na `element.product-work-surface`.
-
-| Stan | Tło |
-|---|---|
-| `home.first-run`, `home.first-run.en`, `home.with-records`, `home.resume-available`, `home.read-error`, `home.music-muted` (r7), `home.all-muted` (r7) | `blossom-wall` (stałe) |
-| Poziom 1 (wynik 0): `game.classic-start`, `game.classic-start.en`, `game.classic-start-drops` | `dawn-meadow` |
-| Poziom 3 (1600–2399): `game.line-clear` (1680 → 1760), `game.level-up` (1520 → 1600, klatka w kroku „poziom”), `game.praise-great` (1680 → 1920); przed krokiem „poziom” (awans 3 → 4 dopiero w ostatniej karcie): `game.color-bonus`, `game.combo-color`, `game.flower-bed` (1680 → 2480), `game.queue-points`, `game.queue-drops` (1680 → 2400) | `lily-pond` |
-| Poziom 4 (2400–3199): `game.classic-resumed`, `game.dragging-fits`, `game.save-error`, `game.crash`, `game.music-muted`, `game.watering-bud`, `game.watering-flower` (2400); `game.level-up-praise` (1600 → 2560, krok „poziom”), `game.queue-level` (krok „poziom”), `game.praise-wonderful` (2480 → 3200, przed krokiem „poziom”) | `hedge` |
-| Poziom 5 (3200–3999): `game.combo` (3280 → 3520), `game.level-5` (3920; po awansie na żywo `firefly-night`), `game.empty-garden-level-up` (2320 → 3840, krok „poziom”); przed krokiem „poziom”: `game.praise-amazing` (3280 → 5920), `game.dragging-under-card` (3280 → 4960) | `garden-dusk` |
-| Poziom 6 (4000–4799): `game.dragging-line-preview` (4240), `game.over-classic`, `game.over-classic.en`, `game.no-moves-classic`, `game.no-moves-classic.en` (4080), `game.level-6` (4480); przed krokiem „poziom”: `game.praise-paradise` (4080 → 11 040), `game.empty-garden` (4560 → 7520, premia 36X = 2880), `game.move-card-record` (4640 → 4880, krok „rekord”) | `firefly-night` |
-| Poziom 9 (6400–7199): `game.full-watering` (6400 → 7120) | `lily-pond` |
-| Poziom 24: `game.over-classic-tied` (18 420 = rekord fixture) | `firefly-night` |
-| Poziom 28: `game.over-classic-new-record` (22 000) | `hedge` |
-| `game.daily-start`, `game.daily-exit-confirm`, `game.over-daily`, `game.over-daily.en`, `game.over-daily-new-day`, `game.no-moves-daily` | `garden-dusk` (z daty 2026-11-10) |
-
-r7.4 (Q394–Q402): poziom = 1 + ⌊wynik / 800⌋ (R-2.11), więc tabela jest przeliczona na nowe wyniki (wielokrotności X = 80 jak w danych aplikacji, `tests/support/prototype-state-data.ts`). W stanie z ruchem tło to motyw poziomu widocznego w stałej klatce: przed kartą „Nowy poziom” — poziom sprzed ruchu (Q360), od tej karty — poziom po ruchu. `game.level-up-no-clear` usunięty (ruch bez linii daje 0 punktów, więc nie daje awansu).
-
-r6: w grze klasycznej tło stanu jest motywem jego poziomu; prototyp wylicza z niego początek kręgu (`start`), więc etykieta poziomu i awans na żywo przechodzą po kręgu `blossom-wall` → `lily-pond` → `garden-dusk` → `dawn-meadow` → `hedge` → `firefly-night`.
-
-r7.1 (Q219, Q237): tło i nazwa ogrodu wynikają wyłącznie z poziomu. Poziom n ma motyw numer (n − 1) mod 6 z kręgu „dzień w podróży” (Q237): 1 Łąka o świcie (`dawn-meadow`), 2 Kwietna ściana (`blossom-wall`), 3 Staw z liliami (`lily-pond`), 4 Żywopłot (`hedge`), 5 Ogród o zmroku (`garden-dusk`), 6 Noc świetlików (`firefly-night`); poziom 7 to znów Łąka o świcie. Dzięki temu tło poziomu 1 różni się od tła ekranu startowego (Q219). Prototyp liczy motyw z poziomu (`BG.CIRCLE`, start kręgu 0), a pole `background` w fixture musi być motywem poziomu widocznego w stałej klatce stanu (r7.4: przed kartą „Nowy poziom” poziom sprzed ruchu); sprawdza to `tmp/r6-build/motif71.cjs`. Tabela wyżej jest według tego poziomu. W r7 krąg zaczynał się od Kwietnej ściany w kolejności R-5.4; akapit r6 wyżej opisuje stan sprzed r7.
+Ekran startowy ma zawsze `blossom-wall`. Próba ma mapę ogrodu podróży (`element.game.garden-backdrop`, `data-garden`, `data-land`, `data-revealed`): poziom — swojego ogrodu, „Losowy ogród” — ogrodu z pola `at` scenariusza (poziom podróży; bez pola pierwszy ogród). W grze to ogród z krain, które gracz już odwiedził (L8). Kadr: 9:16 dla powierzchni wyższej niż szeroka, 16:9 dla pozostałych (`responsive-spec.md`, „Tła na targetach”).
 
 ## Klikalność w `user_preview`
 

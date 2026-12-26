@@ -32,23 +32,18 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* Tło sceny (Q104): jedno z trzech; kadr pionowy 9:16 dla powierzchni wyższej niż szeroka, poziomy 16:9 dla pozostałych.
    Obraz pokrywa całą powierzchnię (cover), zakotwiczony u dołu (trawa), nadmiar przycięty od góry albo po bokach. Tło nie przewija się z ekranem. */
 .bg-surface.is-portrait[data-background=blossom-wall]{background-image:url(img/bg-blossom-wall-phone.webp)}
-.bg-surface.is-portrait[data-background=garden-dusk]{background-image:url(img/bg-garden-dusk-phone.webp)}
-.bg-surface.is-portrait[data-background=hedge]{background-image:url(img/bg-hedge-phone.webp)}
 .bg-surface.is-landscape[data-background=blossom-wall]{background-image:url(img/bg-blossom-wall-desktop.webp)}
-.bg-surface.is-landscape[data-background=garden-dusk]{background-image:url(img/bg-garden-dusk-desktop.webp)}
-.bg-surface.is-landscape[data-background=hedge]{background-image:url(img/bg-hedge-desktop.webp)}
-/* r8: motywy kręgu poziomów r6–r7 (Łąka o świcie, Staw z liliami, Noc świetlików) usunięte — gra klasyczna ma tło ogrodu (component.garden-backdrop). */
+/* r8: motywy kręgu poziomów r6–r7 (Łąka o świcie, Staw z liliami, Noc świetlików) usunięte — próba ma tło ogrodu (component.garden-backdrop). */
 /* Przenikanie tła przy awansie: stare tło na warstwie pod ekranem gasnie. */
 .bg-bgfade{position:absolute;inset:0;z-index:0;pointer-events:none;background-repeat:no-repeat}
 .fx-bgfade{animation:fx-bgfade linear forwards}
 @keyframes fx-bgfade{from{opacity:1}to{opacity:0}}
 /* Tabliczka pod tekstem na tle sceny (nagłówek, wynik, punkty ruchu, znak): nie zmienia układu (pseudo-element poza przepływem). */
-.bg-score,.bg-mode,.bg-points,.bg-wordmark,.bg-level{position:relative;isolation:isolate}
-.bg-score::before,.bg-mode::before,.bg-points::before,.bg-wordmark::before,.bg-level::before{content:"";position:absolute;inset:-4px -12px;z-index:-1;border-radius:14px;background:var(--plaque);box-shadow:0 2px 0 rgba(90,60,30,.25),0 6px 16px rgba(20,12,4,.25)}
+.bg-points,.bg-wordmark,.bg-level{position:relative;isolation:isolate}
+.bg-points::before,.bg-wordmark::before,.bg-level::before{content:"";position:absolute;inset:-4px -12px;z-index:-1;border-radius:14px;background:var(--plaque);box-shadow:0 2px 0 rgba(90,60,30,.25),0 6px 16px rgba(20,12,4,.25)}
 .bg-wordmark::before{inset:-10px -14px;border-radius:20px}
 /* Tabliczka należy do kontekstu .bg-score (izolowanego), więc leży pod etykietą i cyframi, nie nad etykietą. */
 /* r9.9.1: wynik ma szerokość treści (etykieta albo cyfry), więc tabliczka z reguły wspólnej obejmuje etykietę i cyfry z marginesem 12 px także przy „Zakwitło kwiatów”. */
-.bg-wide .bg-score[data-variant=score]{width:max-content;margin-inline:auto}
 /* Reguła układu (r2): przewijany obszar na całą powierzchnię; ekran telefonu to kolumna do 440 px wyśrodkowana,
    o wysokości co najmniej 800 px (niższe okno, np. telefon w poziomie, przewija stronę). Tło zostaje na całej szerokości. */
 .bg-scroll{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto}
@@ -67,14 +62,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r4: ramy z fakturą wracają do stretch. W r3 `round` powtarzał środek boku kilka razy, a złącza powtórzeń (urwane słoje,
    ząbki) były widoczne jako drobne kreski na środku boków ramy i karty — te same „kreski”, które Tomasz widział przy slotach. */
 .bg-wide .bg-board{--frame-out:10px}
-/* Wyzwanie dnia (Q108): złota listwa na środku ramy i złote słońca w narożnikach. Leżą tylko na ramie
-   (od −frame-out do 0 px od krawędzi planszy); pierwsze pole zaczyna się 9 / 12 px od krawędzi. */
-[data-game-mode=daily] .bg-board{--cap:22px}
-.bg-wide[data-game-mode=daily] .bg-board{--cap:30px}
-[data-game-mode=daily] .bg-board::before{content:"";position:absolute;inset:-3px;z-index:1;pointer-events:none;border:2px solid #F7C948;border-radius:calc(var(--pad) * 2.4);box-shadow:0 0 0 1px rgba(74,40,6,.85),inset 0 0 0 1px rgba(74,40,6,.85)}
-[data-game-mode=daily] .bg-board::after{content:"";position:absolute;inset:calc(-2px - var(--cap) / 2);z-index:2;pointer-events:none;
-  background:url(img/daily-sun-cap.webp) left top / var(--cap) var(--cap) no-repeat,url(img/daily-sun-cap.webp) right top / var(--cap) var(--cap) no-repeat,
-    url(img/daily-sun-cap.webp) left bottom / var(--cap) var(--cap) no-repeat,url(img/daily-sun-cap.webp) right bottom / var(--cap) var(--cap) no-repeat}
 .bg-grid{display:grid;grid-template-columns:repeat(8,var(--cell));grid-auto-rows:var(--cell);gap:var(--gap);padding:var(--gap);border-radius:calc(var(--pad) * 1.4);background:var(--soil);box-shadow:inset 0 3px 8px rgba(0,0,0,.45)}
 .bg-badges{position:absolute;inset:0;pointer-events:none}
 
@@ -162,12 +149,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r8.4: wariant slotu empty usunięty — trójka jest zawsze pełna (R-1.1). */
 
 /* component.score-display */
-.bg-score{display:flex;flex-direction:column;align-items:center;gap:0}
-.bg-score-label{font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.02em}
-.bg-score-value{font-weight:800;font-size:var(--score-fs,40px);line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.bg-score[data-variant=record]{align-items:center}
-.bg-score[data-variant=record] .bg-score-value{font-size:var(--record-fs,17px);display:inline-flex;align-items:center;gap:5px}
-.bg-score[data-variant=record] .bg-score-label{font-size:12px}
 
 /* component.combo-badge */
 /* Miodowa plakietka z kiełkiem (obraz); kiełek jest w lewym kapslu obrazu, ikona w DOM zostaje niewidoczna i zachowuje miejsce. */
@@ -207,24 +188,12 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-icon-btn:hover,.bg-icon-btn[data-demo=hover]{filter:brightness(1.06) drop-shadow(0 3px 4px rgba(20,12,4,.35))}
 .bg-icon-btn:active,.bg-icon-btn[data-demo=pressed]{transform:translateY(1px);filter:brightness(.95)}
 
-/* component.mode-label */
-.bg-mode{display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:800;font-size:16px;line-height:1.15;min-width:0}
-.bg-mode-sub{font-weight:700;font-size:12.5px;color:var(--ink-2)}
-/* component.level-label (r6): środek nagłówka gry klasycznej, ta sama budowa co nazwa trybu wyzwania (dwa wiersze), na kremowej tabliczce. */
+/* component.level-label (r6): środek nagłówka próby (dwa wiersze; r16 „Losowy ogród” — jeden), na kremowej tabliczce. */
 .bg-level{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15;min-width:0;text-wrap:balance}
 .bg-level-num{font-weight:800;font-size:16px;color:var(--ink)}
 .bg-level-name{font-weight:700;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
 .bg-wide .bg-level-num{font-size:18px}
 .bg-wide .bg-level-name{font-size:14px}
-/* Wariant daily (Q108): śliwkowa wstęga ze złotymi lamówkami zamiast tabliczki; tekst kremowy, data złota.
-   Wstęga wystaje 5 px w górę, 16 px w dół (dolna lamówka pod datą, nie przez nią) i 22 px w bok (telefony 11 px, żeby na
-   mobile-compact nie zachodziła na tabliczkę rekordu) — bez wpływu na układ. */
-.bg-mode[data-variant=daily]{color:#FFF6E2;text-shadow:0 1px 0 rgba(40,6,24,.6)}
-.bg-mode[data-variant=daily] .bg-mode-sub{color:#FFD978}
-.bg-phone .bg-mode[data-variant=daily]::before{left:-9px;right:-9px}
-.bg-mode[data-variant=daily]::before{inset:-5px -22px -16px;border-radius:0;background:url(img/daily-ribbon.webp) center / 100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(20,6,14,.4))}
-/* Q107: w grze klasycznej środek nagłówka jest pusty — rekord zostaje w prawej kolumnie siatki. */
-.bg-game-head > .bg-score[data-variant=record]{grid-column:3}
 
 /* component.menu-button */
 .bg-menu-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:12px 18px;border-radius:20px;border:2px solid transparent;font:inherit;text-align:center;cursor:pointer}
@@ -264,22 +233,13 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* component.panel (okno: component.game-over-panel, pauza, samouczek) */
 .bg-scrim{position:absolute;inset:0;z-index:40;display:flex;align-items:safe center;justify-content:center;padding:16px;overflow-y:auto;background:rgba(28,22,14,.46)}
 .bg-card{width:min(100%,380px);padding:24px 22px 22px;border-radius:24px;background:none;border:0 solid transparent;border-image:url(img/card.webp) 40 fill / 28px stretch;filter:drop-shadow(0 18px 30px rgba(28,20,10,.45));display:flex;flex-direction:column;gap:14px}
-/* Wyzwanie dnia (Q108): panel końca i pauza na karcie ze złotą listwą i słońcami w narożnikach. */
-[data-game-mode=daily] .bg-card{border-image:url(img/daily-card.webp) 42 fill / 22px / 6px stretch}
 /* r4 (Q111): tekst kart wyśrodkowany w poziomie, także wielowierszowy; wiersze wyrównane długością (text-wrap: balance). */
 .bg-card{text-align:center;text-wrap:balance}
-.bg-menu-btn-text,.bg-alert-text,.bg-daily-info{text-wrap:balance}
+.bg-menu-btn-text,.bg-alert-text{text-wrap:balance}
 .bg-card h2{margin:0;font-size:23px;font-weight:800;line-height:1.2}
 .bg-card p{margin:0;font-size:16px;line-height:1.4;color:var(--ink-2)}
 .bg-actions{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .bg-actions .bg-btn{width:100%}
-.bg-over{align-items:center;text-align:center;gap:10px}
-.bg-over-title{font-size:15px !important;font-weight:800;color:var(--ink-2);letter-spacing:.03em}
-.bg-over-score{font-size:54px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.bg-over-record{font-size:16px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.bg-newrec{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;background:#FFF0B8;border:2px solid #C9A21A;color:#5A4300;font-weight:800;font-size:15px}
-.bg-daily-info{display:flex;align-items:flex-start;justify-content:center;gap:8px;padding:10px 40px 10px 12px;border-radius:14px;background:var(--green-l);color:var(--green-d);font-weight:700;font-size:14.5px;line-height:1.35;text-align:center}
-.bg-daily-info svg{flex:none;margin-top:1px}
 .bg-wide .bg-card{width:min(100%,460px)}
 .bg-btn{white-space:nowrap}
 .bg-wide .bg-actions,.bg-card.is-row .bg-actions{flex-direction:row}
@@ -287,6 +247,21 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r9.9.9: pauza z restartem (trzy przyciski) w kolumnie w każdym układzie, jak w aplikacji od BLG-103 (.bg-pause.has-restart). */
 .bg-wide .bg-pause .bg-actions:has(> :nth-child(3)){flex-direction:column}
 .bg-wide .bg-pause .bg-actions:has(> :nth-child(3)) .bg-btn{flex:none}
+/* r16: pauza losowego ogrodu ma cztery przyciski — na niskich oknach i na szerokich dwie kolumny, żeby panel mieścił się bez przewijania. */
+.bg-wide .bg-pause .bg-actions:has(> :nth-child(4)),.bg-surface[data-layout=landscape] .bg-pause .bg-actions:has(> :nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+.bg-surface[data-layout=landscape] .bg-card.bg-pause:has(.bg-actions > :nth-child(4)){width:min(100%,560px)}
+/* r16: porażka losowego ogrodu ma trzy przyciski — na szerokich „Jeszcze raz” nad parą. */
+.bg-wide .bg-result .bg-actions:has(> :nth-child(3)){display:grid;grid-template-columns:1fr 1fr}
+.bg-wide .bg-result .bg-actions:has(> :nth-child(3)) > :first-child{grid-column:1 / -1}
+.bg-surface[data-layout=landscape] .bg-result:has(.bg-actions > :nth-child(3)){width:min(100%,560px)}
+/* r16: podpis „Kontynuuj · Ożywione ogrody: N” stoi w jednym wierszu 14 px; w oknie do 380 px łamie się w miejscu kropki, a kropka zostaje tylko dla czytnika. */
+.bg-menu-btn-meta-part{white-space:nowrap}
+.bg-menu-btn-meta:has(.bg-menu-btn-meta-part){font-size:14px}
+@media (max-width:380px){.bg-home-actions .bg-menu-btn:has(.bg-menu-btn-meta-part){padding-bottom:16px}.bg-menu-btn-meta-part{display:block}.bg-menu-btn-meta-sep{position:absolute;opacity:0}}
+/* r16: wiersz „Ożywione ogrody: N” karty wygranej. */
+.bg-result-revived{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;padding:6px 16px 6px 8px;border-radius:999px;background:#FFF0B8;box-shadow:inset 0 0 0 2px #E2B84A;font:800 17px/1.2 var(--font, inherit);color:#5A3A08;font-variant-numeric:tabular-nums}
+.bg-result-revived-ic{display:inline-flex;width:30px;height:30px}
+.bg-result-revived-ic > *{width:100%;height:100%}
 
 /* component.alert */
 .bg-alert{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;font-weight:700;font-size:15px;line-height:1.3;text-align:center}
@@ -310,7 +285,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-wide .bg-home-top{margin-top:40px;gap:24px}
 .bg-wide .bg-home-actions{width:400px;margin:auto 0}
 .bg-home-mid{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;width:100%}
-.bg-over .bg-actions{align-self:stretch}
 
 /* screen.game — układ */
 .bg-game-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;min-height:48px}
@@ -318,8 +292,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-game-head > :last-child{justify-self:end}
 /* r7: lewa grupa zawsze w pierwszej kolumnie przy lewej krawędzi, także gdy jest jedynym dzieckiem (telefon bez rekordu, np. nowy dzień wyzwania). */
 .bg-game-head > .bg-head-left{grid-column:1;justify-self:start}
-/* r8.5 (Q535 a): gra klasyczna bez rekordu — para przełączników dźwięku w prawej kolumnie siatki, prawa krawędź na prawej krawędzi treści
-   (mac-wide: na prawej krawędzi kolumny trójki, jak wcześniej rekord, Q112). */
+/* r8.5 (Q535 a): para przełączników dźwięku w prawej kolumnie siatki, prawa krawędź na prawej krawędzi treści
+   (mac-wide: na prawej krawędzi kolumny trójki, Q112). */
 .bg-game-head > .bg-head-right{grid-column:3;justify-self:end;display:flex;align-items:center}
 .bg-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;height:var(--strip-h,44px)}
 .bg-phone .bg-game-main{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0}
@@ -390,15 +364,12 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
    więc przycisk domu stoi na lewej krawędzi planszy, a rekord na prawej krawędzi kolumny tacki. */
 /* r6: siatka Q112 od szerokości planszy (laptop: plansza mniejsza od wysokości okna) — nagłówek = plansza + 72 + 380. */
 .bg-wide .bg-game-head{max-width:calc(var(--board-w,564px) + 72px + var(--side-w,380px));width:100%;margin:0 auto;min-height:56px}
-/* r4 (Q113): większy przycisk domu i rekord na mac-wide. */
+/* r4 (Q113): większy przycisk domu na mac-wide. */
 .bg-wide .bg-icon-btn{width:56px;height:56px;border-radius:18px}
-.bg-wide .bg-score[data-variant=record] .bg-score-label{font-size:14px}
-.bg-wide .bg-score[data-variant=record] .bg-score-value{font-size:22px}
 .bg-wide .bg-game-main{flex:1;display:grid;grid-template-columns:var(--board-w) var(--side-w,380px);justify-content:center;align-content:center;align-items:center;gap:72px}
 .bg-wide .bg-side{display:flex;flex-direction:column;gap:20px}
 /* r4 (Q112): wynik, seria i punkty ruchu jeden pod drugim na osi środkowego slotu tacki (środek kolumny 380 px).
    Pasek ma stałą wysokość 96 px (seria 32 + odstęp 6 + punkty z dopiskami), więc kolumna nie skacze, gdy elementy znikają. */
-.bg-wide .bg-score{align-items:center}
 .bg-wide .bg-strip{flex-direction:column;justify-content:flex-start;align-items:center;gap:6px;height:96px}
 
 /* Pasek narzędzi podglądu (standard paczki) — narzędzie prototypu, nie UI produktu */
@@ -442,17 +413,14 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r7 (Q232): wiersz 24 px pod nagłówkiem na telefonach — etykieta poziomu albo wstęga wyzwania w jednej linii, bez zawijania;
    gdy brak miejsca, nazwa ogrodu (albo data) skraca się wielokropkiem. */
 .bg-level-row{display:flex;justify-content:center;align-items:center;height:24px;min-width:0;padding:0 12px}
-.bg-level-dot,.bg-mode-dot{display:none}
-.bg-level-row .bg-level,.bg-level-row .bg-mode{flex-direction:row;align-items:baseline;max-width:100%;white-space:nowrap;line-height:16px}
-.bg-level-row .bg-level-dot,.bg-level-row .bg-mode-dot{display:inline;white-space:pre}
+.bg-level-dot{display:none}
+.bg-level-row .bg-level{flex-direction:row;align-items:baseline;max-width:100%;white-space:nowrap;line-height:16px}
+.bg-level-row .bg-level-dot{display:inline;white-space:pre}
 .bg-level-row .bg-level-num{font-size:14px;flex:none}
-.bg-level-row .bg-level-name,.bg-level-row .bg-mode-sub{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.bg-level-row .bg-mode{font-size:14px}
-.bg-level-row .bg-mode > span:first-child{flex:none}
+.bg-level-row .bg-level-name{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* Tabliczka (i wstęga) wiersza ma 20 px i stoi 2 px od dołu wiersza, więc z tabliczką wyniku (wystaje 4 px w górę, odstęp ≥ 4 px) zostaje ≥ 2 px przerwy. */
-.bg-level-row .bg-level,.bg-level-row .bg-mode{height:16px}
-.bg-level-row .bg-level::before,.bg-level-row .bg-mode::before{inset:-2px -12px}
-.bg-level-row .bg-mode[data-variant=daily]::before{inset:-2px -16px}
+.bg-level-row .bg-level{height:16px}
+.bg-level-row .bg-level::before{inset:-2px -12px}
 .bg-land .bg-side{gap:4px}
 /* phone-merged: Podlewanie przy dolnej krawędzi wiersza wyniku (na wysokości cyfr), żeby roślina nie sięgała do wiersza poziomu. */
 .bg-surface[data-layout=phone-merged] .bg-strip-left{align-self:end;margin-bottom:4px}
@@ -490,11 +458,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-slot[data-no-fit=true]::before{content:"";position:absolute;inset:6px;border-radius:12px;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(90,70,48,.22) 0 3px,rgba(90,70,48,0) 3px 9px)}
 .bg-nofit-mark{position:absolute;top:6px;right:6px;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#FFF6E2;color:#7A1E0E;box-shadow:0 0 0 1.5px #7A1E0E,0 2px 3px rgba(20,12,4,.3)}
 
-/* Panel końca (Q130): powód i różnica do rekordu. */
-.bg-over-reason{display:block;text-align:center;font-size:15px !important;font-weight:700;color:#7A1E0E !important;text-wrap:balance}
-.bg-over-reason .bg-ic{display:inline-flex !important;vertical-align:-3px;margin-right:6px}
-.bg-over-gap{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.bg-over-gap[data-variant=tied]{color:var(--green-d)}
 
 /* Q162: komunikat bez przycisku — tekst wyśrodkowany w całym komunikacie (prawy margines = ikona 20 + odstęp 10). */
 .bg-alert.is-plain .bg-alert-text{margin-right:30px}
@@ -532,8 +495,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 @keyframes fx-levelup-reduced{0%{opacity:0}10%{opacity:1}90%{opacity:1}100%{opacity:0}}
 
 
-/* Poziom w panelu końca gry klasycznej (Q152). */
-.bg-over-level{text-align:center;font-size:15px;font-weight:700;color:var(--ink-2);text-wrap:balance}
 
 /* Warstwa efektów planszy. */
 .bg-fx{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
@@ -636,23 +597,15 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-points-part:not(:last-child)::after{content:" ·"}
 .bg-mcard-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;max-width:100%}
 .bg-mcard-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 10px 3px;border-radius:999px;font:800 13px/1.25 var(--font);white-space:nowrap}
-.bg-mcard-chip.is-level{background:#2F6B2A;color:#FFF6E2;box-shadow:0 0 0 1.5px #1D4A1A}
-.bg-mcard-chip.is-record{background:linear-gradient(180deg,#FFE9A6,#F2B544);color:#3A2405;box-shadow:0 0 0 1.5px #6F460F}
 .bg-wide .bg-mcard .bg-points-total{font-size:30px}
 .bg-wide .bg-points-parts{font-size:15px}
 .bg-wide .bg-mcard-chip{font-size:15px;padding:3px 12px 4px}
-/* r7.3 (Q364): kropelki przechodzące do następnej gry klasycznej — wiersz panelu końca pod poziomem. */
-.bg-over-drops{display:flex;align-items:center;align-self:center;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto;gap:8px;font:700 14px/1.3 var(--font);color:#145C9E;text-align:left;text-wrap:balance}
-.bg-over-drops .bg-drops{flex:none;gap:2px}
-.bg-over-drops .bg-drop{width:13px;height:17px}
-/* r7.3 (Q355–Q360): kroki kolejki w karcie — kropelki, rekord, poziom. Jeden krok naraz. */
+/* r7.3 (Q355–Q360): kroki kolejki w karcie — kropelki. Jeden krok naraz. */
 .bg-mcard-gain{display:inline-flex;align-items:center;gap:8px;font:900 26px/1.1 var(--font);color:#145C9E}
 .bg-mcard-drops{display:inline-flex;gap:3px}
 .bg-mcard-drops .bg-drop{width:20px;height:26px}
 .bg-mcard-hint{font:700 13px/1.3 var(--font);color:#5A4630}
 .bg-mcard-big{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;box-sizing:border-box;padding:6px 18px 8px;border-radius:24px;font:900 22px/1.15 var(--font);text-align:center;text-wrap:balance}
-.bg-mcard-big.is-record{background:linear-gradient(180deg,#FFE9A6,#F2B544);color:#3A2405;box-shadow:0 0 0 2px #6F460F,0 0 16px 4px rgba(255,214,90,.55)}
-.bg-mcard-big.is-level{background:#2F6B2A;color:#FFF6E2;box-shadow:0 0 0 2px #1D4A1A}
 .bg-wide .bg-mcard-gain{font-size:32px}
 .bg-wide .bg-mcard-drops .bg-drop{width:24px;height:31px}
 .bg-wide .bg-mcard-hint{font-size:15px}
@@ -719,7 +672,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .mcx-sweep.gold{background:linear-gradient(90deg,transparent,rgba(255,232,140,.95),transparent)}
 .mcx-confetti{width:13%;height:13%;transform:rotate(var(--rot))}
 /* 1 · punkty — zieleń */
-.bg-mcard[data-art="1"]{--tint:#DDF2C4;--tint2:#9FD27A}
 .mcx-strip{left:4%;right:4%;top:30%;height:40%;display:flex;align-items:center;justify-content:space-between;padding:0 3%;border-radius:8px;background:linear-gradient(180deg,#9A6A3C,#6E4523);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25);overflow:hidden}
 .mcx-strip .mcx-tile{position:relative;width:19%;height:auto}
 /* 2 · pochwała — złota rozeta; obrys i poświata rosną ze szczeblem (data-rung 1–4) */
@@ -762,16 +714,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .mcx-burst{inset:0}
 .mcx-bpetal{left:44%;top:40%;width:14%;height:14%;transform:translate(calc(var(--dx) * 1.6),calc(var(--dy) * 1.6)) rotate(var(--rot));opacity:.9}
 .bg-mcard[data-art="6"] .bg-mcard-head{color:#8A4A06}
-/* 7 · nowy rekord — złoto i wieniec */
-.bg-mcard[data-art="7"]{--tint:#FFEFC0;--tint2:#F2B544;box-shadow:0 0 0 2px #6F460F,0 0 14px 3px rgba(242,181,68,.55),0 8px 20px rgba(20,12,4,.35)}
-.mcx-cup{left:10%;top:8%;width:80%;height:auto;filter:drop-shadow(0 2px 2px rgba(80,40,0,.4))}
-.bg-mcard[data-art="7"] .bg-mcard-head{color:#6F460F}
-/* 8 · nowy poziom — okno na nowy ogród */
-.bg-mcard[data-art="8"]{--tint:#DCEFD2;--tint2:#7FB86A;box-shadow:0 0 0 2px #2F6B2A,0 0 14px 3px rgba(140,210,120,.5),0 8px 20px rgba(20,12,4,.35)}
-.mcx-window{left:14%;right:14%;top:8%;bottom:6%;border-radius:40% 40% 8px 8px / 30% 30% 8px 8px;overflow:hidden;box-shadow:0 0 0 3px #6E4523,0 0 0 5px #F3E2B8,0 3px 6px 4px rgba(40,20,0,.3)}
-.mcx-scene{inset:0;background-size:cover;background-position:50% 40%}
-.mcx-scene.old{opacity:0}
-.bg-mcard[data-art="8"] .bg-mcard-head{color:#2F6B2A}
 /* Przygaszenie nad niesionym klockiem (Q348) zostaje: .bg-mcard.is-dimmed{opacity:.18}. */
 /* Odtwarzanie (is-play): wejście karty (wspólne, 250 ms) i efekt (własny, do ok. 1,6 s). */
 @keyframes mcx-in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
@@ -802,9 +744,8 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-mcard.is-play .mcx-glow{animation:mcx-glow .9s ease-out both}
 .bg-mcard.is-play .mcx-gpetal{animation:mcx-gpetal .4s .6s ease-out both}
 .bg-mcard.is-play .mcx-confetti{animation:mcx-confetti .8s .3s ease-out both}
-.bg-mcard[data-art="1"].is-play .mcx-tile{animation:mcx-hop .5s ease-out both}
-.bg-mcard[data-art="1"].is-play .mcx-sweep,.bg-mcard[data-art="3"].is-play .mcx-sweep{animation:mcx-sweep .8s .3s ease-in-out both}
-.bg-mcard[data-art="2"].is-play .mcx-rosette,.bg-mcard[data-art="7"].is-play .mcx-cup{animation:mcx-pop .55s .1s cubic-bezier(.3,1.5,.6,1) both}
+.bg-mcard[data-art="3"].is-play .mcx-sweep{animation:mcx-sweep .8s .3s ease-in-out both}
+.bg-mcard[data-art="2"].is-play .mcx-rosette{animation:mcx-pop .55s .1s cubic-bezier(.3,1.5,.6,1) both}
 .bg-mcard[data-art="2"].is-play .mcx-star{animation:mcx-pop .45s .45s ease-out both}
 .bg-mcard[data-art="2"].is-play .mcx-star.s2{animation-delay:.6s}.bg-mcard[data-art="2"].is-play .mcx-star.s3{animation-delay:.75s}
 .bg-mcard[data-art="3"].is-play .mcx-tile{animation:mcx-rise .4s ease-out both}
@@ -816,9 +757,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-mcard[data-art="6"].is-play .mcx-plant.p3{animation:mcx-p3 1.6s both}.bg-mcard[data-art="6"].is-play .mcx-plant.p4{animation:mcx-p4 1.6s both}.bg-mcard[data-art="6"].is-play .mcx-plant.p5{animation:mcx-p5 1.6s both}
 .bg-mcard[data-art="6"].is-play .mcx-bpetal{animation:mcx-burst .7s ease-out both}
 .bg-mcard[data-art="6"].is-play .mcx-gpetal{animation-delay:1.1s}
-.bg-mcard[data-art="7"].is-play .mcx-shine{animation:mcx-fade-in-mid 1s both}
-.bg-mcard[data-art="8"].is-play .mcx-scene.old{animation:mcx-fade-out 1s both}
-.bg-mcard[data-art="8"].is-play .mcx-scene.new{animation:mcx-reveal .9s .3s ease-out both}
 @media (prefers-reduced-motion:reduce){.bg-mcard.is-play,.bg-mcard.is-play *{animation:none !important}}
 /* Rozkwit kwiatka wskaźnika w czasie karty 6 trwa tyle co karta (BG.fwPill ustawia animation-duration z data-duration-ms; domyślnie 3 s). */
 
@@ -961,7 +899,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
    szarość 85%, krycie 55%, bez hover i pressed, kursor zwykły. */
 .bg-icon-btn:disabled,.bg-icon-btn:disabled:hover,.bg-icon-btn:disabled:active,.bg-icon-btn:disabled[data-demo]{filter:grayscale(.85);opacity:.55;transform:none;cursor:default}
 
-/* component.garden-backdrop — tło gry klasycznej z mapy ogrodu (Q435). */
+/* component.garden-backdrop — tło próby z mapy ogrodu (Q435). */
 .bg-gmap{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .bg-gmap-cam{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%}
 .bg-gmap::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 55%,rgba(20,14,6,.05),rgba(20,14,6,.35))}
@@ -994,8 +932,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .bg-scene.is-out{transition:opacity .5s;opacity:0}
 .bg-game-main.is-scene,.bg-play.is-scene{transition:opacity .4s,transform .4s,filter .4s;opacity:0;transform:scale(.96);filter:blur(4px)}
-/* Kraina w panelu końca gry klasycznej. */
-.bg-over-land{font-size:14px;font-weight:700;color:var(--ink-2)}
 /* Karta 9: liczba to słowo („+1 Konewka”, „Konewki: 3 z 3”) — mniejsza niż liczby punktów, żeby mieściła się w karcie (telefon i gniazdo mac-wide). */
 .bg-mcard[data-art="9"] .bg-mcard-num{font-size:27px;line-height:1.05}
 .bg-wide .bg-mcard[data-art="9"] .bg-mcard-num{font-size:30px}
@@ -1051,8 +987,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-save-wrap.is-band .bg-alert.is-line .bg-btn{position:relative;min-height:32px;height:32px;padding:0 12px;font-size:14px}
 .bg-save-wrap.is-band .bg-alert.is-line .bg-btn::after{content:"";position:absolute;left:-2px;right:-2px;top:-4px;bottom:-12px}
 .bg-screen[data-save-band] .bg-level-row{visibility:hidden}
-.bg-screen[data-save-band] .bg-score[data-variant=score] .bg-score-label{visibility:hidden}
-.bg-screen[data-save-band] .bg-score[data-variant=score]::before{top:12px}
 /* r8.7.2: komunikat R-7.6 przy pigułce z Konewką, gdy na ekranie jest też komunikat błędu zapisu (index.html, placeStep).
    'can' — po prawej od pigułki w pasku Podlewania, wyśrodkowany na pigułce, do prawej krawędzi treści; tekst 13 px w 1–2 wierszach (balance).
    'can-below' (phone-merged) — 1 px pod pigułką i cyframi wyniku, na szerokość treści, 16 px wysokości: tekst 12 px w jednym wierszu
@@ -1075,7 +1009,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-surface[data-layout=landscape] .bg-tut-pillrow{padding-top:56px}
 /* Telefon w poziomie niższy niż 352 px (phone-landscape-short 852×340): panele ciasne — przerwy 5 px, padding 10 / 18 px, wynik panelu 44 px. */
 .bg-surface[data-panel=tight] .bg-card{gap:5px;padding:10px 18px}
-.bg-surface[data-panel=tight] .bg-over-score{font-size:44px}
 .bg-surface[data-panel=tight] .bg-actions{margin-top:2px}
 /* Wiersz wyniku phone-merged ma stałą wysokość (58 px + odstęp), więc mniejsze cyfry dużego wyniku nie przesuwają planszy. */
 .bg-surface[data-layout=phone-merged] .bg-play{grid-template-rows:calc(58px + var(--score-gap,4px)) auto}
@@ -1284,7 +1217,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 [data-layout=landscape] .bg-goalcard-new .bg-goalcard-newimg{width:40px;height:40px}
 [data-layout=landscape] .bg-goalcard-new span{font-size:14px}
 [data-layout=landscape] .bg-goalcard-hint{margin-top:6px}
-/* r9: ekran startowy z komunikatem błędu odczytu i trzema przyciskami (Graj, Wolna grządka, Wyzwanie dnia) — ciaśniej, żeby nie przewijać. */
+/* r9: ekran startowy z komunikatem błędu odczytu i trzema przyciskami (r16: dwoma — Graj i Losowy ogród) — ciaśniej, żeby nie przewijać. */
 .bg-home-actions.is-tight{gap:8px}
 .bg-home-actions.is-tight .bg-menu-btn{min-height:58px;padding-top:7px;padding-bottom:7px}
 .bg-land .bg-home .bg-home-actions.is-tight::before{min-height:10px}
@@ -1368,7 +1301,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 [data-layout=landscape] .bg-goalcard:has(.bg-goalcard-story) .bg-goalcard-hint{margin-top:2px}
 [data-layout=landscape] .bg-goalcard.bg-card{padding-bottom:17px} /* r9.4: „Stuknij, aby zacząć” nie chowa się pod dolną ramą karty */
 /* r9.5 (rezygnacja z punktów): podpis liczby kwiatów w panelu końca, podtytuł wygranej, liczba-tekst w karcie ruchu. */
-.bg-over-score .bg-over-score-label{display:block;font:700 14px/1.3 var(--font, inherit);color:#7A5A3A;margin-bottom:4px;letter-spacing:0}
 .bg-result-level.is-sub{font-weight:800;color:#3F7A22}
 /* r9.9.18 (Tomasz 2026-12-17 „napis 2 rabaty zakwitły wychodzi poza tło”, Reprezentant): „k rabaty zakwitły” (.is-beds) w jednym wierszu,
    22 px (szeroki 28 px); liczba kwiatów (.is-text) jak dotąd 26/34 px; gdy tekst się nie mieści, BG.fitCardText zmniejsza go do min. 18 px (--fit). */

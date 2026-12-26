@@ -1,5 +1,18 @@
 # Changelog
 
+## r16 „Losowy ogród” (2026-12-26)
+
+- Rewizja bazowa: `r15.1`. Rewizja docelowa: `r16`. Wejście: Tomasz 2026-12-25 („wyzwania dnia nie bedzie … lista np 1000 ogrodow”, „nie ma tez wolnej grzadki”), decyzje Reprezentanta L1–L12 z 2026-12-25.
+- **Tryb `random`** (L4, L6, L7, L11): próba z celem jak na poziomie, na tych samych komponentach — karta celu, licznik celu, worek, znak zasady, pokaz, przeszkody, obiekty. Nagłówek i karta celu mówią samo „Losowy ogród”. Bez scen podróży, bez Konewki i licznika za porażki.
+- **Usunięte tryby `classic` i `daily`** (L9): przyciski, teksty, „Zakwitło kwiatów”, rekord, „Nowy rekord dnia!”, karta „Nowy poziom”, wstęga, złota listwa i słońca ramy, panel końca gry (`component.game-over-panel`), `component.score-display`, `component.mode-label`, tła „Ogród o zmroku” i „Żywopłot” (L8) z obrazami i pochodzeniem.
+- **Ekran startowy** (L5, L6, L10): `element.home.random-garden` pod „Graj · Poziom n”; podpis „Za każdym razem inny”, potem „Ożywione ogrody: N”, w toku „Kontynuuj · Ożywione ogrody: N”. Po ukończeniu podróży główny przycisk; w `journey.end` i na karcie „Kolejne ogrody wkrótce” zastępuje Wolną grządkę.
+- **Karta wygranej:** `element.game.win.revived`, „Następny ogród” (`element.game.level-win.next`), „Ekran główny” (`element.game.level-win.home`). **Porażka:** „Jeszcze raz”, `element.game.fail.other-garden` „Inny ogród”, „Ekran główny”. **Pauza:** także `element.game.pause.other-garden`.
+- Stany ogólne (przeciąganie, karty ruchu, Konewka, pauza, błędy, `game.journey-level-*`) mają te same ID; stoją na `random` z pełną planszą i celem zebrania maków. Jedna zwykła linia nie ma karty. `game.level-entry`, `game.level-transition`, `game.garden-end` i `game.land-change` stoją na poziomach podróży.
+- Nowe stany: `game.random-rule`, `game.random-win`, `game.random-fail`, `game.random-pause` (win, fail i pause także `.en`), `home.random-progress`.
+- Zmienione ID: `game.classic-start` → `game.random-start` (`.en`), `game.classic-resumed` → `game.random-resumed`, `game.no-moves-classic` → `game.random-no-moves` (`.en`), `game.over-classic` → `game.random-fail-no-room` (`.en`), `home.daily-in-progress` → `home.random-resume`.
+- Usunięte stany (migracja do najbliższego w `id_migrations`): `game.classic-start-drops`, `game.daily-start`, `game.pause-daily`, `game.no-moves-daily`, `game.over-daily` (`.en`), `game.over-daily-new-record` (`.en`), `game.over-daily-tied`, `game.over-daily-new-day`, `game.move-card-record`.
+- Znacznik wersji plików `?v=r15.1` → `?v=r16`.
+
 ## r15.1 „Małe okna telefonu” (2026-12-26)
 
 - Rewizja bazowa: `r15`. Rewizja docelowa: `r15.1`. Powód: w oknach węższych niż 360 px doniczka zasłaniała licznik dwóch celów, a karta poziomu 56 nie mieściła się w oknie; w poziomie przy 667 px trzecia sadzonka była poza ekranem (Reprezentant 2026-12-26).

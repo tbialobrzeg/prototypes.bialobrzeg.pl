@@ -1,4 +1,13 @@
-# Bloomgrid r9 — specyfikacja responsywności i ruchu
+# Bloomgrid — specyfikacja responsywności i ruchu
+
+## r16 „Losowy ogród” (L1–L12, 2026-12-26)
+
+- Każda gra ma układ próby poziomu; wynik, rekord, wstęga wyzwania, panel końca gry i dawne tła nie istnieją. Wzmianki niżej o nich i o ich stanach są historyczne.
+- **Etykieta próby** losowego ogrodu: samo „Losowy ogród” w miejscu „Poziom n · ogród”, ta sama tabliczka i wysokość wiersza.
+- **Pauza losowego ogrodu** ma cztery przyciski: telefon w pionie w kolumnie (z dwiema zasadami 52–516 px w oknie 320×568), telefon w poziomie i mac-wide w dwóch kolumnach; karta w poziomie do 560 px (48–292 px w oknie 852×340). Bez przewijania.
+- **Karta porażki** ma trzy przyciski: telefon w pionie w kolumnie, w poziomie w jednym rzędzie (karta do 560 px), mac-wide „Jeszcze raz” nad parą.
+- **Karta wygranej:** wiersz „Ożywione ogrody: N” w złotej pigułce (ikona 30 px, tekst 17 px).
+- **Ekran startowy:** podpis „Kontynuuj · Ożywione ogrody: N” 14 px w jednym wierszu; w oknie do 380 px dwa wiersze bez kropki i dolny odstęp przycisku 16 px.
 
 ## r14 „Zima i koniec podróży” (Reprezentant W1–W12, 2026-12-24)
 

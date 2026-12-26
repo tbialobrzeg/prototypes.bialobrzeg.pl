@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r15.1",
+  "revision_id": "r16",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -48,19 +48,19 @@
     },
     {
       "from": "element.home.new-game",
-      "to": "element.home.free-garden"
+      "to": "element.home.random-garden"
     },
     {
       "from": "element.home.continue",
-      "to": "element.home.free-garden"
+      "to": "element.home.random-garden"
     },
     {
       "from": "interaction.home.new-game",
-      "to": "interaction.home.free-garden"
+      "to": "interaction.home.random-garden"
     },
     {
       "from": "interaction.home.continue",
-      "to": "interaction.home.free-garden"
+      "to": "interaction.home.random-garden"
     },
     {
       "from": "element.game.level-win.garden",
@@ -68,7 +68,7 @@
     },
     {
       "from": "game.over-classic-near-level",
-      "to": "game.over-classic"
+      "to": "game.random-fail-no-room"
     },
     {
       "from": "journey.level-map-card",
@@ -93,6 +93,134 @@
     {
       "from": "element.game.level-goal-card.next",
       "to": "element.game.level-goal-card.start"
+    },
+    {
+      "from": "game.classic-start",
+      "to": "game.random-start"
+    },
+    {
+      "from": "game.classic-start-drops",
+      "to": "game.watering-flower"
+    },
+    {
+      "from": "game.classic-resumed",
+      "to": "game.random-resumed"
+    },
+    {
+      "from": "game.daily-start",
+      "to": "game.random-start"
+    },
+    {
+      "from": "game.over-classic",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.over-daily",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.over-daily-new-record",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.over-daily-tied",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.over-daily-new-day",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.no-moves-classic",
+      "to": "game.random-no-moves"
+    },
+    {
+      "from": "game.no-moves-daily",
+      "to": "game.random-no-moves"
+    },
+    {
+      "from": "game.pause-daily",
+      "to": "game.pause"
+    },
+    {
+      "from": "game.move-card-record",
+      "to": "game.praise-great"
+    },
+    {
+      "from": "home.daily-in-progress",
+      "to": "home.random-resume"
+    },
+    {
+      "from": "game.classic-start.en",
+      "to": "game.random-start.en"
+    },
+    {
+      "from": "game.over-classic.en",
+      "to": "game.random-fail-no-room.en"
+    },
+    {
+      "from": "game.over-daily.en",
+      "to": "game.random-fail-no-room.en"
+    },
+    {
+      "from": "game.over-daily-new-record.en",
+      "to": "game.random-fail-no-room.en"
+    },
+    {
+      "from": "game.no-moves-classic.en",
+      "to": "game.random-no-moves.en"
+    },
+    {
+      "from": "element.home.free-garden",
+      "to": "element.home.random-garden"
+    },
+    {
+      "from": "interaction.home.free-garden",
+      "to": "interaction.home.random-garden"
+    },
+    {
+      "from": "element.home.daily",
+      "to": "element.home.random-garden"
+    },
+    {
+      "from": "interaction.home.daily",
+      "to": "interaction.home.random-garden"
+    },
+    {
+      "from": "element.journey.end.free",
+      "to": "element.journey.end.random-garden"
+    },
+    {
+      "from": "interaction.journey.end.free",
+      "to": "interaction.journey.end.random-garden"
+    },
+    {
+      "from": "element.journey.coming-soon.free",
+      "to": "element.journey.coming-soon.random-garden"
+    },
+    {
+      "from": "interaction.journey.coming-soon.free",
+      "to": "interaction.journey.coming-soon.random-garden"
+    },
+    {
+      "from": "element.game.over",
+      "to": "element.game.level-fail"
+    },
+    {
+      "from": "element.game.over.play-again",
+      "to": "element.game.level-fail.again"
+    },
+    {
+      "from": "interaction.game.over.play-again",
+      "to": "interaction.game.level-fail.again"
+    },
+    {
+      "from": "element.game.over.to-home",
+      "to": "element.game.level-fail.home"
+    },
+    {
+      "from": "interaction.game.over.to-home",
+      "to": "interaction.game.level-fail.home"
     }
   ],
   "targets": [
@@ -189,7 +317,7 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "home.daily-in-progress",
+      "state_id": "home.random-resume",
       "fixture_id": "default"
     },
     {
@@ -209,15 +337,15 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "game.classic-start",
+      "state_id": "game.random-start",
       "fixture_id": "default"
     },
     {
-      "state_id": "game.classic-start.en",
+      "state_id": "game.random-start.en",
       "fixture_id": "english"
     },
     {
-      "state_id": "game.classic-resumed",
+      "state_id": "game.random-resumed",
       "fixture_id": "default"
     },
     {
@@ -261,20 +389,12 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "game.daily-start",
-      "fixture_id": "default"
-    },
-    {
       "state_id": "game.pause",
       "fixture_id": "default"
     },
     {
       "state_id": "game.pause.en",
       "fixture_id": "english"
-    },
-    {
-      "state_id": "game.pause-daily",
-      "fixture_id": "default"
     },
     {
       "state_id": "game.pause-disabled",
@@ -521,36 +641,12 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "game.over-classic",
+      "state_id": "game.random-fail-no-room",
       "fixture_id": "default"
     },
     {
-      "state_id": "game.over-classic.en",
+      "state_id": "game.random-fail-no-room.en",
       "fixture_id": "english"
-    },
-    {
-      "state_id": "game.over-daily",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.over-daily.en",
-      "fixture_id": "english"
-    },
-    {
-      "state_id": "game.over-daily-new-record",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.over-daily-new-record.en",
-      "fixture_id": "english"
-    },
-    {
-      "state_id": "game.over-daily-tied",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.over-daily-new-day",
-      "fixture_id": "default"
     },
     {
       "state_id": "home.music-muted",
@@ -561,11 +657,11 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "game.no-moves-classic",
+      "state_id": "game.random-no-moves",
       "fixture_id": "default"
     },
     {
-      "state_id": "game.no-moves-classic.en",
+      "state_id": "game.random-no-moves.en",
       "fixture_id": "english"
     },
     {
@@ -583,10 +679,6 @@
     {
       "state_id": "game.save-error-no-fit-with-cans.en",
       "fixture_id": "english"
-    },
-    {
-      "state_id": "game.no-moves-daily",
-      "fixture_id": "default"
     },
     {
       "state_id": "game.level-up",
@@ -661,10 +753,6 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "game.classic-start-drops",
-      "fixture_id": "default"
-    },
-    {
       "state_id": "game.queue-points",
       "fixture_id": "default"
     },
@@ -674,10 +762,6 @@
     },
     {
       "state_id": "game.queue-level",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.move-card-record",
       "fixture_id": "default"
     },
     {
@@ -698,10 +782,7 @@
     },
     {
       "state_id": "game.dragging-under-card",
-      "fixture_id": "default",
-      "target_ids": [
-        "iphone-se"
-      ]
+      "fixture_id": "default"
     },
     {
       "state_id": "home.levels-progress",
@@ -1274,6 +1355,38 @@
     {
       "state_id": "home.journey-complete.en",
       "fixture_id": "english"
+    },
+    {
+      "state_id": "game.random-rule",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-win",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-win.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.random-fail",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-fail.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.random-pause",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-pause.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.random-progress",
+      "fixture_id": "default"
     }
   ]
 }
