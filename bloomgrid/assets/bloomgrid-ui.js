@@ -180,14 +180,15 @@
       /* Telefon w poziomie (Q180, Q200): plansza po lewej na całą wysokość, po prawej kolumna 380 px: nagłówek, wynik, pasek, trójka. */
       var cl = Math.floor((H - 24 - 16 - 9 * g.gap - 2 * g.pad) / 8);
       cl = Math.max(MIN, Math.min(46, cl, Math.floor((W - 460 - 9 * g.gap - 2 * g.pad) / 8)));
-      var sideW = 380, slotWl = (sideW - 24) / 3, pl = Math.floor((slotWl - 16 - 4 * g.pg) / 5), spx = Math.floor(slotWl);
+      /* r15.1: od 660 px szerokości mieści się bez przewijania w poziomie: poniżej 739 px margines 12 px, odstęp od planszy 16 px, a kolumna zajmuje resztę okna (325–380 px). */
+      var slim = W < 739, sideW = slim ? Math.max(325, Math.min(380, W - B(cl) - 40)) : 380, slotWl = (sideW - 24) / 3, pl = Math.floor((slotWl - 16 - 4 * g.pg) / 5), spx = Math.floor(slotWl);
       if ((sideW - 3 * spx) % 2) spx -= 1;
       /* r7 (Q232): kolumna = nagłówek 48 + wiersz poziomu 24 + wynik 58 + pasek 44 + trójka, przerwy 4 px. */
       var side = 48 + 24 + 58 + 44 + 4 * 4 + S(pl);
       /* r8.7: okno niższe niż 352 px (najwyższy panel — koniec wyzwania z nowym rekordem dnia, 336 px — plus margines 2 × 8 px) ma panele
          w wariancie ciasnym (panelTight: przerwy 5 px, wynik panelu 44 px; responsive-spec, „Niskie okna (r8.7)”). 852×340: kolumna 306 px
          (nagłówek 48, wiersz poziomu 24, wynik 58, pasek 44, trójka 116, przerwy 4 × 4) i plansza 295 px + 40 mieszczą się bez zmian kolumny. */
-      return withSizes(cl, pl, { layout: 'landscape', sideW: sideW, slotPx: spx, slotGap: (sideW - 3 * spx) / 2, sp: { t: 12, b: 12 }, minH: Math.max(B(cl) + 40, side + 24), saveOver: true, panelTight: H < 352, saveBand: true });
+      return withSizes(cl, pl, { layout: 'landscape', slim: slim, sideW: sideW, slotPx: spx, slotGap: (sideW - 3 * spx) / 2, sp: { t: 12, b: 12 }, minH: Math.max(B(cl) + 40, side + 24), saveOver: true, panelTight: H < 352, saveBand: true });
     }
     /* Telefon w pionie. Wysokości: nagłówek 48, wynik 58, pasek 2 + 44, rama planszy wystaje 8 px. */
     /* r7 (Q232): wiersz poziomu 24 px pod nagłówkiem; najmniejsze odstępy: góra i dół 4, wynik 4, trójka 8 px.

@@ -1,5 +1,12 @@
 # Changelog
 
+## r15.1 „Małe okna telefonu” (2026-12-26)
+
+- Rewizja bazowa: `r15`. Rewizja docelowa: `r15.1`. Powód: w oknach węższych niż 360 px doniczka zasłaniała licznik dwóch celów, a karta poziomu 56 nie mieściła się w oknie; w poziomie przy 667 px trzecia sadzonka była poza ekranem (Reprezentant 2026-12-26).
+- **Telefon w poziomie** od 660 px szerokości mieści się bez przewijania w poziomie: poniżej 739 px margines 12 px, odstęp od planszy 16 px, kolumna 325–380 px, napis zasady w dwóch wierszach, plansza z jeżem odsunięta o 4 px jak w grze, licznik dwóch celów zwarty przy prawej krawędzi kolumny.
+- **phone-merged** węższy niż 360 px: pauza bez napisu, zwarty licznik celu (ikona 30 px, liczby 20 px) co najmniej 8 px od doniczki; wynik gry bez poziomu zostaje 24 px od pigułki. W każdym pionowym oknie węższym niż 360 px: zwarta karta celu, karta ruchu z ilustracją 60 px, węższe przyciski okna pokazu i samouczka Konewki (15 px), ciaśniejsze klatki „Przed” i „Po”.
+- Nowe targety: `phone-small` 320×568 i `phone-landscape-small` 667×375. ID bez zmian. Znacznik wersji plików `?v=r15` → `?v=r15.1`.
+
 ## r15 „Obiekty ogrodu i nowe plansze” (2026-12-25)
 
 - Rewizja bazowa: `r14.4`. Rewizja docelowa: `r15`. Wejście: Tomasz 2026-12-25 („w srodku moze byc brak grzadki bo stoi ull, w goru brak grzadki bo jest lawka ogrodniak”, „plansze ok”), Reprezentant D1–D5.

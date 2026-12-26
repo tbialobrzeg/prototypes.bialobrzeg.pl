@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r15",
+  "revision_id": "r15.1",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -155,6 +155,16 @@
       "target_id": "mac-low",
       "width": 1280,
       "height": 720
+    },
+    {
+      "target_id": "phone-small",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "target_id": "phone-landscape-small",
+      "width": 667,
+      "height": 375
     }
   ],
   "states": [

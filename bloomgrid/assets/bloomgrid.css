@@ -1736,3 +1736,33 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 @keyframes signHop{0%{transform:none}30%{transform:translateY(-9px) scale(1.08)}60%{transform:translateY(0) scale(1)}78%{transform:translateY(-3px)}100%{transform:none}}
 .fx-sign-glow{animation:signGlow .6s ease-out}
 @keyframes signGlow{0%,100%{filter:none}40%{filter:brightness(1.18)}}
+/* r15.1: telefon w poziomie węższy niż 739 px (667×375) — margines 12 px i odstęp 16 px między planszą a kolumną. */
+.bg-land.is-slim .bg-screen.bg-game{padding-left:12px;padding-right:12px}
+.bg-land.is-slim .bg-game-main{column-gap:16px}
+/* r15.1: phone-merged węższy niż 360 px — pauza bez napisu, zwarty licznik celu, co najmniej 8 px od doniczki. */
+.bg-surface.is-narrow[data-layout=phone-merged] .bg-icon-btn.bg-pause-btn{width:44px;gap:0;padding:0;border-radius:50%}
+.bg-surface.is-narrow[data-layout=phone-merged] .bg-icon-btn.bg-pause-btn>span:not(.bg-ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bg-surface.is-narrow[data-layout=phone-merged] .bg-play>.bg-score-wrap.is-level{margin-left:-16px;margin-right:0}
+.bg-surface.is-narrow[data-layout=phone-merged] .bg-goal-box{--gi:30px;--gn:20px;gap:5px;padding:4px 7px 4px 5px}
+.bg-surface.is-narrow[data-layout=phone-merged] .bg-goal-item{gap:3px}
+.bg-surface.is-narrow[data-layout=phone-merged] .bg-goal-sep{margin:2px 0}
+/* r15.1: każde pionowe okno węższe niż 360 px — zwarta karta celu. */
+.bg-surface.is-narrow .bg-goalcard .bg-goalcard-ics .bg-goalcard-ic{width:48px;height:48px;margin:4px 0 2px}
+.bg-surface.is-narrow .bg-goalcard h2{font-size:21px;margin-bottom:4px}
+.bg-surface.is-narrow .bg-goalcard-new{margin-top:6px;padding:8px 10px}
+.bg-surface.is-narrow .bg-goalcard-rules,.bg-surface.is-narrow .bg-goalcard-actions{margin-top:8px}
+/* r15.1: w wąskiej kolumnie napis zasady ma dwa wiersze, więc licznik celu stoi na prawo od rośliny. */
+.bg-land.is-slim .bg-rule-signtext{max-width:104px;white-space:normal;text-wrap:balance}
+.bg-land.is-slim .bg-score-wrap.is-level:has(.bg-goal-sep){align-self:flex-end}
+.bg-land.is-slim .bg-goal-box:has(.bg-goal-sep){--gn:20px;gap:5px;padding:4px 7px 4px 5px}
+.bg-land.is-slim .bg-goal-box:has(.bg-goal-sep) .bg-goal-item{gap:3px}
+/* Jak w grze (R-9.48): plansza odsuwa się, żeby jeż był 2 px od krawędzi okna. */
+.bg-land.is-slim .bg-board:has(.bg-hog){transform:translateX(4px)}
+/* r15.1: karta ruchu w pionowym oknie węższym niż 360 px — mniejsza ilustracja, żeby „+1 watering can” mieścił się w tle karty. */
+.is-narrow .bg-mcard{--art:60px;gap:8px;padding-right:10px}
+/* r15.1: okno pokazu i samouczka Konewki w pionowym oknie węższym niż 360 px — węższe przyciski, żeby oba mieściły się w ramie. */
+.is-narrow .bg-tut > .bg-actions{gap:8px}
+.is-narrow .bg-tut > .bg-actions .bg-btn{padding-left:8px;padding-right:8px;font-size:15px}
+.is-narrow .bg-demo .bg-demo-stage.is-frames{gap:6px;padding-bottom:0}
+.is-narrow .bg-demo-frames{gap:4px}
+.is-narrow .bg-demo-wheel .bg-cell{--cell:26px;width:26px;height:26px}

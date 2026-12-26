@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Bloomgrid — prototyp r9</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r15">
-<script src="assets/bloomgrid-rules.js?v=r15"></script>
-<script src="assets/bloomgrid-ui.js?v=r15"></script>
-<script src="assets/bloomgrid-levels.js?v=r15"></script>
-<script src="assets/bloomgrid-demo.js?v=r15"></script>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r15.1">
+<script src="assets/bloomgrid-rules.js?v=r15.1"></script>
+<script src="assets/bloomgrid-ui.js?v=r15.1"></script>
+<script src="assets/bloomgrid-levels.js?v=r15.1"></script>
+<script src="assets/bloomgrid-demo.js?v=r15.1"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -76,7 +76,7 @@
   var background = sc.screen === 'home' ? BG.HOME_BACKGROUND : sc.mode === 'daily' ? BG.dailyBackground(fx.daily_date_iso) : null;
   if (!classic && BG.BACKGROUNDS.indexOf(background) < 0) fail('brak albo nieznane tło sceny dla stanu „' + key + '” (' + background + ')');
   var surface = h('div', {
-    'class': 'bg-surface ' + (geo.wide ? 'bg-wide' : 'bg-phone') + (geo.layout === 'landscape' ? ' bg-land' : '') + (tg.height > tg.width ? ' is-portrait' : ' is-landscape') + (mode === 'user_preview' ? ' bg-anim' : ''),
+    'class': 'bg-surface ' + (geo.wide ? 'bg-wide' : 'bg-phone') + (geo.layout === 'landscape' ? ' bg-land' : '') + (geo.slim ? ' is-slim' : '') + (!geo.wide && geo.layout !== 'landscape' && tg.width < 360 ? ' is-narrow' : '') + (tg.height > tg.width ? ' is-portrait' : ' is-landscape') + (mode === 'user_preview' ? ' bg-anim' : ''),
     'data-background': background,
     'data-layout': geo.layout,
     /* r8.7: telefon w poziomie niższy niż 352 px (phone-landscape-short) — panele w wariancie ciasnym (responsive-spec, „Niskie okna (r8.7)”). */

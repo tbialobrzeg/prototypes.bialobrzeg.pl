@@ -1,5 +1,7 @@
 # Bloomgrid — paczka prototypu `r9.9.7`
 
+Rewizja r15.1 „Małe okna telefonu” na bazie r15 (Reprezentant 2026-12-26): telefon w poziomie od 660 px, phone-merged węższy niż 360 px, dwa nowe targety.
+
 Rewizja r15 „Obiekty ogrodu i nowe plansze” na bazie r14.4 (Tomasz i Reprezentant 2026-12-25): component.board-object, poziomy 4, 8 i 10–60.
 
 Rewizja r14.4 „Znak zasady na najniższym telefonie” na bazie r14.3 (Lider i Reprezentant 2026-12-25): miejsce component.rule-sign w phone-merged.
