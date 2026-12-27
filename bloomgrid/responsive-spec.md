@@ -5,7 +5,7 @@
 Pauzy nie ma (przycisk, panel, stany); wzmianki o niej niżej są historyczne.
 
 - **Przyciski z napisami:** okna 56 px, menu 78 px wysokości; na 320 px napis menu 18 px, okrągła ikona 34 px.
-- **Szyld „Skończyły się sadzonki”:** napis 19 px w jednej linii; niskie okno 17 px i 40 px wysokości; niskie i węższe niż 360 px: 15 px w dwóch liniach.
+- **Szyld „Skończyły się sadzonki”:** napis 19 px w jednej linii; niskie okno i telefon w poziomie 15 px i 40 px wysokości, dłuższy napis w dwóch liniach, gdy się nie mieści; nigdy na liczniku celu.
 - **„Od nowa”:** okrągły przycisk co najmniej 44 px na prawo od przycisku z „Kontynuuj”.
 - **Objaśnienie:** pokaz raz: krok 2 po 3,2 s, krok 3 po 11,5 s, koniec po ok. 14 s, potem „Pokaż jeszcze raz”. Druga strona ma cztery obrazki z opisem. Bez przewijania.
 

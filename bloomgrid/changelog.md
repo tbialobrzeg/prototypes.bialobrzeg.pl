@@ -10,6 +10,7 @@
 - **„Od nowa” na ekranie startowym:** okrągły przycisk przy przycisku z „Kontynuuj” (`element.home.play-restart`, `element.home.random-garden-restart`) i okno `element.home.restart-panel` (`.restart`, `.other-garden`, `.back`). Nowe stany `home.restart-level`, `home.restart-random`.
 - **Karta końca podróży:** przyciski działają od 1100 ms, gdy karta jest już widoczna (jak w grze).
 - **Karty:** pod ramą z obrazu jest tło w jej kolorach, więc przy ułamkowej gęstości ekranu nie widać cienkich linii.
+- **Poprawki po pomiarze (2026-12-27):** napis przycisków menu dokładnie na środku, „Random garden” w jednej linii na 360 px, szyld na niskim telefonie w dwóch liniach, a w telefonie poziomo niższy, żeby nie zasłaniał licznika celu.
 - Obrazy bez zmian. Migracje stanów w manifeście.
 
 ## r21 „Otwarta droga” (2026-12-26)

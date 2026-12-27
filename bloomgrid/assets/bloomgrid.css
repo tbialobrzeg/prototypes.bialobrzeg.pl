@@ -1827,3 +1827,14 @@ html:root .is-narrow .bg-home-actions .bg-menu-btn .bg-menu-btn-ic{width:30px!im
 html:root .is-narrow .bg-home-row .bg-menu-btn{padding-left:12px;padding-right:12px;gap:8px}
 html:root .is-narrow .bg-home-row .bg-menu-btn-text{margin-right:0!important}
 html:root .bg-surface[data-layout=landscape] .bg-home-row .bg-menu-btn .bg-menu-btn-text{margin-right:0!important}
+/* Napis przycisku menu na jego środku: po prawej tyle miejsca, ile ikona z odstępem zajmuje po lewej (poza rzędem z „od nowa”). */
+html:root .bg-home-actions .bg-menu-btn:not(.bg-home-row *) .bg-menu-btn-text{margin-right:52px!important}
+html:root .bg-surface[data-layout=landscape] .bg-home-actions .bg-menu-btn:not(.bg-home-row *) .bg-menu-btn-text{margin-right:44px!important}
+html:root .is-narrow .bg-home-actions .bg-menu-btn:not(.bg-home-row *) .bg-menu-btn-text{margin-right:36px!important}
+@media (max-width:374px) and (min-height:640px){html:root .bg-surface:not(.is-low,.is-narrow) .bg-home-actions .bg-menu-btn-label{white-space:nowrap;font-size:22px}}
+html:root .is-low .bg-home-actions .bg-menu-btn .bg-menu-btn-label{font-size:18px}
+/* Niski telefon: dłuższy napis szyldu w dwóch liniach, żeby mieścił się w desce. */
+html:root .is-low .bg-nomoves:not(.is-cans) .bg-nomoves-msg{white-space:normal;font-size:15px;line-height:1.02;padding-top:3px;padding-bottom:5px}
+/* Telefon w poziomie: niższy szyld, żeby licznik celu nad nim był widoczny w całości. */
+html:root .bg-surface[data-layout=landscape] .bg-nomoves:not(.is-cans) .bg-nomoves-msg{font-size:15px;line-height:1.02;min-height:40px;padding:3px 12px 5px 54px;-webkit-text-stroke-width:4px;transform:translateY(calc(-100% + 8px))}
+html:root .bg-surface[data-layout=landscape] .bg-nomoves:not(.is-cans) .bg-nomoves-msg::after{width:40px;height:40px;background-size:28px auto,auto}
