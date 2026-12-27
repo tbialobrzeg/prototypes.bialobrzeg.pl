@@ -680,7 +680,7 @@
     var saveWrap = null, saveBox = null;
     var scoreWrap = h('div', { 'class': 'bg-score-wrap is-level' }, goalApi.el);
     if (sc.alert === 'save-error') {
-      saveWrap = saveBox = h('div', { 'class': 'bg-save-wrap' + (geo.saveOver ? ' is-over' : '') + (geo.saveBand ? ' is-band' : '') }, BG.alert({ variant: 'save-error', S: S, line: geo.saveOver, elementId: 'element.game.save-error', interactionId: 'interaction.game.save-retry',
+      saveWrap = saveBox = h('div', { 'class': 'bg-save-wrap' + (geo.saveOver ? ' is-over' : '') + (geo.saveBand ? ' is-band' : '') }, BG.alert({ variant: 'save-error', S: S, line: geo.saveOver, short: !geo.saveOver && !geo.wide, elementId: 'element.game.save-error', interactionId: 'interaction.game.save-retry',
         onAction: function () { if (!ctx.nav.live) return; saveBox.remove(); screen.removeAttribute('data-save-band'); if (stuck && !stuck.hidden) showStuck(true, false); ctx.nav.say('Symulacja: ponowny zapis udany — komunikat znika (R-4.5)'); } }));
       /* r8.7.1: w phone-merged i phone-landscape-short komunikat nie leży na wierszu wyniku (zasłaniałby cyfry wyniku, a w phone-merged
          także pigułkę z Konewką, R-7.5), tylko w pasie w miejscu wiersza poziomu (placeSave); data-save-band chowa wiersz poziomu

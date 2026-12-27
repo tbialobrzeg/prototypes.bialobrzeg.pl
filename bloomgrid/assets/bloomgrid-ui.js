@@ -184,7 +184,7 @@
     /* r8.7.2 (Q201, decyzja Reprezentanta 2026-12-04): saveBand — komunikat błędu zapisu w pasie w miejscu wiersza poziomu, cyfry wyniku
        widoczne (index.html, placeSave). Tam, gdzie komunikat nie mieści się w kolumnie (saveOver), w każdym układzie telefonu i w poziomie;
        w układzie naturalnym z miejscem na 76 px komunikat stoi w kolumnie między planszą a trójką (bez zmian). */
-    if (H >= need(NAT, c0, p0)) return withSizes(c0, p0, { layout: 'phone', sp: NAT, minH: need(NAT, c0, p0), saveOver: H < need(NAT, c0, p0) + alert, saveBand: H < need(NAT, c0, p0) + alert });
+    if (H >= need(NAT, c0, p0)) return withSizes(c0, p0, { layout: 'phone', sp: NAT, minH: need(NAT, c0, p0), saveOver: W < 384 || H < need(NAT, c0, p0) + alert, saveBand: W < 384 || H < need(NAT, c0, p0) + alert });
     var slack = H - need(MINSP, c0, p0);
     if (slack >= 0) {
       var k = slack / (need(NAT, c0, p0) - need(MINSP, c0, p0)), sp = {};
@@ -876,13 +876,14 @@
     var S = o.S, v = o.variant;
     var text = { 'save-error': S.save_error, 'read-error': S.read_error, 'game-code-error': S.game_code_error, crash: S.crash }[v];
     /* r6 (Q201): wariant w jednym wierszu (krótki tekst) — na niskich oknach komunikat zapisu leży na wierszu wyniku. */
-    if (o.line && v === 'save-error') text = S.save_error_short;
+    var brief = v === 'save-error' && (o.line || o.short);
+    if (brief) text = S.save_error_short;
     var action = null;
     if (v === 'save-error') action = BG.button({ elementId: o.elementId + '.retry', variant: 'secondary', label: S.retry, interactionId: o.interactionId, action: 'tap', expected: 'ponawia zapis gry; po udanym zapisie komunikat znika, po nieudanym zostaje; gra trwa', onClick: o.onAction, demo: o.demo });
     if (v === 'crash') action = BG.button({ elementId: o.elementId + '.restart', variant: 'light', label: S.restart, interactionId: o.interactionId, action: 'tap', expected: 'przeładowuje grę z ostatnim zapisem: ekran startowy (home.resume-available, gdy zapis gry klasycznej istnieje)', onClick: o.onAction, demo: o.demo });
-    return h('div', { 'class': 'bg-alert' + (action ? '' : ' is-plain') + (o.line ? ' is-line' : ''), 'data-component-id': 'component.alert', 'data-element-id': o.elementId, 'data-variant': v, role: 'alert' },
-      h('span', { 'class': 'bg-alert-ic' }, BG.icon('warn', 20)), h('span', { 'class': 'bg-alert-text', 'aria-hidden': o.line ? 'true' : null }, v === 'game-code-error' ? BG.sentenceLines(text) : text),
-      o.line ? h('span', { 'class': 'bg-sr' }, S.save_error) : null, action);
+    return h('div', { 'class': 'bg-alert' + (action ? '' : ' is-plain') + (o.line ? ' is-line' : o.short ? ' is-short' : ''), 'data-component-id': 'component.alert', 'data-element-id': o.elementId, 'data-variant': v, role: 'alert' },
+      h('span', { 'class': 'bg-alert-ic' }, BG.icon('warn', 20)), h('span', { 'class': 'bg-alert-text', 'aria-hidden': brief ? 'true' : null }, v === 'game-code-error' ? BG.sentenceLines(text) : text),
+      brief ? h('span', { 'class': 'bg-sr' }, S.save_error) : null, action);
   };
 
   /* r5 (Q135–Q139): animacje. Czasy i krzywe: responsive-spec.md, sekcja „Ruch”. Każda animacja leży na warstwie efektów

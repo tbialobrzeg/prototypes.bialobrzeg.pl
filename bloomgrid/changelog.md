@@ -1,5 +1,13 @@
 # Changelog
 
+## r24 „Ślimak w drodze” (2026-12-27)
+
+- Rewizja bazowa: `r23`. Rewizja docelowa: `r24`. Wejście: Tomasz 2026-12-27 („slimak musi miec wiecej ujec, takze podczas jazdy na wprost do gory zeby podczas skretow lepiej go wygladalo”; po obejrzeniu „tak, slimak ok”), decyzje Reprezentanta z tego samego dnia.
+- **Ślimak w podróży** (`component.snail-cart`): trzy ujęcia zamiast jednego — z tyłu, ze skosu i z boku, w lewo odbite. Zmiana zawsze o jedno ujęcie; postój, wsiadanie i zsiadanie tylko z boku. Nowe obrazy `journey/snail-back.webp`, `journey/snail-back-turn.webp`.
+- **„Nie zapisano” w telefonie w pionie** (`component.alert`, `is-short`): przycisk po lewej, krótki tekst obok, nic nie zachodzi na plakietkę sadzonek; okno węższe niż 384 px ma pas.
+- **Pas w telefonie poziomo:** 30 px, 4 px wyżej, a licznik celu na czas pasa 6 px niżej.
+- ID, stany, trasy i czasy bez zmian.
+
 ## r23 „Jeden powód, cały ogród” (2026-12-27)
 
 - Rewizja bazowa: `r22`. Rewizja docelowa: `r23`. Wejście: Tomasz 2026-12-27 („widze 2 napisy nie ma juz miejsca, jeden po drugim, po co ?”, „a pierwszy bardzo krotko”, „czemu ekran ogrodu jak ogrodnik idzie od miejsca do miejsca jest przyciety na bokach i rozmywty”), decyzje Reprezentanta z tego samego dnia.

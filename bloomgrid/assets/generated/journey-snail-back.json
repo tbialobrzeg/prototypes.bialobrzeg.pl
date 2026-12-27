@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Paint exactly the same snail-shaped wooden house cart with exactly the same gardener as in the attached image: same style, colours, line work, lighting, proportions and scale, same camera height (seen from above), on a pure flat white background. Only the direction the cart drives in is different. The cart drives straight AWAY from the viewer, to the TOP of the picture: a symmetrical view from directly behind and above. Nearest to the viewer, at the bottom, is the back board of the cart with the snail tail, two rear wheels seen edge-on, one on the left and one on the right. Above it is the round shell seen from behind, as a broad rounded wooden dome with brass bands and a flower box on top, chimney on the left. Beyond the shell, further up, the back of the gardener's straw hat with the red ribbon and the shoulders are visible, and beyond them the back of the snail head with the two eye stalks and one lantern on each side. No spiral and no round window are visible from this side. The cart is centred and points exactly up, not to the left or right. Keep the same details: brass bands, metal chimney, flower boxes, two glowing lanterns hanging from the eye stalks, straw hat with red ribbon, clay pots, rake, trowel, four spoked wheels. The whole cart fits in the picture with a margin. No ground, no shadow, no text, nothing else.",
+  "prompt_file": "tmp/tasks/draft-premium/slimak/tyl.txt",
+  "references": [
+    {
+      "path": "tmp/tasks/draft-podroz/pojazd-tyl.png",
+      "sha256": "45580d057813638e883f3f3aef93cc7b028557b5b87bdb3d19df0dbc817b762a"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 18.517,
+  "cost_usd": 0.14079,
+  "at": "2026-12-27T15:35:50+01:00",
+  "images": [
+    "tmp/tasks/draft-premium/slimak/tyl.png"
+  ],
+  "dimensions": [
+    {
+      "file": "tmp/tasks/draft-premium/slimak/tyl.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

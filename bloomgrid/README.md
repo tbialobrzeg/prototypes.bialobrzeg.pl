@@ -1,4 +1,4 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r23`
+# Ogrodnik Dalekich Krain — paczka prototypu `r24`
 
 Rewizja r23 „Jeden powód, cały ogród” na bazie r22: przyczyna porażki raz, szyld 3 s, sceny ogrodu na całe okno. Rewizja r22 „Złote przyciski” na bazie r21 (Tomasz i Reprezentant 2026-12-27): nowe przyciski z napisami, szyld „Skończyły się sadzonki”, objaśnienie w dwóch stronach, „od nowa” na ekranie startowym, bez pauzy. Wzmianki niżej o pauzie są historyczne. Szczegóły w `changelog.md`.
 Rewizja r21 „Otwarta droga” na bazie r20 (Reprezentant 2026-12-26): nowe teksty końca podróży i historia poziomu 80, mniejsze koła krain i tytuł w oknach węższych niż 360 px. Szczegóły w `changelog.md`.
@@ -229,6 +229,10 @@ Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r24
+
+- Pomiar 2026-12-27: położenia ślimaka i ogrodnika we wszystkich próbkach podróży bez zmian (20 podróży), zmieniają się tylko ujęcia; komunikat „Nie zapisano” zmierzony na 9 targetach.
 
 ### r23
 

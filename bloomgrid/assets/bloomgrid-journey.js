@@ -38,13 +38,16 @@
   function part(t, from, dur) { return clamp((t - from) / dur); }
   function soft(u) { return u * u * (3 - 2 * u); }
   /* component.snail-cart: jeden pojazd na mapie i pod bramą; empty(1) = kozioł pusty. component.gardener-wave: ogrodnik z machającym przedramieniem. */
+  /* r24: trzy ujęcia: 1 od tyłu, 2 prawie od tyłu, 3 bok; znak minus to jazda w lewo (odbicie). Przy zmianie nowe ujęcie najpierw kryje, dopiero potem stare gaśnie. Pusty kozioł tylko w ujęciu 3, bo ślimak stoi zawsze w nim. */
+  var VIEWS = ['', 'snail-back', 'snail-back-turn', 'snail'], REST = 3;
   BG.snailCart = function () {
     function img(src, left) { return h('img', { src: DIR + src + '.webp', alt: '', 'class': left ? 'is-left' : null }); }
-    var right = h('div', {}, img('snail'), img('snail-empty')), left = h('div', {}, img('snail', true), img('snail-empty', true));
-    var el = h('div', { 'class': 'bg-snail', 'data-component-id': 'component.snail-cart' }, h('div', { 'class': 'bg-snail-body' }, left, right));
-    el.empty = function (on) { [left, right].forEach(function (s) { s.children[0].style.opacity = on ? 0 : 1; s.children[1].style.opacity = on ? 1 : 0; }); el.setAttribute('data-empty', on ? 'true' : 'false'); };
-    /* f: 1 w prawo, -1 w lewo; pomiędzy — przenikanie, spód zostaje kryjący do połowy. */
-    el.face = function (f) { left.style.opacity = f <= 0 ? 1 : f >= 1 ? 0 : 1 - f; right.style.opacity = f >= 0 ? 1 : f <= -1 ? 0 : 1 + f; };
+    var ids = [-3, -2, -1, 1, 2, 3], shots = {};
+    ids.forEach(function (v) { var n = VIEWS[Math.abs(v)]; shots[v] = h('div', {}, img(n, v < 0), Math.abs(v) === REST ? img('snail-empty', v < 0) : null); });
+    var el = h('div', { 'class': 'bg-snail', 'data-component-id': 'component.snail-cart' }, h('div', { 'class': 'bg-snail-body' }, ids.map(function (v) { return shots[v]; })));
+    el.empty = function (on) { [-REST, REST].forEach(function (v) { shots[v].children[0].style.opacity = on ? 0 : 1; shots[v].children[1].style.opacity = on ? 1 : 0; }); el.setAttribute('data-empty', on ? 'true' : 'false'); };
+    el.mix = function (a, b, f) { ids.forEach(function (v) { shots[v].style.zIndex = v === b ? 2 : v === a ? 1 : 0; shots[v].style.opacity = v === b ? (a === b ? 1 : clamp(f * 2)) : v === a ? clamp(2 - f * 2) : 0; }); el.setAttribute('data-view', String(f < 0.5 ? a : b)); };
+    el.face = function (f) { el.mix(REST * f, REST * f, 1); };
     el.rock = function (deg) { el.firstChild.style.transform = 'rotate(' + deg.toFixed(3) + 'deg)'; };
     el.empty(false); el.face(1); return el;
   };
@@ -90,8 +93,8 @@
     function toGate(l) { return l.foot[0] > l.stop[0] ? 1 : -1; } /* przy bramie ślimak patrzy na bramę */
     function xy(p) { return [p[0] * k, p[1] * k]; }
     function cam(y) { return Math.max(vh - H * k, vh * (tall ? 0.80 : 0.72) - y * k); } /* pod domkiem nie ma już mapy */
-    function put(p, face, bob) { snail.style.transform = 'translate(' + (p[0] * k - cart / 2).toFixed(2) + 'px,' + (p[1] * k - cartH * 0.86 + (bob || 0)).toFixed(2) + 'px)'; snail.face(face); }
-    function seat(p, face) { return [p[0] * k + face * cart * 0.16, p[1] * k - cartH * 0.36]; }
+    function put(p, face, bob) { snail.style.transform = 'translate(' + (p[0] * k - cart / 2).toFixed(2) + 'px,' + (p[1] * k - cartH * 0.86 + (bob || 0)).toFixed(2) + 'px)'; snail.mix(face[0], face[1], face[2]); }
+    function seat(p, face) { face = face[1] < 0 ? -1 : 1; return [p[0] * k + face * cart * 0.16, p[1] * k - cartH * 0.36]; }
     function show(e, on) { e.style.opacity = on ? 1 : 0; }
     function at(t) {
       t = Math.max(0, Math.min(T.end, t));
@@ -119,14 +122,29 @@
       el.setAttribute('data-time', String(Math.round(t)));
       el.dataset.point = [p[0].toFixed(0), p[1].toFixed(0)].join(' ');
     }
-    /* Strona, w którą patrzy ślimak: znak ruchu w poziomie, na końcach w stronę bramy; zmiana trwa 80 jedn. drogi (ok. 0,25 s). */
+    /* r22 — ujęcie według kierunku drogi: kąt od pionu ze średniej z ±50 jedn. drogi; na końcach skos w stronę bramy. Ujęcie krótsze niż 70 jedn. (ok. 0,2 s) wypada; zmiana trwa 50 jedn. */
     var turns = (function () {
-      var cur = toGate(a), list = [[0, cur]];
-      for (var j = 1; j < way.p.length; j++) { var dx = way.p[j][0] - way.p[j - 1][0], len = way.d[j] - way.d[j - 1]; if (Math.abs(dx) / (len || 1) < 0.25) continue; var sg = dx > 0 ? 1 : -1; if (sg !== cur) { cur = sg; list.push([Math.max(60, way.d[j]), sg]); } }
-      if (cur !== toGate(b)) list.push([way.len - 45, toGate(b)]);
-      return list;
+      function spot(d) { d = Math.max(0, Math.min(way.len, d)); var j = 1; while (j < way.d.length - 1 && way.d[j] < d) j++; var f = (d - way.d[j - 1]) / (way.d[j] - way.d[j - 1] || 1); return [way.p[j - 1][0] + (way.p[j][0] - way.p[j - 1][0]) * f, way.p[j - 1][1] + (way.p[j][1] - way.p[j - 1][1]) * f]; }
+      function pick(d) { var p = spot(d - 50), q = spot(d + 50), deg = Math.atan2(q[0] - p[0], p[1] - q[1]) * 180 / Math.PI, m = Math.abs(deg); return (m < 16 ? 1 : m < 42 ? 2 : 3) * (deg < 0 ? -1 : 1); }
+      var runs = [[0, REST * toGate(a)]];
+      for (var d = 45; d < way.len - 45; d += 5) { var v = pick(d); if (v !== runs[runs.length - 1][1]) runs.push([d, v]); }
+      runs.push([way.len - 45, REST * toGate(b)]);
+      for (var j = runs.length - 2; j > 0; j--) if (runs[j + 1][0] - runs[j][0] < (runs[j + 1][1] === runs[j - 1][1] ? 150 : 70)) runs.splice(j, 1);
+      /* Krótkie wahnięcie w drugą stronę (poniżej 150 jedn.) to jazda prosto: tył zamiast odbicia. */
+      for (var z = 1; z < runs.length - 1; z++) if (runs[z][1] * runs[z - 1][1] < 0 && runs[z - 1][1] * runs[z + 1][1] > 0 && runs[z + 1][0] - runs[z][0] < 150) runs[z][1] = runs[z - 1][1] < 0 ? -1 : 1;
+      /* Jedno ujęcie naraz: bok, skos, tył, skos odbity, bok odbity; tył zachowuje stronę, z której ślimak skręca. */
+      var out = [runs[0]], GAP = 55;
+      for (var n = 1; n < runs.length; n++) {
+        var from = out[out.length - 1][1], to = runs[n][1], path = [], v = from;
+        if (Math.abs(to) === 1) to = from < 0 ? -1 : 1;
+        while (v !== to) { v = v * to < 0 ? (Math.abs(v) > 1 ? v - (v < 0 ? -1 : 1) : (to < 0 ? -2 : 2)) : v + (Math.abs(v) < Math.abs(to) ? 1 : -1) * (v < 0 ? -1 : 1); path.push(v); }
+        path.forEach(function (w, q) { out.push([runs[n][0] + (q - (path.length - 1) / 2) * GAP, w]); });
+      }
+      for (var g = 1; g < out.length; g++) out[g][0] = Math.max(out[g][0], g === 1 ? 30 : out[g - 1][0] + GAP);
+      for (var e = out.length - 1, lim = way.len - 30; e > 0; e--, lim -= GAP) out[e][0] = Math.min(out[e][0], lim);
+      return out;
     })();
-    function turn(d) { var fc = turns[0][1]; for (var j = 1; j < turns.length; j++) fc += (turns[j][1] - fc) * soft(clamp((d - turns[j][0] + 40) / 80)); return fc; }
+    function turn(d) { for (var j = 1; j < turns.length; j++) { var f = (d - turns[j][0] + 20) / 40; if (f <= 0) return [turns[j - 1][1], turns[j - 1][1], 1]; if (f < 1) return [turns[j - 1][1], turns[j][1], soft(f)]; } var e = turns[turns.length - 1][1]; return [e, e, 1]; }
     var rate = 1;
     el.addEventListener('click', function () { rate = 3; });
     /* Tylko krainy, które kamera w ogóle pokaże; w pionie mniejsze pliki. Kraina niżej przykrywa miękką krawędź następnej. */

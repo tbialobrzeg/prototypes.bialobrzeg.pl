@@ -1856,3 +1856,14 @@ html:root .is-narrow .bg-home-row .bg-menu-btn[data-variant=primary] .bg-menu-bt
 html:root .bg-surface[data-layout=landscape] .bg-restart.bg-card:has(.bg-actions > :nth-child(3)){width:min(100%,560px)}
 html:root .bg-surface[data-layout=landscape] .bg-restart .bg-actions:has(> :nth-child(3)){flex-direction:row}
 html:root .bg-surface[data-layout=landscape] .bg-restart .bg-actions:has(> :nth-child(3)) .bg-btn{flex:1 1 auto;width:auto}
+/* r24: telefon w pionie — przycisk po lewej, a obok ikona i krótki tekst nad plakietką sadzonek (prawy dolny róg), która wcześniej zachodziła na „Spróbuj ponownie” */
+.bg-alert.is-short{padding:10px 12px 10px 10px}
+.bg-alert.is-short .bg-btn{order:-1}
+.bg-alert.is-short .bg-alert-ic,.bg-alert.is-short .bg-alert-text{position:relative;top:-9px}
+.bg-alert.is-short .bg-alert-text{flex:none;white-space:nowrap}
+.bg-alert.is-short .bg-alert-ic{margin-left:auto}
+.bg-alert.is-short .bg-alert-text{margin-right:auto}
+/* r24: telefon poziomo — pas „Nie zapisano” 30 px, a licznik celu na czas pasa 6 px niżej: odstęp co najmniej 8 px (R-4.10) */
+html:root .bg-land .bg-save-wrap.is-band{margin-top:-4px}
+html:root .bg-land .bg-save-wrap.is-band .bg-alert.is-line{height:30px}
+.bg-land[data-save-band] .bg-score-wrap,.bg-land [data-save-band] .bg-score-wrap{transform:translateY(6px)}

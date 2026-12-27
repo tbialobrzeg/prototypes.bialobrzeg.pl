@@ -1,5 +1,11 @@
 # Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
 
+## r24 „Ślimak w drodze” (2026-12-27)
+
+- **Ujęcia ślimaka** według kąta drogi od pionu: do 16° z tyłu, do 42° ze skosu, dalej z boku. Rozmiar ślimaka bez zmian w każdym oknie.
+- **„Nie zapisano”, telefon w pionie od 384 px szerokości z miejscem na komunikat:** przycisk po lewej, tekst nad plakietką sadzonek. Węższe okno: pas.
+- **Pas w telefonie poziomo:** 852×393 y 102–132, licznik celu 139,5–177,5; 852×340 y 75–105, licznik 113–151. Zastępuje liczby z tabeli niżej.
+
 ## r23 „Jeden powód, cały ogród” (2026-12-27)
 
 - **Sceny ogrodu (`ogrod.html`) na całe okno:** kadr logiczny (393 × 852 w pionie, 1440 × 900 w pozostałych) mieści się w oknie w całości, a mapa ogrodu wypełnia resztę okna; pasów po bokach nie ma. Gdy mapa nie sięga krawędzi, kadr powiększa się, aż ją zakryje (3440 × 1300: 4%). Przyciemnienie, czerń i poświaty na całe okno; napisy na środku u dołu okna, w tej samej wielkości.
