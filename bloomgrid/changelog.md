@@ -1,5 +1,17 @@
 # Changelog
 
+## r22 „Złote przyciski” (2026-12-27)
+
+- Rewizja bazowa: `r21`. Rewizja docelowa: `r22`. Wejście: Tomasz 2026-12-27 (napis, przyciski, objaśnienie na starcie, zbędna pauza; wybór przycisków „B (złota z kwiatami)” i zgoda na szyld), decyzje Reprezentanta D-1…D-5.
+- **Przyciski z napisami** (`component.button`, `component.menu-button`): złota oprawa, kremowy napis z obrysem jak nazwa gry, słonecznik i mak przy głównym przycisku menu. Rysowane w CSS, bez rozciąganych obrazów. „Graj” i „Losowy ogród” zawsze z ikoną ▶.
+- **„Skończyły się sadzonki” i „Brak miejsca”:** drewniany szyld zamiast zwykłego napisu.
+- **Objaśnienie gry** (`component.game-explanation`): pokaz leci raz i zostaje na ożywionej grządce, potem „Pokaż jeszcze raz” (`element.home.explanation.replay`). Druga strona „Po drodze spotkasz”: sucha ziemia, cegła, kamień, znak zasady (`element.home.explanation.obstacles`, `.obstacle-*`). Nowy stan `home.explanation-objects`.
+- **Pauza usunięta:** `element.game.pause`, `element.game.pause-panel` z zawartością, wariant `pause` komponentu `component.icon-button`, stany `game.pause`, `game.pause-disabled`, `game.level-pause`, `game.level-36-pause`, `game.random-pause` i teksty `pause_*`. Karty poziomu i Losowego ogrodu mówią tak samo „Ekran startowy” / „Home” (`to_home`). Wyjście domem zapisuje próbę, a powrót prowadzi wprost do niej.
+- **„Od nowa” na ekranie startowym:** okrągły przycisk przy przycisku z „Kontynuuj” (`element.home.play-restart`, `element.home.random-garden-restart`) i okno `element.home.restart-panel` (`.restart`, `.other-garden`, `.back`). Nowe stany `home.restart-level`, `home.restart-random`.
+- **Karta końca podróży:** przyciski działają od 1100 ms, gdy karta jest już widoczna (jak w grze).
+- **Karty:** pod ramą z obrazu jest tło w jej kolorach, więc przy ułamkowej gęstości ekranu nie widać cienkich linii.
+- Obrazy bez zmian. Migracje stanów w manifeście.
+
 ## r21 „Otwarta droga” (2026-12-26)
 
 - Rewizja bazowa: `r20`. Rewizja docelowa: `r21`. Wejście: decyzja Reprezentanta z 2026-12-26 (koniec obecnych krain nie zamyka podróży).

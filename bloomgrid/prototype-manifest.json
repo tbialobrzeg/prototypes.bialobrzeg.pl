@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r21",
+  "revision_id": "r22",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -140,7 +140,7 @@
     },
     {
       "from": "game.pause-daily",
-      "to": "game.pause"
+      "to": "home.restart-random"
     },
     {
       "from": "game.move-card-record",
@@ -241,6 +241,38 @@
     {
       "from": "interaction.home.journey-map",
       "to": "interaction.home.map"
+    },
+    {
+      "from": "game.pause",
+      "to": "home.restart-random"
+    },
+    {
+      "from": "game.pause.en",
+      "to": "home.restart-random.en"
+    },
+    {
+      "from": "game.pause-disabled",
+      "to": "game.praise-great"
+    },
+    {
+      "from": "game.level-36-pause",
+      "to": "home.restart-level"
+    },
+    {
+      "from": "game.level-36-pause.en",
+      "to": "home.restart-level.en"
+    },
+    {
+      "from": "game.level-pause",
+      "to": "home.restart-level"
+    },
+    {
+      "from": "game.random-pause",
+      "to": "home.restart-random"
+    },
+    {
+      "from": "game.random-pause.en",
+      "to": "home.restart-random.en"
     }
   ],
   "targets": [
@@ -333,6 +365,30 @@
       "fixture_id": "english"
     },
     {
+      "state_id": "home.explanation-objects",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.explanation-objects.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.restart-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.restart-level.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.restart-random",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.restart-random.en",
+      "fixture_id": "english"
+    },
+    {
       "state_id": "home.explanation-help",
       "fixture_id": "default"
     },
@@ -410,18 +466,6 @@
     },
     {
       "state_id": "game.journey-level-75",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.pause",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.pause.en",
-      "fixture_id": "english"
-    },
-    {
-      "state_id": "game.pause-disabled",
       "fixture_id": "default"
     },
     {
@@ -557,10 +601,6 @@
       "fixture_id": "default"
     },
     {
-      "state_id": "game.level-36-pause",
-      "fixture_id": "default"
-    },
-    {
       "state_id": "game.rule-demo-spread.en",
       "fixture_id": "english"
     },
@@ -622,10 +662,6 @@
     },
     {
       "state_id": "game.rule-demo-slide-start.en",
-      "fixture_id": "english"
-    },
-    {
-      "state_id": "game.level-36-pause.en",
       "fixture_id": "english"
     },
     {
@@ -990,10 +1026,6 @@
     },
     {
       "state_id": "game.level-fail-space",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.level-pause",
       "fixture_id": "default"
     },
     {
@@ -1406,14 +1438,6 @@
     },
     {
       "state_id": "game.random-fail.en",
-      "fixture_id": "english"
-    },
-    {
-      "state_id": "game.random-pause",
-      "fixture_id": "default"
-    },
-    {
-      "state_id": "game.random-pause.en",
       "fixture_id": "english"
     },
     {

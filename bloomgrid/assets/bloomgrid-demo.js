@@ -70,8 +70,8 @@
      zakwita rząd, potem kolumna, oba w różnych kolorach; numerowane kroki podświetlają się w rytm, pokaz trwa w pętli. Przyciski działają od razu. */
   BG.GAME_DEMO = { crop: [0, 4], land: 'spring', at: [1, 1], rows: ['l.s..', '..p.d', '.d..s', 'p.lsd', 'b.d.l'], steps: [
     { step: 0 }, { plant: [[3, 1], [4, 1]], color: 'l' }, { step: 1 }, { rest: 500 }, { clear: 3 }, { rest: 900 },
-    { step: 0 }, { plant: [[2, 2], [3, 2]], color: 'b' }, { step: 1 }, { rest: 500 }, { cross: [null, 2] }, { rest: 900 },
-    { step: 2 }, { rest: 3200 }] };
+    { plant: [[2, 2], [3, 2]], color: 'b' }, { rest: 500 }, { cross: [null, 2] }, { rest: 900 },
+    { step: 2 }, { rest: 2200 }] };
 
   /* r14: miejsce na kulę nad małą planszą. */
   BG.demoLid = function (cell) { return Math.max(28, Math.min(68, Math.round(cell * 1.5))); };
@@ -97,21 +97,14 @@
     });
     return el;
   };
-  /* Wiersz „Jak działa …” w panelu pauzy: po jednym przycisku na zasadę poziomu. */
-  BG.demoLinks = function (S, rules, onRule) {
-    return h('div', { 'class': 'bg-demo-links', 'data-element-id': 'element.game.pause.rules' }, rules.map(function (k) {
-      return h('button', { type: 'button', 'class': 'bg-rule-watch is-link', 'data-element-id': 'element.game.pause.rule-' + k, 'data-interaction-id': 'interaction.game.rule-demo.open', 'data-action': 'tap', 'data-expected-effect': 'otwiera pokaz zasady (element.game.rule-demo); po zamknięciu wraca panel pauzy', onclick: function () { onRule(k); } },
-        h('span', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true', html: BG.NOVELTY_ART[k] }), h('span', {}, BG.demoLabel(S, k)), h('i', { 'class': 'bg-rule-play', 'aria-hidden': 'true' })); }));
-  };
-
-  /* o: { S, host, rule, cell, still, pose, pose — stała klatka początku pokazu (capture); land — kwiaty krainy poziomu (domyślnie kraina zasady); back — otwarty z karty albo pauzy; closeLabel (domyślnie „Graj”; „Dalej” przed następnym pokazem, „Wróć” z karty i z pauzy), onClose }. still — ograniczenie ruchu: dwie klatki „Przed” i „Po” z ostatnim podpisem zasady. */
+  /* o: { S, host, rule, cell, still, pose, pose — stała klatka początku pokazu (capture); land — kwiaty krainy poziomu (domyślnie kraina zasady); back — otwarty z karty albo znaku zasady; closeLabel (domyślnie „Graj”; „Dalej” przed następnym pokazem, „Wróć” z karty i ze znaku), onClose }. still — ograniczenie ruchu: dwie klatki „Przed” i „Po” z ostatnim podpisem zasady. */
   BG.ruleDemo = function (o) {
     var ex = !!o.explain, d = ex ? BG.GAME_DEMO : BG.RULE_DEMOS[o.rule], pid = ex ? 'element.home.explanation' : 'element.game.rule-demo', iid = pid.replace('element', 'interaction'), land = o.land || d.land, S = o.S, T = S, timers = [], M = BG.MOTION, st, busy = 0;
     var still = o.still || BG.fx.reduced(), cell = o.cell || size();
     /* Pole planszy pokazu: najwyżej 46 px (6 rzędów 40), mniej w niskim oknie i przy dwóch klatkach, żeby karta mieściła się bez przewijania. */
     function size() {
       var n = d.rows.length, rows = still && !ex ? d.crop[1] - d.crop[0] + 1 : n, H = o.host.clientHeight || parseFloat(o.host.style.height), W = o.host.clientWidth || parseFloat(o.host.style.width) /* capture: ekran jeszcze poza dokumentem */, wide = !!o.host.closest('.bg-wide'), flat = W > H && !wide, max = (n > 5 ? 40 : 46) + (wide ? 8 : 0);
-      if (ex) return Math.max(18, Math.min(wide ? H < 760 ? 44 : 50 : 44, Math.floor(((flat ? H - 76 : H - (H < 600 ? W < 360 ? 376 : 354 : W < 380 ? 440 : 410)) - 53) / n), Math.floor(flat ? 34 : 60)));
+      if (ex) return Math.max(18, Math.min(wide ? H < 760 ? 38 : 50 : 36, Math.floor(((flat ? H - 96 : H - (H < 600 ? W < 360 ? 398 : 376 : W < 380 ? 472 : 440)) - 53) / n), Math.floor(flat ? 34 : 60)));
       var extra = 35 + 3 * rows + (d.wheel ? 44 : 0) + (d.direction ? 24 : 0) + (d.globe ? 68 : 0) + (still && flat ? 26 : 0), high = flat ? H - 64 : H - (still ? (H < 600 ? 315 : wide ? 310 : 255) : 290);
       if (still && !flat) high = (high - (d.wheel ? 44 : 0) - 26) / 2 + (d.wheel ? 44 : 0); /* klatki jedna pod drugą */
       if (d.globe && still && !flat && H < 600) return 16; /* r14: niski telefon — dwie pełne plansze kuli stoją obok siebie (is-side) */
@@ -126,16 +119,31 @@
     var play = BG.button({ elementId: 'element.game.rule-demo.play', variant: 'primary', label: o.closeLabel || S.tut_play, interactionId: 'interaction.game.rule-demo.play', action: 'tap / Escape', expected: 'zamyka pokaz; gra trwa', onClick: function () { close(); } });
     var title = h('span', { 'class': 'bg-demo-title' }, h('span', { 'class': 'bg-demo-icon', 'data-land': land, 'aria-hidden': 'true', html: BG.NOVELTY_ART[o.rule] }), S['novelty_' + o.rule + '_name']);
     var overlay = BG.panel({ elementId: 'element.game.rule-demo', componentId: 'component.rule-demo', variant: o.rule, title: title, cls: 'bg-tut bg-demo', row: true, body: [caption, stage], actions: still ? [play] : [again, play] });
-    var steps = ex ? [1, 2, 3].map(function (n) { return h('li', { 'data-element-id': pid + '.step-' + n }, S['explain_step_' + n]); }) : [];
+    var replay, steps = ex ? [1, 2, 3].map(function (n) { return h('li', { 'data-element-id': pid + '.step-' + n }, S['explain_step_' + n]); }) : [];
     if (ex) { play = BG.button({ elementId: pid + '.close', variant: 'primary', label: o.closeLabel, interactionId: iid + '.close', action: 'tap / Escape', expected: o.expected, onClick: function () { close(); } });
-      stage.setAttribute('aria-hidden', 'true');
+      
       overlay = BG.panel({ elementId: pid, componentId: 'component.game-explanation', variant: o.variant, title: S.explain_title, describedBy: pid + '.text', cls: 'bg-tut bg-demo bg-explain',
-        body: [h('p', { id: pid + '.text', 'class': 'bg-explain-text', 'data-element-id': pid + '.text' }, S.explain_text), stage, h('ol', { 'class': 'bg-explain-steps' }, steps)], actions: [play] }); }
+        body: [h('p', { id: pid + '.text', 'class': 'bg-explain-text', 'data-element-id': pid + '.text' }, S.explain_text), stage, h('ol', { 'class': 'bg-explain-steps' }, steps)], actions: [play] }); explainPages(); }
     var btns = overlay.querySelector('.bg-actions');
     if (ex) btns.classList.add('is-on');
     if (o.back) btns.classList.add('is-back'); /* otwarty przez gracza: „Wróć” w pełni widoczne od początku */
-    stage.append(h('div', { 'class': 'bg-demo-col' }, mini.box, wheel));
+    stage.prepend(h('div', { 'class': 'bg-demo-col', 'aria-hidden': ex ? 'true' : null }, mini.box, wheel));
 
+    /* r22: objaśnienie ma dwie strony — pokaz z krokami i „Po drodze spotkasz” (cztery obrazki, nie przyciski). Ten sam przycisk: „Dalej”, potem „Ruszamy!” albo „Wracam”. */
+    function explainPages() {
+      var card = overlay.querySelector('.bg-card'), h2 = card.querySelector('h2'), label = o.closeLabel, page = 1;
+      replay = h('button', { type: 'button', 'class': 'bg-explain-replay', 'data-element-id': pid + '.replay', 'data-interaction-id': iid + '.replay', 'data-action': 'tap', 'data-expected-effect': 'odtwarza pokaz od początku', onclick: function () { run(); } }, S.tut_again);
+      stage.append(replay);
+      var art = { soil: BG.goalIcon({ kind: 'green' }).innerHTML, brick: BG.NOVELTY_ART.brick, stone: BG.NOVELTY_ART.stone, sign: BG.NOVELTY_ART.swirl };
+      var meet = h('ul', { 'class': 'bg-explain-meet', 'data-element-id': pid + '.obstacles' }, ['soil', 'brick', 'stone', 'sign'].map(function (k) {
+        return h('li', { 'data-element-id': pid + '.obstacle-' + k }, h('span', { 'class': 'bg-explain-art is-' + k, 'aria-hidden': 'true' }, h('span', { 'class': 'bg-goalcard-newimg', html: art[k] }), k === 'sign' ? h('i', { 'class': 'bg-rule-play' }) : null),
+          h('span', {}, h('b', {}, S['explain_' + k]), h('span', {}, S['explain_' + k + '_text']))); }));
+      var dots = h('div', { 'class': 'bg-explain-dots', 'aria-hidden': 'true' }, h('i', {}), h('i', {}));
+      card.querySelector('.bg-actions').before(meet, dots);
+      function show(n) { page = n; card.setAttribute('data-page', n); h2.textContent = n === 1 ? S.explain_title : S.explain_page_2; play.textContent = n === 1 ? S.explain_next : label; if (n === 2) { busy++; timers.forEach(clearTimeout); timers = []; } }
+      play.addEventListener('click', function (e) { if (page === 1) { e.stopImmediatePropagation(); show(2); } }, true);
+      overlay.showPage = show; show(1);
+    }
     function at(ms, f) { timers.push(setTimeout(f, ms)); }
     function cellsOf(row) { var a = []; for (var c = 0; c < mini.n; c++) { var i = mini.idx(row, c); if (st[i] !== 'void') a.push(i); } return a; }
     function around(p) { var a = []; for (var y = -1; y < 2; y++) for (var x = -1; x < 2; x++) if (x || y) a.push(mini.idx(p[0] + y, p[1] + x)); return a; }
@@ -170,7 +178,7 @@
     var ACT = {
       say: function (s, next) { caption.textContent = T[s.say]; at(1400, next); },
       rest: function (s, next) { at(s.rest, next); },
-      step: function (s, next) { steps.forEach(function (li, i) { li.classList.toggle('is-lit', i === s.step); }); at(450, next); },
+      step: function (s, next) { steps.forEach(function (li, i) { li.classList.toggle('is-lit', i === s.step); if (i < s.step) li.classList.add('is-done'); }); at(450, next); },
       plant: plant,
       clear: function (s, next) {
         var ids = cellsOf(s.clear), was = st.slice(); ids.forEach(function (i) { st[i] = null; });
@@ -224,10 +232,10 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
       board.render(st, {}); if (board.hog) board.hog.reset(d.at[0] + d.hog); held.classList.remove('is-on'); hand.classList.add('is-away'); if (!ex) btns.classList.remove('is-on'); overlay.removeAttribute('data-done');
     }
     function run() {
-      reset(); var k = 0, mine = busy;
+      reset(); if (ex) { replay.classList.remove('is-on'); steps.forEach(function (li) { li.classList.remove('is-done', 'is-lit'); }); } var k = 0, mine = busy;
       (function next() {
         if (mine !== busy) return;
-        if (k >= d.steps.length && ex) { run(); return; } /* objaśnienie gry: w pętli */
+        if (k >= d.steps.length && ex) { steps.forEach(function (li) { li.classList.remove('is-lit'); li.classList.add('is-done'); }); overlay.setAttribute('data-done', 'true'); replay.classList.add('is-on'); return; } /* r22: raz; potem „Pokaż jeszcze raz” */
         if (k >= d.steps.length) { btns.classList.add('is-on'); overlay.setAttribute('data-done', 'true'); return; }
         var s = d.steps[k++], name = Object.keys(ACT).filter(function (a) { return s[a] !== undefined; })[0]; ACT[name](s, next);
       })();
@@ -285,6 +293,7 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
     var start = o.variant === 'start', from = document.activeElement;
     var demo = BG.ruleDemo({ explain: true, S: o.S, host: o.host, cell: o.cell, variant: o.variant, still: o.still, closeLabel: start ? o.S.explain_start : o.S.explain_back,
       expected: start ? 'zamyka objaśnienie i prowadzi tam, dokąd prowadził stuknięty przycisk („Graj” albo „Losowy ogród”); objaśnienie samo więcej się nie pokaże' : 'zamyka objaśnienie; wraca ekran startowy', onClose: function () { if (from && from.isConnected) from.focus({ preventScroll: true }); if (o.onClose) o.onClose(); } });
+    if (o.page) demo.el.showPage(o.page);
     if (!o.still) demo.el.querySelector('.bg-actions .bg-btn').focus({ preventScroll: true });
     return demo;
   };

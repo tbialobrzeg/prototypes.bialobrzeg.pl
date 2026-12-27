@@ -1,5 +1,14 @@
 # Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
 
+## r22 „Złote przyciski” (2026-12-27)
+
+Pauzy nie ma (przycisk, panel, stany); wzmianki o niej niżej są historyczne.
+
+- **Przyciski z napisami:** okna 56 px, menu 78 px wysokości; na 320 px napis menu 18 px, okrągła ikona 34 px.
+- **Szyld „Skończyły się sadzonki”:** napis 19 px w jednej linii; niskie okno 17 px i 40 px wysokości; niskie i węższe niż 360 px: 15 px w dwóch liniach.
+- **„Od nowa”:** okrągły przycisk co najmniej 44 px na prawo od przycisku z „Kontynuuj”.
+- **Objaśnienie:** pokaz raz: krok 2 po 3,2 s, krok 3 po 11,5 s, koniec po ok. 14 s, potem „Pokaż jeszcze raz”. Druga strona ma cztery obrazki z opisem. Bez przewijania.
+
 ## r20 „Otwarta droga” (2026-12-26)
 
 - **Koniec podróży, okno węższe niż 360 px:** koła krain 48 px, tytuł karty 21 px. Reszta układu bez zmian.
@@ -10,7 +19,7 @@ Wielkość d i miejsce kuli (`BG.placeGlobe`); s = pole planszy, R = prawy brzeg
 
 - **Telefon i tablet w pionie:** górna rama przy prawym rogu, lewy brzeg kuli w R − 1,15 d, dół kuli 4 px nad górnym brzegiem planszy. d = min(76 px, tablet 92 px; tyle, ile zostaje obok doniczki i znaku zasady z odstępami po 8 px), nie mniej niż 1,3 s. Znak zasady stoi 8 px na lewo od kuli: na telefonie sam obrazek 44 px, 5 px niżej niż środek paska (8 px pod licznikiem celu), na tablecie z napisem.
 - **phone-merged:** d = 56 px, w środku wolnego miejsca między doniczką a licznikiem celu, licząc 1,12 d (przechył w prawo). Znak zasady zostaje na górnym pasku.
-- **Telefon w poziomie:** d = 50 px, na górnym pasku, w środku między Pauzą a przełącznikami dźwięku, dół równo z paskiem.
+- **Telefon w poziomie:** d = 50 px, na górnym pasku, w środku między domem a przełącznikami dźwięku, dół równo z paskiem.
 - **Mac:** bez zmian: 90 px, na górnej ramie, odsunięta od rogu o 0,7 d.
 - **Przechył:** obrót 24° (podgląd linii) i 38° (obrót grządki) wokół środka podstawy, bez przesunięcia.
 
@@ -37,13 +46,12 @@ Zastępuje wszystkie wcześniejsze opisy ekranu startowego; wzmianki niżej o ka
 - **Podpis „Kontynuuj · Ożywione ogrody: N”**: zawsze jeden wiersz, 13 px (telefon w poziomie 12,5 px, okno węższe niż 360 px 12 px).
 - **Komunikat nieudanego wczytania gry**: dwa wiersze na każdym oknie (dawniej w poziomie jeden).
 - **Objaśnienie** (`component.game-explanation`): pion — opis, grządka, kroki, przycisk; pole 44 px (iphone-se 34–38, phone-short 28, phone-small 27). Telefon w poziomie — karta do 680 px, tekst po lewej, grządka z polem 34 px po prawej. mac-wide — karta 460 px, pole 50 px (okno niższe niż 760 px: 44 px). Bez przewijania na wszystkich targetach w pl i en.
-- **Ruch objaśnienia:** pętla ok. 15,6 s: krok 1 (3,1 s), krok 2 z rozkwitem rzędu (3 s), krok 1 (3,2 s), krok 2 z rozkwitem kolumny (3 s), krok 3 (3,6 s). Ograniczenie ruchu: stała klatka z pełnym rzędem i pełną kolumną.
+- **Ruch objaśnienia:** od r22 pokaz leci raz (ok. 14 s), patrz r22. Ograniczenie ruchu: stała klatka z pełnym rzędem i pełną kolumną.
 
 ## r16 „Losowy ogród” (L1–L12, 2026-12-26)
 
 - Każda gra ma układ próby poziomu; wynik, rekord, wstęga wyzwania, panel końca gry i dawne tła nie istnieją. Wzmianki niżej o nich i o ich stanach są historyczne.
 - **Etykieta próby** losowego ogrodu: samo „Losowy ogród” w miejscu „Poziom n · ogród”, ta sama tabliczka i wysokość wiersza.
-- **Pauza losowego ogrodu** ma cztery przyciski: telefon w pionie w kolumnie (z dwiema zasadami 52–516 px w oknie 320×568), telefon w poziomie i mac-wide w dwóch kolumnach; karta w poziomie do 560 px (48–292 px w oknie 852×340). Bez przewijania.
 - **Karta porażki** ma trzy przyciski: telefon w pionie w kolumnie, w poziomie w jednym rzędzie (karta do 560 px), mac-wide „Jeszcze raz” nad parą.
 - **Karta wygranej:** wiersz „Ożywione ogrody: N” w złotej pigułce (ikona 30 px, tekst 17 px).
 

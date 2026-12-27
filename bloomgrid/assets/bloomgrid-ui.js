@@ -56,8 +56,6 @@
     /* r7: muzyka — nuta ósemkowa; wyciszona — ta sama nuta przekreślona ukośną kreską (z jasnym obrysem, czytelna na kremowym przycisku). */
     'music-on': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="3.1" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15.1" rx="3.1" ry="2.5" fill="currentColor"/></svg>',
     'music-off': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="3.1" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15.1" rx="3.1" ry="2.5" fill="currentColor"/><path d="M3.5 3.5 20.5 20.5" stroke="#F2DDB4" stroke-width="4.4" stroke-linecap="round"/><path d="M3.5 3.5 20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    /* r8: pauza — dwie pionowe kreski (element.game.pause). */
-    pause: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="11.5" y="3" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>',
     'no-fit': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M6 18 18 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
   };
   BG.icon = function (name, size) {
@@ -411,12 +409,12 @@
   };
   /* r19: miejsce Śnieżnej kuli. Telefon i tablet w pionie: kula na prawym rogu ramy, znak zasady na lewo od niej (na telefonie sam obrazek 44 px), odstęp 8 px od znaku
      i od doniczki; gdy brakuje szerokości, maleje kula, najniżej do 1,3 pola. phone-merged: środek wolnego miejsca między doniczką a licznikiem celu.
-     Telefon w poziomie: na górnym pasku, między Pauzą a przełącznikami dźwięku, 50 px (nad planszą i obok niej nie ma miejsca we wszystkich oknach). */
+     Telefon w poziomie: na górnym pasku, między domem a przełącznikami dźwięku, 50 px (nad planszą i obok niej nie ma miejsca we wszystkich oknach). */
   BG.placeGlobe = function (board, o) {
     var g = board.geo, gl = board.globe; if (!gl || g.wide) return;
     var GAP = 8, br = board.el.getBoundingClientRect(), k = br.width / board.el.offsetWidth || 1, X = function (n, side) { return (n.getBoundingClientRect()[side] - br.left) / k; };
     var z = board.cellBox(63), min = z.s * 1.3, base = gl.base || (gl.base = gl.size), d = base, left, top;
-    if (g.layout === 'landscape') { /* górny pasek, w środku między Pauzą a przełącznikami dźwięku */
+    if (g.layout === 'landscape') { /* górny pasek, w środku między domem a przełącznikami dźwięku */
       var l = X(o.head.firstChild, 'right'), r = X(o.head.lastChild, 'left');
       d = 50; left = (l + r - 1.12 * d) / 2; top = (o.head.getBoundingClientRect().bottom - br.top) / k - d;
     } else {
@@ -716,18 +714,9 @@
 
   /* component.icon-button */
   /* r17: warianty map („Mapa ogrodów”, malowana złożona mapa icon-map.webp) i help („Jak grać”, znak „?”) — okrągłe, w oprawie przełączników dźwięku. */
-  /* r8: wariant pause — pomarańczowa pigułka z ikoną i widocznym napisem (o.text), inna niż przełączniki dźwięku. */
-  /* r8.6 (Q549, Q559, Q563): stan nieaktywny tylko w wariancie pause — o.disabled albo BG.iconButtonDisabled(el, on): atrybuty disabled
-     i aria-disabled="true", wygląd jak Konewka przy zapasie 0 (szary, 55%), bez hover i pressed; stuknięcie nic nie robi i nie gra efektu. */
   BG.iconButton = function (o) {
-    var b = h('button', merge({ type: 'button', 'class': 'bg-icon-btn' + (o.variant === 'pause' ? ' bg-pause-btn' : o.variant === 'map' || o.variant === 'help' ? ' bg-round-btn' : ''), 'data-component-id': 'component.icon-button', 'data-variant': o.variant || 'home', 'data-element-id': o.elementId, 'aria-label': o.text ? null : o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), o.variant === 'map' ? h('img', { src: 'assets/img/icon-map.webp', alt: '', draggable: 'false' }) : o.variant === 'help' ? h('span', { 'class': 'bg-round-q', 'aria-hidden': 'true' }, '?') : BG.icon(o.icon || 'home'), o.text ? h('span', {}, o.text) : null);
-    if (o.disabled) BG.iconButtonDisabled(b, true);
+    var b = h('button', merge({ type: 'button', 'class': 'bg-icon-btn' + (o.variant === 'map' || o.variant === 'help' ? ' bg-round-btn' : ''), 'data-component-id': 'component.icon-button', 'data-variant': o.variant || 'home', 'data-element-id': o.elementId, 'aria-label': o.text ? null : o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), o.variant === 'map' ? h('img', { src: 'assets/img/icon-map.webp', alt: '', draggable: 'false' }) : o.variant === 'help' ? h('span', { 'class': 'bg-round-q', 'aria-hidden': 'true' }, '?') : BG.icon(o.icon || 'home'), o.text ? h('span', {}, o.text) : null);
     return b;
-  };
-  BG.iconButtonDisabled = function (b, on) {
-    if (b.disabled === !!on) return;
-    b.disabled = !!on;
-    if (on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
   };
   /* component.sound-toggle (r5, Q143) — trwały przełącznik: aria-pressed="true" = dźwięk włączony. Prototyp dźwięku nie odtwarza. */
   /* r7: dwa przełączniki — kind 'music' (nuta, „Muzyka”) i 'effects' (głośnik, „Efekty”); data-kind = wariant katalogu music / effects. */
@@ -1491,7 +1480,7 @@
   };
 
   /* component.panel (r8): wspólne okno nad ekranem — zasłona (.bg-scrim), karta z ramą z obrazu (.bg-card), tytuł, treść, przyciski
-     (component.button). Używają go: component.game-over-panel, panel pauzy (element.game.pause-panel)
+     (component.button). Używają go: component.game-over-panel, okno „od nowa” (element.home.restart-panel)
      i samouczek Konewki (element.game.can-tutorial). o: { elementId, componentId, variant, role, title, titleId, titleCls, label, describedBy,
      body: [węzły], actions: [component.button], row, cls, scrim } */
   BG.panel = function (o) {
@@ -1500,24 +1489,6 @@
       role: o.role || 'dialog', 'aria-modal': 'true', 'aria-labelledby': o.title != null ? tid : null, 'aria-label': o.title == null ? o.label : null, 'aria-describedby': o.describedBy || null },
       o.title != null ? h('h2', { id: tid, 'class': o.titleCls || null }, o.title) : null, o.body || null, o.actions ? h('div', { 'class': 'bg-actions' }, o.actions) : null);
     return o.scrim === false ? card : h('div', { 'class': 'bg-scrim' }, card);
-  };
-
-  /* Panel pauzy (r8; szkic pauzy 2026-11-28): próba zapisana, „Graj dalej” zamyka panel, „Zacznij … od nowa” daje nową próbę od razu, bez potwierdzenia
-     (Q-N4-10), „Ekran główny” wraca do ekranu startowego. r16: o.random — „Losowy ogród” ma jeszcze „Inny ogród”; cztery przyciski stoją w dwóch kolumnach (CSS). */
-  BG.pausePanel = function (o) {
-    var S = o.S, p = 'element.game.pause.', what = o.random ? 'tego samego ogrodu' : 'tego samego poziomu';
-    var resume = BG.button({ elementId: p + 'resume', variant: 'primary', label: S.pause_resume, interactionId: 'interaction.game.pause.resume', action: 'tap / Escape', expected: 'zamyka panel pauzy; gra trwa bez zmian', onClick: o.onResume });
-    var restart = BG.button({ elementId: p + 'restart', variant: 'secondary', label: o.random ? S.pause_restart_random : S.pause_restart, interactionId: 'interaction.game.pause.restart', action: 'tap',
-      expected: 'nowa próba ' + what + ' od razu, bez potwierdzenia (ta sama plansza, nowe losowe klocki, karta celu); nie liczy się jako porażka', onClick: o.onRestart });
-    var other = o.random ? BG.button({ elementId: p + 'other-garden', variant: 'secondary', label: S.other_garden, interactionId: 'interaction.game.pause.other-garden', action: 'tap',
-      expected: 'karta celu następnego ogrodu z listy gracza, bez potwierdzenia; bieżąca próba przepada', onClick: o.onOther }) : null;
-    var home = BG.button({ elementId: p + 'home', variant: 'secondary', label: S.pause_home, interactionId: 'interaction.game.pause.home', action: 'tap',
-      expected: o.random ? 'navigate home.random-resume: ogród zapisany, „' + S.home_random + '” z „' + S.continue + '”' : 'navigate home.resume-available: próba zapisana do „' + S.continue + '”', onClick: o.onHome });
-    var el = BG.panel({ elementId: 'element.game.pause-panel', variant: o.random ? 'random' : 'level', title: S.pause_title, describedBy: p + 'text', cls: 'bg-pause', scrim: o.scrim,
-      body: [h('p', { id: p + 'text', 'data-element-id': p + 'text' }, o.random ? S.pause_text_random : S.pause_text_level)], actions: [resume, restart, other, home].filter(Boolean) });
-    if (o.rules && o.rules.length) el.querySelector('#' + CSS.escape(p + 'text')).after(BG.demoLinks(S, o.rules, o.onRule)); /* r12 */
-    el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.onResume) { e.preventDefault(); o.onResume(); } });
-    return el;
   };
 
   /* Samouczek Konewki (r8; szkic 2026-11-28): przy pierwszej Konewce gra pokazuje na przykładowej planszy, jak działa: 3 Konewki, stuknięcie
@@ -1595,8 +1566,8 @@
     board.groundRef = function () { return st.ground || null; };
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var busy = false, drag = null;
-    /* r8.6: emptyHold — pauza Pustej grządki trwa; razem z kolejką kart i krokiem końca daje game.locked (pauza nieaktywna).
-       Q565: zwykłe położenie klocka bez karty nie blokuje pauzy (osiadanie, rozkwit i błysk z pauzą aktywną). */
+    /* r8.6: emptyHold — pauza Pustej grządki trwa; razem z kolejką kart i krokiem końca daje game.locked.
+       Q565: zwykłe położenie klocka bez karty nie ustawia blokady. */
     var emptyHold = false, ruleHold = false; /* r10: ruleHold — trwa animacja zasady poziomu (Wir, Opadanie) */
     /* r7.3: w pasku zostaje tylko Podlewanie; punkty ruchu są w karcie ruchu (o.card: { host, place(el) }; bez o.card karta stoi pod paskiem). */
     var comboHost = h('div', { 'class': 'bg-strip-left' }), pointsHost = h('div', { 'class': 'bg-strip-right' });
@@ -1979,9 +1950,9 @@
     staticGhostPos = function () { if (o.afterLayout) o.afterLayout(); };
     function addCan() { if (!o.cans) return; st.cans = Math.min(R.CANS_MAX, (st.cans || 0) + 1); st.over = false; busy = false; paintCan(st.cans, true); reportStuck(); }
     /* busy: kolejka kart ruchu jeszcze trwa (karta na ekranie albo następne w kolejce) — samouczek i pokaz czekają na jej koniec. */
-    /* r8.6, Q565: locked — pauza nieaktywna od położenia klocka, po którym przychodzi karta (kolejka startuje w commit() od razu, więc
+    /* r8.6, Q565: locked — od położenia klocka, po którym przychodzi karta (kolejka startuje w commit() od razu, więc
        także animacja tego ruchu), do końca kolejki kart; karta stałej klatki stanu; pauza Pustej grządki; od ruchu kończącego grę (busy).
-       Położenie klocka bez karty pauzy nie blokuje. */
+       Położenie klocka bez karty nie ustawia blokady. */
     function locked() { return busy || running || queue.length > 0 || emptyHold || ruleHold || !!(cardNow && cardNow.el.parentNode); }
     return { get state() { return st; }, get busy() { return running || queue.length > 0; }, get locked() { return locked(); }, get ruling() { return ruleHold; }, playMove: playMove, layout: relayout, addCan: addCan, comboEl: function () { return comboHost; }, canEl: function () { return canBtn; }, aim: function (on) { setAim(on); } };
   };

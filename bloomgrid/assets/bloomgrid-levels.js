@@ -284,7 +284,7 @@
       body.push(rnd ? h('div', { 'class': 'bg-result-revived', 'data-element-id': 'element.game.win.revived' }, h('span', { 'class': 'bg-result-revived-ic', 'aria-hidden': 'true', html: BG.goldFlowerSVG() }), h('span', {}, BG.fmt(S.revived_n, { n: BG.num(rnd.revived, loc) })))
         : h('div', { 'class': 'bg-result-level is-sub', 'data-element-id': p + '.subtitle' }, sub));
       actions = [BG.button({ elementId: p + '.next', variant: 'primary', label: rnd ? S.next_garden : S.next, interactionId: ip + '.next', action: 'tap', expected: o.nextExpected || 'scena przejścia na mapie, potem karta celu następnego poziomu (po poziomie 10: mapa z „Kolejne ogrody wkrótce”)', onClick: o.onNext })]; 
-      if (rnd) actions.push(BG.button({ elementId: p + '.home', variant: 'secondary', label: S.pause_home, interactionId: ip + '.home', action: 'tap', expected: 'navigate screen.home (home.random-progress): licznik ożywionych ogrodów większy o 1', onClick: o.onHome }));
+      if (rnd) actions.push(BG.button({ elementId: p + '.home', variant: 'secondary', label: S.to_home, interactionId: ip + '.home', action: 'tap', expected: 'navigate screen.home (home.random-progress): licznik ożywionych ogrodów większy o 1', onClick: o.onHome }));
       /* r9.7 (Q-N4-37): karta wygranej ma tylko „Dalej” — bez „Jeszcze raz” (powtórek ukończonych poziomów nie ma, Q-N4-36). */
     } else {
       var almost = o.progress.ratio >= 0.5;
@@ -295,7 +295,7 @@
       actions = [BG.button({ elementId: p + '.again', variant: 'primary', label: S.again, interactionId: ip + '.again', action: 'tap', expected: (rnd ? 'nowa próba tego samego ogrodu' : 'nowa próba tego samego poziomu') + ' od razu (ta sama plansza, nowe losowe klocki, karta celu)' + (o.canNote ? '; próba zaczyna się z +1 Konewką' : '') + '; bez żyć i czekania', onClick: o.onAgain }),
         /* r9.7 (Q-N4-36): „Ekran startowy” zamiast „Mapa” — mapa nie służy już do wybierania poziomów. */
         rnd ? BG.button({ elementId: 'element.game.fail.other-garden', variant: 'secondary', label: S.other_garden, interactionId: 'interaction.game.fail.other-garden', action: 'tap', expected: 'karta celu następnego ogrodu z listy gracza; ten ogród wraca dopiero po końcu listy', onClick: o.onOther }) : null,
-        BG.button({ elementId: p + '.home', variant: 'secondary', label: rnd ? S.pause_home : S.to_home, interactionId: ip + '.home', action: 'tap', expected: rnd ? 'navigate screen.home (home.random-progress)' : 'navigate screen.home (home.levels-progress): „Graj · Poziom n” wraca do tego poziomu', onClick: o.onHome })].filter(Boolean);
+        BG.button({ elementId: p + '.home', variant: 'secondary', label: S.to_home, interactionId: ip + '.home', action: 'tap', expected: rnd ? 'navigate screen.home (home.random-progress)' : 'navigate screen.home (home.levels-progress): „Graj · Poziom n” wraca do tego poziomu', onClick: o.onHome })].filter(Boolean);
     }
     var title = win ? (rnd ? sub : BG.fmt(S.win_title, { n: o.level })) : (o.progress.ratio >= 0.5 ? S.fail_almost : (o.reason === 'bag' ? S.fail_bag : S.fail_space));
     return BG.panel({ componentId: 'component.level-result', elementId: p, variant: win ? 'win' : (o.progress.ratio >= 0.5 ? 'almost' : 'fail'), cls: 'bg-result bg-over', row: o.row, title: title, titleCls: 'bg-result-title', describedBy: win ? null : (o.progress.ratio >= 0.5 ? p + '.reason' : p + '.missing'), body: body, actions: actions });

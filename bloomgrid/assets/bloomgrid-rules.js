@@ -497,7 +497,7 @@
   at(79, 'trial', { kind: 'both', n: 48, colors: { sun: 12 } }, [RS, RS, RS, '........', '........', RS, RS, RS], ['........', '..s..l..', '........', '.B.KK.B.', '.B.KK.B.', '........', '..l..s..', '........'], { rules: [{ kind: 'sunray' }, { kind: 'bullfinch' }] });
   at(80, 'feast', { kind: 'green', n: 64 }, [RS, RS, RS, RS, RS, RS, RS, RS], ['........', '.p....p.', '........', '...d....', '....d...', '........', '.p....p.', '........'], { bag: 23, rules: [{ kind: 'sunray' }, { kind: 'spread' }] });
   /* r16 „Losowy ogród”: przykładowe ogrody z listy gry (numer = pozycja na liście; dane jak poziom, bez historii i nowości). Numer próby = 1000 + pozycja.
-     „full” — pełna plansza bez zasad z celem koloru, na której stoją stany ogólne (przeciąganie, karty ruchu, Konewka, pauza, błędy). */
+     „full” — pełna plansza bez zasad z celem koloru, na której stoją stany ogólne (przeciąganie, karty ruchu, Konewka, błędy). */
   var GARDENS = {
     0: lv(1000, 'random', { kind: 'green', n: 24 }, 10, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['...B....', '.B......', '.B.....B', '.B......', '........', '........', '........', '........'], { random: true }),
     54: lv(1054, 'random', { kind: 'both', n: 22, colors: {'sun': 12} }, 23, ['...xx...', '........', '........', '...xx...', 'sssxxsss', 'ssssssss', 'ssssssss', '...xx...'], ['...xx..l', '....p.B.', '..lbB...', 'Bs.xx...', '...xx...', '........', '........', '.B.xx.BB'], { random: true, rules: [{ kind: 'ring' }], objects: [{ art: 'bench', r: 0, c: 3, w: 2, h: 1 }, { art: 'bench', r: 7, c: 3, w: 2, h: 1 }] }),

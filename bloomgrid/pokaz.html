@@ -89,7 +89,6 @@
     { t: 'Lato', caption: 'Lato', s: 'game.journey-level-24', autoplay: { moves: 3 } },
     { t: 'Jesień', caption: 'Jesień', s: 'game.journey-level-48', autoplay: { moves: 2 } },
     { t: 'Zima', caption: 'Zima', s: 'game.journey-level-68', autoplay: { moves: 2 } },
-    { t: 'Pauza', act: 'pause' },
     { t: 'Po ukończeniu podróży', caption: 'Koniec podróży', s: 'home.journey-complete', dwell: 7000 }
   ];
 
@@ -173,15 +172,8 @@
   }
   async function act(c, id) {
     var d = doc(); if (!d) return;
-    if (c.act === 'firstPlay') { var m = d.querySelector('[data-element-id="element.home.play"]'); if (m) m.click(); await sleep(16500, id); var go = d.querySelector('[data-element-id="element.home.explanation.close"]'); if (go) go.click(); }
+    if (c.act === 'firstPlay') { var m = d.querySelector('[data-element-id="element.home.play"]'); if (m) m.click(); await sleep(14500, id); var go = d.querySelector('[data-element-id="element.home.explanation.close"]'); if (go) { go.click(); await sleep(5000, id); go.click(); } }
     if (c.act === 'continue') { var k = d.querySelector('[data-element-id="element.home.play"]'); if (k) k.click(); }
-    if (c.act === 'pause') {
-      var pb = d.querySelector('[data-element-id="element.game.pause"]'); if (!pb) return;
-      /* r8.6: pauza nieaktywna w czasie animacji ruchu i kart — pokaz czeka, aż znów jest aktywna (najwyżej 10 s). */
-      for (var t0 = Date.now(); pb.disabled && Date.now() - t0 < 10000;) await sleep(200, id);
-      pb.click(); await sleep(3500, id);
-      var rb = doc().querySelector('[data-element-id="element.game.pause.resume"]'); if (rb) rb.click(); await sleep(1500, id);
-    }
     if (c.act === 'pour') {
       var can = d.querySelector('[data-element-id="element.game.watering-can"]'); if (!can) return;
       can.click(); await sleep(1300, id);

@@ -1,5 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r21`
+# Ogrodnik Dalekich Krain — paczka prototypu `r22`
 
+Rewizja r22 „Złote przyciski” na bazie r21 (Tomasz i Reprezentant 2026-12-27): nowe przyciski z napisami, szyld „Skończyły się sadzonki”, objaśnienie w dwóch stronach, „od nowa” na ekranie startowym, bez pauzy. Wzmianki niżej o pauzie są historyczne. Szczegóły w `changelog.md`.
 Rewizja r21 „Otwarta droga” na bazie r20 (Reprezentant 2026-12-26): nowe teksty końca podróży i historia poziomu 80, mniejsze koła krain i tytuł w oknach węższych niż 360 px. Szczegóły w `changelog.md`.
 Rewizja r20 „Jedna droga” na bazie r19 (Tomasz i Reprezentant 2026-12-26): z ogrodu wychodzi się bramą, do każdego ogrodu wchodzi się bramą, między krainami jedzie ślimak; dawnej mapy krainy nie widać. Szczegóły w `changelog.md`.
 Rewizja r19 „Znak Śnieżnej kuli” na bazie r18 (Reprezentant 2026-12-26): kula i znak zasady nie nachodzą na siebie, kula w całości w każdym oknie, mniejsze pliki znaków zimy. Szczegóły w `changelog.md`.
@@ -228,6 +229,15 @@ Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r22
+
+| Kontrola | Wynik |
+|---|---|
+| Wszystkie stany | 281 stanów na iphone-standard: anchor raz, bez błędów, powtórzonych ID, okien poza ekranem i pauzy |
+| Okna krańcowe | 58 stanów (ekran startowy, karty wyniku, brak miejsca, Losowy ogród, poziom 66, koniec podróży) na phone-small, phone-landscape-short i mac-wide: bez problemów |
+| Na żywo | Objaśnienie raz, „Pokaż jeszcze raz”, dwie strony; „od nowa” i Escape; karta końca nieaktywna do 1100 ms |
+| Katalog i pokaz | Bez błędów konsoli; `checksums.sha256` przeliczony |
 
 ### r21
 

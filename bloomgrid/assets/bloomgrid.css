@@ -222,9 +222,10 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 :is(.bg-btn,.bg-menu-btn,.bg-icon-btn):focus-visible,:is(.bg-btn,.bg-menu-btn,.bg-icon-btn)[data-demo=focus]{outline:3px solid var(--focus);outline-offset:3px}
 
 
-/* component.panel (okno: component.game-over-panel, pauza, samouczek) */
+/* component.panel (okno: component.game-over-panel, „od nowa”, samouczek) */
 .bg-scrim{position:absolute;inset:0;z-index:40;display:flex;align-items:safe center;justify-content:center;padding:16px;overflow-y:auto;background:rgba(28,22,14,.46)}
-.bg-card{width:min(100%,380px);padding:24px 22px 22px;border-radius:24px;background:none;border:0 solid transparent;border-image:url(img/card.webp) 40 fill / 28px stretch;filter:drop-shadow(0 18px 30px rgba(28,20,10,.45));display:flex;flex-direction:column;gap:14px}
+/* Tło pod obrazem ramy zasłania szczeliny między kawałkami border-image przy ułamkowej gęstości ekranu. */
+.bg-card{width:min(100%,380px);padding:24px 22px 22px;border-radius:24px;background:linear-gradient(#FAEDD2,#FAEDD2) center/calc(100% - 32px) calc(100% - 32px) no-repeat,linear-gradient(#D98F4C,#D98F4C) center/calc(100% - 14px) calc(100% - 14px) no-repeat;border:0 solid transparent;border-image:url(img/card.webp) 40 fill / 28px stretch;filter:drop-shadow(0 18px 30px rgba(28,20,10,.45));display:flex;flex-direction:column;gap:14px}
 /* r4 (Q111): tekst kart wyśrodkowany w poziomie, także wielowierszowy; wiersze wyrównane długością (text-wrap: balance). */
 .bg-card{text-align:center;text-wrap:balance}
 .bg-menu-btn-text,.bg-alert-text{text-wrap:balance}
@@ -236,12 +237,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-btn{white-space:nowrap}
 .bg-wide .bg-actions,.bg-card.is-row .bg-actions{flex-direction:row}
 .bg-wide .bg-actions .bg-btn,.bg-card.is-row .bg-actions .bg-btn{flex:1}
-/* r9.9.9: pauza z restartem (trzy przyciski) w kolumnie w każdym układzie, jak w aplikacji od BLG-103 (.bg-pause.has-restart). */
-.bg-wide .bg-pause .bg-actions:has(> :nth-child(3)){flex-direction:column}
-.bg-wide .bg-pause .bg-actions:has(> :nth-child(3)) .bg-btn{flex:none}
-/* r16: pauza losowego ogrodu ma cztery przyciski — na niskich oknach i na szerokich dwie kolumny, żeby panel mieścił się bez przewijania. */
-.bg-wide .bg-pause .bg-actions:has(> :nth-child(4)),.bg-surface[data-layout=landscape] .bg-pause .bg-actions:has(> :nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
-.bg-surface[data-layout=landscape] .bg-card.bg-pause:has(.bg-actions > :nth-child(4)){width:min(100%,560px)}
 /* r16: porażka losowego ogrodu ma trzy przyciski — na szerokich „Jeszcze raz” nad parą. */
 .bg-wide .bg-result .bg-actions:has(> :nth-child(3)){display:grid;grid-template-columns:1fr 1fr}
 .bg-wide .bg-result .bg-actions:has(> :nth-child(3)) > :first-child{grid-column:1 / -1}
@@ -760,8 +755,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .fx-refill{animation:refillIn .42s cubic-bezier(.3,1.4,.5,1)}
 @keyframes refillIn{0%{opacity:0;transform:translateY(24px) scale(.6)}100%{opacity:1;transform:none}}
 
-/* component.panel — wspólne okno (dialog, panel końca gry, pauza, samouczek): .bg-scrim + .bg-card (wyżej) i component.button. */
-.bg-pause p{font-weight:700}
+/* component.panel — wspólne okno (dialog, panel końca gry, „od nowa”, samouczek): .bg-scrim + .bg-card (wyżej) i component.button. */
 /* Samouczek Konewki w component.panel: przykładowa plansza 4×4, ręka, przyciski przygaszone do końca pokazu. */
 .bg-tut{gap:10px}
 .bg-tut-caption{min-height:44px;font-weight:800 !important;font-size:16px;line-height:1.35;color:var(--ink) !important}
@@ -808,14 +802,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* Ogrodnik na mapie: component.gardener w stałej klatce, 0,6 rozmiaru sceny, stopy na postoju ogrodu. */
 /* Ogrodnik na mapie podróży ma być widoczny od razu (Tomasz 2026-11-28): większy i z jasną poświatą pod stopami. */
 /* Niskie okna (iphone-se, phone-landscape): mapa niższa, żeby przyciski menu się mieściły. */
-
-/* Przycisk pauzy (element.game.pause): pomarańczowa pigułka z napisem, inna niż przełączniki Muzyka i Efekty (Tomasz 2026-11-28). */
-.bg-icon-btn.bg-pause-btn{width:auto;gap:5px;padding:0 12px 0 10px;border-radius:999px;background:linear-gradient(#FFB54A,#E9792A);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(140,60,10,.35),0 0 0 2px #9A4A12;color:#fff;font:900 15px var(--font);text-shadow:0 1px 1px rgba(120,40,0,.5)}
-.bg-icon-btn.bg-pause-btn svg{display:block;visibility:visible;filter:drop-shadow(0 1px 1px rgba(120,40,0,.5))}
-.bg-wide .bg-icon-btn.bg-pause-btn{font-size:18px;padding:0 16px 0 14px}
-/* r8.6: nieaktywna pauza (karta komunikatu, animacja ruchu, pauza Pustej grządki, od ruchu kończącego grę) — jak Konewka przy zapasie 0:
-   szarość 85%, krycie 55%, bez hover i pressed, kursor zwykły. */
-.bg-icon-btn:disabled,.bg-icon-btn:disabled:hover,.bg-icon-btn:disabled:active,.bg-icon-btn:disabled[data-demo]{filter:grayscale(.85);opacity:.55;transform:none;cursor:default}
 
 /* component.garden-backdrop — tło próby z mapy ogrodu (Q435). */
 .bg-gmap{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -1121,7 +1107,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-lmap-title b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bg-lmap-title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bg-result-can .bg-can-ic svg{width:34px;height:34px;display:block}
-/* Karta celu: okno component.panel (ta sama karta co pauza i panele), środek treści własny. */
+/* Karta celu: okno component.panel (ta sama karta co panele), środek treści własny. */
 .bg-goalcard.bg-card{width:min(340px,calc(100% - 32px))}
 .bg-goalcard-ic .bg-goal-ic{width:100%;height:100%}
 .bg-card h2.bg-result-title{font-size:26px;font-weight:900;color:var(--ink);line-height:1.15}.bg-wide .bg-card h2.bg-result-title{font-size:30px}[data-layout=landscape] .bg-card h2.bg-result-title{font-size:24px}
@@ -1458,7 +1444,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-demo[data-variant] .bg-demo-stage.is-frames{padding-bottom:6px}
 .bg-surface[data-layout=landscape] .bg-card.bg-demo:has(.is-frames){grid-template-columns:minmax(0,1fr) auto}
 .bg-surface[data-layout=landscape] .bg-tut.bg-demo > .bg-demo-stage.is-frames{flex-direction:column;gap:10px}
-/* r12: znak zasady otwierający pokaz (karta celu, pauza). */
+/* r12: znak zasady otwierający pokaz (karta celu). */
 .bg-rule-watch{position:relative;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;flex:none;text-align:inherit;-webkit-tap-highlight-color:transparent}
 .bg-rule-watch:focus-visible{outline:3px solid #2F6B2A;outline-offset:3px;border-radius:14px}
 .bg-rule-watch:active{transform:scale(.96)}
@@ -1469,13 +1455,10 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-rule-watch:not(.is-art):not(.is-link){display:inline-flex;align-items:center;min-height:44px}
 .bg-rule-watch .bg-goalcard-chip{padding-right:36px}
 .bg-rule-watch:not(.is-art):not(.is-link) .bg-rule-play{position:absolute;right:8px}
-.bg-demo-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .bg-rule-watch.is-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:14px;background:#FFF;box-shadow:inset 0 0 0 2px #E2C690;font-weight:800;font-size:15px;color:#8A4326}
 .bg-rule-watch.is-link .bg-goalcard-newimg{width:52px;height:52px;zoom:.62;border-radius:10px;overflow:hidden;display:block}
 .bg-rule-watch.is-link .bg-goalcard-newimg>*{width:100%;height:100%;display:block}
 [data-layout=landscape] .bg-rule-watch.is-art{width:40px}
-.bg-surface[data-layout=landscape] .bg-card.bg-pause:has(.bg-demo-links){width:min(100%,560px)}
-.bg-surface[data-layout=landscape] .bg-demo-links{flex-wrap:nowrap}
 .bg-surface:not([data-layout=landscape]) .bg-demo-frames{flex-direction:column}
 .bg-surface:not([data-layout=landscape]) .bg-demo-next{transform:rotate(135deg);margin:0 0 6px}
 .bg-surface:not([data-layout=landscape]) .bg-demo-frames figure{grid-template-columns:50px auto 50px;align-items:center;gap:8px}
@@ -1483,7 +1466,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-surface:not([data-layout=landscape]) .bg-demo-frames .bg-demo-board{grid-column:2;grid-row:1}
 .bg-surface:not([data-layout=landscape]) .bg-demo[data-variant=slide] .bg-demo-frames .bg-demo-board{margin-bottom:22px}
 
-/* r12.1: pokaz otwarty ze znaku zasady albo z pauzy — „Wróć” nie jest przygaszone. */
+/* r12.1: pokaz otwarty ze znaku zasady — „Wróć” nie jest przygaszone. */
 .bg-demo .bg-actions.is-back{opacity:1}
 .bg-demo .bg-actions.is-back > :first-child:not(:last-child){opacity:.35;transition:opacity .3s}
 .bg-demo .bg-actions.is-back.is-on > :first-child{opacity:1}
@@ -1570,7 +1553,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-phone:not(.bg-land) .bg-strip:has(.bg-rule-sign){gap:5px}
 @media (max-width:374px){.bg-phone:not(.bg-land) .bg-rule-signbtn{--sg:34px;gap:6px;padding:3px 5px 3px 3px;font-size:11.5px;letter-spacing:-.02em}}
 [data-layout=phone-merged] .bg-rule-signtext{display:none}
-/* r14.4: w phone-merged znak stoi na górnym pasku między pauzą a przełącznikami dźwięku. */
+/* r14.4: w phone-merged znak stoi na górnym pasku między domem a przełącznikami dźwięku. */
 .bg-surface[data-layout=phone-merged] .bg-game-head:has(>.bg-rule-sign){grid-template-columns:auto minmax(0,1fr) auto}
 .bg-surface[data-layout=phone-merged] .bg-game-head>.bg-rule-sign{justify-self:center}
 .bg-phone[data-layout=phone-merged]:not(.bg-land) .bg-rule-signbtn{padding:3px}
@@ -1584,9 +1567,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r15.1: telefon w poziomie węższy niż 739 px (667×375) — margines 12 px i odstęp 16 px między planszą a kolumną. */
 .bg-land.is-slim .bg-screen.bg-game{padding-left:12px;padding-right:12px}
 .bg-land.is-slim .bg-game-main{column-gap:16px}
-/* r15.1: phone-merged węższy niż 360 px — pauza bez napisu, zwarty licznik celu, co najmniej 8 px od doniczki. */
-.bg-surface.is-narrow[data-layout=phone-merged] .bg-icon-btn.bg-pause-btn{width:44px;gap:0;padding:0;border-radius:50%}
-.bg-surface.is-narrow[data-layout=phone-merged] .bg-icon-btn.bg-pause-btn>span:not(.bg-ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* r15.1: phone-merged węższy niż 360 px — zwarty licznik celu, co najmniej 8 px od doniczki. */
 .bg-surface.is-narrow[data-layout=phone-merged] .bg-play>.bg-score-wrap.is-level{margin-left:-16px;margin-right:0}
 .bg-surface.is-narrow[data-layout=phone-merged] .bg-goal-box{--gi:30px;--gn:20px;gap:5px;padding:4px 7px 4px 5px}
 .bg-surface.is-narrow[data-layout=phone-merged] .bg-goal-item{gap:3px}
@@ -1726,3 +1707,123 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 
 /* r20: koła krain i tytuł w dwóch wierszach na końcu podróży mieszczą się w karcie w oknach węższych niż 360 px. */
 @media (max-width:359px){.bg-end-land i{width:48px;height:48px}.bg-card.bg-end-card h2.bg-result-title{font-size:21px}}
+
+/* r22: przyciski z napisami, szyld „Skończyły się sadzonki”, objaśnienie i „od nowa”. html:root podnosi wagę reguł ponad bloomgrid.css. Przyciski: litery jak w nazwie gry (kremowe z obrysem), żadnych rozciąganych obrazów. */
+html:root :is(.bg-btn,.bg-menu-btn):is([data-variant=primary],[data-variant=secondary]){border-image:none;position:relative;isolation:isolate;border:0;border-radius:999px;filter:none;letter-spacing:.005em;
+ --rim-hi:#FFE9A8;--rim:#E2A63A;--rim-lo:#8F5714;--lip:#5E3A0E;
+ background:none;box-shadow:0 7px 0 -1px var(--lip),0 12px 14px -2px rgba(30,16,4,.5);margin-bottom:5px}
+html:root :is(.bg-btn,.bg-menu-btn)[data-variant=primary]{--f1:#C9F06A;--f2:#86CF34;--f3:#4FA524;--f4:#3B8A1F;--ink-b:#FFFBEA;--st:#1F5A1C}
+html:root :is(.bg-btn,.bg-menu-btn)[data-variant=secondary]{--f1:#FFFDF3;--f2:#FFF1CC;--f3:#F6DDA2;--f4:#E9C67E;--ink-b:#5A3208;--st:#FFF8E0}
+/* rama i lico */
+html:root :is(.bg-btn,.bg-menu-btn):is([data-variant=primary],[data-variant=secondary])::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:4px solid transparent;
+ background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12)) 50% 3px/calc(100% - 26px) 34% no-repeat padding-box,linear-gradient(180deg,var(--f1),var(--f2) 38%,var(--f3) 78%,var(--f4)) padding-box,linear-gradient(180deg,var(--rim-hi),var(--rim) 42%,var(--rim-lo)) border-box;
+ box-shadow:inset 0 -5px 7px rgba(20,50,0,.22),inset 0 0 0 1px rgba(60,40,0,.28),0 0 0 1.5px rgba(70,40,8,.75)}
+/* połysk jako osobna, zaokrąglona plama */
+html:root :is(.bg-btn,.bg-menu-btn):is([data-variant=primary],[data-variant=secondary])::after{content:"";position:absolute;z-index:-1;left:20px;right:20px;top:7px;height:30%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.08))}
+html:root :is(.bg-btn,.bg-menu-btn):is([data-variant=primary],[data-variant=secondary])::before{background:linear-gradient(180deg,var(--f1),var(--f2) 38%,var(--f3) 78%,var(--f4)) padding-box,linear-gradient(180deg,var(--rim-hi),var(--rim) 42%,var(--rim-lo)) border-box}
+/* napis */
+html:root :is(.bg-btn,.bg-menu-btn):is([data-variant=primary],[data-variant=secondary]){color:var(--ink-b);font-weight:900}
+html:root .bg-btn:is([data-variant=primary],[data-variant=secondary]){min-height:56px;font-size:20px}
+html:root :is(.bg-btn,.bg-menu-btn-label){font-weight:900}
+html:root .bg-menu-btn-label{font-size:25px}
+html:root .bg-menu-btn{min-height:78px}
+html:root :is(.bg-btn,.bg-menu-btn)[data-variant=primary],html:root .bg-menu-btn[data-variant=primary] :is(.bg-menu-btn-label,.bg-menu-btn-meta){-webkit-text-stroke:5px var(--st);paint-order:stroke fill;text-shadow:0 2px 0 var(--st),0 3px 4px rgba(10,40,0,.4)}
+html:root .bg-menu-btn .bg-menu-btn-meta{font-weight:800;font-size:15px}
+html:root .bg-menu-btn[data-variant=primary] .bg-menu-btn-meta{-webkit-text-stroke-width:3.5px}
+html:root :is(.bg-btn,.bg-menu-btn)[data-variant=secondary]{text-shadow:0 1px 0 #fff}
+/* ikona w złotym medalionie */
+html:root .bg-menu-btn .bg-menu-btn-ic{width:46px;height:46px;border-radius:50%;-webkit-text-stroke:0;color:#7A4208;background:radial-gradient(circle at 35% 25%,#FFF6CF,#FFD56B 45%,#E39A24 85%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 0 0 2px #8F5714,0 3px 4px rgba(40,20,0,.45)}
+html:root .bg-menu-btn-text{margin-right:56px}
+html:root :is(.bg-btn,.bg-menu-btn):active,html:root [data-demo=pressed]:is(.bg-btn,.bg-menu-btn){transform:translateY(5px);box-shadow:0 2px 0 -1px var(--lip),0 4px 6px rgba(30,16,4,.45)}
+html:root .bg-actions{gap:14px}
+
+/* B: kwiaty z gry wyrastają z rogu przycisku głównego */
+.bg-menu-btn[data-variant=primary] .bg-menu-btn-text::after{content:"";position:absolute;right:-6px;bottom:-12px;width:84px;height:58px;background:url(img/flower-sun.webp) 34px 6px/46px no-repeat,url(img/flower-poppy.webp) 6px 18px/38px no-repeat;filter:drop-shadow(0 3px 2px rgba(20,20,0,.45))}
+.bg-btn[data-variant=primary]{background:url(img/flower-sun.webp) calc(100% - 6px) 50%/0 no-repeat}
+
+/* C: drewniana deska zamiast złota */
+
+/* Tabliczka końca próby: drewniany szyld z ikoną i napisem jak nazwa gry */
+html:root .bg-nomoves:not(.is-cans) .bg-nomoves-msg{font:900 19px/1.08 var(--font);color:#FFF9E6;padding:6px 16px 8px 72px;min-height:54px;box-sizing:border-box;align-items:center;text-align:center;transform:translateY(calc(-100% + 4px));-webkit-text-stroke:5px #5B2A0C;paint-order:stroke fill;text-shadow:0 2px 0 #4A1F08,0 4px 5px rgba(0,0,0,.4)}
+html:root .bg-nomoves:not(.is-cans) .bg-nomoves-msg::before{inset:0 2px;border-radius:20px;border:5px solid transparent;background:repeating-linear-gradient(178deg,rgba(90,40,8,0) 0 9px,rgba(90,40,8,.16) 10px 11px) padding-box,linear-gradient(180deg,#E7A65A,#C9803A 45%,#A9612A) padding-box,linear-gradient(180deg,#FFE3A0,#D9983A 45%,#7E480F) border-box;box-shadow:0 0 0 1.5px #4A260C,inset 0 2px 0 rgba(255,235,190,.7),inset 0 -5px 8px rgba(70,25,0,.35),0 6px 0 -1px #4A260C,0 14px 18px rgba(20,8,0,.55)}
+html:root .bg-nomoves:not(.is-cans) .bg-nomoves-msg::after{content:"";position:absolute;left:8px;top:50%;width:62px;height:62px;transform:translateY(-54%);border-radius:50%;background:url(img/plant-stage-1.webp) 50% 55%/42px auto no-repeat,radial-gradient(circle at 35% 25%,#FFFDF0,#FFE9B8 55%,#E9BE72);box-shadow:0 0 0 3px #D9983A,0 0 0 4.5px #4A260C,0 4px 6px rgba(30,10,0,.5)}
+
+/* Licznik sadzonek i pasek chowają się na czas szyldu: nic spod niego nie wystaje */
+html:root .bg-surface:has(.bg-nomoves:not(.is-cans)) .bg-bag{visibility:hidden}
+
+/* r22 objaśnienie: dwie strony */
+.bg-explain[data-page="1"] :is(.bg-explain-meet){display:none}
+.bg-explain[data-page="2"] :is(.bg-explain-text,.bg-demo-stage,.bg-explain-steps,.bg-explain-replay){display:none!important}
+.bg-explain-steps li.is-done::before{content:"✓";background:var(--green);color:#fff}
+.bg-explain .bg-demo-stage{position:relative}
+.bg-explain-replay{visibility:hidden;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;border:0;border-radius:999px;padding:10px 18px;min-height:44px;white-space:nowrap;font:900 16px/1.2 var(--font);color:#5A3208;background:linear-gradient(#FFFDF3,#F6DDA2);box-shadow:0 0 0 3px #A9642A,0 5px 10px rgba(20,8,0,.55);cursor:pointer}
+.bg-explain-replay.is-on{visibility:visible}
+.bg-explain-dots{display:flex;gap:8px;justify-content:center}
+.bg-explain-dots i{width:9px;height:9px;border-radius:50%;background:#D9C394}
+.bg-explain[data-page="1"] .bg-explain-dots i:first-child,.bg-explain[data-page="2"] .bg-explain-dots i:last-child{background:#2E6B3A}
+.bg-explain-meet{list-style:none;margin:6px 0;padding:0;display:grid;gap:14px;width:100%;text-align:left}
+.bg-explain-meet li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;font-size:15.5px;line-height:1.28;color:var(--ink)}
+.bg-explain-meet b{display:block;font-weight:900;font-size:18px;margin-bottom:2px}
+.bg-explain-art{position:relative;width:76px;height:76px;display:block}
+.bg-explain-art .bg-goalcard-newimg{width:76px;height:76px;border-radius:16px;overflow:hidden}
+.bg-explain-art :is(svg,img){width:100%;height:100%}
+.is-low .bg-explain-meet{gap:6px}.is-low .bg-explain-meet li{grid-template-columns:58px minmax(0,1fr);font-size:14px}
+.is-low .bg-explain-art,.is-low .bg-explain-art .bg-goalcard-newimg{width:58px;height:58px}
+/* r22 „od nowa” na ekranie startowym */
+.bg-home-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
+.bg-icon-btn.bg-round-btn.bg-restart-btn{width:52px;height:52px;border-image-width:26px}
+.bg-restart-btn svg{width:28px;height:28px}
+.bg-restart p{margin:0 0 4px;font-weight:600}
+.bg-home-row :is(.bg-menu-btn-text,.bg-menu-btn .bg-menu-btn-text){margin-right:14px!important}
+html:root .bg-home-row .bg-menu-btn-label{white-space:nowrap;font-size:23px}
+html:root .bg-home-row .bg-menu-btn .bg-menu-btn-ic{width:42px;height:42px}
+.bg-restart-btn svg{display:block!important;position:static;width:28px!important;height:28px!important;color:#5A3208}
+.bg-icon-btn.bg-restart-btn svg{visibility:visible}
+.bg-explain-art.is-sign .bg-goalcard-newimg{width:52px;height:52px;zoom:1.46;border-radius:50%}
+.bg-explain-art.is-sign .bg-goalcard-newimg>*{display:block;width:100%;height:100%}
+.bg-explain-art .bg-rule-play{position:absolute;right:-3px;bottom:-1px}
+.is-low .bg-explain-art.is-sign .bg-goalcard-newimg{width:52px;height:52px;zoom:1.11}
+html:root .is-narrow .bg-home-row .bg-menu-btn-label{font-size:18px}
+html:root .is-narrow .bg-home-row .bg-menu-btn .bg-menu-btn-ic{width:34px;height:34px}
+html:root .is-narrow .bg-home-row .bg-menu-btn-text{margin-right:4px!important}
+html:root .is-low .bg-nomoves:not(.is-cans) .bg-nomoves-msg{font-size:17px;min-height:40px;padding:4px 12px 6px 54px;white-space:nowrap;-webkit-text-stroke-width:4px;transform:translateY(calc(-100% + 8px))}
+html:root .is-low .bg-nomoves:not(.is-cans) .bg-nomoves-msg::after{width:46px;height:46px;background-size:32px auto,auto}
+html:root .is-narrow.is-low .bg-nomoves:not(.is-cans) .bg-nomoves-msg{font-size:15px}
+html:root .is-narrow.is-low .bg-nomoves:not(.is-cans) .bg-nomoves-msg{white-space:normal;line-height:1.02;font-size:14.5px;padding-top:3px;padding-bottom:5px}
+/* r22 krańcowe okna: Mac 720 px i telefon w poziomie */
+.bg-wide .bg-restart .bg-actions:has(> :nth-child(3)){flex-direction:column}
+.bg-wide .bg-restart .bg-actions:has(> :nth-child(3)) .bg-btn{flex:none}
+.bg-surface[data-layout=landscape] .bg-card.bg-explain{grid-template-rows:none;row-gap:4px;padding-top:12px;padding-bottom:12px}
+.bg-surface[data-layout=landscape] .bg-explain > h2{font-size:21px;white-space:nowrap;margin:0}
+.bg-surface[data-layout=landscape] .bg-explain > .bg-explain-dots{grid-row:4}
+.bg-surface[data-layout=landscape] .bg-explain > .bg-actions{grid-row:5;margin-top:0}
+.bg-surface[data-layout=landscape] .bg-explain > .bg-actions .bg-btn{min-height:46px;padding-top:6px;padding-bottom:8px}
+.bg-surface[data-layout=landscape] .bg-explain > .bg-demo-stage{grid-row:1 / 6}
+.bg-surface[data-layout=landscape] .bg-explain[data-page="1"] .bg-explain-steps li{padding-top:2px;padding-bottom:2px}
+.bg-surface[data-layout=landscape] .bg-card.bg-explain[data-page="2"]{grid-template-columns:minmax(0,1fr);row-gap:10px}
+.bg-surface[data-layout=landscape] .bg-explain[data-page="2"] > h2{text-align:center}
+.bg-surface[data-layout=landscape] .bg-explain-meet{grid-row:2;grid-template-columns:1fr 1fr;gap:12px 18px}
+.bg-surface[data-layout=landscape] .bg-explain-meet li{grid-template-columns:64px minmax(0,1fr);gap:12px;font-size:14px;line-height:1.22}
+.bg-surface[data-layout=landscape] .bg-explain-meet b{font-size:16px}
+.bg-surface[data-layout=landscape] :is(.bg-explain-art,.bg-explain-art:not(.is-sign) .bg-goalcard-newimg){width:64px;height:64px}
+.bg-surface[data-layout=landscape] .bg-explain-art.is-sign .bg-goalcard-newimg{width:52px;height:52px;zoom:1.23}
+.bg-surface[data-layout=landscape] .bg-home-row .bg-menu-btn-label{font-size:18px!important}
+.bg-surface[data-layout=landscape] .bg-home-row .bg-menu-btn .bg-menu-btn-ic{width:34px!important;height:34px!important}
+.bg-surface[data-layout=landscape] .bg-card.bg-explain{width:min(640px,calc(100% - 24px));max-width:none}
+.bg-surface[data-layout=landscape] .bg-explain > .bg-demo-stage{padding:0 4px 0 0!important}
+.bg-surface[data-layout=landscape] .bg-explain .bg-explain-text{text-wrap:wrap}
+@media (min-width:900px) and (max-height:760px){.bg-wide .bg-card.bg-explain{gap:10px;padding:18px 28px 18px}}
+/* Obok „od nowa” przycisk jest węższy: sam słonecznik na rogu, poza napisem „Kontynuuj”. */
+.bg-home-row .bg-menu-btn[data-variant=primary] .bg-menu-btn-text::after{right:-16px;bottom:-20px;width:40px;height:40px;background:url(img/flower-sun.webp) center/36px no-repeat}
+html:root .is-narrow .bg-home-row .bg-menu-btn .bg-menu-btn-meta{font-size:13px}
+/* „Spróbuj ponownie” w pasku „Nie zapisano”: 26 px wysokości, 5 px zapasu nad i pod, ::after to niewidoczna strefa dotyku 48 px, nie połysk. */
+html:root .bg-save-wrap.is-band .bg-alert.is-line .bg-btn[data-variant]{min-height:26px;height:26px;font-size:13px;margin:0 4px 0 0;box-shadow:0 2px 0 -1px var(--lip)}
+html:root .bg-save-wrap.is-band .bg-alert.is-line .bg-btn[data-variant]::before{border-width:3px}
+html:root .bg-save-wrap.is-band .bg-alert.is-line .bg-btn[data-variant]::after{left:-2px;right:-2px;top:-8px;bottom:-14px;height:auto;background:none}
+/* Ikona ▶ tej samej wielkości na „Graj” i „Losowy ogród”, także obok „od nowa”. */
+html:root .bg-home-actions .bg-menu-btn .bg-menu-btn-ic{width:42px;height:42px}
+html:root .bg-surface[data-layout=landscape] .bg-home-actions .bg-menu-btn .bg-menu-btn-ic{width:34px!important;height:34px!important}
+html:root .is-narrow .bg-home-actions .bg-menu-btn .bg-menu-btn-ic{width:30px!important;height:30px!important}
+html:root .is-narrow .bg-home-row .bg-menu-btn{padding-left:12px;padding-right:12px;gap:8px}
+html:root .is-narrow .bg-home-row .bg-menu-btn-text{margin-right:0!important}
+html:root .bg-surface[data-layout=landscape] .bg-home-row .bg-menu-btn .bg-menu-btn-text{margin-right:0!important}
