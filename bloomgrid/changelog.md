@@ -1,5 +1,13 @@
 # Changelog
 
+## r23 „Jeden powód, cały ogród” (2026-12-27)
+
+- Rewizja bazowa: `r22`. Rewizja docelowa: `r23`. Wejście: Tomasz 2026-12-27 („widze 2 napisy nie ma juz miejsca, jeden po drugim, po co ?”, „a pierwszy bardzo krotko”, „czemu ekran ogrodu jak ogrodnik idzie od miejsca do miejsca jest przyciety na bokach i rozmywty”), decyzje Reprezentanta z tego samego dnia.
+- **Karta porażki:** przyczynę mówi raz szyld nad trójką. Tytuł karty „Prawie!” albo „Nie tym razem” („Not this time”, nowy tekst `fail_title`), pod nim to, czego zabrakło. Usunięte: `element.game.level-fail.reason`, teksty `fail_bag`, `fail_space`, `fail_reason_bag`, `fail_reason_space`.
+- **Krok końca:** szyld stoi 3 s (dotąd 1,5 s); przez pierwsze 1,5 s stuknięcie i Escape nic nie robią.
+- **Sceny ogrodu** (`ogrod.html`): na całe okno, bez pasów; kamera zaczyna i kończy w ujęciu tła gry. Czasy i trasy bez zmian.
+- Pozostałe ID, stany i obrazy bez zmian.
+
 ## r22 „Złote przyciski” (2026-12-27)
 
 - Rewizja bazowa: `r21`. Rewizja docelowa: `r22`. Wejście: Tomasz 2026-12-27 (napis, przyciski, objaśnienie na starcie, zbędna pauza; wybór przycisków „B (złota z kwiatami)” i zgoda na szyld), decyzje Reprezentanta D-1…D-5.

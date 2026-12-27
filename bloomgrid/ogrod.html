@@ -223,15 +223,32 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   function occAnim(occ, posAt, T1, STEP) { occ.forEach(function (o) { if (o.feetAbove == null) return; var kf = []; for (var t = 0; t <= T1; t += STEP) { var p = posAt(t); kf.push({ offset: t / T1, easing: 'steps(1, end)', opacity: p && p.y < o.feetAbove ? 1 : 0 }); } A(o.el, kf, 0, T1, 'linear'); }); }
   /* tryb osadzenia (podroz.html, ?embed=1): sama scena, skalowana do okna */
   var EMBED = new URLSearchParams(location.search).get('embed') === '1'; if (EMBED) document.body.classList.add('lt-embed');
+  /* r23: scena wypełnia okno. Kadr logiczny (telefon 393 × 852, komputer 1440 × 900) zostaje w całości widoczny, a okno pokazuje też mapę obok. Kamera liczona jak dotąd w kadrze
+     logicznym; fitCam przesuwa ją na środek większego kadru, zatrzymuje na brzegach mapy, a na początku (po planszy) i na końcu (przed powrotem gry, najpóźniej na BACK) prowadzi do
+     ujęcia mapy z ekranu gry (gameView = mapViewOf gry), więc mapa nie przeskakuje. */
+  /* raw=1: kadr logiczny i kamera bez dopasowania do okna — źródło danych 32 scen gry (process/adapters/journey-scenes); gra dopasowuje kamerę sama przy odtwarzaniu. */
+  var RAW = new URLSearchParams(location.search).get('raw') === '1';
+  function surface(W, H, phone) { var s = fitScale(W, H, phone); return EMBED && !RAW ? { W: innerWidth / s, H: innerHeight / s, s: s } : { W: W, H: H, s: s }; }
+  function gameView(k, S0) { var w = S0.W * S0.s, h0 = S0.H * S0.s, sc = w >= 1024 ? 1.5 * w / 1376 : 1.5 * h0 / 768, p = EL[k - 1].at;
+    return { X: Math.min(0, Math.max(w - 1376 * sc, w / 2 - sc * p[0])) / S0.s, Y: Math.min(0, Math.max(h0 - 768 * sc, h0 / 2 - sc * p[1])) / S0.s, sc: sc / S0.s }; }
+  function fitCam(f, t, W, H, S0, from, to, back) {
+    if (RAW) return f;
+    var clampV = function (v) { var z = Math.max(v.sc, S0.W / 1376, S0.H / 768), q = z / v.sc, X = S0.W / 2 - (S0.W / 2 - v.X) * q, Y = S0.H / 2 - (S0.H / 2 - v.Y) * q; return { X: Math.min(0, Math.max(S0.W - 1376 * z, X)), Y: Math.min(0, Math.max(S0.H - 768 * z, Y)), sc: z }; };
+    var mix = function (a, b, q) { var ax = (S0.W / 2 - a.X) / a.sc, ay = (S0.H / 2 - a.Y) / a.sc, bx = (S0.W / 2 - b.X) / b.sc, by = (S0.H / 2 - b.Y) / b.sc, z = lerp(a.sc, b.sc, q); return clampV({ X: S0.W / 2 - lerp(ax, bx, q) * z, Y: S0.H / 2 - lerp(ay, by, q) * z, sc: z }); };
+    var v = clampV({ X: f.X + (S0.W - W) / 2, Y: f.Y + (S0.H - H) / 2, sc: f.sc });
+    var up = S0.H > S0.W, IN_MS = up ? 1500 : 1700, OUT_MS = up ? 1440 : 1500, END = back + (up ? 500 : 0); /* telefon w pionie: gra jest bliżej niż scena, więc kamera dojeżdża jeszcze w gaśnięciu (500 ms) — ogrodnik dłużej zostaje w kadrze */
+    if (from) v = mix(from, v, smooth((t - 700) / IN_MS));
+    if (to) { var q = Math.max(0, Math.min(1, (t - (END - OUT_MS)) / OUT_MS)); v = mix(v, to, up ? q * q * (3 - 2 * q) : smooth(q)); }
+    return v; }
   function fitScale(W, H, phone) { if (EMBED) return Math.min(innerWidth / W, innerHeight / H); var avail = Math.min(frame.parentNode.clientWidth - 28, phone ? 420 : 1440), maxH = innerHeight - 120; return Math.min(avail / W, phone ? Math.min(1, maxH / H) : 1); }
   var view = 'wide', anims = [], master = null;
   var frame = document.getElementById('frame'), scrub = document.getElementById('scrub'), tOut = document.getElementById('t-out');
   function build() {
     anims.forEach(function (a) { a.cancel(); }); anims = [];
     var phone = view === 'phone', W = phone ? 393 : 1440, H = phone ? 852 : 900, c = C;
-    var scale = fitScale(W, H, phone);
-    frame.style.width = W * scale + 'px'; frame.style.height = H * scale + 'px';
-    var screen = h('div', { 'class': 'lt-screen ' + (phone ? 'lt-phone bg-phone' : 'lt-wide bg-wide'), style: 'width:' + W + 'px;height:' + H + 'px;transform:scale(' + scale + ')' });
+    var SF = surface(W, H, phone), scale = SF.s;
+    frame.style.width = SF.W * scale + 'px'; frame.style.height = SF.H * scale + 'px';
+    var screen = h('div', { 'class': 'lt-screen ' + (phone ? 'lt-phone bg-phone' : 'lt-wide bg-wide'), style: 'width:' + SF.W + 'px;height:' + SF.H + 'px;transform:scale(' + scale + ')' });
     var mapL = h('div', { 'class': 'lt-map' }), cam = h('div', { 'class': 'lt-cam' });
     cam.append(h('img', { 'class': 'map', src: CFG.img, alt: '' }));
     var trailAnim = trailFor(cam, c.k - 1, c.k);
@@ -252,7 +269,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     var title = h('div', { 'class': 'lt-title', style: 'opacity:0' }, h('div', { 'class': 't1' }, h('small', {}, 'Poziom ' + GLV(c.k) + ' · ' + GARDEN), c.el.name), h('br'), h('div', { 'class': 't2', html: '<span style="display:inline-block;width:1.4em;height:1.4em">' + blossom(FCOL[c.k % 5]) + '</span>' + 'Odkryte ' + c.k + ' z ' + N + ' miejsc ogrodu' + (c.k === N ? ' · dalej brama wyjścia' : '') }));
     screen.append(mapL, game, light, burst, conf, sparks, title, pill);
     frame.replaceChildren(screen);
-    return { occ: occ, screen: screen, mapL: mapL, cam: cam, glow: glow, exitGlow: exitGlow, fog: fog, walker: walker, dim: dim, game: game, light: light, burst: burst, conf: conf, sparks: sparks, pill: pill, title: title, trailAnim: trailAnim, W: W, H: H, phone: phone };
+    return { occ: occ, screen: screen, mapL: mapL, cam: cam, glow: glow, exitGlow: exitGlow, fog: fog, walker: walker, dim: dim, game: game, light: light, burst: burst, conf: conf, sparks: sparks, pill: pill, title: title, trailAnim: trailAnim, W: W, H: H, SF: SF, phone: phone };
   }
   var A = function (el, kf, start, dur, ease, extra) { ease = ease || EASE.out; if (kf.length > 2 && ease !== 'linear' && ease.indexOf('steps') < 0) { kf = kf.map(function (k) { return k.easing ? k : Object.assign({ easing: ease }, k); }); ease = 'linear'; } var o = { duration: dur, delay: start, fill: 'both', easing: ease }; if (extra) Object.keys(extra).forEach(function (k) { o[k] = extra[k]; }); var a = el.animate(kf, o); anims.push(a); return a; };
   function pose(c, t, plan) {
@@ -274,7 +291,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     if (IN) A(s.game, [{ opacity: 0 }, { opacity: 0 }], 0, 100, 'linear');
     else A(s.game, [{ opacity: 1, transform: 'none', filter: 'none' }, { opacity: 0, transform: 'scale(.9) translateY(3%)', filter: 'blur(6px)' }], 0, 900, EASE.soft);
     A(s.game, [{ opacity: 0, transform: 'scale(.96) translateY(2%)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'none' }], c.BACK, 800, EASE.out, { fill: 'forwards' });
-    var sr = s.screen.getBoundingClientRect(), k0 = sr.width / W, bc = s.game.querySelector('.bg-board').getBoundingClientRect(), bcx = (bc.left + bc.width / 2 - sr.left) / k0, bcy = (bc.top + bc.height / 2 - sr.top) / k0;
+    var sr = s.screen.getBoundingClientRect(), k0 = sr.width / s.SF.W, bc = s.game.querySelector('.bg-board').getBoundingClientRect(), bcx = (bc.left + bc.width / 2 - sr.left) / k0, bcy = (bc.top + bc.height / 2 - sr.top) / k0;
     if (!IN) [].forEach.call(s.game.querySelectorAll('.bg-board .bg-cell[data-variant=filled]'), function (cell, i) { var r = cell.getBoundingClientRect(), x = (r.left + r.width / 2 - sr.left) / k0, y = (r.top + r.height / 2 - sr.top) / k0, dx = x - bcx, dy = y - bcy, d = Math.hypot(dx, dy) || 1, sz = r.width / k0 * .8;
       var p = s.burst.appendChild(h('img', { src: 'assets/img/petal-' + (cell.getAttribute('data-color') || 'berry') + '.webp', alt: '', style: 'position:absolute;left:' + (x - sz / 2) + 'px;top:' + (y - sz / 2) + 'px;width:' + sz + 'px;height:' + sz + 'px;opacity:0;filter:drop-shadow(0 4px 6px rgba(80,40,0,.3))' }));
       var fly = (phone ? 120 : 220) + (i % 5) * (phone ? 18 : 34), rot = (i % 2 ? 1 : -1) * (180 + i * 23);
@@ -301,7 +318,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
       cx += (tx - cx) * kk; cy += (ty - cy) * kk; sc += (ts - sc) * kk;
       X = W / 2 - cx * sc; Y = ay - cy * sc; X = Math.min(0, Math.max(W - 1376 * sc, X)); Y = Math.min(0, Math.max(H - 768 * sc, Y));
       var off = t / T1, ps = pose(c, t), ph = dd / plan.cyc;
-      camKF.push({ offset: off, transform: 'translate(' + X.toFixed(2) + 'px,' + Y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')' });
+      camKF.push({ offset: off, transform: camT(fitCam({ X: X, Y: Y, sc: sc }, t, W, H, s.SF, EMBED && !IN ? gameView(c.k - 1, s.SF) : null, EMBED ? gameView(c.k, s.SF) : null, c.BACK)) });
       wKF.push({ offset: off, transform: 'translate(' + (w.x - 19).toFixed(2) + 'px,' + (w.y - 88).toFixed(2) + 'px)' });
       faceKF.push({ offset: off, easing: 'steps(1, end)', transform: 'scaleX(' + ps.face + ')' });
       sprKF.push({ offset: off, easing: 'steps(1, end)', opacity: ps.walk ? 1 : 0, backgroundPosition: (Math.floor(ph * 6) % 6) * 20 + '% 0', transform: 'rotate(' + (ps.walk ? 1.2 * Math.sin(ph * Math.PI) : 0).toFixed(2) + 'deg)' });
@@ -325,7 +342,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     /* etykieta i napis po zniknięciu mgły */
     A(s.pill.querySelector('.new'), [{ opacity: 0 }, { opacity: 1 }], c.PILL, 500, EASE.soft);
     A(s.pill, [{ transform: 'translateX(-50%) scale(1)' }, { transform: 'translateX(-50%) scale(1.12)', offset: .45 }, { transform: 'translateX(-50%) scale(1)' }], c.PILL, 600, EASE.out);
-    var t1r = s.title.querySelector('.t1').getBoundingClientRect(), scr = s.screen.getBoundingClientRect(), k1 = scr.width / W, tcx = (t1r.left + t1r.width / 2 - scr.left) / k1, tcy = (t1r.top + t1r.height / 2 - scr.top) / k1, trx = t1r.width / k1 / 2 + (phone ? 8 : 24), try_ = t1r.height / k1 / 2 + (phone ? 10 : 18);
+    var t1r = s.title.querySelector('.t1').getBoundingClientRect(), scr = s.screen.getBoundingClientRect(), k1 = scr.width / s.SF.W, tcx = (t1r.left + t1r.width / 2 - scr.left) / k1, tcy = (t1r.top + t1r.height / 2 - scr.top) / k1, trx = t1r.width / k1 / 2 + (phone ? 8 : 24), try_ = t1r.height / k1 / 2 + (phone ? 10 : 18);
     A(s.title, [{ opacity: 0, transform: 'translate(-50%,18%) scale(.9)', filter: 'blur(6px)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1.02)', filter: 'blur(0)', offset: .2 }, { opacity: 1, transform: 'translate(-50%,0) scale(1)', offset: .32 }, { opacity: 1, filter: 'blur(0)', offset: .86 }, { opacity: 0, transform: 'translate(-50%,6%) scale(.98)', filter: 'blur(3px)' }], c.TITLE, 2000, EASE.out);
     A(s.title.querySelector('.t2'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], c.TITLE + 450, 500, EASE.out);
     [].forEach.call(s.sparks.children, function (sp, i) { sp.style.left = (tcx + Math.cos(i / 10 * 6.283) * trx).toFixed(1) + 'px'; sp.style.top = (tcy + Math.sin(i / 10 * 6.283) * try_).toFixed(1) + 'px';
@@ -369,9 +386,9 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   }
   function buildEnd() {
     anims.forEach(function (a) { a.cancel(); }); anims = [];
-    var phone = view === 'phone', W = phone ? 393 : 1440, H = phone ? 852 : 900, scale = fitScale(W, H, phone);
-    frame.style.width = W * scale + 'px'; frame.style.height = H * scale + 'px';
-    var screen = h('div', { 'class': 'lt-screen ' + (phone ? 'lt-phone bg-phone' : 'lt-wide bg-wide'), style: 'width:' + W + 'px;height:' + H + 'px;transform:scale(' + scale + ')' });
+    var phone = view === 'phone', W = phone ? 393 : 1440, H = phone ? 852 : 900, SF = surface(W, H, phone), scale = SF.s;
+    frame.style.width = SF.W * scale + 'px'; frame.style.height = SF.H * scale + 'px';
+    var screen = h('div', { 'class': 'lt-screen ' + (phone ? 'lt-phone bg-phone' : 'lt-wide bg-wide'), style: 'width:' + SF.W + 'px;height:' + SF.H + 'px;transform:scale(' + scale + ')' });
     var mapL = h('div', { 'class': 'lt-map' }), cam = h('div', { 'class': 'lt-cam' });
     cam.append(h('img', { 'class': 'map', src: CFG.img, alt: '' })); trailFor(cam, N, N);
     var exitGlow = h('div', { 'class': 'lt-glow', style: 'left:' + GM.exit[0] + 'px;top:' + (GM.exit[1] + 10) + 'px;width:220px;height:200px;margin:-100px 0 0 -110px' }); cam.append(exitGlow);
@@ -386,7 +403,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     var title = h('div', { 'class': 'lt-title lt-title-end', style: 'opacity:0' }, h('div', { 'class': 't1' }, h('small', {}, LANDEND ? 'Kraina ukończona' : 'Ogród ukończony'), LANDEND ? LAND.name : GARDEN));
     if (LANDEND) title.append(h('br'), h('div', { 'class': 't2', html: '<span style="display:inline-block;width:1.4em;height:1.4em">' + blossom(FCOL[4]) + '</span>Wszystkie ogrody tej krainy rozkwitły' }));
     screen.append(mapL, game, light, sparks, title, pill); frame.replaceChildren(screen);
-    return { occ: occ, screen: screen, cam: cam, exitGlow: exitGlow, eAnim: eAnim, walker: walker, dim: dim, game: game, light: light, sparks: sparks, title: title, W: W, H: H, phone: phone };
+    return { occ: occ, screen: screen, cam: cam, exitGlow: exitGlow, eAnim: eAnim, walker: walker, dim: dim, game: game, light: light, sparks: sparks, title: title, W: W, H: H, SF: SF, phone: phone };
   }
   function walkerKF(s, el, pe, plan, pc, T1, STEP) { /* pozycja, kierunek, klatki chodu i pozy ogrodnika na jednej ścieżce */
     var wKF = [], faceKF = [], sprKF = [], poseKF = [];
@@ -409,7 +426,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
       var w = c.pe.getPointAtLength(c.plan.dist(t)), tx = cx, ty = cy, ts = sc, kk = 1;
       if (t >= 700) { var ah = c.pe.getPointAtLength(c.plan.dist(t + 450)); tx = (w.x + ah.x) / 2; ty = (w.y + ah.y) / 2 - 30; ts = sWalk * (1 + .08 * smooth((t - c.GATE) / 1500)); kk = (1 - Math.exp(-STEP / (t < 1600 ? 200 : 300))) * smooth((t - 700) / 900); }
       cx += (tx - cx) * kk; cy += (ty - cy) * kk; sc += (ts - sc) * kk;
-      camKF.push({ offset: t / T1, transform: camT({ X: Math.min(0, Math.max(W - 1376 * sc, W / 2 - cx * sc)), Y: Math.min(0, Math.max(H - 768 * sc, H / 2 - cy * sc)), sc: sc }) });
+      camKF.push({ offset: t / T1, transform: camT(fitCam({ X: Math.min(0, Math.max(W - 1376 * sc, W / 2 - cx * sc)), Y: Math.min(0, Math.max(H - 768 * sc, H / 2 - cy * sc)), sc: sc }, t, W, H, s.SF, EMBED ? gameView(N, s.SF) : null, null, 0)) });
     }
     A(s.cam, camKF, 0, T1, 'linear');
     walkerKF(s, s.walker, c.pe, c.plan, NOPOSE, T1, STEP);
@@ -419,7 +436,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     s.eAnim.forEach(function (o) { A(o.el, [{ opacity: 0, transform: 'scale(0) rotate(-60deg)' }, { opacity: 1, transform: 'scale(1.25) rotate(8deg)', offset: .6 }, { opacity: 1, transform: 'scale(1) rotate(0)' }], c.plan.timeAt(o.d) + 140, 520, EASE.out); });
     A(s.exitGlow, [{ opacity: .8, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1.2)' }], 900, c.GATE - 900, EASE.soft);
     A(s.exitGlow, [{ opacity: 1, transform: 'scale(1.2)' }, { opacity: 1, transform: 'scale(1.7)', offset: .35 }, { opacity: .7, transform: 'scale(1.3)' }], c.GATE, 1800, EASE.out, { fill: 'forwards' });
-    var t1r = s.title.querySelector('.t1').getBoundingClientRect(), scr = s.screen.getBoundingClientRect(), k1 = scr.width / W, tcx = (t1r.left + t1r.width / 2 - scr.left) / k1, tcy = (t1r.top + t1r.height / 2 - scr.top) / k1, trx = t1r.width / k1 / 2 + (phone ? 8 : 24), try_ = t1r.height / k1 / 2 + (phone ? 10 : 18);
+    var t1r = s.title.querySelector('.t1').getBoundingClientRect(), scr = s.screen.getBoundingClientRect(), k1 = scr.width / s.SF.W, tcx = (t1r.left + t1r.width / 2 - scr.left) / k1, tcy = (t1r.top + t1r.height / 2 - scr.top) / k1, trx = t1r.width / k1 / 2 + (phone ? 8 : 24), try_ = t1r.height / k1 / 2 + (phone ? 10 : 18);
     A(s.title, [{ opacity: 0, transform: 'translate(-50%,18%) scale(.9)', filter: 'blur(6px)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1.02)', filter: 'blur(0)', offset: .5 }, { opacity: 1, transform: 'translate(-50%,0) scale(1)', filter: 'blur(0)' }], c.TITLE, TITLE_IN, EASE.out);
     if (s.title.querySelector('.t2')) A(s.title.querySelector('.t2'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], c.TITLE + 300, 500, EASE.out);
     [].forEach.call(s.sparks.children, function (sp, i) { sp.style.left = (tcx + Math.cos(i / 10 * 6.283) * trx).toFixed(1) + 'px'; sp.style.top = (tcy + Math.sin(i / 10 * 6.283) * try_).toFixed(1) + 'px';
@@ -544,7 +561,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     allRun++; select(k); play(1);
     var end = C.end ? DUR : C.BACK;
     await new Promise(function (r) { setTimeout(r, end); });
-    anims.forEach(function (a) { a.pause(); });
+    setTimeout(function () { anims.forEach(function (a) { a.pause(); }); }, C.end ? 0 : 500); /* kamera kończy dojazd w czasie gaśnięcia sceny */
     return { end: end, garden: !!C.end, cross: !!C.cross };
   };
   window.__ogStill = function (k, mode) {

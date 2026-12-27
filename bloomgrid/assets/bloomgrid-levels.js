@@ -287,18 +287,16 @@
       if (rnd) actions.push(BG.button({ elementId: p + '.home', variant: 'secondary', label: S.to_home, interactionId: ip + '.home', action: 'tap', expected: 'navigate screen.home (home.random-progress): licznik ożywionych ogrodów większy o 1', onClick: o.onHome }));
       /* r9.7 (Q-N4-37): karta wygranej ma tylko „Dalej” — bez „Jeszcze raz” (powtórek ukończonych poziomów nie ma, Q-N4-36). */
     } else {
-      var almost = o.progress.ratio >= 0.5;
-      /* N4: przyczyna jednym brzmieniem — przy „Prawie!” wiersz pod tytułem, inaczej sama jest tytułem (bez powtórzenia). */
-      body.push(almost ? h('p', { 'class': 'bg-result-reason', 'data-element-id': p + '.reason', id: p + '.reason' }, o.reason === 'bag' ? S.fail_bag : S.fail_space) : null,
-        h('div', { 'class': 'bg-result-missing', 'data-element-id': p + '.missing', id: p + '.missing' }, BG.goalIcon(o.progress.items.filter(function (i) { return i.left > 0; })[0] || o.progress.items[0]), h('span', {}, BG.missingText(S, o.progress))),
+      /* r23 (Tomasz 2026-12-27): przyczynę mówi raz szyld nad trójką; karta ma tytuł i to, czego zabrakło. */
+      body.push(h('div', { 'class': 'bg-result-missing', 'data-element-id': p + '.missing', id: p + '.missing' }, BG.goalIcon(o.progress.items.filter(function (i) { return i.left > 0; })[0] || o.progress.items[0]), h('span', {}, BG.missingText(S, o.progress))),
         o.canNote ? h('div', { 'class': 'bg-result-can', 'data-element-id': p + '.can-note' }, h('span', { 'class': 'bg-can-ic', 'aria-hidden': 'true', html: BG.canIcon({ plus: '+1' }) }), h('span', {}, S.can_note)) : null);
       actions = [BG.button({ elementId: p + '.again', variant: 'primary', label: S.again, interactionId: ip + '.again', action: 'tap', expected: (rnd ? 'nowa próba tego samego ogrodu' : 'nowa próba tego samego poziomu') + ' od razu (ta sama plansza, nowe losowe klocki, karta celu)' + (o.canNote ? '; próba zaczyna się z +1 Konewką' : '') + '; bez żyć i czekania', onClick: o.onAgain }),
         /* r9.7 (Q-N4-36): „Ekran startowy” zamiast „Mapa” — mapa nie służy już do wybierania poziomów. */
         rnd ? BG.button({ elementId: 'element.game.fail.other-garden', variant: 'secondary', label: S.other_garden, interactionId: 'interaction.game.fail.other-garden', action: 'tap', expected: 'karta celu następnego ogrodu z listy gracza; ten ogród wraca dopiero po końcu listy', onClick: o.onOther }) : null,
         BG.button({ elementId: p + '.home', variant: 'secondary', label: S.to_home, interactionId: ip + '.home', action: 'tap', expected: rnd ? 'navigate screen.home (home.random-progress)' : 'navigate screen.home (home.levels-progress): „Graj · Poziom n” wraca do tego poziomu', onClick: o.onHome })].filter(Boolean);
     }
-    var title = win ? (rnd ? sub : BG.fmt(S.win_title, { n: o.level })) : (o.progress.ratio >= 0.5 ? S.fail_almost : (o.reason === 'bag' ? S.fail_bag : S.fail_space));
-    return BG.panel({ componentId: 'component.level-result', elementId: p, variant: win ? 'win' : (o.progress.ratio >= 0.5 ? 'almost' : 'fail'), cls: 'bg-result bg-over', row: o.row, title: title, titleCls: 'bg-result-title', describedBy: win ? null : (o.progress.ratio >= 0.5 ? p + '.reason' : p + '.missing'), body: body, actions: actions });
+    var title = win ? (rnd ? sub : BG.fmt(S.win_title, { n: o.level })) : (o.progress.ratio >= 0.5 ? S.fail_almost : S.fail_title);
+    return BG.panel({ componentId: 'component.level-result', elementId: p, variant: win ? 'win' : (o.progress.ratio >= 0.5 ? 'almost' : 'fail'), cls: 'bg-result bg-over', row: o.row, title: title, titleCls: 'bg-result-title', describedBy: win ? null : p + '.missing', body: body, actions: actions });
   };
 
   /* ===== Kształt planszy (Q-N4-8): listwa i ziemia pod istniejącymi polami (warstwa pod polami), gdy plansza ma pola „void” ===== */

@@ -580,7 +580,7 @@
       }
       if (anim && ctx.nav.live) { if (BG.fx.reduced()) BG.fx.fade(stuck._msg); else BG.fx.play(stuck._msg, 'fx-msg', 300); }
     }
-    /* Krok końca próby (Q128, Q131): 1,5 s plansza i trójka z komunikatem nad trójką; stuknięcie, klik albo Esc pokazuje panel od razu (lvEnd). */
+    /* Krok końca próby (Q128, Q131; r23): 3 s plansza i trójka z komunikatem nad trójką; stuknięcie, klik albo Esc pokazuje panel od razu (lvEnd). */
     var step = null;
     /* Komunikat nad trójką: tabliczka na szerokość trójki, tekst 12 px nad jej górną krawędzią.
        r8.4, komunikat brak ruchu z Konewkami (element.game.no-fit-cans) nigdy nie zasłania pól planszy ani pigułki z Konewką:
@@ -832,7 +832,7 @@
       surface.append(overlay);
       if (live) BG.fx.play(overlay.querySelector('.bg-card'), 'fx-panel', 250);
     }
-    /* Porażka (Q-N4-5): krok 1,5 s („Worek nasion jest pusty” albo „Nie ma już miejsca na żaden klocek”), potem panel „Prawie!” albo z przyczyną. */
+    /* Porażka (Q-N4-5; r23): krok 3 s („Worek nasion jest pusty” albo „Nie ma już miejsca na żaden klocek”), potem panel „Prawie!” albo z przyczyną. */
     function lvEnd(reason, still) {
       ended = true; endMarks();
       var s = game ? game.state : state;
@@ -847,10 +847,11 @@
       };
       if (still === 'panel') { open(); return; }
       main.classList.add('is-ending');
-      step = BG.noMovesStep({ elementId: 'element.game.no-moves', S: S, text: reason === 'bag' ? S.step_bag : null, interactionId: 'interaction.game.no-moves-skip', action: 'tap / klik / Escape', expected: 'pokazuje panel porażki poziomu od razu (bez czekania 1,5 s)' });
+      step = BG.noMovesStep({ elementId: 'element.game.no-moves', S: S, text: reason === 'bag' ? S.step_bag : null, interactionId: 'interaction.game.no-moves-skip', action: 'tap / klik / Escape', expected: 'pokazuje panel porażki poziomu od razu (krok trwa 3 s; przez pierwsze 1,5 s stuknięcie i Escape nic nie robią)' });
       screen.append(step); placeStep();
       if (still) return;
-      var done = false, timer, show = function (e) { if (done) return; done = true; if (e) { e.preventDefault(); e.stopPropagation(); } clearTimeout(timer); step.remove(); step = null; main.classList.remove('is-ending'); open(); };
+      /* r23: komunikat stoi 3 s, a przez pierwsze 1,5 s nie da się go pominąć (Tomasz 2026-12-27 „a pierwszy bardzo krotko”). */
+      var done = false, timer, t0 = Date.now(), show = function (e) { if (done || (e && Date.now() - t0 < BG.MOTION.stepHold)) return; done = true; if (e) { e.preventDefault(); e.stopPropagation(); } clearTimeout(timer); step.remove(); step = null; main.classList.remove('is-ending'); open(); };
       step.addEventListener('click', show);
       timer = setTimeout(function () { show(null); }, BG.MOTION.step);
     }

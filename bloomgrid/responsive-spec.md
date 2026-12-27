@@ -1,5 +1,12 @@
 # Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
 
+## r23 „Jeden powód, cały ogród” (2026-12-27)
+
+- **Sceny ogrodu (`ogrod.html`) na całe okno:** kadr logiczny (393 × 852 w pionie, 1440 × 900 w pozostałych) mieści się w oknie w całości, a mapa ogrodu wypełnia resztę okna; pasów po bokach nie ma. Gdy mapa nie sięga krawędzi, kadr powiększa się, aż ją zakryje (3440 × 1300: 4%). Przyciemnienie, czerń i poświaty na całe okno; napisy na środku u dołu okna, w tej samej wielkości.
+- **Kamera zaczyna i kończy w ujęciu tła gry:** mapa nie przeskakuje między grą a sceną. Dojazd: 1700 ms na początku i 1500 ms na końcu, przed gaśnięciem; telefon w pionie 1500 i 1440 ms, z końcem razem z końcem gaśnięcia (BACK + 500 ms).
+- **Granice (telefon w pionie):** kamera na końcu najwyżej 62% okna na sekundę, napis z ogrodnikiem w kadrze co najmniej 0,9 s. Czasy scen bez zmian.
+- **Karta porażki:** tytuł w jednym wierszu na 320 px w obu językach.
+
 ## r22 „Złote przyciski” (2026-12-27)
 
 Pauzy nie ma (przycisk, panel, stany); wzmianki o niej niżej są historyczne.
@@ -431,7 +438,7 @@ Nadmiar wysokości dzieli się po równo nad i pod grupą gry.
 
 ## Krok końca gry (r5, Q128–Q131)
 
-- Po ruchu kończącym grę (R-1.7) — po animacji tego ruchu — przez 1,5 s: plansza przygaszona (pola i ziemia, rama bez zmian), klocki trójki w wariancie `no-fit`, komunikat `element.game.no-moves.message` nad trójką; warstwa `element.game.no-moves` pokrywa cały ekran gry (przewija się z nim), bez zasłony. Potem panel końca gry; przygaszenie i oznaczenie zostają pod panelem.
+- Po ruchu kończącym grę (R-1.7) — po animacji tego ruchu — przez 3 s (r23; dotąd 1,5 s): plansza przygaszona (pola i ziemia, rama bez zmian), klocki trójki w wariancie `no-fit`, komunikat `element.game.no-moves.message` nad trójką; warstwa `element.game.no-moves` pokrywa cały ekran gry (przewija się z nim), bez zasłony. Potem panel końca gry; przygaszenie i oznaczenie zostają pod panelem.
 - Komunikat: tabliczka na szerokość trójki, tekst 17 px wyśrodkowany i zawijany w wyrównane wiersze, dolna krawędź tekstu 12 px nad trójką (tabliczka 4 px nad trójką). Telefony: między planszą a trójką; gdzie miejsca brak (mobile-compact: tekst PL w 2 wierszach; phone-landscape: 16 px między planszą a trójką), tabliczka nachodzi na dolną ramę przygaszonej planszy (do 33 px), nigdy na trójkę. mac-wide: w kolumnie trójki, w miejscu paska serii i punktów (w kroku zawartość paska jest ukryta).
 - Stuknięcie, klik albo Esc w czasie kroku pokazuje panel od razu; panel przez 300 ms nie przyjmuje kliknięć, a fokus trafia na „Zagraj ponownie” po tym czasie.
 
