@@ -1,5 +1,13 @@
 # Changelog
 
+## r21 „Otwarta droga” (2026-12-26)
+
+- Rewizja bazowa: `r20`. Rewizja docelowa: `r21`. Wejście: decyzja Reprezentanta z 2026-12-26 (koniec obecnych krain nie zamyka podróży).
+- **Koniec podróży** (`journey.end`, `journey.end.en`): `end_title` „Odwiedzone ogrody znów kwitną!” / „The gardens you visited are in bloom again!”; `end_text` „Dziękujemy, ogrodniku. Dalsza droga wkrótce się otworzy, a losowy ogród zawsze czeka na ożywienie.” / „Thank you, gardener. The road ahead will open soon, and there is always a random garden to revive.”
+- **Karta celu poziomu 80:** `card_story_80` „Zima w pełnym rozkwicie.” / „Winter in full bloom.” (dotąd „Ostatni ogród. Obudź go.”). Poziom ma 23 sadzonki, jak w danych gry (dotąd 24).
+- **Okna węższe niż 360 px:** koła krain na końcu podróży mają 48 px (dotąd 64 px wychodziły poza kartę), a tytuł 21 px, żeby po angielsku miał dwa wiersze i nie wypychał ogrodnika poza ekran.
+- ID, stany i obrazy bez zmian.
+
 ## r20 „Jedna droga” (2026-12-26)
 
 - Rewizja bazowa: `r19`. Rewizja docelowa: `r20`. Wejście: Tomasz 2026-12-26 (po wyjściu z ogrodu widać starą mapę krainy), decyzja Reprezentanta z 2026-12-26 o nawigacji.

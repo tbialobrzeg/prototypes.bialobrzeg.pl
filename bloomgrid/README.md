@@ -1,7 +1,7 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r20`
+# Ogrodnik Dalekich Krain — paczka prototypu `r21`
 
+Rewizja r21 „Otwarta droga” na bazie r20 (Reprezentant 2026-12-26): nowe teksty końca podróży i historia poziomu 80, mniejsze koła krain i tytuł w oknach węższych niż 360 px. Szczegóły w `changelog.md`.
 Rewizja r20 „Jedna droga” na bazie r19 (Tomasz i Reprezentant 2026-12-26): z ogrodu wychodzi się bramą, do każdego ogrodu wchodzi się bramą, między krainami jedzie ślimak; dawnej mapy krainy nie widać. Szczegóły w `changelog.md`.
-
 Rewizja r19 „Znak Śnieżnej kuli” na bazie r18 (Reprezentant 2026-12-26): kula i znak zasady nie nachodzą na siebie, kula w całości w każdym oknie, mniejsze pliki znaków zimy. Szczegóły w `changelog.md`.
 Rewizja r18 „Podróż ślimakiem” na bazie r17 (P1–P12, Reprezentant 2026-12-26): przed pierwszym poziomem i przy zmianie krainy ogrodnik jedzie ślimakiem po mapie krain do bramy następnej krainy. Szczegóły w `changelog.md`, raport w tabeli „Raport kontroli”, wiersz r18.
 
@@ -228,6 +228,12 @@ Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r21
+
+| Kontrola | Wynik |
+|---|---|
+| Koniec podróży, pl i en: 320 × 568, 852 × 340, 1440 × 900 | Karta w całości w oknie, koła i nazwy krain w karcie, ogrodnik widoczny w całości, bez błędów konsoli. Obejrzane, tak samo karta celu poziomu 80 (393 × 852). |
 
 ### r20
 

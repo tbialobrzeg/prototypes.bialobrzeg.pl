@@ -1723,3 +1723,6 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-gate-name{position:absolute;z-index:70;left:50%;top:max(env(safe-area-inset-top),4%);width:max-content;max-width:84%;padding:10px 26px;border-radius:22px;background:#fff8e7f2;color:#3b2412;text-align:center;font-size:clamp(20px,5.2vmin,32px);line-height:1.2;box-shadow:0 4px 14px #0003}
 .bg-ride-exit{position:absolute;z-index:75;left:max(env(safe-area-inset-left),16px);top:var(--pad-t,16px)}
 [data-layout=landscape] .bg-ride-exit,.bg-wide .bg-ride-exit{top:16px}
+
+/* r20: koła krain i tytuł w dwóch wierszach na końcu podróży mieszczą się w karcie w oknach węższych niż 360 px. */
+@media (max-width:359px){.bg-end-land i{width:48px;height:48px}.bg-card.bg-end-card h2.bg-result-title{font-size:21px}}

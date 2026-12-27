@@ -298,7 +298,7 @@
     "demo_sunray_1": "Słońce oświetla jeden rząd. Po każdym ruchu schodzi niżej.",
     "demo_sunray_2": "Zamknij rząd, na który właśnie świeci.",
     "demo_sunray_3": "Zakwitają też rzędy obok.",
-    "card_story_80": "Ostatni ogród. Obudź go.",
+    "card_story_80": "Zima w pełnym rozkwicie.",
     "demo_globe_still": "Gdy zakwitnie rabata, cała grządka obraca się o ćwierć obrotu w prawo.",
     "demo_bullfinch_still": "Gdy zakwitnie kwiat, na którym siedzi gil, zakwita też wszystko dookoła niego.",
     "demo_sunray_still": "Gdy zakwitnie oświetlony rząd, zakwitają też rzędy obok. Po każdej posadzonej sadzonce światło schodzi o rząd niżej.",
@@ -382,8 +382,8 @@
       }
      }
     },
-    "end_title": "Wszystkie ogrody ożyły!",
-    "end_text": "Dziękujemy, ogrodniku. Wszystkie krainy znów kwitną, a losowy ogród zawsze czeka na ożywienie.",
+    "end_title": "Odwiedzone ogrody znów kwitną!",
+    "end_text": "Dziękujemy, ogrodniku. Dalsza droga wkrótce się otworzy, a losowy ogród zawsze czeka na ożywienie.",
     "end_gardener_sr": "Ogrodnik przy kryształowej altanie w Zorzowym ogrodzie",
     "land_title_gen": {
      "spring-meadow": "Krainy Wiosennej Łąki",
@@ -5884,7 +5884,7 @@
     "demo_sunray_1": "The sun lights up one row. After each move it goes down a row.",
     "demo_sunray_2": "Fill the row it is shining on.",
     "demo_sunray_3": "The rows next to it bloom too.",
-    "card_story_80": "The last garden. Wake it up.",
+    "card_story_80": "Winter in full bloom.",
     "demo_globe_still": "When a bed blooms, the whole garden makes a quarter turn to the right.",
     "demo_bullfinch_still": "When the flower under the bullfinch blooms, everything around it blooms too.",
     "demo_sunray_still": "When the sunlit row blooms, the rows next to it bloom too. After each seedling you plant, the light moves down a row.",
@@ -5968,8 +5968,8 @@
       }
      }
     },
-    "end_title": "Every garden is alive!",
-    "end_text": "Thank you, gardener. Every land is in bloom again, and there is always a random garden to revive.",
+    "end_title": "The gardens you visited are in bloom again!",
+    "end_text": "Thank you, gardener. The road ahead will open soon, and there is always a random garden to revive.",
     "end_gardener_sr": "The gardener by the crystal gazebo in the Aurora garden",
     "land_title_gen": {
      "spring-meadow": "the Land of the Spring Meadow",

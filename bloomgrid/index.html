@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Ogrodnik Dalekich Krain — prototyp r20</title>
-<link rel="stylesheet" href="assets/bloomgrid.css?v=r20">
-<script src="assets/bloomgrid-rules.js?v=r20"></script>
-<script src="assets/bloomgrid-ui.js?v=r20"></script>
-<script src="assets/bloomgrid-journey.js?v=r20"></script>
-<script src="assets/bloomgrid-levels.js?v=r20"></script>
-<script src="assets/bloomgrid-demo.js?v=r20"></script>
+<title>Ogrodnik Dalekich Krain — prototyp r21</title>
+<link rel="stylesheet" href="assets/bloomgrid.css?v=r21">
+<script src="assets/bloomgrid-rules.js?v=r21"></script>
+<script src="assets/bloomgrid-ui.js?v=r21"></script>
+<script src="assets/bloomgrid-journey.js?v=r21"></script>
+<script src="assets/bloomgrid-levels.js?v=r21"></script>
+<script src="assets/bloomgrid-demo.js?v=r21"></script>
 </head>
 <body class="bg-page">
 <div id="app"></div>
@@ -363,7 +363,7 @@
      ogrodu bieżącego poziomu (r9.9.18: bez zakładek ogrodów; ukończone miejsca z ozdobą „ukończone”, ogrodnik przy bieżącym, mgła dalej) i przycisk
      „Graj · Poziom n”. Po ostatnim poziomie karta „Kolejne ogrody wkrótce” z przyciskiem „Losowy ogród”. */
   /* screen.level-map, stan journey.end (r11, Q-N4-110): koniec podróży po poziomie 80 — Zorzowy ogród z ogrodnikiem przy altanie, zorza,
-     przegląd 4 krain i karta „Wszystkie ogrody ożyły”. Kolejność: ogród sam 1,4 s, krainy po kolei co 260 ms, potem tekst i przyciski. */
+     przegląd 4 krain i karta „Odwiedzone ogrody znów kwitną”. Kolejność: ogród sam 1,4 s, krainy po kolei co 260 ms, potem tekst i przyciski. */
   function renderEnd(surface, ctx) {
     var S = ctx.S, land = world.lands[3], g = land.gardens[3], W = 1376, H = 768, stand = GM[g.id].elements[4].stop;
     surface.setAttribute('data-land', 'winter');

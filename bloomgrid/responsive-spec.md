@@ -1,5 +1,9 @@
 # Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
 
+## r20 „Otwarta droga” (2026-12-26)
+
+- **Koniec podróży, okno węższe niż 360 px:** koła krain 48 px, tytuł karty 21 px. Reszta układu bez zmian.
+
 ## r19 „Znak Śnieżnej kuli” (2026-12-26)
 
 Wielkość d i miejsce kuli (`BG.placeGlobe`); s = pole planszy, R = prawy brzeg ostatniej kolumny:
