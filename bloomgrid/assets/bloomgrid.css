@@ -1848,3 +1848,12 @@ html:root .bg-surface[data-layout=landscape] .bg-result:not(:has(.bg-actions > :
 @media (max-height:352px){html:root .bg-surface[data-layout=landscape] .bg-goalcard.bg-card{padding-top:10px;padding-bottom:13px}html:root .bg-surface[data-layout=landscape] .bg-goalcard .bg-goalcard-ic{margin-top:2px}html:root .bg-surface[data-layout=landscape] .bg-goalcard-actions{margin-top:4px}html:root .bg-surface[data-layout=landscape] .bg-goalcard .bg-btn[data-variant]{min-height:44px}}
 /* Wąski, wysoki telefon z komunikatem nad przyciskami: niższy komunikat i ciaśniejszy odstęp, żeby ślimak nie był przycięty po bokach. */
 @media (max-width:374px) and (min-height:640px){html:root .bg-home-actions.is-tight{gap:6px}html:root .bg-home-actions.is-tight .bg-alert{padding-top:2px;padding-bottom:2px}}
+/* Wąska kolumna przycisków (okno 1024×768, wąski wysoki telefon): „Random garden” zostaje w jednym wierszu, także obok okrągłego przycisku. */
+@container (max-width:340px){html:root .bg-home-actions .bg-menu-btn-label{white-space:nowrap;font-size:22px}html:root .bg-home-row{gap:10px}html:root .bg-home-row .bg-menu-btn{padding-left:12px;padding-right:12px;gap:8px}html:root .bg-home-row .bg-menu-btn-label{font-size:20px}html:root .bg-home-row .bg-menu-btn .bg-menu-btn-ic{width:34px;height:34px}html:root .bg-home-row .bg-menu-btn-text{margin-right:0!important}}
+@media (max-width:339px) and (min-height:640px){html:root .is-narrow .bg-home-actions .bg-menu-btn:not(.bg-home-row *) .bg-menu-btn-label{white-space:nowrap;font-size:22px}}
+/* Po wersji do obejrzenia BLG-262: nazwa obok okrągłego przycisku w dużym oknie 25 px (S-2.3-a), słonecznik nie zasłania „Poziom 80 · Kontynuuj”, a trzy przyciski okna „od nowa” stoją na telefonie w poziomie obok siebie jak na karcie porażki. */
+@container (min-width:341px){html:root .bg-wide:not([data-layout=landscape]) .bg-home-row .bg-menu-btn-label{font-size:25px}}
+html:root .is-narrow .bg-home-row .bg-menu-btn[data-variant=primary] .bg-menu-btn-text::after{right:-24px}
+html:root .bg-surface[data-layout=landscape] .bg-restart.bg-card:has(.bg-actions > :nth-child(3)){width:min(100%,560px)}
+html:root .bg-surface[data-layout=landscape] .bg-restart .bg-actions:has(> :nth-child(3)){flex-direction:row}
+html:root .bg-surface[data-layout=landscape] .bg-restart .bg-actions:has(> :nth-child(3)) .bg-btn{flex:1 1 auto;width:auto}
