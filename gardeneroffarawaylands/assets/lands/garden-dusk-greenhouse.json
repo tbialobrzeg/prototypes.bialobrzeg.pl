@@ -1,0 +1,88 @@
+{
+ "about": "Mapa ogrodu „Szklarnia o zmroku” — ogród 4 krainy Wiosenna Łąka (5 poziomów, ogrod.html?garden=dusk-greenhouse). Obraz: assets/lands/garden-dusk-greenhouse.webp (2752×1536, z assets/generated/garden-dusk-greenhouse.png, pochodzenie w .json, prompt assets/prompts/garden-dusk-greenhouse.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: kuta brama w żywopłocie na dole (entrance — start ogrodnika w progu), wyjście: kuta brama z latarniami u góry (exit). Droga z kamienia bez odnóg: od bramy w prawo, w górę obok kloszy i inspektu, przed drzwiami szklarni, w lewo nad inspektem, łukiem pod poidełkiem i w górę do bramy. Kolejność miejsc (decyzja Lidera po BLG-22 etap 2): szklarnia z orchideami ostatnia, miejsca 1–4 w kolejności o najkrótszej łącznej trasie i najmniejszej liczbie marszów 7 s spośród 24 permutacji (spring/dusk-greenhouse/perm.py): klosze, inspekt, stół, poidełko. Wyjście z ostatniego ogrodu krainy przechodzi przez cały ogród (brama u góry po lewej, szklarnia po prawej). maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój; branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/spring/dusk-greenhouse/graph.json, plan.cjs; nakładka spring/dusk-greenhouse/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; mapa poziomów używa `stop`, a w miejscu 5 `stand` (ogrodnik nie zasłania miejsca).",
+ "name": "Szklarnia o zmroku",
+ "size": [1376, 768],
+ "entrance": [692, 745],
+ "exit": [441, 140],
+ "exitThrough": [[442, 95], [442, 50]],
+ "maxStopDistance": {
+  "px2K": 80,
+  "pxField": 40,
+  "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)",
+  "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."
+ },
+ "elements": [
+  {
+   "n": 1,
+   "name": "Klosze z rozsadą i świecami",
+   "at": [1110, 600],
+   "stop": [1090, 515],
+   "branch": [1090, 515],
+   "stopDistance2K": 54,
+   "fog": [[1012, 645, 48, 42], [1062, 622, 30, 45], [1125, 590, 48, 58], [1205, 560, 55, 72], [1170, 648, 50, 35]]
+  },
+  {
+   "n": 2,
+   "name": "Inspekt nocnych lewkonii",
+   "at": [900, 430],
+   "stop": [872, 315.5],
+   "branch": [872, 315.5],
+   "stopDistance2K": 53,
+   "fog": [[900, 430, 135, 90]]
+  },
+  {
+   "n": 3,
+   "name": "Stół ogrodnika z pelargoniami i latarnią",
+   "at": [240, 585],
+   "stop": [400, 450],
+   "branch": [400, 450],
+   "stopDistance2K": 61,
+   "fog": [[215, 585, 112, 98], [335, 575, 45, 90]]
+  },
+  {
+   "n": 4,
+   "name": "Paprocie i fiołki wokół poidełka ze świecami",
+   "at": [465, 312],
+   "stop": [582.5, 427.5],
+   "branch": [582.5, 427.5],
+   "stopDistance2K": 61,
+   "fog": [[465, 312, 74, 72]]
+  },
+  {
+   "n": 5,
+   "name": "Stara szklarnia pełna orchidei świecąca od środka",
+   "at": [1090, 160],
+   "stop": [977.5, 323.5], "stand": [1085, 415],
+   "branch": [977.5, 323.5],
+   "stopDistance2K": 30,
+   "fog": [[1095, 140, 215, 140], [1060, 280, 140, 35]]
+  }
+ ],
+ "occluders": [],
+ "walk": {
+  "0-1": {
+   "points": [[692, 745], [695.0, 726.9], [698.5, 708.8], [702.8, 690.1], [708.6, 671.9], [718.4, 655.7], [732.8, 643.0], [750.2, 633.8], [768.7, 626.9], [788.1, 621.6], [807.9, 617.5], [827.5, 614.5], [847.1, 611.5], [866.7, 607.5], [885.9, 602.6], [904.8, 596.8], [924.0, 590.2], [942.9, 583.3], [961.3, 576.4], [979.7, 569.4], [997.8, 562.1], [1015.8, 554.3], [1033.5, 545.9], [1050.8, 537.2], [1067.6, 528.1], [1090.0, 515.0]],
+   "bloom": [[0, 495]]
+  },
+  "1-2": {
+   "points": [[1090.0, 515.0], [1102.1, 499.9], [1111.4, 483.0], [1116.9, 464.9], [1116.8, 446.0], [1111.1, 428.1], [1101.0, 412.4], [1088.5, 399.1], [1074.8, 386.8], [1060.4, 375.1], [1045.3, 363.7], [1029.6, 352.6], [1013.3, 342.2], [996.8, 333.0], [980.0, 325.3], [962.6, 319.3], [944.5, 315.3], [925.5, 313.4], [906.2, 313.2], [887.0, 314.0], [872.0, 315.5]],
+   "bloom": [[8, 374]]
+  },
+  "2-3": {
+   "points": [[872.0, 315.5], [853.4, 318.4], [834.6, 322.2], [815.6, 327.0], [796.7, 332.7], [778.1, 339.4], [759.8, 347.1], [741.9, 355.5], [724.4, 364.4], [707.3, 373.3], [690.1, 381.7], [672.7, 389.8], [654.9, 397.7], [637.1, 405.5], [619.2, 413.2], [601.2, 420.4], [582.9, 426.9], [564.3, 432.5], [545.7, 437.1], [527.3, 440.6], [509.2, 443.3], [491.2, 445.6], [472.9, 447.5], [453.9, 448.9], [433.7, 449.7], [412.6, 450.0], [400.0, 450.0]],
+   "bloom": [[10, 496]]
+  },
+  "3-4": {
+   "points": [[400.0, 450.0], [421.7, 449.9], [442.0, 449.4], [461.0, 448.5], [479.2, 447.0], [497.2, 445.1], [515.2, 442.8], [533.1, 440.0], [550.9, 436.4], [568.5, 431.9], [582.5, 427.5]],
+   "bloom": []
+  },
+  "4-5": {
+   "points": [[582.5, 427.5], [599.6, 421.3], [616.5, 414.5], [633.3, 407.3], [650.0, 400.0], [666.7, 392.7], [683.4, 385.1], [700.3, 377.0], [717.3, 368.1], [734.7, 359.0], [752.4, 350.3], [770.6, 342.3], [789.1, 335.2], [807.9, 329.1], [826.8, 324.0], [845.5, 319.9], [863.9, 316.8], [882.2, 314.5], [900.7, 313.3], [919.9, 313.2], [939.4, 314.7], [958.7, 318.1], [977.5, 323.5]],
+   "bloom": []
+  }
+ },
+ "exitWalk": {
+  "points": [[977.5, 323.5], [959.6, 318.3], [941.0, 315.0], [921.8, 313.5], [902.7, 313.4], [884.2, 314.5], [865.9, 316.5], [847.5, 319.5], [828.7, 323.5], [809.7, 328.4], [790.8, 334.4], [772.2, 341.4], [754.0, 349.3], [736.3, 358.0], [719.0, 367.1], [701.9, 376.0], [684.7, 384.4], [667.2, 392.3], [649.4, 400.2], [631.6, 408.0], [613.5, 415.7], [594.9, 422.9], [576.1, 429.3], [557.5, 434.7], [539.2, 438.8], [521.2, 441.8], [503.2, 444.2], [485.2, 446.3], [466.9, 448.0], [448.0, 449.1], [428.1, 449.6], [407.9, 449.2], [388.5, 447.8], [369.9, 445.6], [351.4, 442.3], [332.5, 438.2], [313.7, 433.1], [295.4, 427.2], [277.7, 420.3], [260.8, 411.6], [245.3, 400.8], [232.1, 387.8], [221.8, 372.5], [214.9, 355.2], [212.1, 336.4], [213.8, 317.6], [220.2, 300.0], [231.2, 284.5], [245.8, 271.3], [262.6, 260.5], [280.4, 251.6], [298.6, 243.5], [316.7, 235.6], [334.6, 227.3], [352.1, 218.5], [369.0, 209.2], [385.0, 199.3], [400.1, 188.3], [414.2, 175.8], [427.0, 160.8], [441.0, 140.0]],
+  "bloom": [[613, 1157]]
+ }
+}

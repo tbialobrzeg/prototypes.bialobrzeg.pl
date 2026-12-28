@@ -1,0 +1,94 @@
+{
+ "about": "Mapa ogrodu „Fontanna hortensji” — ogród 3 krainy Letni Różany Ogród (5 poziomów, ogrod.html?garden=hydrangea-fountain). Obraz: assets/lands/garden-hydrangea-fountain.webp (2752×1536, z assets/generated/garden-hydrangea-fountain.png, pochodzenie w .json, prompt assets/prompts/garden-hydrangea-fountain.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: kuta furtka w murku na dole (entrance — start ogrodnika w progu), wyjście: kuta furta w murze w prawym górnym rogu (exit). Drogi: droga główna od furtki do rozwidlenia i dalej pod furtę wyjścia; odnoga bez wyjścia od rozwidlenia w lewo do wielkiej fontanny (dojście do miejsc 3 i 5). maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie); branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (tylko odcinki przechodzone pierwszy raz); exitThrough: kroki przez furtę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/summer/hydrangea-fountain/graph.json, plan.cjs; nakładka summer/hydrangea-fountain/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
+ "name": "Fontanna hortensji",
+ "size": [1376, 768],
+ "entrance": [690, 745],
+ "exit": [1200, 180],
+ "exitThrough": [[1210, 150], [1218, 120]],
+ "maxStopDistance": {
+  "px2K": 80,
+  "pxField": 40,
+  "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)",
+  "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."
+ },
+ "elements": [
+  {
+   "n": 1,
+   "name": "Błękitne hortensje przy murku",
+   "at": [300, 520],
+   "stop": [453.0, 543.0],
+   "branch": [705.7, 588.2],
+   "stopDistance2K": 61,
+   "fog": [[300, 522, 125, 78]]
+  },
+  {
+   "n": 2,
+   "name": "Kamienny wodotrysk w ścianie",
+   "at": [1180, 465],
+   "stop": [1013.5, 351],
+   "branch": [1013.5, 351],
+   "stopDistance2K": 61,
+   "fog": [[1180, 465, 148, 110]]
+  },
+  {
+   "n": 3,
+   "name": "Oczko z liliami tygrysimi",
+   "at": [532, 400],
+   "stop": [533, 279],
+   "branch": [533, 279],
+   "stopDistance2K": 66,
+   "fog": [[532, 400, 145, 88]]
+  },
+  {
+   "n": 4,
+   "name": "Ławka pod pergolą pnącej hortensji",
+   "at": [905, 178],
+   "stop": [841.5, 335],
+   "branch": [841.5, 335],
+   "stopDistance2K": 70,
+   "fog": [[905, 178, 150, 132]]
+  },
+  {
+   "n": 5,
+   "name": "Wielka trzypiętrowa fontanna z tęczą",
+   "at": [320, 190],
+   "stop": [463.5, 280],
+   "branch": [463.5, 280],
+   "stopDistance2K": 67,
+   "fog": [[322, 222, 130, 80], [322, 110, 58, 98], [170, 232, 100, 108], [490, 165, 70, 70]]
+  }
+ ],
+ "occluders": [
+  {"poly": [[1157, 76], [1176, 58], [1198, 38], [1199, 152], [1162, 170]], "feetAbove": 185},
+  {
+   "poly": [[1222, 70], [1236, 72], [1258, 104], [1262, 150], [1262, 214], [1226, 206], [1222, 150]],
+   "feetAbove": 185
+  }
+ ],
+ "walk": {
+  "0-1": {
+   "points": [[690, 745], [690.1, 724.3], [690.3, 704.6], [690.8, 685.5], [691.8, 666.8], [693.5, 648.4], [694.5, 629.8], [688.1, 609.9], [671.0, 597.0], [652.7, 591.1], [634.1, 586.5], [615.1, 581.8], [595.5, 576.8], [575.9, 572.0], [556.7, 567.6], [537.2, 563.0], [517.5, 558.3], [498.0, 553.5], [478.2, 548.8], [453.0, 543.0]],
+   "bloom": [[0, 382]]
+  },
+  "1-2": {
+   "points": [[453.0, 543.0], [473.0, 547.6], [492.7, 552.2], [512.3, 556.9], [532.0, 561.7], [551.9, 566.5], [571.3, 570.9], [590.6, 575.2], [609.6, 579.1], [629.1, 582.4], [649.0, 585.0], [669.4, 587.0], [688.8, 586.7], [705.9, 580.1], [720.7, 568.1], [734.9, 554.4], [749.7, 542.2], [764.9, 531.0], [780.0, 520.4], [795.0, 510.1], [810.1, 499.8], [825.1, 489.1], [839.7, 477.5], [853.6, 465.1], [866.6, 451.7], [878.6, 437.6], [889.5, 422.6], [899.3, 406.9], [909.1, 391.3], [921.6, 377.6], [937.6, 368.0], [956.1, 362.6], [975.2, 359.2], [994.4, 355.4], [1013.5, 351.0]],
+   "bloom": [[221, 654]]
+  },
+  "2-3": {
+   "points": [[1013.5, 351.0], [995.0, 355.2], [976.4, 358.8], [957.6, 361.7], [938.0, 362.5], [918.6, 360.5], [900.0, 355.7], [882.4, 349.6], [864.9, 343.3], [847.4, 337.0], [830.2, 330.4], [813.1, 323.5], [796.0, 316.6], [778.8, 310.2], [761.2, 304.6], [743.3, 299.7], [724.9, 295.1], [706.1, 290.8], [687.1, 287.1], [668.5, 284.2], [650.3, 282.0], [632.1, 280.5], [613.4, 279.6], [594.1, 279.3], [574.9, 279.2], [555.8, 279.1], [533.0, 279.0]],
+   "bloom": [[84, 494]]
+  },
+  "3-4": {
+   "points": [[533.0, 279.0], [553.3, 279.1], [572.9, 279.2], [592.2, 279.3], [611.5, 279.6], [630.3, 280.4], [648.7, 281.8], [666.8, 283.8], [685.3, 286.7], [704.2, 290.4], [723.1, 294.7], [741.6, 299.3], [759.6, 304.1], [777.3, 309.5], [794.6, 315.8], [811.7, 322.8], [829.4, 330.2], [841.5, 335.0]],
+   "bloom": []
+  },
+  "4-5": {
+   "points": [[841.5, 335.0], [822.6, 327.3], [804.9, 319.9], [787.7, 313.2], [770.3, 307.2], [752.5, 302.1], [734.3, 297.4], [715.7, 292.9], [696.7, 288.8], [677.9, 285.4], [659.5, 282.9], [641.4, 281.2], [622.9, 280.0], [603.9, 279.4], [584.5, 279.2], [565.1, 279.2], [545.5, 279.1], [525.7, 279.2], [506.1, 279.6], [486.7, 279.9], [463.5, 280.0]],
+   "bloom": [[326, 386]]
+  }
+ },
+ "exitWalk": {
+  "points": [[463.5, 280.0], [481.9, 280.1], [500.5, 279.8], [519.8, 279.3], [539.5, 279.1], [559.3, 279.1], [578.9, 279.2], [598.2, 279.3], [617.5, 279.7], [636.3, 280.7], [654.7, 282.3], [672.7, 284.6], [691.0, 287.7], [709.4, 291.5], [727.9, 295.8], [746.1, 300.4], [764.0, 305.3], [781.5, 310.9], [798.7, 317.5], [815.8, 324.5], [832.9, 331.4], [850.1, 338.0], [867.5, 344.4], [884.9, 350.9], [902.5, 357.2], [920.4, 361.6], [938.9, 362.9], [957.7, 361.7], [976.4, 358.8], [994.9, 354.8], [1013.1, 349.8], [1031.0, 343.8], [1048.4, 336.9], [1065.6, 329.0], [1082.4, 319.8], [1098.3, 308.9], [1112.1, 296.0], [1123.2, 281.0], [1131.9, 264.5], [1139.8, 247.7], [1148.9, 231.9], [1160.0, 217.5], [1172.8, 204.5], [1186.4, 192.2], [1200.0, 180.0]],
+  "bloom": [[574, 825]]
+ }
+}

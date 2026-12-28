@@ -1,0 +1,93 @@
+{
+ "about": "Mapa ogrodu „Ostrokrzewowy dziedziniec” — ogród 3 krainy Szronowy Ogród (5 poziomów, ogrod.html?garden=holly-court). Obraz: assets/lands/garden-holly-court.webp (2752×1536, z assets/generated/garden-holly-court.png, pochodzenie w .json, prompt assets/prompts/garden-holly-court.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniane drzwi z wieńcem w ceglanym murze na dole (entrance — start ogrodnika w drzwiach), wyjście: kuta brama z girlandami u góry (exit). Jedna piaszczysta droga w kształcie S na śniegu, bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po śniegu); branch — punkt drogi, z którego ogrodnik schodzi z drogi; fog — elipsy mgły ciasno nad samym miejscem. occluders: łuk drzwi wejścia rysowany nad ogrodnikiem, gdy jego stopy są wyżej niż feetAbove. walk / exitWalk: trasy przejść z bloom. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/winter/holly-court/graph.json (wtrace.cjs), plan.cjs; nakładka winter/holly-court/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
+ "name": "Ostrokrzewowy dziedziniec",
+ "size": [1376, 768],
+ "entrance": [704, 700],
+ "exit": [685, 135],
+ "exitThrough": [[686, 105], [687, 75]],
+ "maxStopDistance": {
+  "px2K": 80,
+  "pxField": 40,
+  "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)",
+  "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."
+ },
+ "elements": [
+  {
+   "n": 1,
+   "name": "Ostrokrzew z czerwonymi jagodami",
+   "at": [300, 500],
+   "stop": [500.0, 590.0],
+   "branch": [814.2, 558.4],
+   "stopDistance2K": 74,
+   "fog": [[300, 488, 125, 98], [446, 530, 30, 52]]
+  },
+  {
+   "n": 2,
+   "name": "Latarnia wśród gwiazd betlejemskich",
+   "at": [1135, 500],
+   "stop": [997.5, 476.5],
+   "branch": [997.5, 476.5],
+   "stopDistance2K": 61,
+   "fog": [[1130, 535, 105, 68], [1142, 420, 32, 88]]
+  },
+  {
+   "n": 3,
+   "name": "Sanki z gałązkami jodły",
+   "at": [608, 400],
+   "stop": [672, 324],
+   "branch": [672, 324],
+   "stopDistance2K": 44,
+   "fog": [[608, 400, 98, 68]]
+  },
+  {
+   "n": 4,
+   "name": "Furtka z jemiołą i wieńcem",
+   "at": [1037, 258],
+   "stop": [947, 386.5],
+   "branch": [947, 386.5],
+   "stopDistance2K": 60,
+   "fog": [[1037, 258, 75, 95]]
+  },
+  {
+   "n": 5,
+   "name": "Ogromna jodła w złotych światełkach",
+   "at": [278, 190],
+   "stop": [446.0, 229.0],
+   "branch": [563, 250.5],
+   "stopDistance2K": 61,
+   "fog": [[278, 190, 140, 170]]
+  }
+ ],
+ "occluders": [
+  {
+   "poly": [[562, 640], [566, 598], [600, 575], [650, 548], [690, 538], [740, 543], [790, 568], [812, 598], [814, 640], [762, 640], [760, 605], [735, 582], [690, 572], [645, 582], [617, 605], [615, 640]],
+   "feetAbove": 668
+  }
+ ],
+ "walk": {
+  "0-1": {
+   "points": [[704, 700], [696.3, 684.0], [696.2, 664.4], [697.3, 644.8], [699.2, 625.4], [704.7, 607.4], [715.0, 591.3], [727.9, 577.0], [742.0, 565.2], [762.1, 559.0], [780.2, 558.8], [794.1, 547.0], [784.0, 530.9], [767.2, 521.2], [748.6, 515.7], [728.5, 513.8], [708.1, 513.2], [688.2, 513.2], [669.2, 513.9], [650.1, 515.6], [631.3, 518.1], [612.1, 521.4], [592.9, 525.7], [573.5, 530.8], [555.7, 538.5], [539.7, 549.0], [524.9, 561.1], [511.4, 574.2], [500.0, 590.0]],
+   "bloom": [[0, 540]]
+  },
+  "1-2": {
+   "points": [[500.0, 590.0], [511.4, 574.2], [524.9, 561.1], [539.7, 549.0], [555.7, 538.5], [573.5, 530.8], [592.9, 525.7], [612.1, 521.4], [631.3, 518.1], [650.1, 515.6], [669.2, 513.9], [688.2, 513.2], [708.1, 513.2], [727.8, 513.7], [747.0, 515.3], [765.0, 520.2], [782.1, 529.1], [798.9, 540.0], [816.4, 547.6], [834.3, 549.4], [852.2, 546.6], [870.1, 542.7], [888.0, 538.6], [905.4, 533.1], [922.1, 525.6], [938.3, 516.8], [954.7, 507.4], [971.5, 497.0], [988.1, 485.1], [997.5, 476.5]],
+   "bloom": [[331, 548]]
+  },
+  "2-3": {
+   "points": [[997.5, 476.5], [1003.7, 459.1], [1004.5, 440.5], [1000.4, 422.0], [991.6, 405.3], [977.9, 393.2], [960.3, 387.5], [941.3, 386.5], [922.3, 386.2], [903.5, 384.4], [885.1, 381.0], [867.0, 376.7], [848.9, 371.8], [830.7, 366.9], [812.5, 362.0], [794.5, 357.4], [776.6, 352.9], [758.6, 348.5], [740.4, 343.8], [722.0, 338.8], [703.3, 333.5], [684.2, 327.9], [672.0, 324.0]],
+   "bloom": [[6, 408]]
+  },
+  "3-4": {
+   "points": [[672.0, 324.0], [690.5, 329.7], [708.9, 335.2], [727.3, 340.4], [745.4, 345.2], [763.4, 349.7], [781.3, 354.1], [799.3, 358.6], [817.4, 363.4], [835.6, 368.3], [853.7, 373.2], [871.8, 378.0], [890.1, 382.1], [908.8, 385.1], [927.9, 386.6], [947.0, 386.5]],
+   "bloom": []
+  },
+  "4-5": {
+   "points": [[947.0, 386.5], [927.9, 386.6], [908.8, 385.1], [890.1, 382.1], [871.8, 378.0], [853.7, 373.2], [835.6, 368.3], [817.4, 363.4], [799.3, 358.6], [781.3, 354.1], [763.4, 349.7], [745.4, 345.2], [727.3, 340.4], [708.9, 335.1], [690.6, 329.3], [672.4, 322.4], [654.8, 314.2], [638.3, 304.5], [623.0, 293.7], [608.2, 282.6], [593.2, 271.8], [577.4, 262.1], [560.2, 255.6], [541.7, 251.9], [523.2, 248.5], [505.2, 242.9], [487.3, 236.7], [468.9, 232.0], [446.0, 229.0]],
+   "bloom": [[293, 532]]
+  }
+ },
+ "exitWalk": {
+  "points": [[446.0, 229.0], [464.7, 230.9], [482.6, 235.2], [500.1, 241.1], [517.7, 247.0], [536.0, 250.5], [557.1, 246.9], [573.7, 238.3], [590.3, 228.9], [608.0, 220.8], [623.8, 211.0], [636.0, 193.5], [641.7, 175.9], [647.9, 158.9], [662.6, 143.9], [685.0, 135.0]],
+  "bloom": [[116, 293]]
+ }
+}

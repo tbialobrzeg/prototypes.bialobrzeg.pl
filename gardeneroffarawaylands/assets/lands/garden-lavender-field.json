@@ -1,0 +1,89 @@
+{
+ "about": "Mapa ogrodu „Lawendowe pole” — ogród 2 krainy Letni Różany Ogród (5 poziomów, ogrod.html?garden=lavender-field). Obraz: assets/lands/garden-lavender-field.webp (2752×1536, z assets/generated/garden-lavender-field.png, pochodzenie w .json, prompt assets/prompts/garden-lavender-field.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniana furtka w kamiennym murku na dole (entrance — start ogrodnika w progu), wyjście: drewniana furtka w murze u góry (exit). Jedna droga w kształcie S bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie); branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (tylko odcinki przechodzone pierwszy raz); exitThrough: kroki przez furtkę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/summer/lavender-field/graph.json, plan.cjs; nakładka summer/lavender-field/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 2, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
+ "name": "Lawendowe pole",
+ "size": [1376, 768],
+ "entrance": [695, 745],
+ "exit": [688, 75],
+ "exitThrough": [[688, 45], [689, 15]],
+ "maxStopDistance": {
+  "px2K": 80,
+  "pxField": 40,
+  "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)",
+  "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."
+ },
+ "elements": [
+  {
+   "n": 1,
+   "name": "Rzędy lawendy ze słomianym ulem",
+   "at": [1110, 535],
+   "stop": [834, 525.5],
+   "branch": [834, 525.5],
+   "stopDistance2K": 29,
+   "fog": [[1110, 535, 262, 118]]
+  },
+  {
+   "n": 2,
+   "name": "Pasieka wśród lawendy",
+   "at": [250, 500],
+   "stop": [438.0, 413.0],
+   "branch": [462.5, 341.5],
+   "stopDistance2K": 61,
+   "fog": [[250, 500, 200, 122]]
+  },
+  {
+   "n": 3,
+   "name": "Wózek pełen pęczków lawendy",
+   "at": [805, 298],
+   "stop": [765, 402.5],
+   "branch": [765, 402.5],
+   "stopDistance2K": 58,
+   "fog": [[805, 298, 108, 80]]
+  },
+  {
+   "n": 4,
+   "name": "Słoneczniki przy płotku",
+   "at": [170, 210],
+   "stop": [387, 269.5],
+   "branch": [387, 269.5],
+   "stopDistance2K": 61,
+   "fog": [[170, 210, 185, 130]]
+  },
+  {
+   "n": 5,
+   "name": "Lawendowe wzgórze z zegarem słonecznym",
+   "at": [1118, 240],
+   "stop": [893.0, 180.0],
+   "branch": [681, 132],
+   "stopDistance2K": 60,
+   "fog": [[1118, 240, 215, 125]],
+   "phoneWide": 0.9
+  }
+ ],
+ "occluders": [],
+ "walk": {
+  "0-1": {
+   "points": [[695, 745], [696.6, 725.2], [696.8, 704.7], [696.2, 683.9], [696.0, 663.7], [697.4, 643.8], [701.1, 624.4], [709.1, 607.8], [725.6, 595.3], [743.0, 588.7], [759.9, 581.1], [775.2, 570.8], [789.4, 559.2], [803.7, 547.6], [818.6, 536.4], [834.0, 525.5]],
+   "bloom": [[0, 290]]
+  },
+  "1-2": {
+   "points": [[834.0, 525.5], [843.0, 509.0], [848.8, 491.8], [850.5, 473.8], [847.2, 455.8], [838.4, 439.6], [824.9, 426.7], [808.5, 417.3], [790.7, 410.4], [772.3, 404.9], [753.7, 400.0], [735.2, 395.7], [716.8, 392.0], [698.5, 388.8], [680.3, 385.6], [661.9, 382.4], [643.1, 379.0], [624.0, 375.5], [604.7, 372.0], [585.8, 368.6], [567.2, 365.7], [548.7, 363.1], [530.4, 360.3], [512.2, 356.7], [493.6, 351.9], [475.2, 349.2], [457.7, 356.1], [448.6, 374.3], [444.2, 392.3], [438.0, 413.0]],
+   "bloom": [[8, 549]]
+  },
+  "2-3": {
+   "points": [[438.0, 413.0], [443.3, 395.2], [447.7, 377.5], [455.9, 358.3], [472.4, 349.5], [494.1, 352.0], [512.2, 356.7], [530.4, 360.4], [548.7, 363.1], [567.2, 365.7], [585.8, 368.6], [604.8, 372.0], [624.0, 375.5], [643.2, 379.0], [661.9, 382.4], [680.3, 385.6], [698.5, 388.8], [716.8, 392.0], [735.2, 395.7], [753.8, 399.8], [765.0, 402.5]],
+   "bloom": []
+  },
+  "3-4": {
+   "points": [[765.0, 402.5], [746.3, 398.1], [727.8, 394.1], [709.4, 390.7], [691.2, 387.5], [672.8, 384.3], [653.9, 381.0], [634.4, 377.4], [614.7, 373.8], [595.5, 370.3], [576.8, 367.1], [558.3, 364.4], [539.3, 361.7], [520.1, 358.3], [501.1, 353.7], [482.8, 347.9], [465.5, 341.3], [448.8, 333.7], [432.9, 324.9], [417.8, 314.6], [404.5, 302.2], [393.9, 287.2], [387.0, 269.5]],
+   "bloom": [[304, 417]]
+  },
+  "4-5": {
+   "points": [[387.0, 269.5], [403.1, 259.3], [419.9, 250.6], [437.3, 243.6], [455.0, 237.9], [472.7, 233.4], [490.5, 229.5], [508.3, 225.7], [526.2, 221.7], [544.1, 217.6], [562.0, 213.4], [579.9, 209.0], [597.7, 204.1], [615.1, 198.3], [631.9, 190.7], [647.3, 180.4], [660.5, 167.4], [673.2, 154.0], [690.9, 147.4], [712.0, 152.5], [730.9, 158.7], [750.2, 163.0], [769.6, 165.8], [788.7, 167.5], [807.7, 168.6], [827.1, 170.0], [846.2, 171.8], [865.1, 174.5], [893.0, 180.0]],
+   "bloom": [[10, 539]]
+  }
+ },
+ "exitWalk": {
+  "points": [[893.0, 180.0], [873.5, 175.9], [854.8, 172.9], [836.0, 170.6], [816.7, 169.2], [797.6, 168.1], [778.8, 166.9], [759.7, 164.5], [740.1, 161.0], [720.9, 155.6], [703.8, 146.8], [690.5, 130.4], [686.6, 109.4], [687.3, 90.5], [688.0, 75.0]],
+  "bloom": [[203, 270]]
+ }
+}

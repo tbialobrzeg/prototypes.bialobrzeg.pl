@@ -1,0 +1,1476 @@
+{
+  "schema_version": 3,
+  "revision_id": "r25",
+  "id_migrations": [
+    {
+      "from": "element.journey.rating-1",
+      "to": "element.journey.done-1"
+    },
+    {
+      "from": "element.journey.rating-2",
+      "to": "element.journey.done-2"
+    },
+    {
+      "from": "element.journey.rating-3",
+      "to": "element.journey.done-3"
+    },
+    {
+      "from": "element.journey.rating-4",
+      "to": "element.journey.done-4"
+    },
+    {
+      "from": "element.journey.rating-5",
+      "to": "element.journey.done-5"
+    },
+    {
+      "from": "element.journey.rating-6",
+      "to": "element.journey.done-6"
+    },
+    {
+      "from": "element.journey.rating-7",
+      "to": "element.journey.done-7"
+    },
+    {
+      "from": "element.journey.rating-8",
+      "to": "element.journey.done-8"
+    },
+    {
+      "from": "element.journey.rating-9",
+      "to": "element.journey.done-9"
+    },
+    {
+      "from": "element.journey.rating-10",
+      "to": "element.journey.done-10"
+    },
+    {
+      "from": "game.level-win-drops",
+      "to": "game.level-win"
+    },
+    {
+      "from": "element.home.new-game",
+      "to": "element.home.random-garden"
+    },
+    {
+      "from": "element.home.continue",
+      "to": "element.home.random-garden"
+    },
+    {
+      "from": "interaction.home.new-game",
+      "to": "interaction.home.random-garden"
+    },
+    {
+      "from": "interaction.home.continue",
+      "to": "interaction.home.random-garden"
+    },
+    {
+      "from": "element.game.level-win.garden",
+      "to": "element.game.level-win.subtitle"
+    },
+    {
+      "from": "game.over-classic-near-level",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "journey.level-map-card",
+      "to": "journey.level-map"
+    },
+    {
+      "from": "journey.level-map-card-saved",
+      "to": "journey.level-map"
+    },
+    {
+      "from": "journey.level-map-locked",
+      "to": "journey.level-map"
+    },
+    {
+      "from": "element.game.level-fail.map",
+      "to": "element.game.level-fail.home"
+    },
+    {
+      "from": "interaction.game.level-fail.map",
+      "to": "interaction.game.level-fail.home"
+    },
+    {
+      "from": "element.game.level-goal-card.next",
+      "to": "element.game.level-goal-card.start"
+    },
+    {
+      "from": "game.classic-start",
+      "to": "game.random-start"
+    },
+    {
+      "from": "game.classic-start-drops",
+      "to": "game.watering-flower"
+    },
+    {
+      "from": "game.classic-resumed",
+      "to": "game.random-resumed"
+    },
+    {
+      "from": "game.daily-start",
+      "to": "game.random-start"
+    },
+    {
+      "from": "game.over-classic",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.over-daily",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.over-daily-new-record",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.over-daily-tied",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.over-daily-new-day",
+      "to": "game.random-fail-no-room"
+    },
+    {
+      "from": "game.no-moves-classic",
+      "to": "game.random-no-moves"
+    },
+    {
+      "from": "game.no-moves-daily",
+      "to": "game.random-no-moves"
+    },
+    {
+      "from": "game.pause-daily",
+      "to": "home.restart-random"
+    },
+    {
+      "from": "game.move-card-record",
+      "to": "game.praise-great"
+    },
+    {
+      "from": "home.daily-in-progress",
+      "to": "home.random-resume"
+    },
+    {
+      "from": "game.classic-start.en",
+      "to": "game.random-start.en"
+    },
+    {
+      "from": "game.over-classic.en",
+      "to": "game.random-fail-no-room.en"
+    },
+    {
+      "from": "game.over-daily.en",
+      "to": "game.random-fail-no-room.en"
+    },
+    {
+      "from": "game.over-daily-new-record.en",
+      "to": "game.random-fail-no-room.en"
+    },
+    {
+      "from": "game.no-moves-classic.en",
+      "to": "game.random-no-moves.en"
+    },
+    {
+      "from": "element.home.free-garden",
+      "to": "element.home.random-garden"
+    },
+    {
+      "from": "interaction.home.free-garden",
+      "to": "interaction.home.random-garden"
+    },
+    {
+      "from": "element.home.daily",
+      "to": "element.home.random-garden"
+    },
+    {
+      "from": "interaction.home.daily",
+      "to": "interaction.home.random-garden"
+    },
+    {
+      "from": "element.journey.end.free",
+      "to": "element.journey.end.random-garden"
+    },
+    {
+      "from": "interaction.journey.end.free",
+      "to": "interaction.journey.end.random-garden"
+    },
+    {
+      "from": "element.journey.coming-soon.free",
+      "to": "element.journey.coming-soon.random-garden"
+    },
+    {
+      "from": "interaction.journey.coming-soon.free",
+      "to": "interaction.journey.coming-soon.random-garden"
+    },
+    {
+      "from": "element.game.over",
+      "to": "element.game.level-fail"
+    },
+    {
+      "from": "element.game.over.play-again",
+      "to": "element.game.level-fail.again"
+    },
+    {
+      "from": "interaction.game.over.play-again",
+      "to": "interaction.game.level-fail.again"
+    },
+    {
+      "from": "element.game.over.to-home",
+      "to": "element.game.level-fail.home"
+    },
+    {
+      "from": "interaction.game.over.to-home",
+      "to": "interaction.game.level-fail.home"
+    },
+    {
+      "from": "home.journey-level-7",
+      "to": "home.levels-progress"
+    },
+    {
+      "from": "home.journey-level-21",
+      "to": "home.levels-complete"
+    },
+    {
+      "from": "home.journey-level-68",
+      "to": "home.levels-complete"
+    },
+    {
+      "from": "element.home.journey-map",
+      "to": "element.home.map"
+    },
+    {
+      "from": "interaction.home.journey-map",
+      "to": "interaction.home.map"
+    },
+    {
+      "from": "game.pause",
+      "to": "home.restart-random"
+    },
+    {
+      "from": "game.pause.en",
+      "to": "home.restart-random.en"
+    },
+    {
+      "from": "game.pause-disabled",
+      "to": "game.praise-great"
+    },
+    {
+      "from": "game.level-36-pause",
+      "to": "home.restart-level"
+    },
+    {
+      "from": "game.level-36-pause.en",
+      "to": "home.restart-level.en"
+    },
+    {
+      "from": "game.level-pause",
+      "to": "home.restart-level"
+    },
+    {
+      "from": "game.random-pause",
+      "to": "home.restart-random"
+    },
+    {
+      "from": "game.random-pause.en",
+      "to": "home.restart-random.en"
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "mac-wide",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "target_id": "iphone-standard",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "target_id": "iphone-se",
+      "width": 375,
+      "height": 667
+    },
+    {
+      "target_id": "android-standard",
+      "width": 412,
+      "height": 915
+    },
+    {
+      "target_id": "mobile-compact",
+      "width": 360,
+      "height": 800
+    },
+    {
+      "target_id": "mobile-large",
+      "width": 440,
+      "height": 956
+    },
+    {
+      "target_id": "tablet-narrow",
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "target_id": "phone-landscape",
+      "width": 852,
+      "height": 393
+    },
+    {
+      "target_id": "phone-short",
+      "width": 375,
+      "height": 548
+    },
+    {
+      "target_id": "phone-landscape-short",
+      "width": 852,
+      "height": 340
+    },
+    {
+      "target_id": "mac-laptop",
+      "width": 1440,
+      "height": 800
+    },
+    {
+      "target_id": "mac-low",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "target_id": "phone-small",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "target_id": "phone-landscape-small",
+      "width": 667,
+      "height": 375
+    }
+  ],
+  "states": [
+    {
+      "state_id": "home.first-run",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.first-run.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.explanation",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.explanation.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.explanation-objects",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.explanation-objects.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.restart-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.restart-level.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.restart-random",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.restart-random.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.explanation-help",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.explanation-help.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.with-records",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.resume-available",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.random-resume",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.read-error",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.game-code-failed",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.random-resumed",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-entry",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.journey-level-4",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.journey-level-7",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.journey-level-21",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.journey-level-24",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.journey-level-48",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.journey-level-68",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.journey-level-35",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.journey-level-35.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.journey-level-75",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.watering-can-1",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.watering-can-3",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.watering-can-aiming",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-spread",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-spread-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-ring",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-ring-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-swirl",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-swirl-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-fall",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-fall-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-26",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-26-bees",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-27-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-13-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-19-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-38-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-bees",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-bees-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-27-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-13-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-19-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-38-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-bees.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-bees-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-harvest",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-harvest-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-hedgehog",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-hedgehog-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-rake",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-rake-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-slide",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-slide-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-spread.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-spread-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-ring.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-ring-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-swirl.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-swirl-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-fall.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-fall-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-harvest.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-harvest-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-hedgehog.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-hedgehog-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-rake.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-rake-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-slide.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-slide-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.can-tutorial",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.can-tutorial.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.dragging-fits",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.dragging-line-preview",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.line-clear",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.color-bonus",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.combo",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.save-error",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.crash",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-fail-no-room",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-fail-no-room.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.music-muted",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.all-muted",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-no-moves",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-no-moves.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.no-fit-with-cans",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.no-fit-with-cans.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.save-error-no-fit-with-cans",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.save-error-no-fit-with-cans.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-up",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-transition",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.garden-end",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.land-change",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-5",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-6",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-up-praise",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.empty-garden",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.combo-color",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.music-muted",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.praise-great",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.praise-wonderful",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.praise-amazing",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.praise-paradise",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.flower-bed",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.empty-garden-level-up",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.watering-bud",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.watering-flower",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.queue-points",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.queue-drops",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.queue-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.move-card-longest",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.full-watering",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.full-watering.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.full-watering-max",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.dragging-under-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.levels-progress",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.levels-complete",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "journey.level-map-garden-1",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map-complete",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.end",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.end.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-1",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-2",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-3",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-4",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-7",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-8",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-9",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-10",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-13",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-17",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-42",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-52",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-7-resumed",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-goal-card-novelty",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-goal-card-colors",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-progress",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-greened",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-greened-wide",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-grass-b",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-grass-c",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-bag-low",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-bag-tick",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-stone-cracked",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-goal-done",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-seed-bloom",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-seed-bloom-end",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-win",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-win.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-win-1",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-win-4",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-step-bag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-fail-almost",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-fail-almost.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-fail-can",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-fail-bag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-fail-space",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-green-replay",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-praise",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-5-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-21-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-22-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-26-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-28-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-31-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-36-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-41-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-46-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-51-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-56-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11-swirl",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-11-swirl-col",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-16-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-16",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-16-fall",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-21",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-21-spread",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-31",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-31-ring",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-36",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-36-two",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-41",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-41-harvest",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-46",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-46-row-3",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-46-hedgehog",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-51",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-51-rake",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-56",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-56-two",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61-slide",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map-garden-3",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map-garden-done",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map-garden-4",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-5-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-11-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-21-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-22-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-26-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-28-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-31-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-36-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-41-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-46-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-51-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-56-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-61-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-71-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-16-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-61-stay-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-61-stay",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66-globe",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-bullfinch",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-71-wait",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76-sunray",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-76-light",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-79-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-79",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-79-drag",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-79-two",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-80-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-80-win",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-globe",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-globe-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-bullfinch",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-bullfinch-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-sunray",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-sunray-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.journey-complete",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-66-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-76-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-79-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-80-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-globe.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-globe-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-bullfinch.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-bullfinch-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-sunray.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-sunray-start.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.journey-complete.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.random-rule",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-win",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-win.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.random-fail",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.random-fail.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "home.random-progress",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-road",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-gate-spring",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-gate-summer",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-gate-summer.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "journey.ride-gate-autumn",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.ride-gate-winter",
+      "fixture_id": "default"
+    }
+  ]
+}

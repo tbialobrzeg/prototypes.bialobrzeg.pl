@@ -1,0 +1,89 @@
+{
+ "about": "Mapa ogrodu „Polana przebiśniegów” — ogród 1 krainy Szronowy Ogród (5 poziomów, ogrod.html?garden=snowdrop-glade). Obraz: assets/lands/garden-snowdrop-glade.webp (2752×1536, z assets/generated/garden-snowdrop-glade.png, pochodzenie w .json, prompt assets/prompts/garden-snowdrop-glade.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniana furtka w żywopłocie na dole (entrance — start ogrodnika w progu), wyjście: otwarta brama między kamiennymi słupkami u góry (exit). Jedna piaszczysta droga w kształcie S na śniegu, bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie); branch — punkt drogi, z którego ogrodnik schodzi z drogi; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz). Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/winter/snowdrop-glade/graph.json (środek drogi z koloru piasku w HSV, wtrace.cjs), plan.cjs; nakładka winter/snowdrop-glade/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 3, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
+ "name": "Polana przebiśniegów",
+ "size": [1376, 768],
+ "entrance": [705, 665],
+ "exit": [735, 95],
+ "exitThrough": [[738, 65], [740, 40]],
+ "maxStopDistance": {
+  "px2K": 80,
+  "pxField": 40,
+  "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)",
+  "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."
+ },
+ "elements": [
+  {
+   "n": 1,
+   "name": "Przebiśniegi pod brzózką",
+   "at": [300, 590],
+   "stop": [540.0, 630.0],
+   "branch": [732.7, 630.6],
+   "stopDistance2K": 61,
+   "fog": [[110, 610, 115, 62], [385, 615, 125, 55], [228, 455, 88, 115]]
+  },
+  {
+   "n": 2,
+   "name": "Krokusy wokół ośnieżonego głazu",
+   "at": [1150, 590],
+   "stop": [916, 510],
+   "branch": [916, 510],
+   "stopDistance2K": 61,
+   "fog": [[1150, 595, 215, 80]],
+   "phoneWide": 1
+  },
+  {
+   "n": 3,
+   "name": "Karmnik przy jarzębinie z gilami",
+   "at": [572, 395],
+   "stop": [647.0, 358.0],
+   "branch": [703.5, 270.5],
+   "stopDistance2K": 60,
+   "fog": [[572, 395, 48, 88]]
+  },
+  {
+   "n": 4,
+   "name": "Zamarznięty strumyk z soplami i ciemiernikami",
+   "at": [1160, 330],
+   "stop": [959, 386.5],
+   "branch": [959, 386.5],
+   "stopDistance2K": 56,
+   "fog": [[1160, 320, 215, 85], [970, 300, 55, 50], [1240, 410, 55, 45]]
+  },
+  {
+   "n": 5,
+   "name": "Krąg oszronionych brzóz nad świecącą polaną przebiśniegów",
+   "at": [340, 170],
+   "stop": [568.0, 179.0],
+   "branch": [654.5, 183],
+   "stopDistance2K": 60,
+   "fog": [[340, 170, 200, 135]]
+  }
+ ],
+ "occluders": [],
+ "walk": {
+  "0-1": {
+   "points": [[705, 665], [715.5, 646.5], [711.2, 627.9], [692.0, 623.1], [673.3, 622.2], [653.9, 621.2], [634.4, 620.2], [615.0, 619.6], [595.4, 620.1], [576.0, 622.1], [557.4, 625.5], [540.0, 630.0]],
+   "bloom": [[0, 213]]
+  },
+  "1-2": {
+   "points": [[540.0, 630.0], [558.1, 625.4], [576.7, 622.0], [596.0, 620.1], [615.6, 619.6], [634.9, 620.2], [653.7, 621.2], [672.4, 622.2], [690.7, 622.8], [709.7, 623.1], [728.6, 621.9], [747.2, 616.8], [764.7, 608.5], [781.5, 599.2], [797.4, 590.2], [813.1, 580.8], [828.4, 570.9], [843.7, 560.9], [859.0, 550.7], [874.6, 540.3], [890.2, 529.3], [906.0, 517.6], [916.0, 510.0]],
+   "bloom": [[181, 409]]
+  },
+  "2-3": {
+   "points": [[916.0, 510.0], [930.0, 498.1], [943.3, 485.3], [955.8, 471.7], [967.0, 457.1], [975.2, 440.4], [977.1, 421.7], [971.1, 403.9], [958.8, 389.8], [943.7, 379.1], [927.7, 369.7], [911.2, 360.3], [894.4, 351.2], [877.4, 342.7], [860.3, 334.9], [843.3, 327.7], [826.2, 320.9], [808.8, 314.4], [791.0, 308.3], [773.0, 302.2], [755.3, 295.5], [737.9, 288.1], [720.5, 280.7], [699.7, 277.5], [681.3, 285.5], [667.5, 302.0], [659.3, 318.5], [653.0, 336.2], [647.0, 358.0]],
+   "bloom": [[10, 534]]
+  },
+  "3-4": {
+   "points": [[647.0, 358.0], [652.0, 339.4], [658.1, 321.4], [666.1, 304.4], [676.8, 289.5], [694.2, 278.5], [714.9, 279.1], [732.7, 285.7], [750.3, 293.4], [768.0, 300.4], [785.8, 306.7], [803.7, 312.9], [821.3, 319.3], [838.6, 326.0], [855.6, 333.1], [872.6, 340.5], [889.6, 348.7], [906.5, 357.6], [923.4, 367.1], [940.9, 376.8], [959.0, 386.5]],
+   "bloom": []
+  },
+  "4-5": {
+   "points": [[959.0, 386.5], [940.7, 376.8], [923.4, 367.1], [906.4, 357.6], [889.6, 348.7], [872.6, 340.5], [855.6, 333.0], [838.6, 326.0], [821.3, 319.3], [803.7, 312.9], [785.8, 306.7], [768.0, 300.4], [750.3, 293.4], [732.7, 285.3], [715.1, 275.6], [698.5, 263.8], [684.1, 249.7], [672.4, 233.2], [663.5, 215.6], [650.8, 198.6], [632.4, 191.7], [614.2, 190.0], [595.4, 186.9], [568.0, 179.0]],
+   "bloom": [[279, 456]]
+  }
+ },
+ "exitWalk": {
+  "points": [[568.0, 179.0], [586.0, 184.6], [604.2, 188.8], [622.6, 190.3], [640.5, 187.0], [657.2, 179.3], [673.1, 169.3], [688.9, 159.1], [704.1, 147.3], [716.6, 132.3], [726.6, 114.2], [735.0, 95.0]],
+  "bloom": [[76, 211]]
+ }
+}

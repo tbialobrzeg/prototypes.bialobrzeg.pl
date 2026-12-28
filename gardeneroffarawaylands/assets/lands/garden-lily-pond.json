@@ -1,0 +1,88 @@
+{
+ "about": "Mapa ogrodu „Staw z liliami” — ogród 3 krainy Wiosenna Łąka (5 poziomów, ogrod.html?garden=lily-pond). Obraz: assets/lands/garden-lily-pond.webp (2752×1536, z assets/generated/garden-lily-pond-v3.png, pochodzenie w .json, prompt assets/prompts/garden-lily-pond-v3.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: furtka w wiklinowym płocie na dole (entrance — start ogrodnika w progu), wyjście: drewniana brama między kamiennymi słupkami u góry (exit). Droga z piasku w kształcie S bez odnóg. Odstępstwo mapy: wysepka z irysami (2) i pływająca wyspa (5) leżą w wodzie; do obu prowadzą dojścia po trawie wzdłuż brzegu (graf: irisShore, islandShore). Wyspa 5: postój na brzegu nad nią, ok. 74 px 2K od mgły. Wysepka 2: najbliższy ląd (brzeg pod kaczeńcami młynka) leży ok. 160 px 2K od mgły, więc postój przekracza 80 px 2K; postój ręcznie na brzegu (stops-fix.py), bo reguła plan.cjs postawiłaby ogrodnika w wodzie. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój; branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/spring/lily-pond/graph.json, plan.cjs; nakładka spring/lily-pond/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 2, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
+ "name": "Staw z liliami",
+ "size": [1376, 768],
+ "entrance": [702, 745],
+ "exit": [702, 100],
+ "exitThrough": [[701, 60], [700, 22]],
+ "maxStopDistance": {
+  "px2K": 80,
+  "pxField": 40,
+  "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)",
+  "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."
+ },
+ "elements": [
+  {
+   "n": 1,
+   "name": "Lilie wodne przy brzegu",
+   "at": [190, 590],
+   "stop": [392.0, 530.0],
+   "branch": [547.6, 500.4],
+   "stopDistance2K": 61,
+   "fog": [[190, 590, 190, 100]]
+  },
+  {
+   "n": 2,
+   "name": "Wysepka z irysami",
+   "at": [1133, 525],
+   "stop": [960.0, 398.0],
+   "branch": [815, 343],
+   "stopDistance2K": 159,
+   "fog": [[1133, 525, 125, 100]]
+  },
+  {
+   "n": 3,
+   "name": "Zatoczka kwitnących lotosów",
+   "at": [570, 288],
+   "stop": [724.5, 393],
+   "branch": [724.5, 393],
+   "stopDistance2K": 61,
+   "fog": [[570, 288, 138, 88]]
+  },
+  {
+   "n": 4,
+   "name": "Młynek wodny wśród kaczeńców",
+   "at": [1015, 215],
+   "stop": [828, 260],
+   "branch": [828, 260],
+   "stopDistance2K": 60,
+   "fog": [[1015, 215, 95, 102], [955, 325, 85, 48], [900, 228, 30, 35]]
+  },
+  {
+   "n": 5,
+   "name": "Pływająca wyspa kwiatów z żabką na liściu",
+   "at": [215, 230],
+   "stop": [320.0, 91.0],
+   "branch": [702, 128],
+   "stopDistance2K": 79,
+   "fog": [[225, 222, 128, 102], [80, 308, 45, 28]]
+  }
+ ],
+ "occluders": [],
+ "walk": {
+  "0-1": {
+   "points": [[702, 745], [702.5, 726.9], [701.7, 708.8], [699.7, 689.9], [697.1, 670.9], [691.3, 653.4], [677.2, 637.1], [661.3, 625.9], [645.3, 614.5], [630.2, 602.0], [615.5, 589.0], [601.4, 575.8], [587.9, 562.1], [574.9, 547.4], [563.2, 531.7], [551.9, 516.2], [535.2, 502.8], [517.6, 497.8], [498.1, 496.9], [478.5, 498.2], [459.5, 501.1], [441.2, 505.3], [423.2, 511.5], [405.4, 520.4], [392.0, 530.0]],
+   "bloom": [[0, 462]]
+  },
+  "1-2": {
+   "points": [[392.0, 530.0], [406.7, 519.2], [423.2, 511.2], [440.9, 505.5], [459.3, 501.2], [478.3, 498.2], [497.7, 496.9], [516.9, 496.9], [537.1, 491.5], [552.4, 476.0], [563.8, 460.5], [577.2, 448.2], [593.1, 439.0], [610.4, 431.8], [628.3, 425.6], [646.0, 419.8], [663.4, 414.0], [680.8, 408.1], [698.3, 402.1], [716.5, 395.7], [735.1, 388.6], [753.6, 380.6], [771.2, 371.8], [787.8, 362.4], [807.4, 355.0], [827.0, 359.0], [843.2, 369.0], [859.6, 378.5], [876.8, 386.0], [894.9, 391.2], [913.6, 394.5], [932.8, 396.3], [960.0, 398.0]],
+   "bloom": [[149, 622]]
+  },
+  "2-3": {
+   "points": [[960.0, 398.0], [940.8, 397.0], [921.5, 395.5], [902.7, 392.8], [884.5, 388.5], [867.2, 382.1], [850.7, 373.6], [835.0, 363.3], [818.4, 356.2], [797.4, 358.4], [779.2, 367.5], [761.4, 377.3], [743.2, 385.6], [724.5, 393.0]],
+   "bloom": []
+  },
+  "3-4": {
+   "points": [[724.5, 393.0], [742.0, 386.0], [759.4, 377.9], [776.3, 368.6], [791.7, 357.4], [804.9, 344.0], [815.4, 328.4], [822.8, 311.0], [826.8, 292.2], [828.4, 272.6], [828.0, 260.0]],
+   "bloom": [[91, 184]]
+  },
+  "4-5": {
+   "points": [[828.0, 260.0], [815.5, 245.7], [801.4, 232.2], [786.2, 220.1], [770.7, 208.9], [755.2, 197.3], [740.4, 184.8], [726.9, 171.1], [714.7, 155.7], [701.5, 141.7], [685.3, 133.1], [666.1, 130.4], [646.5, 130.2], [627.1, 129.8], [607.9, 128.8], [588.0, 126.8], [567.9, 123.8], [547.4, 120.5], [526.9, 117.2], [506.1, 113.9], [485.0, 110.8], [464.4, 108.1], [444.6, 105.2], [425.3, 102.1], [406.0, 99.1], [386.4, 97.0], [367.4, 95.4], [348.3, 93.7], [320.0, 91.0]],
+   "bloom": [[6, 560]]
+  }
+ },
+ "exitWalk": {
+  "points": [[320.0, 91.0], [338.8, 92.8], [357.8, 94.5], [376.7, 96.0], [395.2, 97.7], [413.5, 100.1], [432.3, 103.2], [452.4, 106.3], [473.5, 109.3], [494.6, 112.3], [515.7, 115.4], [536.5, 118.8], [557.1, 122.1], [577.7, 125.3], [597.9, 127.8], [617.5, 129.4], [637.1, 130.0], [656.7, 130.3], [675.7, 128.3], [693.9, 117.9], [702.0, 100.0]],
+  "bloom": [[369, 399]]
+ }
+}

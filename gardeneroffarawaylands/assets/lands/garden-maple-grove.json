@@ -1,0 +1,89 @@
+{
+ "about": "Mapa ogrodu „Klonowy zagajnik” — ogród 4 krainy Złoty Sad (5 poziomów, szkic ogrod.html?garden=maple-grove). Obraz: assets/lands/garden-maple-grove.webp (2752×1536, z assets/generated/garden-maple-grove.png, pochodzenie w .json, prompt assets/prompts/garden-maple-grove.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniana furtka w omszałym murku na dole (entrance — start ogrodnika w progu), wyjście: furtka między kamiennymi słupkami u góry (exit). Droga: jedna, w kształcie S, bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie jak Łąka v3); branch — punkt drogi, z którego ogrodnik schodzi na trawę (przy postoju na drodze to sam postój); fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę wyjścia. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/autumn/maple-grove/graph.json, plan.cjs; nakładka trasy.png w tym katalogu. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 2, 4 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
+ "name": "Klonowy zagajnik",
+ "size": [1376, 768],
+ "entrance": [685, 765],
+ "exit": [685, 105],
+ "exitThrough": [[688, 75], [690, 45]],
+ "maxStopDistance": {
+  "px2K": 80,
+  "pxField": 40,
+  "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)",
+  "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."
+ },
+ "elements": [
+  {
+   "n": 1,
+   "name": "Krąg muchomorów na mchu",
+   "at": [1082, 535],
+   "stop": [879.5, 488],
+   "branch": [879.5, 488],
+   "stopDistance2K": 61,
+   "fog": [[1082, 535, 148, 82]]
+  },
+  {
+   "n": 2,
+   "name": "Pień ze spiżarnią orzechów i żołędzi",
+   "at": [230, 505],
+   "stop": [402.0, 418.0],
+   "branch": [603.1, 277.3],
+   "stopDistance2K": 61,
+   "fog": [[230, 505, 170, 115]]
+  },
+  {
+   "n": 3,
+   "name": "Strumyk z kaskadą złotych liści",
+   "at": [1000, 345],
+   "stop": [761.0, 354.1],
+   "branch": [761.0, 354.1],
+   "stopDistance2K": 30,
+   "fog": [[1000, 345, 120, 70], [1230, 405, 140, 55], [830, 316, 52, 36]]
+  },
+  {
+   "n": 4,
+   "name": "Kamienna latarnia wśród rdzawych paproci",
+   "at": [290, 280],
+   "stop": [476.0, 262.0],
+   "branch": [577.5, 243.5],
+   "stopDistance2K": 61,
+   "fog": [[290, 280, 160, 95]]
+  },
+  {
+   "n": 5,
+   "name": "Ogromny płonący klon nad lustrzanym stawkiem",
+   "at": [1150, 180],
+   "stop": [759.8, 353.9],
+   "branch": [759.8, 353.9],
+   "stopDistance2K": 60,
+   "fog": [[1180, 110, 190, 125], [1065, 262, 240, 62]],
+   "phoneWide": 1
+  }
+ ],
+ "occluders": [],
+ "walk": {
+  "0-1": {
+   "points": [[685, 765], [688.6, 729.6], [692.1, 710.2], [695.1, 690.8], [697.3, 671.5], [699.0, 652.7], [702.5, 634.9], [710.2, 617.7], [722.0, 601.7], [736.4, 588.5], [752.9, 578.8], [770.3, 570.7], [787.4, 562.0], [804.2, 552.0], [820.9, 541.3], [837.1, 529.6], [852.4, 516.7], [866.6, 502.8], [879.5, 488.0]],
+   "bloom": [[0, 366]]
+  },
+  "1-2": {
+   "points": [[879.5, 488.0], [885.3, 470.9], [887.9, 452.5], [885.1, 433.9], [876.2, 417.8], [862.9, 405.0], [848.6, 393.1], [833.5, 381.9], [816.5, 372.9], [797.5, 366.0], [778.2, 359.2], [759.3, 351.9], [741.2, 344.7], [723.7, 338.0], [706.2, 331.2], [688.7, 323.7], [671.2, 315.5], [654.2, 307.0], [637.3, 298.0], [620.8, 288.3], [603.2, 282.0], [585.0, 281.7], [567.5, 288.1], [552.4, 298.7], [539.4, 312.8], [527.5, 328.3], [516.1, 344.1], [504.0, 359.4], [490.7, 373.6], [475.5, 386.1], [458.4, 396.0], [439.9, 404.1], [420.9, 411.1], [402.0, 418.0]],
+   "bloom": [[6, 634]]
+  },
+  "2-3": {
+   "points": [[402.0, 418.0], [420.9, 411.1], [439.9, 404.1], [458.4, 396.0], [475.5, 386.1], [490.7, 373.6], [504.0, 359.4], [516.1, 344.1], [527.5, 328.3], [539.4, 312.8], [552.4, 298.7], [567.5, 288.2], [584.8, 282.9], [603.3, 284.0], [622.0, 290.5], [640.2, 299.7], [657.9, 309.0], [675.6, 317.7], [693.5, 325.9], [711.5, 333.3], [729.4, 340.1], [747.1, 347.2], [761.0, 354.1]],
+   "bloom": []
+  },
+  "3-4": {
+   "points": [[761.0, 354.1], [744.3, 346.1], [726.7, 339.1], [708.6, 332.3], [690.4, 324.7], [672.5, 316.3], [654.9, 307.5], [637.2, 297.9], [620.0, 287.4], [604.2, 275.7], [591.8, 262.4], [576.7, 251.0], [557.2, 249.4], [538.8, 251.5], [520.6, 253.0], [502.3, 255.3], [476.0, 262.0]],
+   "bloom": [[180, 315]]
+  },
+  "4-5": {
+   "points": [[476.0, 262.0], [494.1, 256.8], [512.3, 253.8], [531.0, 252.2], [549.6, 250.4], [568.4, 250.9], [588.0, 260.5], [602.6, 273.7], [617.7, 285.9], [633.9, 296.1], [650.5, 305.2], [667.7, 313.8], [685.3, 322.1], [702.7, 329.8], [720.2, 336.7], [738.0, 343.7], [759.8, 353.9]],
+   "bloom": []
+  }
+ },
+ "exitWalk": {
+  "points": [[759.8, 353.9], [743.1, 345.7], [725.4, 338.6], [706.9, 331.5], [688.8, 323.7], [671.2, 315.5], [654.2, 307.0], [637.3, 298.0], [621.0, 288.0], [605.6, 276.7], [592.6, 263.2], [584.3, 247.1], [584.0, 225.7], [591.7, 208.4], [604.0, 193.1], [618.8, 179.5], [635.0, 166.4], [651.2, 152.7], [665.4, 138.0], [676.5, 122.1], [685.0, 105.0]],
+  "bloom": [[212, 391]]
+ }
+}

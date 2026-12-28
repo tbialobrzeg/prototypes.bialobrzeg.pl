@@ -1,0 +1,107 @@
+{
+ "about": "Mapa ogrodu „Łąka o świcie” — ogród 1 krainy Wiosenna Łąka (Q433–Q436: ogród ma 5 poziomów i własną mapę z 5 miejscami do odsłonięcia; szkic ogrod.html). Obraz: assets/lands/garden-dawn-meadow.webp (2752×1536, z assets/generated/garden-dawn-meadow-v3.png, pochodzenie w .json, prompt assets/prompts/garden-dawn-meadow-v3.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Układ v3: furtka wejścia na dole (entrance — start ogrodnika tuż za furtką), łuk z róż na górze (exit), jedna droga od bramy do bramy bez pętli i rozgałęzień, 5 miejsc obok drogi, od bliskiego do dalekiego. maxStopDistance: reguła postoju (Tomasz, przeróbka 3) — ogrodnik staje najwyżej 80 px mapy 2K od krawędzi mgły odsłanianego miejsca; wymóg także dla przyszłych map ogrodów (w prompcie mapy każde miejsce przylega do ścieżki). elements: at — środek miejsca (poświata, kadr tła gry); stop — postój ogrodnika liczony względem samego miejsca (trasy v3): po stronie miejsca bliższej ścieżce (w wycinku ±25° od poziomu ze środka miejsca), 60 px mapy 2K za brzegiem jego mgły (stopDistance2K), nie bliżej niż 60 px 2K od mgły innych miejsc, z najkrótszym zejściem po trawie; branch — punkt ścieżki najbliższy postojowi (tu ogrodnik schodzi na trawę i tu wraca przy następnym poziomie); fog — elipsy mgły [x, y, rx, ry] zaciśnięte do samego miejsca (przeróbka 3: studnia z powojem, pole maków bez skrawka przy studni, płatki wiśni bez zapasu w stronę studni), bez dużego zapasu w stronę innych miejsc. path i exitPath: gęste punkty środka piaszczystej ścieżki (co ok. 18 px) z koloru piasku na obrazie 2K (tmp/tasks/BLG-22/work/r73/path/trace-meadow3.cjs); path dzieli drogę w dawnych postojach co równy łuk (przeróbka 2), exitPath to dalszy kawałek drogi od wiśni do łuku wyjścia. walk: trasy przejść poziomów (k-1 → k), najkrótsze i rozsądne (trasy v2, Tomasz): z postoju najkrótszym odcinkiem po trawie na ścieżkę, ścieżką (także wstecz, np. ze studni przy wiśni do pasieki) do punktu najbliższego kolejnego postoju i prosto po trawie do niego; po trawie wprost tylko, gdy kolejny postój jest bliżej niż ścieżka i odcinek nie przecina żadnego miejsca; trasa nie wchodzi w mgłę nieodkrytych miejsc. bloom: zakresy długości wzdłuż łamanej trasy (px pola), na których ogrodnik idzie pierwszy raz i rozkwitają kwiaty; powrót tą samą linią i powtórny przemarsz bez kwiatów. exitWalk: od postoju przy wiśni przez ścieżkę do łuku wyjścia (zakończenie ogrodu). branch: punkt ścieżki najbliższy postojowi (zejście na trawę). Trasy liczy tmp/tasks/BLG-22/work/r73/stops/plan3.cjs, nakładka stops/trasy-v3.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 3, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
+ "name": "Łąka o świcie",
+ "size": [1376, 768],
+ "entrance": [692.5, 710],
+ "exit": [688, 100],
+ "maxStopDistance": {
+  "px2K": 80,
+  "pxField": 40,
+  "measuredTo": "krawędź obszaru mgły miejsca (suma elips fog)",
+  "rule": "Postój ogrodnika przy odsłanianym miejscu leży najwyżej 80 px mapy 2K od krawędzi mgły tego miejsca; najpierw najbliższy punkt ścieżki, a gdy i tak dalej — kilka kroków po trawie w stronę miejsca i powrót na ścieżkę przy następnym poziomie. Przyszłe mapy ogrodów: w prompcie każde miejsce przylega do ścieżki."
+ },
+ "elements": [
+  {
+   "n": 1,
+   "name": "Pole maków w porannej rosie",
+   "at": [310, 535],
+   "stop": [564.0, 612.0],
+   "branch": [716, 624],
+   "stopDistance2K": 61,
+   "fog": [[310, 530, 215, 100], [170, 610, 90, 45], [492, 595, 45, 34]]
+  },
+  {
+   "n": 2,
+   "name": "Pagórek dzwonków i stokrotek",
+   "at": [1115, 540],
+   "stop": [919.5, 463.9],
+   "branch": [919.5, 463.9],
+   "stopDistance2K": 61,
+   "fog": [[1115, 540, 150, 95], [1215, 470, 60, 40]]
+  },
+  {
+   "n": 3,
+   "name": "Stara studnia oplątana powojem",
+   "at": [515, 385],
+   "stop": [620.0, 336.0],
+   "branch": [685.6, 281.4],
+   "stopDistance2K": 60,
+   "fog": [[512, 384, 92, 104], [596, 462, 30, 26]]
+  },
+  {
+   "n": 4,
+   "name": "Pasieka wśród kwitnącego wrzosu",
+   "at": [990, 235],
+   "stop": [832.4, 332.7],
+   "branch": [832.4, 332.7],
+   "stopDistance2K": 60,
+   "fog": [[1000, 228, 180, 85], [1080, 320, 90, 32]]
+  },
+  {
+   "n": 5,
+   "name": "Dzika wiśnia w pełnym rozkwicie",
+   "at": [330, 150],
+   "stop": [534.0, 183.0],
+   "branch": [627.0, 210.0],
+   "stopDistance2K": 60,
+   "fog": [[335, 140, 175, 135], [330, 280, 85, 32], [445, 250, 45, 28]]
+  }
+ ],
+ "occluders": [],
+ "path": {
+  "0-1": {
+   "points": [[692.5, 710], [694.5, 692], [697.5, 674], [702, 656], [708, 639], [716.5, 622.5], [726.5, 607.5], [738.5, 593.5], [752, 581], [766.5, 569.5]]
+  },
+  "1-2": {
+   "points": [[766.5, 569.5], [782, 559], [798, 549.5], [814.5, 540], [830.5, 531], [847, 521.5], [863, 511.5], [878.5, 501.5], [893.5, 490]]
+  },
+  "2-3": {
+   "points": [[893.5, 490], [907.5, 478], [920, 464], [929.5, 448], [935.5, 430.5], [936.5, 412.5], [930.5, 395], [918, 381]]
+  },
+  "3-4": {
+   "points": [[918, 381], [903.5, 370], [888, 359], [872.5, 348.5], [855.5, 340.5], [838, 334.5], [820, 329], [802, 323.5], [784, 318]]
+  },
+  "4-5": {
+   "points": [[784, 318], [767, 313], [750, 307.5], [733.5, 302], [716.5, 295.5], [700, 289], [684, 281], [669, 272], [655, 261.5], [642.5, 248.5]]
+  }
+ },
+ "exitPath": {
+  "points": [[642.5, 248.5], [631.5, 232.5], [626, 213.5], [631, 195.5], [643.5, 180], [657, 165.5], [668.5, 149.5], [677, 132], [684, 114]]
+ },
+ "walk": {
+  "0-1": {
+   "points": [[692.5, 710], [695.0, 692.0], [698.7, 673.8], [703.4, 655.7], [703.5, 635.7], [690.6, 622.4], [672.9, 616.2], [654.3, 611.8], [636.1, 607.8], [617.7, 605.3], [599.0, 605.2], [580.0, 607.9], [564.0, 612.0]],
+   "bloom": [[0, 223]]
+  },
+  "1-2": {
+   "points": [[564.0, 612.0], [582.1, 607.4], [600.6, 605.0], [619.3, 605.4], [637.8, 608.1], [656.1, 612.2], [674.8, 616.6], [693.7, 620.0], [714.3, 616.4], [729.1, 605.8], [743.5, 591.3], [759.1, 577.1], [776.0, 564.3], [793.8, 552.7], [812.1, 541.8], [830.6, 530.9], [849.1, 519.7], [867.2, 508.0], [884.8, 495.4], [901.1, 481.6], [919.5, 463.9]],
+   "bloom": [[138, 409]]
+  },
+  "2-3": {
+   "points": [[919.5, 463.9], [927.3, 446.2], [931.1, 427.6], [929.4, 408.9], [921.6, 391.7], [908.8, 376.7], [893.1, 363.8], [876.3, 352.9], [859.4, 344.0], [842.4, 336.8], [824.8, 330.7], [806.7, 324.9], [788.2, 319.2], [769.5, 313.5], [750.5, 307.3], [731.2, 300.5], [712.2, 293.0], [694.3, 289.4], [675.8, 295.3], [662.0, 307.0], [647.9, 319.2], [631.6, 330.0], [620.0, 336.0]],
+   "bloom": [[6, 418]]
+  },
+  "3-4": {
+   "points": [[620.0, 336.0], [636.6, 327.0], [651.9, 316.2], [665.5, 303.8], [683.0, 291.9], [704.1, 291.2], [723.4, 297.4], [742.8, 304.7], [762.0, 311.1], [780.7, 317.0], [799.3, 322.6], [817.8, 328.2], [832.4, 332.7]],
+   "bloom": []
+  },
+  "4-5": {
+   "points": [[832.4, 332.7], [814.1, 327.1], [796.2, 321.7], [777.7, 316.0], [759.0, 310.1], [740.1, 303.8], [721.5, 297.0], [703.7, 289.7], [686.9, 281.4], [671.3, 271.8], [656.3, 259.5], [642.9, 244.2], [631.3, 228.0], [615.6, 214.1], [595.8, 205.3], [578.8, 197.8], [561.3, 190.6], [534.0, 183.0]],
+   "bloom": [[155, 341]]
+  }
+ },
+ "exitWalk": {
+  "points": [[534.0, 183.0], [551.6, 187.1], [568.5, 193.3], [585.3, 200.8], [602.4, 207.6], [621.6, 207.0], [636.3, 193.5], [647.1, 177.4], [658.4, 160.6], [669.2, 143.6], [680.5, 123.0]],
+  "bloom": [[92, 195]]
+ }
+}
