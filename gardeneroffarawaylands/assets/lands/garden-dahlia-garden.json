@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Wysokie dalie na tyczkach ze wstążkami",
+   "name": "Wysokie dalie ze wstążkami",
    "at": [645, 370],
    "stop": [839.5, 271.4],
    "branch": [839.5, 271.4],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Mur w płomiennym winobluszczu z ławką",
+   "name": "Mur w płomiennym bluszczu",
    "at": [1170, 330],
    "stop": [948.0, 352.0],
    "branch": [890, 360],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Korona dalii ze świecącą złotą dalią",
+   "name": "Korona złotej dalii",
    "at": [318, 215],
    "stop": [533.0, 189.0],
    "branch": [728, 150],

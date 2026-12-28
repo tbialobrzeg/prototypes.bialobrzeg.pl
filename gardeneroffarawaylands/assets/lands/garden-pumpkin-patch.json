@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Bele słomy i snopki kukurydzy z chryzantemami",
+   "name": "Snopki kukurydzy i chryzantemy",
    "at": [830, 318],
    "stop": [928.5, 241.5],
    "branch": [928.5, 241.5],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Olbrzymia złota dynia-domek świecąca oknami",
+   "name": "Złota dynia-domek",
    "at": [1152, 145],
    "stop": [1092, 266.5], "stand": [1022, 285],
    "branch": [1092, 266.5],

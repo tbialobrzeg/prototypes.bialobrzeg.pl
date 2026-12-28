@@ -11,7 +11,7 @@
 <style>
 /* Szkic ogrodu (2026-11-27, nowy model postępu Q433–Q436; Q436: ogród ma 5 poziomów, kraina 4 ogrody = 20 poziomów; przeróbka: ogród 1 „Łąka o świcie” z 5 miejscami; dawniej 3 elementami
    do odsłonięcia; poziom podróży = ukończona próba poziomu (r9; Losowy ogród nie ma poziomów, Q-N4-14). Przejście poziomu: na mapie ogrodu ogrodnik idzie do kolejnego elementu pod mgłą, staje, obraca się przodem,
-   podnosi rękę, mgła nad elementem się rozwiewa, opuszcza rękę, napis „Poziom n · ogród · element”. Tło gry za planszą (Q435): fragment mapy ogrodu
+   podnosi rękę, mgła nad elementem się rozwiewa, opuszcza rękę, napis „Ogród n: nazwa”. Tło gry za planszą (Q435): fragment mapy ogrodu
    wokół ostatnio odsłoniętego elementu, przygaszony pod planszą. Mapa: assets/lands/garden-dawn-meadow.webp, współrzędne: assets/lands/garden-dawn-meadow.json.
    r20: wejście do każdego ogrodu bramą wejścia, wyjście bramą wyjścia; mapy krainy w scenach nie ma.
    Ruchy to Web Animations API na wspólnej osi sceny (suwak klatki działa na całość); kamera i ogrodnik próbkowane co 20 ms. Poza manifestem r7.4. */
@@ -55,7 +55,6 @@ body.lt-noboard .lt-game{visibility:hidden}
 body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;padding:0}body.lt-embed .lt > :not(.lt-stage){display:none!important}body.lt-embed .lt-stage{padding:0;border-radius:0;background:#000;height:100vh;align-items:center}body.lt-embed .lt-frame{border-radius:0;box-shadow:none}
 .lt-hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(20,14,6,.6);color:#fff;font:700 13px var(--font);z-index:40;pointer-events:none}
 .lt-phone .lt-title.lt-title-end .t1{font-size:18px;padding:9px 14px 11px} /* etap 3: „Nowa kraina · Szronowy Ogród” mieści się w 393 px */
-.lt-phone .lt-title.lt-title-end .t1 small{font-size:10.4px} /* r14: jak w grze (R-8.6) */
 .lt-conf{position:absolute;will-change:transform,opacity;filter:drop-shadow(0 2px 2px rgba(80,40,0,.25))}
 .lt-spark{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px}
 /* Napis — u dołu kadru */
@@ -66,6 +65,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
 .lt-title .t1 small{display:block;font-size:.4em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A4A06;margin-bottom:2px}
 .lt-title .t2{margin-top:16px;display:inline-flex;align-items:center;gap:10px;padding:8px 22px 10px;border-radius:999px;background:rgba(255,248,232,.97);box-shadow:0 0 0 2px #2F6B2A,0 8px 18px rgba(20,12,4,.3);font:800 20px/1.2 var(--font);color:#2F6B2A}
 .lt-phone .lt-title .t1{font-size:26px;padding:10px 20px 12px}
+.lt-phone .lt-title .t1 small{font-size:max(.4em,14px)} /* r26: „Ogród n” czytelny na telefonie (granica 11,5 px) */
 .lt-phone .lt-title .t2{font-size:12.5px;padding:5px 12px 6px}
 /* Podgląd tła gry (Q435) */
 .lt-prev{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0}
@@ -231,6 +231,8 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   function surface(W, H, phone) { var s = fitScale(W, H, phone); return EMBED && !RAW ? { W: innerWidth / s, H: innerHeight / s, s: s } : { W: W, H: H, s: s }; }
   function gameView(k, S0) { var w = S0.W * S0.s, h0 = S0.H * S0.s, sc = w >= 1024 ? 1.5 * w / 1376 : 1.5 * h0 / 768, p = EL[k - 1].at;
     return { X: Math.min(0, Math.max(w - 1376 * sc, w / 2 - sc * p[0])) / S0.s, Y: Math.min(0, Math.max(h0 - 768 * sc, h0 / 2 - sc * p[1])) / S0.s, sc: sc / S0.s }; }
+  /* r26: dojazd w pionie — rozpędzanie i hamowanie po 20% czasu, w środku stała prędkość */
+  function glide(q) { return q < .2 ? q * q / .32 : q <= .8 ? (q - .1) / .8 : 1 - (1 - q) * (1 - q) / .32; }
   function fitCam(f, t, W, H, S0, from, to, back) {
     if (RAW) return f;
     var clampV = function (v) { var z = Math.max(v.sc, S0.W / 1376, S0.H / 768), q = z / v.sc, X = S0.W / 2 - (S0.W / 2 - v.X) * q, Y = S0.H / 2 - (S0.H / 2 - v.Y) * q; return { X: Math.min(0, Math.max(S0.W - 1376 * z, X)), Y: Math.min(0, Math.max(S0.H - 768 * z, Y)), sc: z }; };
@@ -238,7 +240,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     var v = clampV({ X: f.X + (S0.W - W) / 2, Y: f.Y + (S0.H - H) / 2, sc: f.sc });
     var up = S0.H > S0.W, IN_MS = up ? 1500 : 1700, OUT_MS = up ? 1440 : 1500, END = back + (up ? 500 : 0); /* telefon w pionie: gra jest bliżej niż scena, więc kamera dojeżdża jeszcze w gaśnięciu (500 ms) — ogrodnik dłużej zostaje w kadrze */
     if (from) v = mix(from, v, smooth((t - 700) / IN_MS));
-    if (to) { var q = Math.max(0, Math.min(1, (t - (END - OUT_MS)) / OUT_MS)); v = mix(v, to, up ? q * q * (3 - 2 * q) : smooth(q)); }
+    if (to) { var q = Math.max(0, Math.min(1, (t - (END - OUT_MS)) / OUT_MS)); v = mix(v, to, up ? glide(q) : smooth(q)); }
     return v; }
   function fitScale(W, H, phone) { if (EMBED) return Math.min(innerWidth / W, innerHeight / H); var avail = Math.min(frame.parentNode.clientWidth - 28, phone ? 420 : 1440), maxH = innerHeight - 120; return Math.min(avail / W, phone ? Math.min(1, maxH / H) : 1); }
   var view = 'wide', anims = [], master = null;
@@ -265,8 +267,8 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     for (var i = 0; i < 22; i++) conf.append(h('img', { 'class': 'lt-conf', src: 'assets/img/petal-' + COLS[i % 5] + '.webp', alt: '', style: 'width:' + (phone ? 16 : 24) + 'px;height:' + (phone ? 16 : 24) + 'px;left:' + ((i * 37) % 100) + '%;top:-6%;opacity:0' }));
     var sparks = h('div', { 'class': 'lt-layer' }); for (i = 0; i < 10; i++) sparks.append(h('div', { 'class': 'lt-spark', style: 'opacity:0', html: sparkSVG }));
     var lvFrom = c.k, lvTo = c.k + 1;
-    var pill = h('div', { 'class': 'lt-pill' }, (c.k === 1 ? 'Wejście do ogrodu · ' : 'Poziom ' + GLV(c.k - 1) + ' · ') + GARDEN, h('span', { 'class': 'new' }, 'Poziom ' + GLV(c.k) + ' · ' + GARDEN));
-    var title = h('div', { 'class': 'lt-title', style: 'opacity:0' }, h('div', { 'class': 't1' }, h('small', {}, 'Poziom ' + GLV(c.k) + ' · ' + GARDEN), c.el.name), h('br'), h('div', { 'class': 't2', html: '<span style="display:inline-block;width:1.4em;height:1.4em">' + blossom(FCOL[c.k % 5]) + '</span>' + 'Odkryte ' + c.k + ' z ' + N + ' miejsc ogrodu' + (c.k === N ? ' · dalej brama wyjścia' : '') }));
+    var pill = h('div', { 'class': 'lt-pill' }, c.k === 1 ? GARDEN : 'Ogród ' + GLV(c.k - 1), h('span', { 'class': 'new' }, 'Ogród ' + GLV(c.k)));
+    var title = h('div', { 'class': 'lt-title', style: 'opacity:0' }, h('div', { 'class': 't1' }, h('small', {}, 'Ogród ' + GLV(c.k)), c.el.name), h('br'), h('div', { 'class': 't2', html: '<span style="display:inline-block;width:1.4em;height:1.4em">' + blossom(FCOL[c.k % 5]) + '</span>' + GARDEN + ' · ' + c.k + ' z ' + N + (c.k === N ? ' · dalej brama wyjścia' : '') }));
     screen.append(mapL, game, light, burst, conf, sparks, title, pill);
     frame.replaceChildren(screen);
     return { occ: occ, screen: screen, mapL: mapL, cam: cam, glow: glow, exitGlow: exitGlow, fog: fog, walker: walker, dim: dim, game: game, light: light, burst: burst, conf: conf, sparks: sparks, pill: pill, title: title, trailAnim: trailAnim, W: W, H: H, SF: SF, phone: phone };
@@ -366,11 +368,11 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   function describe(c) {
     var walk = c.plan.segs.map(function (g) { return (g.turn ? 'obrót ' : 'marsz ') + sec(g.t0) + '–' + sec(g.t1) + ' s'; }).join(', ');
     return [
-      c.k === 1 ? '0,0–0,8 s — ogrodnik wchodzi do ogrodu bramą wejścia na dole mapy; etykieta „Wejście do ogrodu · ' + GARDEN + '”. Scena zaczyna się po podróży ślimakiem albo po wyjściu z poprzedniego ogrodu, bez planszy.'
+      c.k === 1 ? '0,0–0,8 s — ogrodnik wchodzi do ogrodu bramą wejścia na dole mapy; etykieta „' + GARDEN + '”. Scena zaczyna się po podróży ślimakiem albo po wyjściu z poprzedniego ogrodu, bez planszy.'
         : '0,0–1,1 s — plansza odpływa, widać mapę ogrodu w kadrze miejsca „' + EL[c.k - 2].name + '”.',
       'Droga do miejsca „' + c.el.name + '”: ' + walk + '. Za ogrodnikiem rozkwitają kwiaty, kamera idzie za nim.',
       sec(c.ARR) + '–' + sec(c.GONE) + ' s — staje, obraca się przodem, podnosi rękę, mgła nad miejscem się rozwiewa.',
-      sec(c.TITLE) + '–' + sec(c.TITLE + 2000) + ' s — napis „Poziom ' + GLV(c.k) + ' · ' + GARDEN + '”, „' + c.el.name + '”, „Odkryte ' + c.k + ' z ' + N + ' miejsc ogrodu”.',
+      sec(c.TITLE) + '–' + sec(c.TITLE + 2000) + ' s — napis „Ogród ' + GLV(c.k) + '”, „' + c.el.name + '”, „' + GARDEN + ' · ' + c.k + ' z ' + N + '”.',
       sec(c.FADE) + '–' + sec(c.DUR) + ' s — kadr nowego tła gry, plansza wraca.'
     ];
   }
@@ -402,8 +404,8 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     mapL.append(cam, h('div', { 'class': 'lt-vign' }), dim);
     var game = gameEl(W, H, phone, 'og.'), light = h('div', { 'class': 'lt-layer lt-light', style: 'opacity:0' });
     var sparks = h('div', { 'class': 'lt-layer' }); for (var i = 0; i < 10; i++) sparks.append(h('div', { 'class': 'lt-spark', style: 'opacity:0', html: sparkSVG }));
-    var pill = h('div', { 'class': 'lt-pill' }, 'Poziom ' + GLV(N) + ' · ' + GARDEN);
-    var title = h('div', { 'class': 'lt-title lt-title-end', style: 'opacity:0' }, h('div', { 'class': 't1' }, h('small', {}, LANDEND ? 'Kraina ukończona' : 'Ogród ukończony'), LANDEND ? LAND.name : GARDEN));
+    var pill = h('div', { 'class': 'lt-pill' }, 'Ogród ' + GLV(N));
+    var title = h('div', { 'class': 'lt-title lt-title-end', style: 'opacity:0' }, h('div', { 'class': 't1' }, LANDEND ? h('small', {}, 'Kraina ukończona') : null, LANDEND ? LAND.name : GARDEN + ' znów żyje!'));
     if (LANDEND) title.append(h('br'), h('div', { 'class': 't2', html: '<span style="display:inline-block;width:1.4em;height:1.4em">' + blossom(FCOL[4]) + '</span>Wszystkie ogrody tej krainy rozkwitły' }));
     screen.append(mapL, game, light, sparks, title, pill); frame.replaceChildren(screen);
     return { occ: occ, screen: screen, cam: cam, exitGlow: exitGlow, eAnim: eAnim, walker: walker, dim: dim, game: game, light: light, sparks: sparks, title: title, W: W, H: H, SF: SF, phone: phone };
@@ -451,12 +453,12 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
       { id: 'W1', name: 'Plansza, trójka, wynik', color: '#7A5230', parts: [[0, 900, 'odpływa']] },
       { id: 'W3', name: 'Kamera', color: '#2F6BB0', parts: [[700, c.DUR, 'za ogrodnikiem do bramy wyjścia']] },
       { id: 'W4', name: 'Ogrodnik i ślad kwiatów', color: '#3E8E3A', parts: c.plan.segs.map(function (g) { return [g.t0, g.t1, g.turn ? 'obrót' : 'marsz']; }) },
-      { id: 'W6', name: 'Tabliczka', color: '#B4321E', parts: [[c.TITLE, c.DUR, LANDEND ? 'Kraina ukończona' : 'Ogród ukończony']] }
+      { id: 'W6', name: 'Tabliczka', color: '#B4321E', parts: [[c.TITLE, c.DUR, LANDEND ? 'Kraina ukończona' : GARDEN + ' znów żyje!']] }
     ];
   }
   function describeEnd(c) {
-    return ['Ogrodnik idzie od miejsca „' + c.el.name + '” do bramy wyjścia (najwyżej 3 s ruchu) i w ' + sec(c.GATE) + ' s w niej znika. Etykieta u góry bez zmiany: „Poziom ' + GLV(N) + ' · ' + GARDEN + '”.',
-      sec(c.TITLE) + ' s — tabliczka „' + (LANDEND ? 'Kraina ukończona · ' + LAND.name + '”, pod nią „Wszystkie ogrody tej krainy rozkwitły' : 'Ogród ukończony · ' + GARDEN) + '”; w pełni widoczna 2 s.',
+    return ['Ogrodnik idzie od miejsca „' + c.el.name + '” do bramy wyjścia (najwyżej 3 s ruchu) i w ' + sec(c.GATE) + ' s w niej znika. Etykieta u góry bez zmiany: „Ogród ' + GLV(N) + '”.',
+      sec(c.TITLE) + ' s — tabliczka „' + (LANDEND ? 'Kraina ukończona · ' + LAND.name + '”, pod nią „Wszystkie ogrody tej krainy rozkwitły' : GARDEN + ' znów żyje!') + '”; w pełni widoczna 2 s.',
       sec(c.DUR) + ' s — ' + (LANDEND ? 'podróż ślimakiem do krainy „' + NEXTLAND.name + '”, potem wejście do ogrodu „' : 'wejście do ogrodu „') + NEXT.name + '”.'];
   }
   var raf = 0, cur = null, head, allRun = 0, tl = document.getElementById('tl'); head = h('div', { 'class': 'lt-head' });
@@ -497,7 +499,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
       tl.append(h('div', { 'class': 'lt-row', 'data-layer': Ly.id }, h('span', { 'class': 'lab' }, Ly.id + ' · ' + Ly.name), tr)); });
     tl.append(head);
     var desc = document.getElementById('desc'); desc.replaceChildren(); (C.end ? describeEnd(C) : describe(C)).forEach(function (d) { desc.append(h('li', {}, d)); });
-    document.getElementById('st-title').textContent = (C.end ? 'Wyjście z ogrodu po poziomie ' + GLV(N) : C.k === 1 ? 'Wejście do ogrodu → poziom ' + GLV(1) + ': odkrycie miejsca „' + C.el.name + '”' : 'Poziom ' + GLV(C.k - 1) + ' → ' + GLV(C.k) + ': odkrycie miejsca „' + C.el.name + '”') + ' · scena ' + sec(DUR) + ' s';
+    document.getElementById('st-title').textContent = (C.end ? 'Wyjście: ogród ' + GLV(N) + ' → brama' : C.k === 1 ? 'Wejście → ogród ' + GLV(1) + ': odkrycie miejsca „' + C.el.name + '”' : 'Ogród ' + GLV(C.k - 1) + ' → ' + GLV(C.k) + ': odkrycie miejsca „' + C.el.name + '”') + ' · scena ' + sec(DUR) + ' s';
   }
   /* Podgląd tła gry (Q435): po każdym poziomie — plansza na fragmencie mapy wokół ostatnio odsłoniętego miejsca, przygaszonym */
   function renderPreviews() {
@@ -510,13 +512,13 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
       trailFor(cam, k, k); var fg = fogLayer(k + 1); cam.append(fg.L);
       var mapL = h('div', { 'class': 'lt-map' }, cam, h('div', { 'class': 'lt-vign' }), h('div', { 'class': 'lt-dim' }));
       var saved = C; C = { k: k }; var game = gameEl(W, H, false, 'pv' + k + '.'); C = saved;
-      screen.append(mapL, game, h('div', { 'class': 'lt-pill' }, 'Poziom ' + GLV(k) + ' · ' + GARDEN));
+      screen.append(mapL, game, h('div', { 'class': 'lt-pill' }, 'Ogród ' + GLV(k) + ': ' + EL[k - 1].name));
       mini.append(screen);
-      box.append(h('figure', {}, h('figcaption', {}, ('Poziom ' + k) + ': tło wokół „' + EL[k - 1].name + '”, przygaszone pod planszą'), mini));
+      box.append(h('figure', {}, h('figcaption', {}, ('Ogród ' + GLV(k)) + ': tło wokół „' + EL[k - 1].name + '”, przygaszone pod planszą'), mini));
     });
   }
   var stBox = document.getElementById('steps'), stBtns = [];
-  EL.map(function (e) { return [e.n, e.n === 1 ? 'Wejście → poziom 1' : 'Poziom ' + (e.n - 1) + ' → ' + e.n]; }).concat(NEXT ? [[N + 1, LANDEND ? 'Kraina ukończona: wyjście z ogrodu' : 'Ogród ukończony: wyjście z ogrodu']] : []).forEach(function (x) { var b = h('button', { type: 'button', 'aria-pressed': 'false', 'data-step': x[0] }, x[1]); b.onclick = function () { allRun++; select(x[0]); }; stBtns.push(b); stBox.append(b); });
+  EL.map(function (e) { return [e.n, e.n === 1 ? 'Wejście → ogród ' + GLV(1) : 'Ogród ' + GLV(e.n - 1) + ' → ' + GLV(e.n)]; }).concat(NEXT ? [[N + 1, LANDEND ? 'Kraina ukończona: wyjście bramą' : 'Wyjście bramą']] : []).forEach(function (x) { var b = h('button', { type: 'button', 'aria-pressed': 'false', 'data-step': x[0] }, x[1]); b.onclick = function () { allRun++; select(x[0]); }; stBtns.push(b); stBox.append(b); });
   function select(k) { setup(k); renderTimeline(); stBtns.forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-step') === k); }); cur = null; master = null; show(0); }
   async function playAll() { var id = ++allRun; for (var k = 1; k <= LAST_STEP; k++) { if (id !== allRun) return; select(k); play(); try { await master.finished; } catch (e) { return; } if (id !== allRun) return; await new Promise(function (r) { setTimeout(r, 900); }); } }
   var setView = function (v) { view = v; document.getElementById('b-wide').setAttribute('aria-pressed', v === 'wide'); document.getElementById('b-phone').setAttribute('aria-pressed', v === 'phone'); cur = null; master = null; show(0); };

@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Stół ogrodnika z pelargoniami i latarnią",
+   "name": "Stół ogrodnika z latarnią",
    "at": [240, 585],
    "stop": [400, 450],
    "branch": [400, 450],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Paprocie i fiołki wokół poidełka ze świecami",
+   "name": "Poidełko ze świecami",
    "at": [465, 312],
    "stop": [582.5, 427.5],
    "branch": [582.5, 427.5],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Stara szklarnia pełna orchidei świecąca od środka",
+   "name": "Szklarnia pełna orchidei",
    "at": [1090, 160],
    "stop": [977.5, 323.5], "stand": [1085, 415],
    "branch": [977.5, 323.5],

@@ -1,5 +1,16 @@
 # Changelog
 
+## r26 „Ogród z nazwą” (2026-12-28)
+
+- Rewizja bazowa: `r25`. Rewizja docelowa: `r26`. Wejście: Tomasz 2026-12-28 („czy slowo poziom powinno byc uzywane skoro chodzimy po ogrodach ?”, „a czemu nie Ogrod 3: nazwa i ogrod numerujemy od 1 do pelnej ilosci po krinach”, „w przegladarce kwiat z konewki nie musi nachodzic na wynik”), decyzje Reprezentanta z tego samego dnia.
+- **Zamiast „Poziom n”** wszędzie „Ogród n” („Garden n”), n od 1 do 80 przez wszystkie krainy. Nad planszą i na karcie celu „Ogród n: nazwa miejsca”; na „Graj”, mapie i „Zacznij od nowa” samo „Ogród n”. Mapa: „Ogrody a–b”. Wygrana: „Ogród n ożywiony!”.
+- **Nazwy 80 miejsc**: skrócone tak, żeby „Ogród n: nazwa” mieściło się w jednym wierszu telefonu 393 px. Ta sama nazwa w scenie, nad planszą i dla czytnika.
+- **Sceny** (`ogrod.html`): napis „Ogród n” / nazwa / „ogród mapy · k z 5”; etykieta „Ogród n” → „Ogród n + 1”; koniec „Łąka o świcie znów żyje!”. Mały napis „Ogród n” na telefonie co najmniej 12 px.
+- **Mac: kwiat Konewki** nie nachodzi na licznik celu: pas nad planszą ma 112 px (było 76), pigułka i licznik bez zmiany rozmiaru.
+- **Kamera w pionie**: dojazd do kadru gry rozpędza się i hamuje po 20% czasu, a w środku jedzie równo (R-8.6-j).
+- **Mapa poziomów**: gdy głowa ogrodnika wystawałaby ponad widok, mapa schodzi albo rośnie, aż się zmieści (R-9.16; na telefonie Ogród 15). Kadr obejmuje punkt postoju ogrodnika także wtedy, gdy miejsce nie ma osobnego `stand` (od r25 był pomijany).
+- ID, stany i pozostałe czasy bez zmian.
+
 ## r25 „Zawsze ścieżką” (2026-12-28)
 
 - Rewizja bazowa: `r24`. Rewizja docelowa: `r25`. Wejście: Tomasz 2026-12-28 („ogrodik nie chodzi poprawnie po sciezkach w ogrodzie w przegladarce , scina je”), decyzje Reprezentanta z tego samego dnia.

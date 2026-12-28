@@ -191,7 +191,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-level-num{font-weight:800;font-size:16px;color:var(--ink)}
 .bg-level-name{font-weight:700;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
 .bg-wide .bg-level-num{font-size:18px}
-.bg-wide .bg-level-name{font-size:14px}
+.bg-wide .bg-level-name{font-size:16px}
 
 /* component.menu-button */
 .bg-menu-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:12px 18px;border-radius:20px;border:2px solid transparent;font:inherit;text-align:center;cursor:pointer}
@@ -376,10 +376,11 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* r7 (Q232): wiersz 24 px pod nagłówkiem na telefonach — etykieta poziomu albo wstęga wyzwania w jednej linii, bez zawijania;
    gdy brak miejsca, nazwa ogrodu (albo data) skraca się wielokropkiem. */
 .bg-level-row{display:flex;justify-content:center;align-items:center;height:24px;min-width:0;padding:0 12px}
-.bg-level-dot{display:none}
+/* r26: „Ogród n: nazwa” jednym wierszem; mac-wide łamie się po dwukropku, gdy brak miejsca. */
+.bg-wide .bg-level{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.3em}
+.bg-level-num{white-space:pre-wrap}
 .bg-level-row .bg-level{flex-direction:row;align-items:baseline;max-width:100%;white-space:nowrap;line-height:16px}
-.bg-level-row .bg-level-dot{display:inline;white-space:pre}
-.bg-level-row .bg-level-num{font-size:14px;flex:none}
+.bg-level-row .bg-level-num{font-size:14px;flex:none;white-space:pre}
 .bg-level-row .bg-level-name{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* Tabliczka (i wstęga) wiersza ma 20 px i stoi 2 px od dołu wiersza, więc z tabliczką wyniku (wystaje 4 px w górę, odstęp ≥ 4 px) zostaje ≥ 2 px przerwy. */
 .bg-level-row .bg-level{height:16px}
@@ -515,7 +516,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 /* mac-wide (Q345): kolumna wynik | 24 px | Podlewanie 76 px (roślina 72 px nad dnem pigułki) | 24 px | gniazdo karty 216 px | 24 px | trójka
    (razem 559 px przy planszy 564 px). Prześwit roślina–tabliczka wyniku 26 px (r7.2: roślina sięgała do wyniku), pigułka–karta 24 px (r7.2: 6 px). */
 .bg-wide .bg-side{gap:24px}
-.bg-wide .bg-strip{height:76px;justify-content:flex-end;gap:0}
+.bg-wide .bg-strip{height:112px;justify-content:flex-end;gap:0} /* r26: 76 → 112 px, kwiat każdego etapu co najmniej 8 px od licznika celu */
 .bg-wide .bg-card-slot{position:relative;height:var(--card-slot-h,216px);display:flex;justify-content:center;align-items:flex-start}
 .bg-strip-right:empty{display:none}
 

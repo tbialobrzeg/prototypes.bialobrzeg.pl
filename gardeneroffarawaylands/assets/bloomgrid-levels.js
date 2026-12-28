@@ -203,7 +203,7 @@
     var next = BG.button({ elementId: p + '.start', variant: 'primary', label: S.card_start, interactionId: 'interaction.game.level-goal-card.start', action: 'tap / Enter / spacja',
       expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta nie zamyka się sama ani stuknięciem w tło, r9.9.18)', onClick: function () { close(); } });
     var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov || d.back ? 'novelty' : story ? 'story' : 'plain', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': p + '.title' },
-      h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, d.random ? S.home_random : BG.fmt(S.level_n, { n: d.n })),
+      h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, d.random ? S.home_random : BG.fmt(S.level_n, { n: d.n }) + ': ' + (d.place || '')),
       ics,
       h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
       story ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, story) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
@@ -280,7 +280,8 @@
          zrobił z ogrodem — „Ogród ożywiony!” (cel ziemi), „Bukiet zebrany!” (kolory), „Grządka uprzątnięta!” (Pusta grządka).
          r9.9.16 (Tomasz 2026-12-16: worek to tylko ograniczenie poziomu): bez kwiatów oceny, bez „Zostało w worku”, bez „+k kropelek”
          i bez zdania o nasionach na poziomie 2 — karta ma tytuł, podtytuł i „Dalej”. */
-      var sub = S['win_sub_' + (o.goalKind || 'green')] || S.win_sub_green;
+      /* r26: tytuł „Ogród n ożywiony!” mówi już o ogrodzie, więc podtytuł przy celu ziemi mówi o ziemi; losowy ogród bez zmian. */
+      var sub = (!rnd && S[{ green: 'win_soil_level', both: 'win_both_level' }[o.goalKind || 'green']]) || S['win_sub_' + (o.goalKind || 'green')] || S.win_sub_green;
       body.push(rnd ? h('div', { 'class': 'bg-result-revived', 'data-element-id': 'element.game.win.revived' }, h('span', { 'class': 'bg-result-revived-ic', 'aria-hidden': 'true', html: BG.goldFlowerSVG() }), h('span', {}, BG.fmt(S.revived_n, { n: BG.num(rnd.revived, loc) })))
         : h('div', { 'class': 'bg-result-level is-sub', 'data-element-id': p + '.subtitle' }, sub));
       actions = [BG.button({ elementId: p + '.next', variant: 'primary', label: rnd ? S.next_garden : S.next, interactionId: ip + '.next', action: 'tap', expected: o.nextExpected || 'scena przejścia na mapie, potem karta celu następnego poziomu (po poziomie 10: mapa z „Kolejne ogrody wkrótce”)', onClick: o.onNext })]; 
@@ -362,15 +363,18 @@
         var vw = view.clientWidth, vh = view.clientHeight; if (!vw) return;
         /* Kadr: mapa wypełnia widok (cover), chyba że wtedy miejsca 1–5 nie mieszczą się z marginesem 70 px — wtedy mapa maleje tak, żeby
            wszystkie miejsca były widoczne, a resztę widoku wypełnia rozmyta mapa (jak tło powitania, R-3.9). */
-        var pts = gm.elements.slice(0, 5).reduce(function (a, e) { return a.concat([e.at], e.stand ? [e.stand] : []); }, []); /* r9.9.19: kadr obejmuje też miejsce ogrodnika */
+        var pts = gm.elements.slice(0, 5).reduce(function (a, e) { var st = e.stand || e.stop; return a.concat([e.at], st ? [st] : []); }, []); /* r9.9.19: kadr obejmuje też miejsce ogrodnika */
         var x0 = Math.min.apply(null, pts.map(function (p) { return p[0]; })), x1 = Math.max.apply(null, pts.map(function (p) { return p[0]; }));
         var y0 = Math.min.apply(null, pts.map(function (p) { return p[1]; })), y1 = Math.max.apply(null, pts.map(function (p) { return p[1]; }));
         var kCover = Math.max(vw / W, vh / H), kFit = Math.min((vw - 140) / Math.max(1, x1 - x0), (vh - 150) / Math.max(1, y1 - y0));
         var k = Math.min(kCover, kFit);
         var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+        /* r26: głowa ogrodnika (92 px na ekranie) nie wystaje ponad mapę: mapa rośnie, najwyżej tak, żeby najniższe miejsce zostało w `room`. */
+        var GH = 92, gEl = soon ? null : gm.elements[(o.gardenerAt == null ? o.progress.current : o.gardenerAt) - 1 - base], gSt = gEl && (gEl.stand || gEl.stop || gEl.at);
+        var headK = function (k0, room) { return Math.max(k0, Math.min(GH / gSt[1], room / y1)); };
         /* Telefon w pionie: mapa na całą wysokość widoku, przewijana w poziomie (palcem), kadr startowy na bieżącym miejscu. */
         if (vh > vw * 1.1) {
-          k = vh / H;
+          k = Math.max(vh / H, gSt ? GH / gSt[1] : 0);
           var cur = gm.elements[Math.max(0, Math.min(4, (o.gardenerAt || o.progress.current) - 1 - base))] || gm.elements[0];
           var focus = soon ? gm.elements[0].at[0] : (cur.at[0] + (cur.stand || cur.stop || cur.at)[0]) / 2; /* r9.9.19: miejsce i ogrodnik w kadrze */
           track.style.width = Math.round(W * k) + 'px'; track.style.height = vh + 'px';
@@ -394,6 +398,8 @@
         if (pb) { vh -= pb; kFit = Math.min((vw - 140) / Math.max(1, x1 - x0), (vh - Math.min(150, vh * 0.35)) / Math.max(1, y1 - y0)); k = Math.min(kCover, kFit); }
         var x = W * k <= vw ? (vw - W * k) / 2 : Math.min(0, Math.max(vw - W * k, vw / 2 - cx * k));
         var y = H * k <= vh ? (vh - H * k) / 2 : Math.min(0, Math.max(vh - H * k, vh / 2 - cy * k));
+        var miss = gSt ? GH - (gSt[1] * k + y) : 0; /* r26: jak w grze (R-9.16) — najpierw mapa schodzi, potem rośnie */
+        if (miss > 0) { y = Math.ceil(y + miss); if (y > 0) { k = headK(k, vh); y = Math.max(0, Math.ceil(GH - gSt[1] * k)); x = W * k <= vw ? (vw - W * k) / 2 : Math.min(0, Math.max(vw - W * k, vw / 2 - cx * k)); } }
         cam.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')';
         cam.style.setProperty('--inv', String(1 / k));
       }

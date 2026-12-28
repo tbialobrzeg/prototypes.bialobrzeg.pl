@@ -42,7 +42,7 @@
   },
   {
    "n": 4,
-   "name": "Zamarznięty strumyk z soplami i ciemiernikami",
+   "name": "Strumyk z soplami lodu",
    "at": [1160, 330],
    "stop": [959, 386.5],
    "branch": [959, 386.5],
@@ -51,7 +51,7 @@
   },
   {
    "n": 5,
-   "name": "Krąg oszronionych brzóz nad świecącą polaną przebiśniegów",
+   "name": "Oszronione brzozy nad polaną",
    "at": [340, 170],
    "stop": [568.0, 179.0],
    "branch": [654.5, 183],

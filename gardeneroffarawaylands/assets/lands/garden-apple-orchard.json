@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Kosz czerwonych jabłek pod jabłonką",
+   "name": "Kosz czerwonych jabłek",
    "at": [230, 500],
    "stop": [388.0, 572.0],
    "branch": [735, 627],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Drabina przy jabłoni złotych owoców",
+   "name": "Drabina przy złotej jabłoni",
    "at": [1225, 450],
    "stop": [1050.0, 426.0],
    "branch": [968, 440],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Grusze na murku (szpaler)",
+   "name": "Grusze na ceglanym murku",
    "at": [528, 390],
    "stop": [694.5, 313],
    "branch": [694.5, 313],

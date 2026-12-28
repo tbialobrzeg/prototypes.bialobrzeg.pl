@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Ławka pod pergolą pnącej hortensji",
+   "name": "Ławka pod pergolą hortensji",
    "at": [905, 178],
    "stop": [841.5, 335],
    "branch": [841.5, 335],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Wielka trzypiętrowa fontanna z tęczą",
+   "name": "Wielka fontanna z tęczą",
    "at": [320, 190],
    "stop": [463.5, 280],
    "branch": [463.5, 280],

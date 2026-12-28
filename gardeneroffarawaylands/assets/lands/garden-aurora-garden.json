@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Kamienna latarnia w jaśminie zimowym",
+   "name": "Latarnia w zimowym jaśminie",
    "at": [1198, 540],
    "stop": [1082, 486.5],
    "branch": [1082, 486.5],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Lustro czarnego lodu z odbiciem zorzy",
+   "name": "Lodowe lustro zorzy",
    "at": [458, 343],
    "stop": [435.5, 268],
    "branch": [435.5, 268],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Srebrne drzewko z lodowymi lampionami",
+   "name": "Srebrne drzewko z lampionami",
    "at": [880, 420],
    "stop": [875.5, 359.5], "stand": [986.5, 365],
    "branch": [875.5, 359.5],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Kryształowa altana pełna zimowych kwiatów",
+   "name": "Kryształowa altana",
    "at": [1155, 205],
    "stop": [1052, 375],
    "branch": [1052, 375],

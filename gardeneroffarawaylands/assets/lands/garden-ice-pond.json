@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Wysepka derenia i jaśminu zimowego",
+   "name": "Wysepka zimowego jaśminu",
    "at": [298, 280],
    "stop": [497.0, 258.0],
    "branch": [603, 238],
@@ -51,7 +51,7 @@
   },
   {
    "n": 5,
-   "name": "Zamarznięty wodospad z turkusowego lodu",
+   "name": "Zamarznięty wodospad",
    "at": [1255, 150],
    "stop": [1064.0, 159.0],
    "branch": [670.3, 149.7],

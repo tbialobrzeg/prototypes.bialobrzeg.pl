@@ -1,5 +1,11 @@
 # Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
 
+## r26 „Ogród z nazwą” (2026-12-28)
+
+- **Etykieta próby** (`component.level-label`): „Ogród n: nazwa miejsca”, jeden wiersz, w tym samym miejscu i z tą samą wysokością. Okno węższe niż 375 px: czcionka maleje, najmniej do 11,5 px, bez wielokropka. Układ szeroki: jeden wiersz, a gdy brakuje szerokości, złamanie po dwukropku. Wzmianki niżej o „Poziom n · ogród” są historyczne.
+- **Kwiat Konewki** (`component.combo-badge`), układ szeroki: pas nad planszą 112 px; w każdym z trzech etapów kwiat kończy się co najmniej 8 px pod licznikiem celu.
+- **Scena, telefon:** mały napis „Ogród n” co najmniej 12 px.
+
 ## r24 „Ślimak w drodze” (2026-12-27)
 
 - **Ujęcia ślimaka** według kąta drogi od pionu: do 16° z tyłu, do 42° ze skosu, dalej z boku. Rozmiar ślimaka bez zmian w każdym oknie.

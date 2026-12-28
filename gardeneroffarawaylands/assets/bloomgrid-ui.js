@@ -153,10 +153,10 @@
       var colH = H - 120, pcW = g.pc, pgW = g.pg, room = W - 80 - B(cw) - 72;
       var fitsW = function (p, q) { return 3 * (5 * p + 4 * q + 40) + 24 <= Math.max(380, room); };
       var SW = function (p, q) { return 5 * p + 4 * q + 42; }, mW = 18;
-      for (var pt = Math.round(cw / 2); pt > g.pc; pt--) { var q = pt >= 24 ? 3 : 2; if (fitsW(pt, q) && 79 + 76 + 72 + SW(pt, q) + 150 <= colH) { pcW = pt; pgW = q; mW = 42; break; } }
+      for (var pt = Math.round(cw / 2); pt > g.pc; pt--) { var q = pt >= 24 ? 3 : 2; if (fitsW(pt, q) && 64 + 112 + 72 + SW(pt, q) + 150 <= colH) { pcW = pt; pgW = q; mW = 42; break; } }
       var slotHW = 5 * pcW + 4 * pgW + mW, slotPxW = 5 * pcW + 4 * pgW + mW - 2;
       var sideWW = Math.max(380, 3 * slotPxW + 24); slotPxW = Math.floor((sideWW - 24) / 3); if ((sideWW - 3 * slotPxW) % 2) slotPxW -= 1;
-      var colFix = 79 + 76 + 72 + slotHW, slotH = Math.max(150, Math.min(216, colH - colFix));
+      /* r26: licznik celu 64, pasek Podlewania 112 (kwiat nie sięga licznika) */ var colFix = 64 + 112 + 72 + slotHW, slotH = Math.max(150, Math.min(216, colH - colFix));
       var o = withSizes(cw, pcW, { layout: 'wide', sp: { t: 32, b: 32 }, minH: B(cw) + 156, cardSlotH: slotH, saveOver: colH < colFix + slotH + 88, sideW: sideWW, slotPx: slotPxW, slotGap: (sideWW - 3 * slotPxW) / 2 });
       o.pg = pgW; o.slotH = slotHW; o.slotM = mW; return o;
     }
@@ -808,18 +808,15 @@
     });
     return function () { pill.classList.remove('is-fw', 'is-fw-still', 'is-fw-reduced', 'is-fw-anim', 'is-fw-skip'); img.setAttribute('src', src0); };
   };
-  /* component.level-label (r6, Q147, Q152; r8) — środek nagłówka gry klasycznej: „Poziom n” i nazwa ogrodu podróży (r8 zamiast nazwy motywu r7);
+  /* component.level-label (r6, Q147, Q152; r8) — środek nagłówka gry: „Ogród n: nazwa miejsca” (r26; dawniej „Poziom n” i nazwa ogrodu podróży (r8 zamiast nazwy motywu r7);
      ta sama budowa co nazwa trybu wyzwania. set(n, nazwa ogrodu, id ogrodu, id krainy). */
   BG.levelLabel = function (o) {
     var num = h('span', { 'class': 'bg-level-num' }), name = h('span', { 'class': 'bg-level-name' });
-    /* Zwykły tekst czytany „Poziom n: nazwa” (separator tylko dla czytnika); awans ogłasza plakietka awansu (role=status), etykieta nie ogłasza drugi raz. */
-    var sep = h('span', { 'class': 'bg-sr' }, ': ');
-    /* r7 (Q232): na telefonach etykieta stoi w wierszu pod nagłówkiem, w jednej linii „Poziom n · ogród” (kropka środkowa widoczna tylko tam). */
-    var dot = h('span', { 'class': 'bg-level-dot', 'aria-hidden': 'true' }, ' · ');
-    var el = h('div', { 'class': 'bg-level', 'data-component-id': 'component.level-label', 'data-element-id': o.elementId, 'data-variant': o.random ? 'random' : 'level' }, num, o.random ? null : [sep, dot, name]);
+    /* r26: „Ogród n: nazwa” jednym wierszem; gdy brak miejsca (mac-wide), łamie się po dwukropku. */
+    var el = h('div', { 'class': 'bg-level', 'data-component-id': 'component.level-label', 'data-element-id': o.elementId, 'data-variant': o.random ? 'random' : 'level' }, num, o.random ? null : name);
     var api = { el: el, set: function (n, gardenName, gardenId, landId) {
       /* r16: wariant random — samo „Losowy ogród”, bez numeru i nazwy ogrodu podróży (data-garden mówi, czyje jest tło). */
-      num.textContent = o.random ? o.S.home_random : BG.fmt(o.S.level, { n: n }); name.textContent = gardenName || '';
+      num.textContent = o.random ? o.S.home_random : BG.fmt(o.S.level, { n: n }) + ': '; name.textContent = gardenName || '';
       el.setAttribute('data-level', n); if (gardenId) el.setAttribute('data-garden', gardenId); if (landId) el.setAttribute('data-land', landId);
     } };
     api.set(o.level, o.gardenName, o.gardenId, o.landId);
@@ -1398,6 +1395,8 @@
   /* Nazwy krain i ogrodów z fixture (strings.lands, land_titles, gardens; pl i en), klucze z world.json. */
   BG.landName = function (S, land) { return (S.lands && S.lands[land.id]) || land.name; };
   BG.landTitle = function (S, land) { return (S.land_titles && S.land_titles[land.id]) || land.name; };
+  /* r26: własna nazwa ogrodu (miejsca) — fixtures `places`; step 1–5 w obrębie miejsca zbiorczego. */
+  BG.placeName = function (S, g, step) { return ((S.places && S.places[g.id]) || [])[step - 1] || ''; };
   BG.gardenName = function (S, g) { return (S.gardens && S.gardens[g.id]) || g.name; };
 
   /* component.place-fog (r8): jedna mgła — ten sam element w scenach ogrodu i krainy (ogrod.html), na tle gry (component.garden-backdrop)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Ogrodnik Dalekich Krain — prototyp r25</title>
+<title>Ogrodnik Dalekich Krain — prototyp r26</title>
 <link rel="stylesheet" href="assets/bloomgrid.css?v=r21">
 <script src="assets/bloomgrid-rules.js?v=r21"></script>
 <script src="assets/bloomgrid-ui.js?v=r21"></script>
@@ -112,7 +112,7 @@
       var top = window.frameElement && window.frameElement.classList.contains('bg-next') ? window.parent : window;
       top.__bgShow(urlFor(s, targetId), window.scrollY);
     },
-    /* r20: ekran startowy po przerwaniu sceny domem: „Graj · Poziom L” bez „Kontynuuj”, a następne „Graj” gra scenę od początku. */
+    /* r20: ekran startowy po przerwaniu sceny domem: „Graj · Ogród L” bez „Kontynuuj”, a następne „Graj” gra scenę od początku. */
     homeAt: function (L) {
       if (L === 1) return nav.go('home.first-run');
       try { sessionStorage.setItem('bloomgrid.prototype.home-at', String(L)); } catch (_) {}
@@ -292,7 +292,7 @@
   if (mode === 'user_preview' && view && view.focus) view.focus();
   if (mode === 'user_preview' && view && view.start) view.start();
 
-  /* screen.home (r17; R-3.1, R-4.6): malowany obraz na cały ekran (component.home-picture), nazwa na niebie, „Graj · Poziom n” i „Losowy ogród”.
+  /* screen.home (r17; R-3.1, R-4.6): malowany obraz na cały ekran (component.home-picture), nazwa na niebie, „Graj · Ogród n” i „Losowy ogród”.
      U góry okrągłe „Mapa ogrodów” i „Jak grać” oraz przełączniki dźwięku. Pierwsze „Graj” albo „Losowy ogród” (sc.intro) otwiera objaśnienie gry
      (component.game-explanation), a „Ruszamy!” prowadzi dalej; „?” otwiera je z „Wracam”. „Graj” wchodzi sceną wejścia do bieżącego poziomu.
      r16 (L5, L6, L10): „Losowy ogród” — „Za każdym razem inny”, potem „Ożywione ogrody: N”, a przy próbie w toku „Kontynuuj”; po ukończeniu
@@ -382,7 +382,7 @@
 
   /* screen.level-map (r9, Q-N4-9; r9.7, Q-N4-36): mapa poziomów do oglądania podróży — nagłówek z powrotem do ekranu startowego, mapa
      ogrodu bieżącego poziomu (r9.9.18: bez zakładek ogrodów; ukończone miejsca z ozdobą „ukończone”, ogrodnik przy bieżącym, mgła dalej) i przycisk
-     „Graj · Poziom n”. Po ostatnim poziomie karta „Kolejne ogrody wkrótce” z przyciskiem „Losowy ogród”. */
+     „Graj · Ogród n”. Po ostatnim poziomie karta „Kolejne ogrody wkrótce” z przyciskiem „Losowy ogród”. */
   /* screen.level-map, stan journey.end (r11, Q-N4-110): koniec podróży po poziomie 80 — Zorzowy ogród z ogrodnikiem przy altanie, zorza,
      przegląd 4 krain i karta „Odwiedzone ogrody znów kwitną”. Kolejność: ogród sam 1,4 s, krainy po kolei co 260 ms, potem tekst i przyciski. */
   function renderEnd(surface, ctx) {
@@ -429,7 +429,7 @@
         h('span', {}, gi >= LMAX / 5 ? BG.gardenName(S, g) + ' · ' + S.soon : BG.fmt(S.lmap_sub, { a: gi * 5 + 1, b: gi * 5 + 5, garden: BG.gardenName(S, g) }))),
       h('div', { 'class': 'bg-head-right' }, soundToggles(ctx, 'map')));
     /* r9.7 (Q-N4-36): mapa bez wybierania poziomów — bez karty poziomu, komunikatu „Najpierw ukończ poziom n” i powtórek; przycisk główny
-       „Graj · Poziom n” („Graj · Kontynuuj” przy zapisanej próbie) prowadzi jak „Graj” z ekranu startowego: wejście do poziomu, potem karta celu
+       „Graj · Ogród n” („Graj · Kontynuuj” przy zapisanej próbie) prowadzi jak „Graj” z ekranu startowego: wejście do poziomu, potem karta celu
        albo zapisana próba. Po poziomie 10 zamiast niego karta „Kolejne ogrody wkrótce”. */
     var playRow = null;
     var mv = BG.levelMapView({ S: S, world: world, GM: GM, gardenIndex: gi, progress: lv, gardenerAt: at, elementId: 'element.journey.map',
@@ -668,7 +668,7 @@
     var lsv = lvStart.state;
     var goalApi = BG.levelGoal({ S: S, loc: loc, progress: BGRules.goalProgress(lsv), seeds: BGRules.seedsLeft(lsv), elementId: 'element.game.level-goal' });
     var mergedLayout = geo.layout === 'phone-merged';
-    /* Etykieta próby (component.level-label): „Poziom n · ogród”; r16: wariant random — samo „Losowy ogród”. */
+    /* Etykieta próby (component.level-label): „Ogród n: nazwa”; r16: wariant random — samo „Losowy ogród”. */
     levelApi = BG.levelLabel({ S: S, elementId: 'element.game.level', level: LVN, random: rnd });
     var centerEl = levelApi.el;
     /* r8.5: para „Muzyka” / „Efekty” w prawym rogu nagłówka (to samo miejsce co na ekranie startowym). */
@@ -736,7 +736,7 @@
     var backdrop = null;
     function showLevel(L, fade) {
       var pos = posOf(L);
-      levelApi.set(rnd ? LVN : L, BG.gardenName(S, pos.garden), pos.garden.id, pos.land.id);
+      levelApi.set(rnd ? LVN : L, BG.placeName(S, pos.garden, pos.step), pos.garden.id, pos.land.id);
       surface.setAttribute('data-land', pos.landKey);
       surface.setAttribute('data-garden', pos.garden.id);
       var bd = BG.gardenBackdrop({ pos: pos, gm: GM[pos.garden.id], width: tg.width, height: tg.height, wide: geo.wide, elementId: 'element.game.garden-backdrop' });
@@ -911,7 +911,7 @@
       if (sc.levelEnd === 'step') lvEnd(sc.reason || 'bag', rnd && ctx.nav.live ? null : 'step');
       var wantCard = sc.goalCard || (ctx.nav.live && !sc.levelEnd && !sc.resumed && !sc.overlay && !sc.replay && !sc.ruleDemo && !sc.scene && !sc.tutorial && !sc.alert);
       if (wantCard) {
-        var gc = BG.levelGoalCard({ S: S, data: data, goal: state.goal, seeds: state.bag && state.bag.size ? state.bag.size : 0, still: !ctx.nav.live,
+        var gpos = rnd ? null : posOf(LVN), gc = BG.levelGoalCard({ S: S, data: Object.assign({}, data, gpos ? { place: BG.placeName(S, gpos.garden, gpos.step) } : {}), goal: state.goal, seeds: state.bag && state.bag.size ? state.bag.size : 0, still: !ctx.nav.live,
           flyTo: function () { return goalApi.el.querySelector('.bg-goal-ic'); }, onRule: function (k) { openDemos([k], true); },
           onClose: function () { if (overlay === gc.el) overlay = null; goalCardEl = null; screen.classList.remove('is-goalcard');
             /* r12: po „Start” pokaz zasad, których to urządzenie jeszcze nie widziało (w prototypie: w tym otwarciu strony). */

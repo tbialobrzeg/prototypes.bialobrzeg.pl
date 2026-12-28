@@ -68,7 +68,7 @@ Rewizja r9.9.1 „Tabliczka pod całym licznikiem kwiatów” na bazie r9.9 (Rep
 
 Rewizja r9.8 „Sucha ziemia w dołku” na bazie r9.7 (Tomasz 2026-12-12, T-5 wariant B): pole ziemi to sucha szarobrązowa ziemia z siatką spękań na dnie dołka pustego pola. Ożywione pole (darń i mech z kiełkiem, T-4 C) leży w tym samym dołku. Cegła i Kamień mają cień jak klocek. Szczegóły w `changelog.md`, raport w tabeli „Raport kontroli”, wiersz r9.8, zrzuty `tmp/r9/s18/`.
 
-Rewizja r9.7 „Wyjaśnienie czeka na Dalej, mapa do oglądania” na bazie r9.6: karta celu z historią (poziom 1) albo nowością (poziomy 3, 6, 7, 9) nie znika sama ani stuknięciem w tło — zamyka ją przycisk „Dalej” (Q-N4-35); mapa poziomów pokazuje podróż bez wybierania poziomów, z przyciskiem „Graj · Poziom n” (Q-N4-36); panel porażki ma „Ekran startowy”, karta wygranej tylko „Dalej” (Q-N4-37). Przegląd innych ekranów i raport w `changelog.md` i w tabeli „Raport kontroli”, wiersz r9.7; zrzuty `tmp/r9/s16/`.
+Rewizja r9.7 „Wyjaśnienie czeka na Dalej, mapa do oglądania” na bazie r9.6: karta celu z historią (poziom 1) albo nowością (poziomy 3, 6, 7, 9) nie znika sama ani stuknięciem w tło — zamyka ją przycisk „Dalej” (Q-N4-35); mapa poziomów pokazuje podróż bez wybierania poziomów, z przyciskiem „Graj · Ogród n” (Q-N4-36); panel porażki ma „Ekran startowy”, karta wygranej tylko „Dalej” (Q-N4-37). Przegląd innych ekranów i raport w `changelog.md` i w tabeli „Raport kontroli”, wiersz r9.7; zrzuty `tmp/r9/s16/`.
 
 Rewizja r9.6 „Szybszy marsz na dłuższej drodze” na bazie r9.5 (Q-N4-34): marsz ogrodnika do miejsca poziomu trwa najwyżej 3 s (krótka droga w tym samym tempie co dotąd), reszta sceny bez zmian; przejście po „Dalej” do karty celu 13,4 s → 9,8 s. Szczegóły w `changelog.md`, raport w tabeli „Raport kontroli”, wiersz r9.6, nagranie `tmp/r9/s14/dalej-r96.mp4`.
 
@@ -93,7 +93,7 @@ Rewizja r9.2 „Jasna ziemia i czytelne próbki” na bazie r9.1 (uwaga Tomasza 
 
 Rewizja r9.1 „Darń z kiełkiem” na bazie r9 (decyzja Tomasza T-4, 2026-12-11): pole zazielenione domyślnie ma wariant C, darń i mech z kiełkiem pośrodku pola. Warianty A i B zostają na `probki.html` do porównania. Raport kontroli r9.1: zmiana tylko domyślnej wartości `data-grass` (z `a` na `c`) i kolejności reguł CSS; stany z jawnym `grass` bez zmian; `checksums.sha256` przeliczony.
 
-Rewizja r9 „Poziomy z celem” (etap 1, poziomy 1–10) na bazie r8.7.4 (Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10). Ekran startowy ma „Graj · Poziom n”, „Wolna grządka” i „Wyzwanie dnia”. Doszła mapa poziomów (`screen.level-map`). Gra w poziomie ma licznik celu i worek nasion, kartę celu z nowością, ziemię zieleniejącą po wyczyszczeniu linii, cegłę i Kamień oraz planszę w kształcie. Koniec próby: Rozkwit nasion i karta z oceną kwiatami albo „Prawie!”. Pauza ma „Zacznij od nowa”. Próbki trawy A/B/C (T-4) są na `probki.html`. Szczegóły i ID: `changelog.md`. Mapa poziomów na telefonie: http://127.0.0.1:8741/index.html?mode=user_preview&state=journey.level-map&target=iphone-standard.
+Rewizja r9 „Poziomy z celem” (etap 1, poziomy 1–10) na bazie r8.7.4 (Reprezentant produktu 2026-12-11, Q-N4-1…Q-N4-10). Ekran startowy ma „Graj · Ogród n”, „Wolna grządka” i „Wyzwanie dnia”. Doszła mapa poziomów (`screen.level-map`). Gra w poziomie ma licznik celu i worek nasion, kartę celu z nowością, ziemię zieleniejącą po wyczyszczeniu linii, cegłę i Kamień oraz planszę w kształcie. Koniec próby: Rozkwit nasion i karta z oceną kwiatami albo „Prawie!”. Pauza ma „Zacznij od nowa”. Próbki trawy A/B/C (T-4) są na `probki.html`. Szczegóły i ID: `changelog.md`. Mapa poziomów na telefonie: http://127.0.0.1:8741/index.html?mode=user_preview&state=journey.level-map&target=iphone-standard.
 
 Rewizja r8.7.4 „Menu pod przełącznikami i krótka nazwa krainy” na bazie r8.7.3 (Reprezentant produktu 2026-12-07, runda BLG-85): na ekranie startowym w poziomie menu nie wyżej niż 8 px pod przełącznikami dźwięku; w karcie mapy krótkie nazwy krain, gdy najdłuższy tytuł nie mieści się obok kropek krain.
 
@@ -113,7 +113,7 @@ Rewizja r8.4 „Konewka: brak ruchu z Konewkami” na bazie r8.3 (Q469, Q470 B, 
 
 Rewizja r8 „Podróż przez krainy” na bazie r7.4 i zaakceptowanych szkiców (Q418–Q436): jedna spójna gra do przeklikania od ekranu startowego.
 - Ekran startowy z mapą podróży (4 krainy × 4 ogrody × 5 poziomów) zamiast obrazka; mapa, „Kontynuuj”, „Nowa gra” i „Zagraj ponownie” prowadzą przez wejście do poziomu (końcówka sceny ogrodu).
-- Gra klasyczna: tło z mapy bieżącego ogrodu z mgłą nad nieodkrytymi miejscami, „Poziom n · ogród”, kafle krainy; po karcie „Nowy poziom” cała scena przejścia (krok ogrodu, koniec ogrodu, zmiana krainy), potem gra wraca z nowym tłem. Krąg motywów r6–r7.4 usunięty.
+- Gra klasyczna: tło z mapy bieżącego ogrodu z mgłą nad nieodkrytymi miejscami, „Ogród n: nazwa”, kafle krainy; po karcie „Nowy poziom” cała scena przejścia (krok ogrodu, koniec ogrodu, zmiana krainy), potem gra wraca z nowym tłem. Krąg motywów r6–r7.4 usunięty.
 - Konewka w pigułce Podlewania zamiast +480 (karta 9, samouczek, podlewanie pól po jednym), trójka uzupełniana od razu, pauza w grze klasycznej i wyzwaniu dnia.
 - Jeden element = jeden komponent: wspólne okno (`component.panel`), jedna konewka, jedna mgła, jeden ogrodnik; mapa użycia w katalogu (`#reuse`).
 - 74 stany (23 nowe), 8 targetów; katalog 35 sekcji. Bez wywołań generatora. Szczegóły: `changelog.md` (r8), `responsive-spec.md` (sekcja r8). Sceny podróży do przeglądu: `podroz.html` i `ogrod.html?garden=<id>`.
@@ -136,7 +136,7 @@ Rewizja r7.1 na bazie r7 (commit 33b1276; Q237, Q219): zmienia tylko krąg motyw
 
 Rewizja r7 na bazie zaakceptowanej r6 (commit c57f4bf; brief r7, Q232–Q234). Zmiany:
 - Dwa przełączniki obok siebie, „Muzyka” (nuta) i „Efekty” (głośnik), na ekranie startowym i w nagłówku gry.
-- Na telefonach etykieta poziomu i wstęga wyzwania stoją w wierszu 24 px pod nagłówkiem, w jednej linii „Poziom n · <ogród>”.
+- Na telefonach etykieta poziomu i wstęga wyzwania stoją w wierszu 24 px pod nagłówkiem, w jednej linii „Ogród n: nazwa”.
 - Drabina czterech pochwał: „Świetnie!”, „Wspaniale!”, „Cudownie!”, „Rajski ogród!” (z rozbłyskiem płatków).
 - „Kolorowa rabata!” za linię jednego koloru (+500).
 - „Podlewanie” z rośliną w pięciu stopniach i trzema kroplami zamiast plakietki „Seria ×c”, dopisek „podlewanie +N”.
