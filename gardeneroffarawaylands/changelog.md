@@ -1,5 +1,13 @@
 # Changelog
 
+## r28 „Środkiem ścieżki, mocniej w wietrze” (2026-12-28)
+
+- Rewizja bazowa: `r27`. Rewizja docelowa: `r28`. Wejście: Tomasz 2026-12-28 („dojscie do ogrod 10 nadal scina droge w przegladarce”, „scina droge po przejsci schodow”, „ten normalny ma byc troche mocniejszy ale czasem ma byc podmuch zancznie mozcniejszy”), decyzje Reprezentanta z tego samego dnia.
+- **Trasy** (`walk`, `exitWalk` w `assets/lands/garden-*.json`): 33 z 96 tras odsunięte od brzegu drogi, bo maska liczy kamienie obrzeża jako drogę. W pięciu dojściach (Kwietna ściana 5, Jabłoniowy sad 1, Szklarnia o zmroku 2, Dyniowe pole 4, Różana brama 1) znika zbędny zwrot, więc marsz trwa 3,0 s zamiast 3,64 s.
+- **Dwa postoje** z kamieni na drogę: Kwietna ściana 5 [418, 268], Zorzowy ogród 3 [430, 250]. Mapy i maski bez zmian.
+- **Wiatr** (`component.garden-wind`, `assets/bloomgrid-wind.js`): kołysanie 1,25 px mapy (było 0,95), zwykły podmuch 3,6 px (było 2,7), a co drugi albo trzeci mocny: 6,2 px i o 1,2 s dłuższy szczyt. Pierwszy podmuch po 5 s i odstęp 12–18 s bez zmian. Tulipany w donicach Kwietnej ściany ruszają się słabiej, żeby zachowały kształt.
+- ID i stany bez zmian.
+
 ## r27 „Lekki wiatr” (2026-12-28)
 
 - Rewizja bazowa: `r26`. Rewizja docelowa: `r27`. Wejście: Tomasz 2026-12-28 („tlo podczas grania ma elmenty dynamiczne, jakies minimalne dajace warzenie ze tlo nie jest calkiem statyczne, nektore rosliny poruszaja sie na wietrze”), decyzje Reprezentanta z tego samego dnia.

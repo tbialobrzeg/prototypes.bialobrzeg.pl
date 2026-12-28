@@ -1,5 +1,10 @@
 # Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
 
+## r28 „Środkiem ścieżki, mocniej w wietrze” (2026-12-28)
+
+- **Ruch w tle próby** (`component.garden-wind`), w pikselach mapy: kołysanie najwyżej 1,25 px, zwykły podmuch najwyżej 4,4 px, mocny najwyżej 6,7 px i o 1,2 s dłuższy; razem z kołysaniem najwyżej 8 px. Mocny jest drugi, a potem po jednym albo dwóch zwykłych. Zastępuje liczby r27.
+- **Trasy scen** idą co najmniej 12 px mapy od brzegu drogi, a na drodze węższej niż 48 px co najmniej ćwierć jej szerokości; wyjątkiem są przejścia w bramach.
+
 ## r27 „Lekki wiatr” (2026-12-28)
 
 - **Ruch w tle próby** (`component.garden-wind`) jest liczony w pikselach mapy, więc w każdym oknie rusza się ta sama część rośliny. Kołysanie: dwa okresy (ok. 5 s i 3 s), odchylenie najwyżej 1 px mapy; podmuch najwyżej 3 px mapy, co 12–18 s, pierwszy po 5 s.

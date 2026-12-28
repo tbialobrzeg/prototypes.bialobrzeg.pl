@@ -313,8 +313,8 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
          ['Zmiana', 'Po scenie przejścia poziomu (<a href="#scene">element.game.level-scene</a>) gra wraca z nowym tłem i etykietą; stare tło nie przenika (scena je zakrywa).'],
          ['DOM', '<code>element.game.garden-backdrop</code>, <code>data-garden</code>, <code>data-land</code>, <code>data-revealed</code>; bez roli (dekoracja, <code>aria-hidden</code>). Powierzchnia gry ma <code>data-land</code> (spring | summer | autumn | winter) i <code>data-garden</code>.']],
         bdSpm));
-      root.append(section('component.garden-wind', 'Ruch w tle próby — lekki wiatr (r27)',
-        'Rośliny mapy ogrodu ledwo się kołyszą, co kilkanaście sekund z lewej idzie podmuch, czasem przelatuje motyl albo lecą płatki. Ruch jest na działającej grze (index.html); tu tylko opis.',
+      root.append(section('component.garden-wind', 'Ruch w tle próby — wiatr i podmuchy (r28)',
+        'Rośliny mapy ogrodu lekko się kołyszą, co kilkanaście sekund z lewej idzie podmuch, a co drugi albo trzeci raz mocny i dłuższy; czasem przelatuje motyl albo lecą płatki. Ruch jest na działającej grze (index.html); tu tylko opis.',
         [['Rusza się', 'kępy, korony drzew i trawa z list w <code>assets/bloomgrid-wind.js</code>; drogi, mury, woda, sprzęty i namalowane owady stoją.'],
          ['Drobiazgi', 'motyl co 22–34 s, płatki przy podmuchu; zima: śnieg; Szklarnia o zmroku: trzy świetliki.'],
          ['Stoi', 'przeciąganie, animacje planszy, karty, pokazy i ograniczenie ruchu w systemie. Gaśnie w 0,3 s, wraca w 0,9 s.'],

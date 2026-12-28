@@ -1,6 +1,6 @@
-/* component.garden-wind (r27) — ruch w tle gry: kępy i korony mapy kołyszą się, co kilkanaście sekund idzie podmuch, czasem przelatuje drobiazg.
+/* component.garden-wind (r28) — ruch w tle gry: kępy i korony mapy kołyszą się, co kilkanaście sekund idzie podmuch, a co drugi albo trzeci raz mocny; czasem przelatuje drobiazg.
    Warstwa leży w kadrze mapy pod mgłą. Rysuje tylko rośliny z PLANTS; reszta kadru jest przezroczysta, więc mur, droga, woda i owady stoją.
-   Układ: px mapy 1376×768. b = kępa [x środka, y podstawy, pół szerokości, wysokość], c = korona [x, y, rx, ry], n = nie ruszaj [x, y, rx, ry]. */
+   Układ: px mapy 1376×768. b = kępa [x środka, y podstawy, pół szerokości, wysokość, opcjonalnie waga ruchu (tulipany w donicach mniej, żeby główki się nie odkształcały)], c = korona [x, y, rx, ry], n = nie ruszaj [x, y, rx, ry]. */
 (function () {
   var W = 1376, H = 768, MW = 344, MH = 192;
   var PLANTS = {
@@ -8,7 +8,7 @@
     'hydrangea-fountain': { b: [[230, 345, 70, 105], [130, 305, 75, 160], [150, 180, 70, 80], [510, 240, 70, 115], [455, 160, 45, 80], [450, 430, 55, 120], [622, 415, 38, 90], [75, 520, 85, 120], [255, 595, 78, 115], [62, 362, 32, 60], [185, 460, 35, 105], [350, 490, 45, 60], [410, 565, 34, 80], [1080, 480, 55, 92], [1275, 560, 62, 98], [1295, 285, 40, 105], [1350, 285, 34, 80], [50, 640, 50, 44], [170, 640, 60, 44], [290, 640, 50, 42], [405, 640, 45, 42], [490, 640, 42, 66], [895, 640, 48, 66], [990, 640, 50, 44], [1095, 640, 48, 36], [1195, 640, 50, 44], [1320, 640, 55, 44], [45, 768, 60, 125], [170, 768, 75, 118], [305, 768, 80, 118], [480, 768, 95, 122], [895, 768, 95, 122], [1075, 768, 85, 118], [1225, 768, 80, 122], [1345, 768, 50, 118]], c: [[845, 62, 65, 24], [980, 107, 45, 24], [1095, 25, 80, 26], [1345, 100, 36, 32]], n: [[98, 563, 20, 18], [830, 577, 18, 16], [1060, 600, 20, 16], [322, 225, 122, 66], [320, 90, 55, 75], [1195, 430, 58, 80], [1155, 505, 74, 42], [95, 395, 88, 20]], drift: 'butterfly', petal: 'berry' },
     'maple-grove': { b: [[110, 385, 105, 140], [270, 325, 48, 65], [405, 355, 40, 78], [95, 500, 48, 105], [360, 520, 80, 115], [60, 625, 66, 130], [450, 630, 62, 105], [775, 290, 45, 55], [630, 440, 36, 65], [762, 500, 62, 88], [575, 460, 30, 55], [875, 220, 26, 40], [1345, 330, 40, 80], [1340, 640, 45, 110], [1335, 555, 40, 60], [905, 635, 26, 50], [40, 768, 48, 122], [130, 768, 62, 75], [250, 768, 70, 62], [1070, 768, 66, 80], [1185, 768, 60, 85], [1300, 768, 95, 135], [45, 430, 55, 95], [775, 165, 26, 30]], c: [[60, 70, 75, 65], [265, 50, 80, 48], [380, 40, 55, 50], [460, 45, 55, 50], [575, 40, 85, 50], [790, 45, 90, 48], [885, 45, 60, 50], [1085, 85, 110, 70], [1250, 50, 130, 48]], n: [[25, 455, 12, 10], [1222, 483, 12, 10], [215, 475, 78, 80], [325, 260, 40, 95]], drift: 'leaf', petal: 'autumn-leaf' },
     'snowdrop-glade': { b: [[60, 680, 65, 165], [150, 685, 55, 110], [320, 670, 78, 125], [400, 665, 45, 70], [475, 668, 38, 74], [265, 298, 52, 72], [385, 298, 42, 72], [970, 345, 50, 94], [1240, 455, 54, 96], [1300, 295, 45, 70], [945, 640, 20, 58], [975, 655, 20, 100], [1008, 620, 26, 60], [1042, 665, 28, 72], [1100, 640, 22, 50], [1143, 660, 24, 62], [1250, 650, 65, 80], [1325, 685, 32, 72], [1355, 635, 24, 62], [1282, 600, 22, 55], [905, 275, 26, 48], [1122, 245, 34, 65]], c: [[232, 430, 75, 90], [85, 340, 90, 100], [870, 215, 28, 34], [1185, 185, 40, 50], [1342, 470, 48, 65], [1345, 105, 48, 95], [50, 90, 55, 85]], n: [[1160, 550, 85, 58]], drift: 'snow' },
-    'blossom-wall': { b: [[335, 392, 28, 64], [365, 410, 22, 50], [395, 425, 26, 56], [455, 345, 30, 58], [490, 355, 22, 50], [520, 370, 22, 54], [562, 420, 28, 60], [432, 485, 30, 58], [390, 525, 45, 56], [150, 585, 36, 65], [225, 598, 32, 42], [480, 135, 40, 50], [815, 135, 32, 42], [980, 118, 28, 58], [1055, 115, 32, 46], [1240, 140, 30, 68], [1185, 135, 30, 38], [930, 285, 36, 66], [975, 298, 30, 42], [790, 290, 30, 34], [650, 372, 50, 52], [720, 325, 44, 44], [1235, 355, 36, 76], [1335, 400, 45, 80], [880, 768, 40, 45], [1110, 768, 62, 75], [270, 768, 78, 85], [395, 768, 45, 48], [150, 768, 50, 40], [40, 390, 40, 100], [95, 395, 42, 62], [1185, 600, 20, 65], [990, 550, 16, 60], [1345, 150, 40, 100]], c: [[270, 75, 165, 85], [1090, 420, 110, 60], [990, 455, 16, 45], [1185, 480, 18, 50]], n: [[1298, 219, 12, 12], [1070, 490, 48, 60], [200, 470, 42, 95], [1070, 240, 42, 60], [320, 205, 70, 50]], drift: 'butterfly', petal: 'berry' },
+    'blossom-wall': { b: [[335, 392, 28, 64, .65], [365, 410, 22, 50, .65], [395, 425, 26, 56, .65], [455, 345, 30, 58, .65], [490, 355, 22, 50, .65], [520, 370, 22, 54, .65], [562, 420, 28, 60, .65], [432, 485, 30, 58, .65], [390, 525, 45, 56], [150, 585, 36, 65], [225, 598, 32, 42], [480, 135, 40, 50], [815, 135, 32, 42], [980, 118, 28, 58], [1055, 115, 32, 46], [1240, 140, 30, 68], [1185, 135, 30, 38], [930, 285, 36, 66], [975, 298, 30, 42], [790, 290, 30, 34], [650, 372, 50, 52], [720, 325, 44, 44], [1235, 355, 36, 76], [1335, 400, 45, 80], [880, 768, 40, 45], [1110, 768, 62, 75], [270, 768, 78, 85], [395, 768, 45, 48], [150, 768, 50, 40], [40, 390, 40, 100], [95, 395, 42, 62], [1185, 600, 20, 65], [990, 550, 16, 60], [1345, 150, 40, 100]], c: [[270, 75, 165, 85], [1090, 420, 110, 60], [990, 455, 16, 45], [1185, 480, 18, 50]], n: [[1298, 219, 12, 12], [1070, 490, 48, 60], [200, 470, 42, 95], [1070, 240, 42, 60], [320, 205, 70, 50]], drift: 'butterfly', petal: 'berry' },
     'lily-pond': { b: [[35, 100, 45, 100], [120, 90, 45, 60], [220, 95, 50, 65], [430, 130, 45, 120], [530, 205, 34, 75], [345, 80, 50, 70], [530, 85, 58, 75], [585, 105, 28, 34], [860, 95, 55, 88], [945, 95, 32, 72], [810, 110, 30, 48], [1005, 125, 48, 120], [1085, 85, 42, 65], [1190, 85, 45, 70], [1240, 130, 45, 120], [1350, 155, 40, 140], [210, 200, 80, 80], [560, 380, 125, 180], [30, 485, 42, 140], [280, 500, 40, 130], [432, 425, 50, 50], [450, 590, 52, 95], [690, 530, 38, 78], [725, 560, 28, 35], [860, 640, 52, 110], [885, 665, 50, 55], [905, 455, 36, 75], [900, 270, 38, 75], [1140, 295, 40, 75], [960, 380, 85, 80], [1340, 400, 48, 125], [1135, 575, 110, 145]], c: [], n: [[92, 182, 14, 14], [403, 353, 18, 16], [343, 173, 14, 12], [240, 514, 14, 12], [798, 146, 12, 10], [1015, 225, 88, 100], [1065, 268, 44, 52]], drift: 'butterfly', petal: 'berry' },
     'dusk-greenhouse': { b: [[70, 245, 85, 135], [130, 125, 30, 60], [205, 200, 40, 120], [265, 175, 30, 85], [310, 180, 30, 50], [600, 180, 40, 70], [660, 180, 36, 92], [780, 195, 90, 155], [840, 215, 30, 75], [900, 230, 32, 50], [40, 395, 45, 125], [60, 510, 70, 110], [50, 660, 55, 140], [160, 535, 28, 56], [245, 595, 26, 68], [348, 670, 32, 65], [1065, 310, 36, 76], [1135, 345, 40, 65], [1215, 345, 44, 72], [1335, 320, 45, 130], [1310, 410, 38, 70], [1340, 470, 28, 85], [1325, 690, 50, 200], [1150, 685, 18, 48], [1195, 665, 18, 45], [1230, 650, 18, 55], [1250, 680, 16, 60]], c: [], n: [[36, 89, 12, 10], [415, 556, 14, 12], [319, 78, 16, 28], [570, 78, 16, 28], [1090, 130, 200, 110], [225, 600, 100, 34], [330, 530, 26, 42]], drift: 'firefly', petal: 'berry' },
     'rose-arch': { b: [[485, 370, 40, 85], [553, 400, 38, 88], [625, 412, 38, 82], [700, 430, 42, 82], [180, 500, 62, 100], [270, 490, 50, 58], [215, 545, 48, 64], [370, 535, 48, 70], [300, 565, 40, 52], [130, 310, 28, 60], [120, 260, 20, 38], [370, 290, 28, 68], [690, 545, 65, 58], [635, 555, 20, 38], [590, 630, 40, 48], [940, 570, 58, 80], [860, 620, 55, 65], [985, 440, 24, 52], [930, 385, 28, 45], [845, 355, 32, 34], [960, 255, 45, 120], [1090, 220, 40, 60], [1235, 330, 58, 95], [1255, 260, 50, 92], [495, 140, 45, 60], [890, 140, 55, 65], [1240, 140, 40, 45], [20, 145, 26, 65]], c: [], n: [[250, 240, 98, 100], [1095, 240, 80, 85], [487, 385, 24, 26], [553, 410, 24, 26], [627, 425, 24, 26], [701, 445, 24, 26]], drift: 'butterfly', petal: 'summer-poppy' },
@@ -31,7 +31,7 @@
     var out = new Uint8Array(MW * MH * 4);
     for (var j = 0; j < MH; j++) for (var i = 0; i < MW; i++) {
       var x = (i + .5) * W / MW, y = (j + .5) * H / MH, w = green ? green[j * MW + i] : 0;
-      p.b.forEach(function (q) { var u = Math.abs(x - q[0]) / (q[2] * 1.1), v = (q[1] - y) / q[3]; if (u >= 1 || v <= 0 || v >= 1.1) return; var top = Math.max(0, v - .45) / .62, r = Math.hypot(u, top); /* kopuła: ku górze węższa */ if (r < 1) w = Math.max(w, smooth(0, .9, v) * (1 - smooth(.72, 1, r))); });
+      p.b.forEach(function (q) { var u = Math.abs(x - q[0]) / (q[2] * 1.1), v = (q[1] - y) / q[3]; if (u >= 1 || v <= 0 || v >= 1.1) return; var top = Math.max(0, v - .45) / .62, r = Math.hypot(u, top); /* kopuła: ku górze węższa */ if (r < 1) w = Math.max(w, (q[4] || 1) * smooth(0, .9, v) * (1 - smooth(.72, 1, r))); });
       p.c.forEach(function (q) { var r = Math.hypot((x - q[0]) / (q[2] * 1.15), (y - q[1]) / (q[3] * 1.15)); if (r < 1) w = Math.max(w, .62 * (1 - smooth(.55, 1, r))); });
       p.n.forEach(function (q) { var r = Math.hypot((x - q[0]) / (q[2] * 2), (y - q[1]) / (q[3] * 2)); if (r < 1) w *= smooth(.5, 1, r); });
       out[(j * MW + i) * 4] = Math.round(w * 255); out[(j * MW + i) * 4 + 3] = 255;
@@ -39,13 +39,13 @@
     return out;
   }
   var VS = 'attribute vec2 p;uniform vec4 r;varying vec2 m;void main(){m=r.xy+(p*.5+.5)*vec2(r.z,r.w);m.y=r.y+(.5-p.y*.5)*r.w;gl_Position=vec4(p,0.,1.);}';
-  var FS = 'precision highp float;varying vec2 m;uniform sampler2D map,mask;uniform float t,g,a;const vec2 S=vec2(1376.,768.);' +
+  var FS = 'precision highp float;varying vec2 m;uniform sampler2D map,mask;uniform float t,g,a;uniform vec3 f0;const vec2 S=vec2(1376.,768.);' +
     'void main(){float w=texture2D(mask,m/S).r;if(w<.008||a<=0.){gl_FragColor=vec4(0.);return;}' +
     'float f=m.x*.013+m.y*.021+1.1*sin(m.x*.047)*sin(m.y*.039);' +
     'float s=.62*sin(t*1.25+f)+.38*sin(t*2.05+f*1.9+1.7);' +                                   /* kołysanie: okres 5,0 s i 3,1 s, każda kępa w innej fazie */
-    'float q=g-(m.x+m.y*.25)/620.;' +                                                         /* podmuch idzie od lewej, 620 px/s */
-    'float e=q>0.?smoothstep(0.,.7,q)*exp(-max(q-.7,0.)*1.1):0.;' +
-    'float d=w*a*(.95*s+e*(2.7+.8*sin(q*7.+f)));' +
+    'float q=g-(m.x+m.y*.25)/620.;' +                                                         /* podmuch idzie od lewej, 620 px/s; f0 = siła w px mapy, ile s trwa w szczycie, falowanie; razem z kołysaniem najwyżej 8 px, bo dalej rośliny się odkształcają */
+    'float e=q>0.?smoothstep(0.,.7,q)*exp(-max(q-.7-f0.y,0.)*1.1):0.;' +
+    'float d=w*a*(1.25*s+e*f0.x*(1.+f0.z*sin(q*7.+f)));' +
     'vec2 o=vec2(d,abs(d)*.12);vec4 c=texture2D(map,(m-o)/S);float k=smoothstep(.008,.05,w);gl_FragColor=vec4(c.rgb*k,k);}';
   function attach(cam, garden, img, view) { /* view: {x, y, k, w, h} — kadr mapy na ekranie */
     var p = PLANTS[garden]; if (!p) return null;
@@ -61,12 +61,12 @@
     tex(0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
     tex(1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, MW, MH, 0, gl.RGBA, gl.UNSIGNED_BYTE, maskOf(p, img));
     var u = function (n) { return gl.getUniformLocation(pr, n); }; gl.uniform1i(u('map'), 0); gl.uniform1i(u('mask'), 1); gl.uniform4f(u('r'), rx, ry, rw, rh); gl.viewport(0, 0, cv.width, cv.height);
-    var ut = u('t'), ug = u('g'), ua = u('a');
+    var ut = u('t'), ug = u('g'), ua = u('a'), uf = u('f0');
     cam.insertBefore(cv, cam.firstChild);
-    return { drift: p.drift, petal: p.petal, el: cv, draw: function (t, g, a) { gl.uniform1f(ut, t); gl.uniform1f(ug, g); gl.uniform1f(ua, a); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
+    return { drift: p.drift, petal: p.petal, el: cv, draw: function (t, g, a, strong) { gl.uniform3f(uf, strong ? 6.2 : 3.6, strong ? 1.2 : 0, strong ? .08 : .22); gl.uniform1f(ut, t); gl.uniform1f(ug, g); gl.uniform1f(ua, a); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
   }
   /* Sterowanie: ruch gaśnie w 300 ms, gdy quiet() (przeciąganie, animacja ruchu, karta), i wraca w 900 ms; w pełni zgaszony nie rysuje.
-     Ograniczenie ruchu w systemie: brak warstwy. 30 klatek na sekundę. Pierwszy podmuch po 5 s, następne co 12–18 s. */
+     Ograniczenie ruchu w systemie: brak warstwy. 30 klatek na sekundę. Pierwszy podmuch po 5 s, następne co 12–18 s. Drugi jest mocny, a potem mocny przychodzi po jednym albo dwóch zwykłych. */
   function run(o) { /* {map (bg-gmap), cam, garden, land, src, view, quiet} */
     var still = window.matchMedia('(prefers-reduced-motion: reduce)'), off = false, slow = 0, span = 0, frames = 0, seen = 0;
     if (!PLANTS[o.garden]) return;
@@ -76,7 +76,7 @@
       if (!o.map.isConnected) return;
       var w = attach(o.cam, o.garden, img, o.view); if (!w) return;
       var layer = document.createElement('div'); layer.className = 'bg-drift'; layer.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none'; o.map.append(layer);
-      var P = PLANTS[o.garden], a = 0, clock = 0, last = performance.now(), drawn = 0, gust = 5, nextGust = 5, flight = 9, V = o.view, rnd = function (x, y) { return x + Math.random() * (y - x); };
+      var P = PLANTS[o.garden], a = 0, clock = 0, last = performance.now(), drawn = 0, gust = 5, nextGust = 5, strong = false, calm = 1, flight = 9, V = o.view, rnd = function (x, y) { return x + Math.random() * (y - x); };
       function item(cls, size, src) { var e = document.createElement(src ? 'img' : 'i'); if (src) { e.src = src; e.alt = ''; } e.style.cssText = 'position:absolute;left:0;top:0;width:' + size + 'px;will-change:transform;' + (src ? 'height:auto' : cls); layer.append(e); return e; }
       function petals(n) { for (var i = 0; i < n; i++) (function () { var y = rnd(.04, .42) * V.h, e = item('', rnd(11, 15), 'assets/img/petal-' + P.petal + '.webp'), d = rnd(5200, 7600), dy = rnd(.1, .24) * V.h, s = rnd(-1, 1) < 0 ? -1 : 1, k = [];
         for (var j = 0; j <= 12; j++) { var u = j / 12; k.push({ transform: 'translate(' + (-30 + (V.w + 60) * u) + 'px,' + (y + dy * u + Math.sin(u * 9 + i) * 14) + 'px) rotate(' + s * 520 * u + 'deg) scaleY(' + (.55 + .45 * Math.cos(u * 14)) + ')', opacity: u < .08 || u > .94 ? 0 : .95 }); }
@@ -99,9 +99,9 @@
         if (a === 0) { if (drawn) { w.draw(clock, -9, 0); drawn = 0; layer.getAnimations({ subtree: true }).forEach(function (x) { x.pause(); }); } return; }
         if (!drawn) { drawn = 1; layer.getAnimations({ subtree: true }).forEach(function (x) { x.play(); }); }
         clock += dt;
-        if (clock > nextGust) { gust = clock; nextGust = clock + rnd(12, 18); if (P.petal && P.drift !== 'snow' && P.drift !== 'firefly') petals(V.w > 700 ? 5 : 3); }
+        if (clock > nextGust) { gust = clock; nextGust = clock + rnd(12, 18); strong = calm === 0; calm = strong ? 1 + Math.round(Math.random()) : calm - 1; if (P.petal && P.drift !== 'snow' && P.drift !== 'firefly') petals(V.w > 700 ? 5 : 3); }
         if (P.drift === 'butterfly' && clock > flight) { flight = clock + rnd(22, 34); butterfly(); }
-        w.draw(clock, clock - gust, a * a * (3 - 2 * a));
+        w.draw(clock, clock - gust, a * a * (3 - 2 * a), strong);
       })(performance.now());
     }, function () {});
   }
