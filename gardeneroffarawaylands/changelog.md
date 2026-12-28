@@ -1,5 +1,15 @@
 # Changelog
 
+## r27 „Lekki wiatr” (2026-12-28)
+
+- Rewizja bazowa: `r26`. Rewizja docelowa: `r27`. Wejście: Tomasz 2026-12-28 („tlo podczas grania ma elmenty dynamiczne, jakies minimalne dajace warzenie ze tlo nie jest calkiem statyczne, nektore rosliny poruszaja sie na wietrze”), decyzje Reprezentanta z tego samego dnia.
+- **Ruch w tle próby** (nowy `component.garden-wind`, `assets/bloomgrid-wind.js`): kępy, korony drzew i trawa mapy ogrodu ledwo się kołyszą, co kilkanaście sekund z lewej idzie podmuch. Drogi, mury, woda, ule, latarnie i namalowane owady stoją.
+- **Drobiazgi:** co 22–34 s przelatuje motyl (nowy `assets/img/butterfly.webp`, wycięty z mapy Fontanny hortensji), przy podmuchu lecą 3–5 płatków (jesienią złote liście); zimą zamiast nich pada śnieg, w Szklarni o zmroku krążą trzy świetliki. Lecą za planszą i licznikami.
+- **Kiedy stoi:** przeciąganie, Rozkwit i inne animacje planszy, karty, pokazy; gaśnie w 0,3 s i wraca w 0,9 s. Ograniczenie ruchu w systemie wyłącza go całkiem, także w trakcie próby. Gdy urządzenie nie nadąża (dwa razy z rzędu średnio poniżej 40 klatek na sekundę przez 2 s) albo WebGL przestaje działać, tło stoi do końca próby.
+- **Etykieta sceny** gaśnie, zanim ogrodnik pod nią wejdzie (wyjścia bramą, Staw z liliami 5, Lodowy staw 5). **Nazwa krainy** na mapie w wąskim telefonie jest mniejsza zamiast uciętej. Zgoda Reprezentanta 2026-12-28.
+- Teksty zgodne z wymaganiami: angielska nowość dwóch celów (R-9.37), karta wygranej Losowego ogrodu z dwoma celami „Ogród ożywiony!” (R-9.60).
+- ID i stany bez zmian; zrzuty stanów bez ruchu są takie jak w r26 poza tymi miejscami.
+
 ## r26 „Ogród z nazwą” (2026-12-28)
 
 - Rewizja bazowa: `r25`. Rewizja docelowa: `r26`. Wejście: Tomasz 2026-12-28 („czy slowo poziom powinno byc uzywane skoro chodzimy po ogrodach ?”, „a czemu nie Ogrod 3: nazwa i ogrod numerujemy od 1 do pelnej ilosci po krinach”, „w przegladarce kwiat z konewki nie musi nachodzic na wynik”), decyzje Reprezentanta z tego samego dnia.

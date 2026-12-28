@@ -1,5 +1,14 @@
 # Ogrodnik Dalekich Krain — specyfikacja responsywności i ruchu
 
+## r27 „Lekki wiatr” (2026-12-28)
+
+- **Ruch w tle próby** (`component.garden-wind`) jest liczony w pikselach mapy, więc w każdym oknie rusza się ta sama część rośliny. Kołysanie: dwa okresy (ok. 5 s i 3 s), odchylenie najwyżej 1 px mapy; podmuch najwyżej 3 px mapy, co 12–18 s, pierwszy po 5 s.
+- **Motyl** (26 px na telefonie, 36 px w układzie szerokim) pierwszy raz po ok. 9 s, potem co 22–34 s. **Płatki** na telefonie 3, w układzie szerokim 5 na podmuch. **Śnieg** 12 i 22 płatki.
+- **Warstwa** leży pod planszą, trójką, licznikami i przyciskami i nie przyjmuje dotyku.
+- **Ograniczenie ruchu:** tło stoi, drobiazgów nie ma.
+- **Etykieta sceny a ogrodnik:** gdy głowa ogrodnika weszłaby pod etykietę u góry, etykieta gaśnie w 300 ms, zanim do tego dojdzie (zapas 8 px), i w tej części sceny nie wraca; gdy stoi pod nią od początku, etykiety nie ma wcale. Dotyczy wyjść bramą oraz miejsc Lodowy staw 5 i Staw z liliami 5.
+- **Nazwa krainy na mapie poziomów** mieści się w jednym wierszu bez wielokropka: czcionka maleje z 20 px, najmniej do 12 px, a podpis „Ogrody a–b” nie jest od niej większy (najmniej 11,5 px).
+
 ## r26 „Ogród z nazwą” (2026-12-28)
 
 - **Etykieta próby** (`component.level-label`): „Ogród n: nazwa miejsca”, jeden wiersz, w tym samym miejscu i z tą samą wysokością. Okno węższe niż 375 px: czcionka maleje, najmniej do 11,5 px, bez wielokropka. Układ szeroki: jeden wiersz, a gdy brakuje szerokości, złamanie po dwukropku. Wzmianki niżej o „Poziom n · ogród” są historyczne.

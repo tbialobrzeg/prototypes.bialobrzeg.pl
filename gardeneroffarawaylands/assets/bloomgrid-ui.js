@@ -1428,7 +1428,9 @@
     var x = Math.min(0, Math.max(sw - W * k, sw / 2 - at[0] * k)), y = Math.min(0, Math.max(sh - H * k, sh / 2 - at[1] * k));
     var cam = h('div', { 'class': 'bg-gmap-cam', style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + o.pos.garden.img + ')', transform: 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k + ')' } });
     gm.elements.forEach(function (el) { if (el.n <= n) return; (el.fog || []).forEach(function (b) { cam.append(BG.fog(b, 'place')); }); });
-    return h('div', { 'class': 'bg-gmap', 'data-component-id': 'component.garden-backdrop', 'data-element-id': o.elementId || null, 'data-garden': o.pos.garden.id, 'data-land': o.pos.land.id, 'data-revealed': String(n), 'aria-hidden': 'true' }, cam);
+    var out = h('div', { 'class': 'bg-gmap', 'data-component-id': 'component.garden-backdrop', 'data-element-id': o.elementId || null, 'data-garden': o.pos.garden.id, 'data-land': o.pos.land.id, 'data-revealed': String(n), 'aria-hidden': 'true' }, cam);
+    out.windView = { x: Math.round(x), y: Math.round(y), k: k, w: sw, h: sh };
+    return out;
   };
 
   /* component.watering-can-icon (r8): jedna konewka — przycisk Konewki, konewka nad podlewanym polem, samouczek, karta 5 (kropelki) i karta 9

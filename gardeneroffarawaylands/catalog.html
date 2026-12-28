@@ -313,6 +313,12 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
          ['Zmiana', 'Po scenie przejścia poziomu (<a href="#scene">element.game.level-scene</a>) gra wraca z nowym tłem i etykietą; stare tło nie przenika (scena je zakrywa).'],
          ['DOM', '<code>element.game.garden-backdrop</code>, <code>data-garden</code>, <code>data-land</code>, <code>data-revealed</code>; bez roli (dekoracja, <code>aria-hidden</code>). Powierzchnia gry ma <code>data-land</code> (spring | summer | autumn | winter) i <code>data-garden</code>.']],
         bdSpm));
+      root.append(section('component.garden-wind', 'Ruch w tle próby — lekki wiatr (r27)',
+        'Rośliny mapy ogrodu ledwo się kołyszą, co kilkanaście sekund z lewej idzie podmuch, czasem przelatuje motyl albo lecą płatki. Ruch jest na działającej grze (index.html); tu tylko opis.',
+        [['Rusza się', 'kępy, korony drzew i trawa z list w <code>assets/bloomgrid-wind.js</code>; drogi, mury, woda, sprzęty i namalowane owady stoją.'],
+         ['Drobiazgi', 'motyl co 22–34 s, płatki przy podmuchu; zima: śnieg; Szklarnia o zmroku: trzy świetliki.'],
+         ['Stoi', 'przeciąganie, animacje planszy, karty, pokazy i ograniczenie ruchu w systemie. Gaśnie w 0,3 s, wraca w 0,9 s.'],
+         ['Miejsce', 'nad mapą, pod planszą i licznikami; <code>aria-hidden</code>, bez dotyku.']], document.createElement('div')));
 
       /* Palety krain */
       var landKeys = [['spring', 'Wiosenna Łąka'], ['summer', 'Letni Różany Ogród'], ['autumn', 'Złoty Sad'], ['winter', 'Szronowy Ogród']];
@@ -611,11 +617,11 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
     root.append(section('component.level-label', 'Etykieta próby',
       'Środek nagłówka gry: na poziomie „' + BG.fmt(S.level, { n: 3 }) + '” i nazwa ogrodu podróży, w losowym ogrodzie samo „' + S.home_random + '” (r16, L11).',
       [['Warianty', '<code>data-variant="level"</code> — „Ogród n: nazwa”; <code>data-variant="random"</code> — „' + S.home_random + '” bez numeru i nazwy ogrodu. Dane: <code>data-garden</code>, <code>data-land</code> (tło próby).'],
-       ['Wygląd', 'Kremowa tabliczka (<code>rgba(255,246,226,.92)</code>, wystaje 4 px w pionie i 12 px w bok); „Ogród n” 16 px / 800 <code>#2A1C10</code>, nazwa ogrodu 12,5 px / 700 <code>#5A4630</code> w jednym wierszu; interlinia 1,15. mac-wide: 18 / 14 px. Kontrast ≥ 6,9:1 na każdym tle.'],
+       ['Wygląd', 'Kremowa tabliczka (<code>rgba(255,246,226,.92)</code>, wystaje 4 px w pionie i 12 px w bok); „Ogród n” 16 px / 800 <code>#2A1C10</code>, nazwa ogrodu 12,5 px / 700 <code>#5A4630</code> w jednym wierszu; interlinia 1,15. mac-wide: 18 / 16 px. Kontrast ≥ 6,9:1 na każdym tle.'],
        ['Zmiana poziomu', 'Brak: etykieta nie zmienia się w trakcie próby.'],
        ['Stany interakcji', 'Brak.'],
        ['Rola i nazwa dostępna', 'Zwykły tekst czytany „' + BG.fmt(S.level, { n: 3 }) + ': ' + BG.gardenName(S, W.lands[0].gardens[0]) + '” (dwukropek tylko dla czytnika).'],
-       ['Responsywność', 'mac-wide: środek nagłówka, na poziomie dwa wiersze. Telefony (także w poziomie) — wiersz 24 px pod nagłówkiem, jedna linia (14 / 13 px) na tabliczce 20 px, wyśrodkowana; nie zawija się, a gdy brak miejsca, nazwa ogrodu skraca się wielokropkiem.']],
+       ['Responsywność', 'mac-wide: środek nagłówka, na poziomie dwa wiersze. Telefony (także w poziomie) — wiersz 24 px pod nagłówkiem, jedna linia (14 / 13 px) na tabliczce 20 px, wyśrodkowana; nie zawija się, a gdy brak miejsca, czcionka maleje, najmniej do 11,5 px, bez wielokropka.']],
       /* r8: nazwa ogrodu podróży zamiast motywu; najdłuższa nazwa — „Ostrokrzewowy dziedziniec” (poziom 51–55). */
       [1, 7, 24, 53, 80].map(function (L) { var p = BG.journeyPos(W, L); return spm('poziom ' + L, BG.landName(S, p.land), h('div', { style: { padding: '8px 24px' } }, BG.levelLabel({ S: S, elementId: 'catalog.level.' + L, level: L, gardenName: BG.gardenName(S, p.garden), gardenId: p.garden.id, landId: p.land.id }).el)); })
         .concat([spm('losowy ogród (r16)', '', h('div', { style: { padding: '8px 24px' } }, BG.levelLabel({ S: S, elementId: 'catalog.level-random', level: 1, random: true }).el))])));

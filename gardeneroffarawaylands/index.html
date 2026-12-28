@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Ogrodnik Dalekich Krain — prototyp r26</title>
+<title>Ogrodnik Dalekich Krain — prototyp r27</title>
 <link rel="stylesheet" href="assets/bloomgrid.css?v=r21">
 <script src="assets/bloomgrid-rules.js?v=r21"></script>
 <script src="assets/bloomgrid-ui.js?v=r21"></script>
+<script src="assets/bloomgrid-wind.js"></script>
 <script src="assets/bloomgrid-journey.js?v=r21"></script>
 <script src="assets/bloomgrid-levels.js?v=r21"></script>
 <script src="assets/bloomgrid-demo.js?v=r21"></script>
@@ -451,7 +452,10 @@
           BG.button({ elementId: 'element.journey.coming-soon.close', variant: 'secondary', label: S.close, interactionId: 'interaction.journey.coming-soon.close', action: 'tap', expected: 'zamyka kartę; mapa z ukończonymi poziomami ostatniego ogrodu', onClick: function (e) { e.target.closest('.bg-scrim').remove(); } })] }));
     }
     surface.append(wrap);
-    return { layout: function () { mv.layout(); }, images: [mv.img] };
+    /* r27: nazwa krainy zmniejsza czcionkę, aż zmieści się w jednym wierszu (najmniej 12 px); podpis nie jest większy niż ona (najmniej 11,5 px). */
+    var fitTitle = function () { var b = head.querySelector('.bg-lmap-title b'), sp = head.querySelector('.bg-lmap-title span'); b.style.fontSize = sp.style.fontSize = ''; if (!b.clientWidth || b.scrollWidth <= b.clientWidth) return;
+      var fs = parseFloat(getComputedStyle(b).fontSize); while (b.scrollWidth > b.clientWidth && fs > 12) { fs = Math.max(12, fs - .5); b.style.fontSize = fs + 'px'; } sp.style.fontSize = Math.max(11.5, Math.min(parseFloat(getComputedStyle(sp).fontSize), fs)) + 'px'; };
+    return { layout: function () { mv.layout(); fitTitle(); }, images: [mv.img] };
   }
 
   /* component.sound-toggle: dwa przełączniki obok siebie — „Muzyka” (element.<ekran>.music) i „Efekty” (element.<ekran>.sound); stan z fixture. */
@@ -742,6 +746,8 @@
       var bd = BG.gardenBackdrop({ pos: pos, gm: GM[pos.garden.id], width: tg.width, height: tg.height, wide: geo.wide, elementId: 'element.game.garden-backdrop' });
       var old = backdrop; backdrop = bd;
       surface.insertBefore(bd, surface.firstChild);
+      /* r27: ruch w tle (component.garden-wind) tylko w działającej próbie; w scenie, przy karcie, przeciąganiu i animacji ruchu gaśnie. */
+      if (ctx.nav.live) BGWind.run({ map: bd, cam: bd.firstChild, garden: pos.garden.id, src: pos.garden.img, view: bd.windView, quiet: function () { return !game || blocked() || game.busy || game.locked || !!surface.querySelector('[data-variant=dragging]'); } });
       if (old) {
         if (fade) { surface.insertBefore(old, bd.nextSibling); var ms = BG.fx.reduced() ? BG.MOTION.fade : BG.MOTION.crossfade; old.style.animationDuration = ms + 'ms'; old.classList.add('fx-bgfade'); setTimeout(function () { old.remove(); }, ms + 40); }
         else old.remove();

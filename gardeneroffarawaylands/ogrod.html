@@ -457,7 +457,7 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
     ];
   }
   function describeEnd(c) {
-    return ['Ogrodnik idzie od miejsca „' + c.el.name + '” do bramy wyjścia (najwyżej 3 s ruchu) i w ' + sec(c.GATE) + ' s w niej znika. Etykieta u góry bez zmiany: „Ogród ' + GLV(N) + '”.',
+    return ['Ogrodnik idzie od miejsca „' + c.el.name + '” do bramy wyjścia (najwyżej 3 s ruchu) i w ' + sec(c.GATE) + ' s w niej znika. Etykieta „Ogród ' + GLV(N) + '” gaśnie, zanim ogrodnik pod nią wejdzie.',
       sec(c.TITLE) + ' s — tabliczka „' + (LANDEND ? 'Kraina ukończona · ' + LAND.name + '”, pod nią „Wszystkie ogrody tej krainy rozkwitły' : GARDEN + ' znów żyje!') + '”; w pełni widoczna 2 s.',
       sec(c.DUR) + ' s — ' + (LANDEND ? 'podróż ślimakiem do krainy „' + NEXTLAND.name + '”, potem wejście do ogrodu „' : 'wejście do ogrodu „') + NEXT.name + '”.'];
   }
@@ -482,7 +482,20 @@ body.lt-embed{background:#000;overflow:hidden}body.lt-embed .lt{max-width:none;p
   }
   window.__ogFit = function () { fitTexts(); var scr = frame.querySelector('.lt-screen'), maxW = scr ? scr.offsetWidth - 24 : 0;
     return [].slice.call(frame.querySelectorAll('.lt-title .t1, .lt-title .t2, .lt-pill')).map(function (el) { return { text: el.textContent.slice(0, 60), w: Math.max(el.offsetWidth, el.scrollWidth), max: maxW, fs: getComputedStyle(el).fontSize }; }); };
-  function bs() { if (C.end) { cur = buildEnd(); fitTexts(); scheduleEnd(cur); } else { cur = build(); fitTexts(); schedule(cur); } }
+  /* r27: etykieta u góry gaśnie w 300 ms, zanim głowa ogrodnika by pod nią weszła, i w tej części sceny nie wraca; gdy stoi pod nią od początku, etykiety nie ma wcale.
+     Liczone z torów kamery i ogrodnika (krok 40 ms) z zapasem 8 px; tryb raw (dane scen gry) bez zmian, bo gra liczy to dla swojego okna. */
+  var PILL_OUT = 300, PILL_PAD = 8;
+  function pillHideAt(s) {
+    var longest = function (el) { return el.getAnimations().map(function (a) { return a.effect.getKeyframes(); }).filter(function (k) { return k[0].transform; }).sort(function (a, b) { return b.length - a.length; })[0]; };
+    var num = function (k) { return k.transform.match(/-?[\d.]+(?:e-?\d+)?/g).map(Number); }, cam = longest(s.cam), wk = longest(s.walker), pill = s.screen.querySelector('.lt-pill');
+    var k0 = s.screen.getBoundingClientRect(), z = k0.width / s.SF.W, r = pill.getBoundingClientRect(), P = { l: (r.left - k0.left) / z - PILL_PAD, r: (r.right - k0.left) / z + PILL_PAD, t: (r.top - k0.top) / z - PILL_PAD, b: (r.bottom - k0.top) / z + PILL_PAD };
+    var from = C.end ? 700 : C.k === 1 ? 200 : 700, to = C.end ? C.ARR : C.BACK + 500;
+    for (var i = 0; i < cam.length; i++) { var t = i * 40; if (t < from || t > to) continue; var c = num(cam[i]), w = num(wk[i]), x = c[0] + w[0] * c[2], y = c[1] + w[1] * c[2];
+      if (x < P.r && x + 38 * c[2] > P.l && y < P.b && y + 92 * c[2] > P.t) return t <= from + PILL_OUT + 100 ? 0 : t; }
+    return null; }
+  function hidePill(s) { if (RAW) return; var at = pillHideAt(s), pill = s.screen.querySelector('.lt-pill'); C.pillOut = at; if (at === null) return;
+    if (at === 0) { pill.style.visibility = 'hidden'; return; } A(pill, [{ opacity: 1 }, { opacity: 0 }], at - PILL_OUT, PILL_OUT, EASE.soft); }
+  function bs() { if (C.end) { cur = buildEnd(); fitTexts(); scheduleEnd(cur); } else { cur = build(); fitTexts(); schedule(cur); } hidePill(cur); }
   /* rate: prędkość odtwarzania (podroz.html ×3); replay: stuknięcie w scenę przyspiesza ją ×3 do końca (nie pomija) */
   /* Scena zbudowana przez select → show(0) i jeszcze nieodtwarzana nie jest budowana drugi raz przy starcie (pomiar 2026-11-28: podwójna
      budowa i próbkowanie co 20 ms zatrzymywały wątek na 0,3–1,7 s, a muzyka gry trzeszczała); klatki kluczowe co 40 ms. */

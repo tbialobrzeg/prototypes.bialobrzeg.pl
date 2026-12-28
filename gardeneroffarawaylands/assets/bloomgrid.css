@@ -381,7 +381,7 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-level-num{white-space:pre-wrap}
 .bg-level-row .bg-level{flex-direction:row;align-items:baseline;max-width:100%;white-space:nowrap;line-height:16px}
 .bg-level-row .bg-level-num{font-size:14px;flex:none;white-space:pre}
-.bg-level-row .bg-level-name{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bg-level-row .bg-level-name{font-size:13px;min-width:0;overflow:hidden}
 /* Tabliczka (i wstęga) wiersza ma 20 px i stoi 2 px od dołu wiersza, więc z tabliczką wyniku (wystaje 4 px w górę, odstęp ≥ 4 px) zostaje ≥ 2 px przerwy. */
 .bg-level-row .bg-level{height:16px}
 .bg-level-row .bg-level::before{inset:-2px -12px}
