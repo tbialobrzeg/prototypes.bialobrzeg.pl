@@ -1,5 +1,30 @@
 # Changelog
 
+## r35 „Otwarte oczy w tańcu” (2026-12-29)
+
+- Rewizja bazowa: `r34`. Rewizja docelowa: `r35`. Wejście: Tomasz 2026-12-29 „kot ma zawsze zmkniete oczy”.
+- `cat-dance.webp`: ta sama poza z szeroko otwartymi oczami; w podskoku (`cat-cheer`) oczy zostają zmrużone ze śmiechu. ID i ruch bez zmian.
+- W tańcu kot miauczy przy każdym podskoku (1,8 s po początku i co 2,4 s) zamiast mruczeć (Tomasz: „mruczenie nie pasuje do tanca, lepsze chyba miauczenie co podskok”).
+
+## r34 „Ten sam kot w podskoku” (2026-12-29)
+
+- Rewizja bazowa: `r33`. Rewizja docelowa: `r34`. Wejście: Tomasz 2026-12-29 „jak kot skacze w gore to jest chudszy, ten jedne obrazek trzeba poprawic”, „i jak sie cieszy to tez powinien mruczesc”.
+- `cat-cheer.webp` narysowany od nowa na wzór `cat-dance`: ta sama głowa, brzuch i skala; obie pozy mają w `bg-cat-dance` i `bg-cat-cheer` ten sam mnożnik 1,12.
+- W stanie `dance` kot mruczy: z początkiem tańca i z każdą pętlą co 4,8 s (dźwięk jest w grze, nie w prototypie). ID bez zmian.
+
+## r33 „Taniec kota” (2026-12-29)
+
+- Rewizja bazowa: `r32`. Rewizja docelowa: `r33`. Wejście: Tomasz 2026-12-29 „supr ale fajnie gdyby kt tanczyl na koncu jak user przejdzie gre i cie cieczysl”.
+- **`component.cat-mark`:** stan `sit` zastępuje `dance`: od Rozkwitu do końca karty wygranej kot tańczy. Osiem kroków po 0,6 s w pętli: trzy wymachy na zmianę w obie strony i podskok, potem to samo w lustrze. Przy ograniczeniu ruchu stoi z uniesioną łapą.
+- Nowe obrazy `cat-dance.webp` i `cat-cheer.webp`; `cat-sit.webp` usunięty (oryginał zostaje, bo jest wzorem dla nowych).
+- Stan `game.level-1-cat-sit` nazywa się teraz `game.level-1-cat-dance`. Pozostałe ID bez zmian.
+
+## r32 „Kot miauczy przy sadzeniu” (2026-12-29)
+
+- Rewizja bazowa: `r31`. Rewizja docelowa: `r32`. Wejście: Tomasz 2026-12-29 po zagraniu w Ogród 1 („etpa jest prosty i chyba nie ma potrzeby konewka atakowac”, „kot mruczy ale nie miauczy, moze powinien jak sie kladzie klocek ?”).
+- **Ogród 1:** na starcie dochodzą dwa chabry w rzędzie 6, kolumny 1–2. Pierwsza linia nie opróżnia już planszy, więc nie daje Pustej grządki ani Konewki (50 prób komputerowego gracza: ani jednej Konewki, zwykle 11 ruchów jak dotąd).
+- **`component.cat-mark`:** zbita linia daje zawsze `stretch` (mruczenie), a położenie bez linii `peek` (miauknięcie), co drugie: 1., 3., 5. Położenie w trakcie reakcji nic nie zmienia i się nie liczy. Pozy, czasy, miejsce i ID bez zmian.
+
 ## r31 „Kot w pierwszym ogrodzie” (2026-12-29)
 
 - Rewizja bazowa: `r30`. Rewizja docelowa: `r31`. Wejście: Tomasz 2026-12-29 („moze wiersze i kolumny razem ?”, „niech kot miauczy jak zbijesz linie, lub jakos reaguje”, „kot ok”, „specyfikacj aok”; uwagi U-1…U-5 do BLG-281).

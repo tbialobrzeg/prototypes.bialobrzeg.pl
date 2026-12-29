@@ -411,25 +411,27 @@
     return globe;
   };
   /* r31: component.cat-mark — kot na ramie planszy, w miejscu ozdoby na ramie (to samo obliczenie co kula: BG.placeGlobe). Jaka postać i gdzie stoi, wybiera się dla każdego
-     ogrodu osobno (BG.FIGURES). Pozy: sleep (śpi i oddycha), idle (po 10 s bez ruchu macha ogonem), peek (otwiera oko), stretch (przeciąga się), sit (po wygranej).
-     Zbicia liczy sam: nieparzyste peek, parzyste stretch; dwie linie jednym ruchem to jedno zbicie. Nie przyjmuje dotyku i nie wstrzymuje gry. */
+     ogrodu osobno (BG.FIGURES). Pozy: sleep (śpi i oddycha), idle (po 10 s bez ruchu macha ogonem), peek (otwiera oko), stretch (przeciąga się), dance (r33: po wygranej tańczy i się cieszy: 8 kroków po 0,6 s w pętli, dwa obrazy i ich lustra).
+     r32: ruch, który zbija linię, daje stretch; położenie bez linii daje peek, ale co drugie (1., 3., 5.) i nie w trakcie innej reakcji; dwie linie jednym ruchem to jedno zbicie. Nie przyjmuje dotyku i nie wstrzymuje gry. */
   BG.FIGURES = { 1: { figure: 'cat', place: 'frame-right' } };
+  /* r35: w tańcu kot miauczy (cat-meow) przy każdym podskoku: 1,8 s po początku tańca i co 2,4 s; prototyp nie ma dźwięku kota. */
   BG.CAT = { reaction: 2000, idleAfter: 10000, idle: 1600 };
   BG.catPoses = function (el, state) {
     el.className = 'bg-cat'; el.setAttribute('data-component-id', 'component.cat-mark'); el.setAttribute('data-state', state);
-    el.replaceChildren.apply(el, ['sleep', 'tail', 'peek', 'stretch', 'sit'].map(function (n) { return h('img', { src: 'assets/img/cat-' + n + '.webp', alt: '', 'data-pose': n }); }));
+    el.replaceChildren.apply(el, ['sleep', 'tail', 'peek', 'stretch', 'dance', 'cheer'].map(function (n) { return h('img', { src: 'assets/img/cat-' + n + '.webp', alt: '', 'data-pose': n }); }));
     return el;
   };
   BG.catMark = function (board, still) {
-    var holder = BG.globeMark(board, null, 'element.game.cat'), el = holder.el, timer = 0, idleTimer = 0, clears = 0;
+    var holder = BG.globeMark(board, null, 'element.game.cat'), el = holder.el, timer = 0, idleTimer = 0, startTimer = 0, quiet = 0, busy = false;
     BG.catPoses(el, 'sleep');
     holder.tilt = holder.turn = function () {};
     function pose(state) { el.setAttribute('data-state', state); }
-    function rest() { clearTimeout(timer); clearTimeout(idleTimer); pose('sleep'); if (!still) idleTimer = setTimeout(function () { pose('idle'); timer = setTimeout(rest, BG.CAT.idle); }, BG.CAT.idleAfter); }
+    function rest() { busy = false; clearTimeout(timer); clearTimeout(idleTimer); pose('sleep'); if (!still) idleTimer = setTimeout(function () { pose('idle'); timer = setTimeout(rest, BG.CAT.idle); }, BG.CAT.idleAfter); }
     function react(state) { clearTimeout(timer); clearTimeout(idleTimer); el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); pose(state); timer = setTimeout(rest, BG.CAT.reaction); }
-    holder.cleared = function (delay) { clears += 1; var next = clears % 2 ? 'peek' : 'stretch'; clearTimeout(idleTimer); setTimeout(function () { if (el.getAttribute('data-state') !== 'sit') react(next); }, delay || 0); };
-    holder.moved = function () { var s = el.getAttribute('data-state'); if (s === 'sleep' || s === 'idle') rest(); };
-    holder.sit = function () { clearTimeout(timer); clearTimeout(idleTimer); pose('sit'); };
+    function soon(next, delay) { busy = true; clearTimeout(idleTimer); clearTimeout(startTimer); startTimer = setTimeout(function () { if (el.getAttribute('data-state') !== 'dance') react(next); }, delay || 0); }
+    holder.cleared = function (delay) { soon('stretch', delay); };
+    holder.moved = function (delay) { if (busy) return; quiet += 1; if (quiet % 2) soon('peek', delay); else rest(); };
+    holder.dance = function () { clearTimeout(startTimer); clearTimeout(timer); clearTimeout(idleTimer); pose('dance'); };
     board.cat = holder; rest();
     return holder;
   };

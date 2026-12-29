@@ -807,7 +807,7 @@
     function whenCalm(fn) { (function wait() { if (game.busy || game.ruling || surface.querySelector('.bg-mcard')) { setTimeout(wait, 150); return; } fn(); })(); }
     /* r9.4: po pełnej linii wynik poziomu czeka na koniec ożywiania ziemi (BG.MOTION.lineLevel), inaczej 600 ms jak dotąd. */
     function lvCheck(s, mv) {
-      if (board.cat && !ended && mv) { if (mv.clearedCells.length) board.cat.cleared(BG.fx.reduced() ? 0 : BG.MOTION.growLine); else board.cat.moved(); } /* r31 */
+      if (board.cat && !ended && mv) { board.cat[mv.clearedCells.length ? 'cleared' : 'moved'](BG.fx.reduced() ? 0 : BG.MOTION.growLine); } /* r32 */
       if (ended) return true; /* r9.9.14: rozstrzygnięty poziom nie wygrywa drugi raz (podwójny Rozkwit i zysk) */
       var pr = BGRules.goalProgress(s), wait = mv && mv.clearedCells.length && !BG.fx.reduced() ? BG.MOTION.growLine + BG.MOTION.lineLevel : 600; /* r10.2: wzrost 400 ms przed sekwencją linii (Q-N4-67) */
       if (pr.done) { ended = true; setTimeout(function () { whenCalm(function () { lvWin(s); }); }, wait); return true; } /* r14: „Gotowe!” i Rozkwit dopiero po skutku zasady */
@@ -819,7 +819,7 @@
     function lvWin(s) {
       goalApi.done();
       whenCalm(function () { setTimeout(function () {
-        if (board.cat) board.cat.sit(); /* r31 */
+        if (board.cat) board.cat.dance(); /* r33 */
         var n = BGRules.seedsLeft(s) || 0;
         var skipLayer = h('div', { 'class': 'bg-skip-layer', style: { position: 'absolute', inset: '0', zIndex: '29' } });
         surface.append(skipLayer);
@@ -913,7 +913,7 @@
     {
       BG.shapeLayer(board, state.board);
       BG.ruleLayer(board, data, replay ? stateBefore : state); /* r11; r13: Jeż, r14: Gil i światło z miejsc próby */
-      if (!rnd && BG.FIGURES[LVN]) { BG.catMark(board, !ctx.nav.live); if (sc.catState) board.cat.el.setAttribute('data-state', sc.catState); else if (sc.levelEnd === 'bloom' || sc.levelEnd === 'win') board.cat.sit(); } /* r31: postać ogrodu */
+      if (!rnd && BG.FIGURES[LVN]) { BG.catMark(board, !ctx.nav.live); if (sc.catState) board.cat.el.setAttribute('data-state', sc.catState); else if (sc.levelEnd === 'bloom' || sc.levelEnd === 'win') board.cat.dance(); } /* r31: postać ogrodu */
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(at).garden.img, location.href).href + '")');
       /* r10.1 (Q-N4-55): bez stałej zielonej obwódki świeżo ożywionych pól — zielony poblask tylko w animacji, stan stały = zwykłe pole. */
       if (sc.levelEnd === 'done') goalApi.done();

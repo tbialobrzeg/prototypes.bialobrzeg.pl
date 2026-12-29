@@ -1,4 +1,12 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r31`
+# Ogrodnik Dalekich Krain — paczka prototypu `r35`
+
+Rewizja r35 „Otwarte oczy w tańcu” na bazie r34 (Tomasz 2026-12-29).
+
+Rewizja r34 „Ten sam kot w podskoku” na bazie r33 (Tomasz 2026-12-29).
+
+Rewizja r33 „Taniec kota” na bazie r32 (Tomasz 2026-12-29): po wygranym ogrodzie kot tańczy i się cieszy, zamiast siedzieć.
+
+Rewizja r32 „Kot miauczy przy sadzeniu” na bazie r31 (Tomasz 2026-12-29 po grze): Ogród 1 nie zaczyna się od Konewki, a kot miauczy przy sadzeniu i mruczy przy zbitej linii. Szczegóły w `changelog.md`.
 
 Rewizja r31 „Kot w pierwszym ogrodzie” na bazie r30 (Tomasz 2026-12-29): nowa plansza Ogrodu 1 z rzędami i kolumnami oraz kot na ramie planszy. Szczegóły w `changelog.md`.
 

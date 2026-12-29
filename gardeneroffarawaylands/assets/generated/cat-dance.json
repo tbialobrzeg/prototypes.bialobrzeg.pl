@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: redraw the first reference image exactly: the same dancing cat, the same pose, the same position and size in the picture, the same outline, colors, body, paws, tail and open laughing mouth. Change ONLY the eyes: instead of closed arcs the cat has two big round friendly wide open eyes with dark brown pupils and white highlights, exactly like the eyes in the second reference image. Nothing else changes.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/prompts/cat-dance.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/generated/cat-dance.jpg",
+      "sha256": "d1e414589ead75c575ca93a60edbc02de192e9081a0c5e5eea9f4edeb67415dd"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/generated/cat-sit.png",
+      "sha256": "8bd4921bb7b1c03d27999c6a1bed1da54a5cd3a68f1cd539dc93ae9bd886b9b1"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 12.953,
+  "cost_usd": 0.138282,
+  "at": "2026-12-29T18:53:10+01:00",
+  "images": [
+    "prototype/assets/generated/cat-dance.jpg"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/cat-dance.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

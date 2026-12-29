@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: exactly the same cat as in the first reference image, drawn at exactly the same scale: the same big round head, the same chubby wide round belly, the same short thick legs and thick arms, the same thick striped tail, same ginger fur with darker orange stripes, same cream muzzle, belly and paws, same outline and light. The body is NOT stretched, NOT slim and NOT longer: its width and height are the same as in the first reference image. Only the pose is different: the cat is jumping for joy in the air, both short arms raised up beside the head with open paws, both short hind legs bent and spread a little to the sides, tail curled up on the left side, big friendly eyes open, wide laughing mouth. The floor is not drawn.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/prompts/cat-cheer.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/generated/cat-dance.jpg",
+      "sha256": "d1e414589ead75c575ca93a60edbc02de192e9081a0c5e5eea9f4edeb67415dd"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 12.917,
+  "cost_usd": 0.138336,
+  "at": "2026-12-29T18:45:19+01:00",
+  "images": [
+    "prototype/assets/generated/cat-cheer.jpg"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/cat-cheer.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

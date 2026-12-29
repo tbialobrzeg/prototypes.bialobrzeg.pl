@@ -731,13 +731,13 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
     /* r31: component.cat-mark */
     root.append(section('component.cat-mark', 'Kot na ramie',
       'r31: ozdoba Ogrodu 1. Kot śpi na górnej ramie planszy i reaguje na zbite linie. Nie zmienia zasad, nie przyjmuje dotyku i niczego nie wstrzymuje.',
-      [['Stany (<code>data-state</code>)', '<code>sleep</code> — śpi i oddycha; <code>idle</code> — po 10 s bez ruchu macha ogonem przez 1,6 s; <code>peek</code> — otwiera oko, przy 1., 3., 5. zbiciu próby; <code>stretch</code> — przeciąga się, przy 2., 4., 6.; <code>sit</code> — siedzi od Rozkwitu do końca karty wygranej.'],
-       ['Zbicie', 'Ruch, po którym zakwita linia; dwie linie jednym ruchem to jedno zbicie. Reakcja zaczyna się z rozkwitem linii i trwa 2 s, nowa zastępuje poprzednią.'],
+      [['Stany (<code>data-state</code>)', '<code>sleep</code> — śpi i oddycha; <code>idle</code> — po 10 s bez ruchu macha ogonem przez 1,6 s; <code>peek</code> — otwiera oko (miauczy) przy 1., 3., 5. położeniu bez linii; <code>stretch</code> — przeciąga się (mruczy) przy każdym zbiciu; <code>dance</code> — tańczy i się cieszy od Rozkwitu do końca karty wygranej.'],
+       ['Zbicie', 'Ruch, po którym zakwita linia; dwie linie jednym ruchem to jedno zbicie. Reakcja zaczyna się 400 ms po położeniu, tak jak rozkwit linii, i trwa 2 s. Nowe zbicie zastępuje trwającą reakcję, a położenie bez linii w jej trakcie nic nie zmienia i się nie liczy.'],
        ['Miejsce', 'Miejsce ozdoby na ramie, liczone jak Śnieżna kula (<code>BG.placeGlobe</code>).'],
        ['Wybór postaci', 'Tabela <code>BG.FIGURES</code>: ogród → postać i miejsce. Teraz tylko kot w Ogrodzie 1.'],
-       ['Ograniczenie ruchu', 'Zmienia się tylko poza, bez oddechu, ogona i przeciągania.'],
+       ['Ograniczenie ruchu', 'Zmienia się tylko poza, bez oddechu, ogona, przeciągania i tańca (po wygranej stoi z uniesioną łapą).'],
        ['Dostępność', '<code>aria-hidden</code>: ozdoba bez nazwy.']],
-      ['sleep', 'peek', 'stretch', 'sit'].map(function (d) { var el = BG.catPoses(h('div', { 'aria-hidden': 'true' }), d); el.style.cssText = 'position:relative;width:90px;height:90px'; return spm(d, '', el); })));
+      ['sleep', 'peek', 'stretch', 'dance'].map(function (d) { var el = BG.catPoses(h('div', { 'aria-hidden': 'true' }), d); el.style.cssText = 'position:relative;width:90px;height:90px'; return spm(d, '', el); })));
     root.append(section('component.sound-level', 'Wybór głośności',
       'r29: okienko pod parą przycisków, wyrównane do jej prawej krawędzi. Cztery wiersze: ' + [S.level_off_music + ' (Muzyka) albo ' + S.level_off_sound + ' (Efekty)', S.level_low, S.level_medium, S.level_high].join(', ') + '.',
       [['Interakcje', table(['Kontekst', 'action', 'expected_effect'], [
@@ -966,7 +966,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.level-46, -46-row-3, -46-hedgehog', 'screen.game', 'r13: component.hedgehog-mark — Jeż przy rzędzie 1 i 3, pola jego rzędu ciepło rozjaśnione; user_preview <code>-hedgehog</code>: Jeż zbiera trzy kwiaty i przechodzi'],
       ['game.level-51-rake, game.level-56, -56-two', 'screen.game', 'r13: Grabie; Zbiór i Grabie w jednym ruchu'],
       ['game.level-61-stay, -61-stay-drag', 'screen.game', 'r14: Ślizg — sadzonka zamyka linię tam, gdzie ją położono, więc nie zjeżdża; podgląd bez śladu chwycenia'],
-      ['game.level-1, -cat-peek, -cat-stretch, -cat-sit', 'screen.game', 'r31: component.cat-mark — kot śpi, otwiera oko, przeciąga się, siedzi'],
+      ['game.level-1, -cat-peek, -cat-stretch, -cat-dance', 'screen.game', 'r31: component.cat-mark — kot śpi, otwiera oko, przeciąga się, tańczy (r33)'],
       ['game.level-66, -66-drag, -66-globe', 'screen.game', 'r14: component.globe-mark — Śnieżna kula stoi na ramie; w podglądzie linii przechyla się w prawo; user_preview <code>-globe</code>: cała grządka obraca się o ćwierć obrotu'],
       ['game.level-71, -71-drag, -71-bullfinch, -71-wait', 'screen.game', 'r14: component.bullfinch-mark — Gil na pierwszym kwiecie, piórko na następnym, gdy podgląd zamyka jego rząd; user_preview <code>-bullfinch</code>: zakwita osiem pól dookoła i Gil przelatuje; <code>-wait</code>: brak kwiatów, Gil czeka na ramie'],
       ['game.level-76, -76-drag, -76-sunray, -76-light', 'screen.game', 'r14: component.sunray-mark — słońce przy oświetlonym rzędzie i pas światła pod polami; user_preview <code>-sunray</code>: zakwitają rzędy obok; <code>-light</code>: sadzonka bez linii, światło schodzi o rząd'],

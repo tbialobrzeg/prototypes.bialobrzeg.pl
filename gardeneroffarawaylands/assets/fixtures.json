@@ -2634,13 +2634,13 @@
      "cans": 0,
      "catState": "stretch"
     },
-    "game.level-1-cat-sit": {
+    "game.level-1-cat-dance": {
      "screen": "game",
      "mode": "level",
      "level": 1,
      "seed": 901,
      "cans": 0,
-     "catState": "sit"
+     "catState": "dance"
     },
     "game.level-2": {
      "screen": "game",
