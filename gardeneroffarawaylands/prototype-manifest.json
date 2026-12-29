@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r35",
+  "revision_id": "r36",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -895,6 +895,38 @@
     {
       "state_id": "game.level-2",
       "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-2-goal-card",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-2-cat-awake",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-2-cat-prank",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-cat",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.rule-demo-cat-start",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-2-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-cat.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.rule-demo-cat-start.en",
+      "fixture_id": "english"
     },
     {
       "state_id": "game.level-3",

@@ -280,6 +280,7 @@
     api.hint = function () { var p = api.preview; if (api.globe) api.globe.tilt(!!(p && p.lines.length)); if (api.gil) api.gil.feather(p && p.gilTo != null ? p.gilTo : null); };
     /* r13: opis planszy mówi też, przy którym rzędzie stoi Jeż. */
     api.sr = function () { el.setAttribute('aria-label', (api.label || '') + (api.hog ? '. ' + BG.fmt(S.board_hedgehog_sr, { n: api.hog.row + 1 }) : '')
+      + (api.cat && api.cat.homeAt ? '. ' + (api.cat.row === null ? S.board_cat_sleep_sr : BG.fmt(S.board_cat_sr, { n: api.cat.row + 1 })) : '')
       + (api.sun ? '. ' + BG.fmt(S.board_sunray_sr, { n: api.sun.row + 1 }) : '')
       + (api.gil ? '. ' + (api.gil.at == null ? S.board_bullfinch_wait_sr : BG.fmt(S.board_bullfinch_sr, { r: Math.floor(api.gil.at / 8) + 1, c: api.gil.at % 8 + 1 })) : '')); };
     return api;
@@ -413,12 +414,12 @@
   /* r31: component.cat-mark — kot na ramie planszy, w miejscu ozdoby na ramie (to samo obliczenie co kula: BG.placeGlobe). Jaka postać i gdzie stoi, wybiera się dla każdego
      ogrodu osobno (BG.FIGURES). Pozy: sleep (śpi i oddycha), idle (po 10 s bez ruchu macha ogonem), peek (otwiera oko), stretch (przeciąga się), dance (r33: po wygranej tańczy i się cieszy: 8 kroków po 0,6 s w pętli, dwa obrazy i ich lustra).
      r32: ruch, który zbija linię, daje stretch; położenie bez linii daje peek, ale co drugie (1., 3., 5.) i nie w trakcie innej reakcji; dwie linie jednym ruchem to jedno zbicie. Nie przyjmuje dotyku i nie wstrzymuje gry. */
-  BG.FIGURES = { 1: { figure: 'cat', place: 'frame-right' } };
+  BG.FIGURES = { 1: { figure: 'cat', place: 'frame-right' }, 2: { figure: 'cat', place: 'frame-right', mischief: true } };
   /* r35: w tańcu kot miauczy (cat-meow) przy każdym podskoku: 1,8 s po początku tańca i co 2,4 s; prototyp nie ma dźwięku kota. */
-  BG.CAT = { reaction: 2000, idleAfter: 10000, idle: 1600 };
-  BG.catPoses = function (el, state) {
+  BG.CAT = { reaction: 2000, idleAfter: 10000, idle: 1600, /* r36: psocący kot */ wake: 1100, hop: 480, enter: 240, step: 200, swat: 110, swatRest: 130, fly: 620, exit: 520, home: 1000, doze: 900 };
+  BG.catPoses = function (el, state, mischief) {
     el.className = 'bg-cat'; el.setAttribute('data-component-id', 'component.cat-mark'); el.setAttribute('data-state', state);
-    el.replaceChildren.apply(el, ['sleep', 'tail', 'peek', 'stretch', 'dance', 'cheer'].map(function (n) { return h('img', { src: 'assets/img/cat-' + n + '.webp', alt: '', 'data-pose': n }); }));
+    el.replaceChildren.apply(el, ['sleep', 'tail', 'peek', 'stretch', 'dance', 'cheer'].concat(mischief ? ['watch', 'walk-1', 'walk-2', 'swat'] : []).map(function (n) { return h('img', { src: 'assets/img/cat-' + n + '.webp', alt: '', 'data-pose': n }); }));
     return el;
   };
   BG.catMark = function (board, still) {
@@ -435,11 +436,87 @@
     board.cat = holder; rest();
     return holder;
   };
+  /* r36: psocący kot (component.cat-mark, zasada `cat`, Ogród 2; Tomasz 2026-12-29). Śpi na ramie („z z Z”). Zbicie go budzi: przeciąga się i siada obok planszy przy najpełniejszym rzędzie,
+     który jest obwiedziony (element.game.cat-row); gdy inny rząd jest pełniejszy, przeskakuje do niego. Następne zbicie to psota (krok `cat` w BG.fx.ruleSteps): przechodzi przez rząd od prawej
+     do lewej, łapą strąca kwiaty, a ziemia za nim wysycha. Potem wraca na ramę i zasypia. Położenie bez linii: 1., 3., 5. macha ogonem (śpi) albo się porusza (czuwa).
+     Pozy: sleep, idle, stretch, walk, watch, swat, dance. o: { size, id, home: { x, y, d }, awake, S }. Dźwięki (w grze): cat-meow przy przebudzeniu, wejściu w rząd i podskoku tańca, cat-purr przez sen i po psocie. */
+  BG.catRule = function (board, still, o) {
+    o = o || {};
+    var pre = o.id || 'element.game.cat', holder = BG.globeMark(board, o.size, pre), el = holder.el, C = BG.CAT, g = board.geo, turn = 0, idleTimer = 0, quiet = 0;
+    var lit = h('div', { 'class': 'bg-cat-row', 'data-element-id': pre + '-row', 'aria-hidden': 'true', hidden: 'hidden' });
+    BG.catPoses(el, 'sleep', true); el.classList.add('is-mischief'); el.append(h('span', { 'class': 'bg-cat-zz', html: '<i>z</i><i>z</i><i>Z</i>' })); board.el.insertBefore(lit, el);
+    holder.tilt = holder.turn = function () {}; holder.row = null; holder.awake = false;
+    holder.homeAt = o.home || { x: parseFloat(el.style.left), y: parseFloat(el.style.top), d: holder.size };
+    function lane(r) { var on = []; for (var c = 0; c < 8; c++) if (board.cells[r * 8 + c].getAttribute('data-variant') !== 'void') on.push(r * 8 + c); return { a: board.cellBox(on[0]), z: board.cellBox(on[on.length - 1]) }; }
+    /* Obok planszy przy prawym brzegu rzędu. Telefon w pionie: duży, ogon może wyjść za ekran; zachodzi najwyżej na brzeg ostatniego pola. Obok panelu: mieści się przed nim. */
+    function beside(r) {
+      var L = lane(r), s = L.z.s, edge = L.z.x + s, d = s * 1.6, x = edge + g.pad + g.gap + 1, side = board.el.nextElementSibling, root = board.el.closest('.bg-surface');
+      if (!o.home && root && board.el.offsetWidth) { var br = board.el.getBoundingClientRect(), k = br.width / board.el.offsetWidth || 1, panel = side && side.classList.contains('bg-side'), room = ((panel ? side.getBoundingClientRect().left : root.getBoundingClientRect().right) - br.left) / k;
+        if (panel) { d = Math.min(d, (room - edge + s * 0.24) / 0.94); x = Math.min(x, room - d * 0.94); } else x = Math.min(x, room - d * 0.66); }
+      return { x: x, y: L.z.y + s - d + 3, d: d };
+    }
+    function inRow(r, c) { var L = lane(r), s = L.a.s, d = s * 1.62; return { x: L.a.x + c * (s + g.gap) + s / 2 - d * 0.36, y: L.a.y + s - d + 2, d: d }; }
+    function put(p, ms, ease) { el.style.transition = ms ? ['left', 'top', 'width', 'height'].map(function (n) { return n + ' ' + ms + 'ms ' + (ease || 'linear'); }).join(',') : 'none'; Object.assign(el.style, { left: p.x + 'px', top: p.y + 'px', width: p.d + 'px', height: p.d + 'px' }); if (!ms) void el.offsetWidth; }
+    function pose(s, right) { el.setAttribute('data-state', s); el.classList.toggle('is-right', !!right); }
+    function later(ms, fn) { var mine = turn; setTimeout(function () { if (turn === mine) fn(); }, ms); }
+    function light(r) { if (r === null) { lit.hidden = true; return; } var L = lane(r); lit.hidden = false; Object.assign(lit.style, { left: L.a.x - 3 + 'px', top: L.a.y - 3 + 'px', width: L.z.x + L.z.s - L.a.x + 6 + 'px', height: L.a.s + 6 + 'px' }); }
+    function rest() { clearTimeout(idleTimer); if (!still) idleTimer = setTimeout(function () { stir(); rest(); }, C.idleAfter); }
+    function stir() { var s = el.getAttribute('data-state'); if (s === 'sleep') { pose('idle'); later(C.idle, function () { if (el.getAttribute('data-state') === 'idle') pose('sleep'); }); } else if (s === 'watch') BG.fx.play(el, 'is-stir', 700); }
+    function hop(p, ms) { pose('walk'); put(p, ms, 'ease-in-out'); BG.fx.play(el, 'is-hop', ms); }
+    function sit(r, ms) { holder.row = r; light(r); if (ms) { hop(beside(r), ms); later(ms, function () { pose('watch'); }); } else { put(beside(r)); pose('watch'); } el.setAttribute('data-row', r + 1); board.sr(); }
+    function sleep() { put(holder.homeAt); pose('sleep'); }
+    function off() { holder.row = null; holder.awake = false; light(null); el.removeAttribute('data-row'); board.sr(); }
+    holder.reset = function (awake, b) { turn++; quiet = 0; if (awake) { holder.awake = true; sit(R.fullestRow(b)); } else { off(); sleep(); } rest(); };
+    /* Miejsce na ramie policzył układ (BG.placeGlobe): kot, który jest gdzie indziej, zostaje przy swoim rzędzie. */
+    holder.placed = function (wideLeft) { if (g.wide && !o.home) holder.homeAt.x = wideLeft; if (!g.wide) holder.homeAt = { x: parseFloat(el.style.left), y: parseFloat(el.style.top), d: holder.size }; if (holder.awake && holder.row !== null) { put(beside(holder.row)); light(holder.row); } else put(holder.homeAt); };
+    holder.wake = function (delay, b) { turn++; clearTimeout(idleTimer); holder.awake = true; holder.row = R.fullestRow(b);
+      if (BG.fx.reduced()) { later(delay, function () { sit(holder.row); BG.fx.fade(el); rest(); }); return; }
+      later(delay, function () { put(holder.homeAt); pose('stretch'); el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); later(C.wake, function () { sit(holder.row, C.hop); rest(); }); }); };
+    /* Po każdym ruchu: s — stan próby po ruchu. Psotę prowadzi krok zasady, a nie ta funkcja. */
+    holder.cleared = function (delay, s) { quiet = 0; if (s.cat && s.cat.awake) holder.wake(delay, s.board); };
+    holder.moved = function (delay, s) {
+      rest(); quiet += 1;
+      if (holder.awake) { var r = R.fullestRow(s.board); if (r !== holder.row) { var seated = !lit.hidden; holder.row = r; if (seated) { turn++; later(delay, function () { sit(r, BG.fx.reduced() ? 0 : C.hop); }); } return; } }
+      if (quiet % 2 === 1) later(delay, stir); /* 1., 3., 5. jak w Ogrodzie 1 */
+    };
+    /* Psota: zwraca czas, przez który gra czeka. land(m) — kwiat dotarł na nowe pole, dry(i) — pole wyschło, end() — koniec. */
+    holder.prank = function (st, land, dry, end) {
+      turn++; clearTimeout(idleTimer); var t = 0, last = 0, L = lane(st.row), by = {}, first = Math.round((L.a.x - board.cellBox(0).x) / (L.a.s + g.gap)), n = Math.round((L.z.x - L.a.x) / (L.a.s + g.gap)) + 1;
+      st.moves.forEach(function (m) { by[m.from] = m; });
+      if (BG.fx.reduced()) { holder.row = st.row; el.setAttribute('data-row', st.row + 1); light(st.row); put(inRow(st.row, n - 1)); pose('swat'); later(1000, function () { st.moves.forEach(land); st.dried.forEach(dry); off(); sleep(); BG.fx.fade(el); rest(); end(); }); return 1100; }
+      var there = !lit.hidden && holder.row === st.row; holder.row = st.row; el.setAttribute('data-row', st.row + 1);
+      if (!there) { light(st.row); hop(beside(st.row), C.hop); t = C.hop; }
+      later(t, function () { pose('walk'); put(inRow(st.row, n), C.enter); light(null); }); t += C.enter;
+      for (var c = n - 1; c >= 0; c--) (function (c) {
+        var i = st.row * 8 + first + c, m = by[i];
+        if (m) { later(t, function () { pose('swat'); }); t += C.swat; later(t, function () { fling(m); }); last = t + C.fly; later(last, function () { land(m); }); t += C.swatRest; }
+        later(t, function () { pose('walk'); put(inRow(st.row, c), C.step); }); t += C.step;
+        if (st.dried.indexOf(i) >= 0) later(t, function () { dry(i); });
+      })(c);
+      function fling(m) { var a = board.cellBox(m.from), z = board.cellBox(m.to); board.cells[m.from].setAttribute('data-variant', 'empty'); board.cells[m.from].removeAttribute('data-color'); holder.lift(m);
+        var e = h('div', { 'class': 'bg-cell fx-tile fx-catfly', 'data-variant': 'filled', 'data-color': m.v, style: { left: a.x + 'px', top: a.y + 'px', width: a.s + 'px', height: a.s + 'px', '--cell': a.s + 'px', '--dy': z.y - a.y + 'px', '--up': (z.y - a.y) / 2 - a.s * 0.9 + 'px', animationDuration: C.fly + 'ms' } }); board.fx.append(e); setTimeout(function () { e.remove(); }, C.fly); }
+      t = Math.max(t, last) + 60;
+      later(t, function () { off(); end(); rest();
+        var home = holder.homeAt, corner = { x: Math.min(L.a.x - 6, home.x), y: home.y, d: home.d };
+        if (home.x > g.boardW) { pose('walk', true); put(home, C.home, 'ease-in-out'); later(C.home, function () { pose('stretch'); later(C.doze, sleep); }); return; } /* telefon w poziomie: miejsce kota jest obok planszy */
+        pose('walk', true); put(corner, C.exit, 'ease-in-out'); BG.fx.play(el, 'is-hop', C.exit);
+        later(C.exit, function () { put(home, C.home); later(C.home, function () { pose('stretch'); later(C.doze, sleep); }); }); });
+      return t;
+    };
+    holder.lift = function () {};
+    holder.dance = function () { turn++; clearTimeout(idleTimer); var away = holder.awake; off(); if (away && !BG.fx.reduced()) { hop(holder.homeAt, C.hop); later(C.hop, function () { pose('dance'); }); } else { put(holder.homeAt); pose('dance'); } };
+    holder.state = function () { return el.getAttribute('data-state'); };
+    board.cat = holder; holder.reset(!!o.awake, o.board);
+    return holder;
+  };
   /* r19: miejsce Śnieżnej kuli. Telefon i tablet w pionie: kula na prawym rogu ramy, znak zasady na lewo od niej (na telefonie sam obrazek 44 px), odstęp 8 px od znaku
      i od doniczki; gdy brakuje szerokości, maleje kula, najniżej do 1,3 pola. phone-merged: środek wolnego miejsca między doniczką a licznikiem celu.
      Telefon w poziomie: na górnym pasku, między domem a przełącznikami dźwięku, 50 px (nad planszą i obok niej nie ma miejsca we wszystkich oknach). */
   BG.placeGlobe = function (board, o) {
-    var g = board.geo, gl = board.globe; if (!gl || g.wide) return;
+    var g = board.geo, gl = board.globe; if (!gl) return; if (g.wide) { /* r36: na niskim oknie Maca ozdoba nie zasłania nazwy ogrodu: przesuwa się w lewo, 8 px przed nią */
+      var nm = o.root && o.root.querySelector('[data-element-id="element.game.level"]'), was = gl.wideLeft === undefined ? (gl.wideLeft = parseFloat(gl.el.style.left)) : gl.wideLeft, at0 = was;
+      if (nm) { var nb = nm.getBoundingClientRect(), bb = board.el.getBoundingClientRect(), kk = bb.width / board.el.offsetWidth || 1; if ((nb.bottom - bb.top) / kk > -6 - gl.size && nb.width) at0 = Math.min(was, (nb.left - bb.left) / kk - 8 - 1.12 * gl.size); }
+      gl.el.style.left = at0 + 'px'; if (gl.placed) gl.placed(at0); return; }
     var GAP = 8, br = board.el.getBoundingClientRect(), k = br.width / board.el.offsetWidth || 1, X = function (n, side) { return (n.getBoundingClientRect()[side] - br.left) / k; };
     var z = board.cellBox(63), min = z.s * 1.3, base = gl.base || (gl.base = gl.size), d = base, left, top;
     if (g.layout === 'landscape') { /* górny pasek, w środku między domem a przełącznikami dźwięku */
@@ -456,7 +533,7 @@
       }
       top = -4 - d;
     }
-    gl.size = d; Object.assign(gl.el.style, { width: d + 'px', height: d + 'px', left: left + 'px', top: top + 'px' });
+    gl.size = d; Object.assign(gl.el.style, { width: d + 'px', height: d + 'px', left: left + 'px', top: top + 'px' }); if (gl.placed) gl.placed(); /* r36 */
   };
 
   /* component.piece */
@@ -1250,6 +1327,18 @@
           }, M.globeHold);
           return M.globeHold + M.globeTurn + M.globeLand;
         },
+        /* r36: psota kota. Kwiaty lecą, ziemia pęka i wysycha pole po polu, a licznik celu rośnie razem z nią (st.shown). */
+        cat: function (st) {
+          var cur = st.before.slice(), soil = st.groundBefore ? st.groundBefore.slice() : null, cat = board.cat; st.shown = 0;
+          function draw() { board.groundHold = soil; board.render(cur, {}); }
+          function tell() { document.dispatchEvent(new CustomEvent('bg-rule-bloom', { detail: st })); }
+          function dry(i) { soil[i] = 'soil'; draw(); st.shown++; tell(); var b = board.cellBox(i);
+            if (reduced) { BG.fx.fade(board.cells[i]); return; }
+            BG.fx.play(board.cells[i], 'fx-catdry', 500); for (var k = 0; k < 5; k++) add('fx-catdust', { left: b.x + b.s * (0.12 + 0.17 * k) + 'px', top: b.y + b.s * 0.78 + 'px', width: b.s * 0.16 + 'px', height: b.s * 0.16 + 'px', '--dx': (k - 2) * 6 + 'px', '--dy': -(8 + k % 2 * 8) + 'px' }, 620); }
+          cat.lift = function (m) { cur[m.from] = null; };
+          draw();
+          return cat.prank(st, function (m) { cur[m.from] = null; cur[m.to] = m.v; draw(); BG.fx.play(board.cells[m.to], reduced ? 'fx-fade' : 'fx-land', 200); }, dry, function () { board.groundHold = st.groundAfter; board.render(st.after, {}); if (!st.dried.length) tell(); });
+        },
         swirl: function (st) { return { fn: function (next) { BG.fx.rule(board, { swirl: st.swirl }, reduced, next, st.after); } }; },
         spread: function (st) {
           if (reduced) { board.render(st.after, {}); st.seeds.forEach(function (c) { BG.fx.fade(board.cells[c.i]); }); return M.fade; }
@@ -1272,6 +1361,7 @@
         fall: function (st) { return { fn: function (next) { BG.fx.rule(board, { chain: [{ moves: st.moves, boardFallen: st.after, lines: [] }] }, reduced, next, st.after); } }; }
       };
       (function next() {
+        if (k && steps[k - 1].kind === 'cat') board.groundHold = null; /* r36 */
         if (k >= steps.length) { done(); return; }
         var st = steps[k++]; board.render(st.before, {}); BG.fx.ruleCue(st.kind);
         var r = PLAY[st.kind](st), gap = k < steps.length ? (reduced ? 0 : M.stepGap) : 0;
@@ -1936,7 +2026,7 @@
       var slideMs = o.animate && !reduced && mv.slide ? BG.fx.slideMs(mv.slide) : 0;
       var growLag = o.animate && !reduced && mv.clearedCells.length && mv.placedBoard ? BG.MOTION.growLine + slideMs : 0; /* r11: na lodzie wzrost zaczyna się po ślizgu */
       var afterBoard = preRule && o.animate ? preRule : st.board;
-      var turnStep = ruleNow && o.animate && (ruleNow.steps || []).filter(function (s) { return s.kind === 'globe'; })[0]; /* r14 */
+      var turnStep = ruleNow && o.animate && (ruleNow.steps || []).filter(function (s) { return s.kind === 'globe' || s.kind === 'cat'; })[0]; /* r14; r36: ziemia sprzed psoty */
       if (turnStep) board.groundHold = turnStep.groundBefore;
       board.render(growLag ? mv.placedBoard : afterBoard, {});
       if (ruleNow && o.animate) {

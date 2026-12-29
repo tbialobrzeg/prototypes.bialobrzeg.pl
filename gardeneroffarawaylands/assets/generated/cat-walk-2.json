@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: the same cat as in the reference images, facing left, the same size and position in the picture, the same head, face, both eyes open, closed smiling mouth, chubby body, belly, stripes, raised tail, colors and outline. NEW LEG POSE, clearly different from both reference images: the cat stands with all four short legs straight and vertical under the body, like the four legs of a table. No leg reaches forward, no leg reaches back, no paw is lifted. The two front legs are close together directly under the chest, the two back legs are close together directly under the hips, with an empty gap under the belly between the front pair and the back pair. All paws stand on one horizontal line. The floor is not drawn.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/prompts/cat-walk-2.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/generated/cat-walk-1.png",
+      "sha256": "9831a7bfee28f53d0e576698c7191b1c8e03b3f92ab042a867d199b05740de5f"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/generated/cat-swat.png",
+      "sha256": "3f59b217b13be15241255bee73789e54a3fcf6719e7c14916f150eb35617cf19"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.74,
+  "cost_usd": 0.140962,
+  "at": "2026-12-29T21:15:18+01:00",
+  "images": [
+    "prototype/assets/generated/cat-walk-2.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/cat-walk-2.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

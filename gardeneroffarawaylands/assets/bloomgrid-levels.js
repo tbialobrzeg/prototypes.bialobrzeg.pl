@@ -172,6 +172,7 @@
     /* r14: Śnieżna kula, Gil, Promień */
     globe: '<div class="bg-nov-art is-painted is-globe"><img src="assets/img/rule-icon-globe.webp" alt=""></div>',
     bullfinch: '<div class="bg-nov-art is-painted is-bullfinch"><img src="assets/img/rule-icon-bullfinch.webp" alt=""></div>',
+    cat: '<div class="bg-nov-art is-painted is-cat"><img src="assets/img/cat-swat.webp" alt=""></div>', /* r36 */
     sunray: '<div class="bg-nov-art is-painted is-sunray"><img src="assets/img/rule-icon-sunray.webp" alt=""></div>' };
   BG.levelGoalCard = function (o) {
     var S = o.S, d = o.data, goal = o.goal, p = 'element.game.level-goal-card';

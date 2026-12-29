@@ -1,5 +1,17 @@
 # Changelog
 
+## r36 „Psocący kot” (2026-12-29)
+
+- Rewizja bazowa: `r35`. Rewizja docelowa: `r36`. Wejście: Tomasz 2026-12-29 („kot ma zawsze psocic na tym polega poziom”, „Po następnej linii kot idzie przez najpełniejszy rząd…”, „powinien byc wiekszy i moze byc przesuniety lekk poza plansze”, „obrazki kota ok”; BLG-282).
+- **Ogród 2:** cel 48 pól ziemi w rzędach 3–8, 30 sadzonek, osiem kwiatów na starcie, nowa zasada `cat`.
+- **Zasada `cat`:** zbicie budzi kota i siada on obok planszy przy najpełniejszym rzędzie (remis: wyższy); gdy inny rząd jest pełniejszy, przesiada się. Następne zbicie to psota: kot przechodzi przez rząd od prawej do lewej, każdy kwiat spada na najbliższe wolne pole swojej kolumny (remis: pod rzędem), a ożywione pola rzędu znów wysychają i licznik celu rośnie. Potem kot wraca na ramę i zasypia. Ożywienie ostatniej ziemi wygrywa bez psoty.
+- **`component.cat-mark`:** drugi tryb, psocący (`BG.catRule`, `BG.FIGURES[2]`), z pozami `watch`, `walk`, `swat` i napisem „z z Z” w czasie snu. Nowy `element.game.cat-row`: obwódka rzędu, przy którym kot czuwa. Kot jest częścią zasady, więc planszę opisuje też słowami („Kot śpi na ramie”, „Kot czuwa przy rzędzie 6”).
+- Karta „Nowość: Psocący kot”, znak zasady „Uwaga, kot psoci!”, pokaz zasady z trzema zdaniami i stałe klatki „Przed” i „Po”.
+- Na niskim oknie Maca ozdoba na ramie (kot, Śnieżna kula) nie zasłania nazwy ogrodu: przesuwa się w lewo, 8 px przed nią.
+- Nowe stany: `game.level-2-cat-awake`, `game.level-2-cat-prank`, `game.level-2-goal-card`, `game.rule-demo-cat`, `game.rule-demo-cat-start` (trzy ostatnie także `.en`).
+- Stany ogólne z dawnej planszy Ogrodu 2 (`game.level-progress`, `-greened`, `-goal-done`, `-seed-bloom`, `-seed-bloom-end`, `-win`, `-bag-tick`, `-grass-b`, `-grass-c`, `-green-replay`, `-praise`) pokazują teraz Ogród 5, bez zasady. ID bez zmian.
+- Obrazy `cat-watch`, `cat-walk-1`, `cat-walk-2` i `cat-swat` (prompty w `assets/prompts/`).
+
 ## r35 „Otwarte oczy w tańcu” (2026-12-29)
 
 - Rewizja bazowa: `r34`. Rewizja docelowa: `r35`. Wejście: Tomasz 2026-12-29 „kot ma zawsze zmkniete oczy”.

@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: the same cat as in the first reference image, facing left, the same position and size in the picture, the same head size, body, belly, stripes, colors and outline, both big eyes open. Change ONLY the pose: the near front leg is lifted and stretched far forward to the left at the height of the chin, with the paw open, in the middle of a playful swipe that knocks something away; the other three paws stand on the same horizontal line as in the reference; the tail is curled in excitement; the mouth is open in a naughty happy smile. Nothing is in front of the paw. The floor is not drawn.\n",
+  "prompt_file": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/prompts/cat-swat.txt",
+  "references": [
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/generated/cat-walk-1.png",
+      "sha256": "9831a7bfee28f53d0e576698c7191b1c8e03b3f92ab042a867d199b05740de5f"
+    },
+    {
+      "path": "/Users/tomab/Projects/SoftwareFactory/Projects/GardenerOfFarawayLands/prototype/assets/generated/cat-sit.png",
+      "sha256": "8bd4921bb7b1c03d27999c6a1bed1da54a5cd3a68f1cd539dc93ae9bd886b9b1"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.915,
+  "cost_usd": 0.140916,
+  "at": "2026-12-29T21:14:36+01:00",
+  "images": [
+    "prototype/assets/generated/cat-swat.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/cat-swat.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

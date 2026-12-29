@@ -27,6 +27,9 @@
       { say: 'demo_rake_1' }, { plant: [[2, 2]], color: 'l' }, { clear: 2 }, { say: 'demo_rake_2' }, { rule: 'rake', row: 2 }, { rest: 800 }, { say: 'demo_rake_3' }, { rest: 600 }] },
     slide: { crop: [2, 4], land: 'winter', at: [1, 1], direction: 'down', rows: ['.....', 'dp.sb', '.....', '.....', 'l..bs'], steps: [
       { say: 'demo_slide_1' }, { plant: [[1, 2]], color: 'l' }, { clear: 1 }, { rest: 500 }, { say: 'demo_slide_2' }, { plant: [[1, 1], [1, 2]], color: 'p', slide: 3 }, { rest: 500 }, { say: 'demo_slide_3' }, { clear: 4 }] },
+    /* r36: psocący kot. soil — suche rzędy na starcie; cat: 'wake' — kot budzi się i siada przy najpełniejszym rzędzie. */
+    cat: { crop: [2, 3], land: 'spring', at: [1, 1], cat: true, soil: [1, 4], rows: ['d...b', '.....', 'ps.l.', '.....', 'bd.sl'], steps: [
+      { say: 'demo_cat_1' }, { plant: [[4, 2]], color: 'p' }, { clear: 4 }, { say: 'demo_cat_2' }, { wake: 1 }, { rest: 1100 }, { say: 'demo_cat_3' }, { plant: [[0, 1], [0, 2], [0, 3]], color: 's' }, { clear: 0 }, { rule: 'cat', row: 0 }, { rest: 2600 }] },
     /* r14: zima. gil — pole Gila na starcie, sun — oświetlony rząd, globe — kula stoi na ramie; light: światło schodzi po posadzonej sadzonce; turn: obrót. */
     globe: { crop: [0, 4], land: 'winter', at: [1, 1], globe: true, rows: ['.s..l', 'p....', '..b..', '....d', 'bs.lp'], steps: [
       { say: 'demo_globe_1' }, { plant: [[4, 2]], color: 'd' }, { clear: 4 }, { say: 'demo_globe_2' }, { turn: 1 }, { rest: 900 }, { say: 'demo_globe_3' }, { rest: 600 }] },
@@ -57,8 +60,10 @@
     board.render(start, {});
     if (d.sun !== undefined) BG.sunrayMark(board, d.at[0] + d.sun, Math.round(cell * 1.15), pre + 'sunray');
     if (d.gil) BG.bullfinchMark(board, idx(d.gil[0], d.gil[1]), 0, pre + 'bullfinch');
-    var lid = d.globe ? BG.demoLid(cell) : 0;
+    var lid = d.globe || d.cat ? BG.demoLid(cell) : 0;
     if (d.globe) { var gl = BG.globeMark(board, lid + 6, pre + 'globe'), gb = board.cellBox(idx(0, n - 1)); gl.el.style.left = gb.x + gb.s - (lid + 6) * 1.1 + 'px'; gl.el.style.top = gb.y - lid - 12 + 'px'; }
+    if (d.soil) { board.soil0 = start.map(function (v) { return v === 'void' ? null : 'grass'; }); d.soil.forEach(function (r) { for (var c = 0; c < n; c++) board.soil0[idx(r, c)] = 'soil'; }); board.soil = board.soil0.slice(); board.groundRef = function () { return board.soil; }; board.render(start, {}); }
+    if (d.cat) { var cb = board.cellBox(idx(top, n - 1)); BG.catRule(board, true, { size: lid + 4, id: pre + 'cat', home: { x: cb.x + cb.s - (lid + 4) * 1.05, y: cb.y - lid - 10, d: lid + 4 }, board: start }); }
     var pitch = cell + gap, m = 19, size = n * pitch - gap + 2 * m, tall = high * pitch - gap + 2 * m + lid, first = board.cellBox(idx(top, 0));
     board.el.style.position = 'absolute'; board.el.style.left = m - first.x + 'px'; board.el.style.top = m + lid - first.y + 'px'; board.el.style.margin = '0';
     var box = h('div', { 'class': 'bg-demo-board', style: { width: size + 'px', height: tall + 'px' } }, board.el);
@@ -105,7 +110,7 @@
     function size() {
       var n = d.rows.length, rows = still && !ex ? d.crop[1] - d.crop[0] + 1 : n, H = o.host.clientHeight || parseFloat(o.host.style.height), W = o.host.clientWidth || parseFloat(o.host.style.width) /* capture: ekran jeszcze poza dokumentem */, wide = !!o.host.closest('.bg-wide'), flat = W > H && !wide, max = (n > 5 ? 40 : 46) + (wide ? 8 : 0);
       if (ex) return Math.max(18, Math.min(wide ? H < 760 ? 38 : 50 : 36, Math.floor(((flat ? H - 96 : H - (H < 600 ? W < 360 ? 398 : 376 : W < 380 ? 472 : 440)) - 53) / n), Math.floor(flat ? 34 : 60)));
-      var extra = 35 + 3 * rows + (d.wheel ? 44 : 0) + (d.direction ? 24 : 0) + (d.globe ? 68 : 0) + (still && flat ? 26 : 0), high = flat ? H - 64 : H - (still ? (H < 600 ? 315 : wide ? 310 : 255) : 290);
+      var extra = 35 + 3 * rows + (d.wheel ? 44 : 0) + (d.direction ? 24 : 0) + (d.globe || d.cat ? 68 : 0) + (still && flat ? 26 : 0), high = flat ? H - 64 : H - (still ? (H < 600 ? 315 : wide ? 310 : 255) : 290);
       if (still && !flat) high = (high - (d.wheel ? 44 : 0) - 26) / 2 + (d.wheel ? 44 : 0); /* klatki jedna pod drugą */
       if (d.globe && still && !flat && H < 600) return 16; /* r14: niski telefon — dwie pełne plansze kuli stoją obok siebie (is-side) */
       var fit = still && flat ? (420 - 40) / 2 - 35 - 3 * n : Math.min(W - 32, wide ? 460 : 380) - 44 - 35 - 3 * n - (still ? 116 : 0);
@@ -169,7 +174,7 @@
     }
     /* Miejsca zasad z planszy pokazu; obrót małej planszy liczony od jej rogu, tak samo jak w grze: rząd r, kolumna k → rząd k, kolumna n − 1 − r. */
     var flyTo = null;
-    function marks(b) { return { hedgehog: b.hog ? b.hog.row : null, bullfinch: b.gil ? b.gil.at : null, sunray: b.sun ? b.sun.row : null }; }
+    function marks(b) { return { hedgehog: b.hog ? b.hog.row : null, bullfinch: b.gil ? b.gil.at : null, sunray: b.sun ? b.sun.row : null, cat: b.cat ? { awake: true } : null }; }
     function turnStep(from) {
       var map = {}, after = from.slice(); for (var r = 0; r < mini.n; r++) for (var c = 0; c < mini.n; c++) map[mini.idx(r, c)] = mini.idx(c, mini.n - 1 - r);
       Object.keys(map).forEach(function (i) { after[map[i]] = from[i]; });
@@ -181,7 +186,7 @@
       step: function (s, next) { steps.forEach(function (li, i) { li.classList.toggle('is-lit', i === s.step); if (i < s.step) li.classList.add('is-done'); }); at(450, next); },
       plant: plant,
       clear: function (s, next) {
-        var ids = cellsOf(s.clear), was = st.slice(); ids.forEach(function (i) { st[i] = null; });
+        var ids = cellsOf(s.clear), was = st.slice(); ids.forEach(function (i) { st[i] = null; }); if (board.soil) { var dry = ids.filter(function (i) { return board.soil[i] === 'soil'; }); dry.forEach(function (i) { board.soil[i] = 'grass'; }); if (dry.length) BG.fx.green(board, dry, false); }
         BG.fx.plantGrowEnd(board, ids); board.render(st, {}); BG.fx.bloom(board, ids, function (i) { return was[i]; }, false, 650);
 if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
         at(650 + 450, next);
@@ -193,10 +198,11 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
       },
       /* r13: Jeż i Grabie — krok liczy ta sama reguła i pokazuje ten sam ruch co w grze. */
       rule: function (s, next) {
-        var before = st.slice(), out = R.applyRules([{ kind: s.rule }], st, null, [{ kind: 'row', index: s.row + d.at[0], cells: cellsOf(s.row) }], before, marks(board)), mine = busy;
+        var before = st.slice(), out = R.applyRules([{ kind: s.rule }], st, board.soil || null, [{ kind: 'row', index: s.row + d.at[0], cells: cellsOf(s.row) }], before, marks(board)), mine = busy;
         if (s.hold) { flyTo = out.steps[0].to; out.steps[0].hover = true; } /* podpis mówi o przelocie osobno: Gil czeka w powietrzu */
         BG.fx.ruleSteps(board, out.steps, false, function () { if (mine === busy) at(0, next); });
       },
+      wake: function (s, next) { board.cat.wake(0, st); at(BG.CAT.wake + BG.CAT.hop, next); },
       fly: function (s, next) { board.gil.fly(flyTo, M.gilFly); at(M.gilFly + 200, next); },
       light: function (s, next) { board.sun.move(board.sun.row + 1, false); at(M.sunDrop + 150, next); },
       turn: function (s, next) { var st0 = turnStep(st), mine = busy; st = st0.after.slice(); BG.fx.ruleSteps(board, [st0], false, function () { if (mine === busy) at(0, next); }); },
@@ -228,7 +234,7 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
     };
     function reset() {
       busy++; timers.forEach(clearTimeout); timers = []; board.fx.replaceChildren(); st = mini.start.slice(); board.cells.forEach(function (c) { c.classList.remove('is-growing'); c.style.visibility = ''; });
-      BG.fx.turnStop(board); if (board.gil) board.gil.reset(mini.idx(d.gil[0], d.gil[1])); if (board.sun) board.sun.reset(d.at[0] + d.sun);
+      BG.fx.turnStop(board); if (board.soil) board.soil = board.soil0.slice(); if (board.cat) board.cat.reset(false); if (board.gil) board.gil.reset(mini.idx(d.gil[0], d.gil[1])); if (board.sun) board.sun.reset(d.at[0] + d.sun);
       board.render(st, {}); if (board.hog) board.hog.reset(d.at[0] + d.hog); held.classList.remove('is-on'); hand.classList.add('is-away'); if (!ex) btns.classList.remove('is-on'); overlay.removeAttribute('data-done');
     }
     function run() {
@@ -258,7 +264,9 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
     /* Klatka „Przed”: rabata zakwitła, zasada jeszcze nie zadziałała; „Po”: skutek zasady. Dla Ślizgu: miejsce położenia i miejsce końcowe. */
     function stillFrames() {
       var pre = mini.start.slice(), idx = mini.idx, second = miniBoard(d, S, cell, d.crop, 'board-after'), post, i, hogTo, out = {};
-      if (o.rule === 'slide') { post = pre.slice(); d.steps.forEach(function (s) { if (s.slide) s.plant.forEach(function (p) { pre[idx(d.crop[0], p[1])] = COL[s.color]; post[idx(p[0] + s.slide, p[1])] = COL[s.color]; }); }); }
+      if (o.rule === 'cat') { post = pre.slice(); var gr = second.board.soil, lane = d.crop[0] + d.at[0]; R.applyRules([{ kind: 'cat' }], post, gr, [{ kind: 'row', index: 0, cells: [] }], pre, { cat: { awake: true } });
+        second.board.soil = gr; board.cat.reset(true, pre); second.board.cat.reset(false); }
+      else if (o.rule === 'slide') { post = pre.slice(); d.steps.forEach(function (s) { if (s.slide) s.plant.forEach(function (p) { pre[idx(d.crop[0], p[1])] = COL[s.color]; post[idx(p[0] + s.slide, p[1])] = COL[s.color]; }); }); }
       else {
         st = pre;
         var x = d.steps.filter(function (s) { return s.cross; })[0], row = x ? x.cross[0] : d.steps.filter(function (s) { return s.clear !== undefined; })[0].clear;

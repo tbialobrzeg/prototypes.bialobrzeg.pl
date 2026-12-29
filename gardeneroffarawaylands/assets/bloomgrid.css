@@ -1918,3 +1918,34 @@ html:root .bg-land .bg-save-wrap.is-band .bg-alert.is-line{height:30px}
 @keyframes bg-cat-cheer{0%{opacity:0;transform:translateY(0%) scale(1.176,1.042)}5%{opacity:0;transform:translateY(-16%) scale(1.098,1.154)}12.49%{opacity:0;transform:translateY(0%) scale(1.176,1.042)}12.5%{opacity:0;transform:translateY(0%) scale(-1.176,1.042)}17.5%{opacity:0;transform:translateY(-16%) scale(-1.098,1.154)}24.99%{opacity:0;transform:translateY(0%) scale(-1.176,1.042)}25%{opacity:0;transform:translateY(0%) scale(1.176,1.042)}30%{opacity:0;transform:translateY(-16%) scale(1.098,1.154)}37.49%{opacity:0;transform:translateY(0%) scale(1.176,1.042)}37.5%{opacity:1;transform:translateY(0%) scale(1.176,1.042)}42.5%{opacity:1;transform:translateY(-16%) scale(1.098,1.154)}49.99%{opacity:1;transform:translateY(0%) scale(1.176,1.042)}50%{opacity:0;transform:translateY(0%) scale(-1.176,1.042)}55%{opacity:0;transform:translateY(-16%) scale(-1.098,1.154)}62.49%{opacity:0;transform:translateY(0%) scale(-1.176,1.042)}62.5%{opacity:0;transform:translateY(0%) scale(1.176,1.042)}67.5%{opacity:0;transform:translateY(-16%) scale(1.098,1.154)}74.99%{opacity:0;transform:translateY(0%) scale(1.176,1.042)}75%{opacity:0;transform:translateY(0%) scale(-1.176,1.042)}80%{opacity:0;transform:translateY(-16%) scale(-1.098,1.154)}87.49%{opacity:0;transform:translateY(0%) scale(-1.176,1.042)}87.5%{opacity:1;transform:translateY(0%) scale(-1.176,1.042)}92.5%{opacity:1;transform:translateY(-16%) scale(-1.098,1.154)}99.99%{opacity:1;transform:translateY(0%) scale(-1.176,1.042)}}
 @keyframes bg-cat-pop{0%{transform:scale(1.04,.92)}}
 @keyframes bg-cat-stretch{0%{transform:scale(.86,1.06)}35%,75%{transform:scale(1.04,.97)}100%{transform:none}}
+
+/* r36: psocący kot (component.cat-mark, zasada cat) */
+.bg-cat[data-state=walk] [data-pose=walk-1],.bg-cat[data-state=watch] [data-pose=watch],.bg-cat[data-state=swat] [data-pose=swat]{opacity:1}
+.bg-cat.is-mischief{z-index:7}
+.bg-cat.is-right img{scale:-1 1}
+.bg-cat-row{position:absolute;z-index:2;pointer-events:none;border-radius:12px;background:rgba(255,232,140,.09);box-shadow:0 0 0 2px rgba(255,214,70,.8),0 0 10px rgba(255,214,70,.45)}
+.bg-cat-row[hidden]{display:none}
+.bg-cat-zz{position:absolute;right:-4px;top:-10px;font-weight:800;font-size:16px;line-height:1;color:#5A4A86;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;opacity:0}
+.bg-cat-zz i{display:inline-block;font-style:normal}.bg-cat-zz i:nth-child(2){font-size:1.2em}.bg-cat-zz i:nth-child(3){font-size:1.45em}
+.bg-cat[data-state=sleep] .bg-cat-zz,.bg-cat[data-state=idle] .bg-cat-zz{opacity:1}
+.fx-catdust{position:absolute;border-radius:50%;background:#B89B76;pointer-events:none;opacity:0}
+.bg-nov-art.is-cat.is-painted{background:radial-gradient(circle at 50% 40%,#A9CF86,#4F8544)}
+.bg-nov-art.is-cat.is-painted img{inset:7%;width:86%;height:86%}
+@media (prefers-reduced-motion:no-preference){
+.bg-cat[data-state=walk] [data-pose=walk-1]{animation:bg-cat-swap .3s steps(1) infinite}
+.bg-cat[data-state=walk] [data-pose=walk-2]{animation:bg-cat-swap .3s steps(1) infinite reverse}
+.bg-cat[data-state=watch] [data-pose=watch]{animation:bg-cat-breath 2.4s ease-in-out infinite}
+.bg-cat.is-stir [data-pose=watch]{animation:bg-cat-stir .7s ease-in-out}
+.bg-cat.is-hop{animation:bg-cat-hop .48s ease-in-out}
+.bg-cat-row{transition:top .35s ease-in-out}
+.bg-cat-zz i{animation:bg-cat-zz 2.4s ease-in-out infinite}.bg-cat-zz i:nth-child(2){animation-delay:.3s}.bg-cat-zz i:nth-child(3){animation-delay:.6s}
+.fx-catfly{animation:fx-catfly .62s ease-in-out both}
+.fx-catdust{animation:fx-catdust .6s ease-out both}
+.fx-catdry{animation:fx-catdry .5s ease-out}
+}
+@keyframes bg-cat-hop{50%{translate:0 -24px}}
+@keyframes bg-cat-stir{25%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
+@keyframes bg-cat-zz{50%{transform:translateY(-5px)}}
+@keyframes fx-catfly{50%{transform:translate(-6px,var(--up)) rotate(-190deg) scale(1.15)}100%{transform:translate(0,var(--dy)) rotate(-360deg)}}
+@keyframes fx-catdust{0%{opacity:.9;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(2)}}
+@keyframes fx-catdry{0%{filter:brightness(1.7)}100%{filter:none}}

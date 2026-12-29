@@ -504,6 +504,7 @@
       if (sc.tray) ls.tray = sc.tray.slice();
       if (sc.hedgehog != null) ls.hedgehog = sc.hedgehog; /* r13: rząd Jeża (0–7) */
       if (ls.bullfinch !== undefined) ls.bullfinch = sc.bullfinch !== undefined ? sc.bullfinch : sc.board ? BGRules.bullfinchNext(ls.board, null) : ls.bullfinch; /* r14: pole Gila (0–63, null — czeka na ramie) */
+      if (sc.catAwake) ls.cat = { awake: true }; /* r36: kot czuwa przy najpełniejszym rzędzie */
       if (sc.sunray != null) ls.sunray = sc.sunray; /* r14: oświetlony rząd (0–7) */
       if (sc.score) ls.score = sc.score;
       if (sc.drops) ls.drops = sc.drops;
@@ -807,7 +808,7 @@
     function whenCalm(fn) { (function wait() { if (game.busy || game.ruling || surface.querySelector('.bg-mcard')) { setTimeout(wait, 150); return; } fn(); })(); }
     /* r9.4: po pełnej linii wynik poziomu czeka na koniec ożywiania ziemi (BG.MOTION.lineLevel), inaczej 600 ms jak dotąd. */
     function lvCheck(s, mv) {
-      if (board.cat && !ended && mv) { board.cat[mv.clearedCells.length ? 'cleared' : 'moved'](BG.fx.reduced() ? 0 : BG.MOTION.growLine); } /* r32 */
+      if (board.cat && !ended && mv) { board.cat[mv.clearedCells.length ? 'cleared' : 'moved'](BG.fx.reduced() ? 0 : BG.MOTION.growLine, s); } /* r32 */
       if (ended) return true; /* r9.9.14: rozstrzygnięty poziom nie wygrywa drugi raz (podwójny Rozkwit i zysk) */
       var pr = BGRules.goalProgress(s), wait = mv && mv.clearedCells.length && !BG.fx.reduced() ? BG.MOTION.growLine + BG.MOTION.lineLevel : 600; /* r10.2: wzrost 400 ms przed sekwencją linii (Q-N4-67) */
       if (pr.done) { ended = true; setTimeout(function () { whenCalm(function () { lvWin(s); }); }, wait); return true; } /* r14: „Gotowe!” i Rozkwit dopiero po skutku zasady */
@@ -884,11 +885,11 @@
         var left = ((mv && mv.rule && mv.rule.steps) || []).filter(function (st) { return st.cleared; }), seeds = BGRules.seedsLeft(s);
         function show(bump) {
           var g = { green: s.got.green, colors: Object.assign({}, s.got.colors) };
-          left.forEach(function (st) { g.green -= st.greened.length; st.cleared.forEach(function (i) { g.colors[st.before[i]] -= 1; }); });
+          left.forEach(function (st) { g.green -= st.greened.length; if (st.dried) g.green += st.dried.length - (st.shown || 0); /* r36: ziemia wysuszona przez kota */ st.cleared.forEach(function (i) { g.colors[st.before[i]] -= 1; }); });
           goalApi.set(BGRules.goalProgress(Object.assign({}, s, { got: g, board: left.length ? left[0].before : s.board })), seeds, bump);
         }
         if (goalApi.unhold) goalApi.unhold();
-        function step(e) { left = left.filter(function (st) { return st !== e.detail; }); show(true); if (!left.length) goalApi.unhold(); }
+        function step(e) { left = left.filter(function (st) { return st !== e.detail || (st.dried && st.shown < st.dried.length); }); show(true); if (!left.length) goalApi.unhold(); }
         goalApi.unhold = function () { document.removeEventListener('bg-rule-bloom', step); };
         if (left.length) document.addEventListener('bg-rule-bloom', step);
         show(true);
@@ -913,7 +914,7 @@
     {
       BG.shapeLayer(board, state.board);
       BG.ruleLayer(board, data, replay ? stateBefore : state); /* r11; r13: Jeż, r14: Gil i światło z miejsc próby */
-      if (!rnd && BG.FIGURES[LVN]) { BG.catMark(board, !ctx.nav.live); if (sc.catState) board.cat.el.setAttribute('data-state', sc.catState); else if (sc.levelEnd === 'bloom' || sc.levelEnd === 'win') board.cat.dance(); } /* r31: postać ogrodu */
+      if (!rnd && BG.FIGURES[LVN]) { if (BG.FIGURES[LVN].mischief) { var cs = replay ? stateBefore : state; BG.catRule(board, !ctx.nav.live, { awake: cs.cat.awake, board: cs.board }); } else BG.catMark(board, !ctx.nav.live); if (sc.catState) board.cat.el.setAttribute('data-state', sc.catState); else if (sc.levelEnd === 'bloom' || sc.levelEnd === 'win') board.cat.dance(); } /* r31: postać ogrodu */
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(at).garden.img, location.href).href + '")');
       /* r10.1 (Q-N4-55): bez stałej zielonej obwódki świeżo ożywionych pól — zielony poblask tylko w animacji, stan stały = zwykłe pole. */
       if (sc.levelEnd === 'done') goalApi.done();

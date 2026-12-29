@@ -1,4 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r35`
+# Ogrodnik Dalekich Krain — paczka prototypu `r36`
+
+Rewizja r36 „Psocący kot” na bazie r35 (Tomasz 2026-12-29): nowa plansza i zasada Ogrodu 2. Szczegóły w `changelog.md`.
 
 Rewizja r35 „Otwarte oczy w tańcu” na bazie r34 (Tomasz 2026-12-29).
 

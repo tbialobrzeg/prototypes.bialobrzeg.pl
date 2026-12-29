@@ -30,6 +30,15 @@
     "restart": "Uruchom ponownie",
     "board_sr": "Plansza 8×8, zajęte pola: {n} z 64",
     "board_sr_shape": "Plansza, zajęte pola: {n} z {m}",
+    "board_cat_sleep_sr": "Kot śpi na ramie",
+    "board_cat_sr": "Kot czuwa przy rzędzie {n}",
+    "sign_cat": "Uwaga, kot psoci!",
+    "novelty_cat_name": "Psocący kot",
+    "novelty_cat": "Gdy zakwitnie rabata, kot się budzi. Gdy zakwitnie następna, przejdzie przez najpełniejszy rząd: rozrzuci kwiaty i wysuszy ziemię.",
+    "demo_cat_1": "Rabata zakwita i budzi kota.",
+    "demo_cat_2": "Kot siada przy najpełniejszym rzędzie.",
+    "demo_cat_3": "Gdy zakwita następna, rozrzuca w nim kwiaty i wysusza ziemię.",
+    "demo_cat_still": "Gdy zakwita następna rabata, kot rozrzuca kwiaty z najpełniejszego rzędu i wysusza ziemię.",
     "board_hedgehog_sr": "Jeż stoi przy rzędzie {n}",
     "tray_sr": "Sadzonki do posadzenia",
     "piece_sr": "Sadzonka: {n} {cells}, {color}",
@@ -2649,6 +2658,109 @@
      "seed": 922,
      "cans": 0
     },
+    "game.level-2-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "seed": 922,
+     "cans": 0,
+     "goalCard": true
+    },
+    "game.level-2-cat-awake": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "seed": 922,
+     "cans": 0,
+     "board": [
+      "........",
+      "........",
+      "pp......",
+      ".ls...b.",
+      "ll..d...",
+      ".s..p.dd",
+      "b....l..",
+      "........"
+     ],
+     "ground": [
+      "........",
+      "........",
+      "ssssssss",
+      "gggggggg",
+      "ssssssss",
+      "gggggggg",
+      "ssssssss",
+      "gggggggg"
+     ],
+     "placed": 11,
+     "catAwake": true
+    },
+    "game.level-2-cat-prank": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "seed": 922,
+     "cans": 0,
+     "board": [
+      "........",
+      "........",
+      "pp...ddd",
+      ".lsd..b.",
+      "ll..d...",
+      ".s.lp.dd",
+      "b....l..",
+      "........"
+     ],
+     "ground": [
+      "........",
+      "........",
+      "ssssssss",
+      "gggggggg",
+      "ssssssss",
+      "gggggggg",
+      "ssssssss",
+      "gggggggg"
+     ],
+     "placed": 15,
+     "catAwake": true,
+     "tray": [
+      {
+       "shape": "line3-h",
+       "color": "sun"
+      },
+      {
+       "shape": "square2",
+       "color": "leaf"
+      },
+      {
+       "shape": "line3-v",
+       "color": "poppy"
+      }
+     ],
+     "replay": true,
+     "move": {
+      "slot": 0,
+      "row": 2,
+      "col": 2
+     }
+    },
+    "game.rule-demo-cat": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "seed": 922,
+     "cans": 0,
+     "ruleDemo": "cat"
+    },
+    "game.rule-demo-cat-start": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "seed": 922,
+     "cans": 0,
+     "ruleDemo": "cat",
+     "ruleDemoStart": true
+    },
     "game.level-3": {
      "screen": "game",
      "mode": "level",
@@ -2694,142 +2806,154 @@
     "game.level-progress": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....s.",
-      ".g....s.",
-      ".g....s.",
-      ".gggggg.",
-      ".gsssss.",
-      ".g....s.",
-      ".g....s.",
-      ".g....s."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggsss",
+      "ssssssss"
      ],
      "board": [
       "pp......",
       "........",
       "...dd..s",
-      "........",
-      "ll....b.",
       "lls..bb.",
+      "ll....b.",
+      "........",
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 13,
+     "placed": 14,
      "score": 64,
      "drops": 1
     },
     "game.level-greened": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....s.",
-      ".g....s.",
-      ".g....s.",
-      ".gggggg.",
-      ".gsssss.",
-      ".g....s.",
-      ".g....s.",
-      ".g....s."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggsss",
+      "ssssssss"
      ],
      "board": [
       "pp......",
       "........",
       "...dd..s",
-      "........",
-      "ll....b.",
       "lls..bb.",
+      "ll....b.",
+      "........",
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 13,
+     "placed": 14,
      "score": 64,
      "drops": 1,
      "greened": [
       [
-       3,
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
        2
       ],
       [
-       3,
+       5,
        3
       ],
       [
-       3,
+       5,
        4
       ],
       [
-       3,
+       5,
        5
       ],
       [
-       3,
+       5,
        6
+      ],
+      [
+       5,
+       7
       ]
      ]
     },
     "game.level-goal-done": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....g.",
-      ".g....g.",
-      ".g....g.",
-      ".gggggg.",
-      ".gggggg.",
-      ".g....g.",
-      ".g....g.",
-      ".g....g."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg"
      ],
      "board": [
-      "........",
+      "ls...b..",
       "........",
       "...dd...",
       "........",
       "ll......",
-      "ls...b..",
+      "........",
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 10,
+     "placed": 11,
      "score": 136,
      "levelEnd": "done"
     },
     "game.level-seed-bloom": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....g.",
-      ".g....g.",
-      ".g....g.",
-      ".gggggg.",
-      ".gggggg.",
-      ".g....g.",
-      ".g....g.",
-      ".g....g."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg"
      ],
      "board": [
-      "........",
+      "ls...b..",
       "........",
       "...dd...",
       "........",
       "ll......",
-      "ls...b..",
+      "........",
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 10,
+     "placed": 11,
      "score": 136,
      "levelEnd": "bloom",
      "bloomRows": 4
@@ -2837,30 +2961,30 @@
     "game.level-seed-bloom-end": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....g.",
-      ".g....g.",
-      ".g....g.",
-      ".gggggg.",
-      ".gggggg.",
-      ".g....g.",
-      ".g....g.",
-      ".g....g."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg"
      ],
      "board": [
-      "........",
+      "ls...b..",
       "........",
       "...dd...",
       "........",
       "ll......",
-      "ls...b..",
+      "........",
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 10,
+     "placed": 11,
      "score": 136,
      "levelEnd": "bloom",
      "bloomRows": 8
@@ -2868,60 +2992,60 @@
     "game.level-win": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....g.",
-      ".g....g.",
-      ".g....g.",
-      ".gggggg.",
-      ".gggggg.",
-      ".g....g.",
-      ".g....g.",
-      ".g....g."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg"
      ],
      "board": [
-      "........",
+      "ls...b..",
       "........",
       "...dd...",
       "........",
       "ll......",
-      "ls...b..",
+      "........",
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 10,
+     "placed": 11,
      "score": 136,
      "levelEnd": "win"
     },
     "game.level-bag-tick": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....s.",
-      ".g....s.",
-      ".g....s.",
-      ".gggggg.",
-      ".gsssss.",
-      ".g....s.",
-      ".g....s.",
-      ".g....s."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggsss",
+      "ssssssss"
      ],
      "board": [
       "pp......",
       "........",
       "...dd..s",
-      "........",
-      "ll....b.",
       "lls..bb.",
+      "ll....b.",
+      "........",
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 13,
+     "placed": 14,
      "score": 64,
      "drops": 1,
      "bagTick": 0.45
@@ -3276,30 +3400,30 @@
     "game.level-grass-b": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....s.",
-      ".g....s.",
-      ".g....s.",
-      ".gggggg.",
-      ".gsssss.",
-      ".g....s.",
-      ".g....s.",
-      ".g....s."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggsss",
+      "ssssssss"
      ],
      "board": [
       "pp......",
       "........",
       "...dd..s",
-      "........",
-      "ll....b.",
       "lls..bb.",
+      "ll....b.",
+      "........",
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 13,
+     "placed": 14,
      "score": 64,
      "drops": 1,
      "grass": "b"
@@ -3307,30 +3431,30 @@
     "game.level-grass-c": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....s.",
-      ".g....s.",
-      ".g....s.",
-      ".gggggg.",
-      ".gsssss.",
-      ".g....s.",
-      ".g....s.",
-      ".g....s."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggsss",
+      "ssssssss"
      ],
      "board": [
       "pp......",
       "........",
       "...dd..s",
-      "........",
-      "ll....b.",
       "lls..bb.",
+      "ll....b.",
+      "........",
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 13,
+     "placed": 14,
      "score": 64,
      "drops": 1,
      "grass": "c"
@@ -3338,30 +3462,30 @@
     "game.level-green-replay": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 923,
      "cans": 0,
      "ground": [
-      ".g....s.",
-      ".g....s.",
-      ".g....s.",
-      ".ssssss.",
-      ".gsssss.",
-      ".g....s.",
-      ".g....s.",
-      ".g....s."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "ssssssss",
+      "gggggggs",
+      "ssssssss"
      ],
      "board": [
       "pp......",
       "........",
       "...dd..s",
-      "pp...ddl",
-      "ll....b.",
       "lls..bb.",
+      "ll....b.",
+      "pp...ddl",
       "sdp.dbbl",
       "ddpp.lsp"
      ],
-     "placed": 12,
+     "placed": 13,
      "score": 56,
      "replay": true,
      "tray": [
@@ -3380,7 +3504,7 @@
      ],
      "move": {
       "slot": 0,
-      "row": 3,
+      "row": 5,
       "col": 2
      }
     },
@@ -3417,30 +3541,30 @@
     "game.level-praise": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 923,
      "cans": 0,
      "ground": [
-      ".g....s.",
-      ".g....s.",
-      ".g....s.",
-      ".ssssss.",
-      ".gsssss.",
-      ".g....s.",
-      ".g....s.",
-      ".g....s."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "ssssssss",
+      "gggggggs",
+      "ssssssss"
      ],
      "board": [
       "pp.p....",
       "...d....",
       "...dd..s",
-      "pp...ddl",
-      "ll.l..b.",
       "llsb.bb.",
+      "ll.l..b.",
+      "pp...ddl",
       "sdppdbb.",
       "ddpp.lsp"
      ],
-     "placed": 12,
+     "placed": 13,
      "score": 56,
      "replay": true,
      "tray": [
@@ -3459,7 +3583,7 @@
      ],
      "move": {
       "slot": 0,
-      "row": 3,
+      "row": 5,
       "col": 2
      }
     },
@@ -5584,6 +5708,15 @@
     "restart": "Restart",
     "board_sr": "8×8 board, {n} of 64 cells filled",
     "board_sr_shape": "Board, {n} of {m} cells filled",
+    "board_cat_sleep_sr": "The cat is asleep on the frame",
+    "board_cat_sr": "The cat is watching row {n}",
+    "sign_cat": "Watch out, mischievous cat!",
+    "novelty_cat_name": "Mischievous cat",
+    "novelty_cat": "When a bed blooms, the cat wakes up. When the next one blooms, he walks through the fullest row, scatters the flowers and dries out the soil.",
+    "demo_cat_1": "A bed blooms and wakes the cat.",
+    "demo_cat_2": "The cat sits by the fullest row.",
+    "demo_cat_3": "When the next one blooms, he scatters its flowers and dries out the soil.",
+    "demo_cat_still": "When the next bed blooms, the cat scatters the flowers from the fullest row and dries out the soil.",
     "board_hedgehog_sr": "The hedgehog is at row {n}",
     "tray_sr": "Seedlings to plant",
     "piece_sr": "Seedling: {n} {cells}, {color}",
@@ -6417,30 +6550,30 @@
     "game.level-win": {
      "screen": "game",
      "mode": "level",
-     "level": 2,
+     "level": 5,
      "seed": 922,
      "cans": 0,
      "ground": [
-      ".g....g.",
-      ".g....g.",
-      ".g....g.",
-      ".gggggg.",
-      ".gggggg.",
-      ".g....g.",
-      ".g....g.",
-      ".g....g."
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "gggggggg",
+      "gggggggg",
+      "gggggggg"
      ],
      "board": [
-      "........",
+      "ls...b..",
       "........",
       "...dd...",
       "........",
       "ll......",
-      "ls...b..",
+      "........",
       "sd..dbb.",
       "ddp..lsp"
      ],
-     "placed": 10,
+     "placed": 11,
      "score": 136,
      "levelEnd": "win"
     },
@@ -6690,6 +6823,31 @@
      "level": 66,
      "seed": 1166,
      "ruleDemo": "globe",
+     "ruleDemoStart": true
+    },
+    "game.level-2-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "seed": 922,
+     "cans": 0,
+     "goalCard": true
+    },
+    "game.rule-demo-cat": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "seed": 922,
+     "cans": 0,
+     "ruleDemo": "cat"
+    },
+    "game.rule-demo-cat-start": {
+     "screen": "game",
+     "mode": "level",
+     "level": 2,
+     "seed": 922,
+     "cans": 0,
+     "ruleDemo": "cat",
      "ruleDemoStart": true
     },
     "game.rule-demo-bullfinch": {
