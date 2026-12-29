@@ -42,6 +42,10 @@ Pauzy nie ma (przycisk, panel, stany); wzmianki o niej niżej są historyczne.
 - **„Od nowa”:** okrągły przycisk co najmniej 44 px na prawo od przycisku z „Kontynuuj”.
 - **Objaśnienie:** pokaz raz: krok 2 po 3,2 s, krok 3 po 11,5 s, koniec po ok. 14 s, potem „Pokaż jeszcze raz”. Druga strona ma cztery obrazki z opisem. Bez przewijania.
 
+## r31 „Kot w pierwszym ogrodzie” (2026-12-29)
+
+- Kot (`component.cat-mark`) ma wielkość i miejsce liczone jak Śnieżna kula w r19 (`BG.placeGlobe`), na każdym profilu. W Ogrodzie 1 nie ma znaku zasady, więc na telefonie w pionie zajmuje całe wolne miejsce obok doniczki.
+
 ## r20 „Otwarta droga” (2026-12-26)
 
 - **Koniec podróży, okno węższe niż 360 px:** koła krain 48 px, tytuł karty 21 px. Reszta układu bez zmian.

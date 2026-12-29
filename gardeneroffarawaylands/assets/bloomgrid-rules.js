@@ -419,8 +419,8 @@
   /* r9.9.6 (Reprezentant 2026-12-15, BLG-119 Q3): worki poziomów 2, 4, 7, 8, 9 równe aplikacji po strojeniu (R-9.18, BLG-135/136): 60, 54, 47, 26, 46. */
   /* r9.9.15 (Reprezentant 2026-12-16, strojenie BLG-147 na bocie dążącym do celu): worki 2→19, 3→12, 4→26, 5→13 (r10.6: 20 po zmianie układu), 6→27, 7→33, 8→26, 9→22, 10→13 — te same liczby co aplikacja. */
   var LEVELS = [
-    lv(1, 'intro', { kind: 'green', n: 16 }, 0, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', '........'], E8, /* r9.9.14 (Reprezentant 2026-12-16, „Cel ziemi = cała ziemia”): 16 pól ziemi w rzędach 5–6 = cel; wcześniej 32 pola w rzędach 3–6 */
-      { firstTray: [{ shape: 'line4-h', color: 'leaf' }, { shape: 'line4-h', color: 'sun' }, { shape: 'line4-h', color: 'poppy' }] }),
+    lv(1, 'intro', { kind: 'green', n: 28 }, 0, ['..s..s..', '..s..s..', 'ssssssss', '..s..s..', '..s..s..', 'ssssssss', '..s..s..', '..s..s..'], ['........', '........', 'pplls...', '........', '........', '........', '........', '........'], /* r31 (Tomasz 2026-12-29): rzędy i kolumny w jednym ogrodzie; ziemia w rzędach 3 i 6 oraz kolumnach 3 i 6 */
+      { firstTray: [{ shape: 'line3-h', color: 'poppy' }, { shape: 'line3-h', color: 'sun' }, { shape: 'line4-v', color: 'leaf' }] }),
     lv(2, 'develop', { kind: 'green', n: 24 }, 19, ['.s....s.', '.s....s.', '.s....s.', '.ssssss.', '.ssssss.', '.s....s.', '.s....s.', '.s....s.'], E8),
     lv(3, 'twist', { kind: 'green', n: 12 }, 12, /* r9.9.14 (Reprezentant 2026-12-16): 12 pól ziemi (blok w kolumnach 2–5, rzędy 3–5) = cel, worek 22 (r9.9.15: 12); wcześniej 20 pól */ ['xx....xx', 'x......x', '........', '..ssss..', '..ssss..', '..ssss..', 'x......x', 'xx....xx'], FLOWER_VOID, { novelty: 'shape' }),
     lv(4, 'trial', { kind: 'green', n: 60 }, 25, ['xssssssx', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'xssssssx'], ['x......x', '........', '........', '........', '........', '........', '........', 'x......x']),

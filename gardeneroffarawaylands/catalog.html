@@ -403,6 +403,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
         ['component.sound-toggle', 'ekran startowy (prawy górny róg), nagłówek gry i mapa (prawy róg)'],
         ['component.motion-toggle', 'nagłówek gry, na lewo od pary dźwięku'],
         ['component.sound-level', 'okienko pod component.sound-toggle na tych samych ekranach'],
+        ['component.cat-mark', 'górna rama planszy w Ogrodzie 1 (telefon w poziomie: górny pasek)'],
         ['component.combo-badge', 'pasek gry, samouczek Konewki; wariant with-can z przyciskiem Konewki'],
         ['component.watering-can-icon', 'przycisk Konewki, BG.fx.pour (gra, samouczek), karta 5, karta 9, r8.4: komunikat brak ruchu z Konewkami'],
         ['component.no-moves-step', 'krok końca gry (wariant domyślny) i r8.4 brak ruchu z Konewkami (wariant with-cans) — jedna tabliczka, jedno miejsce nad trójką'],
@@ -727,6 +728,16 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
        ['Rola i nazwa dostępna', '<code>button</code> z <code>role="switch"</code> i <code>aria-checked</code>; nazwa stała „' + S.background_motion + '”.'],
        ['Responsywność', 'Telefony 44 px, odstęp 4 px; mac-wide 56 px, odstęp 12 px, jak para dźwięku.']],
       [['on', true], ['off', false]].map(function (d) { return spm(d[0], '', BG.motionToggle({ elementId: 'catalog.motion.' + d[0], S: S, on: d[1], inert: true })); }).concat([spm('on · focus', '', BG.motionToggle({ elementId: 'catalog.motion.focus', S: S, demo: 'focus', inert: true }))])));
+    /* r31: component.cat-mark */
+    root.append(section('component.cat-mark', 'Kot na ramie',
+      'r31: ozdoba Ogrodu 1. Kot śpi na górnej ramie planszy i reaguje na zbite linie. Nie zmienia zasad, nie przyjmuje dotyku i niczego nie wstrzymuje.',
+      [['Stany (<code>data-state</code>)', '<code>sleep</code> — śpi i oddycha; <code>idle</code> — po 10 s bez ruchu macha ogonem przez 1,6 s; <code>peek</code> — otwiera oko, przy 1., 3., 5. zbiciu próby; <code>stretch</code> — przeciąga się, przy 2., 4., 6.; <code>sit</code> — siedzi od Rozkwitu do końca karty wygranej.'],
+       ['Zbicie', 'Ruch, po którym zakwita linia; dwie linie jednym ruchem to jedno zbicie. Reakcja zaczyna się z rozkwitem linii i trwa 2 s, nowa zastępuje poprzednią.'],
+       ['Miejsce', 'Miejsce ozdoby na ramie, liczone jak Śnieżna kula (<code>BG.placeGlobe</code>).'],
+       ['Wybór postaci', 'Tabela <code>BG.FIGURES</code>: ogród → postać i miejsce. Teraz tylko kot w Ogrodzie 1.'],
+       ['Ograniczenie ruchu', 'Zmienia się tylko poza, bez oddechu, ogona i przeciągania.'],
+       ['Dostępność', '<code>aria-hidden</code>: ozdoba bez nazwy.']],
+      ['sleep', 'peek', 'stretch', 'sit'].map(function (d) { var el = BG.catPoses(h('div', { 'aria-hidden': 'true' }), d); el.style.cssText = 'position:relative;width:90px;height:90px'; return spm(d, '', el); })));
     root.append(section('component.sound-level', 'Wybór głośności',
       'r29: okienko pod parą przycisków, wyrównane do jej prawej krawędzi. Cztery wiersze: ' + [S.level_off_music + ' (Muzyka) albo ' + S.level_off_sound + ' (Efekty)', S.level_low, S.level_medium, S.level_high].join(', ') + '.',
       [['Interakcje', table(['Kontekst', 'action', 'expected_effect'], [
@@ -955,6 +966,7 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       ['game.level-46, -46-row-3, -46-hedgehog', 'screen.game', 'r13: component.hedgehog-mark — Jeż przy rzędzie 1 i 3, pola jego rzędu ciepło rozjaśnione; user_preview <code>-hedgehog</code>: Jeż zbiera trzy kwiaty i przechodzi'],
       ['game.level-51-rake, game.level-56, -56-two', 'screen.game', 'r13: Grabie; Zbiór i Grabie w jednym ruchu'],
       ['game.level-61-stay, -61-stay-drag', 'screen.game', 'r14: Ślizg — sadzonka zamyka linię tam, gdzie ją położono, więc nie zjeżdża; podgląd bez śladu chwycenia'],
+      ['game.level-1, -cat-peek, -cat-stretch, -cat-sit', 'screen.game', 'r31: component.cat-mark — kot śpi, otwiera oko, przeciąga się, siedzi'],
       ['game.level-66, -66-drag, -66-globe', 'screen.game', 'r14: component.globe-mark — Śnieżna kula stoi na ramie; w podglądzie linii przechyla się w prawo; user_preview <code>-globe</code>: cała grządka obraca się o ćwierć obrotu'],
       ['game.level-71, -71-drag, -71-bullfinch, -71-wait', 'screen.game', 'r14: component.bullfinch-mark — Gil na pierwszym kwiecie, piórko na następnym, gdy podgląd zamyka jego rząd; user_preview <code>-bullfinch</code>: zakwita osiem pól dookoła i Gil przelatuje; <code>-wait</code>: brak kwiatów, Gil czeka na ramie'],
       ['game.level-76, -76-drag, -76-sunray, -76-light', 'screen.game', 'r14: component.sunray-mark — słońce przy oświetlonym rzędzie i pas światła pod polami; user_preview <code>-sunray</code>: zakwitają rzędy obok; <code>-light</code>: sadzonka bez linii, światło schodzi o rząd'],

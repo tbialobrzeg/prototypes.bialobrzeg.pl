@@ -1,5 +1,14 @@
 # Changelog
 
+## r31 „Kot w pierwszym ogrodzie” (2026-12-29)
+
+- Rewizja bazowa: `r30`. Rewizja docelowa: `r31`. Wejście: Tomasz 2026-12-29 („moze wiersze i kolumny razem ?”, „niech kot miauczy jak zbijesz linie, lub jakos reaguje”, „kot ok”, „specyfikacj aok”; uwagi U-1…U-5 do BLG-281).
+- **Ogród 1:** cel 28 pól ziemi w rzędach 3 i 6 oraz kolumnach 3 i 6 (było 16 w rzędach 6–7), pięć kwiatów w rzędzie 3 na starcie, pierwsza trójka 1×3 mak, 1×3 słonecznik i pionowa 1×4 koniczyna, nowy drugi wiersz karty celu.
+- **Nowy `component.cat-mark`** (`element.game.cat`, `data-state`): śpi (`sleep`), po 10 s bez ruchu macha ogonem (`idle`), przy 1., 3., 5. zbiciu otwiera oko (`peek`), przy 2., 4., 6. przeciąga się (`stretch`), po wygranej siada (`sit`). Reakcja trwa 2 s i niczego nie wstrzymuje. Stoi w miejscu ozdoby na ramie, liczonym tak jak miejsce Śnieżnej kuli; kula bez zmian.
+- Postać i jej miejsce wybiera się dla każdego ogrodu osobno (`BG.FIGURES`); teraz jest tylko kot w Ogrodzie 1.
+- Obrazy: `assets/img/cat-*.webp` z oryginałów `assets/generated/cat-*.png` (prompty w `assets/prompts/`); tło wycięte, w `cat-stretch` usunięta kreska pod łapami.
+- Nowe stany: `game.level-1-cat-peek`, `game.level-1-cat-stretch`, `game.level-1-cat-sit`. Dotychczasowe ID bez zmian.
+
 ## r30 „Listek” (2026-12-29)
 
 - Rewizja bazowa: `r29`. Rewizja docelowa: `r30`. Wejście: Tomasz 2026-12-28 („Czy dodać w grze wyłącznik ruchu tła? … - ok”), decyzja Reprezentanta Q-U40.

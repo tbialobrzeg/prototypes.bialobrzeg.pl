@@ -1898,3 +1898,19 @@ html:root .bg-surface[data-layout=landscape] .bg-restart .bg-actions:has(> :nth-
 html:root .bg-land .bg-save-wrap.is-band{margin-top:-4px}
 html:root .bg-land .bg-save-wrap.is-band .bg-alert.is-line{height:30px}
 .bg-land[data-save-band] .bg-score-wrap,.bg-land [data-save-band] .bg-score-wrap{transform:translateY(6px)}
+
+/* r31: component.cat-mark */
+.bg-cat{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(20,8,0,.45))}
+.bg-cat img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform-origin:50% 100%}
+.bg-cat[data-state=sleep] [data-pose=sleep],.bg-cat[data-state=idle] [data-pose=sleep],.bg-cat[data-state=peek] [data-pose=peek],.bg-cat[data-state=stretch] [data-pose=stretch],.bg-cat[data-state=sit] [data-pose=sit]{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.bg-cat[data-state=sleep] [data-pose=sleep]{animation:bg-cat-breath 3.6s ease-in-out infinite}
+.bg-cat[data-state=idle] [data-pose=sleep]{animation:bg-cat-swap .8s steps(1) infinite reverse}
+.bg-cat[data-state=idle] [data-pose=tail]{animation:bg-cat-swap .8s steps(1) infinite}
+.bg-cat[data-state=peek] [data-pose=peek],.bg-cat[data-state=sit] [data-pose=sit]{animation:bg-cat-pop .35s cubic-bezier(.34,1.4,.6,1)}
+.bg-cat[data-state=stretch] [data-pose=stretch]{animation:bg-cat-stretch 2s ease-in-out}
+}
+@keyframes bg-cat-breath{50%{transform:scale(1.01,1.035)}}
+@keyframes bg-cat-swap{0%{opacity:1}50%{opacity:0}}
+@keyframes bg-cat-pop{0%{transform:scale(1.04,.92)}}
+@keyframes bg-cat-stretch{0%{transform:scale(.86,1.06)}35%,75%{transform:scale(1.04,.97)}100%{transform:none}}

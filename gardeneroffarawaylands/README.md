@@ -1,4 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r30`
+# Ogrodnik Dalekich Krain — paczka prototypu `r31`
+
+Rewizja r31 „Kot w pierwszym ogrodzie” na bazie r30 (Tomasz 2026-12-29): nowa plansza Ogrodu 1 z rzędami i kolumnami oraz kot na ramie planszy. Szczegóły w `changelog.md`.
 
 Rewizja r30 „Listek” na bazie r29 (Reprezentant 2026-12-29): wyłącznik ruchu tła w nagłówku gry. Szczegóły w `changelog.md`.
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r30",
+  "revision_id": "r31",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -878,6 +878,18 @@
     },
     {
       "state_id": "game.level-1",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-1-cat-peek",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-1-cat-stretch",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-1-cat-sit",
       "fixture_id": "default"
     },
     {

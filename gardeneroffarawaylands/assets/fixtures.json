@@ -181,7 +181,7 @@
     "goal_sr_green": "Cel: ożyw jeszcze {n} {w}",
     "goal_sr_color": "Cel: do bukietu jeszcze {list}",
     "goal_sr_color_item": "{n} {c}",
-    "card_story_1": "Ten ogród jest zaniedbany. Posadź kwiaty, a ziemia ożyje.",
+    "card_story_1": "Ktoś zaczął tu sadzić. Dokończ rząd albo kolumnę, a ziemia ożyje.",
     "card_story_5": "Ktoś zaczął tu sadzić. Dokończ rabaty, a ziemia ożyje.",
     "goal_done": "Gotowe!",
     "seedling_one": "sadzonka",
@@ -2617,6 +2617,30 @@
      "level": 1,
      "seed": 901,
      "cans": 0
+    },
+    "game.level-1-cat-peek": {
+     "screen": "game",
+     "mode": "level",
+     "level": 1,
+     "seed": 901,
+     "cans": 0,
+     "catState": "peek"
+    },
+    "game.level-1-cat-stretch": {
+     "screen": "game",
+     "mode": "level",
+     "level": 1,
+     "seed": 901,
+     "cans": 0,
+     "catState": "stretch"
+    },
+    "game.level-1-cat-sit": {
+     "screen": "game",
+     "mode": "level",
+     "level": 1,
+     "seed": 901,
+     "cans": 0,
+     "catState": "sit"
     },
     "game.level-2": {
      "screen": "game",
@@ -5707,7 +5731,7 @@
     "goal_sr_green": "Goal: revive {n} more {w}",
     "goal_sr_color": "Goal: {list} for the bouquet",
     "goal_sr_color_item": "{n} more {c}",
-    "card_story_1": "This garden is neglected. Plant flowers and the soil will come back to life.",
+    "card_story_1": "Someone started planting here. Finish a row or a column and the soil will come back to life.",
     "card_story_5": "Someone started planting here. Finish the beds and the soil will come back to life.",
     "goal_done": "Done!",
     "seedling_one": "seedling",

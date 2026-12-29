@@ -410,6 +410,29 @@
     board.globe = globe; board.el.append(el); board.hint();
     return globe;
   };
+  /* r31: component.cat-mark — kot na ramie planszy, w miejscu ozdoby na ramie (to samo obliczenie co kula: BG.placeGlobe). Jaka postać i gdzie stoi, wybiera się dla każdego
+     ogrodu osobno (BG.FIGURES). Pozy: sleep (śpi i oddycha), idle (po 10 s bez ruchu macha ogonem), peek (otwiera oko), stretch (przeciąga się), sit (po wygranej).
+     Zbicia liczy sam: nieparzyste peek, parzyste stretch; dwie linie jednym ruchem to jedno zbicie. Nie przyjmuje dotyku i nie wstrzymuje gry. */
+  BG.FIGURES = { 1: { figure: 'cat', place: 'frame-right' } };
+  BG.CAT = { reaction: 2000, idleAfter: 10000, idle: 1600 };
+  BG.catPoses = function (el, state) {
+    el.className = 'bg-cat'; el.setAttribute('data-component-id', 'component.cat-mark'); el.setAttribute('data-state', state);
+    el.replaceChildren.apply(el, ['sleep', 'tail', 'peek', 'stretch', 'sit'].map(function (n) { return h('img', { src: 'assets/img/cat-' + n + '.webp', alt: '', 'data-pose': n }); }));
+    return el;
+  };
+  BG.catMark = function (board, still) {
+    var holder = BG.globeMark(board, null, 'element.game.cat'), el = holder.el, timer = 0, idleTimer = 0, clears = 0;
+    BG.catPoses(el, 'sleep');
+    holder.tilt = holder.turn = function () {};
+    function pose(state) { el.setAttribute('data-state', state); }
+    function rest() { clearTimeout(timer); clearTimeout(idleTimer); pose('sleep'); if (!still) idleTimer = setTimeout(function () { pose('idle'); timer = setTimeout(rest, BG.CAT.idle); }, BG.CAT.idleAfter); }
+    function react(state) { clearTimeout(timer); clearTimeout(idleTimer); el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); pose(state); timer = setTimeout(rest, BG.CAT.reaction); }
+    holder.cleared = function (delay) { clears += 1; var next = clears % 2 ? 'peek' : 'stretch'; clearTimeout(idleTimer); setTimeout(function () { if (el.getAttribute('data-state') !== 'sit') react(next); }, delay || 0); };
+    holder.moved = function () { var s = el.getAttribute('data-state'); if (s === 'sleep' || s === 'idle') rest(); };
+    holder.sit = function () { clearTimeout(timer); clearTimeout(idleTimer); pose('sit'); };
+    board.cat = holder; rest();
+    return holder;
+  };
   /* r19: miejsce Śnieżnej kuli. Telefon i tablet w pionie: kula na prawym rogu ramy, znak zasady na lewo od niej (na telefonie sam obrazek 44 px), odstęp 8 px od znaku
      i od doniczki; gdy brakuje szerokości, maleje kula, najniżej do 1,3 pola. phone-merged: środek wolnego miejsca między doniczką a licznikiem celu.
      Telefon w poziomie: na górnym pasku, między domem a przełącznikami dźwięku, 50 px (nad planszą i obok niej nie ma miejsca we wszystkich oknach). */

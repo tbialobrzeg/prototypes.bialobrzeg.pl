@@ -1020,7 +1020,12 @@
     144
    ],
    "q": 88
-  }
+  },
+  "cat-sleep.webp": {"source": "cat-sleep", "note": "Kot w całości, tło wycięte z koloru; dół kota 1 px nad dolną krawędzią.", "size": [288, 288], "key": true, "q": 88},
+  "cat-tail.webp": {"source": "cat-tail", "note": "Kot w całości, tło wycięte z koloru; dół kota 1 px nad dolną krawędzią.", "size": [288, 288], "key": true, "q": 88},
+  "cat-peek.webp": {"source": "cat-peek", "note": "Kot w całości, tło wycięte z koloru; dół kota 1 px nad dolną krawędzią.", "size": [288, 288], "key": true, "q": 88},
+  "cat-stretch.webp": {"source": "cat-stretch", "note": "Kot w całości, tło wycięte z koloru; dół kota 1 px nad dolną krawędzią, usunięta kreska pod łapami.", "size": [288, 288], "key": true, "q": 88},
+  "cat-sit.webp": {"source": "cat-sit", "note": "Kot w całości, tło wycięte z koloru; dół kota 1 px nad dolną krawędzią.", "size": [288, 288], "key": true, "q": 88}
  },
  "r7_plant": "Roślina Podlewania (r7): zamiast wycinka rect cały obraz źródła; białe tło połączone z krawędzią -> przezroczystość (jak key), potem każdy obraz w swojej skali scale (szerokość doniczki w pasie 90–110 px nad dnem = 34,6 px wyniku we wszystkich stopniach), środek doniczki w środku ramki 88×96 (2× ramki 44×48 CSS), dno 1 px nad dolną krawędzią; offset to położenie lewego górnego rogu źródła w wyniku. Skrypt: tmp/r6-build/plant-derive2.cjs; cwebp 1.6.0 -q 90 -m 6 -alpha_q 100.",
  "r7_3_plant": "r7.3: roślina Podlewania ponownie wycięta z tych samych oryginałów (bez nowych wywołań generatora) tą samą metodą co r7_plant, w ramce 132×144 (2× ramki 66×72 CSS, mac-wide 65×73 → 66×72) oraz ostre obrazy powiększonego kwiatka wskaźnika w święcie pełnego podlania plant-3…5-big.webp 352×384 (pąk, kwiat, złoty kwiat; 2× ramki 176×192). Skrypt: tmp/tasks/BLG-22/work/r73/plant-derive73.cjs (argumenty: szerokość, wysokość, przyrostek); cwebp 1.6.0 -q 90 -m 6 -alpha_q 100 (webp.sh). Po decyzji Q355–Q362 (kropelki) używane są tylko plant-1, plant-3, plant-4 (kwiatek 0/1/2 kropelki) i plant-3…5-big (rozkwit w święcie); plant-2, plant-5 i plant-wilt usunięte (oryginały z pochodzeniem zostają w assets/generated/)."

@@ -1,0 +1,27 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: exactly the cat from the reference image, unchanged: identical sleeping pose, identical position, size, head, closed eyes, paws, stripes and outline. The only change: the cream tip of the tail, in the middle at the front, is lifted and bent upwards in a small playful curl, as in the middle of a slow tail wag. The rest of the tail stays where it is.\n",
+  "prompt_file": "prototype/assets/prompts/cat-tail.txt",
+  "references": [
+    {
+      "path": "prototype/assets/generated/cat-sleep.png",
+      "sha256": "d82e4ccb4cb1b44f8fe4deca1232a64d73ecfcc86d6978bc9d817835f2efe558"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.463,
+  "cost_usd": 0.139046,
+  "at": "2026-12-29T17:00:54+01:00",
+  "images": [
+    "prototype/assets/generated/cat-tail.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/cat-tail.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

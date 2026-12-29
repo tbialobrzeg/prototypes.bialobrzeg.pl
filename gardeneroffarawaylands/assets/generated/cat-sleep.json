@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: a cute chubby ginger garden cat with darker orange stripes, cream muzzle, chest and paws, sleeping curled up in a low wide loaf shape, seen from the side with the head on the right side resting on its front paws, both eyes closed, calm smile, tail curled around the body along the front. The flat bottom of the cat is one horizontal line, as if it lies on a shelf. The shelf is not drawn.\n",
+  "prompt_file": "prototype/assets/prompts/cat-sleep.txt",
+  "references": [
+    {
+      "path": "prototype/assets/img/idea-hedgehog.webp",
+      "sha256": "0987061c5d6eefdd385ce8a347fa81d1e355f3e92fdc47e423673438d950f9e5"
+    },
+    {
+      "path": "prototype/assets/img/idea-bullfinch.webp",
+      "sha256": "1710060604908bee5471f379f90d6b8d402b14b2a53b9116a2e0802acdf8f21e"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.533,
+  "cost_usd": 0.140456,
+  "at": "2026-12-29T15:53:37+01:00",
+  "images": [
+    "prototype/assets/generated/cat-sleep.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/cat-sleep.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}
