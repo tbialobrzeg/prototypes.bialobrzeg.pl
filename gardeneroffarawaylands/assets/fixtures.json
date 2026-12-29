@@ -395,6 +395,7 @@
     "other_garden": "Inny ogród",
     "home_map": "Mapa ogrodów",
     "home_help": "Jak grać",
+    "background_motion": "Ruch tła",
     "level_off_music": "Wyłączona",
     "level_off_sound": "Wyłączone",
     "level_low": "Cicho",
@@ -422,6 +423,8 @@
     "ride_sr": "Podróż do krainy: {land}"
    },
    "scenarios": {
+        "game.level-3-motion-off": {"screen": "game", "mode": "level", "level": 3, "seed": 933, "cans": 0, "backgroundMotion": false},
+        "game.level-3-motion-hidden": {"screen": "game", "mode": "level", "level": 3, "seed": 933, "cans": 0, "motionButton": false},
         "home.music-level": {"screen": "home", "notice": null, "levels": {"current": 3, "ratings": {}}, "random": {"revived": 0}, "music": "medium", "sound": "high", "soundPanel": "music"},
         "home.sound-level": {"screen": "home", "notice": null, "levels": {"current": 3, "ratings": {}}, "random": {"revived": 0}, "music": "high", "sound": "low", "soundPanel": "sound"},
         "game.level-3-sound-level": {"screen": "game", "mode": "level", "level": 3, "seed": 933, "cans": 0, "music": "low", "sound": "medium", "soundPanel": "sound"},
@@ -5918,6 +5921,7 @@
     "other_garden": "Another garden",
     "home_map": "Garden map",
     "home_help": "How to play",
+    "background_motion": "Background motion",
     "level_off_music": "Off",
     "level_off_sound": "Off",
     "level_low": "Low",
@@ -5945,6 +5949,7 @@
     "ride_sr": "Travelling to {land}"
    },
    "scenarios": {
+        "game.level-3-motion-off": {"screen": "game", "mode": "level", "level": 3, "seed": 933, "cans": 0, "backgroundMotion": false},
         "home.sound-level": {"screen": "home", "notice": null, "levels": {"current": 3, "ratings": {}}, "random": {"revived": 0}, "music": "medium", "sound": "off", "soundPanel": "sound"},
     "game.rule-demo-spread": {
      "screen": "game",

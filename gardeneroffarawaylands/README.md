@@ -1,5 +1,7 @@
 # Ogrodnik Dalekich Krain — paczka prototypu `r29`
 
+Rewizja r30 „Listek” na bazie r29 (Reprezentant 2026-12-29): wyłącznik ruchu tła w nagłówku gry. Szczegóły w `changelog.md`.
+
 Rewizja r29 „Głośność pod przyciskiem” na bazie r28 (Tomasz i Reprezentant 2026-12-29): przyciski Muzyka i Efekty otwierają okienko z czterema poziomami. Wzmianki niżej o przełącznikach dźwięku są historyczne. Szczegóły w `changelog.md`.
 Rewizja r23 „Jeden powód, cały ogród” na bazie r22: przyczyna porażki raz, szyld 3 s, sceny ogrodu na całe okno. Rewizja r22 „Złote przyciski” na bazie r21 (Tomasz i Reprezentant 2026-12-27): nowe przyciski z napisami, szyld „Skończyły się sadzonki”, objaśnienie w dwóch stronach, „od nowa” na ekranie startowym, bez pauzy. Wzmianki niżej o pauzie są historyczne. Szczegóły w `changelog.md`.
 Rewizja r21 „Otwarta droga” na bazie r20 (Reprezentant 2026-12-26): nowe teksty końca podróży i historia poziomu 80, mniejsze koła krain i tytuł w oknach węższych niż 360 px. Szczegóły w `changelog.md`.

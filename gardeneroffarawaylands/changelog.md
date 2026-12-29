@@ -1,5 +1,11 @@
 # Changelog
 
+## r30 „Listek” (2026-12-29)
+
+- Rewizja bazowa: `r29`. Rewizja docelowa: `r30`. Wejście: Tomasz 2026-12-28 („Czy dodać w grze wyłącznik ruchu tła? … - ok”), decyzja Reprezentanta Q-U40.
+- **Nowy `component.motion-toggle`**: listek „Ruch tła” (`element.game.background-motion`) w nagłówku gry, na lewo od pary dźwięku. Wyłączony jest przekreślony, a tło stoi. Ukryty, gdy system ogranicza ruch.
+- Nowe stany: `game.level-3-motion-off` (także `.en`) i `game.level-3-motion-hidden`. Dotychczasowe ID i miejsca pozostałych elementów bez zmian.
+
 ## r29 „Głośność pod przyciskiem” (2026-12-29)
 
 - Rewizja bazowa: `r28`. Rewizja docelowa: `r29`. Wejście: Tomasz 2026-12-29 („button muzyki i dzwieku poinine umozliwaic wybro poziomu dziwku i muzyki lacznie z wylczeniem ich”), decyzje Reprezentanta z tego samego dnia (Q-U28…Q-U31, Q-U35).

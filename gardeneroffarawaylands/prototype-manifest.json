@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r29",
+  "revision_id": "r30",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -1490,6 +1490,18 @@
     },
     {
       "state_id": "journey.level-map-music-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-3-motion-off",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-3-motion-off.en",
+      "fixture_id": "english"
+    },
+    {
+      "state_id": "game.level-3-motion-hidden",
       "fixture_id": "default"
     },
     {

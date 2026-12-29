@@ -55,6 +55,9 @@
     'sound-off': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m15.5 9.5 5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     /* r7: muzyka — nuta ósemkowa; wyciszona — ta sama nuta przekreślona ukośną kreską (z jasnym obrysem, czytelna na kremowym przycisku). */
     'music-on': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="3.1" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15.1" rx="3.1" ry="2.5" fill="currentColor"/></svg>',
+    /* r30: listek „Ruch tła” */
+    'leaf-on': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5.2 14.8C4.4 8.2 9.6 3.6 19.6 3.4 20.4 12.6 16 18.4 9 17.6 7.4 17.4 5.6 16.6 5.2 14.8Z" fill="currentColor"/><path d="M14.4 8.6C10.6 11 7.6 14.4 4 20.6" fill="none" stroke="#FFF3D6" stroke-width="1.5" stroke-linecap="round"/><path d="M6.4 16.6 4 20.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    'leaf-off': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5.2 14.8C4.4 8.2 9.6 3.6 19.6 3.4 20.4 12.6 16 18.4 9 17.6 7.4 17.4 5.6 16.6 5.2 14.8Z" fill="currentColor"/><path d="M14.4 8.6C10.6 11 7.6 14.4 4 20.6" fill="none" stroke="#FFF3D6" stroke-width="1.5" stroke-linecap="round"/><path d="M6.4 16.6 4 20.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 3.5 20.5 20.5" stroke="#F2DDB4" stroke-width="4.4" stroke-linecap="round"/><path d="M3.5 3.5 20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     'music-off': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="3.1" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15.1" rx="3.1" ry="2.5" fill="currentColor"/><path d="M3.5 3.5 20.5 20.5" stroke="#F2DDB4" stroke-width="4.4" stroke-linecap="round"/><path d="M3.5 3.5 20.5 20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     'no-fit': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M6 18 18 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
   };
@@ -735,7 +738,7 @@
       btn.replaceChildren(BG.icon(ic + (level === 'off' ? '-off' : '-on'), 22), level === 'off' ? '' : levelBars(level));
     }
     function pick(next, keep) { if (next !== level) { level = next; paint(); if (o.onChange) o.onChange(level); } if (panel) panel.querySelectorAll('[role=radio]').forEach(function (r) { var on = r.getAttribute('data-level') === level; r.setAttribute('aria-checked', on ? 'true' : 'false'); r.tabIndex = on ? 0 : -1; if (on && keep) r.focus(); }); }
-    function outside(e) { if (panel.contains(e.target) || btn.contains(e.target)) return; close(false); if (e.target.closest && e.target.closest('.bg-sound-btn')) return; e.preventDefault(); e.stopPropagation(); function eat(c) { c.preventDefault(); c.stopPropagation(); done(); } function done() { window.removeEventListener('click', eat, true); window.removeEventListener('pointerdown', done, true); } window.addEventListener('click', eat, true); setTimeout(function () { window.addEventListener('pointerdown', done, true); }, 0); }
+    function outside(e) { if (panel.contains(e.target) || btn.contains(e.target)) return; close(false); if (e.target.closest && e.target.closest('.bg-sound-btn:not(.bg-motion-btn)')) return; e.preventDefault(); e.stopPropagation(); function eat(c) { c.preventDefault(); c.stopPropagation(); done(); } function done() { window.removeEventListener('click', eat, true); window.removeEventListener('pointerdown', done, true); } window.addEventListener('click', eat, true); setTimeout(function () { window.addEventListener('pointerdown', done, true); }, 0); }
     function esc(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } }
     function close(focus) { if (!panel) return; document.removeEventListener('keydown', esc, true); panel.remove(); panel = null; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', outside, true); if (focus) btn.focus(); }
     function open() {
@@ -752,6 +755,13 @@
     paint();
     if (o.open) setTimeout(open, 0);
     return btn;
+  };
+  /* component.motion-toggle (r30): listek „Ruch tła” na lewo od pary dźwięku, tylko w grze. Przełącznik: nazwa stała, stan w aria-checked; wyłączony ma przekreślony listek. */
+  BG.motionToggle = function (o) {
+    var on = o.on !== false, btn = h('button', merge({ type: 'button', role: 'switch', 'class': 'bg-sound-btn bg-motion-btn', 'data-component-id': 'component.motion-toggle', 'data-element-id': o.elementId, 'aria-label': o.S.background_motion, title: o.S.background_motion, 'data-demo': o.demo }, ia(o)));
+    function paint() { btn.setAttribute('aria-checked', on ? 'true' : 'false'); btn.setAttribute('data-variant', on ? 'on' : 'off'); btn.replaceChildren(h('span', { 'class': 'bg-motion-ic', 'aria-hidden': 'true' }, BG.icon(on ? 'leaf-on' : 'leaf-off', 26))); }
+    btn.addEventListener('click', function () { if (o.inert) return; on = !on; paint(); if (o.onChange) o.onChange(on); });
+    paint(); return btn;
   };
   /* component.sound-level (r29): okienko pod przyciskiem; radiogroup z czterema wierszami, wybrany ma ptaszka, pogrubienie i zielone tło. */
   BG.soundLevel = function (o) {

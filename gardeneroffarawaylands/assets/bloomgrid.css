@@ -384,6 +384,12 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 .bg-sound-bars i.is-on{background:currentColor}
 .bg-sound-btn svg{width:18px;height:18px}
 .bg-sound-btn[data-variant=off] svg{width:23px;height:23px}
+/* r30: component.motion-toggle — ta sama oprawa co przyciski dźwięku, sam listek bez kresek; odstęp do pary jak w parze. */
+.bg-sound-btn.bg-motion-btn{padding-bottom:3px}
+.bg-sound-btn.bg-motion-btn svg{width:26px;height:26px}
+.bg-head-right{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.bg-wide .bg-head-right{gap:12px}
+.bg-wide .bg-sound-btn.bg-motion-btn{padding-bottom:4px}.bg-wide .bg-sound-btn.bg-motion-btn svg{width:32px;height:32px}
 /* component.sound-level: okienko od prawej krawędzi pary, 8 px pod przyciskiem. */
 .bg-sound-level{position:absolute;z-index:60;top:calc(100% + 8px);right:0;width:196px;box-sizing:border-box;padding:8px;border-radius:18px;background:var(--paper);border:2px solid var(--green);box-shadow:0 10px 24px rgba(20,12,4,.38);display:grid;gap:2px;text-align:left}
 .bg-sound-level-title{padding:2px 8px 4px;font:800 15px/1.2 var(--font);color:var(--ink)}

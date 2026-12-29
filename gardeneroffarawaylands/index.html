@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Ogrodnik Dalekich Krain — prototyp r29</title>
+<title>Ogrodnik Dalekich Krain — prototyp r30</title>
 <link rel="stylesheet" href="assets/bloomgrid.css?v=r21">
 <script src="assets/bloomgrid-rules.js?v=r21"></script>
 <script src="assets/bloomgrid-ui.js?v=r21"></script>
@@ -294,7 +294,7 @@
   if (mode === 'user_preview' && view && view.start) view.start();
 
   /* screen.home (r17; R-3.1, R-4.6): malowany obraz na cały ekran (component.home-picture), nazwa na niebie, „Graj · Ogród n” i „Losowy ogród”.
-     U góry okrągłe „Mapa ogrodów” i „Jak grać” oraz przełączniki dźwięku. Pierwsze „Graj” albo „Losowy ogród” (sc.intro) otwiera objaśnienie gry
+     U góry okrągłe „Mapa ogrodów” i „Jak grać” oraz przyciski dźwięku. Pierwsze „Graj” albo „Losowy ogród” (sc.intro) otwiera objaśnienie gry
      (component.game-explanation), a „Ruszamy!” prowadzi dalej; „?” otwiera je z „Wracam”. „Graj” wchodzi sceną wejścia do bieżącego poziomu.
      r16 (L5, L6, L10): „Losowy ogród” — „Za każdym razem inny”, potem „Ożywione ogrody: N”, a przy próbie w toku „Kontynuuj”; po ukończeniu
      poziomów „Graj” znika i „Losowy ogród” jest głównym przyciskiem. */
@@ -468,6 +468,15 @@
     }
     var music = toggle('music', 'music', 'Muzyka'), effects = toggle('effects', 'sound', 'Efekty');
     return h('div', { 'class': 'bg-sound-pair' }, music, effects);
+  }
+
+  /* component.motion-toggle (r30): „Ruch tła” (element.game.background-motion); ukryty, gdy system ogranicza ruch (stan z fixture: motionButton false). */
+  var motionOn = true;
+  function motionToggle(ctx) {
+    motionOn = ctx.sc.backgroundMotion !== false;
+    if (ctx.sc.motionButton === false || (ctx.nav.live && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return null;
+    return BG.motionToggle({ elementId: 'element.game.background-motion', S: ctx.S, on: motionOn, inert: !ctx.nav.live, interactionId: 'interaction.game.background-motion', action: 'tap / klik',
+      expected: 'włącza albo wyłącza ruch tła (wiatr i drobiazgi); wybór zostaje po przeładowaniu (ustawienia urządzenia)', onChange: function (on) { motionOn = on; } });
   }
 
   /* screen.game */
@@ -675,7 +684,7 @@
     levelApi = BG.levelLabel({ S: S, elementId: 'element.game.level', level: LVN, random: rnd });
     var centerEl = levelApi.el;
     /* r8.5: para „Muzyka” / „Efekty” w prawym rogu nagłówka (to samo miejsce co na ekranie startowym). */
-    var head = h('header', { 'class': 'bg-game-head' }, h('div', { 'class': 'bg-head-left' }, exit), geo.wide ? centerEl : null, h('div', { 'class': 'bg-head-right' }, soundToggles(ctx, 'game')));
+    var head = h('header', { 'class': 'bg-game-head' }, h('div', { 'class': 'bg-head-left' }, exit), geo.wide ? centerEl : null, h('div', { 'class': 'bg-head-right' }, motionToggle(ctx), soundToggles(ctx, 'game')));
     var levelRow = geo.wide ? null : h('div', { 'class': 'bg-level-row' }, centerEl);
     var board = BG.board({ geo: geo, S: S, elementId: 'element.game.board', elementPrefix: 'element.game.board.' });
     var tray = BG.tray({ geo: geo, S: S, elementId: 'element.game.tray' });
@@ -746,7 +755,7 @@
       var old = backdrop; backdrop = bd;
       surface.insertBefore(bd, surface.firstChild);
       /* r27: ruch w tle (component.garden-wind) tylko w działającej próbie; w scenie, przy karcie, przeciąganiu i animacji ruchu gaśnie. */
-      if (ctx.nav.live) BGWind.run({ map: bd, cam: bd.firstChild, garden: pos.garden.id, src: pos.garden.img, view: bd.windView, quiet: function () { return !game || blocked() || game.busy || game.locked || !!surface.querySelector('[data-variant=dragging]'); } });
+      if (ctx.nav.live) BGWind.run({ map: bd, cam: bd.firstChild, garden: pos.garden.id, src: pos.garden.img, view: bd.windView, quiet: function () { return !motionOn || !game || blocked() || game.busy || game.locked || !!surface.querySelector('[data-variant=dragging]'); } });
       if (old) {
         if (fade) { surface.insertBefore(old, bd.nextSibling); var ms = BG.fx.reduced() ? BG.MOTION.fade : BG.MOTION.crossfade; old.style.animationDuration = ms + 'ms'; old.classList.add('fx-bgfade'); setTimeout(function () { old.remove(); }, ms + 40); }
         else old.remove();
@@ -925,7 +934,7 @@
         surface.append(gc.el); overlay = gc.el; goalCardEl = gc.el; screen.classList.add('is-goalcard');
       }
     }
-    /* r14.3: stały znak zasady — na telefonie w pionie obok doniczki nad planszą, w poziomie i na Macu obok licznika celu; r14.4: w najniższym oknie (phone-merged) sam obrazek na górnym pasku, między domem a przełącznikami dźwięku. */
+    /* r14.3: stały znak zasady — na telefonie w pionie obok doniczki nad planszą, w poziomie i na Macu obok licznika celu; r14.4: w najniższym oknie (phone-merged) sam obrazek na górnym pasku, między domem a przyciskami dźwięku. */
     var signKinds = lvKinds;
     var ruleSign = signKinds.length ? BG.ruleSign({ S: S, rules: signKinds, onRule: function (k) { if (!overlay && !game.locked) openDemos([k], true); } }) : null;
     if (ruleSign && geo.layout === 'phone-merged') exit.parentNode.after(ruleSign);
