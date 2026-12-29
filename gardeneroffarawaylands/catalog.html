@@ -400,7 +400,8 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
       var uses = [
         ['component.panel', 'component.level-result, element.home.restart-panel, element.game.can-tutorial (r8.5, Q544: component.dialog usunięty)'],
         ['component.button', 'karty wyniku, okno „od nowa”, samouczek (przyciski okien), komunikaty błędów'],
-        ['component.sound-toggle', 'ekran startowy (prawy górny róg), nagłówek gry (prawy róg)'],
+        ['component.sound-toggle', 'ekran startowy (prawy górny róg), nagłówek gry i mapa (prawy róg)'],
+        ['component.sound-level', 'okienko pod component.sound-toggle na tych samych ekranach'],
         ['component.combo-badge', 'pasek gry, samouczek Konewki; wariant with-can z przyciskiem Konewki'],
         ['component.watering-can-icon', 'przycisk Konewki, BG.fx.pour (gra, samouczek), karta 5, karta 9, r8.4: komunikat brak ruchu z Konewkami'],
         ['component.no-moves-step', 'krok końca gry (wariant domyślny) i r8.4 brak ruchu z Konewkami (wariant with-cans) — jedna tabliczka, jedno miejsce nad trójką'],
@@ -704,19 +705,28 @@ body.cat-body{margin:0;background:#E4E2DA;font-family:var(--font);color:var(--in
        spm('game-code-error', '', h('div', { style: { width: '100%', maxWidth: '361px' } }, BG.alert({ variant: 'game-code-error', S: S, elementId: 'catalog.alert.game-code' }))),
        spm('crash', '', h('div', { style: { width: '100%', maxWidth: '361px' } }, BG.alert({ variant: 'crash', S: S, elementId: 'catalog.alert.crash' })))]));
 
-    /* r5: component.sound-toggle (Q143) */
-    root.append(section('component.sound-toggle', 'Przełączniki: Muzyka i Efekty',
-      'r7: gracz osobno włącza i wyłącza muzykę i efekty dźwiękowe. Dwa trwałe przełączniki obok siebie — „' + S.music + '” i „' + S.sound + '” — na ekranie startowym i w nagłówku gry. Oba domyślnie włączone, wybór zapamiętany w ustawieniach urządzenia (nie w zapisie gry). Prototyp dźwięku nie odtwarza.',
-      [['Warianty', '<ul><li><code>music</code> (<code>data-kind</code>) — nuta ósemkowa; wyciszona: ta sama nuta przekreślona ukośną kreską</li><li><code>effects</code> — głośnik z falami; wyciszony: głośnik z krzyżykiem</li></ul>Stany każdego: <code>on</code> (<code>aria-pressed="true"</code>, domyślnie) i <code>muted</code> (<code>aria-pressed="false"</code>). Okrągły kremowy przycisk z zieloną obwódką (<code>btn-secondary.webp</code>), ikona <code>#123F14</code> (włączony) albo <code>#5A4630</code> (wyciszony) — rozróżnienie kształtem ikony, nie kolorem. Stany: <code>home.music-muted</code>, <code>home.all-muted</code>, <code>game.music-muted</code>.'],
-       ['Interakcje', table(['Kontekst', 'action', 'expected_effect'], [
-         ['<code>screen.home</code>: „' + S.music + '” (<code>element.home.music</code>, <code>interaction.home.music-toggle</code>)', 'tap / klik', 'przełącza muzykę: <code>aria-pressed</code> true ↔ false, nuta ↔ przekreślona nuta; efekty bez zmian; ustawienie zostaje po przeładowaniu'],
-         ['<code>screen.home</code>: „' + S.sound + '” (<code>element.home.sound</code>, <code>interaction.home.sound-toggle</code>)', 'tap / klik', 'przełącza efekty dźwiękowe: głośnik ↔ przekreślony głośnik; muzyka bez zmian'],
-         ['<code>screen.game</code>: <code>element.game.music</code> (<code>interaction.game.music-toggle</code>), <code>element.game.sound</code> (<code>interaction.game.sound-toggle</code>)', 'tap / klik', 'jw.; gra trwa bez zmian']])],
-       ['Stany interakcji', 'default, hover, pressed, focus-visible (obrys 3 px <code>#1F5FBF</code>). Brak <code>disabled</code>/<code>busy</code>. Trwały przełącznik (<code>aria-pressed</code>).'],
-       ['Rola i nazwa dostępna', '<code>button</code> z <code>aria-pressed</code>, nazwy „' + S.music + '” i „' + S.sound + '” (<code>aria-label</code> i <code>title</code>).'],
-       ['Responsywność', 'Para: najpierw „' + S.music + '”, potem „' + S.sound + '”, odstęp jak w lewej grupie nagłówka (telefony 4 px, 44 px; mac-wide 12 px, 56 px). Ekran startowy: prawy górny róg; na telefonach w pionie para stoi w osobnym rzędzie nad znakiem (znak 56 px niżej). Nagłówek gry: dom po lewej, para „' + S.music + '” / „' + S.sound + '” w prawym rogu (prawa krawędź na prawej krawędzi treści, mac-wide na prawej krawędzi kolumny trójki; to samo miejsce co na ekranie startowym); na telefonach etykieta poziomu schodzi do wiersza 24 px pod nagłówkiem (Q232), na mac-wide zostaje w środku nagłówka.']],
-      [].concat(['on', 'muted', 'hover', 'focus'].map(function (d) { return spm('music · ' + d, '', BG.soundToggle({ kind: 'music', elementId: 'catalog.music.' + d, S: S, on: d !== 'muted', demo: d === 'hover' || d === 'focus' ? d : null })); }),
-        ['on', 'muted'].map(function (d) { return spm('effects · ' + d, '', BG.soundToggle({ kind: 'effects', elementId: 'catalog.sound.' + d, S: S, on: d !== 'muted' })); }))));
+    /* r29: component.sound-toggle i component.sound-level */
+    root.append(section('component.sound-toggle', 'Przyciski głośności: Muzyka i Efekty',
+      'r29: gracz osobno wybiera głośność muzyki i efektów. Dwa przyciski obok siebie — „' + S.music + '” i „' + S.sound + '” — na ekranie startowym, w grze i na mapie. Stuknięcie otwiera pod parą <code>component.sound-level</code>. Domyślnie Głośno; wybór zapamiętany w ustawieniach urządzenia. Prototyp dźwięku nie odtwarza.',
+      [['Warianty', '<ul><li><code>music</code> (<code>data-kind</code>) — nuta ósemkowa</li><li><code>effects</code> — głośnik z falami</li></ul>Poziom w <code>data-variant</code>: <code>high</code> trzy pełne kreski (domyślnie), <code>medium</code> dwie, <code>low</code> jedna, <code>off</code> przekreślona ikona bez kresek. Poziom widać z kształtu, nie z koloru.'],
+       ['Interakcja', 'Tap, klik, Enter albo spacja otwiera okienko; drugi raz zamyka. Drugi przycisk pary zamyka pierwsze okienko i otwiera swoje.'],
+       ['Stany interakcji', 'default, hover, pressed, focus-visible (obrys 3 px <code>#1F5FBF</code>), otwarty (<code>aria-expanded="true"</code>: jasna i zielona obwódka, razem 3 px). Otwarty i z fokusem ma obie naraz.'],
+       ['Rola i nazwa dostępna', '<code>button</code> z <code>aria-expanded</code>, nazwa z poziomem, np. „' + S.music + ': ' + S.level_medium.toLowerCase() + '” (<code>aria-label</code> i <code>title</code>).'],
+       ['Responsywność', 'Telefony 44 px, odstęp 4 px; mac-wide 56 px, odstęp 12 px. Miejsce pary bez zmian od r7.']],
+      [].concat(['high', 'medium', 'low', 'off'].map(function (d) { return spm('music · ' + d, '', BG.soundToggle({ kind: 'music', elementId: 'catalog.music.' + d, S: S, level: d, inert: true })); }),
+        ['hover', 'focus'].map(function (d) { return spm('music · ' + d, '', BG.soundToggle({ kind: 'music', elementId: 'catalog.music.' + d, S: S, demo: d, inert: true })); }),
+        ['high', 'medium', 'low', 'off'].map(function (d) { return spm('effects · ' + d, '', BG.soundToggle({ kind: 'effects', elementId: 'catalog.sound.' + d, S: S, level: d, inert: true })); }))));
+    root.append(section('component.sound-level', 'Wybór głośności',
+      'r29: okienko pod parą przycisków, wyrównane do jej prawej krawędzi. Cztery wiersze: ' + [S.level_off_music + ' (Muzyka) albo ' + S.level_off_sound + ' (Efekty)', S.level_low, S.level_medium, S.level_high].join(', ') + '.',
+      [['Interakcje', table(['Kontekst', 'action', 'expected_effect'], [
+         ['wiersz (<code>element.&lt;ekran&gt;.music-level.&lt;poziom&gt;</code>, <code>…sound-level…</code>)', 'tap / klik', 'ustawia głośność od razu; okienko zostaje otwarte, żeby porównać poziomy'],
+         ['strzałki w okienku', 'klawisz', 'następny albo poprzedni poziom, w kółko'],
+         ['Escape', 'klawisz', 'zamyka; fokus wraca na przycisk'],
+         ['poza okienkiem', 'tap / klik', 'tylko zamyka: nie naciska „Graj” ani domu i nie chwyta sadzonki; wyjątek to drugi przycisk dźwięku']])],
+       ['Wybrany poziom', 'Ptaszek, pogrubienie i zielone tło.'],
+       ['Rola i nazwa dostępna', '<code>radiogroup</code> z nazwą „' + S.music + '” albo „' + S.sound + '”, wiersze <code>radio</code> z <code>aria-checked</code>.'],
+       ['Responsywność', 'Szerokość 196 px, wiersz 44 px, 8 px pod przyciskiem; w całości w oknie na każdym targecie. Stany: <code>home.music-level</code>, <code>home.sound-level</code>, <code>game.level-3-music-level</code>, <code>game.level-3-sound-level</code>, <code>journey.level-map-music-level</code>.']],
+      [['music', 'medium'], ['effects', 'off']].map(function (d) { var el = BG.soundLevel({ kind: d[0], S: S, level: d[1], elementId: 'catalog.sound-level.' + d[0] }); el.style.position = 'relative'; el.style.top = '0'; return spm(d.join(' · '), '', el); })));
 
     /* r5: component.no-moves-step (Q128–Q131) i oznaczenie klocków (Q129) */
     var nmBoard = BGRules.parseBoard(['pdsl.bsd', 'lb.dpsl.', 'sdplb.bp', '.bsdlpds', 'dlb.sp.l', 'sp.dlbsd', 'ldsbp.pl', 'd.spl.sd']);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Ogrodnik Dalekich Krain — prototyp r28</title>
+<title>Ogrodnik Dalekich Krain — prototyp r29</title>
 <link rel="stylesheet" href="assets/bloomgrid.css?v=r21">
 <script src="assets/bloomgrid-rules.js?v=r21"></script>
 <script src="assets/bloomgrid-ui.js?v=r21"></script>
@@ -460,14 +460,13 @@
 
   /* component.sound-toggle: dwa przełączniki obok siebie — „Muzyka” (element.<ekran>.music) i „Efekty” (element.<ekran>.sound); stan z fixture. */
   function soundToggles(ctx, scope) {
-    var music = BG.soundToggle({ kind: 'music', elementId: 'element.' + scope + '.music', S: ctx.S, on: ctx.sc.music !== false, interactionId: 'interaction.' + scope + '.music-toggle', action: 'tap / klik',
-      expected: 'przełącza muzykę (aria-pressed true ↔ false, ikona nuty ↔ przekreślonej nuty); efekty bez zmian; ustawienie zostaje po przeładowaniu (ustawienia urządzenia), nie należy do zapisu gry',
-      inert: !ctx.nav.live,
-      onChange: function (on) { ctx.nav.say(on ? 'Muzyka włączona (prototyp nie odtwarza dźwięku)' : 'Muzyka wyciszona'); } });
-    var effects = BG.soundToggle({ kind: 'effects', elementId: 'element.' + scope + '.sound', S: ctx.S, on: ctx.sc.sound !== false, interactionId: 'interaction.' + scope + '.sound-toggle', action: 'tap / klik',
-      expected: 'przełącza efekty dźwiękowe (aria-pressed true ↔ false, ikona głośnika ↔ przekreślonego głośnika); muzyka bez zmian; ustawienie zostaje po przeładowaniu (ustawienia urządzenia), nie należy do zapisu gry',
-      inert: !ctx.nav.live,
-      onChange: function (on) { ctx.nav.say(on ? 'Efekty włączone (prototyp nie odtwarza dźwięku)' : 'Efekty wyciszone'); } });
+    function toggle(kind, id, name) {
+      return BG.soundToggle({ kind: kind, elementId: 'element.' + scope + '.' + id, S: ctx.S, level: typeof ctx.sc[id] === 'string' ? ctx.sc[id] : ctx.sc[id] === false ? 'off' : 'high', open: ctx.sc.soundPanel === id, still: !ctx.nav.live,
+        interactionId: 'interaction.' + scope + '.' + id + '-toggle', action: 'tap / klik',
+        expected: 'otwiera okienko z poziomami (component.sound-level) albo je zamyka; wybór działa od razu i zostaje po przeładowaniu (ustawienia urządzenia)', inert: !ctx.nav.live,
+        onChange: function (level) { ctx.nav.say(name + ': ' + level + ' (prototyp nie odtwarza dźwięku)'); } });
+    }
+    var music = toggle('music', 'music', 'Muzyka'), effects = toggle('effects', 'sound', 'Efekty');
     return h('div', { 'class': 'bg-sound-pair' }, music, effects);
   }
 
@@ -915,7 +914,7 @@
       }
       if (sc.levelEnd === 'fail') lvEnd(sc.reason || 'bag', 'panel');
       if (sc.levelEnd === 'step') lvEnd(sc.reason || 'bag', rnd && ctx.nav.live ? null : 'step');
-      var wantCard = sc.goalCard || (ctx.nav.live && !sc.levelEnd && !sc.resumed && !sc.overlay && !sc.replay && !sc.ruleDemo && !sc.scene && !sc.tutorial && !sc.alert);
+      var wantCard = sc.goalCard || (ctx.nav.live && !sc.soundPanel && !sc.levelEnd && !sc.resumed && !sc.overlay && !sc.replay && !sc.ruleDemo && !sc.scene && !sc.tutorial && !sc.alert);
       if (wantCard) {
         var gpos = rnd ? null : posOf(LVN), gc = BG.levelGoalCard({ S: S, data: Object.assign({}, data, gpos ? { place: BG.placeName(S, gpos.garden, gpos.step) } : {}), goal: state.goal, seeds: state.bag && state.bag.size ? state.bag.size : 0, still: !ctx.nav.live,
           flyTo: function () { return goalApi.el.querySelector('.bg-goal-ic'); }, onRule: function (k) { openDemos([k], true); },

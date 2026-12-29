@@ -718,20 +718,55 @@
     var b = h('button', merge({ type: 'button', 'class': 'bg-icon-btn' + (o.variant === 'map' || o.variant === 'help' ? ' bg-round-btn' : ''), 'data-component-id': 'component.icon-button', 'data-variant': o.variant || 'home', 'data-element-id': o.elementId, 'aria-label': o.text ? null : o.label, title: o.label, 'data-demo': o.demo, onclick: o.onClick }, ia(o)), o.variant === 'map' ? h('img', { src: 'assets/img/icon-map.webp', alt: '', draggable: 'false' }) : o.variant === 'help' ? h('span', { 'class': 'bg-round-q', 'aria-hidden': 'true' }, '?') : BG.icon(o.icon || 'home'), o.text ? h('span', {}, o.text) : null);
     return b;
   };
-  /* component.sound-toggle (r5, Q143) — trwały przełącznik: aria-pressed="true" = dźwięk włączony. Prototyp dźwięku nie odtwarza. */
-  /* r7: dwa przełączniki — kind 'music' (nuta, „Muzyka”) i 'effects' (głośnik, „Efekty”); data-kind = wariant katalogu music / effects. */
+  /* component.sound-toggle (r29): przycisk „Muzyka” (nuta) albo „Efekty” (głośnik) otwiera pod sobą component.sound-level z czterema poziomami.
+     Poziom widać na przycisku bez koloru: trzy kreski rosnące (Cicho 1, Średnio 2, Głośno 3), a „wyłączone” to przekreślona ikona bez kresek. Prototyp dźwięku nie odtwarza. */
+  var SOUND_LEVELS = ['off', 'low', 'medium', 'high'];
+  function levelBars(level) {
+    var n = SOUND_LEVELS.indexOf(level);
+    return h('span', { 'class': 'bg-sound-bars', 'aria-hidden': 'true' }, [1, 2, 3].map(function (k) { return h('i', { 'class': k <= n ? 'is-on' : null }); }));
+  }
+  function levelName(S, music, level) { return level === 'off' ? (music ? S.level_off_music : S.level_off_sound) : S['level_' + level]; }
   BG.soundToggle = function (o) {
-    var on = o.on !== false, music = o.kind === 'music', label = music ? o.S.music : o.S.sound, ic = music ? 'music' : 'sound';
-    var btn = h('button', merge({ type: 'button', 'class': 'bg-sound-btn', 'data-component-id': 'component.sound-toggle', 'data-element-id': o.elementId, 'data-kind': music ? 'music' : 'effects', 'data-variant': on ? 'on' : 'muted', 'aria-pressed': on ? 'true' : 'false', 'aria-label': label, title: label, 'data-demo': o.demo }, ia(o)), BG.icon(ic + (on ? '-on' : '-off'), 22));
-    btn.addEventListener('click', function () {
-      if (o.inert) return;
-      on = !on;
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.setAttribute('data-variant', on ? 'on' : 'muted');
-      btn.replaceChildren(BG.icon(ic + (on ? '-on' : '-off'), 22));
-      if (o.onChange) o.onChange(on);
-    });
+    var level = o.level || (o.on === false ? 'off' : 'high'), music = o.kind === 'music', label = music ? o.S.music : o.S.sound, ic = music ? 'music' : 'sound', panel = null;
+    var btn = h('button', merge({ type: 'button', 'class': 'bg-sound-btn', 'data-component-id': 'component.sound-toggle', 'data-element-id': o.elementId, 'data-kind': music ? 'music' : 'effects', 'aria-expanded': 'false', 'data-demo': o.demo }, ia(o)));
+    function paint() {
+      var name = label + ': ' + levelName(o.S, music, level).toLowerCase();
+      btn.setAttribute('data-variant', level); btn.setAttribute('aria-label', name); btn.title = name;
+      btn.replaceChildren(BG.icon(ic + (level === 'off' ? '-off' : '-on'), 22), level === 'off' ? '' : levelBars(level));
+    }
+    function pick(next, keep) { if (next !== level) { level = next; paint(); if (o.onChange) o.onChange(level); } if (panel) panel.querySelectorAll('[role=radio]').forEach(function (r) { var on = r.getAttribute('data-level') === level; r.setAttribute('aria-checked', on ? 'true' : 'false'); r.tabIndex = on ? 0 : -1; if (on && keep) r.focus(); }); }
+    function outside(e) { if (panel.contains(e.target) || btn.contains(e.target)) return; close(false); if (e.target.closest && e.target.closest('.bg-sound-btn')) return; e.preventDefault(); e.stopPropagation(); function eat(c) { c.preventDefault(); c.stopPropagation(); done(); } function done() { window.removeEventListener('click', eat, true); window.removeEventListener('pointerdown', done, true); } window.addEventListener('click', eat, true); setTimeout(function () { window.addEventListener('pointerdown', done, true); }, 0); }
+    function esc(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } }
+    function close(focus) { if (!panel) return; document.removeEventListener('keydown', esc, true); panel.remove(); panel = null; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', outside, true); if (focus) btn.focus(); }
+    function open() {
+      if (panel) return;
+      panel = BG.soundLevel({ S: o.S, kind: o.kind, level: level, elementId: o.elementId + '-level', onPick: pick, onKey: function (e) {
+        var i = SOUND_LEVELS.indexOf(level);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); pick(SOUND_LEVELS[(i + 1) % 4], true); }
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); pick(SOUND_LEVELS[(i + 3) % 4], true); }
+      } });
+      (btn.parentNode || btn).appendChild(panel); btn.setAttribute('aria-expanded', 'true');
+      if (!o.still) { panel.querySelector('[aria-checked=true]').focus({ preventScroll: true }); document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', esc, true); }
+    }
+    btn.addEventListener('click', function () { if (o.inert) return; if (panel) close(false); else open(); });
+    paint();
+    if (o.open) setTimeout(open, 0);
     return btn;
+  };
+  /* component.sound-level (r29): okienko pod przyciskiem; radiogroup z czterema wierszami, wybrany ma ptaszka, pogrubienie i zielone tło. */
+  BG.soundLevel = function (o) {
+    var music = o.kind === 'music', label = music ? o.S.music : o.S.sound;
+    var el = h('div', { 'class': 'bg-sound-level', 'data-component-id': 'component.sound-level', 'data-element-id': o.elementId, 'data-kind': music ? 'music' : 'effects', role: 'radiogroup', 'aria-label': label },
+      h('b', { 'class': 'bg-sound-level-title', 'aria-hidden': 'true' }, label),
+      SOUND_LEVELS.map(function (l) {
+        var on = l === o.level;
+        return h('button', { type: 'button', role: 'radio', 'class': 'bg-sound-level-row', 'data-level': l, 'data-element-id': o.elementId + '.' + l, 'data-interaction-id': 'interaction.sound-level.' + l, 'data-action': 'tap / klik', 'data-expected-effect': 'ustawia poziom od razu, okienko zostaje otwarte', 'aria-checked': on ? 'true' : 'false', tabindex: on ? '0' : '-1', onclick: null },
+          l === 'off' ? h('span', { 'class': 'bg-sound-level-ic' }, BG.icon((music ? 'music' : 'sound') + '-off', 22)) : h('span', { 'class': 'bg-sound-level-ic' }, levelBars(l)),
+          h('span', { 'class': 'bg-sound-level-name' }, levelName(o.S, music, l)), h('span', { 'class': 'bg-sound-level-check', 'aria-hidden': 'true' }, '\u2713'));
+      }));
+    el.querySelectorAll('[role=radio]').forEach(function (r) { r.addEventListener('click', function () { if (o.onPick) o.onPick(r.getAttribute('data-level'), true); }); });
+    if (o.onKey) el.addEventListener('keydown', o.onKey);
+    return el;
   };
   /* component.no-moves-step (r5, Q128–Q131) — krok końca gry: warstwa na całą powierzchnię (stuknięcie, klik albo Esc pokazuje panel od razu)
      z komunikatem nad trójką. Komunikat ustawia layout() nad górną krawędzią trójki. */

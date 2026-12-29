@@ -395,6 +395,11 @@
     "other_garden": "Inny ogród",
     "home_map": "Mapa ogrodów",
     "home_help": "Jak grać",
+    "level_off_music": "Wyłączona",
+    "level_off_sound": "Wyłączone",
+    "level_low": "Cicho",
+    "level_medium": "Średnio",
+    "level_high": "Głośno",
     "explain_title": "O co chodzi w grze?",
     "explain_text": "Jesteś ogrodnikiem. Ogrody zwiędły, więc ruszasz w drogę, od krainy do krainy, i przywracasz im życie.",
     "explain_step_1": "Przeciągnij sadzonki na grządkę.",
@@ -417,6 +422,11 @@
     "ride_sr": "Podróż do krainy: {land}"
    },
    "scenarios": {
+        "home.music-level": {"screen": "home", "notice": null, "levels": {"current": 3, "ratings": {}}, "random": {"revived": 0}, "music": "medium", "sound": "high", "soundPanel": "music"},
+        "home.sound-level": {"screen": "home", "notice": null, "levels": {"current": 3, "ratings": {}}, "random": {"revived": 0}, "music": "high", "sound": "low", "soundPanel": "sound"},
+        "game.level-3-sound-level": {"screen": "game", "mode": "level", "level": 3, "seed": 933, "cans": 0, "music": "low", "sound": "medium", "soundPanel": "sound"},
+        "game.level-3-music-level": {"screen": "game", "mode": "level", "level": 3, "seed": 933, "cans": 0, "music": "off", "sound": "high", "soundPanel": "music"},
+        "journey.level-map-music-level": {"screen": "map", "levels": {"current": 7, "ratings": {"1": 3, "2": 2, "3": 3, "4": 1, "5": 3, "6": 2}}, "music": "high", "sound": "off", "soundPanel": "music"},
     "game.rule-demo-spread": {
      "screen": "game",
      "mode": "level",
@@ -5908,6 +5918,11 @@
     "other_garden": "Another garden",
     "home_map": "Garden map",
     "home_help": "How to play",
+    "level_off_music": "Off",
+    "level_off_sound": "Off",
+    "level_low": "Low",
+    "level_medium": "Medium",
+    "level_high": "High",
     "explain_title": "What’s the game about?",
     "explain_text": "You are the gardener. The gardens have withered, so you set out from land to land to bring them back to life.",
     "explain_step_1": "Drag the seedlings onto the bed.",
@@ -5930,6 +5945,7 @@
     "ride_sr": "Travelling to {land}"
    },
    "scenarios": {
+        "home.sound-level": {"screen": "home", "notice": null, "levels": {"current": 3, "ratings": {}}, "random": {"revived": 0}, "music": "medium", "sound": "off", "soundPanel": "sound"},
     "game.rule-demo-spread": {
      "screen": "game",
      "mode": "level",

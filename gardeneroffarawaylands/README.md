@@ -1,5 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r24`
+# Ogrodnik Dalekich Krain — paczka prototypu `r29`
 
+Rewizja r29 „Głośność pod przyciskiem” na bazie r28 (Tomasz i Reprezentant 2026-12-29): przyciski Muzyka i Efekty otwierają okienko z czterema poziomami. Wzmianki niżej o przełącznikach dźwięku są historyczne. Szczegóły w `changelog.md`.
 Rewizja r23 „Jeden powód, cały ogród” na bazie r22: przyczyna porażki raz, szyld 3 s, sceny ogrodu na całe okno. Rewizja r22 „Złote przyciski” na bazie r21 (Tomasz i Reprezentant 2026-12-27): nowe przyciski z napisami, szyld „Skończyły się sadzonki”, objaśnienie w dwóch stronach, „od nowa” na ekranie startowym, bez pauzy. Wzmianki niżej o pauzie są historyczne. Szczegóły w `changelog.md`.
 Rewizja r21 „Otwarta droga” na bazie r20 (Reprezentant 2026-12-26): nowe teksty końca podróży i historia poziomu 80, mniejsze koła krain i tytuł w oknach węższych niż 360 px. Szczegóły w `changelog.md`.
 Rewizja r20 „Jedna droga” na bazie r19 (Tomasz i Reprezentant 2026-12-26): z ogrodu wychodzi się bramą, do każdego ogrodu wchodzi się bramą, między krainami jedzie ślimak; dawnej mapy krainy nie widać. Szczegóły w `changelog.md`.
@@ -309,6 +310,7 @@ Lider zrobił własną kontrolę (designer: internal). Wynik: **zielona**. Bez w
 
 | Kontrola | Wynik |
 |---|---|
+| r29 Głośność pod przyciskiem | Okienko w całości w oknie na iphone-standard, phone-landscape, mac-wide i iphone-se (`home.music-level`, `game.level-3-sound-level`), najbliżej krawędzi 16 px. W przeglądarce: strzałki w kółko, Escape z powrotem fokusu, drugi przycisk otwiera swoje okienko. Stuknięcie poza (plansza, sadzonka, dom, „Graj”) na trzech targetach tylko zamyka; to samo stuknięcie bez okienka działa normalnie (próba kontrolna; dla planszy bez skutku w obu przypadkach). Pozostałe stany nie były porównywane ponownie. |
 | Pełna kontrola `tmp/r9/check.cjs` (receipt `tmp/project/commands/2637`) | 1261 par (127 stanów × 10 targetów, z ograniczeniami `target_ids`), `problems: []`. Sprawdzone: anchor `element.product-work-surface` raz i w rozmiarze targetu, gotowość, DOM stały 250 ms, 0 błędów konsoli, 0 żądań poza originem, kontrakty interakcji, brak duplikatów ID, brak przewijania, żaden widoczny element z ID poza powierzchnią, pauza nieaktywna w kroku i panelu końca. |
 | Wyjątek w regule „poza powierzchnią” | Miejsca poziomów w przewijanej mapie telefonu (`.bg-lmap-view.is-scroll`) leżą poza kadrem z założenia. |
 | Wcześniejsze przebiegi | 2631 (118 problemów) i 2626 (396). Ich problemy zostały naprawione: karta celu i panele końca w niskim oknie w poziomie, nagłówek poziomu na `iphone-se`, ekran startowy z błędem odczytu, kontrakt `.backdrop` karty celu, pauza nieaktywna na karcie wygranej. |

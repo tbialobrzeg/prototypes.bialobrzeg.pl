@@ -1,5 +1,12 @@
 # Changelog
 
+## r29 „Głośność pod przyciskiem” (2026-12-29)
+
+- Rewizja bazowa: `r28`. Rewizja docelowa: `r29`. Wejście: Tomasz 2026-12-29 („button muzyki i dzwieku poinine umozliwaic wybro poziomu dziwku i muzyki lacznie z wylczeniem ich”), decyzje Reprezentanta z tego samego dnia (Q-U28…Q-U31, Q-U35).
+- **Nowy `component.sound-level`**: przyciski „Muzyka” i „Efekty” otwierają pod sobą okienko z czterema poziomami: Wyłączona / Wyłączone, Cicho, Średnio, Głośno. Wybór działa od razu, a okienko zostaje otwarte. Zamyka je stuknięcie poza, ten sam przycisk albo Escape.
+- **`component.sound-toggle`** nie jest już przełącznikiem: pokazuje poziom trzema kreskami, a wyłączenie przekreśloną ikoną. Zamiast `aria-pressed` ma `aria-expanded` i nazwę z poziomem.
+- Nowe stany: `home.music-level`, `home.sound-level` (także `.en`), `game.level-3-music-level`, `game.level-3-sound-level`, `journey.level-map-music-level`. Dotychczasowe ID i stany bez zmian.
+
 ## r28 „Środkiem ścieżki, mocniej w wietrze” (2026-12-28)
 
 - Rewizja bazowa: `r27`. Rewizja docelowa: `r28`. Wejście: Tomasz 2026-12-28 („dojscie do ogrod 10 nadal scina droge w przegladarce”, „scina droge po przejsci schodow”, „ten normalny ma byc troche mocniejszy ale czasem ma byc podmuch zancznie mozcniejszy”), decyzje Reprezentanta z tego samego dnia.

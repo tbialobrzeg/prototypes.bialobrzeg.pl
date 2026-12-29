@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r28",
+  "revision_id": "r29",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -1471,6 +1471,30 @@
     {
       "state_id": "journey.ride-gate-winter",
       "fixture_id": "default"
+    },
+    {
+      "state_id": "home.music-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.sound-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-3-sound-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-3-music-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "journey.level-map-music-level",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "home.sound-level.en",
+      "fixture_id": "english"
     }
   ]
 }

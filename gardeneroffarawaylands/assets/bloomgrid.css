@@ -362,16 +362,40 @@ body.bg-capture{margin:0;background:#fff;overflow:hidden}
 
 /* component.sound-toggle (Q143): okrągły kremowy przycisk z zieloną obwódką (pigułka z zestawu UI), głośnik w zieleni. */
 .bg-sound-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;background:none;border:0 solid transparent;border-image:url(img/btn-secondary.webp) 38 fill / 22px stretch;color:var(--green-d);cursor:pointer;filter:drop-shadow(0 3px 4px rgba(20,12,4,.35))}
-.bg-sound-btn[data-variant=muted]{color:#5A4630}
+.bg-sound-btn{position:relative;flex-direction:column;gap:1px;padding-bottom:6px}
+.bg-sound-btn[data-variant=off]{padding-bottom:3px}
+.bg-sound-btn[data-variant=off]{color:#5A4630}
+/* otwarty: jasna i zielona obwódka razem 3 px, więc nie dotyka sąsiada (odstęp 4 px), a na ciemnym pasku mapy widać jasną; fokus to osobny niebieski obrys */
+.bg-sound-btn[aria-expanded=true]{box-shadow:0 0 0 2px #FFFDF2,0 0 0 3px var(--green-d)}
 .bg-sound-btn:hover,.bg-sound-btn[data-demo=hover]{filter:brightness(1.05) drop-shadow(0 3px 4px rgba(20,12,4,.35))}
 .bg-sound-btn:active,.bg-sound-btn[data-demo=pressed]{transform:translateY(1px);filter:brightness(.95)}
 .bg-sound-btn:focus-visible,.bg-sound-btn[data-demo=focus]{outline:3px solid var(--focus);outline-offset:3px}
 .bg-wide .bg-sound-btn{width:56px;height:56px;border-image-width:28px}
-.bg-wide .bg-sound-btn svg{width:28px;height:28px}
+.bg-wide .bg-sound-btn{padding-bottom:8px}.bg-wide .bg-sound-btn svg{width:23px;height:23px}.bg-wide .bg-sound-btn[data-variant=off]{padding-bottom:4px}.bg-wide .bg-sound-btn[data-variant=off] svg{width:28px;height:28px}
+.bg-wide .bg-sound-btn .bg-sound-bars{height:9px}.bg-wide .bg-sound-btn .bg-sound-bars i{width:5px;height:4px}.bg-wide .bg-sound-btn .bg-sound-bars i:nth-child(2){height:6.5px}.bg-wide .bg-sound-btn .bg-sound-bars i:nth-child(3){height:9px}
 .bg-head-left{display:flex;align-items:center;gap:4px}
 .bg-wide .bg-head-left{gap:12px}
 /* r7: para przełączników „Muzyka” i „Efekty” — ten sam odstęp co w lewej grupie nagłówka. */
-.bg-sound-pair{display:flex;align-items:center;gap:4px}
+.bg-sound-pair{position:relative;display:flex;align-items:center;gap:4px}
+/* r29: trzy rosnące kreski poziomu (na przycisku i w okienku); puste mają tylko obrys. */
+.bg-sound-bars{display:inline-flex;align-items:flex-end;gap:2px;height:7px}
+.bg-sound-bars i{box-sizing:border-box;width:4px;height:3px;border-radius:1px;border:1px solid currentColor}
+.bg-sound-bars i:nth-child(2){height:5px}.bg-sound-bars i:nth-child(3){height:7px}
+.bg-sound-bars i.is-on{background:currentColor}
+.bg-sound-btn svg{width:18px;height:18px}
+.bg-sound-btn[data-variant=off] svg{width:23px;height:23px}
+/* component.sound-level: okienko od prawej krawędzi pary, 8 px pod przyciskiem. */
+.bg-sound-level{position:absolute;z-index:60;top:calc(100% + 8px);right:0;width:196px;box-sizing:border-box;padding:8px;border-radius:18px;background:var(--paper);border:2px solid var(--green);box-shadow:0 10px 24px rgba(20,12,4,.38);display:grid;gap:2px;text-align:left}
+.bg-sound-level-title{padding:2px 8px 4px;font:800 15px/1.2 var(--font);color:var(--ink)}
+.bg-sound-level-row{display:grid;grid-template-columns:28px 1fr 18px;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;border-radius:12px;background:none;color:var(--ink);font:600 16px/1.2 var(--font);cursor:pointer;text-align:left}
+.bg-sound-level-row:hover{background:rgba(46,107,58,.08)}
+.bg-sound-level-row[aria-checked=true]{background:var(--green-l);color:var(--green-d);font-weight:800}
+.bg-sound-level-row:focus-visible{outline:3px solid var(--focus);outline-offset:-1px}
+.bg-sound-level-ic{display:grid;place-items:center;color:var(--green-d)}
+.bg-sound-level-ic .bg-sound-bars{height:18px;gap:3px}.bg-sound-level-ic .bg-sound-bars i{width:6px;height:8px;border-width:1.5px;border-radius:2px}
+.bg-sound-level-ic .bg-sound-bars i:nth-child(2){height:13px}.bg-sound-level-ic .bg-sound-bars i:nth-child(3){height:18px}
+.bg-sound-level-check{visibility:hidden;font-weight:900;font-size:17px}
+.bg-sound-level-row[aria-checked=true] .bg-sound-level-check{visibility:visible}
 .bg-wide .bg-sound-pair{gap:12px}
 /* r7 (Q232): wiersz 24 px pod nagłówkiem na telefonach — etykieta poziomu albo wstęga wyzwania w jednej linii, bez zawijania;
    gdy brak miejsca, nazwa ogrodu (albo data) skraca się wielokropkiem. */
