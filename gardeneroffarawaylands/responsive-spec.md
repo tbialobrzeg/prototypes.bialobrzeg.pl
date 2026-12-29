@@ -52,7 +52,7 @@ Wielkość d i miejsce kuli (`BG.placeGlobe`); s = pole planszy, R = prawy brzeg
 
 - **Telefon i tablet w pionie:** górna rama przy prawym rogu, lewy brzeg kuli w R − 1,15 d, dół kuli 4 px nad górnym brzegiem planszy. d = min(76 px, tablet 92 px; tyle, ile zostaje obok doniczki i znaku zasady z odstępami po 8 px), nie mniej niż 1,3 s. Znak zasady stoi 8 px na lewo od kuli: na telefonie sam obrazek 44 px, 5 px niżej niż środek paska (8 px pod licznikiem celu), na tablecie z napisem.
 - **phone-merged:** d = 56 px, w środku wolnego miejsca między doniczką a licznikiem celu, licząc 1,12 d (przechył w prawo). Znak zasady zostaje na górnym pasku.
-- **Telefon w poziomie:** d = 50 px, na górnym pasku, w środku między domem a przyciskami dźwięku, dół równo z paskiem.
+- **Telefon w poziomie:** d = 50 px, na górnym pasku, w środku między domem a przyciskami po prawej (ruch tła i dźwięk), dół równo z paskiem.
 - **Mac:** bez zmian: 90 px, na górnej ramie, odsunięta od rogu o 0,7 d.
 - **Przechył:** obrót 24° (podgląd linii) i 38° (obrót grządki) wokół środka podstawy, bez przesunięcia.
 

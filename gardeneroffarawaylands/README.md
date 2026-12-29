@@ -1,4 +1,4 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r29`
+# Ogrodnik Dalekich Krain — paczka prototypu `r30`
 
 Rewizja r30 „Listek” na bazie r29 (Reprezentant 2026-12-29): wyłącznik ruchu tła w nagłówku gry. Szczegóły w `changelog.md`.
 
