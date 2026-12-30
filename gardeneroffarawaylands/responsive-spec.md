@@ -38,7 +38,7 @@
 Pauzy nie ma (przycisk, panel, stany); wzmianki o niej niżej są historyczne.
 
 - **Przyciski z napisami:** okna 56 px, menu 78 px wysokości; na 320 px napis menu 18 px, okrągła ikona 34 px.
-- **Szyld „Skończyły się sadzonki”:** napis 19 px w jednej linii; niskie okno i telefon w poziomie 15 px i 40 px wysokości, dłuższy napis w dwóch liniach, gdy się nie mieści; nigdy na liczniku celu.
+- **Tabliczka „Nie ma już miejsca na żadną sadzonkę”:** napis 19 px w jednej linii; niskie okno i telefon w poziomie 15 px i 40 px wysokości, dłuższy napis w dwóch liniach, gdy się nie mieści; nigdy na liczniku celu.
 - **„Od nowa”:** okrągły przycisk co najmniej 44 px na prawo od przycisku z „Kontynuuj”.
 - **Objaśnienie:** pokaz raz: krok 2 po 3,2 s, krok 3 po 11,5 s, koniec po ok. 14 s, potem „Pokaż jeszcze raz”. Druga strona ma cztery obrazki z opisem. Bez przewijania.
 
@@ -335,7 +335,7 @@ Wszystko poniżej dotyczy wszystkich 8 targetów; liczby w px powierzchni robocz
 - Kafle krainy: powierzchnia ma `data-land` (spring | summer | autumn | winter); te same wymiary kafli, inne obrazy (`assets/lands/tile-*`).
 - Nagłówek: dom, pauza, „Muzyka”, „Efekty” w lewej grupie (gra klasyczna i wyzwanie dnia). Pauza to pigułka 44 px wysokości (mac-wide 56 px) z ikoną 16 px i napisem 15 px / 900 (mac-wide 18 px), padding 10/12 px.
 - Pigułka Podlewania z Konewką (`component.combo-badge` with-can): kwiatek, 3 kropelki, strzałka 14 px, przycisk Konewki 26 px wysokości (mac-wide 28 px), ikona 32×22 px, „×N” 15 px / 900. Miejsce pigułki jak w r7.3 (pasek nad planszą, mac-wide w kolumnie pod wynikiem).
-- Podlewanie włączone: obwódka planszy 3 px (#8FD3FF) odsunięta o 3 px, pulsuje 1,4 s (tylko `user_preview`); podpowiedź `element.game.can-hint` przy dolnej krawędzi ekranu (8 px), do 90% szerokości, 14 px / 800, biała na granatowym 88%.
+- Podlewanie włączone: obwódka planszy 3 px (#8FD3FF) odsunięta o 3 px, pulsuje 1,4 s (tylko `user_preview`); podpowiedź `element.game.can-hint` przy dolnej krawędzi ekranu (8 px), do 90% szerokości, 14 px / 800, na wspólnej tabliczce (`component.plaque`); okno do 374 px: 12 px, 4 px od dołu, do 96% szerokości, najwyżej dwa wiersze.
 - Konewka nad polem: 1,9 pola szerokości, wejście 0,14 s, przechył do 28°, 4 krople od 0,2 s, kółko wody 0,55 s od 0,4 s, rozkwit pola od 0,33 s (600 ms), razem ok. 0,9 s. Pole puste: drgnięcie 0,3 s.
 - Trójka uzupełniana od razu (Q429): nowy klocek wjeżdża w slot położonego (24 px z dołu, skala 0,6 → 1, 420 ms); slot nigdy nie jest pusty.
 - Okna (`component.panel`: dialog, panel końca, pauza, samouczek): jak „Nakładki: dialog i panel końca gry” — karta do 380 px (mac-wide 460 px), przyciski w kolumnie, na mac-wide i w poziomie w wierszu. Samouczek: plansza 4×4 pól 46 px, przyciski w wierszu na każdym targecie.
@@ -511,7 +511,8 @@ Obowiązuje sekcja „r17 „Strona główna i objaśnienie gry””. Dawny uk�
 - Rama planszy: `assets/img/board-frame.webp` jako border-image o szerokości rama + wysunięcie: telefony 6 + 8 px, mac-wide 8 + 10 px. Wysunięcie (border-image-outset) nie zmienia układu; na telefonach mieści się w bocznym marginesie 16 px.
 - Wyzwanie dnia (Q108): nazwa trybu na śliwkowej wstędze (`assets/img/daily-ribbon.webp`, pseudo-element wystający 5 px w górę, 16 px w dół i w bok 22 px na mac-wide, 11 px na telefonach); na ramie planszy złota listwa 2 px (−3…−1 px od krawędzi planszy) i złote słońca w narożnikach (22 px telefony, 30 px mac-wide, środek w narożniku ramy); dialog i panel końca na karcie `daily-card.webp`. Układ bez zmian.
 - r4: rama planszy, ramy kart, pigułki przycisków i plakietka serii są rozciągane (`border-image-repeat: stretch`). W r3 `round` na ramach z fakturą zostawiał widoczne złącza powtórzeń na środku boków. Slot trójki, przycisk wyjścia, moneta „×2” i wstęga wyzwania to pojedyncze obrazy rozciągnięte na cały element (bez 9-slice).
-- Tekst na tle sceny (rekord, wynik, punkty ruchu, znak z hasłem) leży na kremowej tabliczce rysowanej pseudo-elementem wystającym 4 px w pionie i 12 px w poziomie (znak: 10 / 14 px); nie zmienia rozmiaru elementów. Na mac-wide wynik zajmuje kolumnę 380 px, więc tabliczka leży tylko pod cyframi i etykietą.
+- Od r41 każdy napis i licznik na tle sceny stoi na `component.plaque` (to samo tło, ramka i cień na każdym targecie). Tabliczka z nazwą krainy w podróży ślimakiem ma najwyżej szerokość okna minus 128 px, więc nie wchodzi pod przycisk domu; dłuższa nazwa łamie się na dwa wiersze. Nazwa krainy na mapie zmniejsza czcionkę, aż zmieści się w jednym wierszu.
+- Tekst na tle sceny (rekord, wynik, punkty ruchu, znak z hasłem) leży na tabliczce rysowanej pseudo-elementem wystającym 4 px w pionie i 12 px w poziomie (znak: 10 / 14 px); nie zmienia rozmiaru elementów. Na mac-wide wynik zajmuje kolumnę 380 px, więc tabliczka leży tylko pod cyframi i etykietą.
 
 ## Tła na targetach
 

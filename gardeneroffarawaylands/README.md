@@ -1,5 +1,7 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r39`
+# Ogrodnik Dalekich Krain — paczka prototypu `r41`
 
+Rewizja r41 „Jedna tabliczka” na bazie r40 (Tomasz 2026-12-30): wspólna tabliczka pod wszystkimi napisami na tle i nazwy ogrodów w scenach podróży.
+Rewizja r40 „Quicksand” na bazie r39 (Tomasz 2026-12-30): krój Quicksand z plików paczki we wszystkich napisach i obwódka jasnych napisów bez kolców.
 Rewizja r39 „Czytelna karta bukietu” na bazie r38 (Tomasz 2026-12-30): opis bukietu bez obrazka i „Gotowe!” z ikonami wszystkich celów.
 
 Rewizja r37 „Łatwiejszy Ogród 2” na bazie r36 (Tomasz 2026-12-29): 36 sadzonek zamiast 30.
@@ -248,6 +250,16 @@ Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r41
+
+- 305 stanów na 320×568 oraz po 102 stany na 667×375 i 1440×900: żadna tabliczka nie wychodzi poza okno ani nie wchodzi pod przycisk, najdłuższe nazwy ogrodów i krainy mieszczą się w całości także na 320 px (w r40 dwie były tam ucięte). Bez błędów strony i brakujących plików.
+- Scena podróży (320×568, 393×852, 852×393, 1440×900) obejrzana przed zmianą napisu, w środku i po niej. Zrzuty 11 stanów na czterech oknach i sekcja katalogu obejrzane.
+
+### r40
+
+- 305 stanów × 6 okien (320×568, 667×375, 852×340, 393×852, 1280×720, 1440×900), porównanie z r39: żaden napis nie wychodzi poza okno ani poza swoje tło i żaden się nie zmniejsza. O jeden wiersz więcej mają cztery opisy i jeden tytuł karty, wszystkie w całości widoczne. Bez błędów strony i brakujących plików. Zrzuty 15 ekranów obejrzane.
+- Pliki kroju: 92 268 B, licencja w `assets/fonts/OFL.txt`.
 
 ### r39
 
@@ -729,7 +741,7 @@ Wynik własnej kontroli Designera: **zielony**. Capture procesu i pomiar anchoru
 | Układ paczki | `prototype/` zawiera wszystkie pliki standardu; `assets/`: 2 skrypty, style, fixture, 1 SVG, `img/` (30 WebP + `derived.json`), `generated/` (14 PNG + 14 plików pochodzenia; `daily-board-frame` nieużyty, opis w changelogu), `prompts/` (11 promptów). Nie ma `captures/` ani plików kontroli. |
 | Checksumy | `checksums.sha256` obejmuje wszystkie pliki oprócz siebie (SHA-256, ścieżki względem `prototype/`). Sumy policzono po kontroli. |
 | Manifest v3 | Dokładnie pola `schema_version` 3, `revision_id` `r3`, `id_migrations` `[]`, `targets`, `states`. 7 targetów, 23 stany. Każdy `fixture_id` istnieje w rejestrze, każdy stan ma scenariusz i tło. |
-| Lokalne zasoby | Brak odwołań sieciowych i CDN (0 żądań poza lokalnym serwerem i `data:` w 161 parach). Czcionki systemowe. Render nie używa czasu bieżącego ani `Math.random`; tło wyzwania dnia liczy `Date.UTC` ze stałej daty z fixture. |
+| Lokalne zasoby | Brak odwołań sieciowych i CDN (0 żądań poza lokalnym serwerem i `data:` w 161 parach). Krój Quicksand z `assets/fonts/` (licencja OFL), systemowy tylko jako zapas. Render nie używa czasu bieżącego ani `Math.random`; tło wyzwania dnia liczy `Date.UTC` ze stałej daty z fixture. |
 | Obrazy (Q105, Q110) | 30 plików WebP ładowanych przez grę, razem 1,00 MB (limit 3 MB dotyczy tylko tych plików, Q110); wszystkie w `BG.assets`, wczytane przed `data-prototype-ready`. 0 nieudanych żądań i 0 odpowiedzi ≥ 400. Oryginały PNG z generatora (16 MB) zostają w `assets/generated/` jako źródła z pochodzeniem i nie są ładowane. |
 | Anchor (161 par stan × target, Playwright Chromium) | Każda para ma dokładnie 1 `element.product-work-surface` o rozmiarze targetu, `data-prototype-ready="true"`, bez `data-interaction-id` i bez `data-prototype-tool` w dokumencie. DOM nie zmienia się przez 250 ms bez interakcji. |
 | Geometria względem r2 (receipt 157, 169) | 161 par, 9716 elementów z `data-element-id` w r2: 91 różnic, wszystkie „`element.game.mode`: tylko r2” — 13 stanów gry klasycznej × 7 targetów (Q107). Pozostałe położenia i rozmiary identyczne z r2 (różnica ≤ 0,5 px). Rama skrzyni, akcenty wyzwania, wstęga i tabliczki pod tekstem wychodzą poza elementy tylko wizualnie. |

@@ -1,5 +1,27 @@
 # Changelog
 
+## r41 „Jedna tabliczka” (2026-12-30)
+
+- Rewizja bazowa: `r40`. Rewizja docelowa: `r41`. Wejście: Tomasz 2026-12-30 „ja chce zeby bylo spojnie, potrzebujemy tyle roznych sposob w renderowania napisow na tle ?”, „podczas podrozy po krainie nazwa ogordu nie ma ramki a w ogordiz enazwy juz maja ramki”, „czemu ogrody w trybie debug nie maja nazw tlk numery”, „ok” na porównanie teraz i po zmianie (BLG-284).
+- **Nowy `component.plaque`:** jedno kremowe tło, brązowa ramka i cień pod każdym napisem i licznikiem na tle ogrodu, mapy i podróży. Wcześniej dziewięć różnych wyglądów. Złotą tabliczkę mają tylko napisy, które świętują.
+- **„Nie ma już miejsca na żadną sadzonkę”:** ciemny napis na tabliczce z medalionem zamiast jasnego na drewnianej desce.
+- **„Brak miejsca — użyj Konewki”:** ta sama brązowa ramka zamiast niebieskiej; gdy komunikat stoi nad trójką, licznik sadzonek jest ukryty.
+- **Podpowiedź podlewania** (`element.game.can-hint`): wspólna tabliczka zamiast białego napisu na granatowym. Szerokość do 90% ekranu, więc na telefonie dwa wiersze zamiast czterech albo pięciu; do 374 px szerokości okna napis 12 px, 4 px od dołu, żeby sadzonki zostały widoczne.
+- **Karta ruchu:** brązowa ramka każdego rodzaju; blask według siły pochwały zostaje.
+- **Mapa:** nazwa krainy na tabliczce zamiast białego napisu na ciemnym pasku.
+- **Sceny podróży:** etykieta u góry „Ogród n: nazwa miejsca” zamiast samego numeru; stary i nowy napis przenikają się na wspólnej osi.
+- **Podróż ślimakiem:** długa nazwa krainy łamie się, zamiast wchodzić pod przycisk domu (320 px).
+- **Krój:** znaki „−”, „‹” i „›” także w Quicksand.
+- Dodane ID: `component.plaque`. Pozostałe bez zmian.
+
+## r40 „Quicksand” (2026-12-30)
+
+- Rewizja bazowa: `r39`. Rewizja docelowa: `r40`. Wejście: Tomasz 2026-12-30 „font najwiekszego napisu brzydki”, „wez inne fonty jeszcze bo sa zbyt bold wszystko wygaldna na pogrubione”, wybór „Quicksand”.
+- **Krój:** Quicksand (Google Fonts, licencja OFL) z `assets/fonts/`, w każdej przeglądarce ten sam. Grubości z arkusza zostają, a krój daje im lżejsze pliki: do 600 → 500, 700 → 600, 800 i 900 → 700.
+- **Obwódka jasnych napisów** (zielone przyciski, „Nie ma już miejsca na żadną sadzonkę”) z cieni zamiast obrysu, który przy literach z, k i w robił ostre kolce. Grubość i kolory bez zmian.
+- **Licznik sadzonek** ma stałą szerokość na cyfrę, bo w Quicksand „1” jest węższa.
+- ID bez zmian.
+
 ## r39 „Czytelna karta bukietu” (2026-12-30)
 
 - Rewizja bazowa: `r38`. Rewizja docelowa: `r39`. Wejście: Tomasz 2026-12-30 po grze („bez sensu opis, u gory widze 2 kwiaty poniezj jedne”, „po skonczeniu poziomu napis gotowe ma w sobie tylko jeden kwiat a jak juz ma cos miec to 2 kwiaty”; BLG-283).

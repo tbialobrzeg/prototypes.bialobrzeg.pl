@@ -132,7 +132,7 @@
         : S.goal_sr + ': ' + BG.missingText(S, pr));
       if (seeds === null || seeds === undefined) bag.hidden = true;
       else {
-        bag.hidden = false; bagN.textContent = String(seeds); bagW.textContent = BG.seedlingWord(S, seeds);
+        bag.hidden = false; bagN.textContent = String(seeds); bagN.style.minWidth = String(seeds).length + 'ch'; /* r40: w Quicksand „1” jest węższa */ bagW.textContent = BG.seedlingWord(S, seeds);
         bag.setAttribute('data-variant', seeds <= 5 ? 'low' : 'normal');
         bag.setAttribute('aria-label', BG.fmt(S['bag_sr_' + BG.pluralCat(seeds)], { n: seeds, w: BG.seedlingWord(S, seeds) })); /* r10.2: „Zostało N sadzonek do posadzenia” */
         if (bump && api.seeds !== null && seeds < api.seeds) { BG.fx.play(bagN, 'fx-goal-tick', 350); api.bagTick(null); }
