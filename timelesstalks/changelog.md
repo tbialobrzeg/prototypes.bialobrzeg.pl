@@ -15,6 +15,7 @@
 - Usunięte: `chat-secondary-header` (wszedł do `top-header`), `learner-profile-summary`, `learner-profile-popover`, `learner-field-*`, `learner-subscription-status`, `profile-menu-cancel`; w rozmowie nie ma `back-button` ani `ui-language-pill`.
 - Stany manifestu bez zmian: `chat-profile-popover` pokazuje otwarte `Ustawienia`, `ui-language-menu-open` listę języków z powrotem.
 - Portret w podglądzie rusza się: czeka, słucha podczas nagrywania, mówi, gdy słychać głos. Nagrania ma na razie Konfucjusz (`assets/tutors/motion/`); w capture i przy ograniczonym ruchu portret stoi.
+- Nagranie „mówi” Konfucjusza to pętla 5 s bez dopasowania do słów, więc pasuje do każdej wypowiedzi (przyjęte przez Tomasza 2026-12-30).
 - Wspólne style portretu, pigułki, menu i nagłówka: `assets/components.css`, używane przez `index.html` i `catalog.html`.
 - Poprawione: „Imię”, „Wiek” i „Poziom” otwierają zmianę profilu (dotąd przyciski nic nie robiły); okienko nagłówka zamyka też kliknięcie obok.
 
