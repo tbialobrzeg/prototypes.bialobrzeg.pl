@@ -1,0 +1,55 @@
+/* Wspólne komponenty: index.html i catalog.html używają tych samych klas, więc element ma jeden wygląd w każdym miejscu. */
+
+/* tutor-avatar: portret w łuku ze złotą ramką (karta wyboru, rozmowa, trening). */
+.vt-portrait{display:block;flex:none;box-sizing:content-box;width:120px;height:148px;overflow:hidden;border:3px solid #f3e2b3;border-radius:999px 999px 16px 16px;box-shadow:0 0 0 1.5px #b08840,0 14px 26px -14px rgba(80,55,25,.7);position:relative}
+.vt-portrait[data-size="compact"]{width:72px;height:88px}
+.vt-portrait>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 24%}
+.vt-portrait[data-crop="face"]>*{transform:scale(1.28);transform-origin:50% 30%}
+
+/* pill-button: beżowa pokazuje stan albo otwiera menu, jasna wykonuje akcję, ceglasta kończy trening. */
+.vt-pill{all:unset;cursor:pointer;box-sizing:border-box;height:32px;flex:none;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:24px;border:1px solid #d9cfbd;background:#fdfbf7;color:#57524a;font-size:12.5px;font-weight:600;line-height:1.45;white-space:nowrap}
+.vt-pill:hover{background:#f8f4ed}
+.vt-pill:focus-visible{outline:2px solid #1d1a16;outline-offset:2px}
+.vt-pill[data-variant="state"]{background:#f1ebe0;border-color:#cfc3ad;color:#1d1a16}
+.vt-pill[data-variant="state"]:hover{background:#ece5d8}
+.vt-pill[data-variant="training-finish"]{background:#fbf1e9;border-color:#edcdbd;color:#9a3413}
+.vt-pill[data-state="read-only"]{opacity:.55;cursor:default}
+
+/* anchored-menu: okienko pod przyciskiem i jego wiersze. */
+.vt-menu{position:absolute;top:100%;margin-top:6px;z-index:50;box-sizing:border-box;padding:6px;background:#fdfbf7;border:1px solid #e1d8c8;border-radius:14px;box-shadow:0 12px 28px -10px rgba(27,31,39,.25);display:flex;flex-direction:column}
+.vt-menu-row{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;font-size:14px;line-height:1.4;color:#57524a}
+.vt-menu-row:hover{background:#f8f4ed}
+.vt-menu-row:focus-visible{outline:2px solid #1d1a16;outline-offset:-2px}
+.vt-menu-row>[data-part="label"]{flex:none}
+.vt-menu-row>[data-part="value"]{flex:1;min-width:0;text-align:right;color:#1d1a16;font-weight:600;overflow-wrap:anywhere}
+.vt-menu-row small{display:block;font-size:12.5px;font-weight:400;color:#57524a}
+.vt-menu-row>[data-part="chevron"]{flex:none;display:flex;color:#6a645a}
+.vt-menu-line{height:1px;margin:5px 10px;background:#ece5d8}
+
+/* top-header: jeden nagłówek. „entry” stoi przed rozmową, „conversation” w rozmowie i treningu. */
+.vt-header{display:grid;box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"back mark side" "pills pills pills";align-items:center;column-gap:8px;padding:22px 48px 0;border-bottom:1px solid #e1d8c8}
+.vt-header[data-size="compact"]{padding:10px 20px 0}
+.vt-header[data-size="narrow"]{padding:10px 16px 0}
+.vt-header>[data-part="back"]{grid-area:back;padding-bottom:6px}
+.vt-header>[data-part="wordmark"]{grid-area:mark;padding-bottom:6px;font-family:Instrument Serif,New York,SF Pro Display,-apple-system,Hiragino Mincho ProN,Songti SC,AppleMyungjo,Thonburi,Kohinoor Devanagari,Georgia,serif;font-size:21px;font-weight:400;letter-spacing:.12em;line-height:29.4px;color:#1d1a16;white-space:nowrap}
+.vt-header[data-size="compact"]>[data-part="wordmark"]{font-size:18px}
+.vt-header[data-size="narrow"]>[data-part="wordmark"]{font-size:15px}
+.vt-header>[data-part="pill-row"]{grid-area:pills;position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding-bottom:12px}
+.vt-header[data-layout="conversation"]{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"face mark pills" "face who who";grid-template-rows:auto minmax(0,1fr);column-gap:22px;padding-top:17px;padding-bottom:17px}
+.vt-header[data-layout="conversation"]>[data-part="portrait"]{grid-area:face}
+.vt-header[data-layout="conversation"]>[data-part="wordmark"]{padding:7px 0 0;align-self:start}
+.vt-header[data-layout="conversation"]>[data-part="pill-row"]{justify-content:flex-end;padding:7px 0 0;align-self:start}
+.vt-header>[data-part="identity"]{grid-area:who;align-self:end;min-width:0;padding-top:12px}
+.vt-header [data-part="name"]{margin:0;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#1d1a16;text-wrap:balance}
+.vt-header [data-part="meta"]{margin-top:4px;font-size:16px;line-height:1.4;color:#57524a;text-wrap:pretty}
+.vt-header [data-part="badge"]{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.4;color:#fdfbf7;background:#2f6b45;padding:3px 9px;border-radius:100px}
+.vt-header[data-layout="conversation"]:not([data-size="wide"]){grid-template-columns:auto minmax(0,1fr);grid-template-areas:"face mark" "face who" "pills pills";grid-template-rows:auto minmax(0,1fr) auto;column-gap:13px;padding-top:8px;padding-bottom:10px}
+/* Telefon: portret sięga od góry paska do dołu opisu. */
+.vt-header[data-layout="conversation"]:not([data-size="wide"])>[data-part="portrait"]{width:84px;height:auto;min-height:96px;align-self:stretch}
+.vt-header[data-layout="conversation"][data-size="narrow"]{column-gap:11px}
+.vt-header[data-layout="conversation"][data-size="narrow"]>[data-part="portrait"]{width:74px}
+.vt-header[data-layout="conversation"]:not([data-size="wide"])>[data-part="wordmark"]{padding:0}
+.vt-header[data-layout="conversation"]:not([data-size="wide"])>[data-part="identity"]{padding-top:10px}
+.vt-header[data-layout="conversation"]:not([data-size="wide"])>[data-part="pill-row"]{justify-content:flex-start;gap:8px;padding-top:10px}
+.vt-header:not([data-size="wide"]) [data-part="name"]{font-size:20px}
+.vt-header:not([data-size="wide"]) [data-part="meta"]{font-size:13px;margin-top:2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
