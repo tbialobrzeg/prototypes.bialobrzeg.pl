@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r36",
+  "revision_id": "r37",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",

@@ -1,5 +1,11 @@
 # Changelog
 
+## r37 „Łatwiejszy Ogród 2” (2026-12-29)
+
+- Rewizja bazowa: `r36`. Rewizja docelowa: `r37`. Wejście: Tomasz 2026-12-29 po grze („jest ok”, „jest trudny poziom, za trudny chyba”, „ok” na 36; BLG-282).
+- **Ogród 2:** 36 sadzonek zamiast 30.
+- Reszta bez zmian, ID bez zmian.
+
 ## r36 „Psocący kot” (2026-12-29)
 
 - Rewizja bazowa: `r35`. Rewizja docelowa: `r36`. Wejście: Tomasz 2026-12-29 („kot ma zawsze psocic na tym polega poziom”, „Po następnej linii kot idzie przez najpełniejszy rząd…”, „powinien byc wiekszy i moze byc przesuniety lekk poza plansze”, „obrazki kota ok”; BLG-282).

@@ -1,4 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r36`
+# Ogrodnik Dalekich Krain — paczka prototypu `r37`
+
+Rewizja r37 „Łatwiejszy Ogród 2” na bazie r36 (Tomasz 2026-12-29): 36 sadzonek zamiast 30.
 
 Rewizja r36 „Psocący kot” na bazie r35 (Tomasz 2026-12-29): nowa plansza i zasada Ogrodu 2. Szczegóły w `changelog.md`.
 
