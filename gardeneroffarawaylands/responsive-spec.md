@@ -42,6 +42,10 @@ Pauzy nie ma (przycisk, panel, stany); wzmianki o niej niżej są historyczne.
 - **„Od nowa”:** okrągły przycisk co najmniej 44 px na prawo od przycisku z „Kontynuuj”.
 - **Objaśnienie:** pokaz raz: krok 2 po 3,2 s, krok 3 po 11,5 s, koniec po ok. 14 s, potem „Pokaż jeszcze raz”. Druga strona ma cztery obrazki z opisem. Bez przewijania.
 
+## r38 „Bukiet i pszczoła” (2026-12-30)
+
+- Pszczoła (`component.bee-mark`): 60 px na telefonie, 84 px na tablecie i Macu, 50 px na telefonie w poziomie i 44 px na niskim telefonie. Droga to najdłuższy wolny odcinek górnej ramy (8 px od paska podlewania, licznika celu i nazwy ogrodu), a w telefonie w poziomie i na niskim telefonie (dwa liczniki zajmują całą ramę) górny pasek między domem a przełącznikami. Uniesienie i podskok kończą się przed licznikiem nad pszczołą.
+
 ## r31 „Kot w pierwszym ogrodzie” (2026-12-29)
 
 - Kot (`component.cat-mark`) ma wielkość i miejsce liczone jak Śnieżna kula w r19 (`BG.placeGlobe`), na każdym profilu. W Ogrodzie 1 nie ma znaku zasady, więc na telefonie w pionie zajmuje całe wolne miejsce obok doniczki.

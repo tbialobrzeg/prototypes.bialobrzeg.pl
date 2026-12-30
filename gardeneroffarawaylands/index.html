@@ -914,7 +914,7 @@
     {
       BG.shapeLayer(board, state.board);
       BG.ruleLayer(board, data, replay ? stateBefore : state); /* r11; r13: Jeż, r14: Gil i światło z miejsc próby */
-      if (!rnd && BG.FIGURES[LVN]) { if (BG.FIGURES[LVN].mischief) { var cs = replay ? stateBefore : state; BG.catRule(board, !ctx.nav.live, { awake: cs.cat.awake, board: cs.board }); } else BG.catMark(board, !ctx.nav.live); if (sc.catState) board.cat.el.setAttribute('data-state', sc.catState); else if (sc.levelEnd === 'bloom' || sc.levelEnd === 'win') board.cat.dance(); } /* r31: postać ogrodu */
+      if (!rnd && BG.FIGURES[LVN]) { if (BG.FIGURES[LVN].mischief) { var cs = replay ? stateBefore : state; BG.catRule(board, !ctx.nav.live, { awake: cs.cat.awake, board: cs.board }); } else if (BG.FIGURES[LVN].figure === 'bee') { BG.beeMark(board, !ctx.nav.live); if (sc.beeState) board.cat.show(sc.beeState); } else BG.catMark(board, !ctx.nav.live); if (sc.catState) board.cat.el.setAttribute('data-state', sc.catState); else if (sc.levelEnd === 'bloom' || sc.levelEnd === 'win') board.cat.dance(); } /* r31: postać ogrodu */
       board.el.style.setProperty('--reveal', 'url("' + new URL(posOf(at).garden.img, location.href).href + '")');
       /* r10.1 (Q-N4-55): bez stałej zielonej obwódki świeżo ożywionych pól — zielony poblask tylko w animacji, stan stały = zwykłe pole. */
       if (sc.levelEnd === 'done') goalApi.done();

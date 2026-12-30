@@ -1,4 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r37`
+# Ogrodnik Dalekich Krain — paczka prototypu `r39`
+
+Rewizja r39 „Czytelna karta bukietu” na bazie r38 (Tomasz 2026-12-30): opis bukietu bez obrazka i „Gotowe!” z ikonami wszystkich celów.
 
 Rewizja r37 „Łatwiejszy Ogród 2” na bazie r36 (Tomasz 2026-12-29): 36 sadzonek zamiast 30.
 
@@ -246,6 +248,15 @@ Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r39
+
+- 14 targetów × `game.level-3-goal-card` i `game.level-3-bee-dance`: bez błędów strony i brakujących plików. Zrzuty karty (393×852) i tańca (pięć okien) obejrzane. „Gotowe!” z dwiema ikonami sprawdza gra (R-9.9-g), bo prototyp nie ma stałego stanu z dwoma kolorami.
+
+### r38
+
+- 14 targetów × `game.level-3`, `-goal-card`, `-bee-buzz`, `-bee-dance`: bez błędów strony i brakujących plików, bez przewijania w poziomie; pszczoła obok licznika, doniczki, przycisków i nazwy ogrodu. Na oknach 393×852, 375×548, 320×568, 1280×720 i 852×393 zrzuty obejrzane.
+- Podgląd na telefonie i Macu przez 24 s z 10 ruchami: spacer z przystankami, brzęczenie po każdym z trzech zbić, dalej z tego samego miejsca.
 
 ### r24
 

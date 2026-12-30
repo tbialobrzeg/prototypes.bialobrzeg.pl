@@ -414,7 +414,7 @@
   /* r31: component.cat-mark — kot na ramie planszy, w miejscu ozdoby na ramie (to samo obliczenie co kula: BG.placeGlobe). Jaka postać i gdzie stoi, wybiera się dla każdego
      ogrodu osobno (BG.FIGURES). Pozy: sleep (śpi i oddycha), idle (po 10 s bez ruchu macha ogonem), peek (otwiera oko), stretch (przeciąga się), dance (r33: po wygranej tańczy i się cieszy: 8 kroków po 0,6 s w pętli, dwa obrazy i ich lustra).
      r32: ruch, który zbija linię, daje stretch; położenie bez linii daje peek, ale co drugie (1., 3., 5.) i nie w trakcie innej reakcji; dwie linie jednym ruchem to jedno zbicie. Nie przyjmuje dotyku i nie wstrzymuje gry. */
-  BG.FIGURES = { 1: { figure: 'cat', place: 'frame-right' }, 2: { figure: 'cat', place: 'frame-right', mischief: true } };
+  BG.FIGURES = { 1: { figure: 'cat', place: 'frame-right' }, 2: { figure: 'cat', place: 'frame-right', mischief: true }, 3: { figure: 'bee', place: 'frame-walk' } };
   /* r35: w tańcu kot miauczy (cat-meow) przy każdym podskoku: 1,8 s po początku tańca i co 2,4 s; prototyp nie ma dźwięku kota. */
   BG.CAT = { reaction: 2000, idleAfter: 10000, idle: 1600, /* r36: psocący kot */ wake: 1100, hop: 480, enter: 240, step: 200, swat: 110, swatRest: 130, fly: 620, exit: 520, home: 1000, doze: 900 };
   BG.catPoses = function (el, state, mischief) {
@@ -435,6 +435,52 @@
     holder.dance = function () { clearTimeout(startTimer); clearTimeout(timer); clearTimeout(idleTimer); pose('dance'); };
     board.cat = holder; rest();
     return holder;
+  };
+  /* r38: component.bee-mark — przyjazna pszczoła Ogrodu 3 (Tomasz 2026-12-29). Spaceruje po wolnym odcinku górnej ramy (telefon w poziomie: górny pasek) od lewej do prawej i z powrotem,
+     co kawałek przystaje i ogląda się w obie strony. Zbita linia: staje, trzepocze skrzydłami i lekko się unosi (buzz), potem idzie dalej; zbicie w trakcie brzęczenia zaczyna je od nowa.
+     Położenie bez linii nic nie zmienia. Po wygranej tańczy w miejscu, co czwarty ruch podskakuje (w grze przy podskoku brzęczy). Nie przyjmuje dotyku i niczego nie wstrzymuje.
+     Stoi: przed „Start” i w stałych klatkach — na początku drogi w pozie look. Ograniczenie ruchu: stoi, buzz przez 1 s, po wygranej dance. */
+  BG.BEE = { step: 190, look: [450, 650, 550], buzz: 1150, flap: 45, lift: 0.2, calm: 1000, sway: 470, hop: 760, speed: { phone: 30, wide: 46 }, stop: { phone: 50, wide: 118 } };
+  BG.beePoses = function (el, state) {
+    el.className = 'bg-bee'; el.setAttribute('data-component-id', 'component.bee-mark'); el.setAttribute('data-state', state);
+    el.replaceChildren(h('div', { 'class': 'bg-bee-body' }, ['look', 'walk-1', 'walk-2', 'buzz', 'buzz-2', 'dance'].map(function (n) { return h('img', { src: 'assets/img/bee-' + n + '.webp', alt: '', 'data-pose': n }); })));
+    return el;
+  };
+  BG.beeMark = function (board, still) {
+    var B = BG.BEE, g = board.geo, el = BG.beePoses(h('div', { 'data-element-id': 'element.game.bee', 'aria-hidden': 'true' }), 'look'), body = el.firstChild, land = g.layout === 'landscape' || g.layout === 'phone-merged', big = g.wide || g.tablet; /* niski telefon: nad ramą nie ma miejsca obok dwóch liczników */
+    var room = 0, full = big ? 84 : g.layout === 'landscape' ? 50 : land ? 44 : 60, size = full, bee = { el: el, size: size, walk: true }, turn = 0, x = 0, path = { a: 0, b: 0 }, dir = 1, mode = 'look', set = false, gone = false;
+    function put(nx, lift) { x = nx; el.style.transform = 'translate(' + nx + 'px,' + -(lift || 0) + 'px)'; }
+    function face(left) { body.style.scale = left ? '-1 1' : 'none'; }
+    function pose(s) { mode = s; el.setAttribute('data-state', s); }
+    function later(ms, fn) { var mine = turn; setTimeout(function () { if (turn === mine && el.isConnected) fn(); }, ms); }
+    function run(ms, frame, done) { var mine = turn, t0 = performance.now(); (function tick() { if (turn !== mine || !el.isConnected) return; var t = Math.min(ms, performance.now() - t0); frame(t); if (t < ms) requestAnimationFrame(tick); else done(); })(); }
+    function quiet() { return still || BG.fx.reduced(); }
+    function look() { pose('look'); if (quiet()) return; later(B.look[0], function () { face(dir > 0); later(B.look[1], function () { face(dir < 0); later(B.look[2], go); }); }); }
+    function go() { var len = path.b - path.a; if (len < 8) { look(); return; }
+      if (dir > 0 && x >= path.b - 1) dir = -1; else if (dir < 0 && x <= path.a + 1) dir = 1;
+      var part = len / Math.max(1, Math.round(len / B.stop[big ? 'wide' : 'phone'])), to = Math.max(path.a, Math.min(path.b, x + dir * part)), from = x, ms = Math.abs(to - from) / B.speed[big ? 'wide' : 'phone'] * 1000;
+      gone = true; face(dir < 0); pose('walk'); run(ms, function (t) { put(from + (to - from) * t / ms, Math.floor(t / B.step) % 2 ? 0 : 1.5); }, function () { put(to); look(); }); }
+    bee.cleared = function (delay) { turn++; put(x); if (mode === 'walk') pose('look'); later(delay || 0, function () { pose('buzz');
+      if (quiet()) { later(B.calm, look); return; }
+      run(B.buzz, function (t) { put(x, Math.sin(t / B.buzz * Math.PI) * Math.min(size * B.lift, room)); }, function () { put(x); pose('look'); later(250, go); }); }); };
+    bee.moved = function () {};
+    bee.dance = function () { turn++; put(x); face(false); pose('dance'); if (quiet()) return; (function beat(k) { var hop = k % 4 === 3; face(k % 2 === 1);
+      body.animate(hop ? [{ translate: '0 0' }, { translate: '0 ' + -Math.min(size * 0.28, room + size * 0.12) + 'px' }, { translate: '0 0' }] : [{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '0deg' }], { duration: hop ? 640 : 460, easing: 'ease-in-out' }); later(hop ? B.hop : B.sway, function () { beat(k + 1); }); })(0); };
+    bee.show = function (state) { turn++; gone = set = true; pose(state); gone = false; };
+    bee.tilt = bee.turn = function () {};
+    /* Droga: najdłuższy wolny odcinek górnej ramy; na telefonie w poziomie i na niskim telefonie górny pasek między domem a przełącznikami. Obraz ma u góry 14% przezroczystego marginesu;
+       podskok i uniesienie (room) kończą się przed licznikiem nad pszczołą. o: jak w BG.placeGlobe. */
+    bee.place = function (o) {
+      var br = board.el.getBoundingClientRect(), k = br.width / board.el.offsetWidth || 1, a = board.cellBox(0), z = board.cellBox(63), box = function (n) { var r = n.getBoundingClientRect(); return { l: (r.left - br.left) / k, r: (r.right - br.left) / k, t: (r.top - br.top) / k, b: (r.bottom - br.top) / k }; };
+      var from, to, top, taken = []; size = full;
+      if (land) { var hd = box(o.head); from = box(o.head.firstChild).r + 8; to = box(o.head.lastChild).l - 8 - size; top = hd.b - size; room = Math.max(0, hd.t - (top + size * 0.14) + 4); if (room < 4) room = 4; }
+      else { var foot = g.wide ? -3 : 1; top = foot - size; var near = [o.head && o.head.firstChild, o.head && o.head.lastChild, o.strip && (o.strip.querySelector('.bg-combo') || o.strip.firstChild), o.goal, o.root && o.root.querySelector('[data-element-id="element.game.level"]')].filter(Boolean).map(box).filter(function (q) { return q.r > q.l; }); taken = near.filter(function (q) { return q.b > top + size * 0.14 - 3 && q.t < top + size; }).sort(function (p, q) { return p.l - q.l; });
+        var at = a.x - 2, end = z.x + z.s + 2, best = [at, at]; taken.concat([{ l: end + 8, r: end + 8 }]).forEach(function (q) { var stop = Math.min(q.l - 8, end); if (stop - at > best[1] - best[0]) best = [at, stop]; at = Math.max(at, q.r + 8); }); from = best[0]; size = Math.max(z.s * 1.3, Math.min(full, best[1] - from)); top = foot - size; to = best[1] - size; room = Math.max(0, near.reduce(function (m, q) { return q.b <= top + size * 0.14 && q.r > from && q.l < best[1] ? Math.min(m, top + size * 0.14 - q.b - 1) : m; }, size)); }
+      path = { a: from, b: Math.max(from, to) }; bee.path = path; bee.size = size; el.dataset.path = Math.round(path.a) + ':' + Math.round(path.b) + ' unosi ' + Math.round(room); Object.assign(el.style, { width: size + 'px', height: size + 'px', left: 0, top: top + 'px' });
+      if (!gone) put(path.a); else put(Math.max(path.a, Math.min(path.b, x))); if (!set) { set = true; look(); }
+    };
+    board.globe = board.cat = bee; board.el.append(el);
+    return bee;
   };
   /* r36: psocący kot (component.cat-mark, zasada `cat`, Ogród 2; Tomasz 2026-12-29). Śpi na ramie („z z Z”). Zbicie go budzi: przeciąga się i siada obok planszy przy najpełniejszym rzędzie,
      który jest obwiedziony (element.game.cat-row); gdy inny rząd jest pełniejszy, przeskakuje do niego. Następne zbicie to psota (krok `cat` w BG.fx.ruleSteps): przechodzi przez rząd od prawej
@@ -513,7 +559,7 @@
      i od doniczki; gdy brakuje szerokości, maleje kula, najniżej do 1,3 pola. phone-merged: środek wolnego miejsca między doniczką a licznikiem celu.
      Telefon w poziomie: na górnym pasku, między domem a przełącznikami dźwięku, 50 px (nad planszą i obok niej nie ma miejsca we wszystkich oknach). */
   BG.placeGlobe = function (board, o) {
-    var g = board.geo, gl = board.globe; if (!gl) return; if (g.wide) { /* r36: na niskim oknie Maca ozdoba nie zasłania nazwy ogrodu: przesuwa się w lewo, 8 px przed nią */
+    var g = board.geo, gl = board.globe; if (!gl) return; if (gl.walk) { gl.place(o); return; } if (g.wide) { /* r36: na niskim oknie Maca ozdoba nie zasłania nazwy ogrodu: przesuwa się w lewo, 8 px przed nią */
       var nm = o.root && o.root.querySelector('[data-element-id="element.game.level"]'), was = gl.wideLeft === undefined ? (gl.wideLeft = parseFloat(gl.el.style.left)) : gl.wideLeft, at0 = was;
       if (nm) { var nb = nm.getBoundingClientRect(), bb = board.el.getBoundingClientRect(), kk = bb.width / board.el.offsetWidth || 1; if ((nb.bottom - bb.top) / kk > -6 - gl.size && nb.width) at0 = Math.min(was, (nb.left - bb.left) / kk - 8 - 1.12 * gl.size); }
       gl.el.style.left = at0 + 'px'; if (gl.placed) gl.placed(at0); return; }

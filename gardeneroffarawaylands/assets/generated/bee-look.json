@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: a cute plump friendly honey bee, the same character as in the first reference image, but STANDING on the ground on its short brown legs instead of flying. Seen from the side and facing RIGHT, the face turned to the viewer, looking at the viewer with a curious friendly smile, big round open eyes with white highlights. The two light pale-blue wings are calmly folded back flat along its back. All feet stand on one horizontal line. The floor is not drawn.",
+  "prompt_file": "prototype/assets/prompts/bee-look.txt",
+  "references": [
+    {
+      "path": "tmp/tasks/BLG-283/pszczola/wzor.png",
+      "sha256": "9df81e4c04f8f4a7101fb07da3553623587cf054639fb267a50fe53b8c2e4235"
+    },
+    {
+      "path": "prototype/assets/generated/cat-sit.png",
+      "sha256": "8bd4921bb7b1c03d27999c6a1bed1da54a5cd3a68f1cd539dc93ae9bd886b9b1"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 17.208,
+  "cost_usd": 0.140966,
+  "at": "2026-12-30T00:52:43+01:00",
+  "images": [
+    "prototype/assets/generated/bee-look.png"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/bee-look.png",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}

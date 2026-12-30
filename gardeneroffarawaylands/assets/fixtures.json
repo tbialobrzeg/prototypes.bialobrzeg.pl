@@ -206,8 +206,8 @@
     "novelty_head": "Nowość",
     "novelty_shape_name": "kształt planszy",
     "novelty_shape": "Pól w narożnikach nie ma. Linia to wszystkie pola rzędu albo kolumny w kształcie.",
-    "novelty_color_name": "kolor",
-    "novelty_color": "Kwiaty z kwitnących rabat trafiają do bukietu.",
+    "novelty_color_name": "bukiet",
+    "novelty_color": "Zapełnij rząd albo kolumnę. Maki i chabry, które tam rosną, trafią do bukietu.",
     "novelty_brick_name": "cegła",
     "novelty_brick": "Korzenie kwitnącej rabaty kruszą stary gruz.",
     "novelty_stone_name": "Kamień",
@@ -2767,6 +2767,30 @@
      "level": 3,
      "seed": 933,
      "cans": 0
+    },
+    "game.level-3-bee-buzz": {
+     "screen": "game",
+     "mode": "level",
+     "level": 3,
+     "seed": 933,
+     "cans": 0,
+     "beeState": "buzz"
+    },
+    "game.level-3-bee-dance": {
+     "screen": "game",
+     "mode": "level",
+     "level": 3,
+     "seed": 933,
+     "cans": 0,
+     "beeState": "dance"
+    },
+    "game.level-3-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "level": 3,
+     "seed": 933,
+     "cans": 0,
+     "goalCard": true
     },
     "game.level-4": {
      "screen": "game",
@@ -5880,8 +5904,8 @@
     "novelty_head": "New",
     "novelty_shape_name": "board shape",
     "novelty_shape": "The corners are missing. A line is every tile of a row or column in the shape.",
-    "novelty_color_name": "colour",
-    "novelty_color": "Flowers from blooming beds go into the bouquet.",
+    "novelty_color_name": "bouquet",
+    "novelty_color": "Fill a row or a column. The poppies and cornflowers growing there go into your bouquet.",
     "novelty_brick_name": "brick",
     "novelty_brick": "Roots of a blooming bed break up old rubble.",
     "novelty_stone_name": "Stone",
@@ -6824,6 +6848,14 @@
      "seed": 1166,
      "ruleDemo": "globe",
      "ruleDemoStart": true
+    },
+    "game.level-3-goal-card": {
+     "screen": "game",
+     "mode": "level",
+     "level": 3,
+     "seed": 933,
+     "cans": 0,
+     "goalCard": true
     },
     "game.level-2-goal-card": {
      "screen": "game",

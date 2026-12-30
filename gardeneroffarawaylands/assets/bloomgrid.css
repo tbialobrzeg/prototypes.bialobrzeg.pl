@@ -1900,6 +1900,16 @@ html:root .bg-land .bg-save-wrap.is-band .bg-alert.is-line{height:30px}
 .bg-land[data-save-band] .bg-score-wrap,.bg-land [data-save-band] .bg-score-wrap{transform:translateY(6px)}
 
 /* r31: component.cat-mark */
+/* r38: component.bee-mark */
+.bg-bee{position:absolute;z-index:6;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(20,8,0,.4))}
+.bg-bee-body{position:absolute;inset:0}
+.bg-bee img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.bg-bee[data-state=look] [data-pose=look],.bg-bee[data-state=walk] [data-pose=walk-1],.bg-bee[data-state=buzz] [data-pose=buzz],.bg-bee[data-state=dance] [data-pose=dance]{opacity:1}
+.bg-bee[data-state=walk] [data-pose=walk-1]{animation:bg-cat-swap .38s steps(1) infinite}
+.bg-bee[data-state=walk] [data-pose=walk-2]{animation:bg-cat-swap .38s steps(1) infinite reverse}
+.bg-bee[data-state=buzz] [data-pose=buzz]{animation:bg-cat-swap .09s steps(1) infinite}
+.bg-bee[data-state=buzz] [data-pose=buzz-2]{animation:bg-cat-swap .09s steps(1) infinite reverse}
+@media (prefers-reduced-motion:reduce){.bg-bee img{animation:none!important}}
 .bg-cat{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(20,8,0,.45))}
 .bg-cat img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform-origin:50% 100%}
 .bg-cat[data-state=sleep] [data-pose=sleep],.bg-cat[data-state=idle] [data-pose=sleep],.bg-cat[data-state=peek] [data-pose=peek],.bg-cat[data-state=stretch] [data-pose=stretch],.bg-cat[data-state=dance] [data-pose=dance]{opacity:1}

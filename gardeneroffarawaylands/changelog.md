@@ -1,5 +1,21 @@
 # Changelog
 
+## r39 „Czytelna karta bukietu” (2026-12-30)
+
+- Rewizja bazowa: `r38`. Rewizja docelowa: `r39`. Wejście: Tomasz 2026-12-30 po grze („bez sensu opis, u gory widze 2 kwiaty poniezj jedne”, „po skonczeniu poziomu napis gotowe ma w sobie tylko jeden kwiat a jak juz ma cos miec to 2 kwiaty”; BLG-283).
+- **Karta Ogrodu 3:** nowość „bukiet” bez obrazka, ze zdaniem „Zapełnij rząd albo kolumnę. Maki i chabry, które tam rosną, trafią do bukietu.” / „Fill a row or a column. The poppies and cornflowers growing there go into your bouquet.”.
+- **Licznik „Gotowe!”** (`component.level-goal`) pokazuje ikony wszystkich celów, nie tylko pierwszego.
+- ID bez zmian.
+
+## r38 „Bukiet i pszczoła” (2026-12-30)
+
+- Rewizja bazowa: `r37`. Rewizja docelowa: `r38`. Wejście: Tomasz 2026-12-29 i 30 („mozemy zrobic prostszy ogord gdzie trzeba zbierac kolory i jest malo ruchow”, „i sa 2 kolory do zebrania”, „dodajmy przyjazna pszczole…”, „pszczola ok ale brzecznie za glosne”, „2 brzmi ladnie”, „ok”; BLG-283).
+- **Ogród 3:** cel 10 maków i 10 chabrów, 10 sadzonek, pusta plansza bez kształtu i ziemi; karta z nowością „bukiet”.
+- **Ogród 4:** karta z nowością „plansza w kształcie” (dotąd w Ogrodzie 3). **Ogród 6:** karta bez nowości. Plansze i cele bez zmian.
+- **Nowy `component.bee-mark`** (`element.game.bee`, `BG.beeMark`, `BG.FIGURES[3]`): pszczoła spaceruje po górnej ramie, przystaje, brzęczy po zbiciu i tańczy po wygranej. Dźwięk jest w grze, nie w prototypie.
+- Nowe stany: `game.level-3-bee-buzz`, `game.level-3-bee-dance`, `game.level-3-goal-card` (ostatni także `.en`).
+- Obrazy `bee-look`, `bee-walk-1`, `bee-walk-2`, `bee-buzz`, `bee-buzz-2` (skrzydła z `bee-buzz`, reszta z `bee-look`) i `bee-dance` (prompty w `assets/prompts/`). ID spoza zmiany bez zmian.
+
 ## r37 „Łatwiejszy Ogród 2” (2026-12-29)
 
 - Rewizja bazowa: `r36`. Rewizja docelowa: `r37`. Wejście: Tomasz 2026-12-29 po grze („jest ok”, „jest trudny poziom, za trudny chyba”, „ok” na 36; BLG-282).

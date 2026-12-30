@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision_id": "r37",
+  "revision_id": "r39",
   "id_migrations": [
     {
       "from": "element.journey.rating-1",
@@ -921,6 +921,10 @@
       "fixture_id": "english"
     },
     {
+      "state_id": "game.level-3-goal-card.en",
+      "fixture_id": "english"
+    },
+    {
       "state_id": "game.rule-demo-cat.en",
       "fixture_id": "english"
     },
@@ -930,6 +934,18 @@
     },
     {
       "state_id": "game.level-3",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-3-bee-buzz",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-3-bee-dance",
+      "fixture_id": "default"
+    },
+    {
+      "state_id": "game.level-3-goal-card",
       "fixture_id": "default"
     },
     {

@@ -142,7 +142,7 @@
     };
     /* Cel spełniony: licznik zmienia się w „Gotowe!” (Q-N4-4). */
     api.done = function () {
-      box.replaceChildren(h('span', { 'class': 'bg-goal-item', 'data-done': 'true' }, BG.goalIcon(api.last.items[0]), h('span', { 'class': 'bg-goal-done', 'data-element-id': p + '.done' }, S.goal_done)));
+      box.replaceChildren(h('span', { 'class': 'bg-goal-item', 'data-done': 'true' }, ...api.last.items.map(function (it) { return BG.goalIcon(it); }), h('span', { 'class': 'bg-goal-done', 'data-element-id': p + '.done' }, S.goal_done)));
       el.setAttribute('data-state', 'done');
     };
     api.set(o.progress, o.seeds, false);
@@ -152,7 +152,7 @@
   /* ===== component.level-goal-card — karta celu na starcie poziomu (Q-N4-3) =====
      (r9.9.18: do przycisku „Start”, dawniej 2,5 s albo do stuknięcia); ikona celu przelatuje do licznika w nagłówku. o: { S, level, data, goal, seeds, still, onClose, flyTo }
      r9.7 (Q-N4-35, Tomasz: „ekran wyjaśniający coś nie może znikać […], musi być button dalej”): karta z drugim wierszem — historią (poziom 1)
-     albo nowością (3, 6, 7, 9) — nie zamyka się sama ani stuknięciem w tło, tylko przyciskiem „Dalej” (element.game.level-goal-card.next,
+     albo nowością (3, 4, 7, 9) — nie zamyka się sama ani stuknięciem w tło, tylko przyciskiem „Dalej” (element.game.level-goal-card.next,
      fokus po pokazaniu, Enter i spacja); bez wskazówki „Stuknij, aby zacząć”. Zamknięcie przyciskiem — ten sam przelot ikony do licznika.
      r9.9.18 (Tomasz 2026-12-17 „cel znika sam, powinien być button start, bo znika za szybko”, Reprezentant): każda karta (plain, story, novelty)
      czeka na jedyny przycisk „Start” (element.game.level-goal-card.start, dawniej .next „Dalej”); bez 2,5 s i bez zamykania stuknięciem w tło. */
@@ -179,7 +179,7 @@
     var items = goal.kind === 'color' || goal.kind === 'both' ? (goal.kind === 'both' ? [{ kind: 'green' }] : []).concat(Object.keys(goal.colors).map(function (c) { return { kind: 'color', color: c }; })) : [{ kind: goal.kind }];
     var ics = items.length > 1 ? h('div', { 'class': 'bg-goalcard-ics' }, items.map(function (it) { return h('div', { 'class': 'bg-goalcard-ic' }, BG.goalIcon(it, null)); }))
       : h('div', { 'class': 'bg-goalcard-ic', 'data-element-id': p + '.icon' }, BG.goalIcon(items[0], null));
-    var nov = d.novelty || (goal.kind === 'color' && d.n === 6 ? 'color' : null);
+    var nov = d.novelty || null;
     var ruleArt = function (k) { return h('div', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true', html: BG.NOVELTY_ART[k] }); };
     /* r12: znak zasady na karcie otwiera jej pokaz (component.rule-demo); trójkąt mówi „obejrzyj”. */
     var watch = function (k, kid, cls) { return o.onRule && BG.RULE_DEMOS[k] ? h('button', { type: 'button', 'class': 'bg-rule-watch' + (cls ? ' ' + cls : ''), 'data-element-id': p + '.rule-' + k, 'aria-label': BG.demoLabel(S, k),
@@ -187,10 +187,9 @@
     var newRow = null;
     if (nov) {
       var art = h('div', { 'class': 'bg-goalcard-newimg', 'aria-hidden': 'true' });
-      if (nov === 'color') art.append(h('span', { 'class': 'bg-cell', 'data-variant': 'filled', 'data-color': Object.keys(goal.colors)[0], style: { '--cell': '52px' } }));
-      else if (BG.NOVELTY_ART[nov]) art.innerHTML = BG.NOVELTY_ART[nov];
+      if (BG.NOVELTY_ART[nov]) art.innerHTML = BG.NOVELTY_ART[nov];
       if (nov !== 'color') art = watch(nov, art, 'is-art');
-      newRow = h('div', { 'class': 'bg-goalcard-new', 'data-element-id': p + '.novelty' }, art, h('div', {}, h('b', {}, S.novelty_head + ': ' + S['novelty_' + nov + '_name']), h('span', {}, S['novelty_' + nov])));
+      newRow = h('div', { 'class': 'bg-goalcard-new' + (nov === 'color' ? ' is-text' : ''), 'data-element-id': p + '.novelty' }, nov === 'color' ? null : art, h('div', {}, h('b', {}, S.novelty_head + ': ' + S['novelty_' + nov + '_name']), h('span', {}, S['novelty_' + nov])));
     }
     /* r11: zasady krain 2–4 — „Dwie zasady” (dwa obrazki, dwa zdania), „Wraca …” (obrazek i zdanie), a na kolejnych poziomach sam znak i nazwa zasady. */
     var kinds = (d.rules || []).map(function (r) { return r.kind; });

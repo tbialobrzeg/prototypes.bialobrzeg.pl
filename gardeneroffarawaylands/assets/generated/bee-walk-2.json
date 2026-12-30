@@ -1,0 +1,31 @@
+{
+  "model": "google/gemini-3-pro-image",
+  "prompt": "Single game sprite for a cozy painted garden puzzle game, in exactly the same art style as the attached reference images: polished casual mobile game, painted, glossy, thick dark brown outline, bright highlight, crisp clean edges, readable at 50 by 50 pixels. One object only, centered, filling about 80 percent of the picture, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background, no ground, no scenery. No arrows, no text, no letters, no numbers, no watermark. No magenta or purple in the object itself.\n\nObject: exactly the same bee as in the first reference image, drawn at exactly the same scale: the same big round yellow head with big round friendly open eyes, the same two antennae, the same plump round striped body, the same short brown legs, the same outline and light. The bee walks to the RIGHT on its short legs, the opposite moment of the step: front and back legs are close together under the body, the middle leg is lifted and bent, the body a tiny bit higher. Body horizontal, face looking ahead to the right. The two pale-blue wings stay calmly folded back along its back. The standing feet are on one horizontal line. The floor is not drawn.",
+  "prompt_file": "prototype/assets/prompts/bee-walk-2.txt",
+  "references": [
+    {
+      "path": "prototype/assets/generated/bee-look.png",
+      "sha256": "9a63ec152ee64d9908325c9fa96878fb3544bf50b4334f0a5b18263ebefdfffd"
+    },
+    {
+      "path": "prototype/assets/generated/cat-dance.jpg",
+      "sha256": "3f10bb34d4f6fb9c321fa69894ae5c2356466c7f76872a9a986c4cff42853d9b"
+    }
+  ],
+  "aspect": "1:1",
+  "size": null,
+  "seconds": 13.944,
+  "cost_usd": 0.138226,
+  "at": "2026-12-30T00:53:27+01:00",
+  "images": [
+    "prototype/assets/generated/bee-walk-2.jpg"
+  ],
+  "dimensions": [
+    {
+      "file": "prototype/assets/generated/bee-walk-2.jpg",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "text": null
+}
