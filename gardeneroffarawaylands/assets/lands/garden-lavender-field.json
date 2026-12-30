@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Lawendowe pole” — ogród 2 krainy Letni Różany Ogród (5 poziomów, ogrod.html?garden=lavender-field). Obraz: assets/lands/garden-lavender-field.webp (2752×1536, z assets/generated/garden-lavender-field.png, pochodzenie w .json, prompt assets/prompts/garden-lavender-field.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniana furtka w kamiennym murku na dole (entrance — start ogrodnika w progu), wyjście: drewniana furtka w murze u góry (exit). Jedna droga w kształcie S bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie); branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (tylko odcinki przechodzone pierwszy raz); exitThrough: kroki przez furtkę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/summer/lavender-field/graph.json, plan.cjs; nakładka summer/lavender-field/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 2, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Lawendowe pole",
+ "name": "Ogród Lawendowy",
  "size": [1376, 768],
  "entrance": [695, 745],
  "exit": [688, 75],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Rzędy lawendy ze słomianym ulem",
+   "name": "Zakątek lawendy ze słomianym ulem",
    "at": [1110, 535],
    "stop": [834, 525.5],
    "branch": [834, 525.5],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Pasieka wśród lawendy",
+   "name": "Zakątek pasieki wśród lawendy",
    "at": [250, 500],
    "stop": [438.0, 413.0],
    "branch": [462.5, 341.5],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Wózek pełen pęczków lawendy",
+   "name": "Zakątek wózka pełnego lawendy",
    "at": [805, 298],
    "stop": [765, 402.5],
    "branch": [765, 402.5],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Słoneczniki przy płotku",
+   "name": "Zakątek słoneczników przy płotku",
    "at": [170, 210],
    "stop": [387, 269.5],
    "branch": [387, 269.5],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Wzgórze z zegarem słonecznym",
+   "name": "Zakątek zegara słonecznego",
    "at": [1118, 240],
    "stop": [893.0, 180.0],
    "branch": [681, 132],

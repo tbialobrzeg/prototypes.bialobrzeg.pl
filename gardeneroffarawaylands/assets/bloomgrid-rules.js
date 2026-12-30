@@ -515,7 +515,7 @@
     firstTray: [{ shape: 'square2', color: 'poppy' }, { shape: 'line2-h', color: 'drop' }, { shape: 'corner3-tl', color: 'berry' }] });
   at(79, 'trial', { kind: 'both', n: 48, colors: { sun: 12 } }, [RS, RS, RS, '........', '........', RS, RS, RS], ['........', '..s..l..', '........', '.B.KK.B.', '.B.KK.B.', '........', '..l..s..', '........'], { rules: [{ kind: 'sunray' }, { kind: 'bullfinch' }] });
   at(80, 'feast', { kind: 'green', n: 64 }, [RS, RS, RS, RS, RS, RS, RS, RS], ['........', '.p....p.', '........', '...d....', '....d...', '........', '.p....p.', '........'], { bag: 23, rules: [{ kind: 'sunray' }, { kind: 'spread' }] });
-  /* r16 „Losowy ogród”: przykładowe ogrody z listy gry (numer = pozycja na liście; dane jak poziom, bez historii i nowości). Numer próby = 1000 + pozycja.
+  /* r16 „Losowy zakątek”: przykładowe ogrody z listy gry (numer = pozycja na liście; dane jak poziom, bez historii i nowości). Numer próby = 1000 + pozycja.
      „full” — pełna plansza bez zasad z celem koloru, na której stoją stany ogólne (przeciąganie, karty ruchu, Konewka, błędy). */
   var GARDENS = {
     0: lv(1000, 'random', { kind: 'green', n: 24 }, 10, ['........', '........', '........', '........', '........', 'ssssssss', 'ssssssss', 'ssssssss'], ['...B....', '.B......', '.B.....B', '.B......', '........', '........', '........', '........'], { random: true }),

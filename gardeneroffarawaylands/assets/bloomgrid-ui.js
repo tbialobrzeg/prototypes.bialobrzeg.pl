@@ -1004,12 +1004,12 @@
   /* component.level-label (r6, Q147, Q152; r8) — środek nagłówka gry: „Ogród n: nazwa miejsca” (r26; dawniej „Poziom n” i nazwa ogrodu podróży (r8 zamiast nazwy motywu r7);
      ta sama budowa co nazwa trybu wyzwania. set(n, nazwa ogrodu, id ogrodu, id krainy). */
   BG.levelLabel = function (o) {
-    var num = h('span', { 'class': 'bg-level-num' }), name = h('span', { 'class': 'bg-level-name' });
+    var num = h('span', { 'class': 'bg-level-num' });
     /* r26: „Ogród n: nazwa” jednym wierszem; gdy brak miejsca (mac-wide), łamie się po dwukropku. */
-    var el = h('div', { 'class': 'bg-level', 'data-component-id': 'component.level-label', 'data-element-id': o.elementId, 'data-variant': o.random ? 'random' : 'level' }, num, o.random ? null : name);
+    var el = h('div', { 'class': 'bg-level', 'data-component-id': 'component.level-label', 'data-element-id': o.elementId, 'data-variant': o.random ? 'random' : 'level' }, num);
     var api = { el: el, set: function (n, gardenName, gardenId, landId) {
-      /* r16: wariant random — samo „Losowy ogród”, bez numeru i nazwy ogrodu podróży (data-garden mówi, czyje jest tło). */
-      num.textContent = o.random ? o.S.home_random : BG.fmt(o.S.level, { n: n }) + ': '; name.textContent = gardenName || '';
+      /* r16: wariant random — samo „Losowy zakątek”, bez numeru i nazwy ogrodu podróży (data-garden mówi, czyje jest tło). */
+      num.textContent = o.random ? o.S.home_random : gardenName || ''; /* r42: sama nazwa zakątka, bez numeru */
       el.setAttribute('data-level', n); if (gardenId) el.setAttribute('data-garden', gardenId); if (landId) el.setAttribute('data-land', landId);
     } };
     api.set(o.level, o.gardenName, o.gardenId, o.landId);
@@ -1600,7 +1600,6 @@
   };
   /* Nazwy krain i ogrodów z fixture (strings.lands, land_titles, gardens; pl i en), klucze z world.json. */
   BG.landName = function (S, land) { return (S.lands && S.lands[land.id]) || land.name; };
-  BG.landTitle = function (S, land) { return (S.land_titles && S.land_titles[land.id]) || land.name; };
   /* r26: własna nazwa ogrodu (miejsca) — fixtures `places`; step 1–5 w obrębie miejsca zbiorczego. */
   BG.placeName = function (S, g, step) { return ((S.places && S.places[g.id]) || [])[step - 1] || ''; };
   BG.gardenName = function (S, g) { return (S.gardens && S.gardens[g.id]) || g.name; };

@@ -203,7 +203,7 @@
     var next = BG.button({ elementId: p + '.start', variant: 'primary', label: S.card_start, interactionId: 'interaction.game.level-goal-card.start', action: 'tap / Enter / spacja',
       expected: 'zamyka kartę celu; ikona celu przelatuje do licznika w nagłówku (element.game.level-goal); gra czeka na pierwszy ruch (karta nie zamyka się sama ani stuknięciem w tło, r9.9.18)', onClick: function () { close(); } });
     var card = h('div', { 'class': 'bg-card bg-goalcard', 'data-component-id': 'component.level-goal-card', 'data-element-id': p, 'data-variant': nov || d.back ? 'novelty' : story ? 'story' : 'plain', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': p + '.title' },
-      h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, d.random ? S.home_random : BG.fmt(S.level_n, { n: d.n }) + ': ' + (d.place || '')),
+      h('div', { 'class': 'bg-goalcard-level', 'data-element-id': p + '.level' }, d.random ? S.home_random : d.place || ''),
       ics,
       h('h2', { id: p + '.title', 'data-element-id': p + '.goal' }, BG.goalText(S, goal)),
       story ? h('p', { 'class': 'bg-goalcard-story', 'data-element-id': p + '.story' }, story) : null, /* r9.4 (Q-N4-23): zdanie o ogrodzie na karcie poziomu 1 */
@@ -274,7 +274,7 @@
   BG.levelResult = function (o) {
     var S = o.S, loc = o.loc, win = o.kind === 'win', p = win ? 'element.game.level-win' : 'element.game.level-fail', ip = p.replace('element.', 'interaction.');
     var body = [], actions, rnd = o.random;
-    /* r16: „Losowy ogród” — ta sama karta; wygrana z licznikiem ożywionych ogrodów i „Następny ogród”, porażka z „Inny ogród”, bez Konewki za porażki. */
+    /* r16: „Losowy zakątek” — ta sama karta; wygrana z licznikiem ożywionych ogrodów i „Następny ogród”, porażka z „Inny ogród”, bez Konewki za porażki. */
     if (win) {
       /* r9.5 (rezygnacja z punktów): tytuł „Poziom n ukończony!” zostaje (spójny z mapą i panelem „Prawie!”), podtytuł mówi, co gracz
          zrobił z ogrodem — „Ogród ożywiony!” (cel ziemi), „Bukiet zebrany!” (kolory), „Grządka uprzątnięta!” (Pusta grządka).
@@ -296,7 +296,7 @@
         rnd ? BG.button({ elementId: 'element.game.fail.other-garden', variant: 'secondary', label: S.other_garden, interactionId: 'interaction.game.fail.other-garden', action: 'tap', expected: 'karta celu następnego ogrodu z listy gracza; ten ogród wraca dopiero po końcu listy', onClick: o.onOther }) : null,
         BG.button({ elementId: p + '.home', variant: 'secondary', label: S.to_home, interactionId: ip + '.home', action: 'tap', expected: rnd ? 'navigate screen.home (home.random-progress)' : 'navigate screen.home (home.levels-progress): „Graj · Poziom n” wraca do tego poziomu', onClick: o.onHome })].filter(Boolean);
     }
-    var title = win ? (rnd ? sub : BG.fmt(S.win_title, { n: o.level })) : (o.progress.ratio >= 0.5 ? S.fail_almost : S.fail_title);
+    var title = win ? (rnd ? sub : S.win_title) : (o.progress.ratio >= 0.5 ? S.fail_almost : S.fail_title);
     return BG.panel({ componentId: 'component.level-result', elementId: p, variant: win ? 'win' : (o.progress.ratio >= 0.5 ? 'almost' : 'fail'), cls: 'bg-result bg-over', row: o.row, title: title, titleCls: 'bg-result-title', describedBy: win ? null : p + '.missing', body: body, actions: actions });
   };
 
@@ -334,7 +334,7 @@
      o: { S, world, GM, gardenIndex, progress: { current }, gardenerAt, elementId } */
   BG.DONE_TICK = DONE_TICK;
   BG.levelMapView = function (o) {
-    var S = o.S, land = o.world.lands[0], g = land.gardens[o.gardenIndex], gm = o.GM[g.id], W = 1376, H = 768;
+    var S = o.S, land = o.world.lands[0], g = land.gardens[o.gardenIndex], nookName = function (k) { return BG.placeName(S, g, k + 1); }, gm = o.GM[g.id], W = 1376, H = 768;
     var soon = o.gardenIndex >= (o.progress.max || 10) / 5, base = o.gardenIndex * 5; /* r10: levels.max = 20 — ogrody 3 i 4 mają poziomy */
     var cam = h('div', { 'class': 'bg-lmap-cam', 'data-soon': soon ? 'true' : null, style: { width: W + 'px', height: H + 'px', backgroundImage: 'url(' + g.img + ')' } });
     var blur = h('div', { 'class': 'bg-lmap-blur', 'aria-hidden': 'true', style: { backgroundImage: 'url(' + g.img + ')' } });
@@ -347,14 +347,14 @@
       var n = base + k + 1, at = e.at, kind = soon ? 'soon' : n < o.progress.current ? 'done' : n === o.progress.current ? 'current' : 'future';
       if (o.progress.current > (o.progress.max || 10) && !soon) kind = 'done';
       if (kind === 'done') {
-        var deco = h('span', { 'class': 'bg-lplace', 'data-variant': 'done', 'data-element-id': 'element.journey.done-' + n, role: 'img', 'aria-label': BG.fmt(S.pin_done_sr, { n: n }),
+        var deco = h('span', { 'class': 'bg-lplace', 'data-variant': 'done', 'data-element-id': 'element.journey.done-' + n, role: 'img', 'aria-label': BG.fmt(S.pin_done_sr, { name: nookName(k) }),
           style: { left: at[0] + 'px', top: at[1] + 'px' } }, h('span', { 'class': 'bg-lplace-f', html: BG.goldFlowerSVG() }), h('span', { 'class': 'bg-lplace-tick', html: DONE_TICK }));
         cam.append(deco); pins.push(deco);
       } else if (kind === 'future' || kind === 'soon') {
         (e.fog || []).forEach(function (b) { cam.append(BG.fog(b, 'place')); });
       }
       /* r9.9.19 (Tomasz 2026-12-17 „ogrodnik nachodzi na drzwi”): ogrodnik stoi stopami w punkcie `stand` miejsca (garden-<id>.json; ogrody etapu 1 dobrane na zrzutach: trawa albo ścieżka obok rysunku, nad dolnym murem i przyciskiem „Graj”), a bez `stand` w postoju `stop` ze scen podróży; nie na rysunku miejsca. */
-      if (n === (o.gardenerAt == null ? o.progress.current : o.gardenerAt) && !soon) { var st = e.stand || e.stop || at; var gd = h('span', { 'class': 'bg-lmap-gardener', 'data-element-id': 'element.journey.gardener', role: 'img', 'aria-label': BG.fmt(S.pin_current_sr, { n: n }), style: { left: st[0] + 'px', top: st[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
+      if (n === (o.gardenerAt == null ? o.progress.current : o.gardenerAt) && !soon) { var st = e.stand || e.stop || at; var gd = h('span', { 'class': 'bg-lmap-gardener', 'data-element-id': 'element.journey.gardener', role: 'img', 'aria-label': BG.fmt(S.pin_current_sr, { name: nookName(k) }), style: { left: st[0] + 'px', top: st[1] + 'px' } }, BG.gardener({ frame: 2, label: false })); cam.append(gd); }
       if (soon && k === 0) cam.append(h('span', { 'class': 'bg-lpin-soon', 'data-element-id': 'element.journey.soon', style: { left: at[0] + 'px', top: at[1] + 'px' } }, S.soon));
     });
     return {

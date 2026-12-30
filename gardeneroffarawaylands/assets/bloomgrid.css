@@ -1977,3 +1977,19 @@ html:root .bg-land .bg-save-wrap.is-band .bg-alert.is-line{height:30px}
 /* r40: obwódka jasnych napisów z 16 cieni zamiast -webkit-text-stroke, który przy ostrych rogach liter (z, k, w) robi kolce. --o to grubość, --st kolor, --sh cień pod spodem. */
 html:root :is(.bg-btn,.bg-menu-btn)[data-variant=primary],html:root .bg-menu-btn[data-variant=primary] :is(.bg-menu-btn-label,.bg-menu-btn-meta){text-shadow:calc(var(--o)*1) calc(var(--o)*0) 0 var(--st),calc(var(--o)*0.924) calc(var(--o)*0.383) 0 var(--st),calc(var(--o)*0.707) calc(var(--o)*0.707) 0 var(--st),calc(var(--o)*0.383) calc(var(--o)*0.924) 0 var(--st),calc(var(--o)*0) calc(var(--o)*1) 0 var(--st),calc(var(--o)*-0.383) calc(var(--o)*0.924) 0 var(--st),calc(var(--o)*-0.707) calc(var(--o)*0.707) 0 var(--st),calc(var(--o)*-0.924) calc(var(--o)*0.383) 0 var(--st),calc(var(--o)*-1) calc(var(--o)*0) 0 var(--st),calc(var(--o)*-0.924) calc(var(--o)*-0.383) 0 var(--st),calc(var(--o)*-0.707) calc(var(--o)*-0.707) 0 var(--st),calc(var(--o)*-0.383) calc(var(--o)*-0.924) 0 var(--st),calc(var(--o)*-0) calc(var(--o)*-1) 0 var(--st),calc(var(--o)*0.383) calc(var(--o)*-0.924) 0 var(--st),calc(var(--o)*0.707) calc(var(--o)*-0.707) 0 var(--st),calc(var(--o)*0.924) calc(var(--o)*-0.383) 0 var(--st),var(--sh)}
 html:root .bg-menu-btn[data-variant=primary] .bg-menu-btn-ic{text-shadow:none}
+
+/* r42 (Tomasz 2026-12-30): nazwy z terminem (kraina, ogród, zakątek). Nazwa zakątka na „Graj” i nazwa ogrodu nad mapą łamią się na dwa wiersze, bez wielokropka. */
+html:root .bg-home-actions [data-element-id="element.home.play"] .bg-menu-btn-meta{white-space:normal;text-wrap:balance;line-height:1.15}
+html:root .bg-lmap-title b{white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance;line-height:1.1}
+.bg-phone .bg-lmap-title b{font-size:18px}
+html:root .bg-lmap-title span{line-height:1.2;text-wrap:balance}
+@media (max-width:374px){.bg-phone .bg-lmap-title b{font-size:15px}.bg-lmap-title span{font-size:12px;letter-spacing:-.2px}.bg-lmap-head>.bg-lmap-title{padding-inline:8px}}
+html:root .bg-surface[data-layout=landscape] .bg-home-actions [data-element-id="element.home.play"] .bg-menu-btn-label{line-height:1}
+html:root .bg-surface[data-layout=landscape] .bg-home-actions [data-element-id="element.home.play"]{padding-top:8px}
+html:root .bg-surface[data-layout=landscape] .bg-home-actions [data-element-id="element.home.play"] .bg-menu-btn-meta{font-size:12.5px;line-height:1.05}
+@media (max-width:374px){.bg-gate-name{max-width:calc(100% - 128px);padding:8px 10px;font-size:16.5px}}
+/* r42 (Q-U72): telefon — karta ruchu zachodzi na nazwę zakątka i licznik celu, więc oba znikają na czas karty, zamiast wystawać spod niej (R-2.14). */
+.bg-phone:has(.bg-mcard) :is(.bg-level,.bg-goal){visibility:hidden}
+/* r42 (Q-U73): 320 px — tabliczka mapy co najmniej 4 px od górnej krawędzi; tekst „Graj” z nazwą w dwóch wierszach na środku przycisku. */
+@media (max-width:374px) and (orientation:portrait){.bg-lmap-head>.bg-lmap-title{margin-top:4px;padding-block:4px 5px}}
+@media (orientation:portrait){html:root :is(.is-tight.bg-home-actions,.is-low .bg-home-actions,.is-narrow .bg-home-actions) .bg-menu-btn[data-element-id="element.home.play"]{padding-top:7px;padding-bottom:8px}}

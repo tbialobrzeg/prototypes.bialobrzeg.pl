@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Kwietna ściana” — ogród 2 krainy Wiosenna Łąka (5 poziomów, szkic ogrod.html?garden=blossom-wall). Obraz: assets/lands/garden-blossom-wall.webp (2752×1536, z assets/generated/garden-blossom-wall-v2.png, pochodzenie w .json, prompt assets/prompts/garden-blossom-wall-v2.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniane drzwi w murze z różami na dole (entrance — start ogrodnika w progu), wyjście: kuta furta w murze u góry (exit). Drogi: droga główna od drzwi do środka, schodami z tulipanami na górny taras i dalej do furty; dwie krótkie odnogi bez wyjścia (decyzja Lidera: dojścia do miejsc 2 i 4) — przy wejściu w prawo do łuku z glicynią, od środka w prawo do drzwi z groszkiem. Schody (miejsce 3) leżą na drodze głównej — mapa przyjęta z tym odstępstwem; przed odsłonięciem schodów żadna trasa ich nie używa. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie jak Łąka v3); branch — punkt drogi, z którego ogrodnik schodzi na trawę (przy postoju na drodze to sam postój); fog — elipsy mgły ciasno nad samym miejscem. occluders: fragmenty mapy rysowane nad ogrodnikiem (poly), opcjonalnie tylko gdy stopy są wyżej niż feetAbove (łuk drzwi wejścia). walk / exitWalk: trasy przejść z bloom (zakresy długości z kwiatami: tylko odcinki przechodzone pierwszy raz); exitThrough: kroki przez furtę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/kwietna/graph.json, plan.cjs; nakładka kwietna/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 2 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Kwietna ściana",
+ "name": "Ogród Pnących Kwiatów",
  "size": [1376, 768],
  "entrance": [692, 740],
  "exit": [706, 60],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Stary mur z pnącymi różami",
+   "name": "Zakątek starego muru z pnącymi różami",
    "at": [195, 478],
    "stop": [345.0, 545.0],
    "branch": [547.8, 467.0],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Kaskada glicynii nad bramą",
+   "name": "Zakątek glicynii nad bramą",
    "at": [1088, 470],
    "stop": [1000.0, 596.0],
    "branch": [724.9, 546.4],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Schody z donicami tulipanów",
+   "name": "Zakątek schodów z donicami tulipanów",
    "at": [460, 390],
    "stop": [542.5, 460],
    "branch": [542.5, 460],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Furtka w pachnącym groszku",
+   "name": "Zakątek furtki w pachnącym groszku",
    "at": [1058, 215],
    "stop": [1029, 326],
    "branch": [1029, 326],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Ławka pod różową magnolią",
+   "name": "Zakątek ławki pod różową magnolią",
    "at": [290, 140],
    "stop": [418, 268],
    "branch": [418, 268],

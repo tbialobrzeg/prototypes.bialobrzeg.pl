@@ -16,9 +16,9 @@
 
 ## r26 „Ogród z nazwą” (2026-12-28)
 
-- **Etykieta próby** (`component.level-label`): „Ogród n: nazwa miejsca”, jeden wiersz, w tym samym miejscu i z tą samą wysokością. Okno węższe niż 375 px: czcionka maleje, najmniej do 11,5 px, bez wielokropka. Układ szeroki: jeden wiersz, a gdy brakuje szerokości, złamanie po dwukropku. Wzmianki niżej o „Poziom n · ogród” są historyczne.
+- **Etykieta próby** (`component.level-label`): nazwa zakątka, jeden wiersz, w tym samym miejscu i z tą samą wysokością. Okno węższe niż 375 px: czcionka maleje, najmniej do 11,5 px, bez wielokropka. Układ szeroki: jeden wiersz, a gdy brakuje szerokości, dwa wiersze. Wzmianki niżej o „Poziom n · ogród” są historyczne.
 - **Kwiat Konewki** (`component.combo-badge`), układ szeroki: pas nad planszą 112 px; w każdym z trzech etapów kwiat kończy się co najmniej 8 px pod licznikiem celu.
-- **Scena, telefon:** mały napis „Ogród n” co najmniej 12 px.
+- **Scena, telefon:** nazwa zakątka 22 px, najwyżej dwa równe wiersze.
 
 ## r24 „Ślimak w drodze” (2026-12-27)
 
@@ -511,7 +511,7 @@ Obowiązuje sekcja „r17 „Strona główna i objaśnienie gry””. Dawny uk�
 - Rama planszy: `assets/img/board-frame.webp` jako border-image o szerokości rama + wysunięcie: telefony 6 + 8 px, mac-wide 8 + 10 px. Wysunięcie (border-image-outset) nie zmienia układu; na telefonach mieści się w bocznym marginesie 16 px.
 - Wyzwanie dnia (Q108): nazwa trybu na śliwkowej wstędze (`assets/img/daily-ribbon.webp`, pseudo-element wystający 5 px w górę, 16 px w dół i w bok 22 px na mac-wide, 11 px na telefonach); na ramie planszy złota listwa 2 px (−3…−1 px od krawędzi planszy) i złote słońca w narożnikach (22 px telefony, 30 px mac-wide, środek w narożniku ramy); dialog i panel końca na karcie `daily-card.webp`. Układ bez zmian.
 - r4: rama planszy, ramy kart, pigułki przycisków i plakietka serii są rozciągane (`border-image-repeat: stretch`). W r3 `round` na ramach z fakturą zostawiał widoczne złącza powtórzeń na środku boków. Slot trójki, przycisk wyjścia, moneta „×2” i wstęga wyzwania to pojedyncze obrazy rozciągnięte na cały element (bez 9-slice).
-- Od r41 każdy napis i licznik na tle sceny stoi na `component.plaque` (to samo tło, ramka i cień na każdym targecie). Tabliczka z nazwą krainy w podróży ślimakiem ma najwyżej szerokość okna minus 128 px, więc nie wchodzi pod przycisk domu; dłuższa nazwa łamie się na dwa wiersze. Nazwa krainy na mapie zmniejsza czcionkę, aż zmieści się w jednym wierszu.
+- Od r41 każdy napis i licznik na tle sceny stoi na `component.plaque` (to samo tło, ramka i cień na każdym targecie). Tabliczka z nazwą krainy w podróży ślimakiem ma najwyżej szerokość okna minus 128 px, więc nie wchodzi pod przycisk domu; dłuższa nazwa łamie się na dwa wiersze, do 374 px szerokości okna napis ma 16,5 px. Nad mapą nazwa ogrodu ma najwyżej dwa wiersze; nazwa krainy pod nią zmniejsza czcionkę do 12 px, a na 320 px może zejść do drugiego wiersza (r42).
 - Tekst na tle sceny (rekord, wynik, punkty ruchu, znak z hasłem) leży na tabliczce rysowanej pseudo-elementem wystającym 4 px w pionie i 12 px w poziomie (znak: 10 / 14 px); nie zmienia rozmiaru elementów. Na mac-wide wynik zajmuje kolumnę 380 px, więc tabliczka leży tylko pod cyframi i etykietą.
 
 ## Tła na targetach

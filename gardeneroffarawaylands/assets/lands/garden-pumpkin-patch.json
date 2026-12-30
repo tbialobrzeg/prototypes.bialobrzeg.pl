@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Dyniowe pole” — ogród 2 krainy Złoty Sad (5 poziomów, szkic ogrod.html?garden=pumpkin-patch). Obraz: assets/lands/garden-pumpkin-patch.webp (2752×1536, z assets/generated/garden-pumpkin-patch.png, pochodzenie w .json, prompt assets/prompts/garden-pumpkin-patch.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: przerwa w płocie przy drewnianej bramce na dole (entrance — start ogrodnika w progu), wyjście: przerwa w płocie u góry między polem kukurydzy a bramką (exit). Droga: jedna, w kształcie S wokół wysepki z dyniami i bel słomy; krótka odnoga bez wyjścia do schodków dyni-domku (dojście do miejsca 5). Kolejność miejsc 1–4 wybrana z 24 permutacji (dynia-domek stale 5.): najkrótsza suma tras i najmniej marszów 7 s (autumn/perm.cjs, pumpkin-patch/perm/wyniki.json). maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie jak Łąka v3); branch — punkt drogi, z którego ogrodnik schodzi na trawę (przy postoju na drodze to sam postój); fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę wyjścia. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/autumn/pumpkin-patch/graph.json, plan.cjs; nakładka trasy.png w tym katalogu. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; mapa poziomów używa `stop`, a w miejscu 5 `stand` (ogrodnik nie zasłania miejsca).",
- "name": "Dyniowe pole",
+ "name": "Ogród Dyniowy",
  "size": [1376, 768],
  "entrance": [650, 765],
  "exit": [682, 50],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Taczka pełna dyń i kabaczków",
+   "name": "Zakątek taczki pełnej dyń",
    "at": [215, 530],
    "stop": [365.5, 456],
    "branch": [365.5, 456],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Płotek z pnącymi tykwami",
+   "name": "Zakątek płotka z pnącymi tykwami",
    "at": [430, 290],
    "stop": [436.5, 380],
    "branch": [436.5, 380],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Grządka dyń wśród liści",
+   "name": "Zakątek dyń wśród liści",
    "at": [1160, 505],
    "stop": [1038.6, 419.4],
    "branch": [1038.6, 419.4],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Snopki kukurydzy i chryzantemy",
+   "name": "Zakątek kukurydzy i chryzantem",
    "at": [830, 318],
    "stop": [928.5, 241.5],
    "branch": [928.5, 241.5],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Złota dynia-domek",
+   "name": "Zakątek domku ze złotej dyni",
    "at": [1152, 145],
    "stop": [1092, 266.5], "stand": [1022, 285],
    "branch": [1092, 266.5],

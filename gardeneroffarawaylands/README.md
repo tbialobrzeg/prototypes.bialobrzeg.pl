@@ -1,4 +1,6 @@
-# Ogrodnik Dalekich Krain — paczka prototypu `r41`
+# Ogrodnik Dalekich Krain — paczka prototypu `r42`
+
+Rewizja r42 „Kraina, ogród i zakątek” na bazie r41 (Tomasz 2026-12-30): każda nazwa krainy, ogrodu i zakątka zawiera swój termin, a numer jest tylko na „Graj”.
 
 Rewizja r41 „Jedna tabliczka” na bazie r40 (Tomasz 2026-12-30): wspólna tabliczka pod wszystkimi napisami na tle i nazwy ogrodów w scenach podróży.
 Rewizja r40 „Quicksand” na bazie r39 (Tomasz 2026-12-30): krój Quicksand z plików paczki we wszystkich napisach i obwódka jasnych napisów bez kolców.
@@ -134,7 +136,7 @@ Rewizja r8.4 „Konewka: brak ruchu z Konewkami” na bazie r8.3 (Q469, Q470 B, 
 
 Rewizja r8 „Podróż przez krainy” na bazie r7.4 i zaakceptowanych szkiców (Q418–Q436): jedna spójna gra do przeklikania od ekranu startowego.
 - Ekran startowy z mapą podróży (4 krainy × 4 ogrody × 5 poziomów) zamiast obrazka; mapa, „Kontynuuj”, „Nowa gra” i „Zagraj ponownie” prowadzą przez wejście do poziomu (końcówka sceny ogrodu).
-- Gra klasyczna: tło z mapy bieżącego ogrodu z mgłą nad nieodkrytymi miejscami, „Ogród n: nazwa”, kafle krainy; po karcie „Nowy poziom” cała scena przejścia (krok ogrodu, koniec ogrodu, zmiana krainy), potem gra wraca z nowym tłem. Krąg motywów r6–r7.4 usunięty.
+- Gra klasyczna: tło z mapy bieżącego ogrodu z mgłą nad nieodkrytymi miejscami, nazwa zakątka, kafle krainy; po karcie „Nowy poziom” cała scena przejścia (krok ogrodu, koniec ogrodu, zmiana krainy), potem gra wraca z nowym tłem. Krąg motywów r6–r7.4 usunięty.
 - Konewka w pigułce Podlewania zamiast +480 (karta 9, samouczek, podlewanie pól po jednym), trójka uzupełniana od razu, pauza w grze klasycznej i wyzwaniu dnia.
 - Jeden element = jeden komponent: wspólne okno (`component.panel`), jedna konewka, jedna mgła, jeden ogrodnik; mapa użycia w katalogu (`#reuse`).
 - 74 stany (23 nowe), 8 targetów; katalog 35 sekcji. Bez wywołań generatora. Szczegóły: `changelog.md` (r8), `responsive-spec.md` (sekcja r8). Sceny podróży do przeglądu: `podroz.html` i `ogrod.html?garden=<id>`.
@@ -157,7 +159,7 @@ Rewizja r7.1 na bazie r7 (commit 33b1276; Q237, Q219): zmienia tylko krąg motyw
 
 Rewizja r7 na bazie zaakceptowanej r6 (commit c57f4bf; brief r7, Q232–Q234). Zmiany:
 - Dwa przełączniki obok siebie, „Muzyka” (nuta) i „Efekty” (głośnik), na ekranie startowym i w nagłówku gry.
-- Na telefonach etykieta poziomu i wstęga wyzwania stoją w wierszu 24 px pod nagłówkiem, w jednej linii „Ogród n: nazwa”.
+- Na telefonach etykieta poziomu i wstęga wyzwania stoją w wierszu 24 px pod nagłówkiem, w jednej linii.
 - Drabina czterech pochwał: „Świetnie!”, „Wspaniale!”, „Cudownie!”, „Rajski ogród!” (z rozbłyskiem płatków).
 - „Kolorowa rabata!” za linię jednego koloru (+500).
 - „Podlewanie” z rośliną w pięciu stopniach i trzema kroplami zamiast plakietki „Seria ×c”, dopisek „podlewanie +N”.
@@ -250,6 +252,12 @@ Ekran startowy ma własny obraz (`component.home-picture`, r17). Próba ma mapę
 - Komunikaty narzędzia mają `data-prototype-tool` i nie występują w `mode=capture`.
 
 ## Raport kontroli
+
+### r42
+
+- Po 305 stanów na 320×568, 852×393 i 1440×900: żaden napis nie wychodzi poza swoje pole ani poza okno, nigdzie nie ma „Ogród n”, „Losowy ogród” ani „Poziom”. Bez błędów strony i brakujących plików.
+- Najdłuższe nazwy pl i en podstawione na stronie głównej, mapie, planszy, karcie celu, wygranej, oknie „Zacznij od nowa” i w podróży na 320×568, 393×852, 852×393 i 1440×900: pełne, najwyżej dwa wiersze. Zrzuty obejrzane.
+- Sekcja `component.level-label` katalogu obejrzana.
 
 ### r41
 

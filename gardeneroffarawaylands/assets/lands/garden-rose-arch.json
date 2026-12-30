@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Różana brama” — ogród 1 krainy Letni Różany Ogród (5 poziomów, ogrod.html?garden=rose-arch). Obraz: assets/lands/garden-rose-arch.webp (2752×1536, z assets/generated/garden-rose-arch-v2.png, pochodzenie w .json, prompt assets/prompts/garden-rose-arch.txt, druga generacja), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: biała furtka w płotku na dole (entrance — start ogrodnika w progu), wyjście: biała furtka w żywopłocie u góry (exit). Jedna droga w kształcie S bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie); branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (tylko odcinki przechodzone pierwszy raz); exitThrough: kroki przez furtkę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/summer/rose-arch/graph.json, plan.cjs; nakładka summer/rose-arch/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 2, 4, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Różana brama",
+ "name": "Ogród Różany",
  "size": [1376, 768],
  "entrance": [688, 745],
  "exit": [690, 60],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Rabata szkarłatnych róż",
+   "name": "Zakątek szkarłatnych róż",
    "at": [278, 505],
    "stop": [496.0, 545.0],
    "branch": [740.9, 606.9],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Biały łuk różany",
+   "name": "Zakątek białego łuku z różami",
    "at": [1160, 482],
    "stop": [1025.0, 470.0],
    "branch": [892, 457],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Krąg róż piennych w donicach",
+   "name": "Zakątek róż piennych w donicach",
    "at": [595, 385],
    "stop": [749.5, 358.5],
    "branch": [749.5, 358.5],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Huśtawka ogrodowa wśród róż",
+   "name": "Zakątek huśtawki wśród róż",
    "at": [1112, 212],
    "stop": [922.0, 300.0],
    "branch": [859.4, 397.9],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Biała altana oplecona różami",
+   "name": "Zakątek białej altany oplecionej różami",
    "at": [250, 185],
    "stop": [429.0, 238.0],
    "branch": [574, 275],

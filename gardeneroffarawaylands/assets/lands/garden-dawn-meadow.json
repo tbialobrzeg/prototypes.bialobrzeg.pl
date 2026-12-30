@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Łąka o świcie” — ogród 1 krainy Wiosenna Łąka (Q433–Q436: ogród ma 5 poziomów i własną mapę z 5 miejscami do odsłonięcia; szkic ogrod.html). Obraz: assets/lands/garden-dawn-meadow.webp (2752×1536, z assets/generated/garden-dawn-meadow-v3.png, pochodzenie w .json, prompt assets/prompts/garden-dawn-meadow-v3.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Układ v3: furtka wejścia na dole (entrance — start ogrodnika tuż za furtką), łuk z róż na górze (exit), jedna droga od bramy do bramy bez pętli i rozgałęzień, 5 miejsc obok drogi, od bliskiego do dalekiego. maxStopDistance: reguła postoju (Tomasz, przeróbka 3) — ogrodnik staje najwyżej 80 px mapy 2K od krawędzi mgły odsłanianego miejsca; wymóg także dla przyszłych map ogrodów (w prompcie mapy każde miejsce przylega do ścieżki). elements: at — środek miejsca (poświata, kadr tła gry); stop — postój ogrodnika liczony względem samego miejsca (trasy v3): po stronie miejsca bliższej ścieżce (w wycinku ±25° od poziomu ze środka miejsca), 60 px mapy 2K za brzegiem jego mgły (stopDistance2K), nie bliżej niż 60 px 2K od mgły innych miejsc, z najkrótszym zejściem po trawie; branch — punkt ścieżki najbliższy postojowi (tu ogrodnik schodzi na trawę i tu wraca przy następnym poziomie); fog — elipsy mgły [x, y, rx, ry] zaciśnięte do samego miejsca (przeróbka 3: studnia z powojem, pole maków bez skrawka przy studni, płatki wiśni bez zapasu w stronę studni), bez dużego zapasu w stronę innych miejsc. path i exitPath: gęste punkty środka piaszczystej ścieżki (co ok. 18 px) z koloru piasku na obrazie 2K (tmp/tasks/BLG-22/work/r73/path/trace-meadow3.cjs); path dzieli drogę w dawnych postojach co równy łuk (przeróbka 2), exitPath to dalszy kawałek drogi od wiśni do łuku wyjścia. walk: trasy przejść poziomów (k-1 → k), najkrótsze i rozsądne (trasy v2, Tomasz): z postoju najkrótszym odcinkiem po trawie na ścieżkę, ścieżką (także wstecz, np. ze studni przy wiśni do pasieki) do punktu najbliższego kolejnego postoju i prosto po trawie do niego; po trawie wprost tylko, gdy kolejny postój jest bliżej niż ścieżka i odcinek nie przecina żadnego miejsca; trasa nie wchodzi w mgłę nieodkrytych miejsc. bloom: zakresy długości wzdłuż łamanej trasy (px pola), na których ogrodnik idzie pierwszy raz i rozkwitają kwiaty; powrót tą samą linią i powtórny przemarsz bez kwiatów. exitWalk: od postoju przy wiśni przez ścieżkę do łuku wyjścia (zakończenie ogrodu). branch: punkt ścieżki najbliższy postojowi (zejście na trawę). Trasy liczy tmp/tasks/BLG-22/work/r73/stops/plan3.cjs, nakładka stops/trasy-v3.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 3, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Łąka o świcie",
+ "name": "Ogród Porannej Rosy",
  "size": [1376, 768],
  "entrance": [692.5, 710],
  "exit": [688, 100],
@@ -13,7 +13,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Pole maków w porannej rosie",
+   "name": "Zakątek maków w porannej rosie",
    "at": [310, 535],
    "stop": [564.0, 612.0],
    "branch": [716, 624],
@@ -22,7 +22,7 @@
   },
   {
    "n": 2,
-   "name": "Pagórek dzwonków i stokrotek",
+   "name": "Zakątek dzwonków i stokrotek",
    "at": [1115, 540],
    "stop": [919.5, 463.9],
    "branch": [919.5, 463.9],
@@ -31,7 +31,7 @@
   },
   {
    "n": 3,
-   "name": "Stara studnia oplątana powojem",
+   "name": "Zakątek starej studni oplątanej powojem",
    "at": [515, 385],
    "stop": [620.0, 336.0],
    "branch": [685.6, 281.4],
@@ -40,7 +40,7 @@
   },
   {
    "n": 4,
-   "name": "Pasieka wśród kwitnącego wrzosu",
+   "name": "Zakątek pasieki w kwitnącym wrzosie",
    "at": [990, 235],
    "stop": [832.4, 332.7],
    "branch": [832.4, 332.7],
@@ -49,7 +49,7 @@
   },
   {
    "n": 5,
-   "name": "Dzika wiśnia w pełnym rozkwicie",
+   "name": "Zakątek kwitnącej dzikiej wiśni",
    "at": [330, 150],
    "stop": [534.0, 183.0],
    "branch": [627.0, 210.0],

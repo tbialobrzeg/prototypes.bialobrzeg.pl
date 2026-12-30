@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Fontanna hortensji” — ogród 3 krainy Letni Różany Ogród (5 poziomów, ogrod.html?garden=hydrangea-fountain). Obraz: assets/lands/garden-hydrangea-fountain.webp (2752×1536, z assets/generated/garden-hydrangea-fountain.png, pochodzenie w .json, prompt assets/prompts/garden-hydrangea-fountain.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: kuta furtka w murku na dole (entrance — start ogrodnika w progu), wyjście: kuta furta w murze w prawym górnym rogu (exit). Drogi: droga główna od furtki do rozwidlenia i dalej pod furtę wyjścia; odnoga bez wyjścia od rozwidlenia w lewo do wielkiej fontanny (dojście do miejsc 3 i 5). maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie); branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (tylko odcinki przechodzone pierwszy raz); exitThrough: kroki przez furtę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/summer/hydrangea-fountain/graph.json, plan.cjs; nakładka summer/hydrangea-fountain/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Fontanna hortensji",
+ "name": "Ogród Hortensji",
  "size": [1376, 768],
  "entrance": [690, 745],
  "exit": [1200, 180],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Błękitne hortensje przy murku",
+   "name": "Zakątek błękitnych hortensji przy murku",
    "at": [300, 520],
    "stop": [453.0, 543.0],
    "branch": [705.7, 588.2],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Kamienny wodotrysk w ścianie",
+   "name": "Zakątek kamiennego wodotrysku",
    "at": [1180, 465],
    "stop": [1013.5, 351],
    "branch": [1013.5, 351],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Oczko z liliami tygrysimi",
+   "name": "Zakątek oczka wodnego z liliami tygrysimi",
    "at": [532, 400],
    "stop": [533, 279],
    "branch": [533, 279],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Ławka pod pergolą hortensji",
+   "name": "Zakątek ławki pod pergolą hortensji",
    "at": [905, 178],
    "stop": [841.5, 335],
    "branch": [841.5, 335],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Wielka fontanna z tęczą",
+   "name": "Zakątek wielkiej fontanny z tęczą",
    "at": [320, 190],
    "stop": [463.5, 280],
    "branch": [463.5, 280],

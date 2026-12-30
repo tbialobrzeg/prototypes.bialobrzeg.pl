@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Szklarnia o zmroku” — ogród 4 krainy Wiosenna Łąka (5 poziomów, ogrod.html?garden=dusk-greenhouse). Obraz: assets/lands/garden-dusk-greenhouse.webp (2752×1536, z assets/generated/garden-dusk-greenhouse.png, pochodzenie w .json, prompt assets/prompts/garden-dusk-greenhouse.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: kuta brama w żywopłocie na dole (entrance — start ogrodnika w progu), wyjście: kuta brama z latarniami u góry (exit). Droga z kamienia bez odnóg: od bramy w prawo, w górę obok kloszy i inspektu, przed drzwiami szklarni, w lewo nad inspektem, łukiem pod poidełkiem i w górę do bramy. Kolejność miejsc (decyzja Lidera po BLG-22 etap 2): szklarnia z orchideami ostatnia, miejsca 1–4 w kolejności o najkrótszej łącznej trasie i najmniejszej liczbie marszów 7 s spośród 24 permutacji (spring/dusk-greenhouse/perm.py): klosze, inspekt, stół, poidełko. Wyjście z ostatniego ogrodu krainy przechodzi przez cały ogród (brama u góry po lewej, szklarnia po prawej). maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój; branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/spring/dusk-greenhouse/graph.json, plan.cjs; nakładka spring/dusk-greenhouse/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; mapa poziomów używa `stop`, a w miejscu 5 `stand` (ogrodnik nie zasłania miejsca).",
- "name": "Szklarnia o zmroku",
+ "name": "Ogród o Zmierzchu",
  "size": [1376, 768],
  "entrance": [692, 745],
  "exit": [441, 140],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Klosze z rozsadą i świecami",
+   "name": "Zakątek tulipanów pod szklanymi kloszami",
    "at": [1110, 600],
    "stop": [1090, 515],
    "branch": [1090, 515],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Inspekt nocnych lewkonii",
+   "name": "Zakątek nocnych lewkonii",
    "at": [900, 430],
    "stop": [872, 315.5],
    "branch": [872, 315.5],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Stół ogrodnika z latarnią",
+   "name": "Zakątek stołu ogrodnika z latarnią",
    "at": [240, 585],
    "stop": [400, 450],
    "branch": [400, 450],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Poidełko ze świecami",
+   "name": "Zakątek poidełka ze świecami",
    "at": [465, 312],
    "stop": [582.5, 427.5],
    "branch": [582.5, 427.5],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Szklarnia pełna orchidei",
+   "name": "Zakątek szklarni pełnej orchidei",
    "at": [1090, 160],
    "stop": [977.5, 323.5], "stand": [1085, 415],
    "branch": [977.5, 323.5],

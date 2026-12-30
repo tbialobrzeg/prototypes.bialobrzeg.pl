@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Klonowy zagajnik” — ogród 4 krainy Złoty Sad (5 poziomów, szkic ogrod.html?garden=maple-grove). Obraz: assets/lands/garden-maple-grove.webp (2752×1536, z assets/generated/garden-maple-grove.png, pochodzenie w .json, prompt assets/prompts/garden-maple-grove.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniana furtka w omszałym murku na dole (entrance — start ogrodnika w progu), wyjście: furtka między kamiennymi słupkami u góry (exit). Droga: jedna, w kształcie S, bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie jak Łąka v3); branch — punkt drogi, z którego ogrodnik schodzi na trawę (przy postoju na drodze to sam postój); fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę wyjścia. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/autumn/maple-grove/graph.json, plan.cjs; nakładka trasy.png w tym katalogu. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 2, 4 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Klonowy zagajnik",
+ "name": "Ogród Klonowy",
  "size": [1376, 768],
  "entrance": [685, 765],
  "exit": [685, 105],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Krąg muchomorów na mchu",
+   "name": "Zakątek kręgu muchomorów na mchu",
    "at": [1082, 535],
    "stop": [879.5, 488],
    "branch": [879.5, 488],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Pień ze spiżarnią orzechów",
+   "name": "Zakątek pnia ze spiżarnią orzechów",
    "at": [230, 505],
    "stop": [402.0, 418.0],
    "branch": [603.1, 277.3],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Strumyk z kaskadą złotych liści",
+   "name": "Zakątek strumyka ze złotymi liśćmi",
    "at": [1000, 345],
    "stop": [761.0, 354.1],
    "branch": [761.0, 354.1],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Latarnia wśród paproci",
+   "name": "Zakątek latarni wśród paproci",
    "at": [290, 280],
    "stop": [476.0, 262.0],
    "branch": [577.5, 243.5],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Płonący klon nad stawkiem",
+   "name": "Zakątek płomiennego klonu nad stawkiem",
    "at": [1150, 180],
    "stop": [876.2, 417.8],
    "branch": [876.2, 417.8],

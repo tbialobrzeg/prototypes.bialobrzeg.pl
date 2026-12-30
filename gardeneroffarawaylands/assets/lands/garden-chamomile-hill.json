@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Rumiankowe wzgórze” — ogród 4 krainy Letni Różany Ogród (5 poziomów, ogrod.html?garden=chamomile-hill). Obraz: assets/lands/garden-chamomile-hill.webp (2752×1536, z assets/generated/garden-chamomile-hill.png, pochodzenie w .json, prompt assets/prompts/garden-chamomile-hill.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniana furtka w płocie na dole (entrance — start ogrodnika w progu), wyjście: drewniana furtka w żywopłocie u góry (exit). Jedna droga w kształcie S bez odnóg; ścieżka od drzwi wiatraka nie łączy się z drogą, więc do wiatraka ogrodnik idzie po trawie. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie); branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (tylko odcinki przechodzone pierwszy raz); exitThrough: kroki przez furtkę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/summer/chamomile-hill/graph.json, plan.cjs; nakładka summer/chamomile-hill/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Rumiankowe wzgórze",
+ "name": "Ogród Rumiankowy",
  "size": [1376, 768],
  "entrance": [698, 745],
  "exit": [608, 98],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Rumianek i maki przy płocie",
+   "name": "Zakątek rumianku i maków przy płocie",
    "at": [1110, 550],
    "stop": [794, 547],
    "branch": [794, 547],
@@ -24,7 +24,7 @@
   },
   {
    "n": 2,
-   "name": "Skrzynie ziół z koszem rumianku",
+   "name": "Zakątek skrzyń z ziołami",
    "at": [288, 478],
    "stop": [470, 394.5],
    "branch": [470, 394.5],
@@ -33,7 +33,7 @@
   },
   {
    "n": 3,
-   "name": "Złote snopki pszenicy",
+   "name": "Zakątek złotych snopków pszenicy",
    "at": [868, 393],
    "stop": [741.5, 489],
    "branch": [741.5, 489],
@@ -42,7 +42,7 @@
   },
   {
    "n": 4,
-   "name": "Jagodnik z koszykiem malin",
+   "name": "Zakątek jagodnika z pełnym koszykiem",
    "at": [205, 268],
    "stop": [432, 315],
    "branch": [432, 315],
@@ -51,7 +51,7 @@
   },
   {
    "n": 5,
-   "name": "Biały wiatrak na szczycie wzgórza",
+   "name": "Zakątek białego wiatraka na wzgórzu",
    "at": [1112, 165],
    "stop": [953.0, 170.0],
    "branch": [670.3, 164.1],

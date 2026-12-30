@@ -1,5 +1,19 @@
 # Changelog
 
+## r42 „Kraina, ogród i zakątek” (2026-12-30)
+
+- Rewizja bazowa: `r41`. Rewizja docelowa: `r42`. Wejście: Tomasz 2026-12-30 „nazwy musz isc w parze z terminem czego dotycza”, „co do liczenia poziomow to tylko na stornie glownej w buttonie podajmy nazwe”, „tak, plan ok” na listę nazw i wygląd (BLG-285; Q-U71).
+- **Trzy terminy w każdej nazwie, pl i en:** 4 krainy, 16 ogrodów (mapa ze ścieżką), 80 zakątków (jedna plansza). Dotąd planszę nazywał „Ogród n”, a mapa nie miała nazwy rodzaju.
+- **Ekran startowy:** „Graj · n” albo „Kontynuuj · n”, pod spodem nazwa zakątka, w razie potrzeby w dwóch wierszach. Tylko tu jest numer. „Losowy zakątek”, „Ożywione zakątki: n”.
+- **Mapa:** nazwa ogrodu (najwyżej dwa wiersze, bez wielokropka), pod nią kraina zamiast „Ogrody a–b”; przycisk samo „Graj”.
+- **Plansza, karta celu, okno „Zacznij od nowa”:** sama nazwa zakątka. **Karta wygranej:** „Zakątek ożywiony!”.
+- **Sceny podróży:** nazwa zakątka bez „Ogród n”, na telefonie 22 px w dwóch równych wierszach; pod nią nazwa ogrodu bez „k z 5”. Dopisek „dalej brama wyjścia” zostaje.
+- **Pochwała** „Rajski ogród!” → „Rajski zakątek!”; po angielsku „Clear garden!” → „Clear nook!”.
+- **Karta ruchu:** na telefonie nazwa zakątka i licznik celu znikają na czas karty, bo karta zakrywała tylko ich część (Q-U72).
+- **320 px (Q-U73):** tabliczka mapy stoi 4 px od górnej krawędzi, a tekst „Graj” i „Kontynuuj” jest na środku przycisku.
+- Usunięte teksty, których nic nie pokazywało: `journey_garden`, `lmap_garden`, `locked`, `pin_locked_sr`, `saved_attempt_note`, `land_titles`.
+- ID, stany i nazwy plików bez zmian. `level` i `garden` w ID to nazwy historyczne: `level` oznacza zakątek.
+
 ## r41 „Jedna tabliczka” (2026-12-30)
 
 - Rewizja bazowa: `r40`. Rewizja docelowa: `r41`. Wejście: Tomasz 2026-12-30 „ja chce zeby bylo spojnie, potrzebujemy tyle roznych sposob w renderowania napisow na tle ?”, „podczas podrozy po krainie nazwa ogordu nie ma ramki a w ogordiz enazwy juz maja ramki”, „czemu ogrody w trybie debug nie maja nazw tlk numery”, „ok” na porównanie teraz i po zmianie (BLG-284).

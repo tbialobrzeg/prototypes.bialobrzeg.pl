@@ -295,12 +295,12 @@ if (board.gil && ids.indexOf(board.gil.at) >= 0) board.gil.up();
     }
     return { el: overlay, close: close, replay: run };
   };
-  /* o: { S, host, variant: 'start' (po pierwszym „Graj” albo „Losowy ogród”) | 'help' (z „?”), still, onClose } */
+  /* o: { S, host, variant: 'start' (po pierwszym „Graj” albo „Losowy zakątek”) | 'help' (z „?”), still, onClose } */
   BG.gameExplanation = function (o) {
     /* Fokus wchodzi na przycisk (Escape zamyka) i wraca tam, skąd otwarto. */
     var start = o.variant === 'start', from = document.activeElement;
     var demo = BG.ruleDemo({ explain: true, S: o.S, host: o.host, cell: o.cell, variant: o.variant, still: o.still, closeLabel: start ? o.S.explain_start : o.S.explain_back,
-      expected: start ? 'zamyka objaśnienie i prowadzi tam, dokąd prowadził stuknięty przycisk („Graj” albo „Losowy ogród”); objaśnienie samo więcej się nie pokaże' : 'zamyka objaśnienie; wraca ekran startowy', onClose: function () { if (from && from.isConnected) from.focus({ preventScroll: true }); if (o.onClose) o.onClose(); } });
+      expected: start ? 'zamyka objaśnienie i prowadzi tam, dokąd prowadził stuknięty przycisk („Graj” albo „Losowy zakątek”); objaśnienie samo więcej się nie pokaże' : 'zamyka objaśnienie; wraca ekran startowy', onClose: function () { if (from && from.isConnected) from.focus({ preventScroll: true }); if (o.onClose) o.onClose(); } });
     if (o.page) demo.el.showPage(o.page);
     if (!o.still) demo.el.querySelector('.bg-actions .bg-btn').focus({ preventScroll: true });
     return demo;

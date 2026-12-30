@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Jabłoniowy sad” — ogród 1 krainy Złoty Sad (5 poziomów, szkic ogrod.html?garden=apple-orchard). Obraz: assets/lands/garden-apple-orchard.webp (2752×1536, z assets/generated/garden-apple-orchard.png, pochodzenie w .json, prompt assets/prompts/garden-apple-orchard.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniana furtka w żywopłocie z jarzębiną na dole (entrance — start ogrodnika w progu), wyjście: łukowe drzwi w kamiennym murze u góry (exit). Droga: jedna, w kształcie S, bez odnóg. Miejsca 1, 2 i 5 leżą dalej od drogi niż 80 px 2K — postój po trawie (reguła Łąki v3); zejście do kosza (miejsce 1) prowadzi za lewym skrzydłem furtki, więc oba skrzydła są w occluders (rysowane nad ogrodnikiem, gdy stopy są wyżej niż próg furtki); mgła murku z gruszami ma małą elipsę nad jego prawym narożnikiem przy drodze, żeby postój 3 nie wypadł na murku. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie jak Łąka v3); branch — punkt drogi, z którego ogrodnik schodzi na trawę (przy postoju na drodze to sam postój); fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę wyjścia. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/autumn/apple-orchard/graph.json, plan.cjs; nakładka trasy.png w tym katalogu. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 2, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Jabłoniowy sad",
+ "name": "Ogród Jabłoniowy",
  "size": [1376, 768],
  "entrance": [693, 765],
  "exit": [700, 128],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Kosz czerwonych jabłek",
+   "name": "Zakątek kosza czerwonych jabłek",
    "at": [230, 500],
    "stop": [388.0, 572.0],
    "branch": [735, 627],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Drabina przy złotej jabłoni",
+   "name": "Zakątek drabiny przy złotej jabłoni",
    "at": [1225, 450],
    "stop": [1050.0, 426.0],
    "branch": [968, 440],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Grusze na ceglanym murku",
+   "name": "Zakątek gruszy na ceglanym murku",
    "at": [528, 390],
    "stop": [694.5, 313],
    "branch": [694.5, 313],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Piwniczka na jabłka w pagórku",
+   "name": "Zakątek piwniczki na jabłka",
    "at": [975, 270],
    "stop": [915.5, 371],
    "branch": [915.5, 371],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Prastara jabłoń z latarenkami",
+   "name": "Zakątek prastarej jabłoni z latarenkami",
    "at": [300, 130],
    "stop": [562.0, 176.0],
    "branch": [616.5, 204.8],

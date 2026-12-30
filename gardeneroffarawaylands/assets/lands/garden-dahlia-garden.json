@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Ogród dalii” — ogród 3 krainy Złoty Sad (5 poziomów, szkic ogrod.html?garden=dahlia-garden). Obraz: assets/lands/garden-dahlia-garden.webp (2752×1536, z assets/generated/garden-dahlia-garden.png, pochodzenie w .json, prompt assets/prompts/garden-dahlia-garden.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: wiklinowa furtka na dole (entrance — start ogrodnika w progu), wyjście: kuta brama w murze z winobluszczem u góry (exit). Droga: jedna, w kształcie S, bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po trawie jak Łąka v3); branch — punkt drogi, z którego ogrodnik schodzi na trawę (przy postoju na drodze to sam postój); fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę wyjścia. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/autumn/dahlia-garden/graph.json, plan.cjs; nakładka trasy.png w tym katalogu. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 2, 4, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Ogród dalii",
+ "name": "Ogród Dalii",
  "size": [1376, 768],
  "entrance": [640, 765],
  "exit": [765, 60],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Rabata pomponowych dalii",
+   "name": "Zakątek pomponowych dalii",
    "at": [250, 495],
    "stop": [528.0, 537.0],
    "branch": [734.3, 595.9],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Oczko wodne z zawilcami",
+   "name": "Zakątek oczka wodnego z zawilcami",
    "at": [1150, 575],
    "stop": [937.0, 527.0],
    "branch": [850, 471.5],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Wysokie dalie ze wstążkami",
+   "name": "Zakątek wysokich dalii ze wstążkami",
    "at": [645, 370],
    "stop": [839.5, 271.4],
    "branch": [839.5, 271.4],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Mur w płomiennym bluszczu",
+   "name": "Zakątek muru w płomiennym bluszczu",
    "at": [1170, 330],
    "stop": [948.0, 352.0],
    "branch": [890, 360],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Korona złotej dalii",
+   "name": "Zakątek wielkiej złotej dalii",
    "at": [318, 215],
    "stop": [533.0, 189.0],
    "branch": [728, 150],

@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Staw z liliami” — ogród 3 krainy Wiosenna Łąka (5 poziomów, ogrod.html?garden=lily-pond). Obraz: assets/lands/garden-lily-pond.webp (2752×1536, z assets/generated/garden-lily-pond-v3.png, pochodzenie w .json, prompt assets/prompts/garden-lily-pond-v3.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: furtka w wiklinowym płocie na dole (entrance — start ogrodnika w progu), wyjście: drewniana brama między kamiennymi słupkami u góry (exit). Droga z piasku w kształcie S bez odnóg. Odstępstwo mapy: wysepka z irysami (2) i pływająca wyspa (5) leżą w wodzie; do obu prowadzą dojścia po trawie wzdłuż brzegu (graf: irisShore, islandShore). Wyspa 5: postój na brzegu nad nią, ok. 74 px 2K od mgły. Wysepka 2: najbliższy ląd (brzeg pod kaczeńcami młynka) leży ok. 160 px 2K od mgły, więc postój przekracza 80 px 2K; postój ręcznie na brzegu (stops-fix.py), bo reguła plan.cjs postawiłaby ogrodnika w wodzie. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój; branch — punkt drogi, z którego ogrodnik schodzi na trawę; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom (kwiaty tylko na odcinkach przechodzonych pierwszy raz); exitThrough: kroki przez bramę. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/spring/lily-pond/graph.json, plan.cjs; nakładka spring/lily-pond/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 2, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Staw z liliami",
+ "name": "Ogród Wodnych Lilii",
  "size": [1376, 768],
  "entrance": [702, 745],
  "exit": [702, 100],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Lilie wodne przy brzegu",
+   "name": "Zakątek lilii wodnych przy brzegu",
    "at": [190, 590],
    "stop": [392.0, 530.0],
    "branch": [547.6, 500.4],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Wysepka z irysami",
+   "name": "Zakątek wysepki z irysami",
    "at": [1133, 525],
    "stop": [960.0, 398.0],
    "branch": [815, 343],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Zatoczka kwitnących lotosów",
+   "name": "Zakątek kwitnących lotosów",
    "at": [570, 288],
    "stop": [724.5, 393],
    "branch": [724.5, 393],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Młynek wodny wśród kaczeńców",
+   "name": "Zakątek młynka wodnego wśród kaczeńców",
    "at": [1015, 215],
    "stop": [828, 260],
    "branch": [828, 260],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Wyspa kwiatów z żabką",
+   "name": "Zakątek kwietnej wyspy z żabką",
    "at": [215, 230],
    "stop": [320.0, 91.0],
    "branch": [702, 128],

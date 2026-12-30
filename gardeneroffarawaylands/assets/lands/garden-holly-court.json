@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Ostrokrzewowy dziedziniec” — ogród 3 krainy Szronowy Ogród (5 poziomów, ogrod.html?garden=holly-court). Obraz: assets/lands/garden-holly-court.webp (2752×1536, z assets/generated/garden-holly-court.png, pochodzenie w .json, prompt assets/prompts/garden-holly-court.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: drewniane drzwi z wieńcem w ceglanym murze na dole (entrance — start ogrodnika w drzwiach), wyjście: kuta brama z girlandami u góry (exit). Jedna piaszczysta droga w kształcie S na śniegu, bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po śniegu); branch — punkt drogi, z którego ogrodnik schodzi z drogi; fog — elipsy mgły ciasno nad samym miejscem. occluders: łuk drzwi wejścia rysowany nad ogrodnikiem, gdy jego stopy są wyżej niż feetAbove. walk / exitWalk: trasy przejść z bloom. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/winter/holly-court/graph.json (wtrace.cjs), plan.cjs; nakładka winter/holly-court/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 1, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Ostrokrzewowy dziedziniec",
+ "name": "Ogród Ostrokrzewowy",
  "size": [1376, 768],
  "entrance": [704, 700],
  "exit": [685, 135],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Ostrokrzew z jagodami",
+   "name": "Zakątek ostrokrzewu z jagodami",
    "at": [300, 500],
    "stop": [500.0, 590.0],
    "branch": [814.2, 558.4],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Latarnia wśród poinsecji",
+   "name": "Zakątek latarni wśród poinsecji",
    "at": [1135, 500],
    "stop": [997.5, 476.5],
    "branch": [997.5, 476.5],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Sanki z gałązkami jodły",
+   "name": "Zakątek sanek z gałązkami jodły",
    "at": [608, 400],
    "stop": [672, 324],
    "branch": [672, 324],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Furtka z jemiołą i wieńcem",
+   "name": "Zakątek furtki z jemiołą i wieńcem",
    "at": [1037, 258],
    "stop": [947, 386.5],
    "branch": [947, 386.5],
@@ -50,7 +50,7 @@
   },
   {
    "n": 5,
-   "name": "Wielka jodła w światełkach",
+   "name": "Zakątek wielkiej jodły w światełkach",
    "at": [278, 190],
    "stop": [446.0, 229.0],
    "branch": [563, 250.5],

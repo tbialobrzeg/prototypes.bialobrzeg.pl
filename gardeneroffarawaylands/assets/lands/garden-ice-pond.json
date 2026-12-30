@@ -1,6 +1,6 @@
 {
  "about": "Mapa ogrodu „Lodowy staw” — ogród 2 krainy Szronowy Ogród (5 poziomów, ogrod.html?garden=ice-pond). Obraz: assets/lands/garden-ice-pond.webp (2752×1536, z assets/generated/garden-ice-pond.png, pochodzenie w .json, prompt assets/prompts/garden-ice-pond.txt), rysowany w polu 1376×768; współrzędne w pikselach tego pola (1 px pola = 2 px mapy 2K). Wejście: otwarta furtka w kamiennym murze na dole (entrance), wyjście: otwarta brama w murze u góry (exit). Jedna piaszczysta droga w kształcie S między dwoma zamarzniętymi stawami, bez odnóg. maxStopDistance: jak Łąka o świcie. elements: at — środek miejsca; stop — postój (na drodze, gdy droga leży najwyżej 80 px 2K od mgły; inaczej po śniegu); branch — punkt drogi, z którego ogrodnik schodzi z drogi; fog — elipsy mgły ciasno nad samym miejscem. walk / exitWalk: trasy przejść z bloom. Graf dróg i trasy: tmp/tasks/BLG-22/work/r73/swiat/winter/ice-pond/graph.json (wtrace.cjs), plan.cjs; nakładka winter/ice-pond/trasy.png. r25: ogrodnik idzie i staje tylko na ścieżce; trasy i postoje policzone na nowo; boczne ścieżki do miejsc 2, 4, 5 domalowane na obrazie mapy; mapa poziomów używa `stop` (bez `stand`).",
- "name": "Lodowy staw",
+ "name": "Ogród Lodowy",
  "size": [1376, 768],
  "entrance": [690, 700],
  "exit": [705, 110],
@@ -14,7 +14,7 @@
  "elements": [
   {
    "n": 1,
-   "name": "Oszronione trzciny i ciemierniki",
+   "name": "Zakątek oszronionych trzcin i ciemierników",
    "at": [1010, 580],
    "stop": [881, 516],
    "branch": [881, 516],
@@ -23,7 +23,7 @@
   },
   {
    "n": 2,
-   "name": "Pomost z czerwonymi sankami",
+   "name": "Zakątek pomostu z czerwonymi sankami",
    "at": [520, 560],
    "stop": [641.0, 604.0],
    "branch": [726.0, 625.8],
@@ -32,7 +32,7 @@
   },
   {
    "n": 3,
-   "name": "Kryształowe kwiaty lodu",
+   "name": "Zakątek lodowych kryształów",
    "at": [888, 295],
    "stop": [819.5, 384.5],
    "branch": [819.5, 384.5],
@@ -41,7 +41,7 @@
   },
   {
    "n": 4,
-   "name": "Wysepka zimowego jaśminu",
+   "name": "Zakątek wysepki zimowego jaśminu",
    "at": [298, 280],
    "stop": [497.0, 258.0],
    "branch": [603, 238],
@@ -51,7 +51,7 @@
   },
   {
    "n": 5,
-   "name": "Zamarznięty wodospad",
+   "name": "Zakątek lodowego wodospadu",
    "at": [1255, 150],
    "stop": [1064.0, 159.0],
    "branch": [670.3, 149.7],
